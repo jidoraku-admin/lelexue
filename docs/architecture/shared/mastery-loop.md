@@ -21,3 +21,14 @@
 
 ## 各科接入行
 EN-T-800/802、MA-204/205/208、CH-231/232、C-IN-284/285、PH-IN-196/198；接口合并后由各科线程接入。
+
+## 分层与并组（kp-tiers）
+每册一份 `docs/data/<科>-<册>-kp-tiers.json`，运行时副本放各科 assets 并登记 pubspec，两份逐字一致：
+```json
+{"subject":"chemistry","edition":"g9a",
+ "aware":["chemistry.g9.v1.u01.k012"],
+ "groups":{"g01":{"name":"氧气的性质","members":["chemistry.g9.v1.u02.k003","chemistry.g9.v1.u02.k004"]}}}
+```
+- 编码一律是服务端码（见 kp-idmap.md），不改；`aware` 是了解类，问到一次即算；`groups` 是并组。
+- 用法：`MasteryRun.withTiers(MasteryTiers.fromJson(json), history: 之前几轮的作答)`；课末 `summary` 里并组只出一条（组号），登记复习、「再来一组」按组内每个点的服务端码走；结算页名称用 `tiers.nameOf(pointName)`（组号给组名）。
+- 判定：组内合计 ≥ 5 次、组内每个点至少答过 1 次、按每题第一次作答的正确率 ≥ 80% 整组掌握（`MasteryParams.groupMinAnswers`、`passRate`）。标准见 standard.md「分层与并组」。

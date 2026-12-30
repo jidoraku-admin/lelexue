@@ -54,7 +54,7 @@ void main() {
       await _answer(t, 3);
       expect(find.byKey(const Key('apply-next-hint')), findsOneWidget);
       expect(find.text('完成，回到课'), findsOneWidget);
-      expect(find.text('再玩一组'), findsOneWidget);
+      expect(find.text('再来一次'), findsOneWidget);
       expect(find.textContaining('学到了什么'), findsWidgets);
     });
   }
@@ -62,7 +62,7 @@ void main() {
   testWidgets('再玩一组换了起点，首题不同', (t) async {
     await _pump(t, const Size(390, 844), 4);
     await _answer(t, 4);
-    await t.tap(find.text('再玩一组'));
+    await t.tap(find.text('再来一次'));
     await t.pump();
     expect(find.textContaining('应用题 2'), findsOneWidget);
   });

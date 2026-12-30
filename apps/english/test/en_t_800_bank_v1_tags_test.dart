@@ -31,6 +31,6 @@ void main() {
         expect(q['knowledgePoints'], isNotEmpty, reason: '$id 旧号被删');
       }
     }
-    expect(n, 458); // 424 + 补项目与 Self-check、chant、them、go 等点的 34 题
+    expect(n, 469); // 424 + 补缺口题 45 道
   });
 }

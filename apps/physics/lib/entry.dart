@@ -92,9 +92,16 @@ import 'package:shared/story_film/story_film_all.dart' show StoryFilmCard;
 import 'package:shared/widgets/widgets.dart'
     show
         LxButton,
+        LxCard,
         LxColors,
         LxEmptyState,
-        SubjectBanner,
+        LxTheme,
+        Mascot,
+        MascotPose,
+        ProgressRing,
+        SceneAssets,
+        SceneBanner,
+        TwoColumnLayout,
         UnitStatus,
         UnitTile,
         XpBar;
@@ -127,6 +134,7 @@ Widget buildSubjectEntry({
   Future<HubTexts>? hubTexts,
   String? edition,
   String? volume,
+  bool expandPractice = false,
 }) {
   // hub 以包依赖引用物理时，资源在 packages/lelexue_physics/ 下（见 core/physics_assets.dart）。
   return withPhysicsAssets(
@@ -162,7 +170,9 @@ Widget buildSubjectEntry({
       hubTexts: hubTexts,
       edition: edition,
       volume: volume,
+      expandPractice: expandPractice,
     ),
+    wide: true,
   );
 }
 
@@ -181,7 +191,11 @@ class _PhysicsEntry extends StatefulWidget {
     this.hubTexts,
     this.edition,
     this.volume,
+    this.expandPractice = false,
   });
+
+  /// 课卡下的「练习与闯关」默认是否全部展开（缺省收起；测试用）。
+  final bool expandPractice;
 
   /// 版本与册（editions.json）；缺省或未发布时用默认册。
   final String? edition;
@@ -219,6 +233,12 @@ class _PhysicsEntry extends StatefulWidget {
 typedef _Item = ({Key? key, String label, VoidCallback? onTap, int lesson});
 
 class _PhysicsEntryState extends State<_PhysicsEntry> {
+  // 已展开练习列表的课（课键）。
+  final Set<String> _practiceOpen = {};
+
+  bool _isPracticeOpen(int ch, int l) =>
+      widget.expandPractice || _practiceOpen.contains(lessonKey(ch, l));
+
   // 课内玩法页顶部「学练闯」胶囊的登记（共用 LessonPhaseTabs）。
   LessonPhaseNav? _phaseNav;
   int _navCh = 0;
@@ -458,20 +478,24 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     widget.progressSync?.sync(next.toJson());
   }
 
-  // 单元缩略图（PH-IN-42）：取目录登记的 thumb，缺图回退学科插画；每章各用自己的图。
+  // 单元缩略图（PH-IN-42）：优先用章场景图（SceneAssets.unitThumb），缺图回退目录登记的 thumb；每章各用自己的图。
   Widget _chapterThumb(int ch) => Container(
     key: Key('chapter-thumb-$ch'),
-    width: 56,
-    height: 56,
+    width: 64,
+    height: 64,
     clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
       color: LxColors.subjectTint('physics'),
       borderRadius: BorderRadius.circular(14),
     ),
-    child: SvgPicture.asset(
-      PhysicsCatalog.current.thumbAsset(ch),
-      fit: BoxFit.cover,
-      placeholderBuilder: (_) => const SizedBox.shrink(),
+    child: SceneAssets.unitThumb(
+      'physics',
+      ch,
+      fallback: SvgPicture.asset(
+        PhysicsCatalog.current.thumbAsset(ch),
+        fit: BoxFit.cover,
+        placeholderBuilder: (_) => const SizedBox.shrink(),
+      ),
     ),
   );
 
@@ -504,7 +528,11 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   late final Future<List<LevelIndexEntry>> _dataLevels = _repository
       .loadIndex();
 
-  Future<void> _openDataLevel(LevelIndexEntry entry, {int? lesson}) async {
+  Future<void> _openDataLevel(
+    LevelIndexEntry entry, {
+    int? lesson,
+    String? group,
+  }) async {
     final ChoiceLevel level;
     final LampTexts lampTexts;
     try {
@@ -531,6 +559,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     if (!mounted) return;
     // 合并题库按课筛选题目（PH-IN-10）；章号取自关卡 id（chNN-…）。
     final chapter = PhysicsCatalog.current.chapterOfLevel(entry.id) ?? 1;
+    // 同一课分多组时，第二组起用「关卡 id-组名」作步骤 id，进度与通关各记各的（PH-IN-195）。
+    final stepId = group == null || group == 'a'
+        ? level.id
+        : '${level.id}-$group';
     await Navigator.of(context).push(
       physicsRoute(
         PhysicsSettleScope(
@@ -547,14 +579,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
             lampTexts: lampTexts,
             level: lesson == null
                 ? level
-                : level.forLesson(lessonKey(chapter, lesson)),
+                : level.forLesson(lessonKey(chapter, lesson), group: group),
             onGoLearn:
                 lesson != null && _learn.containsKey(lessonKey(chapter, lesson))
                 ? (screen) => _openLearn(chapter, lesson, screen: screen)
                 : null,
             initialIndex: lesson == null
                 ? 0
-                : _progress.partial[lessonStepKey(chapter, lesson, level.id)] ??
+                : _progress.partial[lessonStepKey(chapter, lesson, stepId)] ??
                       0,
             onProgress: lesson == null
                 ? null
@@ -562,7 +594,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                     if (mounted) {
                       _update(
                         _progress.withPartial(
-                          lessonStepKey(chapter, lesson, level.id),
+                          lessonStepKey(chapter, lesson, stepId),
                           n,
                         ),
                       );
@@ -573,7 +605,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                 : () {
                     if (mounted) {
                       _update(
-                        _progress.withLessonStep(chapter, lesson, level.id),
+                        _progress.withLessonStep(chapter, lesson, stepId),
                       );
                     }
                   },
@@ -670,15 +702,37 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       physicsRoute<bool>(
         LearnLessonPage(
           title: lessonTitle(ch, lesson),
+          chapter: ch,
+          lessonNo: lesson,
           lesson: data,
           initialScreen: screen,
           texts: _learnTexts,
           explain: _explain[k],
           simBuilder: (id) => id == 'ch01_observation'
               ? const _Ch01ObservationLoader()
-              : Scaffold(
-                  appBar: AppBar(),
-                  body: SafeArea(child: buildLearnSim(id)),
+              // 「动手试一试」页用统一页头：中文标题和关闭按钮，不再是只有英文「Back」的裸页面。
+              : Builder(
+                  builder: (ctx) => LessonScaffold(
+                    subject: 'physics',
+                    title: _h('trySimTitle'),
+                    phase: 0,
+                    onClose: () => Navigator.of(ctx).maybePop(),
+                    body: SafeArea(
+                      child: Column(
+                        children: [
+                          Expanded(child: buildLearnSim(id)),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                            child: LxButton.primary(
+                              key: const Key('try-sim-done'),
+                              label: _h('trySimDone'),
+                              onPressed: () => Navigator.of(ctx).maybePop(),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
           onLearned: () {
             if (mounted && !_learned(k)) {
@@ -686,18 +740,25 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
             }
           },
         ),
+        wide: true,
       ),
     );
     // 学完弹窗点「去练习」：回到本节列表后直接打开本课第一个能进的练习。
     if (goPractice == true && mounted) {
       final levels = await _dataLevels;
       if (!mounted) return;
-      for (final i in _itemsOf(ch, levels)) {
-        if (i.lesson == lesson && i.onTap != null) {
-          i.onTap!();
-          return;
-        }
-      }
+      // 先找「练」：闯关（P1–P4 切片）排在后面，不能当作「去练习」的第一站。
+      final mine = [
+        for (final i in _itemsOf(ch, levels))
+          if (i.lesson == lesson && i.onTap != null) i,
+      ];
+      final practice = mine.where(
+        (i) => !(i.key.toString().contains('entry-slice-')),
+      );
+      final target = practice.isNotEmpty
+          ? practice.first
+          : (mine.isNotEmpty ? mine.first : null);
+      target?.onTap!();
     }
   }
 
@@ -706,7 +767,19 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     final film = PhysicsCatalog.current.unit(ch).storyFilm;
     if (film == null) return;
     final goLesson = await Navigator.of(context)
-        .push<bool>(physicsRoute(PhysicsStoryFilmPage(film: film)));
+        .push<bool>(physicsRoute(
+          PhysicsStoryFilmPage(
+            film: film,
+            art: _sceneArt(ch),
+            // 本章要点：各节第一条要点（有学习数据的节）。
+            points: [
+              for (var l = 1; l <= physicsLessons[ch]!.length; l++)
+                if (_learn[lessonKey(ch, l)]?.keyPoints.isNotEmpty ?? false)
+                  '${lessonTitle(ch, l)}：${_learn[lessonKey(ch, l)]!.keyPoints.first}',
+            ],
+          ),
+          wide: true,
+        ));
     if (goLesson == true && mounted && _learn.containsKey(lessonKey(ch, 1))) {
       await _openLearn(ch, 1);
     }
@@ -767,23 +840,36 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         if (byId[l.id] != null) byId[l.id]!,
     ];
     int lessonOf(String id) => dataLevelLesson[id] ?? 1;
+    // 同一课的题分几组时每组一个入口：第一组沿用原键，后面的组键加 -g<组名>（PH-IN-195）。
+    List<String?> groupsOf(String id, int l) {
+      final g = unit.levels
+          .where((x) => x.id == id)
+          .expand((x) => x.lessonGroups[l] ?? const <String>[])
+          .toList();
+      return g.isEmpty ? [null] : g;
+    }
+
+    _Item levelItem(LevelIndexEntry e, int l, String keyBase, String? group) {
+      final idx = groupsOf(e.id, l).indexOf(group);
+      final multi = groupsOf(e.id, l).length > 1;
+      final label = _levelLabel(e, l);
+      return (
+        key: Key(idx > 0 ? '$keyBase-g$group' : keyBase),
+        label: multi ? '$label · 第 ${idx + 1} 组' : label,
+        onTap: () => _openDataLevel(e, lesson: l, group: group),
+        lesson: l,
+      );
+    }
+
     final levels = <_Item>[
       for (final e in chapterData)
-        (
-          key: Key('entry-level-${e.id}'),
-          label: _levelLabel(e, lessonOf(e.id)),
-          onTap: () => _openDataLevel(e, lesson: lessonOf(e.id)),
-          lesson: lessonOf(e.id),
-        ),
+        for (final g in groupsOf(e.id, lessonOf(e.id)))
+          levelItem(e, lessonOf(e.id), 'entry-level-${e.id}', g),
       // 合并题库在其余各课的入口（同一关卡数据，按课筛选题目）。
       for (final e in chapterData)
         for (final l in lessonExtra[e.id] ?? const <int>[])
-          (
-            key: Key('entry-level-${e.id}-l$l'),
-            label: _levelLabel(e, l),
-            onTap: () => _openDataLevel(e, lesson: l),
-            lesson: l,
-          ),
+          for (final g in groupsOf(e.id, l))
+            levelItem(e, l, 'entry-level-${e.id}-l$l', g),
     ];
     final review = (
       key: Key('entry-review-$ch'),
@@ -863,52 +949,109 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   }
 
   // 单元 → 课 → 该课掌握步骤：每课一个小标题，下列步骤按钮；章尾放复习与 Boss。
+  // 课列表：左栏够宽（≥840，如 1905 下的 7/12 栏）时两节并排，否则单列（行宽 ≤560 的课卡不留一大块空白）。
   List<Widget> _lessonSections(int ch, List<_Item> items) {
     final blocks = _lessonBlocks(ch, items);
-    // 宽屏（≥1000）两课并排，不再是一条窄长的单列（版面走查 ①）。
-    final wide = MediaQuery.sizeOf(context).width >= 1000;
     return [
-      if (!wide)
-        for (final b in blocks) ...b
-      else
-        for (var i = 0; i < blocks.length; i += 2)
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+      LayoutBuilder(
+        builder: (context, c) {
+          if (c.maxWidth < 840) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [for (final b in blocks) ...b],
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(child: Column(children: blocks[i])),
-              const SizedBox(width: 24),
-              Expanded(
-                child: i + 1 < blocks.length
-                    ? Column(children: blocks[i + 1])
-                    : const SizedBox.shrink(),
-              ),
+              for (var i = 0; i < blocks.length; i += 2)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: Column(children: blocks[i])),
+                    const SizedBox(width: 20),
+                    Expanded(
+                      child: i + 1 < blocks.length
+                          ? Column(children: blocks[i + 1])
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ),
             ],
-          ),
+          );
+        },
+      ),
       ..._chapterTail(ch, items),
     ];
   }
 
+  // 课卡只留一个主按钮（学/继续）；练习与闯关收在「练习与闯关」里，点开再选，列表不再一长串。
   List<List<Widget>> _lessonBlocks(int ch, List<_Item> items) => [
     for (var l = 1; l <= physicsLessons[ch]!.length; l++)
-      [
-        Padding(
-          padding: const EdgeInsets.only(top: 16),
-          child: _lessonTile(ch, l),
-        ),
-        if (_learn.containsKey(lessonKey(ch, l))) _button(_learnItem(ch, l)),
-        for (final i in items.where((i) => i.lesson == l))
-          _button(
-            _practiceLocked(ch, l)
-                ? (
-                    key: i.key,
-                    label: i.label + _h('learnFirstSuffix'),
-                    onTap: null,
-                    lesson: i.lesson,
-                  )
-                : i,
+      () {
+        final practice = items.where((i) => i.lesson == l).toList();
+        final open = _isPracticeOpen(ch, l);
+        return <Widget>[
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: _lessonTile(ch, l),
           ),
-      ],
+          if (_learn.containsKey(lessonKey(ch, l))) _button(_learnItem(ch, l)),
+          if (practice.isNotEmpty)
+            _practiceToggle(ch, l, practice.length, open),
+          if (open)
+            for (final i in practice)
+              _button(
+                _practiceLocked(ch, l)
+                    ? (
+                        key: i.key,
+                        label: i.label + _h('learnFirstSuffix'),
+                        onTap: null,
+                        lesson: i.lesson,
+                      )
+                    : i,
+              ),
+        ];
+      }(),
   ];
+
+  Widget _practiceToggle(int ch, int l, int n, bool open) => Padding(
+    padding: const EdgeInsets.only(top: 8),
+    child: InkWell(
+      key: Key('entry-practice-toggle-$ch-$l'),
+      borderRadius: BorderRadius.circular(14),
+      onTap: () => setState(() {
+        final k = lessonKey(ch, l);
+        if (!_practiceOpen.remove(k)) _practiceOpen.add(k);
+      }),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '练习与闯关（$n 项）',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: LxColors.subjectTextColor('physics'),
+                  ),
+                ),
+              ),
+              Icon(
+                open
+                    ? Icons.expand_less_rounded
+                    : Icons.expand_more_rounded,
+                color: LxColors.subjectTextColor('physics'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 
   List<Widget> _chapterTail(int ch, List<_Item> items) => [
     // 章末：复习属于「练」，单列一个「章末练习」小标题；Boss 是闯关，放在它后面。
@@ -956,21 +1099,29 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     );
   }
 
-  // 单元页顶部「这个单元学了 N / M 课」（PH-IN-104）：课学完＝学、练、闯三盏灯都亮。
-  Widget _unitLearned(int ch) {
-    final total = physicsLessons[ch]!.length;
-    final n = countDoneLessons([
-      for (var l = 1; l <= total; l++) _lampsOf(ch, l),
-    ]);
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Text(
-        _hub!.fill('unitLearned', {'n': n, 'm': total}),
-        key: Key('unit-learned-$ch'),
-        style: const TextStyle(fontSize: 14, color: LxColors.text),
-      ),
-    );
+  // 「完成」只有一个口径：学完且练到 1 星（有通过的练习步骤），闯不计。
+  // 横幅、进度环、右栏对勾、单元页计数、课卡状态全部走这里。
+  bool _practiced(int ch, int l) {
+    final k = lessonKey(ch, l);
+    return _progress.lessonSteps.any((s) => s.startsWith('$k:') && s != '$k:learn');
   }
+
+  bool _lessonDone(int ch, int l) =>
+      _learned(lessonKey(ch, l)) && _practiced(ch, l);
+
+  int _doneIn(int ch) => [
+    for (var l = 1; l <= physicsLessons[ch]!.length; l++)
+      if (_lessonDone(ch, l)) l,
+  ].length;
+
+  Widget _unitLearned(int ch) => Padding(
+    padding: const EdgeInsets.only(top: 8),
+    child: Text(
+      _hub!.fill('unitLearned', {'n': _doneIn(ch), 'm': physicsLessons[ch]!.length}),
+      key: Key('unit-learned-$ch'),
+      style: const TextStyle(fontSize: 14, color: LxColors.text),
+    ),
+  );
 
   // 课卡（PH-IN-101）：共通 UnitTile——缩略图、状态、学练闯三盏灯；点开先到「学」。
   Widget _lessonTile(int ch, int l) {
@@ -980,35 +1131,38 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       key: Key('lesson-$ch-$l'),
       subject: 'physics',
       title: _lessonHeading(ch, l),
-      thumbnail: SceneAssets.unitThumb(
-        'physics',
-        ch,
-        fallback: SvgPicture.asset(
-          PhysicsCatalog.current.thumbAsset(ch),
-          fit: BoxFit.cover,
-          placeholderBuilder: (_) => const SizedBox.shrink(),
+      // 每节课用自己的序号徽标：章场景图只在章标题处出现一次，不再每节课重复同一张章图。
+      thumbnail: Center(
+        child: Text(
+          '$l',
+          key: Key('lesson-no-$ch-$l'),
+          style: TextStyle(
+            fontSize: 28,
+            fontWeight: FontWeight.w800,
+            color: LxColors.subjectTextColor('physics'),
+          ),
         ),
       ),
-      status: switch (lamps.status) {
-        LessonLampStatus.done => UnitStatus.done,
-        LessonLampStatus.inProgress => UnitStatus.inProgress,
-        LessonLampStatus.notStarted => UnitStatus.notStarted,
-      },
+      status: _lessonDone(ch, l)
+          ? UnitStatus.done
+          : (_learned(k) || _practiced(ch, l) || lamps.status != LessonLampStatus.notStarted)
+          ? UnitStatus.inProgress
+          : UnitStatus.notStarted,
       lights: lamps.lights,
       onTap: _learn.containsKey(k) ? () => _openLearn(ch, l) : null,
     );
   }
 
-  // 课标题；已记录通过步骤的课在标题后注明步数。
-  String _lessonHeading(int ch, int l) {
-    final n = _progress.lessonStepCount(ch, l);
-    return n == 0
-        ? lessonTitle(ch, l)
-        : _hub!.fill('lessonSteps', {'title': lessonTitle(ch, l), 'n': n});
-  }
+  // 课标题：只写课名；进度由课卡上的三盏灯和状态标签表达，不再在标题后追加「已通过 N 步」
+  // （手机上会把课名挤成「…」）。
+  String _lessonHeading(int ch, int l) => lessonTitle(ch, l);
 
   Widget _button(_Item i) {
-    final status = _statusOf(i);
+    // 标签本身已写明「已通过」时不再拼一遍状态，只留一处。
+    final selfDone =
+        i.label.endsWith(_h('clearedSuffix')) ||
+        i.label.endsWith(_h('doneSuffix'));
+    final status = selfDone ? null : _statusOf(i);
     final label = status == null ? i.label : '${i.label}  · $status';
     final isLearn = '${i.key}'.contains('entry-learn-');
     final enabled = i.onTap != null;
@@ -1069,8 +1223,8 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     );
   }
 
-  // 教材横幅（S-58-b SubjectBanner）：当前单元＋「继续学习」直达第一个未通过且可进入的步骤。
-  Widget _banner(List<LevelIndexEntry> data) {
+  // 「继续学习」目标：第一个未通过且可进入的步骤（先学后练，PH-IN-101）；返回所在章与目标。
+  ({int chapter, _Item? target}) _continueTarget(List<LevelIndexEntry> data) {
     int? chapter;
     _Item? target;
     for (var ch = 1; ch <= physicsChapterCount && target == null; ch++) {
@@ -1095,15 +1249,372 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         }
       }
     }
-    final ch = chapter ?? 1;
-    return SubjectBanner(
+    return (chapter: chapter ?? 1, target: target);
+  }
+
+  /// 全册课数与已完成课数（口径见 [_lessonDone]；不显示题量）。
+  int get _totalLessons => [
+    for (var ch = 1; ch <= physicsChapterCount; ch++) ...physicsLessons[ch]!,
+  ].length;
+
+  int get _learnedLessons => [
+    for (var ch = 1; ch <= physicsChapterCount; ch++) _doneIn(ch),
+  ].fold(0, (a, b) => a + b);
+
+  /// 物理横幅上的深色字（在浅蓝底与白色底衬上 ≥ 4.5:1，实测约 14:1）。
+  static const Color _bannerInk = Color(0xFF0B2A4A);
+
+  // 本章场景图（完整不裁切）：优先 SceneAssets.unit，没有退回学科横幅图。
+  Widget? _sceneArt(int ch, {AlignmentGeometry alignment = Alignment.center}) =>
+      SceneAssets.unit('physics', ch, alignment: alignment) ??
+      SceneAssets.banner('physics', alignment: alignment);
+
+  // 场景横幅：宽屏左文右图（本章场景图按原比例整幅放右侧，左缘渐隐，主体不被切）；
+  // 手机上图在上、文字与进度条在下的实底卡片，进度条不压在图上。没有图时退回物理主题色 + 乐乐。
+  // 标题写「接下来学哪一节」，章名只在下面的章标题处出现一次。
+  Widget _banner(List<LevelIndexEntry> data) {
+    final cur = _continueTarget(data);
+    final target = cur.target;
+    final total = _totalLessons;
+    final done = _learnedLessons;
+    final lessonNo = target?.lesson ?? 0;
+    final title = lessonNo > 0
+        ? lessonTitle(cur.chapter, lessonNo)
+        : _chapterName(cur.chapter);
+    final art = _sceneArt(cur.chapter);
+    final ink = art == null ? Colors.white : _bannerInk;
+    final started = done > 0 || _progress.lessonSteps.isNotEmpty;
+    final character =
+        SceneAssets.character('ph_chen_explain') ??
+        const Mascot(MascotPose.cheer, size: 200);
+
+    Widget bar(Color track) => total > 0
+        ? Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(5),
+              child: Stack(
+                children: [
+                  Container(height: 10, color: track),
+                  FractionallySizedBox(
+                    widthFactor: (done / total).clamp(0.0, 1.0),
+                    child: Container(height: 10, color: ink),
+                  ),
+                ],
+              ),
+            ),
+          )
+        : const SizedBox.shrink();
+
+    Widget button() => Align(
+      alignment: Alignment.centerLeft,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 360),
+        child: LxButton.secondary(
+          key: const Key('physics-continue'),
+          label: started ? '继续学习' : '开始学习',
+          onPressed: cur.target?.onTap ?? () {},
+        ),
+      ),
+    );
+
+    final sub = total > 0 ? '已完成 $done / $total 课' : null;
+    if (MediaQuery.sizeOf(context).width < 700) {
+      return ClipRRect(
+        key: const Key('physics-banner'),
+        borderRadius: BorderRadius.circular(LxTheme.largeCardRadius),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(colors: LxColors.gradientOf('physics')),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (art != null) AspectRatio(aspectRatio: 2.4, child: art),
+              Container(
+                color: const Color(0xFFEAF6FC),
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        SizedBox(width: 56, height: 72, child: character),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                title,
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  height: 1.25,
+                                  fontWeight: FontWeight.w800,
+                                  color: _bannerInk,
+                                ),
+                              ),
+                              if (sub != null)
+                                Text(
+                                  sub,
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    color: _bannerInk,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    bar(const Color(0x330B2A4A)),
+                    button(),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    return SceneBanner(
       key: const Key('physics-banner'),
-      subject: 'physics',
-      unitTitle: _chapterName(ch),
-      lastLearned: _progress.bosses.isEmpty
+      minHeight: 240,
+      colors: art == null
+          ? LxColors.gradientOf('physics')
+          : const [Color(0xFFA9DDF5), Color(0xFFCDE9C6)],
+      title: title,
+      subtitle: sub,
+      background: art == null
           ? null
-          : _chapterName(_progress.bosses.last),
-      onContinue: target?.onTap ?? () {},
+          : Align(
+              alignment: Alignment.centerRight,
+              child: AspectRatio(
+                aspectRatio: 2.4,
+                child: ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (r) => const LinearGradient(
+                    colors: [Color(0x00FFFFFF), Color(0xFFFFFFFF)],
+                    stops: [0.0, 0.2],
+                  ).createShader(r),
+                  child: art,
+                ),
+              ),
+            ),
+      textBackdrop: art == null ? null : const Color(0xCCFFFFFF),
+      titleColor: ink,
+      subtitleColor: ink,
+      character: character,
+      characterSize: 176,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            bar(art == null ? const Color(0x4DFFFFFF) : const Color(0x330B2A4A)),
+            button(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 右侧进度卡：进度环（已学 N / 总课数）+ 等级经验 + 知识卡册 + 当前章各课（对勾＝已学）。
+  Widget _progressCard(int ch) {
+    final hub = _hub!;
+    final color = LxColors.subjectColor('physics');
+    final lessons = physicsLessons[ch]!;
+    return LxCard(
+      key: const Key('physics-progress-card'),
+      large: true,
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              ProgressRing(
+                done: _learnedLessons,
+                total: _totalLessons,
+                size: 88,
+                color: color,
+                trackColor: LxColors.subjectTint('physics'),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      hub.fill('level', {'level': _growth.level}),
+                      key: const Key('physics-level'),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                        color: LxColors.text,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    XpBar(
+                      key: const Key('physics-xp-bar'),
+                      current: _growth.xpInLevel,
+                      total: _growth.xpForThisLevel,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            hub.fill('progress', {
+              'passed': _progress.bosses.length,
+              'total': physicsChapterCount,
+            }),
+            key: const Key('physics-progress'),
+            style: const TextStyle(
+              fontSize: 14,
+              height: 1.4,
+              color: LxColors.textSecondary,
+            ),
+          ),
+          if (_learn.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            LxButton.secondary(
+              key: const Key('entry-album'),
+              onPressed: _openAlbum,
+              label: hub['album'],
+            ),
+          ],
+          const SizedBox(height: 16),
+          Text(
+            '${_chapterName(ch)} · ${lessons.length} 节',
+            style: const TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+              color: LxColors.text,
+            ),
+          ),
+          const SizedBox(height: 6),
+          for (var l = 1; l <= lessons.length; l++)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                children: [
+                  Icon(
+                    _lessonDone(ch, l)
+                        ? Icons.check_circle_rounded
+                        : Icons.radio_button_unchecked_rounded,
+                    size: 20,
+                    color: _lessonDone(ch, l)
+                        ? color
+                        : LxColors.textSecondary,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      lessons[l - 1],
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        color: LxColors.text,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  /// 左栏：各章标题 + 本章课卡（章标题处用本章场景图）。
+  Widget _chapterList(List<LevelIndexEntry> data, AsyncSnapshot snapshot) {
+    final hub = _hub!;
+    final slice = _progress.slice;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (snapshot.hasError)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 12),
+            child: EntryText('levelsLoadFailed'),
+          ),
+        for (var ch = 1; ch <= physicsChapterCount; ch++) ...[
+          Padding(
+            padding: EdgeInsets.only(top: ch == 1 ? 0 : 20),
+            child: Opacity(
+              opacity: _chapterOpen(ch) ? 1 : 0.55,
+              child: Row(
+                children: [
+                  _chapterThumb(ch),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      _chapterOpen(ch)
+                          ? _chapterName(ch)
+                          : hub.fill('chapterLocked', {
+                              'name': _chapterName(ch),
+                            }),
+                      key: Key('chapter-$ch'),
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                        color: LxColors.text,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (_chapterOpen(ch)) ...[
+            if (ch == 1 &&
+                slice.badgeEarned &&
+                PhysicsCatalog.current.unit(ch).badge.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Text(
+                  hub.fill('badge', {
+                    'badge': PhysicsCatalog.current.unit(ch).badge,
+                  }),
+                ),
+              ),
+            if (PhysicsCatalog.current.unit(ch).storyFilm != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: KeyedSubtree(
+                  key: Key('story-film-$ch'),
+                  child: StoryFilmCard(
+                    film: PhysicsCatalog.current.unit(ch).storyFilm,
+                    onOpen: () => _openStoryFilm(ch),
+                    // 没有封面（或取不到）时用本章场景图，不再是灰块。
+                    fallbackCover:
+                        SceneAssets.unit('physics', ch) ??
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LxColors.subjectGradient('physics'),
+                          ),
+                          child: const Center(
+                            child: Icon(
+                              Icons.play_circle_fill,
+                              color: Colors.white,
+                              size: 32,
+                            ),
+                          ),
+                        ),
+                  ),
+                ),
+              ),
+            _unitLearned(ch),
+            ..._lessonSections(ch, _itemsOf(ch, data)),
+          ],
+        ],
+      ],
     );
   }
 
@@ -1128,113 +1639,49 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         body: const LxEmptyState(message: '正在准备物理课程…'),
       );
     }
-    final hub = _hub!;
-    final slice = _progress.slice;
-    return LessonScaffold(
-      subject: 'physics',
-      title: _hub?['title'] ?? '',
-      phase: 1,
-      onClose: widget.onExit,
+    final width = MediaQuery.sizeOf(context).width;
+    return Scaffold(
+      backgroundColor: LxColors.background,
+      appBar: AppBar(
+        title: Text(_hub!['title']),
+        leading: IconButton(
+          key: const Key('lesson-close'),
+          icon: const Icon(Icons.arrow_back),
+          tooltip: '退出',
+          onPressed: widget.onExit,
+        ),
+      ),
       body: FutureBuilder<List<LevelIndexEntry>>(
         future: _dataLevels,
         builder: (context, snapshot) {
           final data = snapshot.data ?? const <LevelIndexEntry>[];
-          return Center(
+          final cur = _continueTarget(data);
+          return Align(
+            alignment: Alignment.topCenter,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1200),
-              child: ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  _banner(data),
-                  const SizedBox(height: 12),
-                  Text(
-                    hub.fill('level', {'level': _growth.level}),
-                    key: const Key('physics-level'),
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  XpBar(
-                    key: const Key('physics-xp-bar'),
-                    current: _growth.xpInLevel,
-                    total: _growth.xpForThisLevel,
-                  ),
-                  const SizedBox(height: 8),
-                  if (_learn.isNotEmpty)
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: LxButton.secondary(
-                        key: const Key('entry-album'),
-                        onPressed: _openAlbum,
-                        label: hub['album'],
-                      ),
+              // 版心分档：1000–1599 为 1200，≥1600 为 1580 且文字 ×1.15（LxTheme）。
+              constraints: BoxConstraints(
+                maxWidth: LxTheme.contentWidthFor(
+                  width,
+                  narrow: double.infinity,
+                ).clamp(0, 1580).toDouble(),
+              ),
+              child: LxTheme.ultraScaled(
+                context,
+                ListView(
+                  padding: const EdgeInsets.all(16),
+                  children: [
+                    _banner(data),
+                    const SizedBox(height: 16),
+                    // 宽屏：左章/节列表、右进度卡；窄屏单列：列表在上，进度卡排在后面。
+                    TwoColumnLayout(
+                      sideOnTopWhenNarrow: false,
+                      gap: 20,
+                      main: _chapterList(data, snapshot),
+                      side: _progressCard(cur.chapter),
                     ),
-                  Text(
-                    hub.fill('progress', {
-                      'passed': _progress.bosses.length,
-                      'total': physicsChapterCount,
-                    }),
-                    key: const Key('physics-progress'),
-                  ),
-                  if (snapshot.hasError)
-                    const Padding(
-                      padding: EdgeInsets.only(top: 12),
-                      child: EntryText('levelsLoadFailed'),
-                    ),
-                  for (var ch = 1; ch <= physicsChapterCount; ch++) ...[
-                    Padding(
-                      padding: const EdgeInsets.only(top: 20),
-                      child: Opacity(
-                        opacity: _chapterOpen(ch) ? 1 : 0.55,
-                        child: Row(
-                          children: [
-                            _chapterThumb(ch),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Text(
-                                _chapterOpen(ch)
-                                    ? _chapterName(ch)
-                                    : hub.fill('chapterLocked', {
-                                        'name': _chapterName(ch),
-                                      }),
-                                key: Key('chapter-$ch'),
-                                style: const TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w800,
-                                  color: LxColors.text,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    if (_chapterOpen(ch)) ...[
-                      if (ch == 1 &&
-                          slice.badgeEarned &&
-                          PhysicsCatalog.current.unit(ch).badge.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 12),
-                          child: Text(
-                            hub.fill('badge', {
-                              'badge': PhysicsCatalog.current.unit(ch).badge,
-                            }),
-                          ),
-                        ),
-                      if (PhysicsCatalog.current.unit(ch).storyFilm != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 12),
-                          child: KeyedSubtree(
-                            key: Key('story-film-$ch'),
-                            child: StoryFilmCard(
-                              film: PhysicsCatalog.current.unit(ch).storyFilm,
-                              onOpen: () => _openStoryFilm(ch),
-                            ),
-                          ),
-                        ),
-                      _unitLearned(ch),
-                      ..._lessonSections(ch, _itemsOf(ch, data)),
-                    ],
                   ],
-                ],
+                ),
               ),
             ),
           );

@@ -24,6 +24,7 @@ LearnTexts _texts() =>
 
 Widget _app({required bool unlockAll}) => MaterialApp(
   home: buildSubjectEntry(
+    expandPractice: true,
     userId: UserId('learn-first'),
     subject: SubjectCode.physics,
     onExit: () {},
@@ -70,7 +71,7 @@ void main() {
     addTearDown(t.view.reset);
     await t.pumpWidget(_app(unlockAll: false));
     await t.pumpAndSettle();
-    await t.tap(find.text('继续学习'));
+    await t.tap(find.byKey(const Key('physics-continue')));
     t.view.physicalSize = const Size(800, 900);
     await t.pumpAndSettle();
     expect(find.byKey(const Key('learn-next')), findsOneWidget);
@@ -85,7 +86,7 @@ void main() {
     await t.tap(find.byKey(const Key('lesson-close')));
     t.view.physicalSize = const Size(800, 6000);
     await t.pumpAndSettle();
-    await t.tap(find.text('继续学习'));
+    await t.tap(find.byKey(const Key('physics-continue')));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('learn-next')), findsNothing);
   });

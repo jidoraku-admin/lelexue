@@ -22,6 +22,7 @@ void main() {
         PersistentProgressStorage(await SharedPreferences.getInstance()));
     await tester.pumpWidget(MaterialApp(
       home: buildSubjectEntry(
+        expandPractice: true,
         userId: user,
         subject: SubjectCode.physics,
         onExit: () {},

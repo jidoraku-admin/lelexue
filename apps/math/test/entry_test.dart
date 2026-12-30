@@ -95,7 +95,8 @@ void main() {
     for (final item in p2) {
       expect(prompts, contains(item.prompt));
     }
-    expect(prompts.toSet().length, 20);
+    // 20 道首轮题；答错的题补做的是同点备用题（MA-205），所以不同题干只会多不会少。
+    expect(prompts.toSet().length, greaterThanOrEqualTo(20));
   });
 
   testWidgets('hub 入口按包路径读取第 1 单元资源（#191 修正）', (tester) async {

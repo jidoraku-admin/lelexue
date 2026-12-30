@@ -82,6 +82,11 @@ List<Unit01Item> parseUnit01Items(String source, {Set<String>? allowedGames}) {
         ? _optionalString(params, 'hint')
         : null;
 
+    final expl = entry['explanation'];
+    final explanation = expl is Map<String, dynamic>
+        ? _optionalString(expl, 'text')
+        : null;
+
     if (!isValidKnowledgePointId(id)) {
       throw FormatException('knowledgePointId 不合法：$id');
     }
@@ -114,6 +119,7 @@ List<Unit01Item> parseUnit01Items(String source, {Set<String>? allowedGames}) {
         sourceId: entry['id'] is String ? entry['id'] as String : null,
         seq: isFill ? null : items.length,
         hint: hint,
+        explanation: explanation,
         imageAsset: imageAsset,
       ),
     );

@@ -7,6 +7,7 @@ import '../domain/http_analytics_transport.dart';
 import 'progress_pull_scope.dart';
 import 'progress_store.dart';
 import 'progress_sync.dart';
+import 'user_scope.dart';
 import 'renew_retry.dart';
 import 'unit_index.dart';
 
@@ -97,7 +98,19 @@ class _ProgressSyncScopeState extends State<ProgressSyncScope>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     final up = widget.uploader;
-    if (up != null) _sync = ProgressSync(uploader: up);
+    if (up != null) {
+      // 上传前确认存储里当前还是这个学生（换了就不传，免得把别的学生的进度传到这个学生名下）。
+      _sync = ProgressSync(
+        uploader: (c, j) async {
+          final uid = widget.userId();
+          if (englishWritesBlocked ||
+              (uid != null && !await englishUserStillActive(uid))) {
+            throw StateError('student changed');
+          }
+          await up(c, j);
+        },
+      );
+    }
     // 启动时先等服务端进度取回合并完（EN-T-257），再补传，避免本地旧数据覆盖服务端。
     _flush(before: ProgressPullScope.okOf(context));
   }

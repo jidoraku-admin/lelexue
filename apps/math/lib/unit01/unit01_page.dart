@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
+import 'package:shared/mastery_loop.dart';
 import 'package:shared/widgets/widgets.dart' hide XpBar;
 
 import '../build/math_settlement.dart';
@@ -38,9 +39,18 @@ class Unit01Page extends StatefulWidget {
     this.initialIndex = 0,
     this.onPositionChanged,
     this.onItemResult,
+    this.onItemAnswered,
     this.onSettled,
     this.lessonNo,
+    this.variantItems = const [],
+    this.onLessonSummary,
   });
+
+  /// 备用题（MA-205，数据里 variant:true）：答错后补做同一知识点的另一道题时用。
+  final List<Unit01Item> variantItems;
+
+  /// 课末按知识点小结回调（MA-208），每次只一次。
+  final void Function(LessonSummary summary)? onLessonSummary;
 
   /// 课号（只用来找本课场景图与考点文字，不影响作答）。
   final int? lessonNo;
@@ -57,6 +67,9 @@ class Unit01Page extends StatefulWidget {
 
   /// 每道题首次作答后回调（题号，是否答对），上层据此维护错题本（MA-46-e）。
   final void Function(String itemId, bool correct)? onItemResult;
+
+  /// 同 [onItemResult]，但给整题（含 itemId 与 kpId）。
+  final void Function(Unit01Item item, bool correct)? onItemAnswered;
 
   /// 进入结算页（一组做完）时回调，每个阶段只一次；参数＝是否应用挑战阶段（MA-187：课页灯据此点亮）。
   final void Function(bool applyPhase)? onSettled;
@@ -116,7 +129,7 @@ class _Unit01PageState extends State<Unit01Page> {
   /// 连续答错题数（只数首次作答；答对归零）。达 2 提示「先看一遍学习」。
   int _wrongRun = 0;
 
-  /// 本组已答对的题号（「本次学会了」小结用）。
+  /// 本组已答对的题号 itemId（小结「本次答对了 N 道题」和「学到了什么」列表用，MA-203）。
   final Set<String> _learned = {};
 
   /// 本组首次作答就答错的题号（结算页「错题」列表用，只展示、不参与判分）。
@@ -125,6 +138,43 @@ class _Unit01PageState extends State<Unit01Page> {
   /// 本轮（本组）首次作答的成绩；「再玩一组」「再来一组」时清零，结算页只用它（MA-184）。
   int _roundCorrect = 0;
   int _roundTotal = 0;
+
+  /// 每课掌握闭环（共用组件）：记录每次作答，答错时给同点另一道没做过的题，课末按点小结（MA-205/208）。
+  final MasteryRun _run = MasteryRun();
+
+  bool _summaryReported = false;
+
+  List<Unit01Item> _poolOf(String kp) {
+    if (_applyPhase) return const [];
+    final inGroup = {for (final i in _base) i.itemId};
+    return [
+      for (final i in widget.variantItems)
+        if (i.kpId == kp) i,
+      for (final i in widget.items)
+        if (i.kpId == kp && !inGroup.contains(i.itemId)) i,
+    ];
+  }
+
+  LessonSummary? _pointSummary() {
+    final names = widget.learnLesson?.kpNames ?? const <String, String>{};
+    if (names.isEmpty) return null;
+    final done = [
+      for (final kp in names.keys)
+        if (_run.resultOf(kp).answers > 0) kp,
+    ];
+    if (done.isEmpty) return null;
+    return _run.summary(done);
+  }
+
+  void _reportSummary() {
+    if (_summaryReported) return;
+    final summary = _pointSummary();
+    if (summary == null || widget.onLessonSummary == null) return;
+    _summaryReported = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onLessonSummary!(summary);
+    });
+  }
 
   /// 当前题已选错的选项（答错后标 ✗，并在旁边标出正确答案 ✓）。
   final Set<String> _wrongPicks = {};
@@ -209,8 +259,10 @@ class _Unit01PageState extends State<Unit01Page> {
   bool _settledPractice = false;
   bool _settledApply = false;
 
-  void _notifySettled(bool apply, int total) {
+  void _notifySettled(bool apply, int correct, int total) {
     if (total <= 0 || widget.onSettled == null) return;
+    // 结算页写「这一关还没过」（首次答对 0 题、0 星）时不记「做完」：课页灯和 ✓ 与结算页说法一致，再玩一组拿到星才点亮。
+    if (settlementStars(correct, total) == 0) return;
     if (apply ? _settledApply : _settledPractice) return;
     if (apply) {
       _settledApply = true;
@@ -351,12 +403,31 @@ class _Unit01PageState extends State<Unit01Page> {
 
   void _record(Unit01Item item, bool correct) {
     final isRetry = _index >= _base.length;
-    if (!correct &&
-        !isRetry &&
-        widget.learnLesson != null &&
-        widget.onBackToLearn != null &&
-        _requeued.add(item.id)) {
-      _retry.add(item);
+    final canBack = widget.learnLesson != null && widget.onBackToLearn != null;
+    if (!correct && !isRetry && canBack && _requeued.add(item.itemId)) {
+      // 答错：回讲解屏后换同点另一道备用题（MA-205）；池空才退回原题（原行为）。
+      final pool = _poolOf(item.kpId);
+      final d = _run.onWrong(
+        knowledgePointId: item.kpId,
+        questionId: item.itemId,
+        pool: (_) => [for (final i in pool) i.itemId],
+      );
+      final next = d.nextQuestionId;
+      Unit01Item? backup;
+      if (next != null) {
+        for (final i in pool) {
+          if (i.itemId == next) backup = i;
+        }
+      }
+      _retry.add(backup ?? item);
+    } else if (!_recorded && !isRetry && !_applyPhase) {
+      _run.record(
+        PointAnswer(
+          knowledgePointId: item.kpId,
+          questionId: item.itemId,
+          correct: correct,
+        ),
+      );
     }
     if (!_recorded && !isRetry) {
       _streak = correct ? _streak + 1 : 0;
@@ -372,7 +443,8 @@ class _Unit01PageState extends State<Unit01Page> {
       }
       final tracker = _applyPhase ? _applyTracker : _tracker;
       tracker.record(item.id, correct);
-      widget.onItemResult?.call(item.id, correct);
+      widget.onItemResult?.call(item.itemId, correct);
+      widget.onItemAnswered?.call(item, correct);
       final drafts = tracker.takeNewDrafts();
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
@@ -401,7 +473,10 @@ class _Unit01PageState extends State<Unit01Page> {
   }
 
   /// 答错回链的目标屏：优先「方法小结」屏，没有则回第一屏。
-  int _backScreen(LearnLesson l) {
+  int _backScreen(LearnLesson l, [String? kp]) {
+    if (kp != null && l.screens.any((s) => s.kps.isNotEmpty)) {
+      return l.screenFor(kp);
+    }
     final i = l.screens.indexWhere((s) => s.type == 'method');
     return i < 0 ? 0 : i;
   }
@@ -449,6 +524,7 @@ class _Unit01PageState extends State<Unit01Page> {
       final spec = widget.spec ?? mathUnitManifest.first;
       _notifySettled(
         _applyPhase,
+        _applyPhase ? _applyTracker.totalCorrect : _roundCorrect,
         _applyPhase ? _applyTracker.totalAttempts : _roundTotal,
       );
       if (_applyPhase) {
@@ -511,6 +587,7 @@ class _Unit01PageState extends State<Unit01Page> {
           ],
         );
       }
+      _reportSummary();
       // MA-67：结算统一用共通 ResultScaffold（吉祥物、星级、奖励）。
       final flow = MathStepFlow.maybeOf(context);
       final info = practiceLessonInfo(spec.unitNo, widget.lessonNo);

@@ -8,7 +8,7 @@ import 'package:lelexue_math/unit01/items_loader.dart';
 import 'package:lelexue_math/units/unit_manifest.dart';
 
 void main() {
-  test('第 7 单元应用题与 docs/data 同源，78 题、13 个知识点各 6 题', () {
+  test('第 7 单元应用题与 docs/data 同源，84 题、15 个知识点（k014、k015 各 3 题，其余各 6 题）', () {
     final asset = File('assets/pep/g3a/data/math-g3-unit07-apply-items.json')
         .readAsStringSync();
     expect(
@@ -20,7 +20,7 @@ void main() {
     expect(spec.applyDataFile, 'assets/pep/g3a/data/math-g3-unit07-apply-items.json');
     expect(spec.allowedGames, contains('apply_choice'));
     final parsed = parseUnit01Items(asset, allowedGames: spec.allowedGames);
-    expect(parsed, hasLength(78));
+    expect(parsed, hasLength(84));
     expect(parsed.every((i) => i.game == 'apply_choice'), isTrue);
     final json = jsonDecode(asset) as Map<String, dynamic>;
     final perKp = <String, int>{};
@@ -37,7 +37,14 @@ void main() {
       final kp = (i['knowledgePoints'] as List).single as String;
       perKp[kp] = (perKp[kp] ?? 0) + 1;
     }
-    expect(perKp.length, 13);
-    expect(perKp.values.every((n) => n == 6), isTrue);
+    expect(perKp.length, 15);
+    expect(perKp['math.g3.v1.u07.k014'], 3);
+    expect(perKp['math.g3.v1.u07.k015'], 3);
+    expect(
+      perKp.entries
+          .where((e) => !e.key.endsWith('k014') && !e.key.endsWith('k015'))
+          .every((e) => e.value == 6),
+      isTrue,
+    );
   });
 }

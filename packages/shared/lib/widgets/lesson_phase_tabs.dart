@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../progress/lesson_lamps.dart';
+import '../progress/lesson_lamps.dart' as lesson_lamps;
 import 'lx_ui.dart';
 
 /// 课页顶部「学、练、闯」胶囊（五科共用）。
@@ -8,7 +9,7 @@ import 'lx_ui.dart';
 /// - 点当前这一项：不动。
 /// - 锁住：提示还差什么（[lampLockHint]），不跳转；[unlockAll] 为真（构建带
 ///   `LELEXUE_UNLOCK_ALL=true`）时一律不上锁。
-/// - 本课没有这一项（如没有闯关）：提示「这一课暂时没有X」。
+/// - 本课没有这一项（如没有闯关，学科声明 hasDare=false）：胶囊里整个不出现（不是灰色/锁住）。
 /// - 能点：若 [isMidPlay] 为真，先弹「要离开吗」确认，确认后才 [onSelect]。
 class LessonPhaseTabs extends StatelessWidget {
   const LessonPhaseTabs({
@@ -47,9 +48,7 @@ class LessonPhaseTabs extends StatelessWidget {
   final bool unlockAll;
 
   /// 构建时 `--dart-define=LELEXUE_UNLOCK_ALL=true`。
-  static const lessonUnlockAllBuild = bool.fromEnvironment(
-    'LELEXUE_UNLOCK_ALL',
-  );
+  static const lessonUnlockAllBuild = lesson_lamps.lessonUnlockAllBuild;
 
   /// 提示文案；null 表示可以去。
   static String? lockText(
@@ -126,6 +125,8 @@ class LessonPhaseTabs extends StatelessWidget {
     subject: subject,
     phase: current,
     lockedSlots: _locked,
+    hiddenSlots: states.hiddenSlots,
+    unlockAll: unlockAll,
     onSelect: (i) => _tap(context, i),
   );
 }

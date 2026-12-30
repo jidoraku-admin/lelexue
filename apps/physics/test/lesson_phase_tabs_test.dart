@@ -17,6 +17,7 @@ Future<void> _pump(WidgetTester t, {required bool unlockAll}) async {
   await t.pumpWidget(
     MaterialApp(
       home: buildSubjectEntry(
+        expandPractice: true,
         userId: UserId('tabs-physics-$unlockAll'),
         subject: SubjectCode.physics,
         onExit: () {},

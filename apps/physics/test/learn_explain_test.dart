@@ -57,12 +57,12 @@ void main() {
       expect(find.byKey(const Key('learn-explain')), findsOneWidget);
       expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);
       expect(find.text('是什么'), findsOneWidget);
-      // 版心（S-65-a）：1280 宽居中放大，内容宽超过原 840 限制；390 不启用。
+      // 版心（S-65-a）：1280 宽居中放大；讲解在舞台右半（与小图、演示并排同屏），不再占满整行；390 不启用。
       if (w > 800) {
         expect(find.byKey(const Key('lx-content-frame')), findsOneWidget);
         expect(
           t.getSize(find.byKey(const Key('learn-explain'))).width,
-          greaterThan(840),
+          greaterThan(300),
         );
       } else {
         expect(find.byKey(const Key('lx-content-frame')), findsNothing);

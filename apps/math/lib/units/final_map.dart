@@ -165,7 +165,15 @@ class FinalMapPage extends StatefulWidget {
     this.bannerText,
     this.scene,
     this.stageTitle,
+    this.doneText = '本册学完啦！休息一下，看看远处吧。',
+    this.stageLabels,
   });
+
+  /// 全部小关通过后的一句话（期末用「本册学完啦」，课内闯关换成本课口径）。
+  final String doneText;
+
+  /// 每一关的名字（与 [stages] 一一对应）；没有就只写「第 N 关」。
+  final List<String>? stageLabels;
   final String title;
 
   /// 横幅上的话；为空时按 [title] 写。
@@ -194,6 +202,7 @@ class FinalMapPage extends StatefulWidget {
 
 class _FinalMapPageState extends State<FinalMapPage> {
   final Set<String> _passed = {};
+  final Set<String> _failed = {};
   bool _eventSent = false;
 
   void _open(MapStage stage) {
@@ -201,8 +210,14 @@ class _FinalMapPageState extends State<FinalMapPage> {
       MaterialPageRoute<void>(
         builder: (ctx) => widget.stageBuilder(ctx, stage, (passed) {
           Navigator.of(ctx).pop();
-          if (!passed) return;
-          setState(() => _passed.add(stage.id));
+          if (!passed) {
+            setState(() => _failed.add(stage.id));
+            return;
+          }
+          setState(() {
+            _passed.add(stage.id);
+            _failed.remove(stage.id);
+          });
           if (!_eventSent && _passed.length == widget.stages.length) {
             _eventSent = true;
             widget.onVolumeDone?.call();
@@ -214,7 +229,8 @@ class _FinalMapPageState extends State<FinalMapPage> {
 
   String _stageName(int i) {
     final stage = widget.stages[i];
-    final what = widget.stageTitle?.call(stage);
+    final what = widget.stageTitle?.call(stage) ??
+        (widget.stageLabels == null ? null : widget.stageLabels![i]);
     final base = what == null ? '第 ${i + 1} 关' : '第 ${i + 1} 关 · $what';
     return _passed.contains(stage.id) ? '$base（已通过）' : base;
   }
@@ -386,9 +402,9 @@ class _FinalMapPageState extends State<FinalMapPage> {
                   ),
           ),
         if (all)
-          const LxCard(
-            key: Key('map-volume-done'),
-            child: Text('本册学完啦！休息一下，看看远处吧。'),
+          LxCard(
+            key: const Key('map-volume-done'),
+            child: Text(widget.doneText),
           ),
       ],
     );
