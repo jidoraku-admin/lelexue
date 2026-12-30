@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:lelexue_hub/feedback_admin_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -118,5 +122,70 @@ void main() {
     await t.tap(find.text('数学').last);
     await t.pumpAndSettle();
     expect(fake.lastFilter?.subject, 'math');
+  });
+
+  test('身份服务返回的小驼峰字段能解析（科目、位置、身份、依据齐全）', () {
+    final it = FeedbackItem.fromJson({
+      'id': 7,
+      'subject': 'english',
+      'unit': 'u1',
+      'targetId': 'story_player',
+      'positionSec': 12,
+      'submitterRole': 'teacher',
+      'kind': 'correction',
+      'wrongKind': 'wrong_answer',
+      'expected': '',
+      'expectedUnsure': true,
+      'textbookPage': 45,
+      'reasons': ['a'],
+      'evidenceComplete': true,
+      'category': 'content_error',
+      'status': 'new',
+    });
+    expect(it.submitterRole, 'teacher');
+    expect(it.position, 'u1 / story_player / 12 秒');
+    expect(it.evidenceComplete, isTrue);
+    expect(it.expected, '提交人不确定正确答案');
+    expect(it.textbookPage, '45');
+  });
+
+  testWidgets('运营入口：输入令牌后读 /admin/feedback（带运营令牌头）并显示列表', (tester) async {
+    final calls = <String>[];
+    String? tokenSeen;
+    final mock = MockClient((r) async {
+      calls.add('${r.method} ${r.url.path}');
+      tokenSeen = r.headers['X-Lelexue-Operator-Token'];
+      if (r.method == 'GET') {
+        return http.Response(
+            jsonEncode({
+              'items': [
+                {
+                  'id': 3,
+                  'subject': 'math',
+                  'submitterRole': 'student',
+                  'category': 'content_error',
+                  'evidenceComplete': true,
+                  'text': '原文3',
+                  'status': 'new'
+                }
+              ],
+              'page': 1,
+              'pageSize': 50,
+              'total': 1
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'});
+      }
+      return http.Response('{}', 200);
+    });
+    await tester.pumpWidget(MaterialApp(
+        home: FeedbackAdminEntryPage(baseUrl: 'https://x.test/api/identity', client: mock)));
+    expect(find.byKey(const Key('adminTokenField')), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('adminTokenField')), 'op-token');
+    await tester.tap(find.byKey(const Key('adminTokenGo')));
+    await tester.pumpAndSettle();
+    expect(calls.first, 'GET /api/identity/admin/feedback');
+    expect(tokenSeen, 'op-token');
+    expect(find.textContaining('原文3'), findsWidgets);
   });
 }

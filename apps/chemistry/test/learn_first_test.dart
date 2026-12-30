@@ -138,6 +138,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('learn-keypoint-1')), findsOneWidget);
     expect(find.byKey(const Key('learn-summary')), findsOneWidget);
+    // 答错、回看后答对：算答对，并注明是回看后答对，不再写「答对 0 / 1」。
+    expect(find.textContaining('小检查答对 1 / 1（其中 1 题是回看后答对）'), findsOneWidget);
     await tester.tap(find.byKey(const Key('learn-finish')));
     await tester.pumpAndSettle();
 

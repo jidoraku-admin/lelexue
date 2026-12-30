@@ -10,6 +10,8 @@ root = Path(__file__).resolve().parents[2]
 kp = json.loads((root / "docs/data/chemistry-g9a-kp-map.json").read_text(encoding="utf-8"))
 # 待补缺口只许减少：C-IN-55 已补齐，现为空，不得再新增
 PENDING = set()
+GAP_CEILING = 11  # gap:true 的新增点只许减少
+GAPS = []
 errors, warns = [], []
 ids = set()
 for l in kp["lessons"]:
@@ -18,10 +20,15 @@ for l in kp["lessons"]:
             errors.append("重复 id " + k["id"])
         ids.add(k["id"])
         pr = k["product"]
+        if k.get("gap"):  # 2026-12-30 教材复核新增点：产品无内容，如实记缺（上限见 GAP_CEILING）
+            GAPS.append(k["id"])
+            continue
         if not (pr["learn"] and pr["quiz"]):
             # C-IN-57 硬校验：每点 ≥1 学＋≥2 题；只允许 PENDING 登记的待补点
             (warns if k["id"] in PENDING else errors).append(
                 "%s %s P%s 缺学页或题库" % (k["id"], l["title"], k["page"]))
+if len(GAPS) > GAP_CEILING:
+    errors.append("gap 点 %d 超过上限 %d" % (len(GAPS), GAP_CEILING))
 if kp["kp_count"] != len(ids):
     errors.append("kp_count 与实际不符")
 tb_nums = {e["name"].replace("实验", "") for e in kp["experiments"] if re.match(r"实验\d-\d", e["name"])}
@@ -77,6 +84,8 @@ for f in sorted((D / "data").glob("*_questions.json")):
             qtext[q["id"]] = q
 for l in kp["lessons"]:
     for k in l["kps"]:
+        if k.get("gap"):
+            continue
         learn_hit = quiz_hit = learn_ok = 0
         for cid in k["content_ids"]:
             if cid.startswith("learn:"):

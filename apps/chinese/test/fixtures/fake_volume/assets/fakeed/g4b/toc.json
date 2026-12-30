@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "edition": "fakeed",
+ "editionName": "假版本",
+ "volume": "g4b",
+ "volumeName": "四年级下册（试验）",
+ "subjectName": "语文",
+ "units": [
+  {
+   "unit": 1,
+   "lessons": [
+    {
+     "no": 1,
+     "title": "试验课一",
+     "stories": []
+    },
+    {
+     "no": 2,
+     "title": "试验课二",
+     "stories": []
+    }
+   ],
+   "thumb": "thumb/unit1.svg"
+  }
+ ]
+}

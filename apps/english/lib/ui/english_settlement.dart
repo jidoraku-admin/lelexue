@@ -1,3 +1,4 @@
+import '../domain/item_result.dart';
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -19,10 +20,14 @@ class GameOutcome {
     required this.firstTryCorrect,
     required this.total,
     required this.learned,
+    this.items = const [],
   });
   final int firstTryCorrect;
   final int total;
   final List<SettlementLearnedItem> learned;
+
+  /// 每个词/句的首答结果（EN-T-802）；旧调用方不给就是空。
+  final List<ItemResult> items;
 }
 
 class EnglishSettlement extends StatelessWidget {
@@ -31,6 +36,7 @@ class EnglishSettlement extends StatelessWidget {
     required this.firstTryCorrect,
     required this.total,
     required this.learned,
+    this.items = const [],
     required this.onReplay,
     required this.onBack,
     this.replayLabel = '再来一组',
@@ -52,6 +58,9 @@ class EnglishSettlement extends StatelessWidget {
   final int firstTryCorrect;
   final int total;
   final List<SettlementLearnedItem> learned;
+
+  /// 每个词/句的首答结果，嵌入玩法交结果时一并交给外层。
+  final List<ItemResult> items;
   final VoidCallback onReplay;
   final VoidCallback onBack;
   final String replayLabel;
@@ -69,6 +78,7 @@ class EnglishSettlement extends StatelessWidget {
             firstTryCorrect: firstTryCorrect,
             total: total,
             learned: learned,
+            items: items,
           ),
         ),
         child: const Scaffold(body: Center(child: CircularProgressIndicator())),
