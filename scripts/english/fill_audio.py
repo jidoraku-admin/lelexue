@@ -61,6 +61,7 @@ def spoken():
     U = json.loads((ASSETS / "data/pep/unit_sentences.json").read_text(encoding="utf-8"))
     for v in U["units"].values():
         out.update(speakable(x) for x in v)
+    out = {speakable(t) for t in out}  # 句型模板按读法取（含 ___ 的只读前半）
     return sorted(t for t in out if _ok(t))
 
 
