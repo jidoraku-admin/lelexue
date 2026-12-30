@@ -33,16 +33,15 @@ def fingerprint(text: str) -> str:
 
 
 _unit_alt = "|".join(re.escape(u) for u in sorted(R.UNITS, key=len, reverse=True))
-_formula_alt = "|".join(re.escape(f) for f in sorted(R.FORMULAS, key=len, reverse=True))
 _word_alt = "|".join(re.escape(w) for w in sorted(R.WORDS, key=len, reverse=True))
 _sub = "".join(R.SUB)
 _sup = "".join(R.SUP)
+_cunit_alt = "|".join(re.escape(u) for u in sorted(R.UNITS, key=len, reverse=True) if "/" in u)
 TOKEN = re.compile(
     r"(?P<page>P\d+)"
     r"|(?P<word>%s)" % _word_alt
-    + r"|(?P<formula>%s)" % _formula_alt
     + r"|(?P<pow>10[%s]+)" % _sup
-    + r"|(?P<cunit>%s)" % "|".join(re.escape(u) for u in sorted(R.UNITS, key=len, reverse=True) if "/" in u)
+    + r"|(?P<cunit>%s)" % _cunit_alt
     + r"|(?P<frac>\d+/\d+)"
     + r"|(?P<pct>\d+(?:\.\d+)?%)"
     + r"|(?P<numunit>-?\d+(?:\.\d+)?\s*(?:%s)(?![A-Za-z]))" % _unit_alt
@@ -51,8 +50,13 @@ TOKEN = re.compile(
     + r"|(?P<latin>[A-Za-z]+)"
     + r"|(?P<sup>[%s]+)" % _sup
     + r"|(?P<sub>[%s]+)" % _sub
-    + r"|(?P<sym>[×÷+=<>≈≠≤≥π√%%°−\-()（）℃])"
+    + r"|(?P<sym>[×÷+=<>≈≠≤≥π√%%°−\-()（）℃/])"
 )
+OPS = "=/×÷+−-(（·"
+OPS_AFTER = "=/×÷+−-)）·"
+MEASURE_AFTER_TWO = "倍个只层次条张支本袋颗道种组份块段节"
+_FORMULA_PAREN = re.compile(r"^[0-9A-Za-zρ₀-₉\s×÷+−\-=/.]+$")
+_NOT_TWO_UNITS = {"℃", "°C", "°"}
 
 
 class Reader:
@@ -64,7 +68,62 @@ class Reader:
         e = self.used.setdefault(rule, [0, example])
         e[0] += 1
 
+    # ---- 先整句处理的规则（带上下文）----
+    def _pre(self, text: str) -> str:
+        def page_range(m):
+            self._hit("页码范围 P139-140 → 第一百三十九到一百四十页", m.group(0))
+            return "第%s到%s页" % (R.cn_int(int(m.group(1))), R.cn_int(int(m.group(2))))
+        text = re.sub(r"P(\d+)\s*[-–]\s*(\d+)", page_range, text)
+
+        def valence(m):
+            self._hit("化合价 为 +1 → 为正一价", m.group(0))
+            tail = "" if text[m.end():m.end() + 1] == "价" else "价"
+            return "%s%s%s%s" % (m.group(1), "正" if m.group(2) == "+" else "负", R.cn_int(int(m.group(3))), tail)
+        text = re.sub(r"(为|是)\s*([+−-])(\d+)(?!\d)", valence, text)
+
+        def paren(m):
+            inner, before = m.group(1), text[:m.start()]
+            sym = inner.strip()
+            if sym in R.UNITS and before.endswith(R.UNITS[sym]):
+                self._hit("单位后括号里的符号不重复读（赫兹（Hz））", m.group(0))
+                return ""
+            if sym in R.WORDS_FULL and before.endswith(R.WORDS_FULL[sym]):
+                self._hit("全称后括号里的缩写不重复读（空气质量指数（AQI））", m.group(0))
+                return ""
+            if _FORMULA_PAREN.match(inner) and re.search(r"[×÷+−\-=/]", inner):
+                self._hit("公式括号读「括号…括号」", m.group(0))
+                return " 括号 " + inner + " 括号 "
+            return m.group(0)
+        text = re.sub(r"[（(]([^（()）]*)[）)]", paren, text)
+
+        if "～" in text or "~" in text:
+            self._hit("范围 ～ → 到", "1～2")
+            text = text.replace("～", "到").replace("~", "到")
+        if "ρ" in text:
+            self._hit("密度符号 ρ → 肉", "ρ")
+            text = re.sub(r"ρ(?=[A-Za-z])", "肉 ", text).replace("ρ", "肉")
+        text = re.sub(r"(?<=[A-Za-z])-(?=[A-Za-z])", " ", text)  # m-V 图像：不读「减」
+        return text
+
+    def _is_formula_var(self, text, m):
+        """单个字母在公式里（等号、除号旁、下标前、量名后）→ 变量，不读单位。"""
+        a, b = m.start(), m.end()
+        i = a - 1
+        while i >= 0 and text[i] == " ":
+            i -= 1
+        j = b
+        while j < len(text) and text[j] == " ":
+            j += 1
+        prev = text[i] if i >= 0 else ""
+        nxt = text[j] if j < len(text) else ""
+        if prev in OPS or prev == "肉" or (prev.isascii() and prev.isalpha()) or nxt in OPS_AFTER or (b < len(text) and text[b] in _sub):
+            return True
+        before = text[max(0, a - 4):a].rstrip(" （(")
+        return before.endswith(R.QUANTITY_WORDS)
+
     def spoken(self, text: str) -> str:
+        text = self._pre(text)
+
         def rep(m):
             k = m.lastgroup
             t = m.group(0)
@@ -74,45 +133,44 @@ class Reader:
             if k == "word":
                 self._hit("固定读法（缩写）", t)
                 return R.WORDS[t]
-            if k == "formula":
-                self._hit("化学式整体读法", t)
-                return R.FORMULAS[t]
             if k == "pow":
                 self._hit("10 的 n 次方", t)
                 return "十的" + R.cn_int(int("".join(R.SUP[c] for c in t[2:]))) + "次方"
             if k == "cunit":
-                self._hit("单独单位：" + t, t)
+                self._hit("单独复合单位：" + t, t)
                 return R.UNITS[t]
             if k == "frac":
                 a, b = t.split("/")
                 self._hit("分数 1/4 → 四分之一", t)
                 return R.cn_int(int(b)) + "分之" + R.cn_int(int(a))
             if k == "pct":
-                self._hit("百分数 78% → 百分之七十八", t)
-                return "百分之" + R.cn_num(t[:-1])
+                n = t[:-1]
+                self._hit("百分数 78% → 百分之七十八；100% → 百分之百", t)
+                return "百分之百" if n == "100" else "百分之" + R.cn_num(n)
             if k == "numunit":
                 mm = re.match(r"(-?)(\d+(?:\.\d+)?)\s*(.*)$", t)
                 neg, n, u = mm.groups()
                 self._hit("数字加单位（单位读汉字）：" + u, t)
-                return ("负" if neg else "") + R.cn_num(n) + R.UNITS[u]
+                if neg and u in ("℃", "°C"):
+                    pre = "零下"
+                else:
+                    pre = "负" if neg else ""
+                num = "两" if n == "2" and u not in _NOT_TWO_UNITS else R.cn_num(n)
+                return pre + num + R.UNITS[u]
             if k == "num":
                 self._hit("数字读汉字", t)
+                nxt = text[m.end():].lstrip()[:1]
+                if t == "2" and nxt and nxt in MEASURE_AFTER_TWO:
+                    return "两"
                 return R.cn_num(t)
             if k == "chem":
-                return self._chem(t)
+                return self._chem(t, text, m)
             if k == "latin":
-                if t in R.UNITS:
-                    self._hit("单独单位：" + t, t)
-                    return R.UNITS[t]
-                if t in R.VARS:
-                    self._hit("变量字母", t)
-                    return R.VARS[t]
-                self.unresolved[t] += 1
-                return t
+                return self._latin(t, text, m)
             if k in ("sup", "sub"):
                 digits = "".join((R.SUP | R.SUB)[c] for c in t)
                 self._hit("上下标数字", t)
-                return R.cn_int(int(digits))
+                return " " + R.cn_int(int(digits)) if k == "sub" else R.cn_int(int(digits))
             if k == "sym":
                 if t == "-":
                     a, b = m.start(), m.end()
@@ -129,30 +187,42 @@ class Reader:
                 return R.SYMBOLS[t]
             return t
 
-        return TOKEN.sub(rep, text)
+        out = TOKEN.sub(rep, text)
+        # 数字与后面的汉字之间不留空格（避免被当成停顿）
+        unit_words = "|".join(sorted(set(R.UNITS.values()), key=len, reverse=True)) + "|" + "|".join(MEASURE_AFTER_TWO)
+        out = re.sub(r"(?<=[零一二三四五六七八九十百千万亿点两])[ \t]+(?=(?:%s))" % unit_words, "", out)
+        return re.sub(r"[ \t]{2,}", " ", out).strip()
 
-    def _chem(self, t):
+    def _latin(self, t, text, m):
+        if len(t) == 1 and self._is_formula_var(text, m):
+            self._hit("公式里的变量按字母读（不当单位）", t)
+            return t
         if t in R.UNITS:
             self._hit("单独单位：" + t, t)
             return R.UNITS[t]
-        parts = re.findall(r"([A-Z][a-z]?)([%s]*)" % _sub, t)
-        if all(el in R.ELEMENTS for el, _ in parts):
-            if len(parts) == 1 and not parts[0][1]:
-                self._hit("元素符号读元素名", t)
-                return R.ELEMENTS[parts[0][0]]
-            out = ""
-            for el, sb in parts:
-                out += R.ELEMENTS[el]
-                if sb:
-                    out += R.cn_int(int("".join(R.SUB[c] for c in sb)))
-            self._hit("化学式（没有整体读法，按元素名加下标，需核对）", t)
-            self.unresolved["化学式待核对：" + t] += 1
-            return out
-        if len(parts) == 1 and len(t) == 1 and t in R.VARS:
-            self._hit("变量字母", t)
-            return R.VARS[t]
+        if len(t) == 1:
+            self._hit("单个字母按字母读", t)
+            return t
         self.unresolved[t] += 1
         return t
+
+    def _chem(self, t, text, m):
+        if t in R.UNITS and not self._is_formula_var(text, m):
+            self._hit("单独单位：" + t, t)
+            return R.UNITS[t]
+        parts = re.findall(r"([A-Z][a-z]?)([%s]*)" % _sub, t)
+        if len(parts) == 1 and len(t) == 1:
+            return self._latin(t, text, m)
+        if not all(el in R.ELEMENTS for el, _ in parts):
+            self.unresolved[t] += 1
+            return t
+        out = []
+        for el, sb in parts:
+            out.append(" ".join(el.upper()))
+            if sb:
+                out.append(R.cn_int(int("".join(R.SUB[c] for c in sb))))
+        self._hit("化学式念字母和下标（Al₂O₃ → A L 二 O 三）", t)
+        return " ".join(out)
 
 
 def items_of(subject):
@@ -189,6 +259,17 @@ def items_of(subject):
             sc = l.get("script") or {}
             if sc.get("what"):
                 yield "explain", l["lessonId"], -1, "explain", "%s。%s。%s" % (sc["what"], sc.get("why", ""), sc.get("demo", ""))
+
+
+_UNIT_WORDS_RE = "|".join(sorted(set(R.UNITS.values()), key=len, reverse=True))
+# 运算符号后面直接跟单位词（中间没有数字）：公式里的变量被读成了单位，例如「v 等于 秒 除以 t」
+_VAR_AS_UNIT = re.compile(r"(?:等于|除以|乘|加|减|括号|大于|小于)\s*(?:%s)(?![一-鿿])" % _UNIT_WORDS_RE)
+_VAR_AS_UNIT_TAIL = re.compile(r"(?:%s)\s*(?:等于|除以|乘)\s*[A-Za-z肉]" % _UNIT_WORDS_RE)
+
+
+def variable_unit_violations(spoken: str):
+    """公式里的变量不能读成单位。返回出问题的片段（没有就是空列表）。"""
+    return [m.group(0) for m in _VAR_AS_UNIT.finditer(spoken)] + [m.group(0) for m in _VAR_AS_UNIT_TAIL.finditer(spoken)]
 
 
 def build(subject):
@@ -280,6 +361,11 @@ def main():
             if old != text:
                 print("[过期] %s：文字已改，清单没更新" % sub)
                 bad += 1
+            for it in doc["items"]:
+                bad_parts = variable_unit_violations(it["spoken"])
+                if bad_parts:
+                    print("[变量读成单位] %s %s：%s" % (sub, it["where"][0], "；".join(bad_parts)))
+                    bad += 1
             if rd.unresolved:
                 print("[缺念法] %s：%s" % (sub, "、".join(rd.unresolved)))
                 bad += 1

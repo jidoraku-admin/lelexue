@@ -14,7 +14,24 @@ CASES = {
     "量得 15 ℃": "量得 十五摄氏度",
     "速度 v = 340 m/s": "速度 v 等于 三百四十米每秒",
     "光速约 3×10⁸ m/s": "光速约 三乘十的八次方 米每秒",
-    "水 H₂O 的质量": "水 水 的质量",
+    "水 H₂O 的质量": "水 H 二 O 的质量",
+    "v = s / t": "v 等于 s 除以 t",
+    "ρ = m / V": "肉 等于 m 除以 V",
+    "m = ρV": "m 等于 肉 V",
+    "密度（ρ）= 质量 m / 体积 V": "密度，肉，等于 质量 m 除以 体积 V",
+    "单位是赫兹（Hz）": "单位是赫兹",
+    "20～20000 Hz": "二十到两万赫兹",
+    "走了 2 m，用了 2 s": "走了 两米，用了 两秒",
+    "2 倍": "两倍",
+    "-5 ℃": "零下五摄氏度",
+    "旋转 30°": "旋转 三十度",
+    "（m₁ − m₂）/ V": "括号 m 一 减 m 二 括号 除以 V",
+    "m-V 图像": "m V 图像",
+    "Al₂O₃ 中 Al 为 +3、O 为 −2": "A L 二 O 三 中 A L 为正三价、O 为负二价",
+    "NaCl": "N A C L",
+    "含量 × 100%": "含量 乘 百分之百",
+    "空气质量指数（AQI）": "空气质量指数",
+    "课本 P139-140": "课本 第一百三十九到一百四十页",
     "实验 1-1 看变化": "实验 一杠一 看变化",
     "9 - 3": "九 减 三",
     "见 P14": "见 第十四页",
@@ -30,5 +47,15 @@ for n, w in {12: "十二", 110: "一百一十", 2000: "两千", 20000: "两万",
     if R.cn_int(n) != w:
         bad += 1
         print("数字：%d → %s，期望 %s" % (n, R.cn_int(n), w))
+for src in ["v = s / t", "ρ = m / V", "m = ρV", "（m₁ − m₂）/ V", "已知 s = 6 m，t = 2 s，求 v = s / t"]:
+    got = E.Reader().spoken(src)
+    v = E.variable_unit_violations(got)
+    if v:
+        bad += 1
+        print("公式变量被读成单位：%r → %r（%s）" % (src, got, v))
+# 反例：检查本身要能抓到错误读法
+assert E.variable_unit_violations("v 等于 秒 除以 t"), "检查没抓到 s 被读成秒"
+assert E.variable_unit_violations("肉 等于 米 除以 伏"), "检查没抓到 m、V 被读成单位"
+assert not E.variable_unit_violations("v 等于 六米 除以 两秒")
 assert E.fingerprint("a") == E.fingerprint("a") and E.fingerprint("a") != E.fingerprint("b")
 sys.exit(1 if bad else 0)
