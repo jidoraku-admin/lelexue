@@ -442,7 +442,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
     final fs = s.text.length > 150 ? 16.0 : (s.text.length > 90 ? 18.0 : 20.0);
     final colW = (c.maxWidth - 24) * 11 / 20;
     final lines = (s.text.length / (colW / fs)).ceil().clamp(1, 12);
-    final reserve = 48 + 8 + lines * fs * 1.5 + 12;
+    final reserve = 48 + 8 + (lines + 1) * fs * 1.5 + 12;
     final sceneMaxH = (c.maxHeight - reserve).clamp(120.0, 420.0);
     final left = SingleChildScrollView(
       controller: _scroll,
