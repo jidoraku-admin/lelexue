@@ -18,6 +18,8 @@ import '../data/english_assets.dart';
 import '../domain/learn_content.dart';
 import '../domain/learn_script.dart';
 import '../domain/lesson_catalog.dart';
+import '../exam/english_exam.dart';
+import 'package:shared/exam.dart' show ExamScope;
 import '../domain/lesson_play.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
@@ -457,6 +459,39 @@ class _LessonListPageState extends State<LessonListPage> {
     if (changed == true) _reload();
   }
 
+  /// 单元测试：读英语考试数据，整场流程在共通；没学完只提示，不锁。
+  Future<void> _openUnitExam(_Loaded d, List<Lesson> lessons) async {
+    final unitId = englishExamUnitId(d.unit.code);
+    final messenger = ScaffoldMessenger.of(context);
+    if (unitId == null) return;
+    try {
+      final spec = await loadEnglishExamSpec();
+      final bank = await loadEnglishExamBank([unitId]);
+      if (!mounted) return;
+      if (bank.isEmpty || !spec.units.any((u) => u.unitId == unitId)) {
+        messenger.showSnackBar(const SnackBar(content: Text('这一单元的测试还在准备')));
+        return;
+      }
+      await openEnglishExam(
+        context,
+        scope: ExamScope.unit(unitId),
+        title: '${d.unit.code} 单元测试',
+        spec: spec,
+        bank: bank,
+        readiness: englishUnitReadiness(d.unit, d.progress, d.banks),
+        onStudyLesson: (lessonId) {
+          final ref = englishExamLessonRef(lessonId);
+          if (ref == null || !mounted) return;
+          final hit = lessons.where((l) => l.number == ref.lesson);
+          if (hit.isNotEmpty) _openLearn(d, hit.first);
+        },
+      );
+    } catch (_) {
+      messenger.showSnackBar(const SnackBar(content: Text('测试暂时打不开，请稍后再试')));
+    }
+    if (mounted) _reload();
+  }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<_Loaded>(
@@ -603,6 +638,16 @@ class _LessonListPageState extends State<LessonListPage> {
             ),
             const SizedBox(height: 8),
             for (var i = 0; i < lessons.length; i++) _lessonCard(d, lessons, i),
+            const SizedBox(height: 16),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: LxButton.secondary(
+                key: const ValueKey<String>('open-unit-exam'),
+                label: '单元测试',
+                expand: false,
+                onPressed: () => _openUnitExam(d, lessons),
+              ),
+            ),
           ],
         ),
       ),
