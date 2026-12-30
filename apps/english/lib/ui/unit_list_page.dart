@@ -273,24 +273,30 @@ class _UnitListPageState extends State<UnitListPage> {
         key: const ValueKey('diagnostic-card'),
         child: Padding(
           padding: const EdgeInsets.all(12),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Expanded(child: Text('先测一测，看从哪儿开始（不打分，不做也能从第一课开始）')),
-              const SizedBox(width: 8),
-              LxButton.secondary(
-                key: const ValueKey('diagnostic-start'),
-                label: '先测一测',
-                expand: false,
-                onPressed: _startDiagnostic,
-              ),
-              const SizedBox(width: 8),
-              TextButton(
-                key: const ValueKey('diagnostic-dismiss'),
-                onPressed: () async {
-                  setState(() => _diagnosticPending = false);
-                  await widget.launchStore.markDiagnosticDone();
-                },
-                child: const Text('不用了'),
+              const Text('先测一测，看从哪儿开始（不打分，不做也能从第一课开始）'),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  LxButton.secondary(
+                    key: const ValueKey('diagnostic-start'),
+                    label: '先测一测',
+                    expand: false,
+                    onPressed: _startDiagnostic,
+                  ),
+                  TextButton(
+                    key: const ValueKey('diagnostic-dismiss'),
+                    onPressed: () async {
+                      setState(() => _diagnosticPending = false);
+                      await widget.launchStore.markDiagnosticDone();
+                    },
+                    child: const Text('不用了'),
+                  ),
+                ],
               ),
             ],
           ),
