@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/widgets/widgets.dart'
     show
         LessonScaffold,
@@ -16,6 +17,7 @@ import 'core/catalog_gate.dart';
 import 'core/physics_assets.dart';
 import 'effects/first_clear_effect.dart';
 import 'data/ch01_questions.dart';
+import 'feedback_entry.dart';
 import 'first_slice_questions.dart';
 import 'hub_texts.dart';
 import 'lamp/lamp_coach.dart';
@@ -147,6 +149,12 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
       title: _pageTitle(),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      // 此前这一关没有「报告问题」入口。单元、课取当前学习位置，题号作页面标识。
+      report: physicsReportButton(
+        targetId: 'p1_ruler',
+        kind: FeedbackTargetKind.game,
+        sceneId: () => _finished ? 'p1:summary' : 'p1:q${_index + 1}',
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: _finished ? _buildSummary() : _buildQuestion(),

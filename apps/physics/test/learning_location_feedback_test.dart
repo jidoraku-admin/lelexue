@@ -36,7 +36,7 @@ Future<void> _openEntry(WidgetTester t, String key) async {
 void main() {
   setUp(LearningLocation.resetForTest);
 
-  for (final key in ['entry-ch01-gauge', 'entry-boss-1']) {
+  for (final key in ['entry-slice-p1', 'entry-ch01-gauge', 'entry-boss-1']) {
     testWidgets('点开 $key：反馈带单元（课入口还带课）', (t) async {
       final fake = FakeFeedbackClient();
       physicsFeedbackClient = fake;
