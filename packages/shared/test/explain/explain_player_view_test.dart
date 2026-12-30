@@ -137,6 +137,20 @@ void main() {
     expect((sz.width / sz.height - 16 / 9).abs(), lessThan(0.01));
   });
 
+  testWidgets('封面：同目录同名 jpg 出现在封面层；非 mp4 没有封面图', (t) async {
+    final b = _ViewFake();
+    await t.pumpWidget(
+        _wrap(ExplainPlayer(lesson: _lesson(), backendFactory: () => b)));
+    await t.pump();
+    final clip = _lesson().playableClip!;
+    expect(clip.coverPath, clip.videoPath.replaceAll(RegExp(r'\.mp4$'), '.jpg'));
+    expect(find.byKey(const Key('explainVideoCoverImage')), findsOneWidget);
+    // 点击后封面（含图）一起撤掉
+    await t.tap(find.byKey(const Key('explainVideoCover')));
+    await t.pump();
+    expect(find.byKey(const Key('explainVideoCoverImage')), findsNothing);
+  });
+
   testWidgets('没播放过：盖封面与「点这里开始看」，点后开始播放并撤掉封面', (t) async {
     final b = _ViewFake();
     await t.pumpWidget(
