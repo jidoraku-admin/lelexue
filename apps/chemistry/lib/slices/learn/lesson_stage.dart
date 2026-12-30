@@ -22,6 +22,12 @@ const Rect kApparatusArea = Rect.fromLTRB(0.40, 0.14, 0.98, 0.97);
 /// 宽屏时图的明暗（dim<1 表示图里有人物会被叠上的示意图盖住，调淡一些）。
 /// 图里台面横贯底部；装置的底座和水槽落在台面上沿，不悬空。图到位的课在这里加一行。
 const Map<String, ({String file, double tableTop, double dim})> kStageScene = {
+  'u03.l3': (file: 'chem_u03_l3.jpg', tableTop: 0.82, dim: 1),
+  'u04.l2': (file: 'chem_u04_l2.jpg', tableTop: 0.64, dim: 1),
+  'u06.x5': (file: 'chem_u06_x5.jpg', tableTop: 0.82, dim: 1),
+  'u06.l1': (file: 'chem_u06_l1.jpg', tableTop: 0.82, dim: 1),
+  'u07.l1': (file: 'chem_u07_l1.jpg', tableTop: 0.9, dim: 1),
+  'u03.x2': (file: 'chem_u03_x2.jpg', tableTop: 0.82, dim: 1),
   'u01.l1': (file: 'chem_u01_l1.jpg', tableTop: 0.82, dim: 1),
   'u01.l2': (file: 'chem_u01_l2.jpg', tableTop: 0.82, dim: 1),
   'u02.l1': (file: 'chem_u02_l1.jpg', tableTop: 0.82, dim: 1),
@@ -29,8 +35,8 @@ const Map<String, ({String file, double tableTop, double dim})> kStageScene = {
   'u02.x1': (file: 'chem_u02_x1.jpg', tableTop: 0.82, dim: 1),
   'u02.l3': (file: 'chem_u02_l3.jpg', tableTop: 0.82, dim: 1),
   'u02.a1': (file: 'chem_u02_a1.jpg', tableTop: 0.835, dim: 1),
-  'u03.l1': (file: 'chem_u03_l1.jpg', tableTop: 0.82, dim: 0.4),
-  'u03.l2': (file: 'chem_u03_l2.jpg', tableTop: 0.82, dim: 0.4),
+  'u03.l1': (file: 'chem_u03_l1.jpg', tableTop: 0.82, dim: 1),
+  'u03.l2': (file: 'chem_u03_l2.jpg', tableTop: 0.82, dim: 1),
   'u04.a2': (file: 'chem_u04_a2.jpg', tableTop: 0.86, dim: 1),
   'u04.l1': (file: 'chem_u04_l1.jpg', tableTop: 0.82, dim: 1),
   'u04.l3': (file: 'chem_u04_l3.jpg', tableTop: 0.82, dim: 1),
@@ -97,7 +103,7 @@ class ChemLessonStage extends StatelessWidget {
           // 装置底座落在台面上：painter 的地面线在区域高度的约 97% 处
           const top = 0.10;
           area = Rect.fromLTRB(
-            0.42,
+            kStageWideLeft[lessonId] ?? 0.42,
             top,
             0.98,
             top + (scene.tableTop - top) / 0.97,
@@ -231,7 +237,22 @@ Widget _withLegend(ApparatusKind kind, Widget painter) {
 const double kPhoneSceneCropLeft = 0.40;
 
 /// 人物站在右六成、又要叠示意图的课：手机版不放场景图。
-const Set<String> kStagePhoneNoScene = {'u03.l1', 'u03.l2'};
+/// 宽屏时人物站在中间偏右的课：示意图往右让开，不盖住人物。
+const Map<String, double> kStageWideLeft = {
+  'u03.l1': 0.68,
+  'u03.l2': 0.68,
+  'u03.l3': 0.70,
+  'u03.x2': 0.66,
+  'u07.l1': 0.66,
+};
+
+const Set<String> kStagePhoneNoScene = {
+  'u03.l1',
+  'u03.l2',
+  'u03.l3',
+  'u03.x2',
+  'u07.l1',
+};
 
 Widget? _sceneImage(
   BuildContext context,
