@@ -7,3 +7,5 @@ export 'exam/exam_history.dart';
 export 'exam/exam_models.dart';
 export 'exam/exam_scorer.dart';
 export 'exam/exam_spec_codec.dart';
+export 'exam/exam_controller.dart';
+export 'exam/exam_pages.dart';
