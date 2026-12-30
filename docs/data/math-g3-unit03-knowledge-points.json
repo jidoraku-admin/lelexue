@@ -93,6 +93,22 @@
         "game": "observe_choice",
         "level": 1,
         "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u03.k012",
+        "name": "估计后实际测量：先估再量，比一比",
+        "pages": "24",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u03.k013",
+        "name": "选合适的质量单位：克、千克、吨",
+        "pages": "35、97",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
       }
     ]
   }
