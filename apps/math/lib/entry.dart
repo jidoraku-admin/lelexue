@@ -883,6 +883,7 @@ class _MathEntryState extends State<MathEntry> {
           body: MathStepFlow(
             isLast: openNext == null,
             nextName: nextName,
+            dare: dare,
             onResult: onResult,
             onSettled:
                 kind == LessonStepKind.observe || kind == LessonStepKind.apply

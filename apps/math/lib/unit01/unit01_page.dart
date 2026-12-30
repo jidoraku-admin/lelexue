@@ -749,6 +749,7 @@ class _Unit01PageState extends State<Unit01Page> {
               ? () => Navigator.of(context).maybePop()
               : null,
           pinActions: !compact,
+          dare: flow?.dare ?? false,
         );
         final extras = <Widget>[
           if (flow?.onNext != null)
@@ -811,6 +812,7 @@ class _Unit01PageState extends State<Unit01Page> {
             : null,
         // 矮屏：内容、再玩一组、小结和应用挑战同在一个滚动区，不被固定按钮挤成一小条。
         pinActions: !compact,
+        dare: flow?.dare ?? false,
       );
       final extras = <Widget>[
         Text('本轮答对 $_roundCorrect / $_roundTotal 题', key: const Key('summary')),

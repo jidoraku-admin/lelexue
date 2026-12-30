@@ -16,7 +16,11 @@ class MathStepFlow extends InheritedWidget {
     this.onSettled,
     this.onResult,
     this.nextName,
+    this.dare = false,
   });
+
+  /// 闯关里的一关：1～2 题的小关结算星数按 [mathDareStars]（一次过 3 星、错过再做对 2 星，不出 0 星）。
+  final bool dare;
 
   final VoidCallback onNext;
   final bool isLast;
@@ -52,6 +56,7 @@ class MathStepFlow extends InheritedWidget {
       old.onNext != onNext ||
       old.isLast != isLast ||
       old.nextName != nextName ||
+      old.dare != dare ||
       old.onSettled != onSettled ||
       old.onResult != onResult;
 }
@@ -91,6 +96,7 @@ Widget mathSettlement({
         onNext: flow?.onNext,
         nextLabel: flow?.nextLabel ?? UxLabels.next,
         isLast: flow?.isLast ?? false,
+        dare: flow?.dare ?? false,
       );
     },
   );
@@ -106,6 +112,7 @@ Widget mathSettlementBody({
   VoidCallback? onReplay,
   VoidCallback? onBackToLesson,
   bool pinActions = true,
+  bool dare = false,
 }) {
   if (total <= 0) {
     return Center(
@@ -144,6 +151,11 @@ Widget mathSettlementBody({
   return SettlementPanel(
     firstTryCorrect: firstTryCorrect,
     total: total,
+    starsOverride: mathDareStarsOverride(
+      dare: dare,
+      firstTryCorrect: firstTryCorrect,
+      total: total,
+    ),
     rewardText: rewardText,
     learned: learned,
     onReplay: onReplay,
@@ -240,7 +252,10 @@ Widget _settlement({
   required VoidCallback? onNext,
   required String nextLabel,
   bool isLast = false,
+  bool dare = false,
 }) {
+  final shownCorrect = firstTryCorrect ?? tracker.totalCorrect;
+  final shownTotal = total ?? tracker.totalAttempts;
   return KeyedSubtree(
     key: Key('$prefix-rest'),
     child: KeyedSubtree(
@@ -249,8 +264,13 @@ Widget _settlement({
         children: [
           Expanded(
             child: SettlementPanel(
-              firstTryCorrect: firstTryCorrect ?? tracker.totalCorrect,
-              total: total ?? tracker.totalAttempts,
+              firstTryCorrect: shownCorrect,
+              total: shownTotal,
+              starsOverride: mathDareStarsOverride(
+                dare: dare,
+                firstTryCorrect: shownCorrect,
+                total: shownTotal,
+              ),
               learned: learned,
               onReplay: onReplay,
               // 最后一步的「完成，回到课」就是回课，不再另放一个「回到课」（MA-106，C5）。
@@ -314,3 +334,12 @@ int mathDareStars(int firstTryCorrect, int total) {
   if (total <= 2) return firstTryCorrect >= total ? 3 : 2;
   return settlementStars(firstTryCorrect, total);
 }
+
+/// 结算页要不要改星数：只有闯关里 1～2 题的小关才改（按 [mathDareStars]），其余返回 null 沿用全站口径。
+int? mathDareStarsOverride({
+  required bool dare,
+  required int firstTryCorrect,
+  required int total,
+}) => (dare && total >= 1 && total <= 2)
+    ? mathDareStars(firstTryCorrect, total)
+    : null;
