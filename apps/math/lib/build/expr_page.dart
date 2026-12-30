@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'math_settlement.dart';
+import 'math_verdict.dart';
 import 'expr_judge.dart';
 
 /// 括号选项：所有长度 ≥2 且不是整式的连续操作数范围。
@@ -294,13 +295,12 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
                     : null,
               ),
             ),
-            if (!_solved && _executed && item.hint != null)
-              Text('视视提示：${item.hint}', key: const Key('expr-hint')),
-            if (!_solved && _executed && widget.onBackToLearn != null)
-              LxButton.secondary(
-                key: const Key('expr-learn'),
-                label: '回去看讲解',
-                onPressed: widget.onBackToLearn,
+            if (!_solved && _executed)
+              MathWrongHelp(
+                hint: item.hint,
+                hintKey: const Key('expr-hint'),
+                onBackToLearn: widget.onBackToLearn,
+                backKey: const Key('expr-learn'),
               ),
           ],
         ],
