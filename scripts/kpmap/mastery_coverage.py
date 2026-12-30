@@ -50,7 +50,11 @@ def bank_counts(sub):
     for p in files:
         try: d = load(p)
         except Exception: continue
-        walk(d, exam if '/exam/' in p else prac)
+        if '/exam/' in p:
+            # 只有 *-items.json 才是考试题；exam-spec、kp-list、exam-rules 只是点清单/规则，不算有题
+            if p.endswith('items.json'): walk(d, exam)
+        else:
+            walk(d, prac)
 
     return prac, exam
 
