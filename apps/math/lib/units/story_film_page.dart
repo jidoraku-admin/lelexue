@@ -67,7 +67,10 @@ class _MathStoryFilmPageState extends State<MathStoryFilmPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.film.title)),
+      appBar: AppBar(
+        leading: const MathBackButton(),
+        title: Text(widget.film.title),
+      ),
       // MA-300：宽屏上限宽居中，播放/重看/跳过不再拉成 1870 宽的长条。
       body: MathContentWidth(
         child: SingleChildScrollView(

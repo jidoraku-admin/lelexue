@@ -1902,6 +1902,174 @@
    "knowledgePointsV1": [
     "english.g3.v1.u05.k009"
    ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch301",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Go! 的意思是："
+   },
+   "options": [
+    {
+     "text": "走！（可以通过）"
+    },
+    {
+     "text": "停！"
+    },
+    {
+     "text": "小心！"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Go! 是走、可以通过。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k008"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch302",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Be careful! 的意思是："
+   },
+   "options": [
+    {
+     "text": "小心！"
+    },
+    {
+     "text": "再用一次！"
+    },
+    {
+     "text": "快走！"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Be careful! 是小心。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k008"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch303",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Use again! 的意思是："
+   },
+   "options": [
+    {
+     "text": "再用一次！"
+    },
+    {
+     "text": "别用了！"
+    },
+    {
+     "text": "小心用！"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Use again! 是再用一次。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k008"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch304",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "绿灯亮了，可以说："
+   },
+   "options": [
+    {
+     "text": "Go!"
+    },
+    {
+     "text": "No!"
+    },
+    {
+     "text": "Use again!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "绿灯表示可以走：Go!"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k008"
+   ]
   }
  ]
 }

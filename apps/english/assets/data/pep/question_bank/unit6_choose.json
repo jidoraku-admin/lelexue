@@ -2492,6 +2492,90 @@
    "knowledgePointsV1": [
     "english.g3.v1.u06.k012"
    ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch301",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "I'm six years old. 的意思是："
+   },
+   "options": [
+    {
+     "text": "我六岁了。"
+    },
+    {
+     "text": "我六年级了。"
+    },
+    {
+     "text": "我有六个。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "years old 表示几岁。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k015"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch302",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "How old are you? 问的是："
+   },
+   "options": [
+    {
+     "text": "年龄"
+    },
+    {
+     "text": "名字"
+    },
+    {
+     "text": "颜色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "How old 问几岁。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k015"
+   ]
   }
  ]
 }

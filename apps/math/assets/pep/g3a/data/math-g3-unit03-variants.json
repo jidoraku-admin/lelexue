@@ -1,0 +1,458 @@
+{
+  "_meta": {
+    "format": "question-model v1（同 math-g3-unit03-items.json；备用题池，MA-205）",
+    "note": "备用题（variant:true）：不进首轮主序列、不占首轮题量；只在答错后补做同一知识点的另一道题时使用。原创题目，不复制教材原文（0003）；status=draft。"
+  },
+  "items": [
+    {
+      "id": "math.g3.v1.u03.v001",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "4 分米是多少厘米？"
+      },
+      "options": [
+        {
+          "text": "4 厘米"
+        },
+        {
+          "text": "40 厘米"
+        },
+        {
+          "text": "400 厘米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：1 分米是 10 厘米。"
+      },
+      "explanation": {
+        "text": "1 分米 = 10 厘米，4 个 10 厘米是 40 厘米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.v002",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "70 厘米是几分米？"
+      },
+      "options": [
+        {
+          "text": "70 分米"
+        },
+        {
+          "text": "700 分米"
+        },
+        {
+          "text": "7 分米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：每 10 厘米是 1 分米。"
+      },
+      "explanation": {
+        "text": "70 厘米里有 7 个 10 厘米，所以是 7 分米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.v003",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "6 千米是多少米？"
+      },
+      "options": [
+        {
+          "text": "6000 米"
+        },
+        {
+          "text": "600 米"
+        },
+        {
+          "text": "60 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：1 千米是 1000 米。"
+      },
+      "explanation": {
+        "text": "1 千米 = 1000 米，6 个 1000 米是 6000 米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.v004",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "3000 米是几千米？"
+      },
+      "options": [
+        {
+          "text": "30 千米"
+        },
+        {
+          "text": "3 千米"
+        },
+        {
+          "text": "300 千米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：每 1000 米是 1 千米。"
+      },
+      "explanation": {
+        "text": "3000 米里有 3 个 1000 米，所以是 3 千米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.v005",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "曹冲称象时，往船上放的石头越多，船会怎样？"
+      },
+      "options": [
+        {
+          "text": "浮得越高"
+        },
+        {
+          "text": "一点不变"
+        },
+        {
+          "text": "沉得越深"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：重的东西把船压得更低。"
+      },
+      "explanation": {
+        "text": "石头越多越重，船就沉得越深。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.v006",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "石头分两批称，第一批 40 千克，第二批 35 千克，船沉到了和大象同样的位置。大象重多少千克？"
+      },
+      "options": [
+        {
+          "text": "75 千克"
+        },
+        {
+          "text": "5 千克"
+        },
+        {
+          "text": "1400 千克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：两批石头合起来的重量，就是大象的重量。"
+      },
+      "explanation": {
+        "text": "船沉到同一位置，说明石头的总质量等于大象的质量：40 + 35 = 75（千克）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.v007",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k012"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "要知道数学书有多宽，下面哪种做法对？"
+      },
+      "options": [
+        {
+          "text": "先估一估，再用尺子量一量，比一比"
+        },
+        {
+          "text": "只用尺子量，不估"
+        },
+        {
+          "text": "只估一估，不量"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先估，再量，最后比一比。"
+      },
+      "explanation": {
+        "text": "先估再量，能看出自己估得准不准。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.v008",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k012"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小华估计铅笔长 18 厘米，量得 17 厘米。他估得怎么样？"
+      },
+      "options": [
+        {
+          "text": "很接近"
+        },
+        {
+          "text": "差得很远"
+        },
+        {
+          "text": "不能比"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：估的和量的差多少？"
+      },
+      "explanation": {
+        "text": "18 和 17 只差 1 厘米，估得很接近。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.v009",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "称一头大象的质量，用什么单位合适？"
+      },
+      "options": [
+        {
+          "text": "克"
+        },
+        {
+          "text": "千克"
+        },
+        {
+          "text": "吨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：大象很重很重。"
+      },
+      "explanation": {
+        "text": "大象很重，用吨作单位合适。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.v010",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一个鸡蛋的质量大约是 50 ______。"
+      },
+      "options": [
+        {
+          "text": "克"
+        },
+        {
+          "text": "千克"
+        },
+        {
+          "text": "吨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：鸡蛋很轻。"
+      },
+      "explanation": {
+        "text": "鸡蛋很轻，大约 50 克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}

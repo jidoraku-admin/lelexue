@@ -85,6 +85,14 @@
         "game": "observe_choice",
         "level": 1,
         "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u06.k011",
+        "name": "分数表示长度和时间：分米、米尺、小时的几分之几",
+        "pages": "76、79、89",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
       }
     ]
   }

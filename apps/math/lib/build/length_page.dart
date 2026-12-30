@@ -400,7 +400,17 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
       key: Key('length-object-${o.name}'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(o.name),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // MA-300：物品图标用 Material 图标（emoji 不在打包字体里，断网会变方框）。
+            if (lengthObjectIcon(o.icon) != null) ...[
+              Icon(lengthObjectIcon(o.icon), size: 20, color: LxColors.text),
+              const SizedBox(width: 4),
+            ],
+            Text(o.name),
+          ],
+        ),
         const SizedBox(height: 4),
         Container(
           width: w < 6 ? 6 : w,
@@ -673,3 +683,12 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
     );
   }
 }
+
+/// 数据里的物品图标键 → Material 图标；没写或不认识就不画图标。
+IconData? lengthObjectIcon(String key) => switch (key) {
+  'clip' => Icons.attach_file,
+  'pencil' => Icons.edit,
+  'eraser' => Icons.cleaning_services,
+  'box' => Icons.inventory_2_outlined,
+  _ => null,
+};

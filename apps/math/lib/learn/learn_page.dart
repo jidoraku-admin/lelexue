@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import '../unit01/unit01_loader.dart' show loadMathAsset;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/audio/audio_failure.dart';
 import 'package:shared/explain/explain_all.dart';
 
 import '../catalog/math_catalog.dart';
@@ -118,6 +119,7 @@ class _LearnPageState extends State<LearnPage> {
 
   void _readAloud() {
     if (!_speaker.supported) {
+      AudioFailureReporter.report('朗读本屏', '本机没有朗读能力');
       setState(() => _speakerHint = true);
       return;
     }
@@ -457,6 +459,10 @@ class _LearnPageState extends State<LearnPage> {
 
   // 可操作演示：学生点「动一动」改变画面状态；按 demoKind 接入具体组件由 MA-46-e 完成。
   Widget _demo() {
+    // 「steps」演示自带逐步文字，不套本课的固定画面（7-5 同课既有连线画面又有文字演示，MA-222）。
+    final lessonFrames = _s.demoKind == 'steps'
+        ? null
+        : demoFramesFor(widget.lesson.lessonId);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -466,7 +472,7 @@ class _LearnPageState extends State<LearnPage> {
           style: const TextStyle(fontSize: 18),
         ),
         const SizedBox(height: 8),
-        if (demoFramesFor(widget.lesson.lessonId) case final frames?) ...[
+        if (lessonFrames case final frames?) ...[
           LxButton.secondary(
             key: const Key('learn-demo-act'),
             label: '动一动',

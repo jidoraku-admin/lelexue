@@ -3,6 +3,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'back_helper.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/build/math_settlement.dart';
 import 'package:lelexue_math/unit01/items_loader.dart';
@@ -217,7 +218,7 @@ void main() {
     await t.tap(find.byKey(const Key('math-lesson-1-1')));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('lesson-next')), findsNothing);
-    await t.pageBack();
+    await goBack(t);
     await t.pumpAndSettle();
 
     await t.pumpWidget(const SizedBox());

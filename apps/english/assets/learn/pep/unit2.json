@@ -12,6 +12,7 @@
         {"type": "vocab", "text": "先认长辈：爸爸 father，也叫 dad；妈妈 mother，也叫 mum。", "words": ["father", "dad", "mother", "mum"]},
         {"type": "vocab", "text": "再认爷爷奶奶（外公外婆也一样）：grandfather 叫 grandpa，grandmother 叫 grandma。还有 sister，就是姐姐或妹妹。", "words": ["grandfather", "grandmother", "sister"]},
         {"type": "pattern", "text": "介绍家人用 This is my ___. 把家人的词放进空里，比如 This is my mum. 再向新朋友问好说 Nice to meet you. 指着自己说“我”用 me，比如 me and my family（我和我的家人）。", "words": ["mum", "dad", "me"]},
+        {"type": "pattern", "text": "课本开头的几个小活动：开篇页看图想一想，跟着 chant 和家人歌说一说；边听、边唱、边玩的小游戏，把 How are you? 用起来。是热身和游戏，不考。"},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "指着奶奶向朋友介绍，应该说？", "options": ["This is my grandma.", "This is my uncle.", "Is this your brother?"], "answer": 0, "replayScreen": 2}}
       ],
       "keyPoints": ["dad 是爸爸，mum 是妈妈。", "grandpa 是爷爷，grandma 是奶奶。", "介绍家人说 This is my ___.", "第一次见面说 Nice to meet you."]
@@ -25,6 +26,7 @@
         {"type": "pattern", "text": "说自己有什么亲人，用 I have ___.，比如 I have a brother. I have an uncle.，整句直接记。", "words": ["brother", "uncle"]},
         {"type": "pattern", "text": "想确认是谁，就问 Is this your ___?（人离得远就用 Is that your ___?）答对说 Yes, it is. 答错说 No, it's my ___. 换词多问几遍。", "words": ["brother", "cousin"]},
         {"type": "pattern", "text": "读一读（Start to read）：big family 是大家庭，small family 是小家庭，small 是“小的”。不管家大家小，一家人互相关爱：They love each other.（他们彼此相爱。）", "words": ["big", "family"]},
+        {"type": "pattern", "text": "这一课的小活动：同桌问一问、答一答；跟着 chant 说 I have an uncle；再读一读，勾出家人、画出你的家人。用到的词都学过，边玩边说，不考。"},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "别人问 Is this your brother? 他其实是你的表哥，应该答？", "options": ["No, it's my cousin.", "Yes, it is.", "Nice to meet you."], "answer": 0, "replayScreen": 4}}
       ],
       "keyPoints": ["uncle 叔叔，aunt 阿姨，cousin 表亲。", "I have a brother. 我有一个哥哥或弟弟。", "确认家人用 Is this your ___?", "不是就说 No, it's my ___.", "是就说 Yes, it is."]

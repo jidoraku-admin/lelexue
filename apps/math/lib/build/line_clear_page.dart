@@ -168,7 +168,7 @@ class _LineClearPageState extends State<LineClearPage> {
       widget.item.preAt(i) > 0 ? <int>[widget.item.preAt(i)] : <int>[],
   ];
 
-  static const _stuckMsg = '这样摆，剩下的块凑不满剩下的行了。点「撤一步」或「重摆这关」再试，不扣星。';
+  static const _stuckMsg = '剩下的块凑不满行了。点「撤一步」或「重摆这关」再试，不扣星。';
 
   // 每放一块前存一份快照，「撤一步」回到上一份；撤销和重摆都不扣星、不算答错。
   final List<_Snap> _history = [];
@@ -326,31 +326,43 @@ class _LineClearPageState extends State<LineClearPage> {
                       margin: const EdgeInsets.all(1),
                       color: const Color(0xFF81C784),
                     ),
-                  const Text('✦✧'),
+                  const Icon(
+                    Icons.auto_awesome,
+                    size: 20,
+                    color: Color(0xFF2E7D32),
+                  ),
                 ],
               ),
             ),
           ),
         for (var r = 0; r < _board.rows.length; r++)
-          GestureDetector(
-            key: Key('lc-row-$r'),
-            behavior: HitTestBehavior.opaque,
+          Semantics(
+            button: true,
+            container: true,
+            excludeSemantics: true,
+            label:
+                '第 ${r + 1} 行，已放 ${_board.rows[r].used} 格，一共 ${_board.rows[r].capacity} 格，点一下把选中的块放进这一行',
             onTap: () => _tapRow(r),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (var i = 0; i < _board.rows[r].capacity; i++)
-                    Container(
-                      width: 28,
-                      height: 28,
-                      margin: const EdgeInsets.all(1),
-                      color: i < _board.rows[r].used
-                          ? const Color(0xFF81C784)
-                          : const Color(0xFFE3F2FD),
-                    ),
-                ],
+            child: GestureDetector(
+              key: Key('lc-row-$r'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _tapRow(r),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < _board.rows[r].capacity; i++)
+                      Container(
+                        width: 28,
+                        height: 28,
+                        margin: const EdgeInsets.all(1),
+                        color: i < _board.rows[r].used
+                            ? const Color(0xFF81C784)
+                            : const Color(0xFFE3F2FD),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
