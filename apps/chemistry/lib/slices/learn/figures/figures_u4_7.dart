@@ -2,6 +2,7 @@
 // 键：'课id#屏号'，屏号从 1 数；每张图一个文件，放在 u04 … u07 下。
 import 'figure_kit.dart';
 import 'u06/fig_u06_a3_s2.dart';
+import 'u06/fig_u06_a3_s3.dart';
 import 'u06/fig_u06_l2_s2.dart';
 import 'u06/fig_u06_l2_s5.dart';
 import 'u06/fig_u06_l3_s3.dart';
@@ -53,4 +54,5 @@ final Map<String, ScreenFigureBuilder> kFiguresU4to7 = {
   'u06.l2#2': figU06L2S2,
   'u06.l2#5': figU06L2S5,
   'u07.a4#3': figU07A4S3,
+  'u06.a3#3': figU06A3S3,
 };

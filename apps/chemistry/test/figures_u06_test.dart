@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/figures_u4_7.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/u06/co2_demos.dart';
+import 'package:lelexue_chemistry/slices/learn/figures/u06/co2_test_figure.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/u06/gas_prep_model.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,6 +10,13 @@ void main() {
     expect(candlesLit(0), (low: true, high: true));
     expect(candlesLit(.5), (low: false, high: true));
     expect(candlesLit(.9), (low: false, high: false));
+  });
+
+  test('二氧化碳检验：石灰水变白、石蕊变红', () {
+    expect(reagentColor(Co2Reagent.limewater, 1), const Color(0xFFF3F3EE));
+    expect(reagentColor(Co2Reagent.litmus, 1), const Color(0xFFE53935));
+    expect(reagentResult(Co2Reagent.limewater, 1), contains('浑浊'));
+    expect(reagentResult(Co2Reagent.litmus, 1), contains('变红'));
   });
 
   test('收集方法：按密度与溶解性判断', () {

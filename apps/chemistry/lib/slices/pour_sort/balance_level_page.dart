@@ -90,6 +90,13 @@ class _BalanceLevelPageState extends State<BalanceLevelPage> {
       answeredAt: DateTime.now().toUtc(),
       questionId: it.id,
     );
+    widget.scoring.recordAppliedToo(
+      knowledgePointId: widget.level.knowledgePointId,
+      level: widget.level.level,
+      correct: ok,
+      answeredAt: DateTime.now().toUtc(),
+      questionId: it.id,
+    );
     setState(() {
       _idx++;
       _showHint = false;
