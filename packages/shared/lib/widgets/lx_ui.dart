@@ -393,9 +393,21 @@ class _LxButtonState extends State<LxButton> {
       _LxButtonKind.secondary => LxColors.outline,
     };
     final depth = _down ? LxTheme.pressedDepth : LxTheme.edgeDepth;
+    final label = Text(
+      widget.label,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontSize: secondary ? 18 : 20,
+        fontWeight: FontWeight.w800,
+        color: secondary ? LxColors.text : Colors.white,
+      ),
+    );
     final face = Container(
       height: LxTheme.buttonHeight - LxTheme.edgeDepth,
-      alignment: Alignment.center,
+      // 不撑满时按文字实际宽度收缩（不用 IntrinsicWidth：宽屏下字体回退
+      // 还没算准宽度，会把「🔊 听单词」截成「🔊 听…」）。
+      alignment: widget.expand ? Alignment.center : null,
       padding: const EdgeInsets.symmetric(horizontal: 24),
       decoration: BoxDecoration(
         color: secondary ? Colors.white : null,
@@ -405,16 +417,7 @@ class _LxButtonState extends State<LxButton> {
             ? Border.all(color: LxColors.outline, width: 2)
             : null,
       ),
-      child: Text(
-        widget.label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          fontSize: secondary ? 18 : 20,
-          fontWeight: FontWeight.w800,
-          color: secondary ? LxColors.text : Colors.white,
-        ),
-      ),
+      child: widget.expand ? label : Center(widthFactor: 1, child: label),
     );
     final body = AnimatedContainer(
       duration: reduce ? Duration.zero : LxTheme.pressDuration,
@@ -444,7 +447,12 @@ class _LxButtonState extends State<LxButton> {
             height: LxTheme.buttonHeight,
             child: Align(
               alignment: Alignment.bottomCenter,
-              child: widget.expand ? body : IntrinsicWidth(child: body),
+              child: widget.expand
+                  ? body
+                  : Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [Flexible(child: body)],
+                    ),
             ),
           ),
         ),

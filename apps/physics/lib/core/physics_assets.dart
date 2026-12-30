@@ -26,6 +26,9 @@ class PhysicsAssetBundle extends AssetBundle {
   /// 在 hub 中资源只在包路径下：首次包路径成功后记住，之后包路径优先，避免每个文件先 404 一次（S-76-e）。
   static bool _packagedFirst = false;
 
+  /// hub 启动时调用：资源一定在包路径下，直接包路径优先，省掉第一次读 `assets/editions.json` 的 404 探测。
+  static void preferPackaged() => _packagedFirst = true;
+
   /// 测试用：恢复默认顺序。
   static void resetOrder() => _packagedFirst = false;
 

@@ -164,7 +164,7 @@ void main() {
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(find.byType(Mascot), findsOneWidget);
     expect(find.byType(LxStars), findsOneWidget);
-    expect(find.text('下一步'), findsOneWidget);
+    expect(find.text('完成，回到课'), findsOneWidget);
     expect(
       find.textContaining('一次答对 ${q.items.take(q.groupSize).length} /'),
       findsOneWidget,
