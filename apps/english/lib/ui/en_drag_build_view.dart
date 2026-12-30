@@ -100,6 +100,7 @@ class _EnBuildViewState extends State<EnBuildView> {
         for (final id in _e.placements.values.toSet())
           if (_e.hintFor(id) != null) _e.hintFor(id)!,
     ];
+    final short = MediaQuery.sizeOf(context).height < 700;
     final placed = _e.placements.values.toSet();
     final trayIds = [
       for (final id in _e.tray)
@@ -110,10 +111,11 @@ class _EnBuildViewState extends State<EnBuildView> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _board(),
-        const SizedBox(height: 16),
+        SizedBox(height: short ? 8 : 16),
         // 托盘区最少留两行高，拖走块时托盘变矮也不让槽区和按钮跳（EN-T-410）。
+        // 矮屏（<700 高，如手机 360×640）少留一些，检查钮才不被挤出首屏。
         ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 112),
+          constraints: BoxConstraints(minHeight: short ? 76 : 112),
           child: Align(
             alignment: Alignment.topCenter,
             child: Wrap(
@@ -136,7 +138,7 @@ class _EnBuildViewState extends State<EnBuildView> {
           ),
         for (final h in hints) Text('提示：$h', style: enTileStyle(fontSize: 14)),
         // 与槽区、托盘留出固定间距，5 个字母换行后检查钮也不贴近第二行槽。
-        const SizedBox(height: 20),
+        SizedBox(height: short ? 10 : 20),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -178,14 +180,18 @@ class _EnBuildViewState extends State<EnBuildView> {
     return Column(
       children: [
         for (final r in keys)
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              for (final s
-                  in (rows[r]!
-                    ..sort((a, b) => (a.col ?? 0).compareTo(b.col ?? 0))))
-                Padding(padding: const EdgeInsets.all(3), child: _slot(s)),
-            ],
+          // 一行槽放不下时整行等比缩小（手机 360 宽 5 个槽，最右一格不能被裁）。
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (final s
+                    in (rows[r]!
+                      ..sort((a, b) => (a.col ?? 0).compareTo(b.col ?? 0))))
+                  Padding(padding: const EdgeInsets.all(3), child: _slot(s)),
+              ],
+            ),
           ),
       ],
     );
@@ -254,7 +260,10 @@ class _EnBuildViewState extends State<EnBuildView> {
               child: Text(
                 slot.label!,
                 maxLines: 1,
-                style: enTileStyle(fontSize: 13, color: const Color(0xFF757575)),
+                style: enTileStyle(
+                  fontSize: 13,
+                  color: const Color(0xFF757575),
+                ),
               ),
             ),
         ],
