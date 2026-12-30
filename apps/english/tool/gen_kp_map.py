@@ -304,6 +304,16 @@ for _id, _g in (("en.g3a.u03.a.listen-do", "listen_do"), ("en.g3a.u06.b.chant-bo
     MODS[_id].update({"requirement": "activity", "activityGame": _g,
                       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 %s（EN-T-511），内容自编" % _g})
 
+# 了解类 C（开篇页、活动页）：学页上有一屏「课本小活动」说明（不考）；study 指到该课
+ACT_STUDY = {
+    "en.g3a.u01.a.open": "u1-a", "en.g3a.u01.a.role-play": "u1-a", "en.g3a.u01.b.activities": "u1-b",
+    "en.g3a.u02.a.open": "u2-a", "en.g3a.u02.a.sing-play": "u2-a", "en.g3a.u02.b.activities": "u2-b",
+    "en.g3a.u03.a.open": "u3-a", "en.g3a.u03.a.survey": "u3-a", "en.g3a.u03.b.activities": "u3-b",
+    "en.g3a.u04.a.open": "u4-a", "en.g3a.u04.a.activities": "u4-a", "en.g3a.u04.b.activities": "u4-b",
+    "en.g3a.u05.a.open": "u5-a", "en.g3a.u05.a.activities": "u5-a", "en.g3a.u05.b.activities": "u5-b",
+    "en.g3a.u06.a.open": "u6-a", "en.g3a.u06.b.activities": "u6-b",
+}
+
 # 挂注：复习/活动/变体句挂到原点，不单独建点（用于单元复习与单元测试）。
 LET = "Listen and circle the first sound、Write and say、chant（附录 2）"
 ATTACH = {
@@ -458,6 +468,23 @@ def main():
                     if q:
                         prac[t] = q[:3]
                 ex = extras(u, kind, terms) if kind in ("phonics", "reading") else None
+                if kind == "phonics":
+                    # 大小写字母：学在字母页，练习在页内 names（首次作答记 v1，见 recordPageItem）
+                    pg = [x for x in json.load(open(os.path.join(ASSETS, "learn/pep/letters.json")))["pages"]
+                          if x["unit"] == "Unit %d" % u][0]
+                    have = {l["upper"] + l["lower"] for l in pg["letters"]}
+                    for t in terms:
+                        if t in have:
+                            study[t] = [pg["pageId"]]
+                    names = [q for q in pg.get("practice", []) if q["kind"] == "names"]
+                    prac[terms[0]] = ["page:%s:names%d" % (pg["pageId"], i) for i in range(len(names))]
+                    ex = (ex[0], len(names) + ex[1]) if ex else ex
+                if kind == "reading" and ex:
+                    ps = [x for x in json.load(open(os.path.join(ASSETS, "learn/pep/reading_time.json")))["passages"]
+                          if x["unit"] == "Unit %d" % u]
+                    if ps:
+                        study[terms[0]] = [ps[0]["passageId"]]
+                        prac[terms[0]] = ["page:%s:q%d" % (ps[0]["passageId"], i) for i in range(len(ps[0]["questions"]))]
                 if kind in ("phonics-sound", "phonics-read"):
                     # 字母页（letters.json）：例词/小词在页上，练习在页内 practice（EN-T-830/832）
                     pg = [x for x in json.load(open(os.path.join(ASSETS, "learn/pep/letters.json")))["pages"]
@@ -471,8 +498,8 @@ def main():
                     for t in terms:
                         if t in on_page:
                             study[t] = [pg["pageId"]]
-                    for q in qs[:3]:
-                        prac.setdefault(terms[0], []).append("letters:%s" % pg["pageId"])
+                    for i, q in enumerate(qs):  # 页内每题首答都记 v1，全部计入
+                        prac.setdefault(terms[0], []).append("page:%s:%s%d" % (pg["pageId"], want, i))
                     ex = (all(t in on_page for t in terms), len(qs) if len(qs) >= need else 0)
                 if ex:
                     ok = ex[0] and ex[1] >= 2
@@ -488,6 +515,8 @@ def main():
                     "status": "covered" if ok else "gap",
                 }
                 pt.update(ex_fields)
+                if full_id in ACT_STUDY:
+                    pt["study"] = {terms[0]: [ACT_STUDY[full_id]]}
                 pt.update(MODS.get(full_id, {}))
                 if full_id in ATTACH:
                     pt["attached"] = ATTACH[full_id]
