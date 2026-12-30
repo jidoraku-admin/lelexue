@@ -3,6 +3,7 @@
 // 独立运行的 main.dart 保留，不受影响；hub 注册表由共通负责登记。
 import 'exam/math_exam_data.dart';
 import 'exam/math_exam_flow.dart';
+import 'exam/math_exam_gate.dart';
 import 'exam/math_exam_launch.dart';
 import 'feedback/math_feedback.dart';
 
@@ -12,7 +13,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' hide XpBar;
 import 'package:shared/core/core.dart';
-import 'package:shared/exam.dart' show ExamQuestion, ExamSpec;
+import 'package:shared/exam.dart' show ExamKind, ExamQuestion, ExamScope, ExamSpec;
 import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_pull.dart' show ProgressPullClient;
@@ -497,6 +498,56 @@ class _MathEntryState extends State<MathEntry> {
           onStudyLesson: (lessonId) {
             Navigator.of(ctx).pop();
             launch.openLesson(lessonId);
+          },
+          onExit: () => Navigator.of(ctx).pop(),
+        ),
+      ),
+    );
+  }
+
+  // 期中、期末：范围按 spec（期中 midtermUnitIds，期末全册）；就绪＝范围内各课 2★。
+  Future<void> _openMidFinal(ExamKind kind) async {
+    final nav = Navigator.of(context);
+    final storage = widget.storage;
+    if (storage == null) return;
+    final read = widget.loadAsset ?? loadMathAsset;
+    final spec = await loadMathExamSpec(read);
+    final scope = kind == ExamKind.midterm ? const ExamScope.midterm() : const ExamScope.final_();
+    final unitNos = [
+      for (final u in spec.unitsIn(scope)) int.parse(u.unitId.substring(1)),
+    ];
+    final bank = await loadMathExamBank(unitNos, read, (n) => unitSpecFor(n)?.dataFile);
+    final awarded = _ledger.awardedKeys;
+    final catalogs = {
+      for (final n in unitNos) n: await LessonCatalog.load(n, _readLessonSource),
+    };
+    final readiness = mathScopeExamReadiness(
+      unitNos,
+      (n) => (l) => lessonStars(l, awarded, kpsWithItems: catalogs[n]!.kpsWithItems),
+      unlockAll: widget.unlockAllLessons,
+      hasItemsOfUnit: (n) => (l) => catalogs[n]!.stepsOf(l).isNotEmpty,
+    );
+    if (!mounted) return;
+    nav.push(
+      MaterialPageRoute(
+        builder: (ctx) => MathExamFlow(
+          scope: scope,
+          title: kind == ExamKind.midterm ? '期中考试' : '期末考试',
+          spec: spec,
+          bank: bank,
+          userId: widget.userId,
+          storage: storage,
+          readiness: readiness,
+          onStudyLesson: (lessonId) {
+            Navigator.of(ctx).pop();
+            for (final n in unitNos) {
+              for (final l in lessonsOfUnit(n)) {
+                if (learnLessonId(l) == lessonId) {
+                  _openUnit(unitSpecFor(n)!);
+                  return;
+                }
+              }
+            }
           },
           onExit: () => Navigator.of(ctx).pop(),
         ),
@@ -1118,6 +1169,22 @@ class _MathEntryState extends State<MathEntry> {
                     : '升到 ${_unlocks.levelFor(u.unitNo)} 级开放',
                 onTap: () => _openIsland(u),
               ),
+            if (mathMidFinalEnabled && widget.storage != null) ...[
+              MathEntryCard(
+                key: const Key('math-midterm-exam'),
+                leading: Icons.edit_note,
+                title: '期中考试',
+                subtitle: '前半册学完后来考一考',
+                onTap: () => _openMidFinal(ExamKind.midterm),
+              ),
+              MathEntryCard(
+                key: const Key('math-final-exam'),
+                leading: Icons.emoji_events,
+                title: '期末考试',
+                subtitle: '整册学完后来考一考',
+                onTap: () => _openMidFinal(ExamKind.final_),
+              ),
+            ],
           ],
         ),
       ),
