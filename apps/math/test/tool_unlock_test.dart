@@ -31,7 +31,7 @@ void main() {
     expect(table.statusFor(2, 2)!.lockedHint, isNull);
     expect(table.statusFor(1, 5), isNull);
     var prev = 0;
-    for (var l = 1; l <= 60; l++) {
+    for (var l = 1; l <= 70; l++) {
       final n = table.statusAt(l).where((s) => s.unlocked).length;
       expect(n >= prev, isTrue);
       prev = n;
