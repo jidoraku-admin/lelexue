@@ -12,6 +12,7 @@ import '../mastery/mastery_tracker.dart';
 import 'learned_knowledge.dart';
 import 'math_settlement.dart';
 import 'fraction_ops_judge.dart';
+import 'math_verdict.dart';
 
 String fractionOpsFeedback(
   FractionOpsItem item, {
@@ -289,15 +290,22 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
           if (_feedback != null) ...[
             const SizedBox(height: 8),
             MathEnsureVisible(
-              child: Text(_feedback!, key: const Key('fops-feedback')),
+              child: (_solved || _checked)
+                  ? MathVerdict(
+                      ok: _solved,
+                      child: Text(_feedback!, key: const Key('fops-feedback')),
+                    )
+                  : Text(_feedback!, key: const Key('fops-feedback')),
             ),
             if (!_solved && _checked && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('fops-hint')),
             if (!_solved && _checked && widget.onBackToLearn != null)
-              LxButton.secondary(
-                key: const Key('fops-learn'),
-                label: '回去看讲解',
-                onPressed: widget.onBackToLearn,
+              MathEnsureVisible(
+                child: LxButton.secondary(
+                  key: const Key('fops-learn'),
+                  label: '回去看讲解',
+                  onPressed: widget.onBackToLearn,
+                ),
               ),
           ],
         ],

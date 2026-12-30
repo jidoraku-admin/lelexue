@@ -10,6 +10,7 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'math_settlement.dart';
 import 'sum_pick_judge.dart';
+import 'math_verdict.dart';
 
 class SumPickPracticeLoader extends StatelessWidget {
   const SumPickPracticeLoader({
@@ -190,7 +191,7 @@ class _SumPickPageState extends State<SumPickPracticePage> {
     final item = _item;
     // MA-300：「重新摆/下一关」固定在底栏，提示出现时不再把它推出 360×640 屏外。
     final header = Text(
-      '第 ${_index + 1} / $_count 关',
+      '第 ${_index + 1} / $_count 题',
       key: const Key('sum-pick-progress'),
     );
     final content = Column(
@@ -224,7 +225,17 @@ class _SumPickPageState extends State<SumPickPracticePage> {
           ),
         if (_feedback != null) ...[
           const SizedBox(height: 8),
-          Text(_feedback!, key: const Key('sum-pick-feedback')),
+          MathEnsureVisible(
+            child: (_passed || _missed)
+                ? MathVerdict(
+                    ok: _passed && !_missed,
+                    child: Text(
+                      _feedback!,
+                      key: const Key('sum-pick-feedback'),
+                    ),
+                  )
+                : Text(_feedback!, key: const Key('sum-pick-feedback')),
+          ),
           if (!_passed && _missed && item.hint != null)
             Text('视视提示：${item.hint}', key: const Key('sum-pick-hint')),
         ],
@@ -234,7 +245,7 @@ class _SumPickPageState extends State<SumPickPracticePage> {
         ? LxButton.primary(
             key: const Key('sum-pick-next'),
             onPressed: _next,
-            label: _index + 1 < _count ? '下一关' : '完成',
+            label: _index + 1 < _count ? '下一题' : '完成',
           )
         : LxButton.secondary(
             key: const Key('sum-pick-restart'),

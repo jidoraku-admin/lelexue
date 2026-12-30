@@ -5,6 +5,8 @@ import 'package:shared/core/core.dart';
 import 'package:shared/exam.dart';
 import 'package:shared/progress/progress_store.dart';
 
+import '../data/speech_player.dart';
+
 class EnglishExamFlow extends StatefulWidget {
   const EnglishExamFlow({
     super.key,
@@ -44,6 +46,28 @@ class EnglishExamFlow extends StatefulWidget {
   State<EnglishExamFlow> createState() => _EnglishExamFlowState();
 }
 
+/// 听音题题干上方的播放键（点一下读 params.audioLabel；没有录音的题不画）。
+Widget? englishExamFigure(BuildContext context, ExamQuestion q, SpeechPlayer player) {
+  final label = q.params['audioLabel'];
+  if (label is! String) return null;
+  return Center(
+    child: Wrap(spacing: 12, children: [
+      FilledButton.icon(
+        key: const Key('exam-listen-play'),
+        onPressed: () => player.speak(label),
+        icon: const Icon(Icons.volume_up),
+        label: const Text('听录音'),
+      ),
+      OutlinedButton.icon(
+        key: const Key('exam-listen-slow'),
+        onPressed: () => player.speakSlow(label),
+        icon: const Icon(Icons.slow_motion_video),
+        label: const Text('慢速'),
+      ),
+    ]),
+  );
+}
+
 enum _Stage { loading, intro, paper, result }
 
 class _EnglishExamFlowState extends State<EnglishExamFlow> {
@@ -58,6 +82,7 @@ class _EnglishExamFlowState extends State<EnglishExamFlow> {
   ExamPaper? _paper;
   ExamController? _controller;
   ExamResult? _result;
+  final SpeechPlayer _speech = SpeechPlayer();
 
   @override
   void initState() {
@@ -148,6 +173,7 @@ class _EnglishExamFlowState extends State<EnglishExamFlow> {
         return ExamPaperPage(
           controller: _controller!,
           title: widget.title,
+          figureBuilder: (c, q) => englishExamFigure(c, q, _speech),
           onSubmitted: _submitted,
           onBack: () => setState(() => _stage = _Stage.intro), // 草稿已自动保存，回入口可继续
         );
@@ -157,6 +183,7 @@ class _EnglishExamFlowState extends State<EnglishExamFlow> {
           spec: widget.spec,
           paper: _paper!,
           result: _result!,
+          figureBuilder: (c, q) => englishExamFigure(c, q, _speech),
           onStudyLesson: widget.onStudyLesson,
           onRetake: () => _begin(),
           onRetakeWeak: (kps) => _begin(only: kps),

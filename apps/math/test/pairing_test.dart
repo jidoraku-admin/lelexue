@@ -2,6 +2,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/build/pairing_judge.dart';
 import 'package:lelexue_math/build/pairing_page.dart';
@@ -387,5 +388,44 @@ void hatTests() {
       await t.pump();
       expect(find.text('树上长出 1 根枝'), findsOneWidget);
     });
+  });
+
+  testWidgets('MA-302 树符号「├─」「─┬」不进读屏', (t) async {
+    final handle = t.ensureSemantics();
+    final items = parsePairingItems(_one());
+    await _pump(t, items);
+    await t.tap(find.byKey(const Key('pairing-top-0')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('pairing-bottom-0')));
+    await t.pump();
+    // 树符号文字还在画面上，但读屏树里没有。
+    expect(find.text('├─'), findsWidgets);
+    final root = t.getSemantics(find.byType(Scaffold).first);
+    var found = false;
+    void walk(SemanticsNode n) {
+      if (n.label.contains('├─') || n.label.contains('─┬')) found = true;
+      n.visitChildren((c) {
+        walk(c);
+        return true;
+      });
+    }
+
+    walk(root);
+    expect(found, isFalse);
+    handle.dispose();
+  });
+
+  testWidgets('MA-302 对阵图队名字色随底色深浅，深底用白字', (t) async {
+    final items = parsePairingItems(_otherLesson);
+    await _pump(t, [items[1]], groupSize: 1);
+    final text = t.widget<Text>(
+      find.descendant(
+        of: find.byKey(const Key('pairing-team-0')),
+        matching: find.byType(Text),
+      ),
+    );
+    final c = text.style!.color!;
+    expect(c.a, greaterThan(0.8));
+    expect(text.style!.fontSize, greaterThanOrEqualTo(14));
   });
 }

@@ -3,7 +3,7 @@
     "format": "question-model v1（单元测试专用题）",
     "subject": "chinese",
     "unit": "第 5 单元",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；每个知识点 3 题，共 24 题"
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；共 29 题，每个知识点至少 3 题（CH-225 补课后练习知识点题）"
   },
   "items": [
     {
@@ -1053,6 +1053,226 @@
       },
       "explanation": {
         "text": "“头一点一点地叫”是看到的；另外两句是想象。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e025",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "chinese.g3.v1.u05.k212"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "补写草地一天里的变化，下面哪种顺序最合适？"
+      },
+      "options": [
+        {
+          "text": "晚上、中午、早上，倒着来写"
+        },
+        {
+          "text": "想到哪一段，就先写哪一段"
+        },
+        {
+          "text": "早上、中午、晚上，依次来写"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "按时间变化写，要按早、中、晚的顺序。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e026",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "chinese.g3.v1.u05.k212"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "补写草地的变化时，除了写“变成了什么样”，还要想？"
+      },
+      "options": [
+        {
+          "text": "为什么会这样变化"
+        },
+        {
+          "text": "作者今年几岁了"
+        },
+        {
+          "text": "课文共有几个生字"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "补充变化时，先写变化，再想它为什么会这样变。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e027",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "chinese.g3.v1.u05.k209"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "默读《搭船的鸟》，找作者细致观察了什么，下面哪种做法合适？"
+      },
+      "options": [
+        {
+          "text": "数一数课文里有多少个标点符号和自然段"
+        },
+        {
+          "text": "找出作者看到了什么、听到了什么"
+        },
+        {
+          "text": "找出课文里所有读音相同的字，再抄一遍"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "体会作者怎样留心观察，要找他看到、听到的内容。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e028",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "chinese.g3.v1.u05.k210"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“翠鸟冲进水里，叼起一条小鱼。”想象捕鱼的样子，应先抓住句中哪类词？"
+      },
+      "options": [
+        {
+          "text": "表示动作的词“冲”“叼”"
+        },
+        {
+          "text": "表示颜色的词，如“翠绿”“洁白”“金黄”等"
+        },
+        {
+          "text": "表示数量的词，如“一条”“几只”“许多”等"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“冲”“叼”是动词，一个词就是一个动作，在脑中演一遍就有画面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e029",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "chinese.g3.v1.u05.k210"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 3,
+      "stem": {
+        "text": "把上面句子里的“冲”换成“走”，读起来有什么不同？"
+      },
+      "options": [
+        {
+          "text": "“走”更能写出翠鸟动作快，所以应该换成“走”"
+        },
+        {
+          "text": "“冲”更能写出翠鸟动作又快又猛"
+        },
+        {
+          "text": "两个词没有什么不同，换不换意思都是一样的"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "换词比一比，“冲”比“走”更准确、更有画面。"
       },
       "source": {
         "origin": "original",
