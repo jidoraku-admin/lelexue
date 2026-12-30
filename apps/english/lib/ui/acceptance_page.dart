@@ -92,7 +92,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
   String? _blockReason() {
     if (englishUnlockAll) return null;
     if (widget.progress.remediationPending) {
-      return '这次验收未通过，请先完成补救练习，再来挑战验收。';
+      return '这次验收未通过，请先完成补一补练习，再来挑战验收。';
     }
     final now = widget.clock();
     final attempts = widget.progress.acceptanceAttempts;
@@ -260,7 +260,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
             children: [
               if (_remediationDone && !widget.progress.remediationPending) ...[
                 const Text(
-                  '补救已完成！',
+                  '补一补已完成！',
                   key: ValueKey<String>('acceptance-remediation-done'),
                   textAlign: TextAlign.center,
                 ),
@@ -271,7 +271,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
                 const SizedBox(height: 24),
                 LxButton.primary(
                   key: const ValueKey<String>('acceptance-remediation'),
-                  label: '开始补救',
+                  label: '开始补一补',
                   onPressed: _openRemediation,
                 ),
               ],
@@ -426,6 +426,8 @@ class _AcceptancePageState extends State<AcceptancePage> {
                       key: const ValueKey<String>('acceptance-stars'),
                     )
                   else
+                  // 补一补完成后不再写「还差几题」，免得和「再考一次」矛盾。
+                  if (!_remediationDone)
                     Text(
                       '还差 ${needMore < 1 ? 1 : needMore} 题就通过',
                       key: const ValueKey<String>('acceptance-need-more'),
@@ -435,7 +437,9 @@ class _AcceptancePageState extends State<AcceptancePage> {
                     result.passed
                         ? '通过验收！'
                         : widget.progress.remediationPending
-                        ? '未通过，需要补救'
+                        ? '未通过，需要补一补'
+                        : _remediationDone
+                        ? '补一补完成，可以再考一次'
                         : '这次没通过，休息一会儿再来',
                     key: const ValueKey<String>('acceptance-verdict'),
                     style: theme.textTheme.headlineSmall,
@@ -458,17 +462,17 @@ class _AcceptancePageState extends State<AcceptancePage> {
             if (widget.progress.remediationPending)
               LxButton.primary(
                 key: const ValueKey<String>('acceptance-remediation'),
-                label: '开始补救',
+                label: '开始补一补',
                 onPressed: _openRemediation,
               )
             else if (!_remediationDone)
               const Text(
-                '这次没有可安排的补救题，休息一会儿再来挑战验收。',
+                '这次没有要补的题，休息一会儿再来挑战验收。',
                 key: ValueKey<String>('acceptance-no-remediation'),
               )
             else ...[
               const Text(
-                '补救已完成！',
+                '补一补已完成！',
                 key: ValueKey<String>('acceptance-remediation-done'),
               ),
               const SizedBox(height: 8),
@@ -480,10 +484,19 @@ class _AcceptancePageState extends State<AcceptancePage> {
             ],
           ],
           const SizedBox(height: 24),
-          LxButton.primary(
-            label: '返回地图',
-            onPressed: () => Navigator.of(context).pop(true),
-          ),
+          // 每页只留一个橙色主按钮：上面已有主按钮（补一补、再考一次）时，返回地图用白底。
+          if (!result.passed &&
+              (widget.progress.remediationPending ||
+                  (_remediationDone && failed.isNotEmpty)))
+            LxButton.secondary(
+              label: '返回地图',
+              onPressed: () => Navigator.of(context).pop(true),
+            )
+          else
+            LxButton.primary(
+              label: '返回地图',
+              onPressed: () => Navigator.of(context).pop(true),
+            ),
         ],
       ),
     );
