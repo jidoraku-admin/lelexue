@@ -1,6 +1,7 @@
 // 学习关播放（PH-IN-15）：一屏一件事，可暂停重看；小检查答错只重放对应屏，不出失败画面。
 import '../core/catalog.dart';
 import 'learn_code_figure.dart';
+import 'learn_scene.dart';
 import '../core/physics_assets.dart';
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -218,6 +219,13 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                               : MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            if (s.scene != null) ...[
+                              KeyedSubtree(
+                                key: ValueKey('learn-scene-$_i'),
+                                child: learnScene(s.scene!),
+                              ),
+                              const SizedBox(height: 12),
+                            ],
                             if (s.figure != null &&
                                 !(compact &&
                                     s.type == LearnScreenType.check)) ...[

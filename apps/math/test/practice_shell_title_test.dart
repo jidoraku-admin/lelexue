@@ -26,11 +26,11 @@ void _noop() {}
 void main() {
   testWidgets('360 宽只留关名', (t) async {
     await _pump(t, 360);
-    expect(find.textContaining('基础练习 ·'), findsOneWidget);
+    expect(find.textContaining('基础练习'), findsOneWidget);
     expect(find.textContaining('（1★）'), findsNothing);
   });
   testWidgets('390 宽保留星级', (t) async {
     await _pump(t, 390);
-    expect(find.textContaining('基础练习（1★） ·'), findsOneWidget);
+    expect(find.textContaining('基础练习（1★）'), findsOneWidget);
   });
 }

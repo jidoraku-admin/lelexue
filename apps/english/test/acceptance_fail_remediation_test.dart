@@ -60,6 +60,16 @@ void main() {
     await failAcceptance(tester, unit, progress, file);
 
     expect(find.text('未通过，需要补救'), findsOneWidget);
+    // 交卷后逐题显示对错（做题时不提示）：每题一张，答错的有正确答案。
+    expect(find.text('逐题对错'), findsOneWidget);
+    expect(
+      find.byKey(
+        const ValueKey<String>('acceptance-review-0'),
+        skipOffstage: false,
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('正确答案：', skipOffstage: false), findsWidgets);
     // 未通过不给星，只写还差几题就通过。
     expect(
       find.byKey(const ValueKey<String>('acceptance-stars')),
@@ -75,6 +85,8 @@ void main() {
     final remedy = find.byKey(const ValueKey<String>('acceptance-remediation'));
     expect(remedy, findsOneWidget);
 
+    await tester.ensureVisible(remedy);
+    await tester.pumpAndSettle();
     await tester.tap(remedy);
     await tester.pumpAndSettle();
     final next = find.byKey(const ValueKey<String>('remediation-next'));

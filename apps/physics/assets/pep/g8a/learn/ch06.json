@@ -8,6 +8,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch06-l1",
           "figure": "code:ch06_compare_cotton",
           "text": "一块铁和一块棉花，哪个“多”？要比“多少”，物理上用什么量？"
         },
@@ -98,6 +99,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch06-l2",
           "figure": "code:ch06_compare_wood",
           "text": "同样大小的铁块和木块，拿起来重量差很多。它们到底有什么不同？"
         },
@@ -169,6 +171,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch06-l3",
           "figure": "code:ch06_measure_scene",
           "text": "想知道一杯盐水、一块小石头的密度，既不能直接称，又不能直接量，怎么办？"
         },
@@ -261,6 +264,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch06-l4",
           "figure": "code:ch06_application_scene",
           "text": "一个金属摆件，不敲碎也能知道它是不是纯金的；一大桶油，也能不称就知道有多重。"
         },
