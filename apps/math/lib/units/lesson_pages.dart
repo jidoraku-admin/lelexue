@@ -3,6 +3,7 @@
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -207,6 +208,8 @@ class _LessonListPageState extends State<LessonListPage> {
   @override
   void initState() {
     super.initState();
+    // 当前学习位置（反馈入口据此补单元、课）。
+    LearningLocation.enterUnit('math', '${widget.unitNo}');
     _loadLearn();
   }
 
@@ -566,6 +569,16 @@ List<LessonStepKind> orderStepsForLesson(
 }
 
 class _LessonStepsPageState extends State<LessonStepsPage> {
+  @override
+  void initState() {
+    super.initState();
+    LearningLocation.enterLesson(
+      'math',
+      '${widget.lesson.unitNo}',
+      '${widget.lesson.lessonNo}',
+    );
+  }
+
   LessonLampState get _lamps => lessonLampState(
     widget.lesson,
     widget.starsOf?.call() ?? 0,
