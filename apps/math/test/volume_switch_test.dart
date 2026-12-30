@@ -122,6 +122,12 @@ void main() {
       await openLesson(step);
       var guard = 0;
       while (find.byKey(Key(done)).evaluate().isEmpty && guard++ < 20) {
+        final nextRound = find.byKey(const Key('apply-next-round'));
+        if (nextRound.evaluate().isNotEmpty) {
+          await tester.tap(nextRound);
+          await tester.pumpAndSettle();
+          continue;
+        }
         final opt = find.byWidgetPredicate(
           (w) => w is ChoiceTile && w.key.toString().contains('option-'),
         );

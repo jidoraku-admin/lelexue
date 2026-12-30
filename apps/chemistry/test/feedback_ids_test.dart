@@ -19,4 +19,10 @@ void main() {
     expect(chemFeedbackTargetId('E2_h2o2', null), 'E2_h2o2');
     expect(chemFeedbackTargetId('课' * 80, 'x' * 60).length, lessThanOrEqualTo(64));
   });
+
+  test('有题号时目标标识就是题号，题号不合规则退回页面短码', () {
+    expect(chemFeedbackTargetId('配对', 'chemistry.g9.v1.u02.l1', questionId: 'f02-q3'), 'f02-q3');
+    final bad = chemFeedbackTargetId('配对', 'chemistry.g9.v1.u02.l1', questionId: '题 3');
+    expect(bad.startsWith('chemistry.g9.v1.u02.l1:p'), isTrue);
+  });
 }
