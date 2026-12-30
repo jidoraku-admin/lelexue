@@ -13,7 +13,7 @@ import 'volume_paths.dart';
 /// CH-201：知识卡册改为答题领卡。
 final _after = parseAfterClassItems(
   jsonDecode(
-    File('$testVolumeDir/chinese-g3a-after-class-items.json')
+    File('$testVolumeDir/chinese-after-class-items.json')
         .readAsStringSync(),
   ) as Map<String, dynamic>,
 );
