@@ -315,23 +315,27 @@ class _LineClearPageState extends State<LineClearPage> {
             },
             builder: (context, v, _) => Opacity(
               opacity: v,
-              child: Row(
-                key: const Key('lc-ghost'),
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (var i = 0; i < cap; i++)
-                    Container(
-                      width: 28,
-                      height: 28,
-                      margin: const EdgeInsets.all(1),
-                      color: const Color(0xFF81C784),
+              // MA-302：格子多、屏幕窄（360 宽）时整体缩小，不再横向溢出。
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  key: const Key('lc-ghost'),
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < cap; i++)
+                      Container(
+                        width: 28,
+                        height: 28,
+                        margin: const EdgeInsets.all(1),
+                        color: const Color(0xFF81C784),
+                      ),
+                    const Icon(
+                      Icons.auto_awesome,
+                      size: 20,
+                      color: Color(0xFF2E7D32),
                     ),
-                  const Icon(
-                    Icons.auto_awesome,
-                    size: 20,
-                    color: Color(0xFF2E7D32),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
