@@ -577,9 +577,29 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           explain: _explain[k],
           simBuilder: (id) => id == 'ch01_observation'
               ? const _Ch01ObservationLoader()
-              : Scaffold(
-                  appBar: AppBar(),
-                  body: SafeArea(child: buildLearnSim(id)),
+              // 「动手试一试」页用统一页头：中文标题和关闭按钮，不再是只有英文「Back」的裸页面。
+              : Builder(
+                  builder: (ctx) => LessonScaffold(
+                    subject: 'physics',
+                    title: _h('trySimTitle'),
+                    phase: 0,
+                    onClose: () => Navigator.of(ctx).maybePop(),
+                    body: SafeArea(
+                      child: Column(
+                        children: [
+                          Expanded(child: buildLearnSim(id)),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                            child: LxButton.primary(
+                              key: const Key('try-sim-done'),
+                              label: _h('trySimDone'),
+                              onPressed: () => Navigator.of(ctx).maybePop(),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
           onLearned: () {
             if (mounted && !_learned(k)) {
