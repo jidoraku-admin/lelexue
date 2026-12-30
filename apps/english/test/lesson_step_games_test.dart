@@ -51,6 +51,9 @@ void main() {
   });
 
   testWidgets('结算页回传结果只调用一次', (tester) async {
+    tester.view.physicalSize = const Size(800, 1800); // 单列课页，窗口高一点才建全步骤卡
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     var calls = 0;
     int? first;
     int? total;
@@ -79,6 +82,9 @@ void main() {
   });
 
   testWidgets('已学过的课点「认读」进的是词卡拖拼，不是点选题', (tester) async {
+    tester.view.physicalSize = const Size(800, 1800); // 单列课页，窗口高一点才建全步骤卡
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({
       'english.unit1.progress': jsonEncode(Progress(learned: [1]).toJson()),
     });
@@ -88,7 +94,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final more = find.byKey(const ValueKey<String>('more-1'));
+    final more = find.byKey(const ValueKey<String>('lesson-1'));
     await tester.ensureVisible(more);
     await tester.tap(more);
     await tester.pumpAndSettle();

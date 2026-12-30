@@ -17,7 +17,7 @@ Future<void> _openPractice(WidgetTester tester) async {
     ),
   );
   await tester.pumpAndSettle();
-  final more = find.byKey(const ValueKey<String>('more-1'));
+  final more = find.byKey(const ValueKey<String>('lesson-1'));
   await tester.ensureVisible(more);
   await tester.tap(more);
   await tester.pumpAndSettle();
@@ -39,6 +39,9 @@ void main() {
   });
 
   testWidgets('练页：闯提示没有；点「学」半途先确认，确认后切到学', (tester) async {
+    tester.view.physicalSize = const Size(800, 1800); // 单列课页，窗口高一点才建全步骤卡
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await _openPractice(tester);
     expect(find.byType(WordDragPage), findsOneWidget);
     expect(_phase(tester), 1);

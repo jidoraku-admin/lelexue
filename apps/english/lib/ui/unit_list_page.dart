@@ -478,13 +478,13 @@ class _UnitListPageState extends State<UnitListPage> {
     );
   }
 
-  /// 总课数、已学课数（各单元课进度之和）；读不到的单元不计。
+  /// 总课数、已完成课数（学完且练到 1★；各单元之和）；读不到的单元不计。
   (int, int) _totals(List<UnitSummary?> sums) {
     var done = 0;
     var total = 0;
     for (final s in sums) {
       if (s == null) continue;
-      done += s.lessonsLearned;
+      done += s.lessonsDone;
       total += s.lessonsTotal;
     }
     return (done, total);
@@ -518,7 +518,7 @@ class _UnitListPageState extends State<UnitListPage> {
               minHeight: 220,
               colors: LxColors.gradientOf('english'),
               title: e.title,
-              subtitle: total > 0 ? '${e.code} · 已学 $done / $total 课' : e.code,
+              subtitle: total > 0 ? '${e.code} · 已完成 $done / $total 课' : e.code,
               background: bg,
               textBackdrop: bg == null ? null : const Color(0xCCFFFFFF),
               titleColor: ink,
@@ -652,7 +652,7 @@ class _UnitListPageState extends State<UnitListPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '已学 $done / $total 课',
+                            '已完成 $done / $total 课',
                             style: const TextStyle(
                               fontFamily: LxTheme.fontFamily,
                               fontSize: 18,
@@ -830,7 +830,7 @@ class _UnitTile extends StatelessWidget {
                 stars: s == null ? null : unitStarsOf(s),
                 detail: (s == null || s.lessonsTotal <= 0)
                     ? null
-                    : '已学 ${s.lessonsLearned} / ${s.lessonsTotal} 课',
+                    : '已完成 ${s.lessonsDone} / ${s.lessonsTotal} 课',
                 onTap: () => Navigator.of(context)
                     .push(
                       MaterialPageRoute(

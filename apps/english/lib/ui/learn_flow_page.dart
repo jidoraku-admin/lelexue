@@ -137,6 +137,7 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
           final main = _stage(context, compact: compact, wide: wide);
           return Column(
             children: [
+              if (!_onPoints) _skip(),
               Expanded(
                 child: wide
                     ? Row(
@@ -158,6 +159,7 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
     );
   }
 
+  /// 底栏固定：左「上一屏」、右「下一屏」（模板规则，五科一致）；「跳过」是右上角小字。
   Widget _bottomBar({required bool wide}) {
     final prev = LxButton.secondary(
       key: const Key('learn-prev'),
@@ -165,39 +167,39 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
       expand: false,
       onPressed: _index == 0 ? null : () => _go(_index - 1),
     );
-    final skip = LxButton.secondary(
-      key: const Key('learn-skip'),
-      onPressed: _onPoints ? null : () => _go(_screens.length),
-      label: wide ? '跳过本课学习' : '跳过',
-      expand: false,
-    );
     final next = _onPoints
-        ? const SizedBox.shrink()
+        ? const SizedBox(width: 1)
         : LxButton.primary(
             key: const Key('learn-next'),
             label: '下一屏',
             expand: false,
             onPressed: _canNext ? () => _go(_index + 1) : null,
           );
-    if (!wide) {
-      return Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [prev, next, skip],
-      );
-    }
-    // 宽屏：下一屏固定在底部居中，上一屏、跳过分居两侧。
     return Row(
-      children: [
-        Expanded(
-          child: Align(alignment: Alignment.centerLeft, child: prev),
-        ),
-        next,
-        Expanded(
-          child: Align(alignment: Alignment.centerRight, child: skip),
-        ),
-      ],
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [prev, next],
     );
   }
+
+  /// 右上角小字「跳过」：不占底栏，不抢「下一屏」。
+  Widget _skip() => Align(
+    alignment: Alignment.centerRight,
+    child: TextButton(
+      key: const Key('learn-skip'),
+      onPressed: _onPoints ? null : () => _go(_screens.length),
+      style: TextButton.styleFrom(
+        minimumSize: const Size(48, 36),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        foregroundColor: LxColors.textSecondary,
+        textStyle: const TextStyle(
+          fontFamily: LxTheme.fontFamily,
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      child: const Text('跳过'),
+    ),
+  );
 
   Widget _frog({bool happy = false}) =>
       SceneAssets.character(happy ? 'en_frog_happy' : 'en_frog_explain') ??

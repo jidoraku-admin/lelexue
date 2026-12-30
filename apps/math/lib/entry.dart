@@ -72,6 +72,9 @@ Widget buildSubjectEntry({
   Stage? stage,
   String? Function()? sessionToken,
   Future<String?> Function(String? failed)? renewToken,
+  // 合并 english-scene 后 hub 注册表按选册传入；模板分支的数学还不分册，先接住不用（待数学并入主线时替换）。
+  String? edition,
+  String? volume,
 }) {
   return MathCatalogGate(
     child: MathEntry(
