@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'en_content_width.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -94,13 +96,15 @@ class _RuinFixPageState extends State<RuinFixPage> {
         title: const Text('遗迹修复'),
         actions: [englishReportButton(gameId: 'ruin')],
       ),
-      body: !_loaded
-          ? const LxLoadingView()
-          : r!.slabs.isEmpty
-          ? const Center(key: Key('ruin-empty'), child: Text('这个单元暂时没有石板'))
-          : r.finished
-          ? _result(r)
-          : _slabView(r),
+      body: EnContentWidth(
+        child: !_loaded
+            ? const LxLoadingView()
+            : r!.slabs.isEmpty
+            ? const Center(key: Key('ruin-empty'), child: Text('这个单元暂时没有石板'))
+            : r.finished
+            ? _result(r)
+            : _slabView(r),
+      ),
     );
   }
 

@@ -288,7 +288,13 @@ class _LevelPageState extends State<LevelPage> {
       child: LessonScaffold(
         subject: 'english',
         title: level.title,
-        phase: 1,
+        // 「闯」定义：认词关等归练；单元 Boss、复习关、补救关归闯，页眉亮第三段。
+        phase:
+            (level.stage == Stage.boss ||
+                level.stage == Stage.review ||
+                level.stage == Stage.remediation)
+            ? 2
+            : 1,
         onClose: () => Navigator.of(context).maybePop(),
         report: englishReportButton(gameId: 'level'),
         body: Column(

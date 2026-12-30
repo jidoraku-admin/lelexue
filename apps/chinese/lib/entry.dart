@@ -10,11 +10,13 @@ import 'package:shared/core/user_id.dart';
 import 'package:shared/exam.dart' show ExamScope;
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
+import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/widgets/widgets.dart'
     show
         ChoiceState,
         ChoiceTile,
+        LessonPhaseNav,
         LessonScaffold,
         LxButton,
         LxCard,
@@ -599,8 +601,58 @@ class _ChineseEntryState extends State<ChineseEntry> {
     }, onError: (_) {});
   }
 
+  // 课内玩法页顶部「学练闯」胶囊的登记（共用 LessonPhaseTabs）：只在点开某一课时生效。
+  LessonPhaseNav? _phaseNav;
+  ChineseUnitData? _navData;
+
+  LessonLampState _navStates() {
+    final lesson = _lesson;
+    final data = _navData;
+    if (lesson == null || data == null) {
+      return judgeLessonLamps(
+        const LessonLampFacts(learned: false, practiced: false, dared: false),
+      );
+    }
+    final k = _lessonLamps(data, lesson);
+    return judgeLessonLamps(
+      LessonLampFacts(
+        learned: k.learned,
+        practiced: k.practiced,
+        dared: k.challenged,
+        hasLearn: _learn[_unit]?.forLesson(lesson) != null,
+        hasDare: _workshopEntryEnabled,
+      ),
+    );
+  }
+
+  void _navOpen(LessonLampSlot slot) {
+    final lesson = _lesson;
+    if (!mounted || lesson == null) return;
+    if (slot == LessonLampSlot.learn) {
+      final l = _learn[_unit]?.forLesson(lesson);
+      if (l != null) _openLearn(lesson, l);
+    }
+    // 练、闯：已退回课页，该课的步骤列表就在这里。
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_phaseNav == null) {
+      _phaseNav = LessonPhaseNav(
+        states: _navStates,
+        open: _navOpen,
+        unlockAll: widget.unlockAll,
+        route: ModalRoute.of(context),
+        enabled: () => _lesson != null,
+      );
+      LessonPhaseNav.install(_phaseNav!);
+    }
+  }
+
   @override
   void dispose() {
+    if (_phaseNav != null) LessonPhaseNav.remove(_phaseNav!);
     _charVoice.dispose();
     super.dispose();
   }
@@ -1298,6 +1350,12 @@ class _ChineseEntryState extends State<ChineseEntry> {
         ],
       ),
     );
+  }
+
+  /// 记下当前单元数据，课内胶囊判定三灯要用（不画任何东西）。
+  Widget _navDataSet(ChineseUnitData data) {
+    _navData = data;
+    return const SizedBox.shrink();
   }
 
   /// 课卡（视觉 v2 §5.3 第 4 条）：共通 UnitTile，右侧状态标签，学、练、闯三盏灯，星级。
@@ -2282,6 +2340,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                           ),
                         ),
                       if (_lesson == null) _subjectBanner(data),
+                      if (_lesson != null) _navDataSet(data),
                       if (_lesson == null) _unitLearnedLine(data),
                       const SizedBox(height: 8),
                       Text(

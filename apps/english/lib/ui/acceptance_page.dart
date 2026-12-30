@@ -405,6 +405,38 @@ class _AcceptancePageState extends State<AcceptancePage> {
     );
   }
 
+  /// 交卷后逐题显示对错：你选的、正确答案、讲解（做题时不提示对错，按考试处理）。
+  Widget _answerReview(BuildContext context, int i, Question q) {
+    final picked = _answers[q.id];
+    final right = picked == q.answer;
+    String opt(int? k) =>
+        k == null || k < 0 || k >= q.options.length ? '没有作答' : q.options[k];
+    final explanation = q.explanation.trim();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: LxCard(
+        key: ValueKey<String>('acceptance-review-$i'),
+        padding: EdgeInsets.zero,
+        color: right ? LxColors.correctBg : LxColors.explainBg,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('第 ${i + 1} 题 ${right ? '✓ 答对' : '✗ 答错'}'),
+              const SizedBox(height: 4),
+              Text(q.prompt),
+              const SizedBox(height: 4),
+              Text('你选的：${opt(picked)}'),
+              if (!right) Text('正确答案：${opt(q.answer)}'),
+              if (!right && explanation.isNotEmpty) Text('讲解：$explanation'),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _bossBar(BossBattle boss) {
     final health = boss.health;
     return Padding(
@@ -494,6 +526,11 @@ class _AcceptancePageState extends State<AcceptancePage> {
               ),
             ),
           ),
+          const SizedBox(height: 16),
+          Text('逐题对错', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 8),
+          for (var i = 0; i < _paper!.questions.length; i++)
+            _answerReview(context, i, _paper!.questions[i]),
           if (!result.passed && failed.isNotEmpty) ...[
             const SizedBox(height: 16),
             Text('失分知识点', style: theme.textTheme.titleMedium),

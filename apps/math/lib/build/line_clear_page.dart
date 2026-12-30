@@ -10,6 +10,7 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'learned_knowledge.dart';
 import 'math_settlement.dart';
+import 'math_verdict.dart';
 import 'line_clear_judge.dart';
 import '../catalog/kp_id.dart';
 
@@ -116,8 +117,12 @@ class LineClearPage extends StatefulWidget {
     required this.item,
     this.onDone,
     this.onMiss,
+    this.onBackToLearn,
   });
   final LineClearItem item;
+
+  /// 放不下时「回去看讲解」的入口（MA-303）。
+  final VoidCallback? onBackToLearn;
   final VoidCallback? onDone;
 
   /// 放不下时回调，只用于记录，不扣分。
@@ -198,6 +203,7 @@ class _LineClearPageState extends State<LineClearPage> {
       _selected = null;
       _ghosts.clear();
       _msg = '撤回一步了。';
+      _wrongNow = false;
     });
   }
 
@@ -213,6 +219,7 @@ class _LineClearPageState extends State<LineClearPage> {
     _gap = 9;
     _ghosts.clear();
     _msg = '重摆好了，先点一块，再点要放的那一行。';
+    _wrongNow = false;
   });
 
   /// 剩下的块已经凑不满剩下的行（摆进死局）。
@@ -220,6 +227,7 @@ class _LineClearPageState extends State<LineClearPage> {
       !_board.isDone &&
       !LineClearBoard.solvable([for (final r in _board.rows) r.left], _hand);
   String _msg = '先点一块，再点要放的那一行。';
+  bool _wrongNow = false; // 刚放不下：显示 ✗、做法提示和回讲解
   int _cleared = 0; // 本关已消掉的行数
   int _combo = 0; // 连消：两次消行之间最多隔一步放块
   int _gap = 9; // 距上一次消行放了几块
@@ -236,11 +244,15 @@ class _LineClearPageState extends State<LineClearPage> {
   void _tapRow(int r) {
     final s = _selected;
     if (s == null) {
-      setState(() => _msg = '先点手上的一块。');
+      setState(() {
+        _msg = '先点手上的一块。';
+        _wrongNow = false;
+      });
       return;
     }
     final size = _hand[s];
     final cap = _board.rows[r].capacity;
+    _wrongNow = false;
     _save();
     final res = _board.place(r, size);
     if (res.outcome == PlaceOutcome.overflow ||
@@ -251,6 +263,7 @@ class _LineClearPageState extends State<LineClearPage> {
       switch (res.outcome) {
         case PlaceOutcome.overflow:
           _msg = '这一行放不下，多了 ${res.over} 份，换一行试试。';
+          _wrongNow = true;
           widget.onMiss?.call();
         case PlaceOutcome.placed:
           _hand.removeAt(s);
@@ -404,7 +417,21 @@ class _LineClearPageState extends State<LineClearPage> {
             key: const Key('lc-combo'),
             style: const TextStyle(fontWeight: FontWeight.w800),
           ),
-        Text(_msg, key: const Key('lc-msg')),
+        if (_wrongNow) ...[
+          MathEnsureVisible(
+            child: MathVerdict(
+              ok: false,
+              child: Text(_msg, key: const Key('lc-msg')),
+            ),
+          ),
+          MathWrongHelp(
+            hint: '一行要正好凑满才能消：先看这一行还空几份，再选大小合适的块。',
+            hintKey: const Key('lc-hint'),
+            onBackToLearn: widget.onBackToLearn,
+            backKey: const Key('lc-learn'),
+          ),
+        ] else
+          Text(_msg, key: const Key('lc-msg')),
         if (!_board.isDone)
           Wrap(
             spacing: 8,
@@ -433,10 +460,12 @@ class LineClearSeriesPage extends StatefulWidget {
     required this.items,
     this.tracker,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
   final List<LineClearItem> items;
   final MasteryTracker? tracker;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+  final VoidCallback? onBackToLearn;
 
   @override
   State<LineClearSeriesPage> createState() => _LineClearSeriesPageState();
@@ -481,6 +510,7 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
             child: LineClearPage(
               key: ValueKey(item.id),
               item: item,
+              onBackToLearn: widget.onBackToLearn,
               onMiss: () => _missed = true,
               onDone: () {
                 if (_solved) return;
@@ -524,9 +554,11 @@ class LineClearPracticeLoader extends StatelessWidget {
     super.key,
     required this.loadSource,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
   final Future<String> Function() loadSource;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+  final VoidCallback? onBackToLearn;
 
   @override
   Widget build(BuildContext context) {
@@ -552,6 +584,7 @@ class LineClearPracticeLoader extends StatelessWidget {
         return LineClearSeriesPage(
           items: parseLineClearItems(snap.data!),
           onMasteryDrafts: onMasteryDrafts,
+          onBackToLearn: onBackToLearn,
         );
       },
     );

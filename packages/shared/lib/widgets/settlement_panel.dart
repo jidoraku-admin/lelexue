@@ -73,7 +73,19 @@ class SettlementPanel extends StatelessWidget {
     this.replayLabel = '再玩一组',
     this.backLabel = '回到课',
     this.bottomBarHeight = 0,
+    this.starsOverride,
+    this.showStars = true,
+    this.headlineOverride,
   });
+
+  /// 非 null 时用它代替按正确率算出的星数（0～3）；默认 null，各科行为不变。
+  final int? starsOverride;
+
+  /// false 时不显示星级（小关、补一补等不计星的场景）。默认 true。
+  final bool showStars;
+
+  /// 非 null 时用它代替默认标题与副文案。默认 null。
+  final String? headlineOverride;
 
   /// 外层固定底栏高度（手机上压在结算页下方的底栏）。整页可滚动，内容底部留白 = 底栏高 + 16，
   /// 列表最后一行与按钮不被底栏遮住。默认 0，布局与现有 golden 不变。
@@ -111,7 +123,8 @@ class SettlementPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final stars = settlementStars(firstTryCorrect, total);
+    final stars =
+        (starsOverride ?? settlementStars(firstTryCorrect, total)).clamp(0, 3);
     final shown = total <= 0 ? 0 : firstTryCorrect.clamp(0, total);
     return LayoutBuilder(
       builder: (context, box) {
@@ -159,7 +172,7 @@ class SettlementPanel extends StatelessWidget {
         Mascot(settlementPose(stars), size: compact ? 72 : 140),
         const SizedBox(height: 12),
         Text(
-          settlementHeadline(stars, completed: completed),
+          headlineOverride ?? settlementHeadline(stars, completed: completed),
           textAlign: TextAlign.center,
           style: const TextStyle(
             fontSize: 24,
@@ -168,7 +181,10 @@ class SettlementPanel extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        if (settlementSubline(stars, completed: completed) case final sub?) ...[
+        if ((headlineOverride == null && showStars
+                ? settlementSubline(stars, completed: completed)
+                : null)
+            case final sub?) ...[
           Text(
             sub,
             textAlign: TextAlign.center,
@@ -176,8 +192,10 @@ class SettlementPanel extends StatelessWidget {
           ),
           const SizedBox(height: 8),
         ],
-        LxStars(count: stars, size: 44),
-        const SizedBox(height: 8),
+        if (showStars) ...[
+          LxStars(count: stars, size: 44),
+          const SizedBox(height: 8),
+        ],
         Text(
           '一次答对 $shown / $total 题',
           style: const TextStyle(fontSize: 16, color: LxColors.textSecondary),

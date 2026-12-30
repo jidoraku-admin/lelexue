@@ -12,6 +12,7 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'build_button_theme.dart';
 import 'math_settlement.dart';
+import 'math_verdict.dart';
 import 'fraction_judge.dart';
 
 /// 把一个整体平均分成 [parts] 份的圆饼，已摆出的 [filled] 份涂色（格数与题目分母一致，不写分数）。
@@ -128,10 +129,12 @@ class FractionPracticeLoader extends StatelessWidget {
     super.key,
     required this.loadSource,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
 
   final Future<String> Function() loadSource;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+  final VoidCallback? onBackToLearn;
 
   @override
   Widget build(BuildContext context) {
@@ -158,6 +161,7 @@ class FractionPracticeLoader extends StatelessWidget {
         return FractionPracticePage(
           items: parseFractionItems(snap.data!),
           onMasteryDrafts: onMasteryDrafts,
+          onBackToLearn: onBackToLearn,
         );
       },
     );
@@ -170,11 +174,15 @@ class FractionPracticePage extends StatefulWidget {
     required this.items,
     this.tracker,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
 
   final List<FractionItem> items;
   final MasteryTracker? tracker;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+
+  /// 答错时「回去看讲解」的入口（MA-303）。
+  final VoidCallback? onBackToLearn;
 
   @override
   State<FractionPracticePage> createState() => _FractionPracticePageState();
@@ -300,7 +308,15 @@ class _FractionPracticePageState extends State<FractionPracticePage> {
                     ),
             ),
           ],
-          if (hint != null) Text('视视提示：$hint', key: const Key('fraction-hint')),
+          if (_feedback != null && !_engine.completed)
+            MathWrongHelp(
+              hint: hint,
+              hintKey: const Key('fraction-hint'),
+              onBackToLearn: widget.onBackToLearn,
+              backKey: const Key('fraction-learn'),
+            )
+          else if (hint != null)
+            Text('视视提示：$hint', key: const Key('fraction-hint')),
           if (_engine.completed)
             Padding(
               padding: const EdgeInsets.only(top: 12),
