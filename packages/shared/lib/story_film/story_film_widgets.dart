@@ -26,8 +26,8 @@ class StoryFilmCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final f = film;
     if (f == null) return const SizedBox.shrink();
-    final cover =
-        f.coverUrl == null ? null : StoryFilmConfig.resolve(f.coverUrl!);
+    final coverPath = f.effectiveCoverUrl;
+    final cover = coverPath == null ? null : StoryFilmConfig.resolve(coverPath);
     return Semantics(
       button: true,
       label: '看故事：${f.title}',

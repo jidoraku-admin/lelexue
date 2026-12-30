@@ -32,8 +32,9 @@ void main() {
     final s = await EnglishAssetBundle(hub)
         .loadString('assets/audio/audio_index.json');
     expect(s, 'hi');
-    expect(hub.asked.first, 'assets/audio/audio_index.json');
-    expect(hub.asked.last, englishPackagedKey('assets/audio/audio_index.json'));
+    final asked = hub.asked.where((k) => k != 'AssetManifest.bin').toList();
+    expect(asked.first, 'assets/audio/audio_index.json');
+    expect(asked.last, englishPackagedKey('assets/audio/audio_index.json'));
   });
 
   test('包路径也读不到时抛错，不吞掉', () async {

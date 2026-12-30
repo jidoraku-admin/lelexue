@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart' show CachingAssetBundle, rootBundle;
+import 'package:lelexue_english/ui/en_sentence_build_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/domain/exam_hall_adapter.dart';
@@ -9,7 +10,7 @@ import 'package:lelexue_english/domain/exam_hall_round.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 import 'package:lelexue_english/ui/exam_hall_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show DragBuildView, Mascot;
+import 'package:shared/widgets/widgets.dart' show Mascot;
 
 /// EN-T-325：考场切磋冒烟——390、1280 宽能打开、不空白，
 /// 按同一 seed 在旁边建一局「标准答案」，逐式逐题摆对，玩到结算页并显示古籍与结果。
@@ -71,7 +72,7 @@ void main() {
           home: const ExamHallPage(assetPath: _unit, seed: 7),
         ),
       );
-      final view = find.byType(DragBuildView);
+      final view = find.byType(EnSentenceBuildView);
       for (var i = 0; i < 40 && view.evaluate().isEmpty; i++) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 200)),
@@ -98,7 +99,7 @@ void main() {
           );
         }
         final pairs = _answer(mirror.stage);
-        final engine = tester.widget<DragBuildView>(view).engine;
+        final engine = tester.widget<EnSentenceBuildView>(view).engine;
         for (final p in pairs) {
           engine.place(p.$1, p.$2);
         }

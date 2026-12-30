@@ -75,7 +75,7 @@ class _UnitSentencesPageState extends State<UnitSentencesPage> {
                 padding: const EdgeInsets.all(16),
                 children: [
                   Text(
-                    '共 ${items.length} 条，点「慢读」听一听；___ 处换成学过的词。',
+                    '共 ${items.length} 条，点句子或「听」听正常语速，点「慢读」听慢速；___ 处换成学过的词。',
                     key: const ValueKey<String>('sentences-count'),
                     style: TextStyle(
                       fontFamily: LxTheme.fontFamily,
@@ -105,41 +105,59 @@ class _UnitSentencesPageState extends State<UnitSentencesPage> {
                       child: LxCard(
                         key: ValueKey<String>('sentence-$i'),
                         padding: const EdgeInsets.all(12),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
+                        child: InkWell(
+                          key: ValueKey<String>('sentence-tap-$i'),
+                          onTap: () => _speech.speak(items[i]),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
                                 items[i],
                                 style: TextStyle(
                                   fontFamily: LxTheme.fontFamily,
                                   fontSize: 18,
                                 ),
                               ),
-                            ),
-                            if (_canPractice(items[i])) ...[
-                              LxButton.secondary(
-                                key: ValueKey<String>('sentence-blocks-$i'),
-                                label: '拼一拼',
-                                expand: false,
-                                onPressed: () =>
-                                    Navigator.of(context).push<void>(
-                                      MaterialPageRoute(
-                                        builder: (_) => SentenceBlocksPage(
-                                          assetPath: widget.assetPath,
-                                          pattern: items[i],
-                                        ),
+                              const SizedBox(height: 8),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  LxButton.primary(
+                                    key: ValueKey<String>('sentence-listen-$i'),
+                                    label: '听',
+                                    expand: false,
+                                    onPressed: () => _speech.speak(items[i]),
+                                  ),
+                                  LxButton.secondary(
+                                    key: ValueKey<String>('sentence-slow-$i'),
+                                    label: '慢读',
+                                    expand: false,
+                                    onPressed: () =>
+                                        _speech.speakSlow(items[i]),
+                                  ),
+                                  if (_canPractice(items[i]))
+                                    LxButton.secondary(
+                                      key: ValueKey<String>(
+                                        'sentence-blocks-$i',
                                       ),
+                                      label: '拼一拼',
+                                      expand: false,
+                                      onPressed: () =>
+                                          Navigator.of(context).push<void>(
+                                            MaterialPageRoute(
+                                              builder: (_) =>
+                                                  SentenceBlocksPage(
+                                                    assetPath: widget.assetPath,
+                                                    pattern: items[i],
+                                                  ),
+                                            ),
+                                          ),
                                     ),
+                                ],
                               ),
-                              const SizedBox(width: 8),
                             ],
-                            LxButton.secondary(
-                              key: ValueKey<String>('sentence-slow-$i'),
-                              label: '慢读',
-                              expand: false,
-                              onPressed: () => _speech.speakSlow(items[i]),
-                            ),
-                          ],
+                          ),
                         ),
                       ),
                     ),

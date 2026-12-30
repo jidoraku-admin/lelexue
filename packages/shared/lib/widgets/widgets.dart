@@ -25,4 +25,5 @@ export 'sort_order_view.dart';
 export 'ui_feedback.dart';
 export 'ui_kit.dart';
 export 'unit_progress_label.dart';
+export 'ux_labels.dart';
 export 'xp_bar.dart';
