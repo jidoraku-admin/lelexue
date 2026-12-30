@@ -1844,7 +1844,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "t、u、b 依次读 /t/、/ʌ/、/b/，连起来是 tub。"
+    "text": "t、u、b 连起来拼读是 tub。"
    },
    "source": {
     "origin": "original",
@@ -1911,7 +1911,7 @@
    "itemType": "english.exam_choice",
    "difficulty": 2,
    "stem": {
-    "text": "下面哪个词和 rot 一样，中间的字母 o 读短音 /ɒ/（不是读字母名 /əʊ/）？"
+    "text": "下面哪个词和 rot 一样，中间的字母 o 读短音？"
    },
    "options": [
     {
@@ -2175,7 +2175,7 @@
    "itemType": "english.exam_choice",
    "difficulty": 2,
    "stem": {
-    "text": "bus 和 up 里的 u 读 /ʌ/，下面哪个词里的 u 读音和它一样？"
+    "text": "bus 和 up 里的字母 u 读音一样，下面哪个词里的 u 也是这个读音？"
    },
    "options": [
     {
@@ -2196,7 +2196,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "run 里的 u 也读 /ʌ/；sit 里是 i，red 里是 e。"
+    "text": "run 里的 u 和 bus、up 里的 u 读音一样；sit 里是 i，red 里是 e。"
    },
    "source": {
     "origin": "original",
