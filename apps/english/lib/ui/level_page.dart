@@ -288,12 +288,7 @@ class _LevelPageState extends State<LevelPage> {
       child: LessonScaffold(
         subject: 'english',
         title: level.title,
-        phase:
-            (level.isBoss ||
-                level.stage == Stage.review ||
-                level.stage == Stage.remediation)
-            ? 2
-            : 1,
+        phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         report: englishReportButton(gameId: 'level'),
         body: Column(
