@@ -31,6 +31,8 @@ void main() {
       );
       expect(serviceIds.add(id), isTrue, reason: '合并 $id');
       expect(['A', 'B', 'C'], contains(e['class']));
+      // 分层：A 类为核心（要会用、会算、会做），B、C 为了解（问到一次即可）。
+      expect(e['tier'], e['class'] == 'A' ? 'core' : 'know', reason: id);
       // 章号一致：1.1.1 必须落在 u01。
       expect(
         (e['mapId'] as String).split('.').first,
