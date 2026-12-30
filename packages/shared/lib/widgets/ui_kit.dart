@@ -37,10 +37,8 @@ class UiTokens {
   static const Duration tapFeedback = Duration(milliseconds: 150);
 
   /// 读取系统「减少动效」：开启则无过渡，否则取 [normal]（上限 300ms，§2）。
-  static Duration transition(
-    BuildContext context, [
-    Duration normal = maxTransition,
-  ]) {
+  static Duration transition(BuildContext context,
+      [Duration normal = maxTransition]) {
     if (MediaQuery.maybeOf(context)?.disableAnimations ?? false) {
       return Duration.zero;
     }
@@ -59,12 +57,13 @@ class UiContentFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Align(
-    alignment: Alignment.topCenter,
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: UiTokens.maxContentWidth),
-      child: child,
-    ),
-  );
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints:
+              const BoxConstraints(maxWidth: UiTokens.maxContentWidth),
+          child: child,
+        ),
+      );
 }
 
 /// 主按钮：整行宽、高 56、文字 ≥ 18；同屏最多一个（§5）。
@@ -82,20 +81,20 @@ class PrimaryActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: double.infinity,
-    height: UiTokens.primaryButtonHeight,
-    child: FilledButton(
-      onPressed: onPressed,
-      style: FilledButton.styleFrom(
-        backgroundColor: color,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(UiTokens.buttonRadius),
+        width: double.infinity,
+        height: UiTokens.primaryButtonHeight,
+        child: FilledButton(
+          onPressed: onPressed,
+          style: FilledButton.styleFrom(
+            backgroundColor: color,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(UiTokens.buttonRadius),
+            ),
+            textStyle: const TextStyle(fontSize: UiTokens.buttonFont),
+          ),
+          child: Text(label),
         ),
-        textStyle: const TextStyle(fontSize: UiTokens.buttonFont),
-      ),
-      child: Text(label),
-    ),
-  );
+      );
 }
 
 /// 次按钮：描边样式，不与主按钮同色填充（§5）。
@@ -111,19 +110,19 @@ class SecondaryActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: double.infinity,
-    height: UiTokens.primaryButtonHeight,
-    child: OutlinedButton(
-      onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(UiTokens.buttonRadius),
+        width: double.infinity,
+        height: UiTokens.primaryButtonHeight,
+        child: OutlinedButton(
+          onPressed: onPressed,
+          style: OutlinedButton.styleFrom(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(UiTokens.buttonRadius),
+            ),
+            textStyle: const TextStyle(fontSize: UiTokens.buttonFont),
+          ),
+          child: Text(label),
         ),
-        textStyle: const TextStyle(fontSize: UiTokens.buttonFont),
-      ),
-      child: Text(label),
-    ),
-  );
+      );
 }
 
 /// 学科卡：图标＋科名，整卡可点，可选静态角标圆点（§3、§5）。
@@ -170,10 +169,8 @@ class SubjectCard extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     name,
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: theme.textTheme.titleLarge
+                        ?.copyWith(fontSize: 22, fontWeight: FontWeight.w600),
                   ),
                 ],
               ),
@@ -186,10 +183,8 @@ class SubjectCard extends StatelessWidget {
                   key: const ValueKey('subject-dot'),
                   width: 12,
                   height: 12,
-                  decoration: BoxDecoration(
-                    color: color,
-                    shape: BoxShape.circle,
-                  ),
+                  decoration:
+                      BoxDecoration(color: color, shape: BoxShape.circle),
                 ),
               ),
           ],
@@ -266,18 +261,14 @@ class TaskCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        heading,
-                        key: headingKey,
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          fontSize: 22,
-                        ),
-                      ),
+                      Text(heading,
+                          key: headingKey,
+                          style: theme.textTheme.titleLarge
+                              ?.copyWith(fontSize: 22)),
                       if (state == TaskCardState.available)
-                        Text(
-                          '约 $minutes 分钟',
-                          style: const TextStyle(fontSize: UiTokens.bodyFont),
-                        ),
+                        Text('约 $minutes 分钟',
+                            style:
+                                const TextStyle(fontSize: UiTokens.bodyFont)),
                       if (extra != null) extra!,
                     ],
                   ),
@@ -286,11 +277,10 @@ class TaskCard extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             PrimaryActionButton(
-              key: buttonKey,
-              label: button,
-              onPressed: onPressed,
-              color: color,
-            ),
+                key: buttonKey,
+                label: button,
+                onPressed: onPressed,
+                color: color),
           ],
         ),
       ),
@@ -327,10 +317,8 @@ class StepProgressBar extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        Text(
-          '第 $shown / $total 步',
-          style: const TextStyle(fontSize: UiTokens.bodyFont),
-        ),
+        Text('第 $shown / $total 步',
+            style: const TextStyle(fontSize: UiTokens.bodyFont)),
       ],
     );
   }
@@ -371,11 +359,9 @@ class SettlementFrame extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              headline,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.headlineSmall,
-            ),
+            Text(headline,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.headlineSmall),
             const SizedBox(height: 24),
             Wrap(
               alignment: WrapAlignment.center,
@@ -389,28 +375,22 @@ class SettlementFrame extends StatelessWidget {
                   ),
                 if (rest > 0)
                   Chip(
-                    label: Text(
-                      '还有 $rest 个',
-                      style: const TextStyle(fontSize: 16),
-                    ),
+                    label:
+                        Text('还有 $rest 个', style: const TextStyle(fontSize: 16)),
                   ),
               ],
             ),
             if (principle != null && principle!.isNotEmpty) ...[
               const SizedBox(height: 16),
-              Text(
-                '你刚才用到的道理：$principle',
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: UiTokens.bodyFont),
-              ),
+              Text('你刚才用到的道理：$principle',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: UiTokens.bodyFont)),
             ],
             if (rewardLine != null && rewardLine!.isNotEmpty) ...[
               const SizedBox(height: 16),
-              Text(
-                rewardLine!,
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: UiTokens.bodyFont),
-              ),
+              Text(rewardLine!,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: UiTokens.bodyFont)),
             ],
             const SizedBox(height: 24),
             PrimaryActionButton(label: primaryLabel, onPressed: onPrimary),
@@ -443,9 +423,7 @@ class SubjectTopBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     const touch = BoxConstraints(
-      minWidth: UiTokens.minTouch,
-      minHeight: UiTokens.minTouch,
-    );
+        minWidth: UiTokens.minTouch, minHeight: UiTokens.minTouch);
     return SafeArea(
       bottom: false,
       child: Padding(
@@ -460,15 +438,11 @@ class SubjectTopBar extends StatelessWidget implements PreferredSizeWidget {
               onPressed: onBack,
             ),
             Expanded(
-              child: Text(
-                title,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+              child: Text(title,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      fontSize: 22, fontWeight: FontWeight.w600)),
             ),
             IconButton(
               key: const Key('top-bar-home'),
@@ -499,29 +473,27 @@ class ComingSoonView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(title)),
-    body: UiContentFrame(
-      child: Padding(
-        padding: const EdgeInsets.all(UiTokens.pagePadding),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.construction_rounded, size: 72),
-            const SizedBox(height: 16),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 18),
+        appBar: AppBar(title: Text(title)),
+        body: UiContentFrame(
+          child: Padding(
+            padding: const EdgeInsets.all(UiTokens.pagePadding),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.construction_rounded, size: 72),
+                const SizedBox(height: 16),
+                Text(message,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 18)),
+                const SizedBox(height: 24),
+                PrimaryActionButton(
+                  key: const Key('coming-soon-home'),
+                  label: '回首页',
+                  onPressed: onHome,
+                ),
+              ],
             ),
-            const SizedBox(height: 24),
-            PrimaryActionButton(
-              key: const Key('coming-soon-home'),
-              label: '回首页',
-              onPressed: onHome,
-            ),
-          ],
+          ),
         ),
-      ),
-    ),
-  );
+      );
 }

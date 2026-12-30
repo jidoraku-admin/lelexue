@@ -2,26 +2,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/widgets/widgets.dart';
 
-Widget _host(Widget child) =>
-    MaterialApp(home: Scaffold(body: Center(child: child)));
+Widget _host(Widget child) => MaterialApp(home: Scaffold(body: Center(child: child)));
 
 void main() {
   group('XpBar', () {
     testWidgets('shows current / total and fills by ratio', (tester) async {
       await tester.pumpWidget(_host(const XpBar(current: 30, total: 60)));
       expect(find.text('经验 30 / 60'), findsOneWidget);
-      final indicator = tester.widget<LinearProgressIndicator>(
-          find.byType(LinearProgressIndicator));
+      final indicator = tester.widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator));
       expect(indicator.value, 0.5);
     });
 
-    testWidgets('clamps progress to full when current exceeds total',
-        (tester) async {
-      await tester.pumpWidget(
-          _host(const XpBar(current: 99, total: 60, label: '等级经验')));
+    testWidgets('clamps progress to full when current exceeds total', (tester) async {
+      await tester.pumpWidget(_host(const XpBar(current: 99, total: 60, label: '等级经验')));
       expect(find.text('等级经验 99 / 60'), findsOneWidget);
-      final indicator = tester.widget<LinearProgressIndicator>(
-          find.byType(LinearProgressIndicator));
+      final indicator = tester.widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator));
       expect(indicator.value, 1.0);
     });
 
@@ -71,8 +66,7 @@ void main() {
   });
 
   group('RewardToast', () {
-    testWidgets('shows message and calls onDismissed after duration',
-        (tester) async {
+    testWidgets('shows message and calls onDismissed after duration', (tester) async {
       var dismissed = 0;
       await tester.pumpWidget(_host(RewardToast(
         message: '获得 5 粟米',
@@ -90,8 +84,7 @@ void main() {
       // 淡出后不再接收点击
       await tester.pump(const Duration(milliseconds: 300));
       final ignore = tester.widget<IgnorePointer>(
-        find.descendant(
-            of: find.byType(RewardToast), matching: find.byType(IgnorePointer)),
+        find.descendant(of: find.byType(RewardToast), matching: find.byType(IgnorePointer)),
       );
       expect(ignore.ignoring, isTrue);
 
@@ -105,21 +98,18 @@ void main() {
     testWidgets('XpBar 当前经验为 0 时进度为 0', (tester) async {
       await tester.pumpWidget(_host(const XpBar(current: 0, total: 10)));
       expect(find.text('经验 0 / 10'), findsOneWidget);
-      final indicator = tester.widget<LinearProgressIndicator>(
-          find.byType(LinearProgressIndicator));
+      final indicator = tester.widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator));
       expect(indicator.value, 0.0);
     });
 
     testWidgets('BadgeWall 空列表不报错且无徽章图标', (tester) async {
-      await tester.pumpWidget(_host(const SizedBox(
-          width: 300, height: 100, child: BadgeWall(badges: []))));
+      await tester.pumpWidget(_host(const SizedBox(width: 300, height: 100, child: BadgeWall(badges: []))));
       expect(find.byIcon(Icons.emoji_events), findsNothing);
       expect(find.byIcon(Icons.lock_outline), findsNothing);
     });
 
     test('BadgeWall 每行数必须大于 0', () {
-      expect(() => BadgeWall(badges: const [], crossAxisCount: 0),
-          throwsAssertionError);
+      expect(() => BadgeWall(badges: const [], crossAxisCount: 0), throwsAssertionError);
     });
 
     testWidgets('CoinCounter 为 0 时显示 粟米 0', (tester) async {
@@ -128,8 +118,7 @@ void main() {
     });
 
     testWidgets('RewardToast 未设置回调时到时不报错', (tester) async {
-      await tester.pumpWidget(_host(
-          const RewardToast(message: '获得徽章', duration: Duration(seconds: 1))));
+      await tester.pumpWidget(_host(const RewardToast(message: '获得徽章', duration: Duration(seconds: 1))));
       await tester.pump(const Duration(seconds: 2));
       expect(tester.takeException(), isNull);
     });

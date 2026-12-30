@@ -10,24 +10,12 @@ import '../core/core.dart';
 /// 进度键：`<subject>.<userId>.<scope>`。
 class ProgressKey {
   /// 校验规范第 2 节约束，违反抛 [ArgumentError]。
-  ProgressKey({
-    required this.subject,
-    required this.userId,
-    required this.scope,
-  }) {
+  ProgressKey({required this.subject, required this.userId, required this.scope}) {
     if (!_scopePattern.hasMatch(scope)) {
-      throw ArgumentError.value(
-        scope,
-        'scope',
-        'scope must match [a-z0-9._-]+',
-      );
+      throw ArgumentError.value(scope, 'scope', 'scope must match [a-z0-9._-]+');
     }
     if (scope.contains(userId.value) || scope.contains(encodeUserId(userId))) {
-      throw ArgumentError.value(
-        scope,
-        'scope',
-        'scope must not contain the user id',
-      );
+      throw ArgumentError.value(scope, 'scope', 'scope must not contain the user id');
     }
   }
 
@@ -55,8 +43,7 @@ class ProgressKey {
   String get value => '${subject.wireName}.${encodeUserId(userId)}.$scope';
 
   @override
-  bool operator ==(Object other) =>
-      other is ProgressKey && other.value == value;
+  bool operator ==(Object other) => other is ProgressKey && other.value == value;
 
   @override
   int get hashCode => value.hashCode;
@@ -85,8 +72,7 @@ class InMemoryProgressStorage implements ProgressStorage {
   Future<String?> read(ProgressKey key) async => _data[key.value];
 
   @override
-  Future<void> write(ProgressKey key, String value) async =>
-      _data[key.value] = value;
+  Future<void> write(ProgressKey key, String value) async => _data[key.value] = value;
 
   @override
   Future<void> remove(ProgressKey key) async => _data.remove(key.value);
@@ -104,11 +90,7 @@ Future<bool> migrateLegacyProgress({
   required Future<String?> Function() legacyRead,
   required Future<void> Function() legacyRemove,
 }) async {
-  final marker = ProgressKey(
-    subject: subject,
-    userId: userId,
-    scope: 'migrated',
-  );
+  final marker = ProgressKey(subject: subject, userId: userId, scope: 'migrated');
   final target = ProgressKey(subject: subject, userId: userId, scope: scope);
   if (await storage.read(marker) != null) return false;
   if (await storage.read(target) != null) return false;

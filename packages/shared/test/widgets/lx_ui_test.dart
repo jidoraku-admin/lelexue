@@ -43,8 +43,8 @@ void main() {
       }
     }
     expect(_ratio(Colors.white, LxColors.brandEnd), greaterThanOrEqualTo(3.0));
-    expect(
-        _ratio(LxColors.text, LxColors.background), greaterThanOrEqualTo(4.5));
+    expect(_ratio(LxColors.text, LxColors.background),
+        greaterThanOrEqualTo(4.5));
     expect(_ratio(LxColors.textSecondary, LxColors.background),
         greaterThanOrEqualTo(4.5));
   });

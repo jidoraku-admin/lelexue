@@ -3,16 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 Widget _scaffold() => MaterialApp(
-      theme: UiTokens.theme(),
-      home: LessonScaffold(
-        subject: 'math',
-        title: '加法',
-        step: 1,
-        total: 4,
-        onClose: () {},
-        body: const Text('题干'),
-      ),
-    );
+  theme: UiTokens.theme(),
+  home: LessonScaffold(
+    subject: 'math',
+    title: '加法',
+    step: 1,
+    total: 4,
+    onClose: () {},
+    body: const Text('题干'),
+  ),
+);
 
 void main() {
   testWidgets('版心：1280 宽居中、限宽并放大字号', (tester) async {

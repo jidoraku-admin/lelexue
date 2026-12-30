@@ -22,11 +22,7 @@ enum MergeKind {
 
 /// 一条服务端快照。
 class ProgressSnapshot {
-  const ProgressSnapshot({
-    required this.unit,
-    required this.progress,
-    required this.updatedAt,
-  });
+  const ProgressSnapshot({required this.unit, required this.progress, required this.updatedAt});
 
   /// 本科单元码（已去掉学科前缀）。
   final String unit;
@@ -40,8 +36,7 @@ String? unitOfSubject(SubjectCode subject, String serverUnit) {
     return serverUnit.contains(':') || serverUnit.isEmpty ? null : serverUnit;
   }
   final prefix = subject.wireName + ':';
-  if (!serverUnit.startsWith(prefix) || serverUnit.length == prefix.length)
-    return null;
+  if (!serverUnit.startsWith(prefix) || serverUnit.length == prefix.length) return null;
   return serverUnit.substring(prefix.length);
 }
 
@@ -64,13 +59,11 @@ List<ProgressSnapshot>? parseSnapshots(SubjectCode subject, String body) {
     final code = unitOfSubject(subject, unit);
     final time = DateTime.tryParse(at);
     if (code == null || time == null) continue;
-    out.add(
-      ProgressSnapshot(
-        unit: code,
-        progress: Map<String, Object?>.from(progress),
-        updatedAt: time.toUtc(),
-      ),
-    );
+    out.add(ProgressSnapshot(
+      unit: code,
+      progress: Map<String, Object?>.from(progress),
+      updatedAt: time.toUtc(),
+    ));
   }
   return out;
 }
@@ -85,8 +78,7 @@ Map<String, Object?> mergeProgress({
   DateTime? localUpdatedAt,
   required DateTime remoteUpdatedAt,
 }) {
-  final remoteNewer =
-      localUpdatedAt == null || remoteUpdatedAt.isAfter(localUpdatedAt);
+  final remoteNewer = localUpdatedAt == null || remoteUpdatedAt.isAfter(localUpdatedAt);
   final out = <String, Object?>{};
   for (final key in {...local.keys, ...remote.keys}) {
     final hasL = local.containsKey(key);
@@ -206,12 +198,8 @@ class ProgressPullClient {
     if (_rejectedToken == token) {
       return const ProgressPullResult(ProgressPullStatus.unauthorized);
     }
-    final basePath = base.path.endsWith('/')
-        ? base.path.substring(0, base.path.length - 1)
-        : base.path;
-    final uri = base.replace(
-      path: basePath + '/api/data-platform/progress/snapshots',
-    );
+    final basePath = base.path.endsWith('/') ? base.path.substring(0, base.path.length - 1) : base.path;
+    final uri = base.replace(path: basePath + '/api/data-platform/progress/snapshots');
     try {
       var res = await httpGet(uri, {'Authorization': 'Bearer ' + token});
       if (res.status == 401 && renewToken != null) {
@@ -228,8 +216,7 @@ class ProgressPullClient {
         return const ProgressPullResult(ProgressPullStatus.failed);
       }
       final snaps = parseSnapshots(subject, res.body);
-      if (snaps == null)
-        return const ProgressPullResult(ProgressPullStatus.failed);
+      if (snaps == null) return const ProgressPullResult(ProgressPullStatus.failed);
       return ProgressPullResult(ProgressPullStatus.ok, snaps);
     } catch (_) {
       return const ProgressPullResult(ProgressPullStatus.failed);

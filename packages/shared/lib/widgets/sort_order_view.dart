@@ -139,10 +139,10 @@ class _SortOrderViewState extends State<SortOrderView> {
                 onPressed: done
                     ? null
                     : () => setState(() {
-                        _e.reset();
-                        _last = null;
-                        _selected = null;
-                      }),
+                          _e.reset();
+                          _last = null;
+                          _selected = null;
+                        }),
                 child: Text(widget.resetLabel),
               ),
               const SizedBox(width: 12),

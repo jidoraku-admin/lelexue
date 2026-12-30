@@ -5,19 +5,19 @@ import 'package:shared/widgets/widgets.dart';
 const _banned = ['赶考', '考场', '考试', '考官', '重考', '大考', '倒计时', '排名'];
 
 List<LunxueItem> items(int n) => [
-      for (var i = 0; i < n; i++)
-        LunxueItem(
-          id: 'q$i',
-          knowledgePointId: 'kp$i',
-          builder: (c, answer) => Column(
-            children: [
-              Text('题$i'),
-              TextButton(onPressed: () => answer(true), child: Text('对$i')),
-              TextButton(onPressed: () => answer(false), child: Text('错$i')),
-            ],
-          ),
-        ),
-    ];
+  for (var i = 0; i < n; i++)
+    LunxueItem(
+      id: 'q$i',
+      knowledgePointId: 'kp$i',
+      builder: (c, answer) => Column(
+        children: [
+          Text('题$i'),
+          TextButton(onPressed: () => answer(true), child: Text('对$i')),
+          TextButton(onPressed: () => answer(false), child: Text('错$i')),
+        ],
+      ),
+    ),
+];
 
 Future<void> pump(WidgetTester t, Widget w) async {
   t.view.physicalSize = const Size(800, 1600);

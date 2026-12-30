@@ -4,8 +4,7 @@
 library settlement_panel;
 
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart'
-    show MaterialTapTargetSize, TextButton;
+import 'package:material_ui/material_ui.dart' show MaterialTapTargetSize, TextButton;
 
 import 'lx_ui.dart';
 import 'mascot.dart';
@@ -18,10 +17,10 @@ int settlementStars(int firstTryCorrect, int total) =>
 
 /// 乐乐表情：三星开心，两星加油，其余想一想（鼓励而不责备）。
 MascotPose settlementPose(int stars) => switch (stars) {
-  3 => MascotPose.happy,
-  2 => MascotPose.cheer,
-  _ => MascotPose.think,
-};
+      3 => MascotPose.happy,
+      2 => MascotPose.cheer,
+      _ => MascotPose.think,
+    };
 
 /// 标题按「是否做成」取（S-76-g、S-76-o）：做成了（学科传 completed: true）1 星以上用肯定语；
 /// 0 星＝没有一次通过，如实说「这一关还没过」并鼓励再试，不写「做成了」；
@@ -114,19 +113,16 @@ class SettlementPanel extends StatelessWidget {
         // 小屏（高度不足 600，或字体放大后）：缩小乐乐、按钮随内容一起滚动，
         // 星级与列表不被压缩（S-78-a）。
         final scale = MediaQuery.maybeOf(context)?.textScaler.scale(1) ?? 1;
-        final compact =
-            box.maxHeight.isFinite &&
+        final compact = box.maxHeight.isFinite &&
             box.maxWidth < 600 &&
             (box.maxHeight < 600 || box.maxHeight < 600 * scale);
         // 固定按钮只在剩余高度够放下内容区时才用（S-81-a）：嵌进课页壳后可用高度常被
         // 外层固定底栏吃掉，若仍固定按钮，内容区视口会被挤成 0 高，星与列表不可见也滚不动。
-        final buttons =
-            (onNext != null ? 1 : 0) +
+        final buttons = (onNext != null ? 1 : 0) +
             (onReplay != null ? 1 : 0) +
             (onBackToLesson != null ? 1 : 0);
         final actionsH = buttons * 60.0 + 16;
-        final canPin =
-            !box.maxHeight.isFinite ||
+        final canPin = !box.maxHeight.isFinite ||
             box.maxHeight - actionsH >= _kMinPinnedContentHeight;
         if (pinActions && canPin) return _buildPinned(stars, shown, compact);
         return _buildScrolling(stars, shown, compact);
@@ -154,110 +150,108 @@ class SettlementPanel extends StatelessWidget {
   }
 
   List<Widget> _content(int stars, int shown, {bool compact = false}) => [
-    Mascot(settlementPose(stars), size: compact ? 72 : 140),
-    const SizedBox(height: 12),
-    Text(
-      settlementHeadline(stars, completed: completed),
-      textAlign: TextAlign.center,
-      style: const TextStyle(
-        fontSize: 24,
-        fontWeight: FontWeight.w800,
-        color: LxColors.text,
-      ),
-    ),
-    const SizedBox(height: 12),
-    if (settlementSubline(stars, completed: completed) case final sub?) ...[
-      Text(
-        sub,
-        textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 16, color: LxColors.textSecondary),
-      ),
-      const SizedBox(height: 8),
-    ],
-    LxStars(count: stars, size: 44),
-    const SizedBox(height: 8),
-    Text(
-      '一次答对 $shown / $total 题',
-      style: const TextStyle(fontSize: 16, color: LxColors.textSecondary),
-    ),
-    if (rewardText != null && rewardText!.isNotEmpty) ...[
-      const SizedBox(height: 16),
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        decoration: BoxDecoration(
-          color: LxColors.explainBg,
-          borderRadius: BorderRadius.circular(LxTheme.cardRadius),
-        ),
-        child: Text(
-          rewardText!,
+        Mascot(settlementPose(stars), size: compact ? 72 : 140),
+        const SizedBox(height: 12),
+        Text(
+          settlementHeadline(stars, completed: completed),
           textAlign: TextAlign.center,
           style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
+            fontSize: 24,
+            fontWeight: FontWeight.w800,
             color: LxColors.text,
           ),
         ),
-      ),
-    ],
-    if (learned.isNotEmpty) ...[
-      const SizedBox(height: 16),
-      SettlementLearnedList(items: learned),
-    ],
-  ];
-
-  List<Widget> _linkActions() => [
-    if (onNext != null) LxButton.primary(label: nextLabel, onPressed: onNext),
-    if (onReplay != null) ...[
-      if (onNext != null) const SizedBox(height: 12),
-      LxButton.secondary(label: replayLabel, onPressed: onReplay),
-    ],
-    if (onBackToLesson != null) ...[
-      const SizedBox(height: 4),
-      TextButton(
-        onPressed: onBackToLesson,
-        style: TextButton.styleFrom(
-          minimumSize: const Size(44, 44),
-          tapTargetSize: MaterialTapTargetSize.padded,
-          foregroundColor: LxColors.textSecondary,
-        ),
-        child: Text(backLabel, style: const TextStyle(fontSize: 14)),
-      ),
-    ],
-  ];
-
-  List<Widget> _actions({bool compact = false}) => [
-    if (backAsLink)
-      ..._linkActions()
-    else if (compact && onReplay != null && onBackToLesson != null) ...[
-      if (onNext != null) LxButton.primary(label: nextLabel, onPressed: onNext),
-      if (onNext != null) const SizedBox(height: 8),
-      // 小屏：两个次要按钮并排，给内容区多留高度（S-78-a）。
-      Row(
-        children: [
-          Expanded(
-            child: LxButton.secondary(label: replayLabel, onPressed: onReplay),
+        const SizedBox(height: 12),
+        if (settlementSubline(stars, completed: completed) case final sub?) ...[
+          Text(
+            sub,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 16, color: LxColors.textSecondary),
           ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: LxButton.secondary(
-              label: backLabel,
-              onPressed: onBackToLesson,
+          const SizedBox(height: 8),
+        ],
+        LxStars(count: stars, size: 44),
+        const SizedBox(height: 8),
+        Text(
+          '一次答对 $shown / $total 题',
+          style: const TextStyle(fontSize: 16, color: LxColors.textSecondary),
+        ),
+        if (rewardText != null && rewardText!.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            decoration: BoxDecoration(
+              color: LxColors.explainBg,
+              borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+            ),
+            child: Text(
+              rewardText!,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: LxColors.text,
+              ),
             ),
           ),
         ],
-      ),
-    ] else ...[
-      if (onNext != null) LxButton.primary(label: nextLabel, onPressed: onNext),
-      if (onReplay != null) ...[
-        const SizedBox(height: 12),
-        LxButton.secondary(label: replayLabel, onPressed: onReplay),
-      ],
-      if (onBackToLesson != null) ...[
-        const SizedBox(height: 12),
-        LxButton.secondary(label: backLabel, onPressed: onBackToLesson),
-      ],
-    ],
-  ];
+        if (learned.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          SettlementLearnedList(items: learned),
+        ],
+      ];
+
+  List<Widget> _linkActions() => [
+        if (onNext != null) LxButton.primary(label: nextLabel, onPressed: onNext),
+        if (onReplay != null) ...[
+          if (onNext != null) const SizedBox(height: 12),
+          LxButton.secondary(label: replayLabel, onPressed: onReplay),
+        ],
+        if (onBackToLesson != null) ...[
+          const SizedBox(height: 4),
+          TextButton(
+            onPressed: onBackToLesson,
+            style: TextButton.styleFrom(
+              minimumSize: const Size(44, 44),
+              tapTargetSize: MaterialTapTargetSize.padded,
+              foregroundColor: LxColors.textSecondary,
+            ),
+            child: Text(backLabel, style: const TextStyle(fontSize: 14)),
+          ),
+        ],
+      ];
+
+  List<Widget> _actions({bool compact = false}) => [
+        if (backAsLink) ..._linkActions() else if (compact && onReplay != null && onBackToLesson != null) ...[
+          if (onNext != null)
+            LxButton.primary(label: nextLabel, onPressed: onNext),
+          if (onNext != null) const SizedBox(height: 8),
+          // 小屏：两个次要按钮并排，给内容区多留高度（S-78-a）。
+          Row(
+            children: [
+              Expanded(
+                  child:
+                      LxButton.secondary(label: replayLabel, onPressed: onReplay)),
+              const SizedBox(width: 8),
+              Expanded(
+                child:
+                    LxButton.secondary(label: backLabel, onPressed: onBackToLesson),
+              ),
+            ],
+          ),
+        ] else ...[
+          if (onNext != null)
+            LxButton.primary(label: nextLabel, onPressed: onNext),
+          if (onReplay != null) ...[
+            const SizedBox(height: 12),
+            LxButton.secondary(label: replayLabel, onPressed: onReplay),
+          ],
+          if (onBackToLesson != null) ...[
+            const SizedBox(height: 12),
+            LxButton.secondary(label: backLabel, onPressed: onBackToLesson),
+          ],
+        ],
+      ];
 
   Widget _buildPinned(int stars, int shown, bool compact) {
     return Column(
@@ -281,9 +275,8 @@ class SettlementPanel extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
             child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: _actions(compact: compact),
-            ),
+                mainAxisSize: MainAxisSize.min,
+                children: _actions(compact: compact)),
           ),
         ),
       ],
@@ -327,10 +320,8 @@ class _SettlementLearnedListState extends State<SettlementLearnedList> {
                 () => _open.contains(i) ? _open.remove(i) : _open.add(i),
               ),
               child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 10,
-                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 decoration: BoxDecoration(
                   color: LxColors.explainBg,
                   borderRadius: BorderRadius.circular(LxTheme.cardRadius),

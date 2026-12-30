@@ -45,11 +45,9 @@ class _AudioCaptionState extends State<AudioCaption> {
         if (!s.enabled) return const SizedBox.shrink();
         if (!s.canReveal(widget.playedCount)) {
           final left = s.requiredPlays - widget.playedCount;
-          return Text(
-            '再听 $left 遍后可看字',
-            key: const Key('caption-locked'),
-            style: Theme.of(context).textTheme.bodySmall,
-          );
+          return Text('再听 $left 遍后可看字',
+              key: const Key('caption-locked'),
+              style: Theme.of(context).textTheme.bodySmall);
         }
         return Column(
           mainAxisSize: MainAxisSize.min,
@@ -60,12 +58,10 @@ class _AudioCaptionState extends State<AudioCaption> {
               child: Text(_shown ? '收起文字' : '看字'),
             ),
             if (_shown)
-              Text(
-                widget.text,
-                key: const Key('caption-text'),
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              Text(widget.text,
+                  key: const Key('caption-text'),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleMedium),
           ],
         );
       },
@@ -86,11 +82,9 @@ class CaptionSwitchTile extends StatelessWidget {
       builder: (context, _) => SwitchListTile(
         key: const Key('caption-switch'),
         title: const Text('听力字幕'),
-        subtitle: Text(
-          settings.enabled
-              ? '听满 ${settings.requiredPlays} 遍后可以看字'
-              : '已关闭，听力全程不显示文字',
-        ),
+        subtitle: Text(settings.enabled
+            ? '听满 ${settings.requiredPlays} 遍后可以看字'
+            : '已关闭，听力全程不显示文字'),
         value: settings.enabled,
         onChanged: settings.setEnabled,
       ),

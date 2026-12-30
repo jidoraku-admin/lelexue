@@ -61,19 +61,8 @@ Set<int> _cmap(Uint8List d) {
 // S-81-c：只豁免默认就按 emoji 呈现的字符；★ ✓ ✗ ❤ ☁ 等文本呈现的符号会触发
 // Noto Sans Symbols2 回退（网页版请求 fonts.gstatic.com），必须在自带字体里。
 const _emojiPresentation = <int>{
-  0x2705,
-  0x2728,
-  0x2753,
-  0x2795,
-  0x2796,
-  0x26A1,
-  0x26AA,
-  0x26AB,
-  0x26BD,
-  0x26F5,
-  0x26FD,
-  0x200D,
-  0xFE0F,
+  0x2705, 0x2728, 0x2753, 0x2795, 0x2796, 0x26A1, 0x26AA, 0x26AB,
+  0x26BD, 0x26F5, 0x26FD, 0x200D, 0xFE0F,
 };
 bool _emojiLike(int c) => c >= 0x1F000 || _emojiPresentation.contains(c);
 
@@ -136,8 +125,7 @@ Set<int> dartLiteralRunes(String src) {
 
 void main() {
   test('S-81-e：字面量扫描排除注释、还原转义，未覆盖符号会被抓到', () {
-    const src =
-        "// 注释里的 ◈\nconst a = 'x\u25BE';\nconst b = '\\u{1F600}\\u2B50';\n/* ◆ */ const c = r'\\u2B50◇';";
+    const src = "// 注释里的 ◈\nconst a = 'x\u25BE';\nconst b = '\\u{1F600}\\u2B50';\n/* ◆ */ const c = r'\\u2B50◇';";
     final r = dartLiteralRunes(src);
     expect(r.contains(0x25C8), isFalse);
     expect(r.contains(0x25C6), isFalse);

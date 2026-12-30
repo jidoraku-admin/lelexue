@@ -39,24 +39,20 @@ class _RestHintBarState extends State<RestHintBar> {
             Icon(Icons.self_improvement, color: color),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(
-                widget.message,
-                style: TextStyle(fontSize: UiTokens.bodyFont, color: color),
-              ),
+              child: Text(widget.message,
+                  style: TextStyle(fontSize: UiTokens.bodyFont, color: color)),
             ),
             const SizedBox(width: 8),
             TextButton(
               style: TextButton.styleFrom(
-                minimumSize: const Size(UiTokens.minTouch, UiTokens.minTouch),
-              ),
+                  minimumSize:
+                      const Size(UiTokens.minTouch, UiTokens.minTouch)),
               onPressed: () {
                 setState(() => _dismissed = true);
                 widget.onDismiss?.call();
               },
-              child: const Text(
-                '知道了',
-                style: TextStyle(fontSize: UiTokens.bodyFont),
-              ),
+              child: const Text('知道了',
+                  style: TextStyle(fontSize: UiTokens.bodyFont)),
             ),
           ],
         ),

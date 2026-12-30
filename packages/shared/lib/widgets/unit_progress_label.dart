@@ -36,11 +36,7 @@ class UnitProgressLabel extends StatelessWidget {
         text,
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          color: color,
-        ),
+        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: color),
       ),
     );
   }

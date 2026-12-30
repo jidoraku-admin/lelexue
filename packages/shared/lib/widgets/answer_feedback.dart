@@ -34,9 +34,7 @@ class AnswerFeedback extends StatefulWidget {
 class _AnswerFeedbackState extends State<AnswerFeedback>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 500),
-  );
+      vsync: this, duration: const Duration(milliseconds: 500));
   bool _silent = true;
 
   @override
@@ -51,9 +49,8 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
   Future<void> _play() async {
     final s = widget._sound;
     if (s == null) return;
-    final ok = await s.play(
-      widget.correct ? FeedbackTone.correct : FeedbackTone.wrong,
-    );
+    final ok =
+        await s.play(widget.correct ? FeedbackTone.correct : FeedbackTone.wrong);
     if (!mounted) return;
     setState(() => _silent = !ok);
   }
@@ -82,10 +79,7 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
             final t = reduce ? 1.0 : _c.value;
             return Transform.translate(
               offset: Offset(ok ? 0.0 : _shake(t), 0),
-              child: Transform.scale(
-                scale: ok ? _bounce(t) : 1.0,
-                child: child,
-              ),
+              child: Transform.scale(scale: ok ? _bounce(t) : 1.0, child: child),
             );
           },
           child: Container(
@@ -100,34 +94,23 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      ok ? Icons.check_circle : Icons.lightbulb_outline,
-                      color: color,
-                      size: 32,
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      word,
+                Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(ok ? Icons.check_circle : Icons.lightbulb_outline,
+                      color: color, size: 32),
+                  const SizedBox(width: 8),
+                  Text(word,
                       style: TextStyle(
-                        fontSize: UiTokens.buttonFont,
-                        color: color,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    if (_silent) ...[
-                      const SizedBox(width: 12),
-                      Icon(Icons.volume_off, size: 18, color: color),
-                      Text(
-                        ' 声音已关闭',
+                          fontSize: UiTokens.buttonFont,
+                          color: color,
+                          fontWeight: FontWeight.w700)),
+                  if (_silent) ...[
+                    const SizedBox(width: 12),
+                    Icon(Icons.volume_off, size: 18, color: color),
+                    Text(' 声音已关闭',
                         key: const Key('feedback-silent-hint'),
-                        style: TextStyle(fontSize: 12, color: color),
-                      ),
-                    ],
+                        style: TextStyle(fontSize: 12, color: color)),
                   ],
-                ),
+                ]),
                 if (why != null) ...[
                   const SizedBox(height: 6),
                   Text(why, style: TextStyle(fontSize: 16, color: color)),

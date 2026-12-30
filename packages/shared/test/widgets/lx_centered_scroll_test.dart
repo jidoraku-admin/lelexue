@@ -36,8 +36,7 @@ void _size(WidgetTester tester, Size s) {
 
 void main() {
   for (final s in const [Size(390, 844), Size(1280, 800)]) {
-    testWidgets('内容少：${s.width.toInt()}×${s.height.toInt()} 垂直居中，上下空白相当',
-        (tester) async {
+    testWidgets('内容少：${s.width.toInt()}×${s.height.toInt()} 垂直居中，上下空白相当', (tester) async {
       _size(tester, s);
       await tester.pumpWidget(_page(contentHeight: 120));
       final area = tester.getRect(find.byType(LxCenteredScroll));

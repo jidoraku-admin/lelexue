@@ -20,8 +20,11 @@ class BadgeView {
 
 /// 徽章墙。只接收数据，不调用接口。
 class BadgeWall extends StatelessWidget {
-  const BadgeWall({super.key, required this.badges, this.crossAxisCount = 4})
-    : assert(crossAxisCount > 0);
+  const BadgeWall({
+    super.key,
+    required this.badges,
+    this.crossAxisCount = 4,
+  }) : assert(crossAxisCount > 0);
 
   final List<BadgeView> badges;
 
