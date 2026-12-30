@@ -635,6 +635,8 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
       MaterialPageRoute<void>(
         builder: (_) => FinalMapPage(
           title: '第 ${lesson.lessonNo} 课 闯一闯',
+          intro: '把这一课的玩法一关一关闯过去，慢慢来，答错也没关系。',
+          stageLabels: [for (final k in kinds) k.label],
           stages: stages,
           onVolumeDone: () => _onSettled(lesson, dare: true),
           stageBuilder: (ctx, stage, onDone) {
@@ -642,17 +644,42 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
             return Scaffold(
               appBar: mathAppBar(kind.label),
               body: Center(
-                child: LxButton.primary(
-                  key: Key('challenge-start-${kind.name}'),
-                  label: '开始这一关',
-                  expand: false,
-                  onPressed: () =>
-                      (widget.openChallengeStep ?? widget.openStep)(
-                        lesson,
-                        kind,
-                        widget.catalog.challenge(lesson, kind),
-                        () => onDone(true),
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        kind.label,
+                        key: const Key('challenge-stage-name'),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        '做完这一关，就回到闯关地图。答错了会有讲解，不扣分。',
+                        key: Key('challenge-stage-hint'),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 16),
+                      ),
+                      const SizedBox(height: 24),
+                      LxButton.primary(
+                        key: Key('challenge-start-${kind.name}'),
+                        label: '开始这一关',
+                        expand: false,
+                        onPressed: () =>
+                            (widget.openChallengeStep ?? widget.openStep)(
+                              lesson,
+                              kind,
+                              widget.catalog.challenge(lesson, kind),
+                              () => onDone(true),
+                            ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );
