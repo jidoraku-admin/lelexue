@@ -4,6 +4,10 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/catalog/math_catalog.dart';
 import 'package:lelexue_math/growth_export.dart';
+import 'package:lelexue_math/progress/math_progress.dart';
+import 'package:lelexue_math/xp/xp_ledger.dart';
+import 'package:shared/core/user_id.dart';
+import 'package:shared/progress/progress_store.dart';
 
 void main() {
   late MathCatalog cat;
@@ -47,5 +51,16 @@ void main() {
     expect(await dueCount('u2'), 0);
     installMathReviewDueReader((_) async => throw StateError('x'));
     expect(await dueCount('u1'), 0);
+  });
+
+  test('mathStartedCount：本机已发放的知识点去重计数，空进度为 0', () async {
+    final id = cat.lessons.first.kpIds.first;
+    final storage = InMemoryProgressStorage();
+    expect(await mathStartedCount('u1', catalog: cat, storage: storage), 0);
+    await MathProgressRepository(storage, userId: UserId('u1')).save(
+      XpLedger.restore(xp: 5, awarded: ['$id|1', '$id|2']),
+    );
+    expect(await mathStartedCount('u1', catalog: cat, storage: storage), 1);
+    expect(await mathStartedCount('u2', catalog: cat, storage: storage), 0);
   });
 }
