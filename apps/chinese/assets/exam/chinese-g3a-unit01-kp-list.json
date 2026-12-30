@@ -1,0 +1,88 @@
+{
+ "_meta": {
+  "subject": "chinese",
+  "grade": 3,
+  "volume": 1,
+  "unit": "u01",
+  "note": "kp id 格式 zh.g3a.u01.lNN.<type>，type: pinyin 字音/word 词语/sentence 句子/extend 积累运用/element 语文要素；l04 指语文园地一"
+ },
+ "knowledgePoints": [
+  {
+   "id": "zh.g3a.u01.l01.pinyin",
+   "name": "第1课 大青树下的小学·字音",
+   "lesson": "1",
+   "type": "pinyin",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u01.l01.word",
+   "name": "第1课 大青树下的小学·词语",
+   "lesson": "1",
+   "type": "word",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u01.l01.sentence",
+   "name": "第1课 大青树下的小学·句子",
+   "lesson": "1",
+   "type": "sentence",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u01.l02.pinyin",
+   "name": "第2课 花的学校·字音",
+   "lesson": "2",
+   "type": "pinyin",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u01.l02.word",
+   "name": "第2课 花的学校·词语",
+   "lesson": "2",
+   "type": "word",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u01.l02.sentence",
+   "name": "第2课 花的学校·句子",
+   "lesson": "2",
+   "type": "sentence",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u01.l03.pinyin",
+   "name": "第3课 不懂就要问·字音",
+   "lesson": "3",
+   "type": "pinyin",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u01.l03.word",
+   "name": "第3课 不懂就要问·词语",
+   "lesson": "3",
+   "type": "word",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u01.l03.sentence",
+   "name": "第3课 不懂就要问·句子",
+   "lesson": "3",
+   "type": "sentence",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u01.l04.extend",
+   "name": "语文园地一·积累运用",
+   "lesson": "园地一",
+   "type": "extend",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u01.l04.element",
+   "name": "语文园地一·语文要素（关注新鲜感词句）",
+   "lesson": "园地一",
+   "type": "element",
+   "itemCount": 3
+  }
+ ]
+}
