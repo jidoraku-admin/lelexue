@@ -107,6 +107,9 @@ class StoryFilm {
   }
 }
 
+/// 打开片子的等待上限：超过就按打不开处理，收起成一行提示。
+const Duration kFilmOpenTimeout = Duration(seconds: 12);
+
 /// 播放后端抽象：应用侧用 video_player 等实现，共通包不绑定具体插件，测试用假实现。
 /// 约定：网页与手机都要支持直接播放与拖动进度（seekTo）。
 abstract class StoryFilmBackend {
