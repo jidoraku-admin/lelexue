@@ -345,6 +345,20 @@ class ExamResultPage extends StatelessWidget {
           const Text('各知识点', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
           for (final k in result.perKp) _kpRow(k),
+          if (paper.untestedKpIds.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            const Text('这次没考到', key: Key('exam-untested-title'), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 4),
+            const Text('下面这些知识点不在本次试卷里，不代表已经掌握；重考时会优先抽到。',
+                style: TextStyle(fontSize: 14)),
+            const SizedBox(height: 8),
+            for (final id in paper.untestedKpIds)
+              Padding(
+                key: Key('exam-untested-$id'),
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Text('· ${_kp(id)?.name ?? id}', style: const TextStyle(fontSize: 16)),
+              ),
+          ],
           const SizedBox(height: 20),
           const Text('每题讲解', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),

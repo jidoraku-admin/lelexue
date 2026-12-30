@@ -168,4 +168,18 @@ class ExamHistoryStore {
     }
     return out;
   }
+
+  /// 分上下次考的单元：各份最近一次成绩按题量加权合成单元成绩；有一份没考过返回 null。
+  Future<int?> combinedUnitScore(String unitId, int partCount) async {
+    if (partCount <= 1) return (await load(ExamScope.unit(unitId))).latest?.score;
+    var sum = 0, n = 0;
+    for (var i = 1; i <= partCount; i++) {
+      final a = (await load(ExamScope.unit(unitId, part: i, partCount: partCount))).latest;
+      if (a == null) return null;
+      final q = a.questionIds.length;
+      sum += a.score * q;
+      n += q;
+    }
+    return n == 0 ? null : (sum / n).round();
+  }
 }

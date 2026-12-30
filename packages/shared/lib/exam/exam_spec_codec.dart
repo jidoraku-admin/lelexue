@@ -14,9 +14,9 @@ class ExamSpecFormatException implements Exception {
 
 const _top = {'editionId', 'volume', 'units', 'midtermUnitIds', 'defaults'};
 const _unitKeys = {'unitId', 'title', 'points'};
-const _pointKeys = {'kpId', 'name', 'lessonId', 'weight'};
+const _pointKeys = {'kpId', 'name', 'lessonId', 'weight', 'kpClass'};
 const _defaultKeys = {
-  'unitCount', 'midtermCount', 'finalCount', 'unitMinutes', 'midtermMinutes', 'finalMinutes',
+  'coreKpPerQuestion', 'unitCount', 'midtermCount', 'finalCount', 'unitMinutes', 'midtermMinutes', 'finalMinutes',
   'poolShare', 'poolFraction', 'excludeRecent', 'passScore', 'masterScore', 'wrongBoost',
   'finalSecondHalfShare',
 };
@@ -82,8 +82,11 @@ ExamSpec parseExamSpec(String json) {
           final lessonId = str(k, 'lessonId', pp);
           final w = k['weight'] ?? 1;
           if (w is! num || w <= 0) errs.add('$pp.weight 须为正数');
-          if (kpId != null && name != null && lessonId != null && w is num && w > 0) {
-            pts.add(ExamKnowledgePoint(kpId: kpId, name: name, lessonId: lessonId, weight: w.toDouble()));
+          final cls = k['kpClass'] == null ? ExamKpClass.core : ExamKpClass.fromCode('${k['kpClass']}');
+          if (cls == null) errs.add('$pp.kpClass 只能是 A、B、C');
+          if (kpId != null && name != null && lessonId != null && w is num && w > 0 && cls != null) {
+            pts.add(ExamKnowledgePoint(
+                kpId: kpId, name: name, lessonId: lessonId, weight: w.toDouble(), kpClass: cls));
           }
         }
       }
@@ -133,17 +136,17 @@ ExamSpec parseExamSpec(String json) {
       final fc = i('finalCount', d.finalCount), um = i('unitMinutes', d.unitMinutes);
       final mm = i('midtermMinutes', d.midtermMinutes), fm = i('finalMinutes', d.finalMinutes);
       final ps = dd('poolShare', d.poolShare, max: 1), pf = dd('poolFraction', d.poolFraction, max: 1);
-      final er = i('excludeRecent', d.excludeRecent);
+      final er = i('excludeRecent', d.excludeRecent), cq = i('coreKpPerQuestion', d.coreKpPerQuestion);
       final pass = i('passScore', d.passScore), mas = i('masterScore', d.masterScore);
       final wb = dd('wrongBoost', d.wrongBoost), fs = dd('finalSecondHalfShare', d.finalSecondHalfShare, max: 1);
       if (pass != null && mas != null && !(pass < mas && mas <= 100)) {
         errs.add(r'$.defaults 须满足 passScore < masterScore <= 100');
       }
-      if (![uc, mc, fc, um, mm, fm, ps, pf, er, pass, mas, wb, fs].contains(null)) {
+      if (![uc, mc, fc, um, mm, fm, ps, pf, er, pass, mas, wb, fs, cq].contains(null)) {
         defaults = ExamDefaults(
           unitCount: uc!, midtermCount: mc!, finalCount: fc!, unitMinutes: um!, midtermMinutes: mm!,
           finalMinutes: fm!, poolShare: ps!, poolFraction: pf!, excludeRecent: er!, passScore: pass!,
-          masterScore: mas!, wrongBoost: wb!, finalSecondHalfShare: fs!,
+          masterScore: mas!, wrongBoost: wb!, finalSecondHalfShare: fs!, coreKpPerQuestion: cq!,
         );
       }
     }
@@ -164,9 +167,6 @@ List<String> _semantic(List<ExamUnit> units, List<String> mids, ExamDefaults d) 
     if (!ids.add(u.unitId)) e.add('单元 ${u.unitId} 重复');
     for (final p in u.points) {
       if (!kps.add(p.kpId)) e.add('知识点 ${p.kpId} 重复');
-    }
-    if (u.points.length > d.unitCount) {
-      e.add('单元 ${u.unitId} 有 ${u.points.length} 个知识点，超过单元测试题量 ${d.unitCount}');
     }
   }
   for (final m in mids) {
@@ -197,23 +197,34 @@ ExamBankReport validateBank(ExamSpec spec, List<ExamQuestion> bank) {
   final known = {for (final u in spec.units) for (final p in u.points) p.kpId: u.unitId};
   final byKp = <String, int>{};
   for (final q in bank) {
-    final unit = known[q.kpId];
-    if (unit == null) {
-      errors.add('题 ${q.id} 的知识点 ${q.kpId} 不在清单内（超纲）');
-    } else if (unit != q.unitId) {
-      errors.add('题 ${q.id} 标注单元 ${q.unitId}，但知识点属于 $unit');
+    for (final k in q.kpIds) {
+      final unit = known[k];
+      if (unit == null) {
+        errors.add('题 ${q.id} 的知识点 $k 不在清单内（超纲）');
+      } else if (unit != q.unitId) {
+        errors.add('题 ${q.id} 标注单元 ${q.unitId}，但知识点属于 $unit');
+      }
     }
-    byKp[q.kpId] = (byKp[q.kpId] ?? 0) + 1;
+    for (final k in q.kpIds) {
+      byKp[k] = (byKp[k] ?? 0) + 1;
+    }
   }
+  // 决定 0097：核心点全部要能考到，每个点至少 2 题（重考不重复）；识记、了解点抽考，缺题只提示。
   for (final u in spec.units) {
-    final perKp = (spec.defaults.unitCount / u.points.length).ceil();
     for (final p in u.points) {
       final n = byKp[p.kpId] ?? 0;
+      final core = p.kpClass == ExamKpClass.core;
       if (n == 0) {
-        errors.add('知识点 ${p.kpId}（${p.name}）没有任何题');
-      } else if (n < perKp * 3) {
-        gaps.add('知识点 ${p.kpId}（${p.name}）只有 $n 题，建议至少 ${perKp * 3}');
+        (core ? errors : gaps).add('知识点 ${p.kpId}（${p.name}）没有任何题');
+      } else if (n < 2) {
+        (core ? errors : gaps).add('知识点 ${p.kpId}（${p.name}）只有 $n 题，至少 2 题才能重考不重复');
+      } else if (core && n < 3) {
+        gaps.add('知识点 ${p.kpId}（${p.name}）只有 $n 题，建议至少 3');
       }
+    }
+    final parts = spec.unitPartCount(u.unitId);
+    if (parts > 1) {
+      gaps.add('单元 ${u.unitId} 核心点放不下一份卷，分 $parts 次考');
     }
   }
   return ExamBankReport(errors, gaps);

@@ -54,9 +54,11 @@ ExamResult scoreExam(ExamPaper paper, Map<String, List<String>> answers, ExamDef
     final ok = isAnswerCorrect(q, given);
     if (ok) score += paper.points[i];
     items.add(ExamItemResult(question: q, given: given, correct: ok, points: ok ? paper.points[i] : 0));
-    if (!total.containsKey(q.kpId)) kpOrder.add(q.kpId);
-    total[q.kpId] = (total[q.kpId] ?? 0) + 1;
-    correct[q.kpId] = (correct[q.kpId] ?? 0) + (ok ? 1 : 0);
+    for (final k in q.kpIds) {
+      if (!total.containsKey(k)) kpOrder.add(k);
+      total[k] = (total[k] ?? 0) + 1;
+      correct[k] = (correct[k] ?? 0) + (ok ? 1 : 0);
+    }
   }
   final perKp = [
     for (final k in kpOrder)

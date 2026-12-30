@@ -193,7 +193,7 @@ void main() {
       final r = validateBank(s, [q, out]);
       expect(r.errors.any((e) => e.contains('超纲')), isTrue);
       expect(r.errors.any((e) => e.contains('k2') && e.contains('没有任何题')), isTrue);
-      expect(r.gaps.any((e) => e.contains('k1')), isTrue);
+      expect(r.errors.any((e) => e.contains('k1') && e.contains('只有 1 题')), isTrue); // 核心点至少 2 题（0097）
     });
   });
 
