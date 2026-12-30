@@ -25,8 +25,9 @@ void main() {
     for (final e in qs.entries) {
       final v = e.value as Map<String, dynamic>;
       expect(refs, contains(v['main']), reason: e.key);
-      if (v['second'] != null)
+      if (v['second'] != null) {
         expect(refs, contains(v['second']), reason: e.key);
+      }
     }
   });
 }
