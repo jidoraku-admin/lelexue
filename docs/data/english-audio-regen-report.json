@@ -1,26 +1,5 @@
 [
  {
-  "file": "am.wav",
-  "text": "am",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
-  "file": "an-apples.wav",
-  "text": "an apples",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
-  "file": "an.wav",
-  "text": "an",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "and.wav",
   "text": "and",
   "manual": false,
@@ -47,20 +26,6 @@
   "zipformer": "ARE"
  },
  {
-  "file": "aunt.wav",
-  "text": "aunt",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
-  "file": "bag.wav",
-  "text": "bag",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "bear.wav",
   "text": "bear",
   "manual": false,
@@ -74,13 +39,6 @@
   "zipformer": "BEAR"
  },
  {
-  "file": "boy.wav",
-  "text": "boy",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "bye-mike.wav",
   "text": "Bye, Mike!",
   "manual": false,
@@ -92,41 +50,6 @@
   "noise_w": 0.96,
   "whisper": "Bye Mike",
   "zipformer": "BYE MIKE"
- },
- {
-  "file": "cab.wav",
-  "text": "cab",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
-  "file": "chen-jie.wav",
-  "text": "Chen Jie",
-  "manual": true,
-  "tried": 48,
-  "status": "manual"
- },
- {
-  "file": "cup.wav",
-  "text": "cup",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
-  "file": "dig.wav",
-  "text": "dig",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
-  "file": "egg.wav",
-  "text": "egg",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
  },
  {
   "file": "eight-eyes.wav",
@@ -220,13 +143,6 @@
   "zipformer": "FOR"
  },
  {
-  "file": "gab.wav",
-  "text": "gab",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "goodbye.wav",
   "text": "Goodbye",
   "manual": false,
@@ -305,13 +221,6 @@
   "zipformer": "HULLO MISS CAT"
  },
  {
-  "file": "hello-miss-zoo.wav",
-  "text": "Hello, Miss Zoo!",
-  "manual": true,
-  "tried": 48,
-  "status": "manual"
- },
- {
   "file": "hi-what-s-sarah.wav",
   "text": "Hi, What's Sarah?",
   "manual": false,
@@ -388,13 +297,6 @@
   "noise_w": 0.93,
   "whisper": "I'm black",
   "zipformer": "I'M BLACK"
- },
- {
-  "file": "i-m-chen-jie.wav",
-  "text": "I'm Chen Jie.",
-  "manual": true,
-  "tried": 48,
-  "status": "manual"
  },
  {
   "file": "i-m.wav",
@@ -540,20 +442,6 @@
   "zipformer": "JOB"
  },
  {
-  "file": "lab.wav",
-  "text": "lab",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
-  "file": "led.wav",
-  "text": "led",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "lion.wav",
   "text": "lion",
   "manual": false,
@@ -606,13 +494,6 @@
   "zipformer": "NEST"
  },
  {
-  "file": "o-clock.wav",
-  "text": "o'clock",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "ruler.wav",
   "text": "ruler",
   "manual": false,
@@ -637,13 +518,6 @@
   "noise_w": 0.8,
   "whisper": "Sad",
   "zipformer": "SAD"
- },
- {
-  "file": "sit.wav",
-  "text": "sit",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
  },
  {
   "file": "six.wav",
@@ -698,13 +572,6 @@
   "zipformer": "THE"
  },
  {
-  "file": "tub.wav",
-  "text": "tub",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "two.wav",
   "text": "two",
   "manual": false,
@@ -731,13 +598,6 @@
   "zipformer": "UP"
  },
  {
-  "file": "van.wav",
-  "text": "van",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "vet.wav",
   "text": "vet",
   "manual": false,
@@ -749,27 +609,6 @@
   "noise_w": 0.89,
   "whisper": "Vet",
   "zipformer": "VET"
- },
- {
-  "file": "win.wav",
-  "text": "win",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
-  "file": "wu-binbin.wav",
-  "text": "Wu Binbin",
-  "manual": true,
-  "tried": 48,
-  "status": "manual"
- },
- {
-  "file": "yo-yo.wav",
-  "text": "yo-yo",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
  },
  {
   "file": "your.wav",
@@ -785,6 +624,179 @@
   "zipformer": "YOUR"
  },
  {
+  "file": "am.wav",
+  "text": "am",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "an-apples.wav",
+  "text": "an apples",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "an.wav",
+  "text": "an",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "aunt.wav",
+  "text": "aunt",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "bag.wav",
+  "text": "bag",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "boy.wav",
+  "text": "boy",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "cab.wav",
+  "text": "cab",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "chen-jie.wav",
+  "text": "Chen Jie",
+  "manual": true,
+  "tried": 48,
+  "status": "manual"
+ },
+ {
+  "file": "cup.wav",
+  "text": "cup",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "dig.wav",
+  "text": "dig",
+  "manual": false,
+  "tried": 44,
+  "status": "adopted",
+  "form": "dig,",
+  "length_scale": 1.25,
+  "noise_scale": 0.8,
+  "noise_w": 0.48,
+  "whisper": "dig",
+  "zipformer": "DIG"
+ },
+ {
+  "file": "egg.wav",
+  "text": "egg",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "gab.wav",
+  "text": "gab",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "hello-miss-zoo.wav",
+  "text": "Hello, Miss Zoo!",
+  "manual": true,
+  "tried": 48,
+  "status": "manual"
+ },
+ {
+  "file": "i-m-chen-jie.wav",
+  "text": "I'm Chen Jie.",
+  "manual": true,
+  "tried": 48,
+  "status": "manual"
+ },
+ {
+  "file": "lab.wav",
+  "text": "lab",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "led.wav",
+  "text": "led",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "o-clock.wav",
+  "text": "o'clock",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "sit.wav",
+  "text": "sit",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "tub.wav",
+  "text": "tub",
+  "manual": false,
+  "tried": 44,
+  "status": "adopted",
+  "form": "tub,",
+  "length_scale": 1.05,
+  "noise_scale": 0.41,
+  "noise_w": 0.72,
+  "whisper": "tub",
+  "zipformer": "TUB"
+ },
+ {
+  "file": "van.wav",
+  "text": "van",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "win.wav",
+  "text": "win",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "wu-binbin.wav",
+  "text": "Wu Binbin",
+  "manual": true,
+  "tried": 32,
+  "status": "manual"
+ },
+ {
+  "file": "yo-yo.wav",
+  "text": "yo-yo",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
   "file": "zip.wav",
   "text": "Zip",
   "manual": false,
@@ -797,5 +809,720 @@
   "manual": false,
   "tried": 48,
   "status": "failed"
+ },
+ {
+  "file": "kim.wav",
+  "text": "Kim",
+  "manual": false,
+  "tried": 6,
+  "status": "adopted",
+  "form": "Kim.",
+  "length_scale": 1.1,
+  "noise_scale": 0.5,
+  "noise_w": 0.6,
+  "whisper": "Kim",
+  "zipformer": "KIM"
+ },
+ {
+  "file": "vat.wav",
+  "text": "vat",
+  "manual": false,
+  "tried": 48,
+  "status": "adopted_unverified",
+  "form": "vat!",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "Fat",
+  "zipformer": "FAT WOOD"
+ },
+ {
+  "file": "won.wav",
+  "text": "won",
+  "manual": false,
+  "tried": 14,
+  "status": "adopted",
+  "form": "won.",
+  "length_scale": 1.2,
+  "noise_scale": 0.4,
+  "noise_w": 0.5,
+  "whisper": "1",
+  "zipformer": "ONE"
+ },
+ {
+  "file": "yum.wav",
+  "text": "yum",
+  "manual": false,
+  "tried": 48,
+  "status": "adopted_unverified",
+  "form": "yum!",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "Yum",
+  "zipformer": "YUM YES"
+ },
+ {
+  "file": "zig.wav",
+  "text": "zig",
+  "manual": false,
+  "tried": 48,
+  "status": "adopted_unverified",
+  "form": "zig!",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "Sake",
+  "zipformer": "SAKE NO"
+ },
+ {
+  "file": "a-lion-is-an-animal.wav",
+  "text": "A lion is an animal.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "A lion is an animal.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "A lion is an animal.",
+  "zipformer": "A LION IS AN ANIMAL"
+ },
+ {
+  "file": "dad-this-is-sarah.wav",
+  "text": "Dad, this is Sarah.",
+  "manual": false,
+  "tried": 2,
+  "status": "adopted",
+  "form": "Dad, this is Sarah.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "Dad, this is Sarah.",
+  "zipformer": "DAD THIS IS SARAH"
+ },
+ {
+  "file": "four-apples.wav",
+  "text": "Four apples.",
+  "manual": false,
+  "tried": 14,
+  "status": "adopted",
+  "form": "Four apples.",
+  "length_scale": 1.2,
+  "noise_scale": 0.4,
+  "noise_w": 0.5,
+  "whisper": "4 apples",
+  "zipformer": "FOUR APPLES"
+ },
+ {
+  "file": "happy-birthday-a-cake.wav",
+  "text": "Happy birthday! A cake!",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "Happy birthday! A cake!",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "Happy Birthday, a cake.",
+  "zipformer": "HAPPY BIRTHDAY A CAKE"
+ },
+ {
+  "file": "i-am-a-good-friend.wav",
+  "text": "I am a good friend.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "I am a good friend.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "I am a good friend.",
+  "zipformer": "I AM A GOOD FRIEND"
+ },
+ {
+  "file": "i-can-draw-a-red-apple.wav",
+  "text": "I can draw a red apple.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "I can draw a red apple.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "I can draw a red apple.",
+  "zipformer": "I CAN DRAW A RED APPLE"
+ },
+ {
+  "file": "i-eat-cake.wav",
+  "text": "I eat cake.",
+  "manual": false,
+  "tried": 2,
+  "status": "adopted",
+  "form": "I eat cake.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "I eat cake",
+  "zipformer": "I EAT CAKE"
+ },
+ {
+  "file": "i-go-to-the-zoo.wav",
+  "text": "I go to the zoo.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "I go to the zoo.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "I go to the zoo.",
+  "zipformer": "I GO TO THE ZOO"
+ },
+ {
+  "file": "i-have-a-mouth.wav",
+  "text": "I have a mouth.",
+  "manual": false,
+  "tried": 2,
+  "status": "adopted",
+  "form": "I have a mouth.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "I have a mouth.",
+  "zipformer": "I HAVE A MOUTH"
+ },
+ {
+  "file": "i-have-two-arms.wav",
+  "text": "I have two arms.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "I have two arms.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "I have two arms.",
+  "zipformer": "I HAVE TWO ARMS"
+ },
+ {
+  "file": "i-have-two-ears.wav",
+  "text": "I have two ears.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "I have two ears.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "I have two ears.",
+  "zipformer": "I HAVE TWO EARS"
+ },
+ {
+  "file": "i-have-two-eyes.wav",
+  "text": "I have two eyes.",
+  "manual": false,
+  "tried": 4,
+  "status": "adopted",
+  "form": "I have two eyes,",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "I have two eyes.",
+  "zipformer": "I HAVE TWO EYES"
+ },
+ {
+  "file": "i-have-two-hands.wav",
+  "text": "I have two hands.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "I have two hands.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "I have two hands.",
+  "zipformer": "I HAVE TWO HANDS"
+ },
+ {
+  "file": "i-help-my-friend.wav",
+  "text": "I help my friend.",
+  "manual": false,
+  "tried": 5,
+  "status": "adopted",
+  "form": "I help my friend.",
+  "length_scale": 1.1,
+  "noise_scale": 0.5,
+  "noise_w": 0.6,
+  "whisper": "I help my friend.",
+  "zipformer": "I HELP MY FRIEND"
+ },
+ {
+  "file": "i-like-red-and-blue.wav",
+  "text": "I like red and blue.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "I like red and blue.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "I like red and blue.",
+  "zipformer": "I LIKE RED AND BLUE"
+ },
+ {
+  "file": "i-like-some-colours.wav",
+  "text": "I like some colours.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "I like some colours.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "I like some colors.",
+  "zipformer": "I LIKE SOME COLORS"
+ },
+ {
+  "file": "i-like-the-panda.wav",
+  "text": "I like the panda.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "I like the panda.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "I like the panda.",
+  "zipformer": "I LIKE THE PANDA"
+ },
+ {
+  "file": "i-like-the-rabbit.wav",
+  "text": "I like the rabbit.",
+  "manual": false,
+  "tried": 2,
+  "status": "adopted",
+  "form": "I like the rabbit.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "I like the rabbit",
+  "zipformer": "I LIKE THE RABBIT"
+ },
+ {
+  "file": "i-listen-to-my-friend.wav",
+  "text": "I listen to my friend.",
+  "manual": false,
+  "tried": 5,
+  "status": "adopted",
+  "form": "I listen to my friend.",
+  "length_scale": 1.1,
+  "noise_scale": 0.5,
+  "noise_w": 0.6,
+  "whisper": "I listen to my friend.",
+  "zipformer": "I LISTEN TO MY FRIEND"
+ },
+ {
+  "file": "i-love-my-mum.wav",
+  "text": "I love my mum.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "I love my mum.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "I love my mom.",
+  "zipformer": "I LOVE MY MUM"
+ },
+ {
+  "file": "i-say-hello.wav",
+  "text": "I say Hello.",
+  "manual": false,
+  "tried": 13,
+  "status": "adopted",
+  "form": "I say Hello.",
+  "length_scale": 1.2,
+  "noise_scale": 0.4,
+  "noise_w": 0.5,
+  "whisper": "I say hello",
+  "zipformer": "I SAY HELLO"
+ },
+ {
+  "file": "i-share-my-book.wav",
+  "text": "I share my book.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "I share my book.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "I share my book.",
+  "zipformer": "I SHARE MY BOOK"
+ },
+ {
+  "file": "i-smile-at-you.wav",
+  "text": "I smile at you.",
+  "manual": false,
+  "tried": 8,
+  "status": "adopted",
+  "form": "I smile at you,",
+  "length_scale": 1.1,
+  "noise_scale": 0.5,
+  "noise_w": 0.6,
+  "whisper": "I smile at you.",
+  "zipformer": "I SMILE AT YOU"
+ },
+ {
+  "file": "let-s-cut-the-cake.wav",
+  "text": "Let's cut the cake.",
+  "manual": false,
+  "tried": 14,
+  "status": "adopted",
+  "form": "Let's cut the cake.",
+  "length_scale": 1.2,
+  "noise_scale": 0.4,
+  "noise_w": 0.5,
+  "whisper": "Let's cut the cake.",
+  "zipformer": "LET'S CUT THE CAKE"
+ },
+ {
+  "file": "mike-is-with-me.wav",
+  "text": "Mike is with me.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "Mike is with me.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "Mike is with me.",
+  "zipformer": "MIKE IS WITH ME"
+ },
+ {
+  "file": "miss-white-is-at-the-zoo.wav",
+  "text": "Miss White is at the zoo.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "Miss White is at the zoo.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "Miss White is at the zoo.",
+  "zipformer": "MISS WHITE IS AT THE ZOO"
+ },
+ {
+  "file": "my-mother-is-nice.wav",
+  "text": "My mother is nice.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "My mother is nice.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "My mother is nice.",
+  "zipformer": "MY MOTHER IS NICE"
+ },
+ {
+  "file": "nine-apples.wav",
+  "text": "Nine apples.",
+  "manual": false,
+  "tried": 14,
+  "status": "adopted",
+  "form": "Nine apples.",
+  "length_scale": 1.2,
+  "noise_scale": 0.4,
+  "noise_w": 0.5,
+  "whisper": "9 apples",
+  "zipformer": "NINE APPLES"
+ },
+ {
+  "file": "plants-give-us-air.wav",
+  "text": "Plants give us air.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "Plants give us air.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "Plants give us air.",
+  "zipformer": "PLANTS GIVE US AIR"
+ },
+ {
+  "file": "six-bananas.wav",
+  "text": "Six bananas.",
+  "manual": false,
+  "tried": 14,
+  "status": "adopted",
+  "form": "Six bananas.",
+  "length_scale": 1.2,
+  "noise_scale": 0.4,
+  "noise_w": 0.5,
+  "whisper": "6 Bananas",
+  "zipformer": "SIX BANANAS"
+ },
+ {
+  "file": "the-baby-is-small.wav",
+  "text": "The baby is small.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "The baby is small.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "The baby is small.",
+  "zipformer": "THE BABY IS SMALL"
+ },
+ {
+  "file": "the-bird-can-sing.wav",
+  "text": "The bird can sing.",
+  "manual": false,
+  "tried": 2,
+  "status": "adopted",
+  "form": "The bird can sing.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "The bird can sing.",
+  "zipformer": "THE BIRD CAN SING"
+ },
+ {
+  "file": "the-cat-is-small.wav",
+  "text": "The cat is small.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "The cat is small.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "The cat is small.",
+  "zipformer": "THE CAT IS SMALL"
+ },
+ {
+  "file": "the-fox-is-red.wav",
+  "text": "The fox is red.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "The fox is red.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "The Fox is red.",
+  "zipformer": "THE FOX IS RED"
+ },
+ {
+  "file": "the-giraffe-is-tall.wav",
+  "text": "The giraffe is tall.",
+  "manual": false,
+  "tried": 48,
+  "status": "adopted_unverified",
+  "form": "The giraffe is tall!",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "The giraffe is tall.",
+  "zipformer": "THE GIRAFFE IS TALL WHITE"
+ },
+ {
+  "file": "the-lion-is-fast.wav",
+  "text": "The lion is fast.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "The lion is fast.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "The lion is fast.",
+  "zipformer": "THE LION IS FAST"
+ },
+ {
+  "file": "the-panda-is-cute.wav",
+  "text": "The panda is cute.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "The panda is cute.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "The panda is cute.",
+  "zipformer": "THE PANDA IS CUTE"
+ },
+ {
+  "file": "the-school-garden-is-nice.wav",
+  "text": "The school garden is nice.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "The school garden is nice.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "The school garden is nice.",
+  "zipformer": "THE SCHOOL GARDEN IS NICE"
+ },
+ {
+  "file": "three-bananas.wav",
+  "text": "Three bananas.",
+  "manual": false,
+  "tried": 23,
+  "status": "adopted",
+  "form": "Three bananas!",
+  "length_scale": 1.22,
+  "noise_scale": 0.57,
+  "noise_w": 0.51,
+  "whisper": "Three bananas",
+  "zipformer": "THREE BANANAS"
+ },
+ {
+  "file": "two-apples.wav",
+  "text": "Two apples.",
+  "manual": false,
+  "tried": 25,
+  "status": "adopted",
+  "form": "Two apples.",
+  "length_scale": 1.24,
+  "noise_scale": 0.69,
+  "noise_w": 0.42,
+  "whisper": "Two apples",
+  "zipformer": "TWO APPLES"
+ },
+ {
+  "file": "we-are-a-big-family.wav",
+  "text": "We are a big family.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "We are a big family.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "We are a big family.",
+  "zipformer": "WE ARE A BIG FAMILY"
+ },
+ {
+  "file": "we-can-plant-a-tree.wav",
+  "text": "We can plant a tree.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "We can plant a tree.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "We can plant a tree.",
+  "zipformer": "WE CAN PLANT A TREE"
+ },
+ {
+  "file": "we-can-water-them.wav",
+  "text": "We can water them.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "We can water them.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "We can water them.",
+  "zipformer": "WE CAN WATER THEM"
+ },
+ {
+  "file": "we-go-to-school.wav",
+  "text": "We go to school.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "We go to school.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "We go to school.",
+  "zipformer": "WE GO TO SCHOOL"
+ },
+ {
+  "file": "we-have-a-new-garden.wav",
+  "text": "We have a new garden.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "We have a new garden.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "We have a new garden.",
+  "zipformer": "WE HAVE A NEW GARDEN"
+ },
+ {
+  "file": "what-colours-do-you-like-i-like-red-and-pink.wav",
+  "text": "What colours do you like? I like red and pink.",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "What colours do you like? I like red and pink.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "What colors do you like? I like red and pink.",
+  "zipformer": "WHAT COLORS DO YOU LIKE I LIKE RED AND PINK"
+ },
+ {
+  "file": "you-are-my-friend.wav",
+  "text": "You are my friend.",
+  "manual": false,
+  "tried": 22,
+  "status": "adopted",
+  "form": "You are my friend.",
+  "length_scale": 1.11,
+  "noise_scale": 0.81,
+  "noise_w": 0.94,
+  "whisper": "You are my friend.",
+  "zipformer": "YOU ARE MY FRIEND"
+ },
+ {
+  "file": "a-brown-bear.wav",
+  "text": "a brown bear",
+  "manual": false,
+  "tried": 2,
+  "status": "adopted",
+  "form": "a brown bear.",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "A brown bear",
+  "zipformer": "A BROWN BEAR"
+ },
+ {
+  "file": "a-yellow-duck.wav",
+  "text": "a yellow duck",
+  "manual": false,
+  "tried": 1,
+  "status": "adopted",
+  "form": "a yellow duck",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "A yellow duck.",
+  "zipformer": "A YELLOW DUCK"
+ },
+ {
+  "file": "blue-sea.wav",
+  "text": "blue sea",
+  "manual": false,
+  "tried": 3,
+  "status": "adopted",
+  "form": "blue sea!",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "Blue Sea",
+  "zipformer": "BLUE SEA"
  }
 ]
