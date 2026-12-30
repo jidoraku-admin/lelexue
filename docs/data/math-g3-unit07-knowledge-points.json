@@ -109,6 +109,22 @@
         "game": "observe_choice",
         "level": 1,
         "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u07.k014",
+        "name": "用 2、5、7 组成没有重复数字的两位数",
+        "pages": "102",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u07.k015",
+        "name": "搭配两种方式对比：只选一种用加法，分两步用乘法",
+        "pages": "101、102",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
       }
     ]
   }
