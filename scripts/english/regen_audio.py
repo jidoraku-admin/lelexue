@@ -181,11 +181,11 @@ def main():
             sr, pcm, form, ls, ns, nw, ws, zs = won
             save(ASSETS / t['file'], sr, pcm)
             idx = json.loads((ASSETS / 'audio_index.json').read_text(encoding='utf-8'))
-            if t.get('new'):
+            if t.get('new') and not unverified:  # 未核的词不接到按钮上，只留文件待核
                 idx['slow|' + t['text']] = 'slow/' + t['file']
                 idx[t['text']] = t['file']
                 (ASSETS / 'audio_index.json').write_text(json.dumps(idx, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-            if any(k.startswith('slow|') and v == 'slow/' + t['file'] for k, v in idx.items()):  # 只重做索引里登记过的慢速档
+            if not unverified and any(k.startswith('slow|') and v == 'slow/' + t['file'] for k, v in idx.items()):  # 只重做索引里登记过的慢速档
                 sr2, x = read(str(ASSETS / t['file']))
                 y = stretch(x, 0.7)
                 save(ASSETS / 'slow' / t['file'], sr2, np.frombuffer(y.tobytes(), dtype=np.int16))
