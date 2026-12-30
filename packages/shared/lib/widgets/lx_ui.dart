@@ -346,6 +346,7 @@ class LxButton extends StatefulWidget {
     required this.kind,
     this.subject,
     this.expand = true,
+    this.shrinkLabel = false,
   });
 
   const LxButton.primary({
@@ -353,12 +354,14 @@ class LxButton extends StatefulWidget {
     required String label,
     required VoidCallback? onPressed,
     bool expand = true,
+    bool shrinkLabel = false,
   }) : this._(
          key: key,
          label: label,
          onPressed: onPressed,
          kind: _LxButtonKind.primary,
          expand: expand,
+         shrinkLabel: shrinkLabel,
        );
 
   const LxButton.secondary({
@@ -394,6 +397,9 @@ class LxButton extends StatefulWidget {
   final _LxButtonKind kind;
   final String? subject;
   final bool expand;
+
+  /// 文字太长放不下时整体缩小（不省略、不丢字），用于「继续学 数学 · 第2单元 混合运算」这类带名字的按钮。
+  final bool shrinkLabel;
 
   @override
   State<LxButton> createState() => _LxButtonState();
@@ -436,6 +442,9 @@ class _LxButtonState extends State<LxButton> {
         color: secondary ? LxColors.text : Colors.white,
       ),
     );
+    final Widget shrunk = widget.shrinkLabel
+        ? FittedBox(fit: BoxFit.scaleDown, child: label)
+        : label;
     final face = Container(
       height: LxTheme.buttonHeight - LxTheme.edgeDepth,
       // 不撑满时按文字实际宽度收缩（不用 IntrinsicWidth：宽屏下字体回退
@@ -450,7 +459,7 @@ class _LxButtonState extends State<LxButton> {
             ? Border.all(color: LxColors.outline, width: 2)
             : null,
       ),
-      child: widget.expand ? label : Center(widthFactor: 1, child: label),
+      child: widget.expand ? shrunk : Center(widthFactor: 1, child: shrunk),
     );
     final body = AnimatedContainer(
       duration: reduce ? Duration.zero : LxTheme.pressDuration,

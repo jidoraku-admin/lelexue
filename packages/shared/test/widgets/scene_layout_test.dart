@@ -167,4 +167,57 @@ void main() {
     expect(find.text('完成第一课，这里就会亮起来'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('GrowthCard：有记录时内容从顶部排起，带最近学的与今天该复习', (tester) async {
+    final tapped = <String>[];
+    await tester.pumpWidget(_wrap(
+        GrowthCard(
+          stars: 30,
+          learnedLessons: 6,
+          masteredPoints: 4,
+          minHeight: 400,
+          recent: [
+            GrowthRecentItem(
+                subject: 'math',
+                label: '数学 · 只有加减或只有乘除',
+                onTap: () => tapped.add('math')),
+            GrowthRecentItem(
+                subject: 'english',
+                label: '英语 · Unit 1 Making friends',
+                onTap: () => tapped.add('english')),
+          ],
+          reviewDue: 3,
+        ),
+        width: 640));
+    final card = tester.getRect(find.byType(GrowthCard));
+    final title = tester.getRect(find.text('我的成长'));
+    // 标题贴着顶部（卡内边距 20 + 少量），不再被垂直居中推到中间。
+    expect(title.top - card.top, lessThan(40));
+    expect(find.text('最近学的'), findsOneWidget);
+    expect(find.text('今天该复习 3 个'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('growth-recent-1')));
+    expect(tapped, ['english']);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('GrowthCard：没有复习数据（null 或 0）不显示这一行，没有记录不显示最近学的', (tester) async {
+    for (final due in [null, 0]) {
+      await tester.pumpWidget(_wrap(
+          GrowthCard(
+              stars: 3,
+              learnedLessons: 1,
+              masteredPoints: 0,
+              reviewDue: due),
+          width: 420));
+      expect(find.byKey(const Key('growth-review-due')), findsNothing);
+      expect(find.text('最近学的'), findsNothing);
+    }
+    await tester.pumpWidget(_wrap(
+        GrowthCard(
+            reviewDue: 5,
+            recent: [GrowthRecentItem(label: 'x', onTap: () {})]),
+        width: 420));
+    expect(find.byKey(const Key('growth-review-due')), findsNothing);
+    expect(find.text('完成第一课，这里就会亮起来'), findsOneWidget);
+  });
 }

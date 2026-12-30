@@ -1,5 +1,7 @@
 import 'package:lelexue_chemistry/content/chemistry_assets.dart'
     show chemistryBundle;
+import 'package:lelexue_chemistry/content/chemistry_edition.dart'
+    show loadChemistryEditions;
 import 'package:lelexue_chemistry/content/chemistry_catalog.dart'
     show loadChemistryCatalog;
 import 'package:lelexue_chemistry/growth_export.dart' as chemistry;
@@ -147,6 +149,8 @@ final Map<SubjectCode, SubjectGrowthLoader> defaultGrowthLoaders = {
     );
   },
   SubjectCode.chemistry: () async {
+    // 化学的资源路径带版本与册：先按 editions.json 装入缺省册，再读目录（否则路径是「assets///…」读不到）。
+    (await loadChemistryEditions(chemistryBundle)).install(null, null);
     final c = await loadChemistryCatalog(chemistryBundle);
     return SubjectGrowthData(
       names: chemistry.chemistryKnowledgePointNames(catalog: c),

@@ -35,10 +35,10 @@ const double kStageH = 400;
 /// 书堆左边那张空白价签不写字；各块之间留出间距，窄屏字号有下限时也不互相压住。
 const Map<(int, int), List<StageLabel>> kStageLabels = {
   (2, 1): [
-    StageLabel('36 − 12 + 8', 0.50, 0.36, 0.26, 36, StageLabelKind.board),
-    StageLabel('36 元', 0.70, 0.44, 0.105, 28, StageLabelKind.tag),
+    StageLabel('36 − 12 + 8', 0.48, 0.36, 0.26, 36, StageLabelKind.board),
+    StageLabel('36 元', 0.72, 0.44, 0.105, 28, StageLabelKind.tag),
     StageLabel('12 元', 0.52, 0.64, 0.105, 28, StageLabelKind.tag),
-    StageLabel('8 元', 0.865, 0.57, 0.09, 28, StageLabelKind.tag),
+    StageLabel('8 元', 0.88, 0.60, 0.09, 28, StageLabelKind.tag),
   ],
 };
 

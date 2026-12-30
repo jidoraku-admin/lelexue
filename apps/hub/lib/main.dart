@@ -719,6 +719,7 @@ class _HubHomePageState extends State<HubHomePage> {
             sub = last.lessonName == null ? null : '上次学到：${last.lessonName}';
             button = LxButton.primary(
               key: const Key('home-continue'),
+              shrinkLabel: true,
               label:
                   '继续学 ${_subjectName(last.subject)} · ${_unitLabel(last.subject, last.unitNo)}',
               onPressed: () => _resumeAt(last),
