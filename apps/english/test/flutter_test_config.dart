@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/english_editions.dart';
@@ -25,6 +26,7 @@ class _DiskBundle extends AssetBundle {
 /// 所有测试默认先选定缺省册（版本与册来自 assets/editions.json，不在代码里写死）。
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   TestWidgetsFlutterBinding.ensureInitialized();
-  await ensureEnglishVolume(bundle: _DiskBundle());
+  // 浏览器里没有磁盘可读（Web 平台洗牌测试不涉及册路径），只在本机/VM 测试里选定缺省册。
+  if (!kIsWeb) await ensureEnglishVolume(bundle: _DiskBundle());
   await testMain();
 }
