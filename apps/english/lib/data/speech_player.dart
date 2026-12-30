@@ -25,7 +25,19 @@ class SpeechPlayer {
   }
 
   /// 索引里有这段文本的语音吗（没有时页面不显示可点的喇叭，等音频进索引后自动出现）。
-  Future<bool> hasAudio(String text) async => (await _load()).containsKey(text);
+  Future<bool> hasAudio(String text) async {
+    final index = await _load();
+    return index.containsKey(text) ||
+        _ci(index).containsKey(text.toLowerCase());
+  }
+
+  // 句首大写的词（Nice、This）和小写词是同一个读音：索引里没有大写键时按小写找。
+  Map<String, String>? _lower;
+  Map<String, String> _ci(Map<String, String> index) {
+    return _lower ??= {
+      for (final e in index.entries) e.key.toLowerCase(): e.value,
+    };
+  }
 
   /// 文本没有对应语音、或播放失败时：写 [audio-fail] 日志并提示（AudioFailureReporter），不再静默。
   Future<void> speak(String text) => _play(text);
@@ -37,7 +49,10 @@ class SpeechPlayer {
     if (!enabled) return;
     final index = await _load();
     // 先按原文找；句型模板（「Hello! / Hi!」「I'm ___.」）按 [speakableText] 的读法再找一次。
-    final file = index[text] ?? index[_speakableKey(text)];
+    final file =
+        index[text] ??
+        index[_speakableKey(text)] ??
+        _ci(index)[text.toLowerCase()];
     if (file == null) {
       // 没有这条音频：不再静默，写日志并提示（测试能抓到）
       AudioFailureReporter.report('语音索引里没有「$text」');

@@ -25,11 +25,18 @@ Future<(ExamSpec, List<ExamQuestion>)> _load() async {
 
 void main() {
   group('数据', () {
-    test('规则文件解析成功：七个单元、分界在上半册、第 3 单元 11 个知识点', () async {
+    test('第 1–7 单元题库校验：每个知识点有题、无超纲、单元对得上（MA-202）', () async {
+      final spec = await loadMathExamSpec(_read);
+      final bank = await loadMathExamBank([1, 2, 3, 4, 5, 6, 7], _read, (n) => unitSpecFor(n)?.dataFile);
+      final r = validateBank(spec, bank);
+      expect(r.errors, isEmpty, reason: r.errors.join('\n'));
+    });
+
+    test('规则文件解析成功：七个单元、分界在上半册、第 3 单元 13 个知识点', () async {
       final (spec, _) = await _load();
       expect(spec.units.length, 7);
       expect(spec.midtermUnitIds, ['u01', 'u02', 'u03', 'u04']);
-      expect(spec.unit('u03')!.points.length, 11);
+      expect(spec.unit('u03')!.points.length, 13);
       expect(spec.unit('u03')!.points.first.lessonId, 'math.g3.v1.u03.l01');
     });
 
@@ -72,13 +79,13 @@ void main() {
   });
 
   group('组卷与评分（第 3 单元）', () {
-    test('20 题、11 个知识点全覆盖、不超纲、同种子复现、换种子换题', () async {
+    test('20 题、13 个知识点全覆盖、不超纲、同种子复现、换种子换题', () async {
       final (spec, bank) = await _load();
       final scope = ExamScope.unit('u03');
       for (var s = 0; s < 30; s++) {
         final p = composeExam(spec: spec, scope: scope, bank: bank, seed: s);
         expect(p.questions.length, 20);
-        expect({for (final q in p.questions) q.kpId}.length, 11, reason: 'seed $s');
+        expect({for (final q in p.questions) q.kpId}.length, 13, reason: 'seed $s');
         expect(p.shortfalls, isEmpty);
         expect(p.points.fold<int>(0, (a, b) => a + b), 100);
         expect(p.questions.map((q) => q.id).toSet().length, 20);
@@ -111,7 +118,7 @@ void main() {
       };
       final w = scoreExam(p, wrong, spec.defaults);
       expect(w.score, 0);
-      expect(w.unmasteredKpIds.length, 11);
+      expect(w.unmasteredKpIds.length, 13);
     });
 
     test('「只考没掌握的」重考：只出指定知识点的题', () async {
@@ -337,10 +344,12 @@ void main() {
       expect(got!.readiness.unlockAll, isTrue);
     });
 
-    testWidgets('样板只开第 3 单元：第 1 单元没有入口', (t) async {
-      await t.pumpWidget(page(1, unlockAll: true, open: (_) {}));
-      await t.pumpAndSettle();
-      expect(find.byKey(const Key('math-unit-exam-1')), findsNothing);
+    testWidgets('第 1–7 单元都有单元测试入口（MA-202）', (t) async {
+      for (final n in [1, 2, 3, 4, 5, 6, 7]) {
+        await t.pumpWidget(page(n, unlockAll: true, open: (_) {}));
+        await t.pumpAndSettle();
+        expect(find.byKey(Key('math-unit-exam-$n')), findsOneWidget, reason: '第 $n 单元');
+      }
     });
   });
 }
