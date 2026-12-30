@@ -585,7 +585,7 @@ class _RecipePageState extends State<RecipePage> {
         LxButton.subject(
           'chemistry',
           key: const Key('recipe-finish'),
-          label: '看总结',
+          label: UxLabels.viewResult,
           onPressed: () => setState(() => _done = true),
         ),
       ],

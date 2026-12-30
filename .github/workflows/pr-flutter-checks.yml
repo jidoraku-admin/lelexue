@@ -56,6 +56,10 @@ jobs:
         with:
           channel: stable
           cache: ${{ runner.environment == 'github-hosted' }}
+      - name: 资源目录必须登记进 pubspec
+        run: |
+          pip install pyyaml >/dev/null 2>&1 || true
+          python3 scripts/check_pubspec_assets.py ${{ matrix.pkg }}
       - name: analyze 与 test
         id: run
         run: |

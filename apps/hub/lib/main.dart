@@ -1,6 +1,7 @@
 import 'package:lelexue_physics/core/physics_assets.dart'
     show PhysicsAssetBundle;
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/audio/audio_failure.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/feedback/feedback.dart';
 import 'package:shared/identity/local_data_eraser.dart';
@@ -106,6 +107,7 @@ class HubApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      scaffoldMessengerKey: AudioFailureReporter.messengerKey,
       title: '乐乐学',
       theme: UiTokens.theme(),
       initialRoute: '/',
