@@ -3,7 +3,7 @@
  "volume": "g3a",
  "subject": "english",
  "task": "EN-T-327",
- "status": "checked：知识点、页码与词句对照教材文本逐课核对（docs/planning/textbook-alignment/english.md 第一节；课本页=PDF页−5）。产品内容对照由 apps/english/tool/gen_kp_map.py 比对生成；status=gap 与 productWordsNotInTextbookPoints 为待补/待删缺口，由 EN-T-329～335 处理，处理后重跑脚本",
+ "status": "checked：知识点、页码与词句对照教材文本逐课核对（docs/planning/textbook-alignment/english.md 第一节；课本页=PDF页−5）。产品内容对照由 apps/english/tool/gen_kp_map.py 比对生成；status=gap 与 productWordsNotInTextbookPoints 为待补/待删缺口，由 EN-T-329～335 处理，处理后重跑脚本。2026-12-30 按教材逐课复核（kp-review-english）改定：新增、改、挂注见各点 reviewChange/attached，图内文字待核处标 verify",
  "note": "只记知识点名称、字词、句型与页码，不含教材原文（0003/0012）。study=学页命中的课号；practice=题库命中的题号（每词最多 3 个）。",
  "units": [
   {
@@ -16,6 +16,24 @@
      "part": "A",
      "title": "How do we greet friends?",
      "points": [
+      {
+       "id": "en.g3a.u01.a.open",
+       "name": "开篇页：Look and think、Let's chant、Let's sing（附录 1 p78）",
+       "pages": "p2-3",
+       "kind": "activity",
+       "terms": [
+        "Look and think",
+        "Let's chant",
+        "Let's sing"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
+      },
       {
        "id": "en.g3a.u01.a.hello-hi",
        "name": "打招呼",
@@ -69,7 +87,8 @@
          "u1-a",
          "u1-b",
          "cards",
-         "explain:u1-a"
+         "explain:u1-a",
+         "explain:u1-b"
         ],
         "My name is": [
          "u1-b"
@@ -83,10 +102,17 @@
         ],
         "My name is": [
          "english.g3.pep.u01.ch021",
-         "english.g3.pep.u01.ch022"
+         "english.g3.pep.u01.ch022",
+         "english.g3.pep.u01.jp002"
         ]
        },
-       "status": "covered"
+       "status": "covered",
+       "attached": [
+        {
+         "name": "What's your name?（开篇页 p3）",
+         "pages": "p3"
+        }
+       ]
       },
       {
        "id": "en.g3a.u01.a.nice-to-meet",
@@ -151,7 +177,8 @@
        "practice": {
         "ear": [
          "english.g3.pep.u01.ch023",
-         "english.g3.pep.u01.ch031"
+         "english.g3.pep.u01.ch031",
+         "english.g3.pep.u01.lc011"
         ],
         "eye": [
          "english.g3.pep.u01.ch024",
@@ -161,15 +188,16 @@
         "mouth": [
          "english.g3.pep.u01.ch014",
          "english.g3.pep.u01.ch025",
-         "english.g3.pep.u01.ch028"
+         "english.g3.pep.u01.ch032"
         ],
         "hand": [
-         "english.g3.pep.u01.ch026"
+         "english.g3.pep.u01.ch026",
+         "english.g3.pep.u01.lc012"
         ],
         "arm": [
          "english.g3.pep.u01.ch014",
          "english.g3.pep.u01.ch019",
-         "english.g3.pep.u01.ch029"
+         "english.g3.pep.u01.ch028"
         ]
        },
        "status": "covered"
@@ -196,7 +224,8 @@
          "u1-b",
          "u1-c",
          "cards",
-         "explain:u1-a"
+         "explain:u1-a",
+         "explain:u1-b"
         ]
        },
        "practice": {
@@ -220,13 +249,14 @@
       },
       {
        "id": "en.g3a.u01.a.listen-do-cmds",
-       "name": "Listen and do 其余指令（眼、耳、口、手臂）",
+       "name": "Listen and do 其余指令（眼、耳、口、手、手臂）",
        "pages": "p5",
        "kind": "sentence",
        "terms": [
         "Look into my eyes",
         "Point to your ear",
         "Point to your mouth",
+        "Wave your hand",
         "Wave your arm"
        ],
        "study": {
@@ -237,6 +267,9 @@
          "u1-a"
         ],
         "Point to your mouth": [
+         "u1-a"
+        ],
+        "Wave your hand": [
          "u1-a"
         ],
         "Wave your arm": [
@@ -254,15 +287,19 @@
         ],
         "Point to your mouth": [
          "english.g3.pep.u01.ch025",
-         "english.g3.pep.u01.ch028",
          "english.g3.pep.u01.ch032"
+        ],
+        "Wave your hand": [
+         "english.g3.pep.u01.ch026"
         ],
         "Wave your arm": [
          "english.g3.pep.u01.ch029",
          "english.g3.pep.u01.ch034"
         ]
        },
-       "status": "covered"
+       "status": "covered",
+       "reviewChange": "改",
+       "reviewNote": "补 Wave your hand（p5）"
       },
       {
        "id": "en.g3a.u01.a.letters-a-d",
@@ -277,7 +314,145 @@
        ],
        "study": {},
        "practice": {},
-       "status": "covered"
+       "status": "covered",
+       "attached": [
+        {
+         "name": "Listen and circle the first sound、Write and say、chant（附录 2）",
+         "pages": "p6"
+        }
+       ]
+      },
+      {
+       "id": "en.g3a.u01.a.nice-to-meet-too",
+       "name": "Nice to meet you too（应答）",
+       "pages": "p4",
+       "kind": "sentence",
+       "terms": [
+        "Nice to meet you too"
+       ],
+       "study": {
+        "Nice to meet you too": [
+         "u1-a",
+         "u1-b",
+         "cards",
+         "explain:u1-b"
+        ]
+       },
+       "practice": {
+        "Nice to meet you too": [
+         "english.g3.pep.u01.ch005",
+         "english.g3.pep.u01.cd003",
+         "english.g3.pep.u01.jp003"
+        ]
+       },
+       "status": "covered",
+       "class": "A",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u01.a.words-name-nice",
+       "name": "词 name、nice",
+       "pages": "p4",
+       "kind": "word",
+       "terms": [
+        "name",
+        "nice"
+       ],
+       "study": {
+        "name": [
+         "u1-a",
+         "u1-b",
+         "cards",
+         "explain:u1-a"
+        ],
+        "nice": [
+         "u1-a",
+         "u1-b",
+         "u1-c",
+         "cards",
+         "explain:u1-b"
+        ]
+       },
+       "practice": {
+        "name": [
+         "english.g3.pep.u01.ch003",
+         "english.g3.pep.u01.ch004",
+         "english.g3.pep.u01.ch005"
+        ],
+        "nice": [
+         "english.g3.pep.u01.ch001",
+         "english.g3.pep.u01.ch003",
+         "english.g3.pep.u01.ch005"
+        ]
+       },
+       "status": "covered",
+       "class": "B",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u01.a.role-play",
+       "name": "Role-play",
+       "pages": "p4",
+       "kind": "activity",
+       "terms": [
+        "Role-play"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u01.a.letters-sounds",
+       "name": "Letters and sounds 字母音与例词",
+       "pages": "p6",
+       "kind": "phonics-sound",
+       "terms": [
+        "apple",
+        "bag",
+        "bed",
+        "Bob",
+        "cat",
+        "can",
+        "dog",
+        "sad"
+       ],
+       "study": {
+        "can": [
+         "u1-b",
+         "u1-c",
+         "cards"
+        ]
+       },
+       "practice": {
+        "can": [
+         "english.g3.pep.u01.ch016",
+         "english.g3.pep.u01.ch020",
+         "english.g3.pep.u01.cd004"
+        ]
+       },
+       "status": "gap",
+       "class": "B",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u01.a.letters-read",
+       "name": "Letters and sounds：Can you read the words（拼读）",
+       "pages": "p6",
+       "kind": "phonics-read",
+       "terms": [
+        "bad",
+        "cab",
+        "dad"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "A",
+       "reviewChange": "新增"
       }
      ]
     },
@@ -352,17 +527,20 @@
        "study": {
         "smile": [
          "u1-a",
+         "u1-b",
          "u1-c",
          "cards",
          "explain:u1-c"
         ],
         "listen": [
          "u1-a",
+         "u1-b",
          "u1-c",
          "cards",
          "explain:u1-c"
         ],
         "help": [
+         "u1-b",
          "u1-c",
          "cards",
          "explain:u1-c"
@@ -438,11 +616,60 @@
         ],
         "good": [
          "english.g3.pep.u01.ch013",
-         "english.g3.pep.u01.ch018",
-         "english.g3.pep.u01.lc006"
+         "english.g3.pep.u01.ch018"
         ]
        },
-       "status": "covered"
+       "status": "covered",
+       "attached": [
+        {
+         "name": "nice to my friends（附录 5）",
+         "pages": "p9"
+        }
+       ]
+      },
+      {
+       "id": "en.g3a.u01.b.word-can",
+       "name": "词 can",
+       "pages": "p7",
+       "kind": "word",
+       "terms": [
+        "can"
+       ],
+       "study": {
+        "can": [
+         "u1-b",
+         "u1-c",
+         "cards"
+        ]
+       },
+       "practice": {
+        "can": [
+         "english.g3.pep.u01.ch016",
+         "english.g3.pep.u01.ch020",
+         "english.g3.pep.u01.cd004"
+        ]
+       },
+       "status": "covered",
+       "class": "B",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u01.b.activities",
+       "name": "Part B 活动：Look and match、Listen and chant（I ___）、Start to read 圈词与 Are you a good friend",
+       "pages": "p7-9",
+       "kind": "activity",
+       "terms": [
+        "Look and match",
+        "Listen and chant",
+        "Are you a good friend"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
       }
      ]
     },
@@ -511,6 +738,24 @@
      "title": "Who lives with you?",
      "points": [
       {
+       "id": "en.g3a.u02.a.open",
+       "name": "开篇页：Look and think、Let's chant、Let's sing（附录 1 My family、Finger family song p78）",
+       "pages": "p14-15",
+       "kind": "activity",
+       "terms": [
+        "Look and think",
+        "Let's chant",
+        "Let's sing"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
+      },
+      {
        "id": "en.g3a.u02.a.this-is",
        "name": "This is my ___. / Nice to meet you",
        "pages": "p16",
@@ -567,13 +812,11 @@
        "study": {
         "grandma": [
          "u2-a",
-         "u2-c",
          "cards",
          "explain:u2-a"
         ],
         "grandpa": [
          "u2-a",
-         "u2-c",
          "cards",
          "explain:u2-a"
         ],
@@ -581,20 +824,23 @@
          "u2-a",
          "u2-c",
          "cards",
-         "explain:u2-a"
+         "explain:u2-a",
+         "explain:u2-c"
         ],
         "dad": [
          "u2-a",
          "u2-c",
          "cards",
-         "explain:u2-a"
+         "explain:u2-a",
+         "explain:u2-c"
         ],
         "sister": [
          "u2-a",
          "u2-b",
          "u2-c",
          "cards",
-         "explain:u2-b"
+         "explain:u2-b",
+         "explain:u2-c"
         ],
         "grandmother": [
          "u2-a",
@@ -618,6 +864,7 @@
         ],
         "me": [
          "u2-a",
+         "u2-c",
          "cards"
         ]
        },
@@ -645,7 +892,7 @@
         "sister": [
          "english.g3.pep.u02.ch006",
          "english.g3.pep.u02.ch011",
-         "english.g3.pep.u02.ch015"
+         "english.g3.pep.u02.cd004"
         ],
         "grandmother": [
          "english.g3.pep.u02.ch021"
@@ -664,7 +911,8 @@
          "english.g3.pep.u02.lc002"
         ],
         "me": [
-         "english.g3.pep.u02.ch003"
+         "english.g3.pep.u02.ch003",
+         "english.g3.pep.u02.ch015"
         ]
        },
        "status": "covered"
@@ -707,7 +955,101 @@
        ],
        "study": {},
        "practice": {},
-       "status": "covered"
+       "status": "covered",
+       "attached": [
+        {
+         "name": "Listen and circle the first sound、Write and say、chant（附录 2）",
+         "pages": "p18"
+        }
+       ]
+      },
+      {
+       "id": "en.g3a.u02.a.look-family",
+       "name": "Look! This is my family / 词 family",
+       "pages": "p17",
+       "kind": "sentence",
+       "terms": [
+        "This is my family",
+        "family"
+       ],
+       "study": {
+        "This is my family": [
+         "u2-c",
+         "cards"
+        ],
+        "family": [
+         "u2-a",
+         "u2-b",
+         "u2-c",
+         "cards"
+        ]
+       },
+       "practice": {
+        "This is my family": [
+         "english.g3.pep.u02.ch019"
+        ],
+        "family": [
+         "english.g3.pep.u02.ch017",
+         "english.g3.pep.u02.ch018",
+         "english.g3.pep.u02.ch019"
+        ]
+       },
+       "status": "covered",
+       "class": "A",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u02.a.sing-play",
+       "name": "Listen, sing and play",
+       "pages": "p16",
+       "kind": "activity",
+       "terms": [
+        "Listen, sing and play"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u02.a.letters-sounds",
+       "name": "Letters and sounds 字母音与例词",
+       "pages": "p18",
+       "kind": "phonics-sound",
+       "terms": [
+        "egg",
+        "nest",
+        "fish",
+        "beef",
+        "girl",
+        "pig",
+        "hot",
+        "hat"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "B",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u02.a.letters-read",
+       "name": "Letters and sounds：Can you read the words（拼读）",
+       "pages": "p18",
+       "kind": "phonics-read",
+       "terms": [
+        "fed",
+        "gab",
+        "had"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "A",
+       "reviewChange": "新增"
       }
      ]
     },
@@ -777,7 +1119,7 @@
       {
        "id": "en.g3a.u02.b.family-words-b",
        "name": "uncle、aunt、cousin、baby sister、brother",
-       "pages": "p20",
+       "pages": "p19-20",
        "kind": "word",
        "terms": [
         "uncle",
@@ -810,7 +1152,9 @@
          "u2-a",
          "u2-b",
          "u2-c",
-         "cards"
+         "cards",
+         "explain:u2-b",
+         "explain:u2-c"
         ]
        },
        "practice": {
@@ -830,7 +1174,6 @@
          "english.g3.pep.u02.ch012"
         ],
         "baby sister": [
-         "english.g3.pep.u02.ch015",
          "english.g3.pep.u02.jp004",
          "english.g3.pep.u02.lc010"
         ],
@@ -840,7 +1183,9 @@
          "english.g3.pep.u02.cd003"
         ]
        },
-       "status": "covered"
+       "status": "covered",
+       "reviewChange": "改",
+       "reviewNote": "页码 p20→p19-20（cousin、brother 首现 p19）"
       },
       {
        "id": "en.g3a.u02.b.i-have",
@@ -916,6 +1261,59 @@
         ]
        },
        "status": "covered"
+      },
+      {
+       "id": "en.g3a.u02.b.words-have-big",
+       "name": "词 have、big",
+       "pages": "p19",
+       "kind": "word",
+       "terms": [
+        "have",
+        "big"
+       ],
+       "study": {
+        "have": [
+         "u2-b",
+         "cards",
+         "explain:u2-c"
+        ],
+        "big": [
+         "u2-b",
+         "cards"
+        ]
+       },
+       "practice": {
+        "have": [
+         "english.g3.pep.u02.ch001",
+         "english.g3.pep.u02.ch008",
+         "english.g3.pep.u02.ch011"
+        ],
+        "big": [
+         "english.g3.pep.u02.jp005",
+         "english.g3.pep.u02.lc009"
+        ]
+       },
+       "status": "covered",
+       "class": "B",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u02.b.activities",
+       "name": "Part B 活动：Ask and answer、Listen and chant（I have an uncle）、Start to read 勾家人与画家人",
+       "pages": "p19-21",
+       "kind": "activity",
+       "terms": [
+        "Ask and answer",
+        "Listen and chant",
+        "Draw your family"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
       }
      ]
     },
@@ -986,6 +1384,24 @@
      "title": "What pets do you know?",
      "points": [
       {
+       "id": "en.g3a.u03.a.open",
+       "name": "开篇页：Look and think、Let's chant、Let's sing（附录 1 Animal song p78-79）",
+       "pages": "p26-27",
+       "kind": "activity",
+       "terms": [
+        "Look and think",
+        "Let's chant",
+        "Let's sing"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
+      },
+      {
        "id": "en.g3a.u03.a.pet-dialog",
        "name": "Good morning! Come in. / I like your dog. / Do you have a pet?",
        "pages": "p28",
@@ -1000,7 +1416,6 @@
        "study": {
         "Do you have a pet": [
          "u3-a",
-         "u3-c",
          "cards",
          "explain:u3-a"
         ],
@@ -1075,7 +1490,13 @@
          "english.g3.pep.u03.ch007"
         ]
        },
-       "status": "covered"
+       "status": "covered",
+       "attached": [
+        {
+         "name": "I like my dog（chant 页）",
+         "pages": "p29"
+        }
+       ]
       },
       {
        "id": "en.g3a.u03.a.pet-words",
@@ -1100,7 +1521,8 @@
         "dog": [
          "u3-a",
          "u3-c",
-         "cards"
+         "cards",
+         "explain:u3-a"
         ],
         "cat": [
          "u3-a",
@@ -1158,9 +1580,6 @@
       },
       {
        "id": "en.g3a.u03.a.listen-do",
-       "requirement": "activity",
-       "activityGame": "listen_do",
-       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 listen_do（EN-T-511），内容自编",
        "name": "Listen and do：run、sleep、sing、hop、swim",
        "pages": "p29",
        "kind": "word",
@@ -1203,7 +1622,8 @@
          "english.g3.pep.u03.jp007"
         ]
        },
-       "status": "gap"
+       "status": "gap",
+       "class": "C"
       },
       {
        "id": "en.g3a.u03.a.letters-i-l",
@@ -1218,7 +1638,116 @@
        ],
        "study": {},
        "practice": {},
-       "status": "covered"
+       "status": "covered",
+       "attached": [
+        {
+         "name": "Listen and circle the first sound、Write and say、chant（附录 2）",
+         "pages": "p30"
+        }
+       ]
+      },
+      {
+       "id": "en.g3a.u03.a.good-morning-have",
+       "name": "Good morning! / Yes, I do. I have a ___.",
+       "pages": "p28",
+       "kind": "sentence",
+       "terms": [
+        "Good morning",
+        "I have a"
+       ],
+       "study": {
+        "Good morning": [
+         "u3-a",
+         "cards"
+        ],
+        "I have a": [
+         "u3-a",
+         "u3-c",
+         "cards",
+         "explain:u3-c"
+        ]
+       },
+       "practice": {
+        "Good morning": [
+         "english.g3.pep.u03.ch013",
+         "english.g3.pep.u03.ch014",
+         "english.g3.pep.u03.jp006"
+        ],
+        "I have a": [
+         "english.g3.pep.u03.ch003",
+         "english.g3.pep.u03.ch005",
+         "english.g3.pep.u03.ch011"
+        ]
+       },
+       "status": "covered",
+       "class": "A",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u03.a.survey",
+       "name": "Do a survey",
+       "pages": "p28",
+       "kind": "activity",
+       "terms": [
+        "Do a survey"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u03.a.letters-sounds",
+       "name": "Letters and sounds 字母音与例词",
+       "pages": "p30",
+       "kind": "phonics-sound",
+       "terms": [
+        "ill",
+        "kid",
+        "job",
+        "jet",
+        "Kim",
+        "kite",
+        "leg",
+        "lion"
+       ],
+       "study": {
+        "lion": [
+         "u3-b",
+         "u3-c",
+         "cards"
+        ]
+       },
+       "practice": {
+        "lion": [
+         "english.g3.pep.u03.ch008",
+         "english.g3.pep.u03.ch010",
+         "english.g3.pep.u03.jp005"
+        ]
+       },
+       "status": "gap",
+       "class": "B",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u03.a.letters-read",
+       "name": "Letters and sounds：Can you read the words（拼读）",
+       "pages": "p30",
+       "kind": "phonics-read",
+       "terms": [
+        "dig",
+        "Jim",
+        "lab",
+        "led"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "A",
+       "reviewChange": "新增"
       }
      ]
     },
@@ -1246,13 +1775,16 @@
          "u3-b",
          "u3-c",
          "cards",
-         "explain:u3-b"
+         "explain:u3-a",
+         "explain:u3-b",
+         "explain:u3-c"
         ],
         "What's that": [
          "u3-b"
         ],
         "It's cute": [
-         "u3-b"
+         "u3-b",
+         "u3-c"
         ]
        },
        "practice": {
@@ -1265,7 +1797,8 @@
          "english.g3.pep.u03.ch005"
         ],
         "What's that": [
-         "english.g3.pep.u03.ch019"
+         "english.g3.pep.u03.ch019",
+         "english.g3.pep.u03.cd008"
         ],
         "It's cute": [
          "english.g3.pep.u03.ch020"
@@ -1275,7 +1808,7 @@
       },
       {
        "id": "en.g3a.u03.b.wild-words",
-       "name": "panda、red panda、monkey、tiger、elephant、lion、fox、zoo、Miss White",
+       "name": "panda、red panda、monkey、tiger、elephant、lion、fox、zoo、Miss",
        "pages": "p31-32",
        "kind": "word",
        "terms": [
@@ -1287,7 +1820,7 @@
         "lion",
         "fox",
         "zoo",
-        "Miss White"
+        "Miss"
        ],
        "study": {
         "panda": [
@@ -1329,7 +1862,7 @@
          "u3-b",
          "cards"
         ],
-        "Miss White": [
+        "Miss": [
          "u3-b",
          "cards"
         ]
@@ -1338,20 +1871,20 @@
         "panda": [
          "english.g3.pep.u03.ch007",
          "english.g3.pep.u03.ch009",
-         "english.g3.pep.u03.ch012"
+         "english.g3.pep.u03.ch018"
         ],
         "red panda": [
          "english.g3.pep.u03.ch018"
         ],
         "monkey": [
          "english.g3.pep.u03.ch008",
-         "english.g3.pep.u03.ch026",
-         "english.g3.pep.u03.lc004"
+         "english.g3.pep.u03.ch012",
+         "english.g3.pep.u03.ch026"
         ],
         "tiger": [
          "english.g3.pep.u03.ch005",
          "english.g3.pep.u03.ch010",
-         "english.g3.pep.u03.ch025"
+         "english.g3.pep.u03.jp005"
         ],
         "elephant": [
          "english.g3.pep.u03.ch004",
@@ -1372,13 +1905,15 @@
          "english.g3.pep.u03.ch033",
          "english.g3.pep.u03.ch036"
         ],
-        "Miss White": [
+        "Miss": [
          "english.g3.pep.u03.ch033",
          "english.g3.pep.u03.ch034",
          "english.g3.pep.u03.jp007"
         ]
        },
-       "status": "covered"
+       "status": "covered",
+       "reviewChange": "改",
+       "reviewNote": "多余：Miss White 改为词 Miss，人名不单列"
       },
       {
        "id": "en.g3a.u03.b.its-a-an",
@@ -1395,7 +1930,9 @@
          "u3-b",
          "u3-c",
          "cards",
-         "explain:u3-b"
+         "explain:u3-a",
+         "explain:u3-b",
+         "explain:u3-c"
         ],
         "It's an": [
          "u3-b",
@@ -1444,12 +1981,10 @@
          "cards"
         ],
         "big": [
-         "u3-b",
-         "u3-c"
+         "u3-b"
         ],
         "small": [
          "u3-b",
-         "u3-c",
          "cards"
         ],
         "animal": [
@@ -1487,6 +2022,47 @@
         ]
        },
        "status": "covered"
+      },
+      {
+       "id": "en.g3a.u03.b.word-go",
+       "name": "词 go",
+       "pages": "p31",
+       "kind": "word",
+       "terms": [
+        "go"
+       ],
+       "study": {
+        "go": [
+         "u3-b",
+         "cards"
+        ]
+       },
+       "practice": {
+        "go": [
+         "english.g3.pep.u03.ch017"
+        ]
+       },
+       "status": "gap",
+       "class": "B",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u03.b.activities",
+       "name": "Part B 活动：Play with hand shadows、Listen and chant（What's this?）、Start to read 圈动物与分组",
+       "pages": "p31-33",
+       "kind": "activity",
+       "terms": [
+        "Play with hand shadows",
+        "Listen and chant",
+        "Circle the animals"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
       }
      ]
     },
@@ -1557,6 +2133,25 @@
      "title": "What do we get from plants?",
      "points": [
       {
+       "id": "en.g3a.u04.a.open",
+       "name": "开篇页：Look and think、Let's chant、Let's sing（附录 1 Plants and us p79）",
+       "pages": "p38-39",
+       "kind": "activity",
+       "terms": [
+        "Look and think",
+        "Let's chant",
+        "Let's sing"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增",
+       "verify": "待核：p38 Big Question 文字层有两句不一致（清单现用 How do plants and people help each other?；另一句 How do we connect with plants?），需看 p38 图定"
+      },
+      {
        "id": "en.g3a.u04.a.do-you-like",
        "name": "Do you like ___? Yes, I do. / No, I don't. I like ___.",
        "pages": "p40",
@@ -1617,7 +2212,13 @@
          "english.g3.pep.u04.ch031"
         ]
        },
-       "status": "covered"
+       "status": "covered",
+       "attached": [
+        {
+         "name": "Do you like the farm?",
+         "pages": "p40"
+        }
+       ]
       },
       {
        "id": "en.g3a.u04.a.fruit-words",
@@ -1690,8 +2291,8 @@
         ],
         "farm": [
          "english.g3.pep.u04.ch006",
-         "english.g3.pep.u04.ch010",
-         "english.g3.pep.u04.ch030"
+         "english.g3.pep.u04.ch007",
+         "english.g3.pep.u04.ch010"
         ],
         "air": [
          "english.g3.pep.u04.ch006",
@@ -1714,7 +2315,89 @@
        ],
        "study": {},
        "practice": {},
-       "status": "covered"
+       "status": "covered",
+       "attached": [
+        {
+         "name": "Listen and circle the first sound、Write and say、chant（附录 2）",
+         "pages": "p42"
+        }
+       ]
+      },
+      {
+       "id": "en.g3a.u04.a.activities",
+       "name": "Part A 活动：Ask and answer、Listen and chant（水果歌谣）",
+       "pages": "p40-41",
+       "kind": "activity",
+       "terms": [
+        "Ask and answer",
+        "Listen and chant"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u04.a.letters-sounds",
+       "name": "Letters and sounds 字母音与例词",
+       "pages": "p42",
+       "kind": "phonics-sound",
+       "terms": [
+        "map",
+        "mum",
+        "new",
+        "fan",
+        "orange",
+        "fox",
+        "pen",
+        "cup"
+       ],
+       "study": {
+        "new": [
+         "u4-b",
+         "cards",
+         "explain:u4-b"
+        ],
+        "orange": [
+         "u4-a",
+         "u4-c",
+         "cards"
+        ]
+       },
+       "practice": {
+        "new": [
+         "english.g3.pep.u04.ch032",
+         "english.g3.pep.u04.ch033",
+         "english.g3.pep.u04.ch035"
+        ],
+        "orange": [
+         "english.g3.pep.u04.cd002",
+         "english.g3.pep.u04.lc001"
+        ]
+       },
+       "status": "gap",
+       "class": "B",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u04.a.letters-read",
+       "name": "Letters and sounds：Can you read the words（拼读）",
+       "pages": "p42",
+       "kind": "phonics-read",
+       "terms": [
+        "hop",
+        "men",
+        "nap",
+        "pig"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "A",
+       "reviewChange": "新增"
       }
      ]
     },
@@ -1791,7 +2474,13 @@
          "english.g3.pep.u04.ch036"
         ]
        },
-       "status": "covered"
+       "status": "covered",
+       "attached": [
+        {
+         "name": "We can help them",
+         "pages": "p45"
+        }
+       ]
       },
       {
        "id": "en.g3a.u04.b.plant-words",
@@ -1807,8 +2496,7 @@
         "garden",
         "plant",
         "school",
-        "new",
-        "them"
+        "new"
        ],
        "study": {
         "sun": [
@@ -1864,11 +2552,6 @@
          "u4-b",
          "cards",
          "explain:u4-b"
-        ],
-        "them": [
-         "u4-b",
-         "u4-c",
-         "cards"
         ]
        },
        "practice": {
@@ -1914,12 +2597,11 @@
          "english.g3.pep.u04.ch032",
          "english.g3.pep.u04.ch033",
          "english.g3.pep.u04.ch035"
-        ],
-        "them": [
-         "english.g3.pep.u04.ch023"
         ]
        },
-       "status": "covered"
+       "status": "covered",
+       "reviewChange": "改",
+       "reviewNote": "them 移到 p45 新点 word-them"
       },
       {
        "id": "en.g3a.u04.b.plants-need",
@@ -1964,7 +2646,8 @@
         ],
         "Plants can give": [
          "u4-b",
-         "u4-c"
+         "u4-c",
+         "cards"
         ]
        },
        "practice": {
@@ -1976,6 +2659,48 @@
         ]
        },
        "status": "gap"
+      },
+      {
+       "id": "en.g3a.u04.b.word-them",
+       "name": "词 them（We can help them）",
+       "pages": "p45",
+       "kind": "word",
+       "terms": [
+        "them"
+       ],
+       "study": {
+        "them": [
+         "u4-b",
+         "u4-c",
+         "cards"
+        ]
+       },
+       "practice": {
+        "them": [
+         "english.g3.pep.u04.ch023"
+        ]
+       },
+       "status": "gap",
+       "class": "B",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u04.b.activities",
+       "name": "Part B 活动：Look and talk、Listen and chant（air/water/sun）、Start to read 圈物与说植物",
+       "pages": "p43-45",
+       "kind": "activity",
+       "terms": [
+        "Look and talk",
+        "Listen and chant",
+        "Circle the things you see"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
       }
      ]
     },
@@ -2046,6 +2771,24 @@
      "title": "What colours do you see?",
      "points": [
       {
+       "id": "en.g3a.u05.a.open",
+       "name": "开篇页：Look and think、Let's chant、Let's sing（附录 1 Colour song p79）",
+       "pages": "p50-51",
+       "kind": "activity",
+       "terms": [
+        "Look and think",
+        "Let's chant",
+        "Let's sing"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
+      },
+      {
        "id": "en.g3a.u05.a.what-colour",
        "name": "What colour is it? It's ___.",
        "pages": "p52",
@@ -2062,6 +2805,7 @@
          "u5-c",
          "cards",
          "explain:u5-a",
+         "explain:u5-b",
          "explain:u5-c"
         ],
         "It's green": [
@@ -2070,6 +2814,7 @@
          "cards"
         ],
         "It's orange": [
+         "u5-c",
          "cards"
         ]
        },
@@ -2113,7 +2858,13 @@
          "english.g3.pep.u05.ch018"
         ]
        },
-       "status": "covered"
+       "status": "covered",
+       "attached": [
+        {
+         "name": "Blue and yellow make green",
+         "pages": "p52"
+        }
+       ]
       },
       {
        "id": "en.g3a.u05.a.colour-words-a",
@@ -2150,13 +2901,12 @@
         ],
         "purple": [
          "u5-a",
-         "u5-b",
          "u5-c",
          "cards",
          "explain:u5-a"
         ],
         "brown": [
-         "u5-b",
+         "u5-a",
          "cards"
         ],
         "yellow": [
@@ -2202,7 +2952,7 @@
         "brown": [
          "english.g3.pep.u05.ch004",
          "english.g3.pep.u05.ch008",
-         "english.g3.pep.u05.cd003"
+         "english.g3.pep.u05.cd010"
         ],
         "yellow": [
          "english.g3.pep.u05.ch023",
@@ -2248,7 +2998,108 @@
         ]
        },
        "practice": {},
-       "status": "covered"
+       "status": "covered",
+       "attached": [
+        {
+         "name": "Listen and circle the first sound、Write and say、chant（附录 2）",
+         "pages": "p54"
+        }
+       ]
+      },
+      {
+       "id": "en.g3a.u05.a.activities",
+       "name": "Part A 活动：Guess and check、Listen and chant（I see colours）",
+       "pages": "p52-53",
+       "kind": "activity",
+       "terms": [
+        "Guess and check",
+        "Listen and chant"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u05.a.letters-sounds",
+       "name": "Letters and sounds 字母音与例词（Qq 的音为 /kw/）",
+       "pages": "p54",
+       "kind": "phonics-sound",
+       "terms": [
+        "quiet",
+        "queen",
+        "red",
+        "ruler",
+        "see",
+        "bus",
+        "Ted",
+        "sit",
+        "up",
+        "run"
+       ],
+       "study": {
+        "red": [
+         "u5-a",
+         "u5-b",
+         "u5-c",
+         "cards",
+         "explain:u5-a",
+         "explain:u5-b"
+        ],
+        "sit": [
+         "u5-c",
+         "cards"
+        ],
+        "up": [
+         "u5-c",
+         "cards"
+        ]
+       },
+       "practice": {
+        "red": [
+         "english.g3.pep.u05.ch017",
+         "english.g3.pep.u05.ch018",
+         "english.g3.pep.u05.ch027"
+        ],
+        "sit": [
+         "english.g3.pep.u05.ch015",
+         "english.g3.pep.u05.jp005",
+         "english.g3.pep.u05.lc010"
+        ],
+        "up": [
+         "english.g3.pep.u05.cd005",
+         "english.g3.pep.u05.cd006",
+         "english.g3.pep.u05.lc009"
+        ]
+       },
+       "status": "gap",
+       "class": "B",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u05.a.letters-read",
+       "name": "Letters and sounds：Can you read the words（拼读）",
+       "pages": "p54",
+       "kind": "phonics-read",
+       "terms": [
+        "quit",
+        "rot",
+        "set",
+        "tap",
+        "tub"
+       ],
+       "study": {
+        "tap": [
+         "explain:u5-b"
+        ]
+       },
+       "practice": {},
+       "status": "gap",
+       "class": "A",
+       "reviewChange": "新增"
       }
      ]
     },
@@ -2281,7 +3132,7 @@
         "What colours do you like": [
          "english.g3.pep.u05.ch030",
          "english.g3.pep.u05.ch031",
-         "english.g3.pep.u05.lc011"
+         "english.g3.pep.u05.cd003"
         ],
         "I like red and pink": [
          "english.g3.pep.u05.ch031"
@@ -2291,7 +3142,7 @@
       },
       {
        "id": "en.g3a.u05.b.colour-words-b",
-       "name": "pink、orange、red、white、black、colour、draw、some",
+       "name": "pink、orange、red、white、black、colour、draw、some（colour、orange、red 首现 p52）",
        "pages": "p55-56",
        "kind": "word",
        "terms": [
@@ -2331,6 +3182,7 @@
         ],
         "white": [
          "u5-a",
+         "u5-b",
          "u5-c",
          "cards",
          "explain:u5-c"
@@ -2400,7 +3252,12 @@
          "english.g3.pep.u05.ch033"
         ]
        },
-       "status": "covered"
+       "status": "covered",
+       "reviewChange": "改",
+       "alsoPages": [
+        "p52"
+       ],
+       "reviewNote": "colour、orange、red 附录 3 列 p52，另在 p55-56 学"
       },
       {
        "id": "en.g3a.u05.b.listen-do",
@@ -2412,7 +3269,7 @@
        ],
        "study": {
         "sit down": [
-         "u5-b",
+         "u5-c",
          "cards"
         ]
        },
@@ -2427,13 +3284,14 @@
       },
       {
        "id": "en.g3a.u05.b.start-to-read",
-       "name": "Start to read：颜色含义与混色",
+       "name": "Start to read：颜色含义与混色（No!、Go!、Be careful、Use again!）",
        "pages": "p57",
        "kind": "reading",
        "terms": [
         "No!",
         "Go!",
-        "Be careful"
+        "Be careful",
+        "Use again"
        ],
        "study": {
         "No!": [
@@ -2443,6 +3301,9 @@
          "u5-b"
         ],
         "Be careful": [
+         "u5-b"
+        ],
+        "Use again": [
          "u5-b"
         ]
        },
@@ -2461,9 +3322,46 @@
          "english.g3.pep.u05.ch026",
          "english.g3.pep.u05.ch029",
          "english.g3.pep.u05.ch034"
+        ],
+        "Use again": [
+         "english.g3.pep.u05.ch028",
+         "english.g3.pep.u05.ch034"
         ]
        },
-       "status": "covered"
+       "status": "covered",
+       "reviewChange": "改",
+       "reviewNote": "补 Use again!"
+      },
+      {
+       "id": "en.g3a.u05.b.draw-some",
+       "name": "Let's draw some ___",
+       "pages": "p55",
+       "kind": "sentence",
+       "terms": [
+        "Let's draw some"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "A",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u05.b.activities",
+       "name": "Part B 活动：Colour and say、Start to read 圈颜色与混色涂色",
+       "pages": "p55-57",
+       "kind": "activity",
+       "terms": [
+        "Colour and say",
+        "Read, think and colour"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
       }
      ]
     },
@@ -2533,6 +3431,24 @@
      "title": "When do we use numbers?",
      "points": [
       {
+       "id": "en.g3a.u06.a.open",
+       "name": "开篇页：Look and think、Let's chant、Let's sing（附录 1 Numbers p79）",
+       "pages": "p62-63",
+       "kind": "activity",
+       "terms": [
+        "Look and think",
+        "Let's chant",
+        "Let's sing"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
+      },
+      {
        "id": "en.g3a.u06.a.how-old",
        "name": "How old are you? I'm five years old. Me too.",
        "pages": "p64",
@@ -2597,7 +3513,8 @@
          "u6-a",
          "u6-c",
          "cards",
-         "explain:u6-a"
+         "explain:u6-a",
+         "explain:u6-b"
         ],
         "two": [
          "u6-a",
@@ -2631,7 +3548,7 @@
         "one": [
          "english.g3.pep.u06.ch002",
          "english.g3.pep.u06.ch003",
-         "english.g3.pep.u06.cd006"
+         "english.g3.pep.u06.jp006"
         ],
         "two": [
          "english.g3.pep.u06.ch003",
@@ -2677,7 +3594,139 @@
         ]
        },
        "practice": {},
-       "status": "covered"
+       "status": "covered",
+       "attached": [
+        {
+         "name": "Listen and circle the first sound、Listen and circle the last sound（本页新增）、Write and say、chant（附录 2）",
+         "pages": "p66"
+        }
+       ]
+      },
+      {
+       "id": "en.g3a.u06.a.words-old-year",
+       "name": "词 old、year",
+       "pages": "p64",
+       "kind": "word",
+       "terms": [
+        "old",
+        "year"
+       ],
+       "study": {
+        "old": [
+         "u6-a",
+         "u6-b",
+         "u6-c",
+         "cards",
+         "explain:u6-a"
+        ],
+        "year": [
+         "u6-a",
+         "u6-b",
+         "u6-c",
+         "cards",
+         "explain:u6-a"
+        ]
+       },
+       "practice": {
+        "old": [
+         "english.g3.pep.u06.ch004",
+         "english.g3.pep.u06.ch005",
+         "english.g3.pep.u06.ch006"
+        ],
+        "year": [
+         "english.g3.pep.u06.ch004",
+         "english.g3.pep.u06.ch005",
+         "english.g3.pep.u06.ch006"
+        ]
+       },
+       "status": "covered",
+       "class": "B",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u06.a.activities",
+       "name": "Part A 活动：Choose and role-play、Listen and chant（数数）",
+       "pages": "p64-65",
+       "kind": "activity",
+       "terms": [
+        "Choose and role-play",
+        "Listen and chant"
+       ],
+       "study": {
+        "Listen and chant": [
+         "u6-c"
+        ]
+       },
+       "practice": {
+        "Listen and chant": [
+         "english.g3.pep.u06.ch035",
+         "english.g3.pep.u06.ch036",
+         "english.g3.pep.u06.ch037"
+        ]
+       },
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u06.a.letters-sounds",
+       "name": "Letters and sounds 字母音与例词",
+       "pages": "p66",
+       "kind": "phonics-sound",
+       "terms": [
+        "van",
+        "vet",
+        "we",
+        "win",
+        "box",
+        "six",
+        "yellow",
+        "yo-yo",
+        "Zip",
+        "quiz"
+       ],
+       "study": {
+        "six": [
+         "u6-b",
+         "u6-c",
+         "cards"
+        ]
+       },
+       "practice": {
+        "six": [
+         "english.g3.pep.u06.ch010",
+         "english.g3.pep.u06.ch040",
+         "english.g3.pep.u06.ch041"
+        ]
+       },
+       "status": "gap",
+       "class": "B",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u06.a.letters-read",
+       "name": "Letters and sounds：Can you read the words（拼读）",
+       "pages": "p66",
+       "kind": "phonics-read",
+       "terms": [
+        "vat",
+        "won",
+        "yes",
+        "yum",
+        "zig"
+       ],
+       "study": {},
+       "practice": {
+        "yes": [
+         "english.g3.pep.u06.jp005",
+         "english.g3.pep.u06.jp006"
+        ]
+       },
+       "status": "gap",
+       "class": "A",
+       "reviewChange": "新增"
       }
      ]
     },
@@ -2724,7 +3773,8 @@
          "u6-a",
          "u6-b",
          "cards",
-         "explain:u6-b"
+         "explain:u6-b",
+         "explain:u6-c"
         ],
         "Here you are": [
          "u6-b",
@@ -2750,7 +3800,7 @@
       {
        "id": "en.g3a.u06.b.numbers-6-10",
        "name": "six、seven、eight、nine、ten",
-       "pages": "p68",
+       "pages": "p67-68",
        "kind": "word",
        "terms": [
         "six",
@@ -2778,6 +3828,7 @@
         ],
         "nine": [
          "u6-b",
+         "u6-c",
          "cards"
         ],
         "ten": [
@@ -2805,8 +3856,8 @@
         ],
         "nine": [
          "english.g3.pep.u06.ch009",
-         "english.g3.pep.u06.cd007",
-         "english.g3.pep.u06.jp007"
+         "english.g3.pep.u06.cd006",
+         "english.g3.pep.u06.cd007"
         ],
         "ten": [
          "english.g3.pep.u06.ch003",
@@ -2814,14 +3865,13 @@
          "english.g3.pep.u06.ch010"
         ]
        },
-       "status": "covered"
+       "status": "covered",
+       "reviewChange": "改",
+       "reviewNote": "页码 p68→p67-68（six、ten 首现 p67）"
       },
       {
        "id": "en.g3a.u06.b.chant-body",
-       "requirement": "activity",
-       "activityGame": "count_parts",
-       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 count_parts（EN-T-511），内容自编",
-       "name": "Listen and chant：数身体部位与动物腿数",
+       "name": "Listen and chant：数身体部位与动物腿数（含 head、child、spider）",
        "pages": "p68",
        "kind": "sentence",
        "terms": [
@@ -2830,7 +3880,10 @@
         "bee",
         "wings",
         "eyes",
-        "toes"
+        "toes",
+        "head",
+        "child",
+        "spider"
        ],
        "study": {
         "Listen and chant": [
@@ -2860,15 +3913,23 @@
         ],
         "toes": [
          "english.g3.pep.u06.ch042"
+        ],
+        "child": [
+         "english.g3.pep.u06.ch036",
+         "english.g3.pep.u06.ch042"
+        ],
+        "spider": [
+         "english.g3.pep.u06.ch035",
+         "english.g3.pep.u06.ch041"
         ]
        },
-       "status": "gap"
+       "status": "gap",
+       "reviewChange": "改",
+       "reviewNote": "补 head、child、spider；仍是活动",
+       "class": "C"
       },
       {
        "id": "en.g3a.u06.b.odd-even",
-       "requirement": "activity",
-       "activityGame": "odd_even",
-       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 odd_even（EN-T-511），内容自编",
        "name": "odd / even 单双数分组",
        "pages": "p69",
        "kind": "word",
@@ -2889,11 +3950,12 @@
          "english.g3.pep.u06.ch037"
         ]
        },
-       "status": "gap"
+       "status": "gap",
+       "class": "C"
       },
       {
        "id": "en.g3a.u06.b.start-to-read",
-       "name": "Start to read：o'clock、Happy birthday、cut、eat、cake",
+       "name": "Start to read：o'clock、Happy birthday、cut、eat、cake、It's seven o'clock、Hurry!",
        "pages": "p69",
        "kind": "word",
        "terms": [
@@ -2901,7 +3963,8 @@
         "Happy birthday",
         "cut",
         "eat",
-        "cake"
+        "cake",
+        "Hurry"
        ],
        "study": {
         "o'clock": [
@@ -2957,7 +4020,50 @@
          "english.g3.pep.u06.jp005"
         ]
        },
-       "status": "covered"
+       "status": "gap",
+       "reviewChange": "改",
+       "reviewNote": "补 It's seven o'clock、Hurry!",
+       "attached": [
+        {
+         "name": "It's seven o'clock",
+         "pages": "p69"
+        }
+       ]
+      },
+      {
+       "id": "en.g3a.u06.b.go-to-shop",
+       "name": "go to the shop",
+       "pages": "p67",
+       "kind": "sentence",
+       "terms": [
+        "go to the shop"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap",
+       "class": "A",
+       "reviewChange": "新增"
+      },
+      {
+       "id": "en.g3a.u06.b.activities",
+       "name": "Part B 活动：Count and say、Start to read 圈数与分组说数",
+       "pages": "p67-69",
+       "kind": "activity",
+       "terms": [
+        "Count and say",
+        "Circle the numbers"
+       ],
+       "study": {},
+       "practice": {
+        "Circle the numbers": [
+         "english.g3.pep.u06.ch024"
+        ]
+       },
+       "status": "gap",
+       "class": "C",
+       "requirement": "activity",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写（kp-review-english 2026-12-30）",
+       "reviewChange": "新增"
       }
      ]
     },
@@ -3024,7 +4130,81 @@
    "name": "Revision Being a good guest",
    "pages": "p74-77",
    "kind": "revision",
-   "status": "registered"
+   "status": "registered",
+   "reviewItems": [
+    {
+     "name": "Read aloud",
+     "pages": "p74",
+     "attachTo": [
+      "en.g3a.u01.a.hello-hi"
+     ],
+     "verify": "待核：具体对应点需看图"
+    },
+    {
+     "name": "Listen and tick",
+     "pages": "p74",
+     "attachTo": [
+      "en.g3a.u01.a.body-words"
+     ],
+     "verify": "待核：具体对应点需看图"
+    },
+    {
+     "name": "Match the body parts with the pictures",
+     "pages": "p74",
+     "attachTo": [
+      "en.g3a.u01.a.body-words"
+     ]
+    },
+    {
+     "name": "Look and circle（数量、颜色、帮忙方式）",
+     "pages": "p75",
+     "attachTo": [
+      "en.g3a.u06.b.numbers-6-10",
+      "en.g3a.u05.b.colour-words-b",
+      "en.g3a.u04.b.we-can-help"
+     ],
+     "verify": "待核：具体对应点需看图"
+    },
+    {
+     "name": "Choose a picture and act it out",
+     "pages": "p75",
+     "attachTo": [
+      "en.g3a.u01.b.good-friend-verbs"
+     ],
+     "verify": "待核：具体对应点需看图"
+    },
+    {
+     "name": "Listen and chant（Being a good guest）",
+     "pages": "p76",
+     "attachTo": [
+      "en.g3a.u01.b.good-friend-verbs"
+     ],
+     "verify": "待核：具体对应点需看图"
+    },
+    {
+     "name": "Read and talk",
+     "pages": "p76",
+     "attachTo": [
+      "en.g3a.u01.b.start-to-read"
+     ],
+     "verify": "待核：具体对应点需看图"
+    },
+    {
+     "name": "Ask Mum and Dad",
+     "pages": "p77",
+     "attachTo": [
+      "en.g3a.u02.a.family-words-a"
+     ],
+     "verify": "待核：具体对应点需看图"
+    },
+    {
+     "name": "Fill in the blanks and sing a song；Read the list aloud",
+     "pages": "p77",
+     "attachTo": [],
+     "verify": "待核：具体对应点需看图"
+    }
+   ],
+   "reviewNote": "Revision 不引入新内容，不建新点；子操作挂到原点，用于单元复习与单元测试（kp-review-english 2026-12-30）"
   },
   {
    "id": "en.g3a.back.app1-songs",
@@ -3066,7 +4246,8 @@
    "name": "Appendix 6 The alphabet",
    "pages": "p91",
    "kind": "appendix",
-   "status": "registered"
+   "status": "registered",
+   "verify": "待核：p91 字母表为图片页，图内容未核"
   }
  ]
 }
