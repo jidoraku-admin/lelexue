@@ -115,8 +115,9 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
       for (final s in p.sentences)
         ListTile(
           dense: true,
+          // 喇叭放在句子前面：宽屏下不会离句子很远
+          leading: const Icon(Icons.volume_up),
           title: Text(s),
-          trailing: const Icon(Icons.volume_up),
           onTap: () => _speech.speak(s),
         ),
       Wrap(
