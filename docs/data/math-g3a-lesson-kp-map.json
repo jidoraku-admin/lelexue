@@ -691,6 +691,17 @@
                   3
                 ]
               }
+            },
+            {
+              "kp": "math.g3.v1.u04.k013",
+              "name": "用估算检验笔算结果是否合理",
+              "pages": "45",
+              "learn": {
+                "lessonId": "math.g3.v1.u04.l04",
+                "keyPoints": [
+                  4
+                ]
+              }
             }
           ],
           "gaps": [],
@@ -920,9 +931,19 @@
                 "lessonId": "math.g3.v1.u05.l03",
                 "keyPoints": [
                   0,
-                  1,
-                  2,
                   3
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u05.k010",
+              "name": "角的大小与张口大小有关，与边的长短无关",
+              "pages": "66",
+              "learn": {
+                "lessonId": "math.g3.v1.u05.l03",
+                "keyPoints": [
+                  1,
+                  2
                 ]
               }
             }
@@ -1001,6 +1022,17 @@
                 "keyPoints": [
                   1,
                   3
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u05.k011",
+              "name": "两条直线相交组成 4 个角",
+              "pages": "72",
+              "learn": {
+                "lessonId": "math.g3.v1.u05.l05",
+                "keyPoints": [
+                  4
                 ]
               }
             }

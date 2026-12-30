@@ -77,6 +77,22 @@
         "game": "observe_choice",
         "level": 1,
         "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u05.k010",
+        "name": "角的大小与张口大小有关，与边的长短无关",
+        "pages": "66",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u05.k011",
+        "name": "两条直线相交组成 4 个角",
+        "pages": "72",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
       }
     ]
   }
