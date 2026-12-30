@@ -414,8 +414,12 @@ class _RecipePageState extends State<RecipePage> {
       LayoutBuilder(
         builder: (context, box) {
           // 台面高度不超过屏幕高度的约 28%，矮屏手机上卡片和提示才不用滚动。
-          final screenH = MediaQuery.sizeOf(context).height;
-          final maxH = screenH < 1000 ? screenH * 0.28 : double.infinity;
+          // 宽屏（电脑）有地方，台面放大到屏高的一半，示意图和标签才看得清。
+          final media = MediaQuery.sizeOf(context);
+          final screenH = media.height;
+          final maxH = media.width >= 700
+              ? screenH * 0.5
+              : (screenH < 1000 ? screenH * 0.28 : double.infinity);
           final w = box.maxWidth
               .clamp(0.0, maxH * recipeBenchSize.width / recipeBenchSize.height)
               .toDouble();
@@ -473,8 +477,8 @@ class _RecipePageState extends State<RecipePage> {
                                       child: Text(
                                         recipeZoneLabels[z] ?? z,
                                         style: const TextStyle(
-                                          fontSize: 10,
-                                          color: Color(0xFF26A69A),
+                                          fontSize: 12,
+                                          color: Color(0xFF1B7F76),
                                         ),
                                       ),
                                     ),
