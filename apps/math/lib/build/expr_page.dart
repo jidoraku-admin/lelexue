@@ -268,7 +268,19 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
           if (_feedback != null) ...[
             const SizedBox(height: 8),
             MathEnsureVisible(
-              child: Text(_feedback!, key: const Key('expr-feedback')),
+              // 执行后顺序不对：红色 ✗ 标出来，对了用绿色 ✓（和选择题一致）。
+              child: Text(
+                _executed
+                    ? (_solved ? '✓ $_feedback' : '✗ $_feedback')
+                    : _feedback!,
+                key: const Key('expr-feedback'),
+                style: _executed
+                    ? TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: _solved ? LxColors.correct : LxColors.error,
+                      )
+                    : null,
+              ),
             ),
             if (!_solved && _executed && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('expr-hint')),

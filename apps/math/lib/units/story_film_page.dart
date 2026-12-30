@@ -4,6 +4,7 @@ import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart' show LxButton, LxCard, LxColors;
 
 import '../feedback/math_feedback.dart';
+import '../layout/math_layout.dart';
 
 /// 带画面视图的后端：打开成功后通知页面重绘，让视频画面显示出来。
 class _ViewBackend extends VideoPlayerStoryFilmBackend {
@@ -67,67 +68,70 @@ class _MathStoryFilmPageState extends State<MathStoryFilmPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(widget.film.title)),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            if (_view != null)
-              KeyedSubtree(
-                key: const Key('story-film-view'),
-                child: _view!.buildView(),
-              ),
-            if (_failed)
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: LxCard(
-                  key: const Key('story-film-fallback'),
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    children: [
-                      const Icon(Icons.menu_book, size: 48),
-                      const SizedBox(height: 8),
-                      Text(
-                        '「${widget.film.title}」暂时看不了，直接去学吧。',
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontSize: 18,
-                          color: LxColors.text,
+      // MA-300：宽屏上限宽居中，播放/重看/跳过不再拉成 1870 宽的长条。
+      body: MathContentWidth(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              if (_view != null)
+                KeyedSubtree(
+                  key: const Key('story-film-view'),
+                  child: _view!.buildView(),
+                ),
+              if (_failed)
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: LxCard(
+                    key: const Key('story-film-fallback'),
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        const Icon(Icons.menu_book, size: 48),
+                        const SizedBox(height: 8),
+                        Text(
+                          '「${widget.film.title}」暂时看不了，直接去学吧。',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            color: LxColors.text,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 12),
-                      LxButton.primary(
-                        key: const Key('story-film-fallback-go'),
-                        label: '去学第一课',
-                        onPressed: _once(widget.onFallback),
-                      ),
-                      const SizedBox(height: 8),
-                      LxButton.secondary(
-                        key: const Key('story-film-fallback-skip'),
-                        label: '跳过',
-                        onPressed: _once(widget.onSkip),
-                      ),
-                    ],
+                        const SizedBox(height: 12),
+                        LxButton.primary(
+                          key: const Key('story-film-fallback-go'),
+                          label: '去学第一课',
+                          onPressed: _once(widget.onFallback),
+                        ),
+                        const SizedBox(height: 8),
+                        LxButton.secondary(
+                          key: const Key('story-film-fallback-skip'),
+                          label: '跳过',
+                          onPressed: _once(widget.onSkip),
+                        ),
+                      ],
+                    ),
                   ),
+                )
+              else
+                StoryFilmPlayer(
+                  film: widget.film,
+                  backendFactory: _make,
+                  goLessonLabel: '去学第一课',
+                  feedback: MathFeedback.forFilm(
+                    filmId: widget.film.id,
+                    unit: widget.unitNo,
+                  ),
+                  onFinishedGoLesson: _once(widget.onFinishedGoLesson),
+                  // 没地址、不可达、加载失败：回调可能发生在构建期，等本帧结束再改状态。
+                  onFallback: () =>
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        if (mounted) setState(() => _failed = true);
+                      }),
+                  onSkip: _once(widget.onSkip),
                 ),
-              )
-            else
-              StoryFilmPlayer(
-                film: widget.film,
-                backendFactory: _make,
-                goLessonLabel: '去学第一课',
-                feedback: MathFeedback.forFilm(
-                  filmId: widget.film.id,
-                  unit: widget.unitNo,
-                ),
-                onFinishedGoLesson: _once(widget.onFinishedGoLesson),
-                // 没地址、不可达、加载失败：回调可能发生在构建期，等本帧结束再改状态。
-                onFallback: () =>
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      if (mounted) setState(() => _failed = true);
-                    }),
-                onSkip: _once(widget.onSkip),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
