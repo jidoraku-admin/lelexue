@@ -1,0 +1,45 @@
+// MA-300 体验统一：结算按钮叫法、下一步带活动名、课行/单元卡文案。
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:lelexue_math/build/math_settlement.dart';
+import 'package:lelexue_math/units/lesson_pages.dart';
+
+Widget _host(Widget child) => MaterialApp(home: Scaffold(body: child));
+
+void main() {
+  test('短名去掉星级括号', () {
+    expect(LessonStepKind.apply.shortLabel, '应用挑战');
+    expect(LessonStepKind.observe.shortLabel, '基础练习');
+    expect(LessonStepKind.net.shortLabel, '展开图折纸盒');
+  });
+
+  testWidgets('下一步按钮：有下一活动写「下一步：名字」，最后一步写「完成，回到课」', (t) async {
+    final flows = <MathStepFlow>[
+      MathStepFlow(onNext: () {}, isLast: false, nextName: '应用挑战', child: const SizedBox()),
+      MathStepFlow(onNext: () {}, isLast: false, child: const SizedBox()),
+      MathStepFlow(onNext: () {}, isLast: true, child: const SizedBox()),
+    ];
+    expect(flows[0].nextLabel, '下一步：应用挑战');
+    expect(flows[1].nextLabel, '下一步');
+    expect(flows[2].nextLabel, '完成，回到课');
+    await t.pumpWidget(_host(mathSettlementNextButton(flows[0])));
+    expect(find.text('下一步：应用挑战'), findsOneWidget);
+  });
+
+  testWidgets('结算页：再来一次、回到课是小字链接，不再有「再玩一组」', (t) async {
+    await t.pumpWidget(
+      _host(
+        mathSettlementBody(
+          firstTryCorrect: 2,
+          total: 3,
+          onReplay: () {},
+          onBackToLesson: () {},
+          pinActions: false,
+        ),
+      ),
+    );
+    expect(find.text('再来一次'), findsOneWidget);
+    expect(find.text('再玩一组'), findsNothing);
+    expect(find.widgetWithText(TextButton, '回到课'), findsOneWidget);
+  });
+}
