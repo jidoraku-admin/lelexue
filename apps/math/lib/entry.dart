@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' hide XpBar;
 import 'package:shared/core/core.dart';
+import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_pull.dart' show ProgressPullClient;
 
@@ -203,6 +204,7 @@ class _MathEntryState extends State<MathEntry> {
   @override
   void initState() {
     super.initState();
+    LearningLocation.enterSubject('math');
     var sender = widget.masterySender;
     final tokenFn = widget.sessionToken;
     if (tokenFn != null) {
@@ -303,6 +305,7 @@ class _MathEntryState extends State<MathEntry> {
 
   // MA-43-c：单元 → 课 → 该课掌握步骤。单元页是课列表，题目按课所挂知识点筛选。
   void _openUnit(UnitSpec spec) {
+    LearningLocation.enterUnit('math', '${spec.unitNo}');
     final nav = Navigator.of(context);
     void openUnit() => nav.push(
       MaterialPageRoute(
