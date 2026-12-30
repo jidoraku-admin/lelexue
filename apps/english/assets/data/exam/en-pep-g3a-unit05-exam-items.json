@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "english",
   "unit": "Unit 5 The colourful world",
-  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；共 42 题"
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；；盲核后 42 题"
  },
  "items": [
   {
@@ -1519,18 +1519,18 @@
    },
    "options": [
     {
-     "text": "走！（出发！）"
+     "text": "坐下！"
     },
     {
      "text": "再见！"
     },
     {
-     "text": "坐下！"
+     "text": "出发！"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -1566,7 +1566,7 @@
      "text": "好的！"
     },
     {
-     "text": "不！（不行！）"
+     "text": "不行！"
     },
     {
      "text": "谢谢！"

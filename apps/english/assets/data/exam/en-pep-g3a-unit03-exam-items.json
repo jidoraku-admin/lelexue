@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "english",
   "unit": "Unit 3 Our animal friends",
-  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；共 47 题"
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；；盲核后 47 题"
  },
  "items": [
   {
@@ -2050,21 +2050,21 @@
      "text": "Yes, I am."
     },
     {
-     "text": "No, I can."
+     "text": "Yes, I do."
     },
     {
-     "text": "Yes, I do. I have a ball."
+     "text": "Yes, I can."
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 2
+    "index": 1
    },
    "params": {
     "examPool": true
    },
    "explanation": {
-    "text": "Do you have...? 用 Yes, I do. 回答，再说 I have ..."
+    "text": "Do you have...? 用 Yes, I do. 回答。"
    },
    "source": {
     "origin": "original",
