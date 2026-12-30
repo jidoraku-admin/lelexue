@@ -10,6 +10,8 @@ const double kStageW = 960;
 const double kStageH = 400;
 
 /// 装置所在区域占舞台宽高的比例：右侧中下部。
+/// 手机：装置几乎占满卡片宽度。
+const Rect kApparatusAreaNarrow = Rect.fromLTRB(0.03, 0.04, 0.97, 0.97);
 const Rect kApparatusArea = Rect.fromLTRB(0.40, 0.14, 0.98, 0.97);
 
 /// 哪些课要叠装置（课 id 如 u02.l3）。新增课只需在这里加一行并写对应的 painter。
@@ -36,7 +38,10 @@ class ChemLessonStage extends StatelessWidget {
     final kind = kStageApparatus[lessonId];
     return LayoutBuilder(
       builder: (context, box) {
-        const ratio = kStageW / kStageH;
+        // 手机（窄屏）：卡片加高，装置占满卡片宽度，场景图只作淡背景
+        final narrow = box.maxWidth < 600;
+        final ratio = narrow ? 1.25 : kStageW / kStageH;
+        final area = narrow ? kApparatusAreaNarrow : kApparatusArea;
         final maxH = box.hasBoundedHeight ? box.maxHeight : double.infinity;
         final sw = math.min(box.maxWidth, maxH * ratio);
         return Align(
@@ -49,23 +54,27 @@ class ChemLessonStage extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  background ??
-                      const DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [Color(0xFFD9F2E3), Color(0xFFB9E4CF)],
+                  Opacity(
+                    opacity: narrow ? 0.45 : 1,
+                    child:
+                        background ??
+                        const DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [Color(0xFFD9F2E3), Color(0xFFB9E4CF)],
+                            ),
                           ),
                         ),
-                      ),
+                  ),
                   if (kind != null)
                     Positioned.fromRelativeRect(
                       rect: RelativeRect.fromLTRB(
-                        kApparatusArea.left * sw,
-                        kApparatusArea.top * sw / ratio,
-                        (1 - kApparatusArea.right) * sw,
-                        (1 - kApparatusArea.bottom) * sw / ratio,
+                        area.left * sw,
+                        area.top * sw / ratio,
+                        (1 - area.right) * sw,
+                        (1 - area.bottom) * sw / ratio,
                       ),
                       child: CustomPaint(
                         key: Key('chem-stage-apparatus-${kind.name}'),
