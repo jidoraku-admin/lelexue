@@ -298,6 +298,11 @@ MODS = {
     "en.g3a.u06.b.odd-even": {"class": "C"},
 }
 MODS["en.g3a.u06.b.chant-body"]["class"] = "C"
+# EN-T-511：三个既有活动点的小游戏对应（测试读取；此前靠手工补在 json 里，脚本重跑会丢）。
+for _id, _g in (("en.g3a.u03.a.listen-do", "listen_do"), ("en.g3a.u06.b.chant-body", "count_parts"),
+                ("en.g3a.u06.b.odd-even", "odd_even")):
+    MODS[_id].update({"requirement": "activity", "activityGame": _g,
+                      "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 %s（EN-T-511），内容自编" % _g})
 
 # 挂注：复习/活动/变体句挂到原点，不单独建点（用于单元复习与单元测试）。
 LET = "Listen and circle the first sound、Write and say、chant（附录 2）"

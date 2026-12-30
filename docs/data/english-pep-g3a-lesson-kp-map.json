@@ -1623,7 +1623,10 @@
         ]
        },
        "status": "gap",
-       "class": "C"
+       "class": "C",
+       "requirement": "activity",
+       "activityGame": "listen_do",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 listen_do（EN-T-511），内容自编"
       },
       {
        "id": "en.g3a.u03.a.letters-i-l",
@@ -3926,7 +3929,10 @@
        "status": "gap",
        "reviewChange": "改",
        "reviewNote": "补 head、child、spider；仍是活动",
-       "class": "C"
+       "class": "C",
+       "requirement": "activity",
+       "activityGame": "count_parts",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 count_parts（EN-T-511），内容自编"
       },
       {
        "id": "en.g3a.u06.b.odd-even",
@@ -3951,7 +3957,10 @@
         ]
        },
        "status": "gap",
-       "class": "C"
+       "class": "C",
+       "requirement": "activity",
+       "activityGame": "odd_even",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 odd_even（EN-T-511），内容自编"
       },
       {
        "id": "en.g3a.u06.b.start-to-read",
