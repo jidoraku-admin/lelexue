@@ -39,5 +39,15 @@ void main() {
     expect(find.byKey(const Key('exam-start')), findsOneWidget);
     expect(find.byKey(const Key('exam-not-ready')), findsOneWidget);
     expect(find.textContaining('共 4 个单元'), findsOneWidget);
+    await t.pump(const Duration(milliseconds: 300));
+    for (var i = 0; i < 10; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await expectLater(find
+            .ancestor(
+                of: find.byKey(const Key('exam-start')),
+                matching: find.byType(Scaffold))
+            .first,
+        matchesGoldenFile('goldens/exam_intro_midterm_not_ready.png'));
   });
 }
