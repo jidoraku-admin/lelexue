@@ -1,0 +1,2694 @@
+{
+ "_meta": {
+  "format": "question-model v1（单元测试专用题）",
+  "subject": "english",
+  "unit": "Unit 3 Our animal friends",
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；；盲核后 47 题；盲核后 47 题"
+ },
+ "items": [
+  {
+   "id": "en.g3a.v1.u03.e001",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k002"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "朋友问：“Do you have a pet?”你有一只宠物猫，想回答“有”，应该说："
+   },
+   "options": [
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Come in."
+    },
+    {
+     "text": "Yes, I do."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "回答“有”用 Yes, I do.；回答“没有”用 No, I don't."
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e002",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k002"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“Do you have a pet?” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "你有宠物吗？"
+    },
+    {
+     "text": "这是什么？"
+    },
+    {
+     "text": "你叫什么名字？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "pet 是宠物，Do you have ...? 是问“你有……吗”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e003",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k002"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "朋友来到你家门口，你请他进来，应该说："
+   },
+   "options": [
+    {
+     "text": "Oh no!"
+    },
+    {
+     "text": "Come in."
+    },
+    {
+     "text": "Bye."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Come in. 的意思是“请进”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e004",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k002"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "你想夸朋友的小狗，可以说："
+   },
+   "options": [
+    {
+     "text": "Oh no!"
+    },
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "I like your dog."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "I like your dog. 的意思是“我喜欢你的狗”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e005",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k002"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "你没有宠物，回答“Do you have a pet?”时应该说："
+   },
+   "options": [
+    {
+     "text": "I like your dog."
+    },
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Yes, I do."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "没有就用 No, I don't. 回答。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e006",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“I like cats.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "我喜欢猫。"
+    },
+    {
+     "text": "我是一只猫。"
+    },
+    {
+     "text": "我有一只猫。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "like 是“喜欢”，I like ... 表示“我喜欢……”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e007",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "想说“我喜欢兔子”，应该说："
+   },
+   "options": [
+    {
+     "text": "Is this a rabbit?"
+    },
+    {
+     "text": "I'm a rabbit."
+    },
+    {
+     "text": "I like rabbits."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "I like ... 表示“我喜欢……”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e008",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "填空：I ___ birds."
+   },
+   "options": [
+    {
+     "text": "am"
+    },
+    {
+     "text": "like"
+    },
+    {
+     "text": "is"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "“我喜欢”是 I like。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e009",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“I like your cat.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "我有你的猫。"
+    },
+    {
+     "text": "你喜欢我的猫吗？"
+    },
+    {
+     "text": "我喜欢你的猫。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "I like your ... 表示“我喜欢你的……”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e010",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "pet 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "宠物"
+    },
+    {
+     "text": "动物园"
+    },
+    {
+     "text": "朋友"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "pet 是宠物。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e011",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“鱼”？"
+   },
+   "options": [
+    {
+     "text": "bird"
+    },
+    {
+     "text": "fish"
+    },
+    {
+     "text": "dog"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "fish 是鱼，bird 是鸟，dog 是狗。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e012",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“兔子”？"
+   },
+   "options": [
+    {
+     "text": "fish"
+    },
+    {
+     "text": "cat"
+    },
+    {
+     "text": "rabbit"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "rabbit 是兔子，cat 是猫，fish 是鱼。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e013",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "bird 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "狗"
+    },
+    {
+     "text": "猫"
+    },
+    {
+     "text": "鸟"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "bird 是鸟。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e014",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "会“汪汪”叫的宠物是哪个词？"
+   },
+   "options": [
+    {
+     "text": "dog"
+    },
+    {
+     "text": "cat"
+    },
+    {
+     "text": "fish"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "dog 是狗，会汪汪叫。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e020",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "字母顺序 I, J, K, ___，空格里应填："
+   },
+   "options": [
+    {
+     "text": "J"
+    },
+    {
+     "text": "L"
+    },
+    {
+     "text": "I"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "字母表中 K 后面是 L。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e021",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "大写字母 K 的小写是哪个？"
+   },
+   "options": [
+    {
+     "text": "j"
+    },
+    {
+     "text": "i"
+    },
+    {
+     "text": "k"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "K 的小写是 k。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e022",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个单词以字母 L 开头？"
+   },
+   "options": [
+    {
+     "text": "lion"
+    },
+    {
+     "text": "fox"
+    },
+    {
+     "text": "tiger"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "lion 以 L 开头；tiger 以 T 开头；fox 以 F 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e023",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪一组大写和小写是正确的搭配？"
+   },
+   "options": [
+    {
+     "text": "J k"
+    },
+    {
+     "text": "K j"
+    },
+    {
+     "text": "L l"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "L 对应 l；J 对应 j；K 对应 k。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e024",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "想邀请朋友去动物园，应该说："
+   },
+   "options": [
+    {
+     "text": "Do you have a pet?"
+    },
+    {
+     "text": "Nice to meet you."
+    },
+    {
+     "text": "Let's go to the zoo!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Let's go to ... 表示“我们去……吧”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e025",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "指着身边的动物问：“What's this?”意思是："
+   },
+   "options": [
+    {
+     "text": "那是什么？"
+    },
+    {
+     "text": "这是什么？"
+    },
+    {
+     "text": "你有宠物吗？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "What's this? 问近处的东西“这是什么”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e026",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "指着远处的动物问：“What's that?”意思是："
+   },
+   "options": [
+    {
+     "text": "那是什么？"
+    },
+    {
+     "text": "这是什么？"
+    },
+    {
+     "text": "你喜欢它吗？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "What's that? 问远处的东西“那是什么”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e027",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "你觉得小熊猫很可爱，可以说："
+   },
+   "options": [
+    {
+     "text": "Bye!"
+    },
+    {
+     "text": "It's cute!"
+    },
+    {
+     "text": "Oh no!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "cute 是可爱的，It's cute! 表示“它真可爱”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e028",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "panda 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "熊猫"
+    },
+    {
+     "text": "猴子"
+    },
+    {
+     "text": "大象"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "panda 是熊猫。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e029",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“老虎”？"
+   },
+   "options": [
+    {
+     "text": "fox"
+    },
+    {
+     "text": "lion"
+    },
+    {
+     "text": "tiger"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "tiger 是老虎，lion 是狮子，fox 是狐狸。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e030",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "monkey 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "老虎"
+    },
+    {
+     "text": "猴子"
+    },
+    {
+     "text": "熊猫"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "monkey 是猴子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e031",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "鼻子长长的大动物是哪个词？"
+   },
+   "options": [
+    {
+     "text": "fox"
+    },
+    {
+     "text": "monkey"
+    },
+    {
+     "text": "elephant"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "elephant 是大象。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e032",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "red panda 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "小熊猫"
+    },
+    {
+     "text": "大象"
+    },
+    {
+     "text": "狐狸"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "red panda 是小熊猫。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e033",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "zoo 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "宠物"
+    },
+    {
+     "text": "动物园"
+    },
+    {
+     "text": "家庭"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "zoo 是动物园。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e034",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“Miss White” 是指："
+   },
+   "options": [
+    {
+     "text": "一个地方"
+    },
+    {
+     "text": "怀特老师（怀特女士）"
+    },
+    {
+     "text": "一种动物"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Miss White 是一位女士（老师）的称呼。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e035",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "看到一头大象，应该说：It's ___ elephant."
+   },
+   "options": [
+    {
+     "text": "a"
+    },
+    {
+     "text": "an"
+    },
+    {
+     "text": "is"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "elephant 以元音音素开头，前面用 an。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e036",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "看到一只熊猫，应该说：It's ___ panda."
+   },
+   "options": [
+    {
+     "text": "an"
+    },
+    {
+     "text": "am"
+    },
+    {
+     "text": "a"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "panda 以辅音开头，前面用 a。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e037",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "指着狐狸，哪句话是对的？"
+   },
+   "options": [
+    {
+     "text": "It's a fox."
+    },
+    {
+     "text": "It's fox a."
+    },
+    {
+     "text": "It's an fox."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "fox 以辅音开头，用 It's a fox.。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e038",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪个短语是正确的？"
+   },
+   "options": [
+    {
+     "text": "an elephant"
+    },
+    {
+     "text": "an tiger"
+    },
+    {
+     "text": "a elephant"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "elephant 前用 an；tiger 前用 a。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e039",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "giraffe 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "狮子"
+    },
+    {
+     "text": "长颈鹿"
+    },
+    {
+     "text": "狐狸"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "giraffe 是长颈鹿。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e040",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "tall 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "高的"
+    },
+    {
+     "text": "快的"
+    },
+    {
+     "text": "小的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "tall 是高的。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e041",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "fast 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "高的"
+    },
+    {
+     "text": "大的"
+    },
+    {
+     "text": "快的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "fast 是快的。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e042",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“The giraffe is tall.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "长颈鹿很快。"
+    },
+    {
+     "text": "长颈鹿很小。"
+    },
+    {
+     "text": "长颈鹿很高。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "tall 是高，所以是“长颈鹿很高”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e043",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "animal 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "朋友"
+    },
+    {
+     "text": "动物"
+    },
+    {
+     "text": "宠物"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "animal 泛指动物。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e044",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "动物图画书里画了一头大象，应该写："
+   },
+   "options": [
+    {
+     "text": "It's an tiger."
+    },
+    {
+     "text": "It's a elephant."
+    },
+    {
+     "text": "It's an elephant."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "elephant 前面用 an。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e045",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "向朋友介绍你喜欢的动物，哪句合适？"
+   },
+   "options": [
+    {
+     "text": "Oh no!"
+    },
+    {
+     "text": "I like pandas."
+    },
+    {
+     "text": "Thank you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "I like ... 用来说“我喜欢……”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e046",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "动物图画书里，哪一组词都是动物？"
+   },
+   "options": [
+    {
+     "text": "panda, tiger, fox"
+    },
+    {
+     "text": "ear, eye, arm"
+    },
+    {
+     "text": "mum, dad, uncle"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "panda、tiger、fox 都是动物。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e047",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k011"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Miss White: Look! It's a red panda. It's cute! 他们看到了什么？"
+   },
+   "options": [
+    {
+     "text": "长颈鹿"
+    },
+    {
+     "text": "大象"
+    },
+    {
+     "text": "小熊猫"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "文中说 It's a red panda.，是小熊猫。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e048",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k011"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Amy: Do you have a pet? Ben: Yes, I do. I have a fish. Ben 有什么宠物？"
+   },
+   "options": [
+    {
+     "text": "狗"
+    },
+    {
+     "text": "鱼"
+    },
+    {
+     "text": "兔子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Ben 说 I have a fish.，所以是鱼。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e049",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k011"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "The giraffe is tall. The monkey is fast. 哪种动物很高？"
+   },
+   "options": [
+    {
+     "text": "长颈鹿"
+    },
+    {
+     "text": "狐狸"
+    },
+    {
+     "text": "猴子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "tall 是高，句子说长颈鹿很高。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e901",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k013"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "早上见到老师，用英语问好应该说："
+   },
+   "options": [
+    {
+     "text": "Goodbye!"
+    },
+    {
+     "text": "Good morning!"
+    },
+    {
+     "text": "Good night!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "早上见面问好说 Good morning!"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e902",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k013"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "Good morning 的意思是："
+   },
+   "options": [
+    {
+     "text": "早上好"
+    },
+    {
+     "text": "晚上好"
+    },
+    {
+     "text": "谢谢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "morning 是“早晨”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e903",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k013"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "别人问 Do you have a ball?，如果你有，可以回答："
+   },
+   "options": [
+    {
+     "text": "Yes, I am."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Yes, I can."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Do you have...? 用 Yes, I do. 回答。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e015",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "老师说：“Sing!”你应该做什么？"
+   },
+   "options": [
+    {
+     "text": "游泳"
+    },
+    {
+     "text": "睡觉"
+    },
+    {
+     "text": "唱歌"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Sing! 的意思是“唱歌”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e016",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“睡觉”？"
+   },
+   "options": [
+    {
+     "text": "sleep"
+    },
+    {
+     "text": "sing"
+    },
+    {
+     "text": "swim"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "sleep 是睡觉，swim 是游泳，sing 是唱歌。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e017",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "填空：A fish can ___."
+   },
+   "options": [
+    {
+     "text": "sing"
+    },
+    {
+     "text": "swim"
+    },
+    {
+     "text": "run"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "鱼会游泳（swim），不会跑也不会唱歌。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e018",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“Hop!” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "跳"
+    },
+    {
+     "text": "游泳"
+    },
+    {
+     "text": "跑"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "hop 是跳（像小兔子那样跳）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e019",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "老师说：“Run!”你应该做什么？"
+   },
+   "options": [
+    {
+     "text": "唱歌"
+    },
+    {
+     "text": "跑"
+    },
+    {
+     "text": "睡觉"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "run 是跑。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e904",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k016"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "把 l - e - d 拼读出来，是哪个词？"
+   },
+   "options": [
+    {
+     "text": "lab"
+    },
+    {
+     "text": "led"
+    },
+    {
+     "text": "dig"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "l、e、d 依次读 /l/、/e/、/d/，连起来是 led。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e905",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k016"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "Jim 的第一个音是 /dʒ/，对应哪个字母？"
+   },
+   "options": [
+    {
+     "text": "l"
+    },
+    {
+     "text": "k"
+    },
+    {
+     "text": "j"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "/dʒ/ 对应字母 j，所以 Jim 以 j 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e906",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k016"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "dig 和 Jim 中间的字母都是什么？"
+   },
+   "options": [
+    {
+     "text": "i"
+    },
+    {
+     "text": "e"
+    },
+    {
+     "text": "a"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "dig 和 Jim 中间都是 i，读 /ɪ/。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e907",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下面哪个词以字母 j 的音 /dʒ/ 开头？"
+   },
+   "options": [
+    {
+     "text": "leg"
+    },
+    {
+     "text": "kite"
+    },
+    {
+     "text": "jet"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "jet 以 /dʒ/ 开头；leg 以 l，kite 以 k 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e908",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "leg 和 lion 都以哪个字母开头？"
+   },
+   "options": [
+    {
+     "text": "k"
+    },
+    {
+     "text": "l"
+    },
+    {
+     "text": "j"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "leg 和 lion 开头都读 /l/，字母是 l。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e909",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪个词里有字母 i，并且读 /ɪ/？"
+   },
+   "options": [
+    {
+     "text": "kid"
+    },
+    {
+     "text": "job"
+    },
+    {
+     "text": "leg"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "kid 中间的 i 读 /ɪ/；job 里是 o，leg 里是 e。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e910",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k017"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "go 的意思是："
+   },
+   "options": [
+    {
+     "text": "来"
+    },
+    {
+     "text": "去"
+    },
+    {
+     "text": "坐"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "go 是“去”；“来”是 come。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e911",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k017"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "I ___ to school.（我去学校。）空格里填："
+   },
+   "options": [
+    {
+     "text": "am"
+    },
+    {
+     "text": "have"
+    },
+    {
+     "text": "go"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "“去”要用 go；am 是“是”，have 是“有”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e912",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k017"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "朋友说 Let's go! 他的意思是："
+   },
+   "options": [
+    {
+     "text": "我们走吧！"
+    },
+    {
+     "text": "请进！"
+    },
+    {
+     "text": "你好！"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Let's go! 是邀请别人一起出发：“我们走吧！”；“请进”是 Come in."
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

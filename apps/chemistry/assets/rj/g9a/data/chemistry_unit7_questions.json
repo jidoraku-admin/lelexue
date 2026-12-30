@@ -9,7 +9,7 @@
       "questions": [
         {
           "id": "u7a-q1",
-          "knowledgePointId": "chemistry.g9.v1.u07.k001",
+          "knowledgePointId": "chemistry.g9.v1.u07.k003",
           "level": 1,
           "prompt": "燃烧必须同时满足的条件不包括下面哪一项？",
           "options": [
@@ -48,7 +48,7 @@
         },
         {
           "id": "u7a-q4",
-          "knowledgePointId": "chemistry.g9.v1.u07.k002",
+          "knowledgePointId": "chemistry.g9.v1.u07.k010",
           "level": 1,
           "prompt": "炒菜时油锅着火，盖上锅盖灭火，利用的原理是？",
           "options": [
@@ -61,7 +61,7 @@
         },
         {
           "id": "u7a-q5",
-          "knowledgePointId": "chemistry.g9.v1.u07.k002",
+          "knowledgePointId": "chemistry.g9.v1.u07.k010",
           "level": 1,
           "prompt": "森林着火时开辟隔离带，灭火的原理是？",
           "options": [
@@ -74,7 +74,7 @@
         },
         {
           "id": "u7a-q6",
-          "knowledgePointId": "chemistry.g9.v1.u07.k002",
+          "knowledgePointId": "chemistry.g9.v1.u07.k010",
           "level": 1,
           "prompt": "用水浇灭木柴火堆，主要利用的原理是？",
           "options": [
@@ -92,7 +92,7 @@
       "questions": [
         {
           "id": "u7b-q1",
-          "knowledgePointId": "chemistry.g9.v1.u07.k003",
+          "knowledgePointId": "chemistry.g9.v1.u07.k012",
           "level": 1,
           "prompt": "在加油站、面粉厂等场所要严禁烟火，是因为？",
           "options": [
@@ -118,7 +118,7 @@
         },
         {
           "id": "u7b-q3",
-          "knowledgePointId": "chemistry.g9.v1.u07.k004",
+          "knowledgePointId": "chemistry.g9.v1.u07.k005",
           "level": 1,
           "prompt": "燃气灶火焰发黄并冒黑烟，应该怎么办？",
           "options": [
@@ -131,7 +131,7 @@
         },
         {
           "id": "u7b-q4",
-          "knowledgePointId": "chemistry.g9.v1.u07.k004",
+          "knowledgePointId": "chemistry.g9.v1.u07.k005",
           "level": 1,
           "prompt": "燃料不充分燃烧会带来的问题是？",
           "options": [
@@ -144,7 +144,7 @@
         },
         {
           "id": "u7b-q5",
-          "knowledgePointId": "chemistry.g9.v1.u07.k005",
+          "knowledgePointId": "chemistry.g9.v1.u07.k014",
           "level": 1,
           "prompt": "生石灰与水反应，用手摸试管外壁会感觉？",
           "options": [
@@ -157,7 +157,7 @@
         },
         {
           "id": "u7b-q6",
-          "knowledgePointId": "chemistry.g9.v1.u07.k005",
+          "knowledgePointId": "chemistry.g9.v1.u07.k013",
           "level": 1,
           "prompt": "关于化学反应中的能量变化，下列说法正确的是？",
           "options": [
@@ -175,7 +175,7 @@
       "questions": [
         {
           "id": "u7c-q1",
-          "knowledgePointId": "chemistry.g9.v1.u07.k006",
+          "knowledgePointId": "chemistry.g9.v1.u07.k021",
           "level": 1,
           "prompt": "下面哪一组都属于化石能源？",
           "options": [
@@ -188,7 +188,7 @@
         },
         {
           "id": "u7c-q2",
-          "knowledgePointId": "chemistry.g9.v1.u07.k006",
+          "knowledgePointId": "chemistry.g9.v1.u07.k017",
           "level": 1,
           "prompt": "天然气的主要成分是？",
           "options": [
@@ -201,7 +201,7 @@
         },
         {
           "id": "u7c-q3",
-          "knowledgePointId": "chemistry.g9.v1.u07.k007",
+          "knowledgePointId": "chemistry.g9.v1.u07.k020",
           "level": 1,
           "prompt": "煤燃烧产生的二氧化硫、氮氧化物溶于雨水，可能造成？",
           "options": [

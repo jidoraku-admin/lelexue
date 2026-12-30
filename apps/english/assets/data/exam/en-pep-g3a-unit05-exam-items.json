@@ -1,0 +1,2210 @@
+{
+ "_meta": {
+  "format": "question-model v1（单元测试专用题）",
+  "subject": "english",
+  "unit": "Unit 5 The colourful world",
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；；盲核后 42 题；盲核后 41 题"
+ },
+ "items": [
+  {
+   "id": "en.g3a.v1.u05.e001",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "想问某样东西是什么颜色，应该说："
+   },
+   "options": [
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "What colour is it?"
+    },
+    {
+     "text": "How many?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "What colour is it? 是问“它是什么颜色”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e002",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“What colour is it?” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "它有几个？"
+    },
+    {
+     "text": "它是什么？"
+    },
+    {
+     "text": "它是什么颜色的？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "colour 是颜色。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e003",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "问：What colour is it?（一根香蕉）应该回答："
+   },
+   "options": [
+    {
+     "text": "It's yellow."
+    },
+    {
+     "text": "It's blue."
+    },
+    {
+     "text": "It's purple."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "香蕉是黄色（yellow）的。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e004",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "问：What colour is it?（树叶）应该回答："
+   },
+   "options": [
+    {
+     "text": "It's purple."
+    },
+    {
+     "text": "It's green."
+    },
+    {
+     "text": "It's pink."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "树叶是绿色（green）的。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e006",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "Yellow and blue make ___."
+   },
+   "options": [
+    {
+     "text": "pink"
+    },
+    {
+     "text": "purple"
+    },
+    {
+     "text": "green"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "黄色和蓝色混合变成绿色（green）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e007",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Red and yellow make ___."
+   },
+   "options": [
+    {
+     "text": "green"
+    },
+    {
+     "text": "orange"
+    },
+    {
+     "text": "purple"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "红色和黄色混合变成橙色（orange）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e008",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“Red and white make pink.” 里的 make 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "变成（做成）"
+    },
+    {
+     "text": "唱歌"
+    },
+    {
+     "text": "坐下"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "make 在这里表示“混合变成”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e009",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "green 是什么颜色？"
+   },
+   "options": [
+    {
+     "text": "黄色"
+    },
+    {
+     "text": "绿色"
+    },
+    {
+     "text": "蓝色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "green 是绿色。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e010",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "purple 是什么颜色？"
+   },
+   "options": [
+    {
+     "text": "紫色"
+    },
+    {
+     "text": "棕色"
+    },
+    {
+     "text": "白色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "purple 是紫色。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e011",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "brown 是什么颜色？"
+   },
+   "options": [
+    {
+     "text": "紫色"
+    },
+    {
+     "text": "白色"
+    },
+    {
+     "text": "棕色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "brown 是棕色。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e012",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“黄色”？"
+   },
+   "options": [
+    {
+     "text": "brown"
+    },
+    {
+     "text": "yellow"
+    },
+    {
+     "text": "blue"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "yellow 是黄色。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e013",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "duck 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "熊"
+    },
+    {
+     "text": "鱼"
+    },
+    {
+     "text": "鸭子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "duck 是鸭子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e014",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "bear 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "熊"
+    },
+    {
+     "text": "鸭子"
+    },
+    {
+     "text": "老虎"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "bear 是熊。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e015",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "sea 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "花园"
+    },
+    {
+     "text": "大海"
+    },
+    {
+     "text": "学校"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "sea 是大海。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e016",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "字母顺序 Q, R, S, T, ___，空格里应填："
+   },
+   "options": [
+    {
+     "text": "Q"
+    },
+    {
+     "text": "U"
+    },
+    {
+     "text": "R"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "字母表中 T 后面是 U。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e017",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个单词以字母 S 开头？"
+   },
+   "options": [
+    {
+     "text": "sun"
+    },
+    {
+     "text": "tree"
+    },
+    {
+     "text": "red"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "sun 以 S 开头；tree 以 T 开头；red 以 R 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e018",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个单词以字母 T 开头？"
+   },
+   "options": [
+    {
+     "text": "sun"
+    },
+    {
+     "text": "rabbit"
+    },
+    {
+     "text": "tiger"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "tiger 以 T 开头；rabbit 以 R 开头；sun 以 S 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e019",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪一组大写和小写是正确的搭配？"
+   },
+   "options": [
+    {
+     "text": "Q t"
+    },
+    {
+     "text": "S u"
+    },
+    {
+     "text": "R r"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "R 对应 r；Q 对应 q；S 对应 s。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e020",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个单词以字母 U 开头？"
+   },
+   "options": [
+    {
+     "text": "grandpa"
+    },
+    {
+     "text": "uncle"
+    },
+    {
+     "text": "aunt"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "uncle 以 U 开头；aunt 以 A 开头；grandpa 以 G 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e021",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“What colours do you like?” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "你喜欢什么动物？"
+    },
+    {
+     "text": "你喜欢什么颜色？"
+    },
+    {
+     "text": "这是什么颜色？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "What colours do you like? 问“你喜欢哪些颜色”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e022",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "你喜欢红色和粉色，回答“What colours do you like?”应该说："
+   },
+   "options": [
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "It's red and pink."
+    },
+    {
+     "text": "I like red and pink."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "问你喜欢什么颜色，用 I like ... 回答。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e023",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“I like blue and green.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "我喜欢蓝色和绿色。"
+    },
+    {
+     "text": "我有蓝色和绿色。"
+    },
+    {
+     "text": "我是蓝色和绿色。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "I like ... 表示“我喜欢……”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e024",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "pink 是什么颜色？"
+   },
+   "options": [
+    {
+     "text": "白色"
+    },
+    {
+     "text": "红色"
+    },
+    {
+     "text": "粉色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "pink 是粉色。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e025",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "white 是什么颜色？"
+   },
+   "options": [
+    {
+     "text": "白色"
+    },
+    {
+     "text": "粉色"
+    },
+    {
+     "text": "黑色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "white 是白色，black 是黑色。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e026",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "black 是什么颜色？"
+   },
+   "options": [
+    {
+     "text": "白色"
+    },
+    {
+     "text": "黑色"
+    },
+    {
+     "text": "棕色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "black 是黑色。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e027",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "orange 当作颜色时，意思是："
+   },
+   "options": [
+    {
+     "text": "橙色"
+    },
+    {
+     "text": "紫色"
+    },
+    {
+     "text": "绿色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "orange 作颜色是橙色（作水果是橙子）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e028",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "colour 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "画画"
+    },
+    {
+     "text": "颜色"
+    },
+    {
+     "text": "一些"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "colour 是颜色。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e029",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "draw 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "唱"
+    },
+    {
+     "text": "坐"
+    },
+    {
+     "text": "画"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "draw 是画画。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e030",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "some 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "一些"
+    },
+    {
+     "text": "大海"
+    },
+    {
+     "text": "颜色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "some 是一些。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e031",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“Sit down.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "坐下"
+    },
+    {
+     "text": "站起来"
+    },
+    {
+     "text": "跑"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "sit down 是坐下。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e032",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "老师想让你坐下，会说："
+   },
+   "options": [
+    {
+     "text": "Smile!"
+    },
+    {
+     "text": "Sit down."
+    },
+    {
+     "text": "Run!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Sit down. 表示“坐下”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e033",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "老师说：“Red, red, sit down.”穿红色衣服的同学应该："
+   },
+   "options": [
+    {
+     "text": "跑"
+    },
+    {
+     "text": "微笑"
+    },
+    {
+     "text": "坐下"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "sit down 是坐下。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e034",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“Be careful!” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "谢谢！"
+    },
+    {
+     "text": "再见！"
+    },
+    {
+     "text": "小心！"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Be careful! 提醒别人“小心”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e035",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“Go!” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "坐下！"
+    },
+    {
+     "text": "再见！"
+    },
+    {
+     "text": "出发！"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Go! 是“走、出发”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e036",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“No!” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "好的！"
+    },
+    {
+     "text": "不行！"
+    },
+    {
+     "text": "谢谢！"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "No! 表示不行、不对。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e037",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "做颜色书，哪一组词都是颜色？"
+   },
+   "options": [
+    {
+     "text": "mum, dad, sister"
+    },
+    {
+     "text": "duck, bear, fish"
+    },
+    {
+     "text": "red, blue, green"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "red、blue、green 都是颜色。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e038",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "颜色书里写：“I like pink.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "我有粉色。"
+    },
+    {
+     "text": "我喜欢粉色。"
+    },
+    {
+     "text": "它是粉色的。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "I like ... 表示“我喜欢……”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e039",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "你画了一只棕色的熊，应该写："
+   },
+   "options": [
+    {
+     "text": "It's a brown bear."
+    },
+    {
+     "text": "It's a bear brown."
+    },
+    {
+     "text": "It's an brown bear."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "形容颜色的词放在名词前：a brown bear。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e040",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Amy: What colours do you like? Ben: I like blue and green. Ben 喜欢什么颜色？"
+   },
+   "options": [
+    {
+     "text": "粉色和黑色"
+    },
+    {
+     "text": "蓝色和绿色"
+    },
+    {
+     "text": "红色和白色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Ben 说 I like blue and green.。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e041",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Tom: Red and yellow make orange. 红色和黄色混合变成："
+   },
+   "options": [
+    {
+     "text": "紫色"
+    },
+    {
+     "text": "绿色"
+    },
+    {
+     "text": "橙色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "文中说 Red and yellow make orange.。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e042",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Lily draws a brown bear and a yellow duck. 她画了什么？"
+   },
+   "options": [
+    {
+     "text": "一只棕色的熊和一只黄色的鸭子"
+    },
+    {
+     "text": "一只黄色的熊和一只棕色的鸭子"
+    },
+    {
+     "text": "一只黑色的熊和一只白色的鸭子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "brown bear 是棕色的熊，yellow duck 是黄色的鸭子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e043",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k014"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "把 t - u - b 拼读出来，是哪个词？"
+   },
+   "options": [
+    {
+     "text": "tap"
+    },
+    {
+     "text": "rot"
+    },
+    {
+     "text": "tub"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "t、u、b 依次读 /t/、/ʌ/、/b/，连起来是 tub。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e044",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k014"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "set 的最后一个字母是哪个？"
+   },
+   "options": [
+    {
+     "text": "t"
+    },
+    {
+     "text": "s"
+    },
+    {
+     "text": "e"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "s-e-t，最后一个字母是 t。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e045",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k014"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪个词和 rot 一样，中间的字母 o 读短音 /ɒ/（不是读字母名 /əʊ/）？"
+   },
+   "options": [
+    {
+     "text": "no"
+    },
+    {
+     "text": "hot"
+    },
+    {
+     "text": "go"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "hot 的 o 和 rot 一样读短音；no、go 里的 o 读长音。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e046",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "Let's draw some blue. 里的 draw 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "跑"
+    },
+    {
+     "text": "看"
+    },
+    {
+     "text": "画"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "draw 是“画”，Let's draw some blue. 是“我们来画些蓝色吧。”"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e047",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "Let's ___ some red.（我们来画些红色吧。）空格里填："
+   },
+   "options": [
+    {
+     "text": "draw"
+    },
+    {
+     "text": "go"
+    },
+    {
+     "text": "have"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "“画”是 draw，Let's draw some ... 用来邀请别人一起画。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e048",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "朋友对你说 Let's draw some pink. 他是在："
+   },
+   "options": [
+    {
+     "text": "问你的名字"
+    },
+    {
+     "text": "邀请你一起画粉色"
+    },
+    {
+     "text": "跟你说再见"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Let's ... 是“我们……吧”，Let's draw some pink. 是邀请你一起画粉色。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e049",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k013"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "queen 开头的 qu 读 /kw/。下面哪个词也以这个音开头？"
+   },
+   "options": [
+    {
+     "text": "king"
+    },
+    {
+     "text": "quiet"
+    },
+    {
+     "text": "car"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "quiet 以 qu 开头，读 /kw/；king、car 开头是 /k/。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e050",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k013"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下面哪个词以字母 r 的音 /r/ 开头？"
+   },
+   "options": [
+    {
+     "text": "red"
+    },
+    {
+     "text": "sit"
+    },
+    {
+     "text": "bus"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "red 以 /r/ 开头；sit 以 s，bus 以 b 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.e051",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k013"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "bus 和 up 里的 u 读 /ʌ/，下面哪个词里的 u 读音和它一样？"
+   },
+   "options": [
+    {
+     "text": "sit"
+    },
+    {
+     "text": "red"
+    },
+    {
+     "text": "run"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "run 里的 u 也读 /ʌ/；sit 里是 i，red 里是 e。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 5 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
