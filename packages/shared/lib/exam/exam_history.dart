@@ -16,8 +16,13 @@ class ExamAttempt {
     required this.score,
     required this.questionIds,
     required this.kp,
+    this.part = 0,
+    this.partCount = 1,
   });
   final int seed;
+
+  /// 分部分考的单元：第 part+1 部分，共 partCount 部分。
+  final int part, partCount;
 
   /// ISO-8601 字符串，由调用方给（本库不读时钟）。
   final String takenAt;
@@ -34,44 +39,82 @@ class ExamAttempt {
     required ExamResult result,
   }) =>
       ExamAttempt(
+        part: paper.part,
+        partCount: paper.partCount,
         seed: seed,
         takenAt: takenAt,
         score: result.score,
         questionIds: [for (final q in paper.questions) q.id],
-        kp: {for (final k in result.perKp) k.kpId: [k.correct, k.total, k.mastered ? 1 : 0]},
+        kp: {
+          for (final k in result.perKp)
+            k.kpId: [k.correct, k.total, k.mastered ? 1 : 0],
+        },
       );
 
-  Set<String> get unmasteredKpIds => {for (final e in kp.entries) if (e.value[2] == 0) e.key};
+  Set<String> get unmasteredKpIds => {
+        for (final e in kp.entries)
+          if (e.value[2] == 0) e.key,
+      };
 
-  Map<String, dynamic> toJson() =>
-      {'seed': seed, 'takenAt': takenAt, 'score': score, 'questionIds': questionIds, 'kp': kp};
+  Map<String, dynamic> toJson() => {
+        'seed': seed,
+        'takenAt': takenAt,
+        'score': score,
+        'questionIds': questionIds,
+        'kp': kp,
+        if (partCount > 1) ...{'part': part, 'partCount': partCount},
+      };
 
   factory ExamAttempt.fromJson(Map<String, dynamic> j) => ExamAttempt(
         seed: j['seed'] as int,
         takenAt: j['takenAt'] as String,
         score: j['score'] as int,
         questionIds: List<String>.from(j['questionIds'] as List),
-        kp: {for (final e in (j['kp'] as Map).entries) e.key as String: List<int>.from(e.value as List)},
+        kp: {
+          for (final e in (j['kp'] as Map).entries)
+            e.key as String: List<int>.from(e.value as List),
+        },
+        part: (j['part'] as int?) ?? 0,
+        partCount: (j['partCount'] as int?) ?? 1,
       );
 }
 
 /// 未交卷的草稿。
 class ExamDraft {
-  const ExamDraft({required this.seed, required this.answers, this.index = 0, this.onlyKpIds});
+  const ExamDraft({
+    required this.seed,
+    required this.answers,
+    this.index = 0,
+    this.onlyKpIds,
+    this.part = 0,
+  });
+
+  /// 分部分考的单元：草稿属于第几部分（从 0 起）。
+  final int part;
   final int seed;
   final Map<String, List<String>> answers;
   final int index;
   final List<String>? onlyKpIds;
 
   /// 「只考没掌握的」重考时保存本次限定的知识点（null 表示全范围）。
-  Map<String, dynamic> toJson() =>
-      {'seed': seed, 'answers': answers, 'index': index, if (onlyKpIds != null) 'only': onlyKpIds};
+  Map<String, dynamic> toJson() => {
+        'seed': seed,
+        'answers': answers,
+        'index': index,
+        if (onlyKpIds != null) 'only': onlyKpIds,
+        if (part > 0) 'part': part,
+      };
 
   factory ExamDraft.fromJson(Map<String, dynamic> j) => ExamDraft(
         seed: j['seed'] as int,
-        answers: {for (final e in (j['answers'] as Map).entries) e.key as String: List<String>.from(e.value as List)},
+        answers: {
+          for (final e in (j['answers'] as Map).entries)
+            e.key as String: List<String>.from(e.value as List),
+        },
         index: (j['index'] as int?) ?? 0,
-        onlyKpIds: j['only'] == null ? null : List<String>.from(j['only'] as List),
+        part: (j['part'] as int?) ?? 0,
+        onlyKpIds:
+            j['only'] == null ? null : List<String>.from(j['only'] as List),
       );
 }
 
@@ -82,9 +125,29 @@ class ExamHistory {
 
   ExamAttempt? get latest => attempts.isEmpty ? null : attempts.last;
 
+  /// 以前考到过的知识点（所有保留的成绩）。
+  Set<String> get seenKpIds => {for (final a in attempts) ...a.kp.keys};
+
+  /// 分上、下次考的单元：各部分最近一次成绩合成的单元成绩；没考满所有部分为 null。
+  /// 不分部分的单元返回最近一次成绩。
+  int? get combinedScore {
+    final last = latest;
+    if (last == null) return null;
+    if (last.partCount <= 1) return last.score;
+    final byPart = <int, int>{};
+    for (final a in attempts.reversed) {
+      if (a.partCount == last.partCount)
+        byPart.putIfAbsent(a.part, () => a.score);
+    }
+    return combinePartScores([
+      for (var i = 0; i < last.partCount; i++) byPart[i],
+    ]);
+  }
+
   /// 最近 [n] 次出过的题 id。
-  Set<String> recentQuestionIds(int n) =>
-      {for (final a in attempts.reversed.take(n)) ...a.questionIds};
+  Set<String> recentQuestionIds(int n) => {
+        for (final a in attempts.reversed.take(n)) ...a.questionIds,
+      };
 }
 
 /// 服务端实现位（本期为空）：接入前须真人确认并法务复核。
@@ -113,7 +176,8 @@ class ExamHistoryStore {
   final ExamResultSink sink;
   final int keepAttempts;
 
-  ProgressKey _key(ExamScope s) => ProgressKey(subject: subject, userId: userId, scope: 'exam.${s.id}');
+  ProgressKey _key(ExamScope s) =>
+      ProgressKey(subject: subject, userId: userId, scope: 'exam.${s.id}');
 
   Future<ExamHistory> load(ExamScope scope) async {
     final raw = await storage.read(_key(scope));
@@ -121,8 +185,13 @@ class ExamHistoryStore {
     try {
       final j = jsonDecode(raw) as Map<String, dynamic>;
       return ExamHistory(
-        attempts: [for (final a in (j['attempts'] as List? ?? const [])) ExamAttempt.fromJson(a as Map<String, dynamic>)],
-        draft: j['draft'] == null ? null : ExamDraft.fromJson(j['draft'] as Map<String, dynamic>),
+        attempts: [
+          for (final a in (j['attempts'] as List? ?? const []))
+            ExamAttempt.fromJson(a as Map<String, dynamic>),
+        ],
+        draft: j['draft'] == null
+            ? null
+            : ExamDraft.fromJson(j['draft'] as Map<String, dynamic>),
       );
     } on Object {
       return const ExamHistory(); // 损坏的记录当作没有，不让考试打不开
@@ -146,7 +215,9 @@ class ExamHistoryStore {
   Future<void> saveAttempt(ExamScope scope, ExamAttempt attempt) async {
     final h = await load(scope);
     final all = [...h.attempts, attempt];
-    final kept = all.length > keepAttempts ? all.sublist(all.length - keepAttempts) : all;
+    final kept = all.length > keepAttempts
+        ? all.sublist(all.length - keepAttempts)
+        : all;
     await _save(scope, ExamHistory(attempts: kept));
     try {
       await sink.submit(scope, attempt);
@@ -158,6 +229,15 @@ class ExamHistoryStore {
   Future<void> clearDraft(ExamScope scope) async {
     final h = await load(scope);
     await _save(scope, ExamHistory(attempts: h.attempts));
+  }
+
+  /// 组卷用：[scopes] 以前考到过的知识点并集（识记、了解点优先抽没考过的）。
+  Future<Set<String>> seenKpIds(List<ExamScope> scopes) async {
+    final out = <String>{};
+    for (final s in scopes) {
+      out.addAll((await load(s)).seenKpIds);
+    }
+    return out;
   }
 
   /// 组卷用：[scopes] 各自最近一次里没掌握的知识点并集（错过的优先抽）。
