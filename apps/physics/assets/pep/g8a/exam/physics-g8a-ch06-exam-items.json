@@ -1,0 +1,3310 @@
+{
+ "_meta": {
+  "format": "question-model v1（章测试专用题）",
+  "subject": "physics",
+  "unit": "第 6 章 质量与密度",
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+ },
+ "items": [
+  {
+   "id": "physics.g8.v1.ch06.e001",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "质量的国际单位是？"
+   },
+   "options": [
+    {
+     "text": "千克（kg）"
+    },
+    {
+     "text": "克（g）"
+    },
+    {
+     "text": "牛（N）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "质量的国际单位是千克。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e002",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "2.5 t 等于多少千克？"
+   },
+   "options": [
+    {
+     "text": "250 kg"
+    },
+    {
+     "text": "2500 kg"
+    },
+    {
+     "text": "25000 kg"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "1 t=1000 kg，2.5 t=2500 kg。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e003",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一个鸡蛋的质量约 50 g，合？"
+   },
+   "options": [
+    {
+     "text": "0.5 kg"
+    },
+    {
+     "text": "5 kg"
+    },
+    {
+     "text": "0.05 kg"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "50 g=50×10^-3 kg=0.05 kg。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e004",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "把一块橡皮泥捏成小球，它的质量？"
+   },
+   "options": [
+    {
+     "text": "不变"
+    },
+    {
+     "text": "变大"
+    },
+    {
+     "text": "变小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "质量不随形状改变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e005",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一杯水结成冰后，下列物理量保持不变的是？"
+   },
+   "options": [
+    {
+     "text": "体积"
+    },
+    {
+     "text": "质量"
+    },
+    {
+     "text": "密度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "质量不随物态改变，体积、密度会变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e006",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "宇航员把一块石头从地球带到月球，石头的质量？"
+   },
+   "options": [
+    {
+     "text": "变大"
+    },
+    {
+     "text": "变小"
+    },
+    {
+     "text": "不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "质量不随位置改变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e007",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列物体中，质量最接近 50 kg 的是？"
+   },
+   "options": [
+    {
+     "text": "一名中学生"
+    },
+    {
+     "text": "一只鸡蛋"
+    },
+    {
+     "text": "一辆小汽车"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "中学生质量约 50 kg。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e008",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一枚一元硬币的质量约为？"
+   },
+   "options": [
+    {
+     "text": "6 kg"
+    },
+    {
+     "text": "6 g"
+    },
+    {
+     "text": "60 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "一元硬币约 6 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e009",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一头大象的质量约为？"
+   },
+   "options": [
+    {
+     "text": "5 g"
+    },
+    {
+     "text": "5 mg"
+    },
+    {
+     "text": "5 t"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "成年大象质量约几吨。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e010",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列工具中，用来测量质量的是？"
+   },
+   "options": [
+    {
+     "text": "托盘天平"
+    },
+    {
+     "text": "刻度尺"
+    },
+    {
+     "text": "温度计"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "天平、台秤、电子秤用来测质量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e011",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "在菜市场称蔬菜的质量，常用？"
+   },
+   "options": [
+    {
+     "text": "秒表"
+    },
+    {
+     "text": "电子秤"
+    },
+    {
+     "text": "量筒"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "电子秤测质量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e012",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "要测量一个硬币的质量，较合适的工具是？"
+   },
+   "options": [
+    {
+     "text": "台秤（称量大）"
+    },
+    {
+     "text": "体重秤"
+    },
+    {
+     "text": "托盘天平"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "硬币质量小，用精确度高的天平。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e013",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "使用托盘天平时，向右盘加减砝码应用？"
+   },
+   "options": [
+    {
+     "text": "镊子"
+    },
+    {
+     "text": "手"
+    },
+    {
+     "text": "勺子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "加减砝码要用镊子，不能用手。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e014",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用托盘天平称量时，被测物体的质量不能超过天平的？"
+   },
+   "options": [
+    {
+     "text": "分度值"
+    },
+    {
+     "text": "称量（最大测量值）"
+    },
+    {
+     "text": "体积"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "不能超过称量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e015",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "称量下列物体时，不能直接放在天平盘中的是？"
+   },
+   "options": [
+    {
+     "text": "干燥的小石块"
+    },
+    {
+     "text": "干净的金属螺母"
+    },
+    {
+     "text": "有腐蚀性的化学药品"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "潮湿物体和化学药品不能直接放在盘中。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e016",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "使用托盘天平时，应把天平放在？"
+   },
+   "options": [
+    {
+     "text": "水平台上"
+    },
+    {
+     "text": "斜面上"
+    },
+    {
+     "text": "手上"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "天平应放在水平台上。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e017",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "调节天平横梁平衡时，指针偏向分度盘左侧，应将平衡螺母向？"
+   },
+   "options": [
+    {
+     "text": "左调"
+    },
+    {
+     "text": "右调"
+    },
+    {
+     "text": "上调"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "指针左偏，说明左重，平衡螺母向右调。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e018",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "用调好的天平称物体质量，右盘放 50 g、20 g、5 g 砝码各一个，游码在标尺上 2.4 g 处，横梁平衡，物体质量是？"
+   },
+   "options": [
+    {
+     "text": "75 g"
+    },
+    {
+     "text": "72.6 g"
+    },
+    {
+     "text": "77.4 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "物体质量=砝码质量+游码示数=75 g+2.4 g=77.4 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e019",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "称量液体质量时，常用“差值法”：先称烧杯与液体总质量 m1，再称倒出液体后的烧杯质量 m2，则倒出液体质量为？"
+   },
+   "options": [
+    {
+     "text": "m1-m2"
+    },
+    {
+     "text": "m1+m2"
+    },
+    {
+     "text": "m2-m1"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "液体质量=m1-m2。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e020",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "要称一些粉末状物体的质量，应该？"
+   },
+   "options": [
+    {
+     "text": "直接撒在盘里"
+    },
+    {
+     "text": "在盘中放纸（或容器），先称纸/容器，再称总质量求差"
+    },
+    {
+     "text": "用手抓着放"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "粉末不能直接放盘上，需用容器或纸。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e021",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "称得空烧杯质量 40 g，倒入液体后总质量 130 g，则液体质量是？"
+   },
+   "options": [
+    {
+     "text": "170 g"
+    },
+    {
+     "text": "130 g"
+    },
+    {
+     "text": "90 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "m=130 g-40 g=90 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e022",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "国际千克原器是什么材料做成的？"
+   },
+   "options": [
+    {
+     "text": "铂铱合金"
+    },
+    {
+     "text": "铁"
+    },
+    {
+     "text": "铜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "国际千克原器由铂铱合金制成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e023",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "关于“国际千克原器”，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "它是测量体积的量具"
+    },
+    {
+     "text": "它是规定 1 kg 大小的标准实物"
+    },
+    {
+     "text": "它的质量随放置地点改变而改变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "千克原器曾是用来规定 1 kg 的国际标准，质量不随位置改变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e024",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列关于质量标准的说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "质量单位不用标准"
+    },
+    {
+     "text": "千克可以随意定"
+    },
+    {
+     "text": "质量单位千克需要有统一的标准"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "为了统一测量，需要国际标准。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e025",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "同种物质的质量与体积成？"
+   },
+   "options": [
+    {
+     "text": "正比"
+    },
+    {
+     "text": "反比"
+    },
+    {
+     "text": "没有关系"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "同种物质 m 与 V 成正比。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e026",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "画出同一种物质的 m-V 图像，应该是？"
+   },
+   "options": [
+    {
+     "text": "一条水平线"
+    },
+    {
+     "text": "一条过原点的直线"
+    },
+    {
+     "text": "一条竖直线"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "成正比，图像是过原点的直线。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e027",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "探究质量与体积关系时，为得到普遍规律，应？"
+   },
+   "options": [
+    {
+     "text": "只测一次"
+    },
+    {
+     "text": "只测一种物质"
+    },
+    {
+     "text": "用不同物质、不同体积多次测量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "多种物质、多组数据得普遍结论。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e028",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "密度的定义是？"
+   },
+   "options": [
+    {
+     "text": "单位体积某种物质的质量"
+    },
+    {
+     "text": "单位质量某种物质的体积"
+    },
+    {
+     "text": "物体质量与体积之和"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "密度=质量/体积，即单位体积的质量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e029",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "密度公式 ρ=m/V 中，V 表示？"
+   },
+   "options": [
+    {
+     "text": "速度"
+    },
+    {
+     "text": "体积"
+    },
+    {
+     "text": "质量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "V 为体积。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e030",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "密度是物质的一种？"
+   },
+   "options": [
+    {
+     "text": "形状"
+    },
+    {
+     "text": "状态"
+    },
+    {
+     "text": "特性"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "密度反映物质的特性。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e031",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "水的密度是？"
+   },
+   "options": [
+    {
+     "text": "1.0×10^3 kg/m^3"
+    },
+    {
+     "text": "1.0 kg/m^3"
+    },
+    {
+     "text": "1.0×10^6 kg/m^3"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水的密度 1.0×10^3 kg/m^3=1 g/cm^3。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e032",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "7.9 g/cm^3 等于？"
+   },
+   "options": [
+    {
+     "text": "7.9 kg/m^3"
+    },
+    {
+     "text": "7.9×10^3 kg/m^3"
+    },
+    {
+     "text": "7.9×10^6 kg/m^3"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "1 g/cm^3=10^3 kg/m^3。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e033",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "2.7×10^3 kg/m^3 等于？"
+   },
+   "options": [
+    {
+     "text": "2700 g/cm^3"
+    },
+    {
+     "text": "0.27 g/cm^3"
+    },
+    {
+     "text": "2.7 g/cm^3"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "除以 1000：2.7 g/cm^3。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e034",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "查密度表：常温常压下，下列哪种物质的密度最大？"
+   },
+   "options": [
+    {
+     "text": "铜 8.9×10^3 kg/m^3"
+    },
+    {
+     "text": "铝 2.7×10^3 kg/m^3"
+    },
+    {
+     "text": "水 1.0×10^3 kg/m^3"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "表中铜密度最大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e035",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "密度表中，酒精的密度是 0.8×10^3 kg/m^3，表示？"
+   },
+   "options": [
+    {
+     "text": "1 kg 酒精的体积是 0.8 m^3"
+    },
+    {
+     "text": "1 m^3 酒精的质量是 0.8×10^3 kg"
+    },
+    {
+     "text": "酒精质量是 800 kg"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "密度表示单位体积的质量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e036",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "常温常压下，空气的密度约 1.29 kg/m^3，说明气体密度一般比固体、液体？"
+   },
+   "options": [
+    {
+     "text": "大得多"
+    },
+    {
+     "text": "一样"
+    },
+    {
+     "text": "小得多"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "气体密度一般很小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e037",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "某金属块质量 79 g，体积 10 cm^3，则密度为？"
+   },
+   "options": [
+    {
+     "text": "7.9 g/cm^3"
+    },
+    {
+     "text": "0.79 g/cm^3"
+    },
+    {
+     "text": "790 g/cm^3"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "ρ=79 g÷10 cm^3=7.9 g/cm^3。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e038",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "一瓶水体积 500 mL，质量是？（水的密度 1 g/cm^3）"
+   },
+   "options": [
+    {
+     "text": "50 g"
+    },
+    {
+     "text": "500 g"
+    },
+    {
+     "text": "5000 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "500 mL=500 cm^3，m=ρV=1 g/cm^3×500 cm^3=500 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e039",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "某液体质量 1.6 kg，体积 2×10^-3 m^3，其密度为？"
+   },
+   "options": [
+    {
+     "text": "3.2×10^-3 kg/m^3"
+    },
+    {
+     "text": "1.25×10^3 kg/m^3"
+    },
+    {
+     "text": "0.8×10^3 kg/m^3"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "ρ=1.6÷(2×10^-3)=800 kg/m^3。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e040",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "一块铁切去一半，剩下部分的密度？"
+   },
+   "options": [
+    {
+     "text": "不变"
+    },
+    {
+     "text": "变为原来的一半"
+    },
+    {
+     "text": "变为原来的两倍"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "密度是物质特性，与质量体积无关。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e041",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "关于密度，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "质量越大密度越大"
+    },
+    {
+     "text": "同种物质密度一定，与质量、体积无关"
+    },
+    {
+     "text": "体积越大密度越小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "密度由物质种类决定。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e042",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "两个体积相同的实心物体，质量不同，说明它们？"
+   },
+   "options": [
+    {
+     "text": "一定是同一种物质"
+    },
+    {
+     "text": "质量与体积无关"
+    },
+    {
+     "text": "由不同物质组成（密度不同）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "体积相同、质量不同，则密度不同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e043",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "水在多少摄氏度时密度最大？"
+   },
+   "options": [
+    {
+     "text": "4 ℃"
+    },
+    {
+     "text": "0 ℃"
+    },
+    {
+     "text": "100 ℃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水在 4 ℃ 时密度最大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e044",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "冬天室外的自来水管容易被冻裂，原因是水结冰后？"
+   },
+   "options": [
+    {
+     "text": "体积变小"
+    },
+    {
+     "text": "体积变大"
+    },
+    {
+     "text": "质量变大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水结成冰，质量不变，密度变小，体积变大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e045",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "冰块浮在水面上，是因为冰的密度比水？"
+   },
+   "options": [
+    {
+     "text": "大"
+    },
+    {
+     "text": "相等"
+    },
+    {
+     "text": "小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "冰的密度小于水，所以冰浮在水面上。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e046",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "量筒读数时，视线应？"
+   },
+   "options": [
+    {
+     "text": "与凹液面最低处相平"
+    },
+    {
+     "text": "从上往下看"
+    },
+    {
+     "text": "从下往上看"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "视线与凹液面底部相平。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e047",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "量筒上标注的“mL”，1 mL 等于？"
+   },
+   "options": [
+    {
+     "text": "1 m^3"
+    },
+    {
+     "text": "1 cm^3"
+    },
+    {
+     "text": "1 dm^3"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "1 mL=1 cm^3。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e048",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一个量筒量程 0～100 mL，每 10 mL 间有 5 个小格，分度值是？"
+   },
+   "options": [
+    {
+     "text": "5 mL"
+    },
+    {
+     "text": "10 mL"
+    },
+    {
+     "text": "2 mL"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "10 mL÷5=2 mL。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e049",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "测盐水密度实验：先称烧杯和盐水总质量 m1，倒出一部分到量筒测体积 V，再称剩余盐水和烧杯质量 m2，则盐水密度是？"
+   },
+   "options": [
+    {
+     "text": "(m1-m2)/V"
+    },
+    {
+     "text": "m1/V"
+    },
+    {
+     "text": "(m1+m2)/V"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "倒出盐水质量为 m1-m2。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e050",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用天平和量筒测盐水密度，这样先称总质量、倒出后称剩余的做法，优点是？"
+   },
+   "options": [
+    {
+     "text": "省时间"
+    },
+    {
+     "text": "减小因烧杯壁残留液体造成的误差"
+    },
+    {
+     "text": "少用一个量筒"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "避免把盐水全部倒入量筒时烧杯壁残留造成误差。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e051",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "测得烧杯和盐水总质量 100 g，倒出一部分后剩余 55 g，倒出盐水体积 40 cm^3，则盐水密度为？"
+   },
+   "options": [
+    {
+     "text": "2.5 g/cm^3"
+    },
+    {
+     "text": "0.89 g/cm^3"
+    },
+    {
+     "text": "1.125 g/cm^3"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "m=100-55=45 g，ρ=45÷40=1.125 g/cm^3。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e052",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用量筒测不规则小石块体积，先放入水 20 mL，再放入石块后 50 mL，石块体积是？"
+   },
+   "options": [
+    {
+     "text": "30 cm^3"
+    },
+    {
+     "text": "70 cm^3"
+    },
+    {
+     "text": "20 cm^3"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "V=50-20=30 mL=30 cm^3。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e053",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用量筒测小石块体积时，量筒中的水要？"
+   },
+   "options": [
+    {
+     "text": "越少越好"
+    },
+    {
+     "text": "适量，能浸没石块且放入后不超量程"
+    },
+    {
+     "text": "装满水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水量适中：浸没石块、总量不超过量程。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e054",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "用排水法测石块体积时，石块应？"
+   },
+   "options": [
+    {
+     "text": "直接扔进水里"
+    },
+    {
+     "text": "放在量筒边上"
+    },
+    {
+     "text": "用细线系住缓慢放入水中"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "缓慢放入，防止溅出或损坏。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e055",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "测小石块密度，合理的实验顺序是？"
+   },
+   "options": [
+    {
+     "text": "先测质量，再测体积"
+    },
+    {
+     "text": "先测体积，再测质量"
+    },
+    {
+     "text": "两种顺序对结果都没有影响"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "先测质量，避免先浸水后带水影响质量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e056",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "小石块质量 54 g，放入量筒后水面从 40 mL 升到 60 mL，石块密度是？"
+   },
+   "options": [
+    {
+     "text": "0.9 g/cm^3"
+    },
+    {
+     "text": "2.7 g/cm^3"
+    },
+    {
+     "text": "1.1 g/cm^3"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "V=20 cm^3，ρ=54÷20=2.7 g/cm^3。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e057",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "若先测体积再测质量，会使测得的石块密度？"
+   },
+   "options": [
+    {
+     "text": "偏小"
+    },
+    {
+     "text": "不变"
+    },
+    {
+     "text": "偏大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "石块沾水，质量偏大，密度偏大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e058",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "瑞利发现氩，是因为他注意到从空气和化学反应得到的氮气的什么存在细微差别？"
+   },
+   "options": [
+    {
+     "text": "密度"
+    },
+    {
+     "text": "颜色"
+    },
+    {
+     "text": "气味"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氮气密度的微小差别导致发现氩。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e059",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "瑞利发现氩的故事说明了？"
+   },
+   "options": [
+    {
+     "text": "实验精度不重要"
+    },
+    {
+     "text": "对实验中细微差别的关注可能带来重大发现"
+    },
+    {
+     "text": "密度没有用"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "细微差别可能带来重大发现。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e060",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "氩是在空气中发现的新的？"
+   },
+   "options": [
+    {
+     "text": "金属"
+    },
+    {
+     "text": "液体"
+    },
+    {
+     "text": "气体元素"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氩是稀有气体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e061",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "已知碑心石体积 V，密度 ρ，求质量应用的公式是？"
+   },
+   "options": [
+    {
+     "text": "m=ρV"
+    },
+    {
+     "text": "m=V/ρ"
+    },
+    {
+     "text": "m=ρ/V"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "由 ρ=m/V 得 m=ρV。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e062",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "体积为 2 m^3 的花岗岩，密度 2.8×10^3 kg/m^3，质量是？"
+   },
+   "options": [
+    {
+     "text": "1.4×10^3 kg"
+    },
+    {
+     "text": "5.6×10^3 kg"
+    },
+    {
+     "text": "5.6 kg"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "m=ρV=2.8×10^3×2=5.6×10^3 kg。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e063",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "一铁块体积 100 cm^3，铁的密度 7.9 g/cm^3，质量是？"
+   },
+   "options": [
+    {
+     "text": "79 g"
+    },
+    {
+     "text": "0.079 g"
+    },
+    {
+     "text": "790 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "m=7.9×100=790 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e064",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "已知质量 m 和密度 ρ，求体积 V 的公式是？"
+   },
+   "options": [
+    {
+     "text": "V=m/ρ"
+    },
+    {
+     "text": "V=ρm"
+    },
+    {
+     "text": "V=ρ/m"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "由 ρ=m/V 得 V=m/ρ。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e065",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "质量 21.6 g 的金属箔，密度 2.7 g/cm^3，其体积为？"
+   },
+   "options": [
+    {
+     "text": "58.3 cm^3"
+    },
+    {
+     "text": "8 cm^3"
+    },
+    {
+     "text": "0.125 cm^3"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "V=m/ρ=21.6÷2.7=8 cm^3。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e066",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "要用密度 0.9×10^3 kg/m^3 的油装 0.45 kg 的油，所需容器容积至少是？"
+   },
+   "options": [
+    {
+     "text": "4.05×10^-4 m^3"
+    },
+    {
+     "text": "2×10^-3 m^3"
+    },
+    {
+     "text": "5×10^-4 m^3"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "V=m/ρ=0.45÷900=5×10^-4 m^3。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e067",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用密度可以鉴别物质，一个小球质量 79 g，体积 10 cm^3，它可能是由哪种物质做成的（铁 7.9、铜 8.9 g/cm^3）？"
+   },
+   "options": [
+    {
+     "text": "铁"
+    },
+    {
+     "text": "铜"
+    },
+    {
+     "text": "铝（2.7）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "ρ=79÷10=7.9 g/cm^3，与铁的密度相同（铜 8.9、铝 2.7 都不符）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e068",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "仅凭密度能否判定一种物质？"
+   },
+   "options": [
+    {
+     "text": "一定能"
+    },
+    {
+     "text": "不一定，不同物质密度可能相同，需多种方法"
+    },
+    {
+     "text": "与密度无关"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "不同物质密度可能相同，需结合其他性质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e069",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "一个铅球质量 5.65 kg、体积 0.5 dm^3，已知铅密度 11.3 g/cm^3，它是实心铅球吗？"
+   },
+   "options": [
+    {
+     "text": "不是，是空心的"
+    },
+    {
+     "text": "无法判断"
+    },
+    {
+     "text": "是实心的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "ρ=5650 g÷500 cm^3=11.3 g/cm^3，等于铅的密度，是实心。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e070",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "制作飞机部件，希望质量轻，应选密度？"
+   },
+   "options": [
+    {
+     "text": "较小的材料"
+    },
+    {
+     "text": "较大的材料"
+    },
+    {
+     "text": "与密度无关"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "体积一定，密度小质量小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e071",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "拍电影时的“石头”道具用泡沫制成，是利用泡沫的？"
+   },
+   "options": [
+    {
+     "text": "密度大"
+    },
+    {
+     "text": "密度小"
+    },
+    {
+     "text": "硬度大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "泡沫密度小，道具轻，不伤人。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e072",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "选用材料做锤头，较合适的材料特点是？"
+   },
+   "options": [
+    {
+     "text": "密度小"
+    },
+    {
+     "text": "体积小"
+    },
+    {
+     "text": "密度大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "锤头需要质量大，用密度大的材料。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e073",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "人类社会发展中，不同阶段以代表性材料命名，如？"
+   },
+   "options": [
+    {
+     "text": "石器时代、青铜器时代"
+    },
+    {
+     "text": "苹果时代"
+    },
+    {
+     "text": "纸时代"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "石器、青铜器、铁器时代。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e074",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "新材料如碳纤维被广泛应用，主要是因为它们的？"
+   },
+   "options": [
+    {
+     "text": "价格最低"
+    },
+    {
+     "text": "性能优异（如强度大、密度小）"
+    },
+    {
+     "text": "最重"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "碳纤维密度小而强度大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e075",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "材料的发展对社会的影响是？"
+   },
+   "options": [
+    {
+     "text": "没有影响"
+    },
+    {
+     "text": "阻碍发展"
+    },
+    {
+     "text": "推动社会进步"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "新材料推动科技与社会进步。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

@@ -1,2870 +1,2870 @@
 {
-  "_meta": {
-    "format": "question-model v1（章测试专用题）",
-    "subject": "physics",
-    "unit": "第 1 章 机械运动",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题，不复制教材原文；status=draft，发布需审核记录；每个知识点题数：1.1.1=2、1.1.2=3、1.1.3=2、1.1.4=3、1.1.5=2、1.1.6=3、1.1.7=2、1.1.8=3、1.1.9=2、1.2.1=2、1.2.2=3、1.2.3=2、1.2.4=3、1.3.1=2、1.3.2=3、1.3.3=3、1.3.4=2、1.3.5=3、1.3.6=2、1.3.7=2、1.3.8=3、1.3.9=2、1.4.1=2、1.4.2=2、1.4.3=3、1.4.4=2、1.4.5=2；共 65 题"
-  },
-  "items": [
-    {
-      "id": "physics.g8.v1.ch01.e001",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_1"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "测量某个物理量，实质上是把待测量与什么进行比较？"
-      },
-      "options": [
-        {
-          "text": "一个公认的标准量"
-        },
-        {
-          "text": "另一个任意选取的同类物体"
-        },
-        {
-          "text": "测量者的估计值"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "测量就是将待测量与公认的标准量（单位）比较。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e002",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_1"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列各项中，属于物理量的是哪一个？"
-      },
-      "options": [
-        {
-          "text": "课桌"
-        },
-        {
-          "text": "时间"
-        },
-        {
-          "text": "跑步"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "时间可以测量、有单位，是物理量；课桌是物体，跑步是过程。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e003",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_2"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "0.35 m 等于多少厘米？"
-      },
-      "options": [
-        {
-          "text": "3.5 cm"
-        },
-        {
-          "text": "350 cm"
-        },
-        {
-          "text": "35 cm"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "1 m=100 cm，0.35 m=0.35×100 cm=35 cm。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e004",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_2"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "2.4 km 等于多少米？"
-      },
-      "options": [
-        {
-          "text": "2400 m"
-        },
-        {
-          "text": "240 m"
-        },
-        {
-          "text": "24000 m"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "1 km=1000 m，2.4×1000 m=2400 m。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e005",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_2"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "1 mm 等于多少微米（μm）？"
-      },
-      "options": [
-        {
-          "text": "100 μm"
-        },
-        {
-          "text": "1000 μm"
-        },
-        {
-          "text": "1000000 μm"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "1 mm=10³ μm，所以 1 mm=1000 μm。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e006",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_3"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "使用刻度尺前，应先观察它的哪三项？"
-      },
-      "options": [
-        {
-          "text": "厚度、颜色、品牌"
-        },
-        {
-          "text": "形状、产地、价格"
-        },
-        {
-          "text": "零刻线、量程、分度值"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "使用前要看零刻线是否磨损、量程多大、分度值多大。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e007",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_3"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "某刻度尺的量程是 0～15 cm，要测一根约 18 cm 长的物体，应该怎么做？"
-      },
-      "options": [
-        {
-          "text": "换用量程更大的刻度尺"
-        },
-        {
-          "text": "直接测量并估读"
-        },
-        {
-          "text": "只测一半就当作整体长度"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "被测长度超过量程，应换量程足够的刻度尺。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e008",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_4"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "用分度值为 1 mm 的刻度尺测物体长度，物体左端对齐 2.00 cm 刻线，右端对准 5.30 cm 刻线，物体长度应记为？"
-      },
-      "options": [
-        {
-          "text": "3.3 cm"
-        },
-        {
-          "text": "3.30 cm"
-        },
-        {
-          "text": "7.30 cm"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "5.30 cm-2.00 cm=3.30 cm，要估读到分度值的下一位，所以写 3.30 cm。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e009",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_4"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "用刻度尺读数时，视线应该怎样？"
-      },
-      "options": [
-        {
-          "text": "斜向左边看"
-        },
-        {
-          "text": "斜向右边看"
-        },
-        {
-          "text": "正对所读刻线（与尺面垂直）"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "视线斜看会产生读数错误，应正对刻线。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e010",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_4"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "刻度尺的零刻线已磨损，小明从 1.00 cm 刻线开始量，物体右端对准 4.60 cm 刻线（分度值 1 mm），物体长度是？"
-      },
-      "options": [
-        {
-          "text": "3.60 cm"
-        },
-        {
-          "text": "4.60 cm"
-        },
-        {
-          "text": "5.60 cm"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "4.60 cm-1.00 cm=3.60 cm。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e011",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_5"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "小明一拃（手掌张开）约 18 cm，用它量得课桌桌面长 4 拃，桌面长度约为？"
-      },
-      "options": [
-        {
-          "text": "22 cm"
-        },
-        {
-          "text": "72 cm"
-        },
-        {
-          "text": "720 cm"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "18 cm×4=72 cm。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e012",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_5"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "小红的一步约 0.6 m，她沿直线走了 50 步，大约走了多远？"
-      },
-      "options": [
-        {
-          "text": "3 m"
-        },
-        {
-          "text": "300 m"
-        },
-        {
-          "text": "30 m"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "0.6 m×50=30 m。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e013",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_6"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "2.5 h 等于多少分钟？"
-      },
-      "options": [
-        {
-          "text": "150 min"
-        },
-        {
-          "text": "90 min"
-        },
-        {
-          "text": "250 min"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "1 h=60 min，2.5×60 min=150 min。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e014",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_6"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "7200 s 等于多少小时？"
-      },
-      "options": [
-        {
-          "text": "12 h"
-        },
-        {
-          "text": "2 h"
-        },
-        {
-          "text": "20 h"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "1 h=3600 s，7200÷3600=2 h。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e015",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_6"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "3 min 20 s 等于多少秒？"
-      },
-      "options": [
-        {
-          "text": "80 s"
-        },
-        {
-          "text": "320 s"
-        },
-        {
-          "text": "200 s"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "3×60 s+20 s=200 s。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e016",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_7"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列哪一个是我国古代使用的计时工具？"
-      },
-      "options": [
-        {
-          "text": "日晷"
-        },
-        {
-          "text": "电子秒表"
-        },
-        {
-          "text": "石英钟"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "日晷是古代利用日影计时的工具，其余是现代计时工具。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e017",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_7"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "某秒表小表盘指针指在 3 min 处（未过半格），大表盘读数为 12.4 s，则时间是？"
-      },
-      "options": [
-        {
-          "text": "312.4 s"
-        },
-        {
-          "text": "192.4 s"
-        },
-        {
-          "text": "15.4 s"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "3 min=180 s，180 s+12.4 s=192.4 s。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e018",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_8"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "关于误差和错误，下列说法正确的是？"
-      },
-      "options": [
-        {
-          "text": "误差可以完全避免"
-        },
-        {
-          "text": "错误不可避免，只能减小"
-        },
-        {
-          "text": "误差不能完全避免，只能减小；错误可以避免"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "误差由测量工具、方法等引起，只能减小；错误由不按规则操作造成，可避免。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e019",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_8"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "用同一刻度尺四次测量同一物体长度，结果分别为 2.51 cm、2.52 cm、2.50 cm、2.51 cm，则最接近真实值的结果（取平均值）是？"
-      },
-      "options": [
-        {
-          "text": "2.51 cm"
-        },
-        {
-          "text": "2.50 cm"
-        },
-        {
-          "text": "2.52 cm"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "(2.51+2.52+2.50+2.51) cm÷4=10.04 cm÷4=2.51 cm。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e020",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_8"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "下列情况属于“错误”而不是“误差”的是？"
-      },
-      "options": [
-        {
-          "text": "刻度尺分度值有限带来的偏差"
-        },
-        {
-          "text": "读数时视线没有正对刻线"
-        },
-        {
-          "text": "估读最后一位时略有偏差"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "不按规则操作造成的偏差是错误，可以避免；其余属于误差。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e021",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_9"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "在国际单位制中，长度的基本单位是？"
-      },
-      "options": [
-        {
-          "text": "千米（km）"
-        },
-        {
-          "text": "厘米（cm）"
-        },
-        {
-          "text": "米（m）"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "国际单位制中长度的单位是米。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e022",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_1_9"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "在国际单位制中，时间的基本单位是？"
-      },
-      "options": [
-        {
-          "text": "秒（s）"
-        },
-        {
-          "text": "分（min）"
-        },
-        {
-          "text": "小时（h）"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "国际单位制中时间的单位是秒。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e023",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_2_1"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列现象中，属于机械运动的是？"
-      },
-      "options": [
-        {
-          "text": "冰熔化成水"
-        },
-        {
-          "text": "小球从桌面滚落到地面"
-        },
-        {
-          "text": "天气变热"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "机械运动是物体位置的变化，小球位置改变；熔化和变热不是位置变化。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e024",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_2_1"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "物理学中的机械运动是指？"
-      },
-      "options": [
-        {
-          "text": "物体温度随时间的变化"
-        },
-        {
-          "text": "物体大小随时间的变化"
-        },
-        {
-          "text": "物体位置随时间的变化"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "机械运动即物体位置随时间的变化。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e025",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_2_2"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "乘客坐在匀速行驶的列车上，以列车为参照物，乘客是？"
-      },
-      "options": [
-        {
-          "text": "静止的"
-        },
-        {
-          "text": "向前运动的"
-        },
-        {
-          "text": "向后运动的"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "乘客相对列车位置不变，所以是静止的。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e026",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_2_2"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "判断一个物体是运动还是静止，首先要选定什么？"
-      },
-      "options": [
-        {
-          "text": "路程"
-        },
-        {
-          "text": "参照物"
-        },
-        {
-          "text": "时间"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "运动与静止是相对参照物而言的，必须先选参照物。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e027",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_2_2"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "小明坐在行驶的汽车里，看到路边的树向后退，他选的参照物是？"
-      },
-      "options": [
-        {
-          "text": "树"
-        },
-        {
-          "text": "地面"
-        },
-        {
-          "text": "汽车"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "树相对汽车向后移动，所以是以汽车（自己）为参照物。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e028",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_2_3"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "关于参照物的选择，下列说法正确的是？"
-      },
-      "options": [
-        {
-          "text": "可以任意选择（研究对象本身除外）"
-        },
-        {
-          "text": "只能选地面"
-        },
-        {
-          "text": "只能选静止的物体"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "参照物可以任意选取，但不能选研究对象自己。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e029",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_2_3"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "对于同一个物体，选择不同的参照物，描述其运动情况的结论？"
-      },
-      "options": [
-        {
-          "text": "一定相同"
-        },
-        {
-          "text": "一般不同"
-        },
-        {
-          "text": "一定相反"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "参照物不同，运动状态的结论一般不同。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e030",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_2_4"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "两辆汽车沿同一方向以相同速度行驶，以其中一辆为参照物，另一辆是？"
-      },
-      "options": [
-        {
-          "text": "向前运动的"
-        },
-        {
-          "text": "向后运动的"
-        },
-        {
-          "text": "静止的"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "两车速度相同方向相同，相对位置不变，相对静止。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e031",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_2_4"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "空中加油时，加油机与受油机沿同一方向以相同速度飞行，下列说法正确的是？"
-      },
-      "options": [
-        {
-          "text": "以加油机为参照物，受油机是静止的"
-        },
-        {
-          "text": "以地面为参照物，受油机是静止的"
-        },
-        {
-          "text": "以受油机为参照物，加油机向前运动"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "两机相对静止；以地面为参照物，它们都在运动。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e032",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_2_4"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "坐在飞驰列车里的人，相对地面是运动的，相对车厢是静止的，这说明？"
-      },
-      "options": [
-        {
-          "text": "运动是绝对的"
-        },
-        {
-          "text": "运动和静止是相对的"
-        },
-        {
-          "text": "静止是绝对的"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "同一物体选不同参照物状态不同，说明运动与静止具有相对性。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e033",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_1"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "甲、乙两人同时出发，相同时间内甲跑了 60 m，乙跑了 50 m，比较快慢的方法和结论是？"
-      },
-      "options": [
-        {
-          "text": "相同时间比路程，乙更快"
-        },
-        {
-          "text": "相同路程比时间，甲更快"
-        },
-        {
-          "text": "相同时间比路程，甲更快"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "时间相同，路程长的跑得快，甲更快。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e034",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_1"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "甲跑 100 m 用 12 s，乙跑 100 m 用 13 s，比较快慢的方法和结论是？"
-      },
-      "options": [
-        {
-          "text": "相同路程比时间，甲更快"
-        },
-        {
-          "text": "相同路程比时间，乙更快"
-        },
-        {
-          "text": "相同时间比路程，乙更快"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "路程相同，用时少的更快，甲用时少，甲更快。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e035",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_2"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "某物体的速度是 20 m/s，它表示？"
-      },
-      "options": [
-        {
-          "text": "物体通过的路程是 20 m"
-        },
-        {
-          "text": "物体每秒通过的路程是 20 m"
-        },
-        {
-          "text": "物体运动了 20 s"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "速度表示单位时间内通过的路程，20 m/s 即每秒 20 m。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e036",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_2"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "一个物体 30 s 内通过了 150 m 的路程，它的速度是多少？"
-      },
-      "options": [
-        {
-          "text": "50 m/s"
-        },
-        {
-          "text": "0.2 m/s"
-        },
-        {
-          "text": "5 m/s"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "v=s/t=150 m÷30 s=5 m/s。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e037",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_2"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "速度是用来表示什么的物理量？"
-      },
-      "options": [
-        {
-          "text": "物体运动的快慢"
-        },
-        {
-          "text": "物体运动的路程"
-        },
-        {
-          "text": "物体运动的时间"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "速度是表示物体运动快慢的物理量。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e038",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_3"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "72 km/h 等于多少 m/s？"
-      },
-      "options": [
-        {
-          "text": "200 m/s"
-        },
-        {
-          "text": "20 m/s"
-        },
-        {
-          "text": "259.2 m/s"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "1 m/s=3.6 km/h，72÷3.6=20 m/s。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e039",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_3"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "5 m/s 等于多少 km/h？"
-      },
-      "options": [
-        {
-          "text": "1.4 km/h"
-        },
-        {
-          "text": "50 km/h"
-        },
-        {
-          "text": "18 km/h"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "5×3.6 km/h=18 km/h。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e040",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_3"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "下列四个速度中，最大的是？"
-      },
-      "options": [
-        {
-          "text": "15 m/s"
-        },
-        {
-          "text": "50 km/h"
-        },
-        {
-          "text": "12 m/s"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "50 km/h≈13.9 m/s，15 m/s 最大；12 m/s 最小。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e041",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_4"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列运动中，属于曲线运动的是？"
-      },
-      "options": [
-        {
-          "text": "电梯沿竖直方向匀速上升"
-        },
-        {
-          "text": "抛出的篮球在空中划出一条弧线"
-        },
-        {
-          "text": "火车在笔直铁轨上行驶"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "运动轨迹是曲线的为曲线运动，其余轨迹是直线。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e042",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_4"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "按照运动路线（轨迹）的形状，机械运动可以分为？"
-      },
-      "options": [
-        {
-          "text": "快运动和慢运动"
-        },
-        {
-          "text": "上升运动和下降运动"
-        },
-        {
-          "text": "直线运动和曲线运动"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "按轨迹形状分为直线运动和曲线运动。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e043",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_5"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "匀速直线运动的特点是？"
-      },
-      "options": [
-        {
-          "text": "沿着直线运动，速度大小不变"
-        },
-        {
-          "text": "沿着直线运动，速度越来越大"
-        },
-        {
-          "text": "沿着曲线运动，速度大小不变"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "匀速直线运动指经过的路线是直线、速度不变的运动。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e044",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_5"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "一个物体做匀速直线运动，速度是 5 m/s，4 s 内通过的路程是？"
-      },
-      "options": [
-        {
-          "text": "1.25 m"
-        },
-        {
-          "text": "20 m"
-        },
-        {
-          "text": "9 m"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "s=vt=5 m/s×4 s=20 m。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e045",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_5"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "做匀速直线运动的物体，速度与路程、时间的关系是？"
-      },
-      "options": [
-        {
-          "text": "速度与路程成正比"
-        },
-        {
-          "text": "速度与时间成反比"
-        },
-        {
-          "text": "速度大小不随路程、时间改变"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "匀速直线运动速度不变，路程与时间成正比，但速度本身不变。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e046",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_6"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "一辆汽车在平直公路上从静止开始越开越快，这段运动属于？"
-      },
-      "options": [
-        {
-          "text": "变速直线运动"
-        },
-        {
-          "text": "匀速直线运动"
-        },
-        {
-          "text": "曲线运动"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "沿直线且速度变化，是变速直线运动。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e047",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_6"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "关于变速直线运动，下列说法正确的是？"
-      },
-      "options": [
-        {
-          "text": "速度大小处处相等"
-        },
-        {
-          "text": "速度大小在不断变化"
-        },
-        {
-          "text": "路线一定是曲线"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "变速直线运动沿直线，速度大小变化。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e048",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_7"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "小华跑 400 m 用了 100 s，他的平均速度是？"
-      },
-      "options": [
-        {
-          "text": "40 m/s"
-        },
-        {
-          "text": "0.25 m/s"
-        },
-        {
-          "text": "4 m/s"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "v=s/t=400 m÷100 s=4 m/s。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e049",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_7"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "一个人前 100 m 用 10 s，后 100 m 用 15 s，全程的平均速度是？"
-      },
-      "options": [
-        {
-          "text": "8 m/s"
-        },
-        {
-          "text": "8.3 m/s"
-        },
-        {
-          "text": "10 m/s"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "v=总路程/总时间=200 m÷25 s=8 m/s，不能直接求两段速度的平均。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e050",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_8"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "一列火车以 90 km/h 的速度匀速行驶 3 h，通过的路程是？"
-      },
-      "options": [
-        {
-          "text": "30 km"
-        },
-        {
-          "text": "270 km"
-        },
-        {
-          "text": "93 km"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "s=vt=90 km/h×3 h=270 km。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e051",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_8"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "一辆汽车以 15 m/s 的速度匀速行驶，通过 3 km 的路程需要多长时间？"
-      },
-      "options": [
-        {
-          "text": "45 s"
-        },
-        {
-          "text": "0.2 s"
-        },
-        {
-          "text": "200 s"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "t=s/v=3000 m÷15 m/s=200 s。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e052",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_8"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "小明骑自行车通过 1.8 km 的路程用了 6 min，他的平均速度是多少？"
-      },
-      "options": [
-        {
-          "text": "5 m/s"
-        },
-        {
-          "text": "0.3 m/s"
-        },
-        {
-          "text": "18 m/s"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "s=1800 m，t=360 s，v=1800 m÷360 s=5 m/s。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e053",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_9"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "两地相距 60 km，汽车平均速度为 60 km/h，从一地到另一地的车程大约是？"
-      },
-      "options": [
-        {
-          "text": "0.1 h"
-        },
-        {
-          "text": "1 h"
-        },
-        {
-          "text": "3600 h"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "t=s/v=60 km÷60 km/h=1 h。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e054",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_3_9"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "同样的路程，汽车的平均速度越大，所需的时间？"
-      },
-      "options": [
-        {
-          "text": "越长"
-        },
-        {
-          "text": "不变"
-        },
-        {
-          "text": "越短"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "由 t=s/v，路程一定时速度越大时间越短。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e055",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_4_1"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "测量物体运动的平均速度，需要测量的两个物理量是？"
-      },
-      "options": [
-        {
-          "text": "路程和时间"
-        },
-        {
-          "text": "质量和体积"
-        },
-        {
-          "text": "温度和时间"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "平均速度 v=s/t，要测路程 s 和时间 t。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e056",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_4_1"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "测量平均速度的实验原理是？"
-      },
-      "options": [
-        {
-          "text": "v=m/V"
-        },
-        {
-          "text": "v=s/t"
-        },
-        {
-          "text": "v=st"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "平均速度等于路程与时间之比。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e057",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_4_2"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "区间测速路段长 15 km，一辆汽车用 10 min 通过，它在该区间的平均速度是？"
-      },
-      "options": [
-        {
-          "text": "1.5 km/h"
-        },
-        {
-          "text": "150 km/h"
-        },
-        {
-          "text": "90 km/h"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "10 min=1/6 h，v=15 km÷(1/6 h)=90 km/h。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e058",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_4_2"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "某区间限速 100 km/h，区间长 20 km，一辆汽车用 10 min 通过，是否超速？"
-      },
-      "options": [
-        {
-          "text": "超速，平均速度 120 km/h"
-        },
-        {
-          "text": "未超速，平均速度 80 km/h"
-        },
-        {
-          "text": "未超速，平均速度 100 km/h"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "v=20 km÷(1/6 h)=120 km/h，大于 100 km/h。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e059",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_4_3"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "用斜面和小车测平均速度，需要的测量工具是？"
-      },
-      "options": [
-        {
-          "text": "天平和量筒"
-        },
-        {
-          "text": "刻度尺和停表"
-        },
-        {
-          "text": "温度计和刻度尺"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "测路程用刻度尺，测时间用停表。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e060",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_4_3"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "小车沿斜面下滑，全程 1.2 m 用时 3 s，全程的平均速度是？"
-      },
-      "options": [
-        {
-          "text": "0.36 m/s"
-        },
-        {
-          "text": "2.5 m/s"
-        },
-        {
-          "text": "0.4 m/s"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "v=s/t=1.2 m÷3 s=0.4 m/s。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e061",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_4_3"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "实验中斜面的坡度应较小，主要是为了？"
-      },
-      "options": [
-        {
-          "text": "使小车运动得慢些，便于测量时间"
-        },
-        {
-          "text": "使小车运动得更快"
-        },
-        {
-          "text": "减小小车的质量"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "坡度小，小车下滑慢，时间长，便于测准时间。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e062",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_4_4"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "斜面全程 1.2 m 用时 3 s，上半段 0.6 m 用时 2 s，则下半段的平均速度是？"
-      },
-      "options": [
-        {
-          "text": "0.3 m/s"
-        },
-        {
-          "text": "0.6 m/s"
-        },
-        {
-          "text": "0.4 m/s"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "下半段 s=1.2-0.6=0.6 m，t=3-2=1 s，v=0.6 m÷1 s=0.6 m/s。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e063",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_4_4"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "测下半段平均速度时，为什么不能让小车从斜面中点处静止释放来测？"
-      },
-      "options": [
-        {
-          "text": "路程会变长"
-        },
-        {
-          "text": "小车质量会变化"
-        },
-        {
-          "text": "小车从中点静止释放的速度情况与经过中点时不同，时间不等于下半段的真实时间"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "小车经过中点时已有速度，从中点静止释放则起始速度为零，所测时间不同。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e064",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_4_5"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "利用超声波测距，声音从发出到遇障碍物返回用了 0.2 s，声速取 340 m/s，障碍物距离约为？"
-      },
-      "options": [
-        {
-          "text": "34 m"
-        },
-        {
-          "text": "68 m"
-        },
-        {
-          "text": "17 m"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "声音走了往返路程，s=340 m/s×0.2 s÷2=34 m。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "physics.g8.v1.ch01.e065",
-      "subject": "physics",
-      "stage": "junior",
-      "grade": 8,
-      "volume": 1,
-      "unit": "ch01",
-      "knowledgePoints": [
-        "physics.g8.v1.ch01.1_4_5"
-      ],
-      "itemType": "physics.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "用运动传感器测得某物体 2 s 内沿直线移动了 1.0 m，它的平均速度是？"
-      },
-      "options": [
-        {
-          "text": "2 m/s"
-        },
-        {
-          "text": "0.5 m/s"
-        },
-        {
-          "text": "0.2 m/s"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "v=s/t=1.0 m÷2 s=0.5 m/s。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
+ "_meta": {
+  "format": "question-model v1（章测试专用题）",
+  "subject": "physics",
+  "unit": "第 1 章 机械运动",
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+ },
+ "items": [
+  {
+   "id": "physics.g8.v1.ch01.e001",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "测量某个物理量，实质上是把待测量与什么进行比较？"
+   },
+   "options": [
+    {
+     "text": "一个公认的标准量"
+    },
+    {
+     "text": "另一个任意选取的同类物体"
+    },
+    {
+     "text": "测量者的估计值"
     }
-  ]
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "测量就是将待测量与公认的标准量（单位）比较。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e002",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列各项中，属于物理量的是哪一个？"
+   },
+   "options": [
+    {
+     "text": "课桌"
+    },
+    {
+     "text": "时间"
+    },
+    {
+     "text": "跑步"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "时间可以测量、有单位，是物理量；课桌是物体，跑步是过程。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e003",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "0.35 m 等于多少厘米？"
+   },
+   "options": [
+    {
+     "text": "3.5 cm"
+    },
+    {
+     "text": "350 cm"
+    },
+    {
+     "text": "35 cm"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "1 m=100 cm，0.35 m=0.35×100 cm=35 cm。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e004",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "2.4 km 等于多少米？"
+   },
+   "options": [
+    {
+     "text": "2400 m"
+    },
+    {
+     "text": "240 m"
+    },
+    {
+     "text": "24000 m"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "1 km=1000 m，2.4×1000 m=2400 m。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e005",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "1 mm 等于多少微米（μm）？"
+   },
+   "options": [
+    {
+     "text": "100 μm"
+    },
+    {
+     "text": "1000 μm"
+    },
+    {
+     "text": "1000000 μm"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "1 mm=10³ μm，所以 1 mm=1000 μm。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e006",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "使用刻度尺前，应先观察它的哪三项？"
+   },
+   "options": [
+    {
+     "text": "厚度、颜色、品牌"
+    },
+    {
+     "text": "形状、产地、价格"
+    },
+    {
+     "text": "零刻线、量程、分度值"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "使用前要看零刻线是否磨损、量程多大、分度值多大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e007",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "某刻度尺的量程是 0～15 cm，要测一根约 18 cm 长的物体，应该怎么做？"
+   },
+   "options": [
+    {
+     "text": "换用量程更大的刻度尺"
+    },
+    {
+     "text": "直接测量并估读"
+    },
+    {
+     "text": "只测一半就当作整体长度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "被测长度超过量程，应换量程足够的刻度尺。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e008",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用分度值为 1 mm 的刻度尺测物体长度，物体左端对齐 2.00 cm 刻线，右端对准 5.30 cm 刻线，物体长度应记为？"
+   },
+   "options": [
+    {
+     "text": "3.3 cm"
+    },
+    {
+     "text": "3.30 cm"
+    },
+    {
+     "text": "7.30 cm"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "5.30 cm-2.00 cm=3.30 cm，要估读到分度值的下一位，所以写 3.30 cm。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e009",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "用刻度尺读数时，视线应该怎样？"
+   },
+   "options": [
+    {
+     "text": "斜向左边看"
+    },
+    {
+     "text": "斜向右边看"
+    },
+    {
+     "text": "正对所读刻线（与尺面垂直）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "视线斜看会产生读数错误，应正对刻线。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e010",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "刻度尺的零刻线已磨损，小明从 1.00 cm 刻线开始量，物体右端对准 4.60 cm 刻线（分度值 1 mm），物体长度是？"
+   },
+   "options": [
+    {
+     "text": "3.60 cm"
+    },
+    {
+     "text": "4.60 cm"
+    },
+    {
+     "text": "5.60 cm"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "4.60 cm-1.00 cm=3.60 cm。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e011",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "小明一拃（手掌张开）约 18 cm，用它量得课桌桌面长 4 拃，桌面长度约为？"
+   },
+   "options": [
+    {
+     "text": "22 cm"
+    },
+    {
+     "text": "72 cm"
+    },
+    {
+     "text": "720 cm"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "18 cm×4=72 cm。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e012",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "小红的一步约 0.6 m，她沿直线走了 50 步，大约走了多远？"
+   },
+   "options": [
+    {
+     "text": "3 m"
+    },
+    {
+     "text": "300 m"
+    },
+    {
+     "text": "30 m"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "0.6 m×50=30 m。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e013",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "2.5 h 等于多少分钟？"
+   },
+   "options": [
+    {
+     "text": "150 min"
+    },
+    {
+     "text": "90 min"
+    },
+    {
+     "text": "250 min"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "1 h=60 min，2.5×60 min=150 min。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e014",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "7200 s 等于多少小时？"
+   },
+   "options": [
+    {
+     "text": "12 h"
+    },
+    {
+     "text": "2 h"
+    },
+    {
+     "text": "20 h"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "1 h=3600 s，7200÷3600=2 h。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e015",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "3 min 20 s 等于多少秒？"
+   },
+   "options": [
+    {
+     "text": "80 s"
+    },
+    {
+     "text": "320 s"
+    },
+    {
+     "text": "200 s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "3×60 s+20 s=200 s。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e016",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列哪一个是我国古代使用的计时工具？"
+   },
+   "options": [
+    {
+     "text": "日晷"
+    },
+    {
+     "text": "电子秒表"
+    },
+    {
+     "text": "石英钟"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "日晷是古代利用日影计时的工具，其余是现代计时工具。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e017",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "某秒表小表盘指针指在 3 min 处（未过半格），大表盘读数为 12.4 s，则时间是？"
+   },
+   "options": [
+    {
+     "text": "312.4 s"
+    },
+    {
+     "text": "192.4 s"
+    },
+    {
+     "text": "15.4 s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "3 min=180 s，180 s+12.4 s=192.4 s。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e018",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "关于误差和错误，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "误差可以完全避免"
+    },
+    {
+     "text": "错误不可避免，只能减小"
+    },
+    {
+     "text": "误差不能完全避免，只能减小；错误可以避免"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "误差由测量工具、方法等引起，只能减小；错误由不按规则操作造成，可避免。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e019",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "用同一刻度尺四次测量同一物体长度，结果分别为 2.51 cm、2.52 cm、2.50 cm、2.51 cm，则最接近真实值的结果（取平均值）是？"
+   },
+   "options": [
+    {
+     "text": "2.51 cm"
+    },
+    {
+     "text": "2.50 cm"
+    },
+    {
+     "text": "2.52 cm"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "(2.51+2.52+2.50+2.51) cm÷4=10.04 cm÷4=2.51 cm。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e020",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列情况属于“错误”而不是“误差”的是？"
+   },
+   "options": [
+    {
+     "text": "刻度尺分度值有限带来的偏差"
+    },
+    {
+     "text": "读数时视线没有正对刻线"
+    },
+    {
+     "text": "估读最后一位时略有偏差"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "不按规则操作造成的偏差是错误，可以避免；其余属于误差。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e021",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "在国际单位制中，长度的基本单位是？"
+   },
+   "options": [
+    {
+     "text": "千米（km）"
+    },
+    {
+     "text": "厘米（cm）"
+    },
+    {
+     "text": "米（m）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "国际单位制中长度的单位是米。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e022",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "在国际单位制中，时间的基本单位是？"
+   },
+   "options": [
+    {
+     "text": "秒（s）"
+    },
+    {
+     "text": "分（min）"
+    },
+    {
+     "text": "小时（h）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "国际单位制中时间的单位是秒。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e023",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列现象中，属于机械运动的是？"
+   },
+   "options": [
+    {
+     "text": "冰熔化成水"
+    },
+    {
+     "text": "小球从桌面滚落到地面"
+    },
+    {
+     "text": "天气变热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "机械运动是物体位置的变化，小球位置改变；熔化和变热不是位置变化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e024",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "物理学中的机械运动是指？"
+   },
+   "options": [
+    {
+     "text": "物体温度随时间的变化"
+    },
+    {
+     "text": "物体大小随时间的变化"
+    },
+    {
+     "text": "物体位置随时间的变化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "机械运动即物体位置随时间的变化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e025",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "乘客坐在匀速行驶的列车上，以列车为参照物，乘客是？"
+   },
+   "options": [
+    {
+     "text": "静止的"
+    },
+    {
+     "text": "向前运动的"
+    },
+    {
+     "text": "向后运动的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "乘客相对列车位置不变，所以是静止的。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e026",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "判断一个物体是运动还是静止，首先要选定什么？"
+   },
+   "options": [
+    {
+     "text": "路程"
+    },
+    {
+     "text": "参照物"
+    },
+    {
+     "text": "时间"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "运动与静止是相对参照物而言的，必须先选参照物。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e027",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "小明坐在行驶的汽车里，看到路边的树向后退，他选的参照物是？"
+   },
+   "options": [
+    {
+     "text": "树"
+    },
+    {
+     "text": "地面"
+    },
+    {
+     "text": "汽车"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "树相对汽车向后移动，所以是以汽车（自己）为参照物。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e028",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "关于参照物的选择，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "可以任意选择（研究对象本身除外）"
+    },
+    {
+     "text": "只能选地面"
+    },
+    {
+     "text": "只能选静止的物体"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "参照物可以任意选取，但不能选研究对象自己。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e029",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "对于同一个物体，选择不同的参照物，描述其运动情况的结论？"
+   },
+   "options": [
+    {
+     "text": "一定相同"
+    },
+    {
+     "text": "一般不同"
+    },
+    {
+     "text": "一定相反"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "参照物不同，运动状态的结论一般不同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e030",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "两辆汽车沿同一方向以相同速度行驶，以其中一辆为参照物，另一辆是？"
+   },
+   "options": [
+    {
+     "text": "向前运动的"
+    },
+    {
+     "text": "向后运动的"
+    },
+    {
+     "text": "静止的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "两车速度相同方向相同，相对位置不变，相对静止。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e031",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "空中加油时，加油机与受油机沿同一方向以相同速度飞行，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "以加油机为参照物，受油机是静止的"
+    },
+    {
+     "text": "以地面为参照物，受油机是静止的"
+    },
+    {
+     "text": "以受油机为参照物，加油机向前运动"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "两机相对静止；以地面为参照物，它们都在运动。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e032",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "坐在飞驰列车里的人，相对地面是运动的，相对车厢是静止的，这说明？"
+   },
+   "options": [
+    {
+     "text": "运动是绝对的"
+    },
+    {
+     "text": "运动和静止是相对的"
+    },
+    {
+     "text": "静止是绝对的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "同一物体选不同参照物状态不同，说明运动与静止具有相对性。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e033",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "甲、乙两人同时出发，相同时间内甲跑了 60 m，乙跑了 50 m，比较快慢的方法和结论是？"
+   },
+   "options": [
+    {
+     "text": "相同时间比路程，乙更快"
+    },
+    {
+     "text": "相同路程比时间，甲更快"
+    },
+    {
+     "text": "相同时间比路程，甲更快"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "时间相同，路程长的跑得快，甲更快。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e034",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "甲跑 100 m 用 12 s，乙跑 100 m 用 13 s，比较快慢的方法和结论是？"
+   },
+   "options": [
+    {
+     "text": "相同路程比时间，甲更快"
+    },
+    {
+     "text": "相同路程比时间，乙更快"
+    },
+    {
+     "text": "相同时间比路程，乙更快"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "路程相同，用时少的更快，甲用时少，甲更快。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e035",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "某物体的速度是 20 m/s，它表示？"
+   },
+   "options": [
+    {
+     "text": "物体通过的路程是 20 m"
+    },
+    {
+     "text": "物体每秒通过的路程是 20 m"
+    },
+    {
+     "text": "物体运动了 20 s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "速度表示单位时间内通过的路程，20 m/s 即每秒 20 m。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e036",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一个物体 30 s 内通过了 150 m 的路程，它的速度是多少？"
+   },
+   "options": [
+    {
+     "text": "50 m/s"
+    },
+    {
+     "text": "0.2 m/s"
+    },
+    {
+     "text": "5 m/s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "v=s/t=150 m÷30 s=5 m/s。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e037",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "速度是用来表示什么的物理量？"
+   },
+   "options": [
+    {
+     "text": "物体运动的快慢"
+    },
+    {
+     "text": "物体运动的路程"
+    },
+    {
+     "text": "物体运动的时间"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "速度是表示物体运动快慢的物理量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e038",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "72 km/h 等于多少 m/s？"
+   },
+   "options": [
+    {
+     "text": "200 m/s"
+    },
+    {
+     "text": "20 m/s"
+    },
+    {
+     "text": "259.2 m/s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "1 m/s=3.6 km/h，72÷3.6=20 m/s。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e039",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "5 m/s 等于多少 km/h？"
+   },
+   "options": [
+    {
+     "text": "1.4 km/h"
+    },
+    {
+     "text": "50 km/h"
+    },
+    {
+     "text": "18 km/h"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "5×3.6 km/h=18 km/h。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e040",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "下列四个速度中，最大的是？"
+   },
+   "options": [
+    {
+     "text": "15 m/s"
+    },
+    {
+     "text": "50 km/h"
+    },
+    {
+     "text": "12 m/s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "50 km/h≈13.9 m/s，15 m/s 最大；12 m/s 最小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e041",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列运动中，属于曲线运动的是？"
+   },
+   "options": [
+    {
+     "text": "电梯沿竖直方向匀速上升"
+    },
+    {
+     "text": "抛出的篮球在空中划出一条弧线"
+    },
+    {
+     "text": "火车在笔直铁轨上行驶"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "运动轨迹是曲线的为曲线运动，其余轨迹是直线。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e042",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "按照运动路线（轨迹）的形状，机械运动可以分为？"
+   },
+   "options": [
+    {
+     "text": "快运动和慢运动"
+    },
+    {
+     "text": "上升运动和下降运动"
+    },
+    {
+     "text": "直线运动和曲线运动"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "按轨迹形状分为直线运动和曲线运动。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e043",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "匀速直线运动的特点是？"
+   },
+   "options": [
+    {
+     "text": "沿着直线运动，速度大小不变"
+    },
+    {
+     "text": "沿着直线运动，速度越来越大"
+    },
+    {
+     "text": "沿着曲线运动，速度大小不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "匀速直线运动指经过的路线是直线、速度不变的运动。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e044",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一个物体做匀速直线运动，速度是 5 m/s，4 s 内通过的路程是？"
+   },
+   "options": [
+    {
+     "text": "1.25 m"
+    },
+    {
+     "text": "20 m"
+    },
+    {
+     "text": "9 m"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "s=vt=5 m/s×4 s=20 m。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e045",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "做匀速直线运动的物体，速度与路程、时间的关系是？"
+   },
+   "options": [
+    {
+     "text": "速度与路程成正比"
+    },
+    {
+     "text": "速度与时间成反比"
+    },
+    {
+     "text": "速度大小不随路程、时间改变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "匀速直线运动速度不变，路程与时间成正比，但速度本身不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e046",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "一辆汽车在平直公路上从静止开始越开越快，这段运动属于？"
+   },
+   "options": [
+    {
+     "text": "变速直线运动"
+    },
+    {
+     "text": "匀速直线运动"
+    },
+    {
+     "text": "曲线运动"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沿直线且速度变化，是变速直线运动。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e047",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "关于变速直线运动，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "速度大小处处相等"
+    },
+    {
+     "text": "速度大小在不断变化"
+    },
+    {
+     "text": "路线一定是曲线"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "变速直线运动沿直线，速度大小变化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e048",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "小华跑 400 m 用了 100 s，他的平均速度是？"
+   },
+   "options": [
+    {
+     "text": "40 m/s"
+    },
+    {
+     "text": "0.25 m/s"
+    },
+    {
+     "text": "4 m/s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "v=s/t=400 m÷100 s=4 m/s。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e049",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "一个人前 100 m 用 10 s，后 100 m 用 15 s，全程的平均速度是？"
+   },
+   "options": [
+    {
+     "text": "8 m/s"
+    },
+    {
+     "text": "8.3 m/s"
+    },
+    {
+     "text": "10 m/s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "v=总路程/总时间=200 m÷25 s=8 m/s，不能直接求两段速度的平均。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e050",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一列火车以 90 km/h 的速度匀速行驶 3 h，通过的路程是？"
+   },
+   "options": [
+    {
+     "text": "30 km"
+    },
+    {
+     "text": "270 km"
+    },
+    {
+     "text": "93 km"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "s=vt=90 km/h×3 h=270 km。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e051",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "一辆汽车以 15 m/s 的速度匀速行驶，通过 3 km 的路程需要多长时间？"
+   },
+   "options": [
+    {
+     "text": "45 s"
+    },
+    {
+     "text": "0.2 s"
+    },
+    {
+     "text": "200 s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "t=s/v=3000 m÷15 m/s=200 s。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e052",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "小明骑自行车通过 1.8 km 的路程用了 6 min，他的平均速度是多少？"
+   },
+   "options": [
+    {
+     "text": "5 m/s"
+    },
+    {
+     "text": "0.3 m/s"
+    },
+    {
+     "text": "18 m/s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "s=1800 m，t=360 s，v=1800 m÷360 s=5 m/s。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e053",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "两地相距 60 km，汽车平均速度为 60 km/h，从一地到另一地的车程大约是？"
+   },
+   "options": [
+    {
+     "text": "0.1 h"
+    },
+    {
+     "text": "1 h"
+    },
+    {
+     "text": "3600 h"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "t=s/v=60 km÷60 km/h=1 h。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e054",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "同样的路程，汽车的平均速度越大，所需的时间？"
+   },
+   "options": [
+    {
+     "text": "越长"
+    },
+    {
+     "text": "不变"
+    },
+    {
+     "text": "越短"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "由 t=s/v，路程一定时速度越大时间越短。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e055",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "测量物体运动的平均速度，需要测量的两个物理量是？"
+   },
+   "options": [
+    {
+     "text": "路程和时间"
+    },
+    {
+     "text": "质量和体积"
+    },
+    {
+     "text": "温度和时间"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "平均速度 v=s/t，要测路程 s 和时间 t。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e056",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "测量平均速度的实验原理是？"
+   },
+   "options": [
+    {
+     "text": "v=m/V"
+    },
+    {
+     "text": "v=s/t"
+    },
+    {
+     "text": "v=st"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "平均速度等于路程与时间之比。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e057",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "区间测速路段长 15 km，一辆汽车用 10 min 通过，它在该区间的平均速度是？"
+   },
+   "options": [
+    {
+     "text": "1.5 km/h"
+    },
+    {
+     "text": "150 km/h"
+    },
+    {
+     "text": "90 km/h"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "10 min=1/6 h，v=15 km÷(1/6 h)=90 km/h。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e058",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "某区间限速 100 km/h，区间长 20 km，一辆汽车用 10 min 通过，是否超速？"
+   },
+   "options": [
+    {
+     "text": "超速，平均速度 120 km/h"
+    },
+    {
+     "text": "未超速，平均速度 80 km/h"
+    },
+    {
+     "text": "未超速，平均速度 100 km/h"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "v=20 km÷(1/6 h)=120 km/h，大于 100 km/h。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e059",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "用斜面和小车测平均速度，需要的测量工具是？"
+   },
+   "options": [
+    {
+     "text": "天平和量筒"
+    },
+    {
+     "text": "刻度尺和停表"
+    },
+    {
+     "text": "温度计和刻度尺"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "测路程用刻度尺，测时间用停表。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e060",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "小车沿斜面下滑，全程 1.2 m 用时 3 s，全程的平均速度是？"
+   },
+   "options": [
+    {
+     "text": "0.36 m/s"
+    },
+    {
+     "text": "2.5 m/s"
+    },
+    {
+     "text": "0.4 m/s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "v=s/t=1.2 m÷3 s=0.4 m/s。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e061",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "实验中斜面的坡度应较小，主要是为了？"
+   },
+   "options": [
+    {
+     "text": "使小车运动得慢些，便于测量时间"
+    },
+    {
+     "text": "使小车运动得更快"
+    },
+    {
+     "text": "减小小车的质量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "坡度小，小车下滑慢，时间长，便于测准时间。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e062",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k035"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "斜面全程 1.2 m 用时 3 s，上半段 0.6 m 用时 2 s，则下半段的平均速度是？"
+   },
+   "options": [
+    {
+     "text": "0.3 m/s"
+    },
+    {
+     "text": "0.6 m/s"
+    },
+    {
+     "text": "0.4 m/s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "下半段 s=1.2-0.6=0.6 m，t=3-2=1 s，v=0.6 m÷1 s=0.6 m/s。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e063",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k035"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "测下半段平均速度时，为什么不能让小车从斜面中点处静止释放来测？"
+   },
+   "options": [
+    {
+     "text": "路程会变长"
+    },
+    {
+     "text": "小车质量会变化"
+    },
+    {
+     "text": "小车从中点静止释放的速度情况与经过中点时不同，时间不等于下半段的真实时间"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "小车经过中点时已有速度，从中点静止释放则起始速度为零，所测时间不同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e064",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k036"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "利用超声波测距，声音从发出到遇障碍物返回用了 0.2 s，声速取 340 m/s，障碍物距离约为？"
+   },
+   "options": [
+    {
+     "text": "34 m"
+    },
+    {
+     "text": "68 m"
+    },
+    {
+     "text": "17 m"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声音走了往返路程，s=340 m/s×0.2 s÷2=34 m。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e065",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k036"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用运动传感器测得某物体 2 s 内沿直线移动了 1.0 m，它的平均速度是？"
+   },
+   "options": [
+    {
+     "text": "2 m/s"
+    },
+    {
+     "text": "0.5 m/s"
+    },
+    {
+     "text": "0.2 m/s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "v=s/t=1.0 m÷2 s=0.5 m/s。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
 }

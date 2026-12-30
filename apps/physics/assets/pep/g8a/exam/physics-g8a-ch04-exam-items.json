@@ -1,0 +1,4234 @@
+{
+ "_meta": {
+  "format": "question-model v1（章测试专用题）",
+  "subject": "physics",
+  "unit": "第 4 章 光现象",
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+ },
+ "items": [
+  {
+   "id": "physics.g8.v1.ch04.e001",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列物体中，属于自然光源的是？"
+   },
+   "options": [
+    {
+     "text": "太阳"
+    },
+    {
+     "text": "月亮"
+    },
+    {
+     "text": "镜子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "太阳自己发光，是自然光源；月亮和镜子靠反射光。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e002",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列物体中，属于人造光源的是？"
+   },
+   "options": [
+    {
+     "text": "萤火虫"
+    },
+    {
+     "text": "点亮的电灯"
+    },
+    {
+     "text": "闪电"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "电灯是人造光源；萤火虫、闪电是自然光源。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e003",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "夜晚我们能看到月亮，是因为月亮？"
+   },
+   "options": [
+    {
+     "text": "自己发光"
+    },
+    {
+     "text": "是人造光源"
+    },
+    {
+     "text": "反射了太阳光"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "月亮不是光源，它反射太阳光。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e004",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "光在同种均匀介质中沿什么路线传播？"
+   },
+   "options": [
+    {
+     "text": "直线"
+    },
+    {
+     "text": "曲线"
+    },
+    {
+     "text": "折线"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光在同种均匀介质中沿直线传播。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e005",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列介质中，光可以沿直线传播的是？"
+   },
+   "options": [
+    {
+     "text": "忽冷忽热、不均匀的大气层"
+    },
+    {
+     "text": "均匀的空气"
+    },
+    {
+     "text": "搅动的浑水中的混杂水层"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "在同种均匀介质中光才沿直线传播；空气、水、玻璃都可以，但必须均匀。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e006",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "手电筒光束射向暗室，能看到一条笔直的光柱，说明？"
+   },
+   "options": [
+    {
+     "text": "光不能通过空气"
+    },
+    {
+     "text": "光会拐弯"
+    },
+    {
+     "text": "光在空气中沿直线传播"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光柱笔直说明光在均匀空气中沿直线传播。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e007",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "物理学中用来表示光的传播路径和方向的带箭头的直线叫？"
+   },
+   "options": [
+    {
+     "text": "光线"
+    },
+    {
+     "text": "光束"
+    },
+    {
+     "text": "光斑"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光线是为了描述光而引入的带箭头的直线。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e008",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "关于光线，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "光线是真实存在的细线"
+    },
+    {
+     "text": "光线是为了方便描述光而画出的"
+    },
+    {
+     "text": "光线不能表示传播方向"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光线是理想化模型，用箭头表示光的传播方向。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e009",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "画光线时，箭头应画在？"
+   },
+   "options": [
+    {
+     "text": "与传播方向相反"
+    },
+    {
+     "text": "任意位置都可以"
+    },
+    {
+     "text": "表示光传播的方向上"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "箭头表示光的传播方向。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e010",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "开凿隧道时，用激光束引导掘进方向，利用了光的？"
+   },
+   "options": [
+    {
+     "text": "直线传播"
+    },
+    {
+     "text": "反射"
+    },
+    {
+     "text": "色散"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "激光沿直线传播，可以指示方向。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e011",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "排队时，如果站在队伍里看到前一个同学挡住了其他人，就说明队伍站直了，这利用了？"
+   },
+   "options": [
+    {
+     "text": "光的反射"
+    },
+    {
+     "text": "光沿直线传播"
+    },
+    {
+     "text": "光的折射"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "三点一线，利用光沿直线传播。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e012",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "射击瞄准时，要“三点一线”，应用的光学知识是？"
+   },
+   "options": [
+    {
+     "text": "光的色散"
+    },
+    {
+     "text": "光的折射"
+    },
+    {
+     "text": "光在空气中沿直线传播"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "瞄准时缺口、准星、目标在一条直线上，利用光的直线传播。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e013",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "影子是怎样形成的？"
+   },
+   "options": [
+    {
+     "text": "光沿直线传播，被不透明物体挡住"
+    },
+    {
+     "text": "光在物体表面反射"
+    },
+    {
+     "text": "光发生折射"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光被不透明物体挡住，后面形成暗区即影子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e014",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列现象中，由光的直线传播形成的是？"
+   },
+   "options": [
+    {
+     "text": "镜子里的像"
+    },
+    {
+     "text": "阳光下人的影子"
+    },
+    {
+     "text": "水中的筷子“折断”"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "影子由光的直线传播形成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e015",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "在晴朗的中午，同一个人的影子比早晨的更短，影子的形成原理是？"
+   },
+   "options": [
+    {
+     "text": "光的折射"
+    },
+    {
+     "text": "光的反射"
+    },
+    {
+     "text": "光沿直线传播"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "影子是光的直线传播现象；影长变化是太阳位置不同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e016",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "小孔成像所成的像是？"
+   },
+   "options": [
+    {
+     "text": "倒立的实像"
+    },
+    {
+     "text": "正立的虚像"
+    },
+    {
+     "text": "正立的实像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "小孔成像是倒立的实像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e017",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "小孔成像说明了光？"
+   },
+   "options": [
+    {
+     "text": "会发生折射"
+    },
+    {
+     "text": "沿直线传播"
+    },
+    {
+     "text": "会发生色散"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "小孔成像由光的直线传播形成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e018",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "树荫下地面上有许多圆形光斑，这些光斑的形成原因是？"
+   },
+   "options": [
+    {
+     "text": "光的折射"
+    },
+    {
+     "text": "平面镜成像"
+    },
+    {
+     "text": "小孔成像（太阳的像）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "树叶间的小孔使太阳光通过后成太阳的像，光斑为圆形。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e019",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "光在真空中的传播速度约为？"
+   },
+   "options": [
+    {
+     "text": "3×10^8 m/s"
+    },
+    {
+     "text": "340 m/s"
+    },
+    {
+     "text": "3×10^5 m/s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "真空中光速 c=3×10^8 m/s。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e020",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "打雷时总是先看到闪电后听到雷声，这是因为？"
+   },
+   "options": [
+    {
+     "text": "光比声音先发出"
+    },
+    {
+     "text": "光速比声速大得多"
+    },
+    {
+     "text": "闪电离人比雷声近"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光速远大于声速，光先到达。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e021",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "光在下列哪种介质中传播速度最大？"
+   },
+   "options": [
+    {
+     "text": "玻璃"
+    },
+    {
+     "text": "水"
+    },
+    {
+     "text": "真空"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光在真空中速度最大，在水、玻璃中变慢。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e022",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "光年是什么单位？"
+   },
+   "options": [
+    {
+     "text": "长度单位"
+    },
+    {
+     "text": "时间单位"
+    },
+    {
+     "text": "速度单位"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光年是光在一年内通过的距离，是长度单位。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e023",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "关于光年，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "它是一年的时间"
+    },
+    {
+     "text": "它是光在真空中一年内传播的距离"
+    },
+    {
+     "text": "它是光的速度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光年等于光在真空中一年走的路程。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e024",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "天文学上用“光年”表示距离，是因为？"
+   },
+   "options": [
+    {
+     "text": "光年比米小"
+    },
+    {
+     "text": "光速很慢"
+    },
+    {
+     "text": "天体之间距离非常遥远"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "天体距离极大，用光年表示方便。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e025",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "我们能看见不发光的物体（如课本），是因为？"
+   },
+   "options": [
+    {
+     "text": "物体反射的光进入了我们的眼睛"
+    },
+    {
+     "text": "物体自己发光"
+    },
+    {
+     "text": "眼睛发出光照到物体上"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "不发光物体反射光线进入眼睛。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e026",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "关灯后教室里一片黑，什么也看不见，这是因为？"
+   },
+   "options": [
+    {
+     "text": "眼睛坏了"
+    },
+    {
+     "text": "没有光射向物体并反射进入眼睛"
+    },
+    {
+     "text": "物体自己不发光所以什么都看不到（与光无关）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "没有光，物体反射不了光到眼里，就看不见。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e027",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列现象中，属于光的反射现象的是？"
+   },
+   "options": [
+    {
+     "text": "影子"
+    },
+    {
+     "text": "小孔成像"
+    },
+    {
+     "text": "平静水面上出现岸边树的倒影"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "倒影是光在水面反射形成的。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e028",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "探究光的反射定律时，用可折转的纸板，向后折转右半部分后，右半部分看不到反射光线，说明？"
+   },
+   "options": [
+    {
+     "text": "反射光线、入射光线和法线在同一平面内"
+    },
+    {
+     "text": "反射光消失了"
+    },
+    {
+     "text": "入射光线变了"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "折转后不在同一平面，看不到反射光，说明三线共面。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e029",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "实验中用量角器测量的是？"
+   },
+   "options": [
+    {
+     "text": "光速"
+    },
+    {
+     "text": "入射角和反射角"
+    },
+    {
+     "text": "纸板的厚度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "量角器用来测入射角、反射角。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e030",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "多次改变入射角，测得多组反射角，目的是？"
+   },
+   "options": [
+    {
+     "text": "使光线变得更亮"
+    },
+    {
+     "text": "让光线变粗"
+    },
+    {
+     "text": "得到普遍规律，避免偶然性"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "多次实验得到普遍结论。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e031",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "入射角是指？"
+   },
+   "options": [
+    {
+     "text": "入射光线与法线的夹角"
+    },
+    {
+     "text": "入射光线与镜面的夹角"
+    },
+    {
+     "text": "反射光线与镜面的夹角"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "入射角是入射光线与法线的夹角。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e032",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一束光射到平面镜上，入射光线与镜面的夹角是 30°，则入射角是？"
+   },
+   "options": [
+    {
+     "text": "30°"
+    },
+    {
+     "text": "60°"
+    },
+    {
+     "text": "150°"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "入射角是与法线夹角，法线垂直于镜面，90°-30°=60°。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e033",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "法线是？"
+   },
+   "options": [
+    {
+     "text": "与镜面平行的直线"
+    },
+    {
+     "text": "入射光线的延长线"
+    },
+    {
+     "text": "过入射点并垂直于镜面的直线"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "法线垂直于反射面且过入射点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e034",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "光的反射定律中，反射角与入射角的关系是？"
+   },
+   "options": [
+    {
+     "text": "反射角等于入射角"
+    },
+    {
+     "text": "反射角大于入射角"
+    },
+    {
+     "text": "反射角小于入射角"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "反射角等于入射角。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e035",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "入射光线与镜面的夹角为 40°，则反射角为？"
+   },
+   "options": [
+    {
+     "text": "40°"
+    },
+    {
+     "text": "50°"
+    },
+    {
+     "text": "80°"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "入射角=90°-40°=50°，反射角等于入射角，为 50°。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e036",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "入射角增大 10°，则入射光线与反射光线的夹角增大？"
+   },
+   "options": [
+    {
+     "text": "10°"
+    },
+    {
+     "text": "5°"
+    },
+    {
+     "text": "20°"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "入射角和反射角各增大 10°，夹角增大 20°。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e037",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "如果让光线逆着原来反射光线的方向射到镜面上，那么它反射后会沿着？"
+   },
+   "options": [
+    {
+     "text": "原来入射光线的方向射出"
+    },
+    {
+     "text": "与原来入射光线垂直的方向射出"
+    },
+    {
+     "text": "不会反射"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "在反射现象中光路可逆。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e038",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "光的反射中，光路是可逆的，这说明？"
+   },
+   "options": [
+    {
+     "text": "光不会转弯"
+    },
+    {
+     "text": "把入射光线和反射光线交换，光路不变"
+    },
+    {
+     "text": "反射光比入射光更亮"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光路可逆：光沿原反射光线反向入射，沿原入射光线反向射出。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e039",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "你从镜子里能看到同桌的眼睛，同桌也一定能从镜子里看到你的眼睛，这是因为？"
+   },
+   "options": [
+    {
+     "text": "镜子会发光"
+    },
+    {
+     "text": "光速很快"
+    },
+    {
+     "text": "光路是可逆的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光路可逆。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e040",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "教室里各个方向的同学都能看到黑板上的字，是因为光在黑板上发生了？"
+   },
+   "options": [
+    {
+     "text": "漫反射"
+    },
+    {
+     "text": "镜面反射"
+    },
+    {
+     "text": "折射"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "粗糙表面使光向各个方向反射，叫漫反射。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e041",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "光射到平静的水面，在某一方向才看到刺眼的反光，这是？"
+   },
+   "options": [
+    {
+     "text": "漫反射"
+    },
+    {
+     "text": "镜面反射"
+    },
+    {
+     "text": "折射"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "平整光滑表面发生镜面反射，反射光集中在一个方向。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e042",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "关于漫反射，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "它不遵守光的反射定律"
+    },
+    {
+     "text": "只有镜面反射才遵守反射定律"
+    },
+    {
+     "text": "它也遵守光的反射定律"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "漫反射中每条光线都遵守反射定律。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e043",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "城市高楼的玻璃幕墙会反射强光，造成的污染叫？"
+   },
+   "options": [
+    {
+     "text": "光污染"
+    },
+    {
+     "text": "噪声污染"
+    },
+    {
+     "text": "水污染"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "玻璃幕墙、釉面砖墙等镜面反射造成光污染。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e044",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列做法中，有助于减少光污染的是？"
+   },
+   "options": [
+    {
+     "text": "把路灯换成更刺眼的"
+    },
+    {
+     "text": "建筑外墙少用大面积玻璃幕墙"
+    },
+    {
+     "text": "夜晚霓虹灯全部开最亮"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "减少镜面反射、控制强光可减轻光污染。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e045",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "玻璃幕墙引起光污染，主要是因为发生了？"
+   },
+   "options": [
+    {
+     "text": "漫反射"
+    },
+    {
+     "text": "折射"
+    },
+    {
+     "text": "镜面反射"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光滑的玻璃幕墙发生镜面反射，反射光很强。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e046",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "探究平面镜成像时，用玻璃板代替平面镜，主要是为了？"
+   },
+   "options": [
+    {
+     "text": "便于确定像的位置"
+    },
+    {
+     "text": "使像更亮"
+    },
+    {
+     "text": "使像变大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "玻璃板透明，能看到后面的蜡烛，便于确定像的位置。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e047",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "探究平面镜成像实验中，用两支完全相同的蜡烛，是为了比较像与物的？"
+   },
+   "options": [
+    {
+     "text": "颜色"
+    },
+    {
+     "text": "大小关系"
+    },
+    {
+     "text": "速度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "用相同的蜡烛来比较像与物的大小，这种方法叫等效替代。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e048",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "实验中，要使后面的蜡烛与前面蜡烛的像完全重合，应该？"
+   },
+   "options": [
+    {
+     "text": "移动玻璃板"
+    },
+    {
+     "text": "把前面蜡烛吹灭"
+    },
+    {
+     "text": "在玻璃板后移动未点燃的蜡烛"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "移动后面未点燃的蜡烛，直到看上去像被点燃一样。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e049",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "平面镜所成的像是？"
+   },
+   "options": [
+    {
+     "text": "正立、等大的虚像"
+    },
+    {
+     "text": "倒立、缩小的实像"
+    },
+    {
+     "text": "正立、放大的实像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "平面镜成正立、等大的虚像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e050",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "人距平面镜 2 m，则人的像距人？"
+   },
+   "options": [
+    {
+     "text": "2 m"
+    },
+    {
+     "text": "4 m"
+    },
+    {
+     "text": "1 m"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "像到镜面距离=物到镜面距离，像距人 2 m+2 m=4 m。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e051",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "人以 0.5 m/s 的速度向平面镜走近，则像相对于镜子的速度是？"
+   },
+   "options": [
+    {
+     "text": "1 m/s"
+    },
+    {
+     "text": "0.25 m/s"
+    },
+    {
+     "text": "0.5 m/s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "像与物到镜面距离相等，像相对镜面的速度也是 0.5 m/s。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e052",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "平面镜所成的像不能被光屏承接，说明它是？"
+   },
+   "options": [
+    {
+     "text": "虚像"
+    },
+    {
+     "text": "实像"
+    },
+    {
+     "text": "倒立的像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "虚像不能被光屏接到。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e053",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "平面镜成像时，像是怎样形成的？"
+   },
+   "options": [
+    {
+     "text": "反射光线真正会聚而成"
+    },
+    {
+     "text": "反射光线的反向延长线会聚而成"
+    },
+    {
+     "text": "折射光线会聚而成"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "虚像是反射光线的反向延长线相交得到的。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e054",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "在平面镜后面放一块不透明的黑纸，还能在镜中看到像吗？"
+   },
+   "options": [
+    {
+     "text": "不能"
+    },
+    {
+     "text": "能，但像变暗一半"
+    },
+    {
+     "text": "能，像不受影响"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "像是由镜前反射光线形成的，镜后放东西不影响。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e055",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "牙科医生用来检查口腔的小镜子（口镜）是？"
+   },
+   "options": [
+    {
+     "text": "平面镜"
+    },
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "三棱镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "口镜是平面镜，利用平面镜成像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e056",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "潜望镜利用了什么原理？"
+   },
+   "options": [
+    {
+     "text": "光的色散"
+    },
+    {
+     "text": "平面镜成像（反射）"
+    },
+    {
+     "text": "光的直线传播"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "潜望镜用两块平面镜改变光路。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e057",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "潜望镜里，从目镜看到的物体的像是？"
+   },
+   "options": [
+    {
+     "text": "倒立的实像"
+    },
+    {
+     "text": "倒立的虚像"
+    },
+    {
+     "text": "正立的虚像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "两次平面镜成像，成正立的虚像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e058",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "汽车的后视镜和道路拐弯处的反光镜，是？"
+   },
+   "options": [
+    {
+     "text": "凸面镜"
+    },
+    {
+     "text": "凹面镜"
+    },
+    {
+     "text": "平面镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "凸面镜能扩大视野。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e059",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "太阳灶利用了什么镜把太阳光会聚到一点？"
+   },
+   "options": [
+    {
+     "text": "凸面镜"
+    },
+    {
+     "text": "凹面镜"
+    },
+    {
+     "text": "平面镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "凹面镜对光有会聚作用。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e060",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "汽车前灯里反射装置是凹面镜，作用是？"
+   },
+   "options": [
+    {
+     "text": "把光分散"
+    },
+    {
+     "text": "使光变成虹"
+    },
+    {
+     "text": "把灯泡发出的光反射成平行光束射向远处"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "凹面镜可使焦点处光源发出的光变成平行光。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e061",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "光从一种介质斜射入另一种介质时，传播方向发生改变的现象叫？"
+   },
+   "options": [
+    {
+     "text": "光的折射"
+    },
+    {
+     "text": "光的反射"
+    },
+    {
+     "text": "光的直线传播"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "这叫光的折射。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e062",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列现象由光的折射形成的是？"
+   },
+   "options": [
+    {
+     "text": "阳光下的影子"
+    },
+    {
+     "text": "插入水中的筷子看起来向上弯折"
+    },
+    {
+     "text": "湖面倒影"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "筷子在水中看起来弯折是折射。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e063",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "光从空气斜射入水中时，一部分光会返回空气，另一部分光会？"
+   },
+   "options": [
+    {
+     "text": "沿原方向进入水中"
+    },
+    {
+     "text": "消失"
+    },
+    {
+     "text": "进入水中且传播方向改变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "折射光线进入水中，方向改变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e064",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "折射角是指？"
+   },
+   "options": [
+    {
+     "text": "折射光线与法线的夹角"
+    },
+    {
+     "text": "折射光线与界面的夹角"
+    },
+    {
+     "text": "入射光线与界面的夹角"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "折射角是折射光线与法线的夹角。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e065",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "光线斜射入水，入射光线与水面夹角 30°，则入射角是？"
+   },
+   "options": [
+    {
+     "text": "30°"
+    },
+    {
+     "text": "60°"
+    },
+    {
+     "text": "120°"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "入射角=90°-30°=60°。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e066",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "折射现象中的法线是？"
+   },
+   "options": [
+    {
+     "text": "与界面平行的直线"
+    },
+    {
+     "text": "折射光线本身"
+    },
+    {
+     "text": "过入射点与界面垂直的直线"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "法线垂直于界面。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e067",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "光从空气斜射入水中，折射角？"
+   },
+   "options": [
+    {
+     "text": "小于入射角"
+    },
+    {
+     "text": "大于入射角"
+    },
+    {
+     "text": "等于入射角"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "从空气斜射入水或玻璃，折射角小于入射角。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e068",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "光从空气斜射入水中，当入射角逐渐增大时，折射角？"
+   },
+   "options": [
+    {
+     "text": "减小"
+    },
+    {
+     "text": "增大"
+    },
+    {
+     "text": "不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "入射角增大，折射角也增大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e069",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "光从空气斜射入玻璃时，折射光线？"
+   },
+   "options": [
+    {
+     "text": "远离法线偏折"
+    },
+    {
+     "text": "不偏折"
+    },
+    {
+     "text": "向法线偏折"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "空气斜射入玻璃，向法线偏折。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e070",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "光从空气垂直射入水中，传播方向？"
+   },
+   "options": [
+    {
+     "text": "不变"
+    },
+    {
+     "text": "向法线偏折"
+    },
+    {
+     "text": "远离法线偏折"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "垂直入射时，传播方向不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e071",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一束光垂直射向水面，入射角和折射角分别是？"
+   },
+   "options": [
+    {
+     "text": "90°、90°"
+    },
+    {
+     "text": "0°、0°"
+    },
+    {
+     "text": "0°、90°"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "垂直入射，入射光线与法线重合，入射角、折射角都是 0°。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e072",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "光射入另一种介质时，方向一定改变"
+    },
+    {
+     "text": "光射入水中一定发生折射且偏折"
+    },
+    {
+     "text": "光垂直射入另一种介质时，传播方向不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "垂直入射时不偏折。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e073",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "光从空气斜射入水中的折射光路，在折射现象中光路是？"
+   },
+   "options": [
+    {
+     "text": "可逆的"
+    },
+    {
+     "text": "不可逆的"
+    },
+    {
+     "text": "只在水中可逆"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "折射现象中光路也是可逆的。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e074",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "如果让光线逆着折射光线的方向从水中射向空气，它会沿着？"
+   },
+   "options": [
+    {
+     "text": "垂直于水面射出"
+    },
+    {
+     "text": "原来入射光线的反方向射出"
+    },
+    {
+     "text": "不射出"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光路可逆。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e075",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "池中的鱼看到岸上的人，与人看到池中的鱼，它们的光路关系是？"
+   },
+   "options": [
+    {
+     "text": "光路不同"
+    },
+    {
+     "text": "没有关系"
+    },
+    {
+     "text": "光路可逆"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光路可逆，互相能看到。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e076",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k035"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "池水看起来比实际的浅，是因为？"
+   },
+   "options": [
+    {
+     "text": "池底的光从水斜射入空气时发生折射"
+    },
+    {
+     "text": "光的直线传播"
+    },
+    {
+     "text": "光的反射"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水底反射的光从水斜射入空气，折射角大于入射角，人逆着光看到变浅的虚像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e077",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k035"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用鱼叉叉水中的鱼，应瞄准？"
+   },
+   "options": [
+    {
+     "text": "看到的鱼的上方"
+    },
+    {
+     "text": "看到的鱼的下方"
+    },
+    {
+     "text": "正对看到的鱼"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "我们看到的是变浅的虚像，鱼实际在更深处，要往下瞄。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e078",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k035"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "站在岸边看水中的石头，看到的位置比实际位置？"
+   },
+   "options": [
+    {
+     "text": "深（低）"
+    },
+    {
+     "text": "一样"
+    },
+    {
+     "text": "浅（高）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "折射使石头看起来变浅。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e079",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k036"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "海市蜃楼是由于光在什么情况下发生折射形成的？"
+   },
+   "options": [
+    {
+     "text": "不均匀的大气中"
+    },
+    {
+     "text": "真空中"
+    },
+    {
+     "text": "玻璃中"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光在密度不均匀的大气中传播，会发生折射，形成海市蜃楼。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e080",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k036"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列现象中，与海市蜃楼形成原理相同的是？"
+   },
+   "options": [
+    {
+     "text": "日食"
+    },
+    {
+     "text": "水中的筷子看上去弯折"
+    },
+    {
+     "text": "皮影戏"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "都属于光的折射。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e081",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k036"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "海市蜃楼看到的景象是？"
+   },
+   "options": [
+    {
+     "text": "实像"
+    },
+    {
+     "text": "影子"
+    },
+    {
+     "text": "虚像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "它是折射形成的虚像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e082",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k037"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "太阳光通过三棱镜后，被分解成多种色光的现象叫？"
+   },
+   "options": [
+    {
+     "text": "光的色散"
+    },
+    {
+     "text": "光的反射"
+    },
+    {
+     "text": "光的折射成像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "白光分解成不同色光叫色散。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e083",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k037"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "三棱镜把太阳光分解成七色光带，偏折程度最小的色光是？"
+   },
+   "options": [
+    {
+     "text": "紫"
+    },
+    {
+     "text": "红"
+    },
+    {
+     "text": "绿"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "光谱顺序红、橙、黄、绿、蓝、靛、紫，红光偏折最小，在一端。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e084",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k037"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "白光经过三棱镜在光屏上形成的彩色光带，按偏折程度从小到大的顺序是？"
+   },
+   "options": [
+    {
+     "text": "紫蓝绿黄橙红靛"
+    },
+    {
+     "text": "红绿蓝黄橙紫靛"
+    },
+    {
+     "text": "红橙黄绿蓝靛紫"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "七色光依次为红、橙、黄、绿、蓝、靛、紫。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e085",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k038"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "太阳光（白光）是？"
+   },
+   "options": [
+    {
+     "text": "由各种色光混合而成的"
+    },
+    {
+     "text": "单色光"
+    },
+    {
+     "text": "只有红光"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "白光是由各种色光混合而成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e086",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k038"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "雨后天空出现彩虹，是因为空气中的小水珠使太阳光发生了？"
+   },
+   "options": [
+    {
+     "text": "全反射成光"
+    },
+    {
+     "text": "色散"
+    },
+    {
+     "text": "直线传播"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "小水珠像三棱镜，使太阳光色散。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e087",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k038"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "彩虹的形成说明？"
+   },
+   "options": [
+    {
+     "text": "光只有红光"
+    },
+    {
+     "text": "光不会折射"
+    },
+    {
+     "text": "白光由多种色光组成"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "太阳光被分解为多色光，说明白光是复色光。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e088",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k039"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "色光的三原色是？"
+   },
+   "options": [
+    {
+     "text": "红、绿、蓝"
+    },
+    {
+     "text": "红、黄、蓝"
+    },
+    {
+     "text": "红、黄、绿"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "色光三原色：红、绿、蓝。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e089",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k039"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "电视机屏幕上五彩缤纷的画面，是用哪几种色光混合而成的？"
+   },
+   "options": [
+    {
+     "text": "黄、红、绿"
+    },
+    {
+     "text": "红、绿、蓝"
+    },
+    {
+     "text": "黑、白、红"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "三原色光按不同比例混合可得各种色光。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e090",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k039"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "红光和绿光等量混合，得到的是？"
+   },
+   "options": [
+    {
+     "text": "白光"
+    },
+    {
+     "text": "青光"
+    },
+    {
+     "text": "黄光"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "红光+绿光=黄光（红+绿+蓝=白光）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e091",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k040"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "遥控器发出的、人眼看不到的光是？"
+   },
+   "options": [
+    {
+     "text": "红外线"
+    },
+    {
+     "text": "紫外线"
+    },
+    {
+     "text": "X 光"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "遥控器利用红外线。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e092",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k040"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列设备中，利用红外线的是？"
+   },
+   "options": [
+    {
+     "text": "验钞机"
+    },
+    {
+     "text": "夜视仪"
+    },
+    {
+     "text": "消毒灯"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "夜视仪利用红外线，验钞机、消毒灯用紫外线。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e093",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k040"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "红外线最显著的特点是具有？"
+   },
+   "options": [
+    {
+     "text": "消毒作用"
+    },
+    {
+     "text": "使荧光物质发光"
+    },
+    {
+     "text": "热效应"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "红外线热效应显著。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e094",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k041"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "验钞机利用荧光物质在什么光照射下发光来鉴别钞票真伪？"
+   },
+   "options": [
+    {
+     "text": "紫外线"
+    },
+    {
+     "text": "红外线"
+    },
+    {
+     "text": "红光"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "紫外线能使荧光物质发光，用于防伪。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e095",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k041"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "紫外线的作用是？"
+   },
+   "options": [
+    {
+     "text": "夜视"
+    },
+    {
+     "text": "杀菌消毒"
+    },
+    {
+     "text": "遥控"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "紫外线能杀菌消毒。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch04.e096",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k041"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "适量的紫外线对人体有益，但过量的紫外线会？"
+   },
+   "options": [
+    {
+     "text": "使人变聪明"
+    },
+    {
+     "text": "使人长高"
+    },
+    {
+     "text": "损伤皮肤和眼睛"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "过量紫外线对人体有害。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

@@ -1,0 +1,5422 @@
+{
+ "_meta": {
+  "format": "question-model v1（章测试专用题）",
+  "subject": "physics",
+  "unit": "第 3 章 物态变化",
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+ },
+ "items": [
+  {
+   "id": "physics.g8.v1.ch03.e001",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "温度是用来表示物体什么的物理量？"
+   },
+   "options": [
+    {
+     "text": "冷热程度"
+    },
+    {
+     "text": "质量大小"
+    },
+    {
+     "text": "运动快慢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "温度表示物体的冷热程度。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e002",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "把一只手放进热水，另一只手放进冰水，再同时放进温水，两手感觉不同。这说明？"
+   },
+   "options": [
+    {
+     "text": "温水的温度在变"
+    },
+    {
+     "text": "凭感觉判断温度不可靠"
+    },
+    {
+     "text": "手的温度不影响感觉"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "感觉受先前状态影响，要准确测温必须用温度计。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e003",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "要准确知道一杯水的冷热程度，应该？"
+   },
+   "options": [
+    {
+     "text": "用手摸一摸"
+    },
+    {
+     "text": "用眼睛看颜色"
+    },
+    {
+     "text": "用温度计测量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "感觉不可靠，要用温度计测量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e004",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "常用液体温度计是根据什么性质制成的？"
+   },
+   "options": [
+    {
+     "text": "液体的热胀冷缩"
+    },
+    {
+     "text": "液体的颜色变化"
+    },
+    {
+     "text": "液体的导电性"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "液体受热膨胀、遇冷收缩，液柱高度随温度变化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e005",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "液体温度计的玻璃管做得很细，主要是为了？"
+   },
+   "options": [
+    {
+     "text": "使温度计更美观"
+    },
+    {
+     "text": "液体体积稍有变化，液柱高度变化就很明显"
+    },
+    {
+     "text": "使液体不会膨胀"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "管越细，同样体积变化时液柱升降越明显，读数更灵敏。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e006",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "把温度计放入热水中，示数先略降后迅速上升，它上升是因为温度计内的液体？"
+   },
+   "options": [
+    {
+     "text": "受热收缩"
+    },
+    {
+     "text": "受热变成固体"
+    },
+    {
+     "text": "受热膨胀"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "温度升高，液体体积膨胀，液柱上升。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e007",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "摄氏温度规定，冰水混合物的温度是？"
+   },
+   "options": [
+    {
+     "text": "0 ℃"
+    },
+    {
+     "text": "100 ℃"
+    },
+    {
+     "text": "37 ℃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "摄氏温度把冰水混合物（标准大气压下）定为 0 ℃，沸水定为 100 ℃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e008",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“零下 5 摄氏度”应写成？"
+   },
+   "options": [
+    {
+     "text": "5 ℃"
+    },
+    {
+     "text": "-5 ℃"
+    },
+    {
+     "text": "-5 K"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "零下温度写成负数，-5 ℃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e009",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "摄氏温度把 0 ℃ 到 100 ℃ 之间分成多少等份，每一份就是 1 ℃？"
+   },
+   "options": [
+    {
+     "text": "10"
+    },
+    {
+     "text": "60"
+    },
+    {
+     "text": "100"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "把 0～100 ℃ 之间分成 100 等份。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e010",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "使用温度计前，应先观察它的？"
+   },
+   "options": [
+    {
+     "text": "测量范围和分度值"
+    },
+    {
+     "text": "长度和颜色"
+    },
+    {
+     "text": "价格"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "要先看量程（测量范围）和分度值。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e011",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "要测量沸水的温度，应选用量程为哪一种的温度计？"
+   },
+   "options": [
+    {
+     "text": "-30～50 ℃"
+    },
+    {
+     "text": "-20～110 ℃"
+    },
+    {
+     "text": "35～42 ℃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沸水约 100 ℃，量程要覆盖 100 ℃，选 -20～110 ℃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e012",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一支温度计 10 ℃ 与 20 ℃ 刻线间有 10 个小格，它的分度值是？"
+   },
+   "options": [
+    {
+     "text": "10 ℃"
+    },
+    {
+     "text": "0.1 ℃"
+    },
+    {
+     "text": "1 ℃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "10 ℃÷10 格=1 ℃/格。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e013",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "用温度计测液体温度时，玻璃泡应该？"
+   },
+   "options": [
+    {
+     "text": "全部浸入液体，不碰容器底和壁"
+    },
+    {
+     "text": "悬在液体上方"
+    },
+    {
+     "text": "贴在容器壁上"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "玻璃泡要全部浸入被测液体且不能碰容器底或壁。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e014",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "读取温度计示数时，视线应？"
+   },
+   "options": [
+    {
+     "text": "从上往下斜看"
+    },
+    {
+     "text": "与液柱的液面相平"
+    },
+    {
+     "text": "从下往上斜看"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "读数时视线要与液面相平。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e015",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用温度计测热水温度，正确的做法是？"
+   },
+   "options": [
+    {
+     "text": "一放入就立即读数"
+    },
+    {
+     "text": "拿出水面后再读数"
+    },
+    {
+     "text": "玻璃泡浸入后，待示数稳定再读数"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "要稍等，示数稳定后再读，且读数时不要把玻璃泡拿出被测液体（实验室温度计）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e016",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "体温计的测量范围是？"
+   },
+   "options": [
+    {
+     "text": "35～42 ℃"
+    },
+    {
+     "text": "0～100 ℃"
+    },
+    {
+     "text": "-20～110 ℃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "体温计的测量范围为 35～42 ℃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e017",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "体温计可以离开人体读数，是因为它的构造中有？"
+   },
+   "options": [
+    {
+     "text": "很粗的玻璃管"
+    },
+    {
+     "text": "一段很细的狭道"
+    },
+    {
+     "text": "一个小风扇"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "玻璃泡上方有很细的缩口（狭道），水银不能自己退回。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e018",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "使用体温计前，一般要先？"
+   },
+   "options": [
+    {
+     "text": "放在沸水中消毒"
+    },
+    {
+     "text": "放进冰箱"
+    },
+    {
+     "text": "用力甩几下"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "体温计使用前要甩，使水银柱回到玻璃泡里。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e019",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "测量体温时，不需要接触人体的测温工具是？"
+   },
+   "options": [
+    {
+     "text": "测温枪（红外测温）"
+    },
+    {
+     "text": "玻璃体温计"
+    },
+    {
+     "text": "水银温度计"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "测温枪通过接收红外线测温，不需接触。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e020",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列哪种温度计常用于测量很高的温度，如炼钢炉内的温度？"
+   },
+   "options": [
+    {
+     "text": "体温计"
+    },
+    {
+     "text": "热电偶"
+    },
+    {
+     "text": "酒精温度计"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "热电偶可用于测量高温。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e021",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "电子体温计与玻璃体温计相比，一个明显特点是？"
+   },
+   "options": [
+    {
+     "text": "里面装有水银"
+    },
+    {
+     "text": "必须用力甩"
+    },
+    {
+     "text": "可以直接数字显示体温"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "电子体温计用传感器测温，直接数字显示。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e022",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "要测冰箱冷冻室的温度，应选用哪一支温度计？"
+   },
+   "options": [
+    {
+     "text": "量程 -30～50 ℃ 的"
+    },
+    {
+     "text": "量程 35～42 ℃ 的"
+    },
+    {
+     "text": "量程 0～100 ℃ 的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "冷冻室温度约 -18 ℃，量程要含这个温度，选 -30～50 ℃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e023",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "测量冰箱冷藏室温度，一般约为？"
+   },
+   "options": [
+    {
+     "text": "-18 ℃ 左右"
+    },
+    {
+     "text": "4 ℃ 左右"
+    },
+    {
+     "text": "40 ℃ 左右"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "冷藏室约 4 ℃，冷冻室约 -18 ℃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e024",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "冰箱里对温度要求较低、需冷冻保存的食物（如冻肉）应放在？"
+   },
+   "options": [
+    {
+     "text": "冷藏室"
+    },
+    {
+     "text": "冰箱门外"
+    },
+    {
+     "text": "冷冻室"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "需长期冷冻保存的食物放冷冻室。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e025",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "物质通常存在的三种状态是？"
+   },
+   "options": [
+    {
+     "text": "固态、液态、气态"
+    },
+    {
+     "text": "冷态、热态、温态"
+    },
+    {
+     "text": "实态、虚态、空态"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "物质常见三态：固态、液态、气态。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e026",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列属于物态变化的是？"
+   },
+   "options": [
+    {
+     "text": "铁锅生锈"
+    },
+    {
+     "text": "冰块变成水"
+    },
+    {
+     "text": "木头燃烧"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "冰熔化成水，物质的状态改变，是物态变化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e027",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列物质中，通常情况下为气态的是？"
+   },
+   "options": [
+    {
+     "text": "水银"
+    },
+    {
+     "text": "铁"
+    },
+    {
+     "text": "氧气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧气常温下是气体；水银是液体，铁是固体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e028",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "物质由固态变成液态的过程叫？"
+   },
+   "options": [
+    {
+     "text": "熔化"
+    },
+    {
+     "text": "凝固"
+    },
+    {
+     "text": "汽化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "固→液叫熔化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e029",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "物质由液态变为固态的过程叫？"
+   },
+   "options": [
+    {
+     "text": "熔化"
+    },
+    {
+     "text": "凝固"
+    },
+    {
+     "text": "液化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "液→固叫凝固。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e030",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列现象中，属于凝固的是？"
+   },
+   "options": [
+    {
+     "text": "冰雪在春天消融"
+    },
+    {
+     "text": "铁块被烧成铁水"
+    },
+    {
+     "text": "水在冬天结成冰"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水变冰是液态变固态，是凝固。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e031",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "探究海波熔化实验中，常采用“水浴法”加热，目的是？"
+   },
+   "options": [
+    {
+     "text": "使海波受热均匀，温度变化较慢"
+    },
+    {
+     "text": "使海波更快燃烧"
+    },
+    {
+     "text": "减少温度计示数"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水浴使受热均匀、升温缓慢，便于观察和记录。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e032",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "记录海波熔化过程的温度与时间，可以用来画出？"
+   },
+   "options": [
+    {
+     "text": "速度—路程图像"
+    },
+    {
+     "text": "温度—时间图像"
+    },
+    {
+     "text": "质量—体积图像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "表格法加图像法，描点画出温度—时间图像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e033",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "海波在熔化过程中，一边加热一边测温，观察到的现象是？"
+   },
+   "options": [
+    {
+     "text": "温度一直匀速上升"
+    },
+    {
+     "text": "温度一直下降"
+    },
+    {
+     "text": "温度保持不变，直到全部熔化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "晶体熔化时吸热但温度不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e034",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列物质中属于晶体的是？"
+   },
+   "options": [
+    {
+     "text": "冰"
+    },
+    {
+     "text": "石蜡"
+    },
+    {
+     "text": "玻璃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "冰、海波、金属是晶体；石蜡、玻璃、沥青是非晶体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e035",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "晶体熔化时的温度叫做？"
+   },
+   "options": [
+    {
+     "text": "沸点"
+    },
+    {
+     "text": "熔点"
+    },
+    {
+     "text": "着火点"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "晶体熔化时有固定的温度，叫熔点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e036",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "晶体与非晶体在熔化时的主要区别是？"
+   },
+   "options": [
+    {
+     "text": "晶体熔化放热，非晶体吸热"
+    },
+    {
+     "text": "晶体不能熔化"
+    },
+    {
+     "text": "晶体有固定的熔点，非晶体没有"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "晶体熔化时温度不变（有熔点），非晶体边熔化边升温（无熔点）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e037",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "同一种晶体，它的凝固点与熔点的关系是？"
+   },
+   "options": [
+    {
+     "text": "相等"
+    },
+    {
+     "text": "凝固点更高"
+    },
+    {
+     "text": "凝固点更低"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "同种物质的凝固点等于熔点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e038",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "水的凝固点是 0 ℃，则冰的熔点是？"
+   },
+   "options": [
+    {
+     "text": "-4 ℃"
+    },
+    {
+     "text": "0 ℃"
+    },
+    {
+     "text": "100 ℃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "同种物质熔点等于凝固点，冰（标准大气压下）熔点 0 ℃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e039",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "晶体凝固过程中，温度的变化特点是？"
+   },
+   "options": [
+    {
+     "text": "持续上升"
+    },
+    {
+     "text": "持续下降"
+    },
+    {
+     "text": "保持不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "晶体凝固时放热，温度保持在凝固点不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e040",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "在标准大气压下，水银的熔点（凝固点）是 -39 ℃，在气温为 -45 ℃ 的地区，不能用水银温度计测气温，因为？"
+   },
+   "options": [
+    {
+     "text": "水银在这个温度已凝固"
+    },
+    {
+     "text": "水银会沸腾"
+    },
+    {
+     "text": "水银会变轻"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "气温低于水银凝固点，水银凝固，无法测温。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e041",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "测量北极地区约 -50 ℃ 的气温，应选用下列哪种温度计？（酒精凝固点约 -117 ℃，水银凝固点约 -39 ℃）"
+   },
+   "options": [
+    {
+     "text": "水银温度计"
+    },
+    {
+     "text": "酒精温度计"
+    },
+    {
+     "text": "都可以"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "需要测温物质在 -50 ℃ 仍是液态，酒精凝固点低于该温度。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e042",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "据熔点表，钨的熔点高达约 3410 ℃，所以灯泡灯丝常用钨，是因为？"
+   },
+   "options": [
+    {
+     "text": "钨很便宜"
+    },
+    {
+     "text": "钨是液态"
+    },
+    {
+     "text": "钨熔点高，高温下不易熔化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "灯丝工作温度很高，要选熔点高的材料。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e043",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "冰在熔化过程中，需要？"
+   },
+   "options": [
+    {
+     "text": "吸收热量"
+    },
+    {
+     "text": "放出热量"
+    },
+    {
+     "text": "既不吸热也不放热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "熔化吸热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e044",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "水凝固成冰的过程中，水要？"
+   },
+   "options": [
+    {
+     "text": "吸收热量，温度升高"
+    },
+    {
+     "text": "放出热量，温度保持 0 ℃"
+    },
+    {
+     "text": "吸收热量，温度保持 0 ℃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "凝固放热，晶体凝固时温度不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e045",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "晶体在熔化过程中（在熔点），继续加热，它的温度？"
+   },
+   "options": [
+    {
+     "text": "持续升高"
+    },
+    {
+     "text": "持续降低"
+    },
+    {
+     "text": "保持不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "熔化过程吸热但温度保持熔点不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e046",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "冬天在菜窖里放几桶水，目的是防止蔬菜冻坏，这是利用水凝固时？"
+   },
+   "options": [
+    {
+     "text": "放出热量"
+    },
+    {
+     "text": "吸收热量"
+    },
+    {
+     "text": "体积减小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水凝固放热，使窖内温度不致太低。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e047",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用冰块冷却饮料，饮料变凉，是因为冰块熔化时？"
+   },
+   "options": [
+    {
+     "text": "放出热量"
+    },
+    {
+     "text": "吸收热量"
+    },
+    {
+     "text": "温度升高"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "冰熔化吸热，使饮料降温。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e048",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列做法中，利用“凝固放热”的是？"
+   },
+   "options": [
+    {
+     "text": "夏天往饮料里放冰块"
+    },
+    {
+     "text": "用干冰保鲜食品"
+    },
+    {
+     "text": "北方冬天往菜窖里放水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水结冰放热，保护蔬菜；其他两项利用吸热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e049",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "物质由液态变为气态的过程叫？"
+   },
+   "options": [
+    {
+     "text": "汽化"
+    },
+    {
+     "text": "液化"
+    },
+    {
+     "text": "升华"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "液→气叫汽化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e050",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "物质由气态变为液态的过程叫？"
+   },
+   "options": [
+    {
+     "text": "汽化"
+    },
+    {
+     "text": "液化"
+    },
+    {
+     "text": "凝华"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "气→液叫液化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e051",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "湿衣服晾干，是水发生了？"
+   },
+   "options": [
+    {
+     "text": "液化"
+    },
+    {
+     "text": "凝固"
+    },
+    {
+     "text": "汽化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水变成水蒸气散到空气中，是汽化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e052",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "沸腾是在液体内部和表面同时发生的什么汽化现象？"
+   },
+   "options": [
+    {
+     "text": "剧烈的"
+    },
+    {
+     "text": "缓慢的"
+    },
+    {
+     "text": "无规则的凝固"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沸腾是内部和表面同时进行的剧烈汽化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e053",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "水沸腾时，水中气泡的特点是？"
+   },
+   "options": [
+    {
+     "text": "上升过程中不断变小，最后消失"
+    },
+    {
+     "text": "上升过程中不断变大，到水面破裂"
+    },
+    {
+     "text": "一直不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沸腾时水中汽化产生大量水蒸气进入气泡，气泡上升变大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e054",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "水沸腾前，水中气泡的特点是？"
+   },
+   "options": [
+    {
+     "text": "上升过程中逐渐变大"
+    },
+    {
+     "text": "没有气泡"
+    },
+    {
+     "text": "上升过程中逐渐变小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沸腾前，水温上低下高，气泡上升时遇冷变小甚至消失。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e055",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "观察水沸腾实验的温度，水沸腾前温度变化是？"
+   },
+   "options": [
+    {
+     "text": "不断升高"
+    },
+    {
+     "text": "保持不变"
+    },
+    {
+     "text": "不断降低"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沸腾前持续吸热，温度升高。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e056",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "水沸腾后继续加热，温度计的示数？"
+   },
+   "options": [
+    {
+     "text": "继续升高"
+    },
+    {
+     "text": "保持不变"
+    },
+    {
+     "text": "降低"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沸腾时吸热但温度保持沸点不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e057",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "画水沸腾的温度—时间图像，沸腾阶段的图线是？"
+   },
+   "options": [
+    {
+     "text": "一条向上的斜线"
+    },
+    {
+     "text": "一条向下的斜线"
+    },
+    {
+     "text": "一条水平线"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沸腾时温度不变，图线水平。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e058",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "在标准大气压下，水的沸点是？"
+   },
+   "options": [
+    {
+     "text": "100 ℃"
+    },
+    {
+     "text": "0 ℃"
+    },
+    {
+     "text": "37 ℃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "标准大气压下水的沸点是 100 ℃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e059",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "液体沸腾时的温度叫做？"
+   },
+   "options": [
+    {
+     "text": "熔点"
+    },
+    {
+     "text": "沸点"
+    },
+    {
+     "text": "凝固点"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沸点是液体沸腾时的温度。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e060",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "标准大气压下，对已沸腾的水继续加热，水的沸点？"
+   },
+   "options": [
+    {
+     "text": "继续升高"
+    },
+    {
+     "text": "逐渐降低"
+    },
+    {
+     "text": "仍是 100 ℃，保持不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沸点是由液体种类（和气压）决定的，继续加热水温不变，沸点不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e061",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "据沸点表，酒精的沸点约 78 ℃，水的沸点 100 ℃，说明不同液体的沸点？"
+   },
+   "options": [
+    {
+     "text": "一般不同"
+    },
+    {
+     "text": "一定相同"
+    },
+    {
+     "text": "都是 100 ℃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "不同液体沸点一般不同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e062",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "在标准大气压下，把酒精（沸点 78 ℃）和水（100 ℃）放在同一火焰上加热，先沸腾的是？"
+   },
+   "options": [
+    {
+     "text": "水"
+    },
+    {
+     "text": "酒精"
+    },
+    {
+     "text": "同时沸腾"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "酒精沸点低，先达到沸点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e063",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "要用温度计测量沸水温度，下列哪个液体不适合做测温液体？（酒精沸点 78 ℃，水银沸点 357 ℃）"
+   },
+   "options": [
+    {
+     "text": "水银"
+    },
+    {
+     "text": "都合适"
+    },
+    {
+     "text": "酒精"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "测 100 ℃ 时酒精已沸腾，不能用酒精温度计。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e064",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "水沸腾需要满足的两个条件是？"
+   },
+   "options": [
+    {
+     "text": "达到沸点，并继续吸热"
+    },
+    {
+     "text": "温度升高，停止加热"
+    },
+    {
+     "text": "降低温度，继续吸热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沸腾必须达到沸点且持续吸热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e065",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "煮饺子时，水沸腾后再用大火加热，水温会？"
+   },
+   "options": [
+    {
+     "text": "继续升高很多"
+    },
+    {
+     "text": "保持不变"
+    },
+    {
+     "text": "下降"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沸腾后温度不变，火大只是蒸发更快。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e066",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "撤去酒精灯，刚沸腾的水会停止沸腾，因为？"
+   },
+   "options": [
+    {
+     "text": "水温降为 0 ℃"
+    },
+    {
+     "text": "水变成了冰"
+    },
+    {
+     "text": "水不能继续吸热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "没有热源就不能持续吸热，沸腾就停止。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e067",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用纸锅盛水烧开，纸不会燃烧，是因为？"
+   },
+   "options": [
+    {
+     "text": "水沸腾时温度保持 100 ℃，低于纸的着火点"
+    },
+    {
+     "text": "纸不能燃烧"
+    },
+    {
+     "text": "水能灭火"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水沸腾后温度不再升高，低于纸的着火点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e068",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "要燃烧，物质的温度必须达到？"
+   },
+   "options": [
+    {
+     "text": "熔点"
+    },
+    {
+     "text": "着火点"
+    },
+    {
+     "text": "沸点"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "温度达到着火点才会燃烧。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e069",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "纸锅烧水，纸锅里没有水了继续加热，纸锅会？"
+   },
+   "options": [
+    {
+     "text": "仍不燃烧"
+    },
+    {
+     "text": "熔化成水"
+    },
+    {
+     "text": "很快燃烧"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "没水后纸温升至着火点就会燃烧。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e070",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "蒸发发生的温度范围是？"
+   },
+   "options": [
+    {
+     "text": "任何温度"
+    },
+    {
+     "text": "只在 100 ℃ 时"
+    },
+    {
+     "text": "只在温度高于 50 ℃ 时"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "蒸发在任何温度下都能发生。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e071",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列措施中，能加快蒸发的是？"
+   },
+   "options": [
+    {
+     "text": "把湿衣服揉成一团"
+    },
+    {
+     "text": "把湿衣服摊开晾在通风处"
+    },
+    {
+     "text": "把湿衣服放在阴冷无风处"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "增大表面积、提高温度、加快空气流动，都能加快蒸发。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e072",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "给盛酒精的瓶子盖上盖，是为了？"
+   },
+   "options": [
+    {
+     "text": "加快酒精蒸发"
+    },
+    {
+     "text": "使酒精沸腾"
+    },
+    {
+     "text": "减慢酒精的蒸发"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "减小空气流动，减慢蒸发。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e073",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "在手背上擦酒精，感觉凉凉的，原因是酒精蒸发时？"
+   },
+   "options": [
+    {
+     "text": "吸收热量"
+    },
+    {
+     "text": "放出热量"
+    },
+    {
+     "text": "温度升高"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "蒸发吸热，有致冷作用。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e074",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "夏天人出汗后，吹风觉得凉快，这是因为？"
+   },
+   "options": [
+    {
+     "text": "汗液凝固放热"
+    },
+    {
+     "text": "汗液蒸发加快，吸收热量"
+    },
+    {
+     "text": "风本身温度很低"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "汗液蒸发吸热，吹风加快蒸发，更凉。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e075",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "狗在炎热天气伸舌头喘气，主要是为了？"
+   },
+   "options": [
+    {
+     "text": "让舌头晒太阳"
+    },
+    {
+     "text": "加快凝固"
+    },
+    {
+     "text": "通过唾液蒸发吸热降温"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "舌头上液体蒸发吸热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e076",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k035"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "汽化的两种方式是？"
+   },
+   "options": [
+    {
+     "text": "蒸发和沸腾"
+    },
+    {
+     "text": "熔化和凝固"
+    },
+    {
+     "text": "液化和凝华"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "汽化有蒸发和沸腾两种形式。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e077",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k035"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列关于蒸发和沸腾的说法，正确的是？"
+   },
+   "options": [
+    {
+     "text": "蒸发和沸腾都只在液体表面进行"
+    },
+    {
+     "text": "蒸发只在液体表面进行，沸腾在内部和表面同时进行"
+    },
+    {
+     "text": "蒸发需要在沸点时才发生"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "蒸发发生在表面，沸腾发生在内部和表面。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e078",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k035"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "蒸发和沸腾的共同点是？"
+   },
+   "options": [
+    {
+     "text": "都放热"
+    },
+    {
+     "text": "都发生在 100 ℃"
+    },
+    {
+     "text": "都吸热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "二者都是汽化，都要吸热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e079",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k036"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "烧水时，壶嘴上方出现的“白气”，是？"
+   },
+   "options": [
+    {
+     "text": "水蒸气遇冷液化成的小水珠"
+    },
+    {
+     "text": "水蒸气本身"
+    },
+    {
+     "text": "烟"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "白气是小水珠，由水蒸气遇冷液化而成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e080",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k036"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "冬天从室外进入温暖的室内，眼镜片会变模糊，是因为室内水蒸气？"
+   },
+   "options": [
+    {
+     "text": "遇冷凝固成冰"
+    },
+    {
+     "text": "遇冷液化成小水珠"
+    },
+    {
+     "text": "吸热汽化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "温度较高的水蒸气遇冷的镜片液化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e081",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k036"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "清晨草叶上的露珠是由什么形成的？"
+   },
+   "options": [
+    {
+     "text": "地下渗出的水"
+    },
+    {
+     "text": "空气中的水蒸气凝华"
+    },
+    {
+     "text": "空气中的水蒸气液化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "夜间气温降低，水蒸气液化成露珠。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e082",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k037"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "使气体液化的方法有？"
+   },
+   "options": [
+    {
+     "text": "降低温度、压缩体积"
+    },
+    {
+     "text": "升高温度、膨胀体积"
+    },
+    {
+     "text": "加热、减压"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "降低温度和压缩体积都能使气体液化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e083",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k037"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "液化石油气是用什么方法使它液化后储存在钢瓶里的？"
+   },
+   "options": [
+    {
+     "text": "升高温度"
+    },
+    {
+     "text": "压缩体积"
+    },
+    {
+     "text": "增大体积"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "在常温下压缩体积使石油气液化，便于运输储存。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e084",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k037"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "为使气体液化，在一定温度下可以采用的方法是？"
+   },
+   "options": [
+    {
+     "text": "增大体积"
+    },
+    {
+     "text": "提高温度"
+    },
+    {
+     "text": "压缩体积"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "在一定温度下，压缩体积可使气体液化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e085",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k038"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "液化过程中要？"
+   },
+   "options": [
+    {
+     "text": "放出热量"
+    },
+    {
+     "text": "吸收热量"
+    },
+    {
+     "text": "不吸热也不放热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "液化放热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e086",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k038"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "被 100 ℃ 水蒸气烫伤比被 100 ℃ 开水烫伤更严重，是因为水蒸气？"
+   },
+   "options": [
+    {
+     "text": "温度更高"
+    },
+    {
+     "text": "液化时放出大量热"
+    },
+    {
+     "text": "质量一定更大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水蒸气液化放热，再加上热水本身的热，更严重。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e087",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k038"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "夏天，刚从冰箱取出的冷饮瓶表面出现小水珠，是空气中水蒸气液化形成的，同时它要？"
+   },
+   "options": [
+    {
+     "text": "吸收热量"
+    },
+    {
+     "text": "温度升高到 100 ℃"
+    },
+    {
+     "text": "放出热量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水蒸气液化要放热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e088",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k039"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "电冰箱制冷时，致冷剂在冷冻室内吸热变成气态，这个过程叫？"
+   },
+   "options": [
+    {
+     "text": "汽化"
+    },
+    {
+     "text": "液化"
+    },
+    {
+     "text": "凝华"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "致冷剂在冷冻室蒸发（汽化）吸热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e089",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k039"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "电冰箱背面的散热管发热，是因为致冷剂在这里？"
+   },
+   "options": [
+    {
+     "text": "汽化吸热"
+    },
+    {
+     "text": "液化放热"
+    },
+    {
+     "text": "升华吸热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "气态致冷剂经压缩后在散热管液化放热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e090",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k039"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "青藏铁路路基两侧插有“热棒”，是为了防止冻土在夏季融化。热棒内的液体在下端吸热后，在上端放热，其物态变化过程依次是？"
+   },
+   "options": [
+    {
+     "text": "液化、汽化"
+    },
+    {
+     "text": "熔化、凝固"
+    },
+    {
+     "text": "汽化、液化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "下端受热液态汽化吸热，上端遇冷气态液化放热，往复循环。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e091",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k040"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "物质由固态直接变成气态的过程叫？"
+   },
+   "options": [
+    {
+     "text": "升华"
+    },
+    {
+     "text": "汽化"
+    },
+    {
+     "text": "熔化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "固→气叫升华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e092",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k040"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "物质由气态直接变成固态的过程叫？"
+   },
+   "options": [
+    {
+     "text": "凝固"
+    },
+    {
+     "text": "凝华"
+    },
+    {
+     "text": "液化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "气→固叫凝华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e093",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k040"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "加热碘锤，里面出现紫色蒸气，且没有明显液体出现，这是碘的？"
+   },
+   "options": [
+    {
+     "text": "熔化"
+    },
+    {
+     "text": "汽化"
+    },
+    {
+     "text": "升华"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "固态碘直接变成碘蒸气，是升华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e094",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k041"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "放在衣柜里的樟脑片过一段时间变小，是因为樟脑片发生了？"
+   },
+   "options": [
+    {
+     "text": "升华"
+    },
+    {
+     "text": "熔化"
+    },
+    {
+     "text": "凝固"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "樟脑片由固态直接变为气态，是升华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e095",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k041"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "冬天室外冰冻的衣服也能晾干，是因为冰发生了？"
+   },
+   "options": [
+    {
+     "text": "熔化"
+    },
+    {
+     "text": "升华"
+    },
+    {
+     "text": "凝华"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "冰直接变成水蒸气，是升华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e096",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k041"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列现象属于升华的是？"
+   },
+   "options": [
+    {
+     "text": "夏天，冰淇淋化成液体"
+    },
+    {
+     "text": "秋天，早晨出现露珠"
+    },
+    {
+     "text": "寒冷的冬天，冰冻的衣服变干"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "冰冻衣服变干是冰直接变为水蒸气，是升华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e097",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k042"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "冬天窗玻璃内侧出现冰花，是水蒸气发生了？"
+   },
+   "options": [
+    {
+     "text": "凝华"
+    },
+    {
+     "text": "凝固"
+    },
+    {
+     "text": "液化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水蒸气直接变成冰晶，是凝华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e098",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k042"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列现象中，属于凝华的是？"
+   },
+   "options": [
+    {
+     "text": "夏天湿衣服变干"
+    },
+    {
+     "text": "深秋草地上出现白霜"
+    },
+    {
+     "text": "冬天冰雪消融"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "霜是水蒸气遇冷直接变成的小冰晶，是凝华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e099",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k042"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "雾凇是树枝上的？"
+   },
+   "options": [
+    {
+     "text": "小水珠，由水蒸气液化而成"
+    },
+    {
+     "text": "雪，由水凝固而成"
+    },
+    {
+     "text": "小冰晶，由水蒸气凝华而成"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "雾凇是水蒸气凝华形成的冰晶。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e100",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k043"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "升华过程要？"
+   },
+   "options": [
+    {
+     "text": "吸收热量"
+    },
+    {
+     "text": "放出热量"
+    },
+    {
+     "text": "温度升高"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "升华吸热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e101",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k043"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "干冰（固态二氧化碳）可以使周围降温，是因为干冰升华时？"
+   },
+   "options": [
+    {
+     "text": "放出热量"
+    },
+    {
+     "text": "吸收热量"
+    },
+    {
+     "text": "凝固"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "升华吸热，使周围温度降低。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e102",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k043"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "凝华过程要？"
+   },
+   "options": [
+    {
+     "text": "吸收热量"
+    },
+    {
+     "text": "不吸热也不放热"
+    },
+    {
+     "text": "放出热量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "凝华放热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e103",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k044"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“固态→气态”直接发生的物态变化名称是？"
+   },
+   "options": [
+    {
+     "text": "升华"
+    },
+    {
+     "text": "熔化"
+    },
+    {
+     "text": "汽化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "固、液、气三态联系图中，固→气是升华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e104",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k044"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列物态变化中，都需要放热的一组是？"
+   },
+   "options": [
+    {
+     "text": "熔化、汽化、升华"
+    },
+    {
+     "text": "凝固、液化、凝华"
+    },
+    {
+     "text": "熔化、液化、凝华"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "放热的是凝固、液化、凝华；吸热的是熔化、汽化、升华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e105",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k044"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "下列物态变化中，都需要吸热的一组是？"
+   },
+   "options": [
+    {
+     "text": "凝固、液化、凝华"
+    },
+    {
+     "text": "汽化、液化、升华"
+    },
+    {
+     "text": "熔化、汽化、升华"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "吸热三种：熔化、汽化、升华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e106",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k045"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "地面上的水吸热变成水蒸气升到高空，这是？"
+   },
+   "options": [
+    {
+     "text": "汽化（蒸发）"
+    },
+    {
+     "text": "液化"
+    },
+    {
+     "text": "凝华"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水变水蒸气是汽化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e107",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k045"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "高空水蒸气遇冷变成小水滴形成云，发生的物态变化是？"
+   },
+   "options": [
+    {
+     "text": "汽化"
+    },
+    {
+     "text": "液化"
+    },
+    {
+     "text": "凝固"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "气态水蒸气变小水滴是液化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e108",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k045"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "冰雹、雪的形成过程中，有关的物态变化是？"
+   },
+   "options": [
+    {
+     "text": "汽化、液化"
+    },
+    {
+     "text": "熔化、升华"
+    },
+    {
+     "text": "凝固、凝华"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "冰雹由水滴凝固而成，雪由水蒸气凝华而成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e109",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k046"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "水资源很宝贵，下列做法中，不利于节水的是？"
+   },
+   "options": [
+    {
+     "text": "洗澡时一直开着水龙头"
+    },
+    {
+     "text": "用淘米水浇花"
+    },
+    {
+     "text": "洗手后及时关水龙头"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "一直开着水龙头会浪费水。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e110",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k046"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "地球上水很多，但可直接利用的淡水资源有限，这说明我们应该？"
+   },
+   "options": [
+    {
+     "text": "随意用水"
+    },
+    {
+     "text": "节约用水"
+    },
+    {
+     "text": "只用海水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "淡水资源有限，要节约用水。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e111",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k046"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列做法中，有利于节约用水的是？"
+   },
+   "options": [
+    {
+     "text": "用水后不关水龙头"
+    },
+    {
+     "text": "用自来水冲洗地面"
+    },
+    {
+     "text": "一水多用，如淘米水冲厕所"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "一水多用能节水。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e112",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k047"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "厨房里“冰箱冷冻室里的冰块变成水”这种物态变化是？"
+   },
+   "options": [
+    {
+     "text": "熔化"
+    },
+    {
+     "text": "凝固"
+    },
+    {
+     "text": "升华"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "冰变水是固态变液态，熔化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e113",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k047"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "厨房中煮开水时锅盖内侧出现水珠，这是发生了？"
+   },
+   "options": [
+    {
+     "text": "汽化"
+    },
+    {
+     "text": "液化"
+    },
+    {
+     "text": "凝固"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水蒸气遇冷的锅盖液化成水珠。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e114",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k047"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "冬天冰箱冷冻室壁上出现白色的“霜”，其形成的物态变化是？"
+   },
+   "options": [
+    {
+     "text": "凝固"
+    },
+    {
+     "text": "液化"
+    },
+    {
+     "text": "凝华"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水蒸气直接变成冰晶，是凝华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e115",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k048"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用锅煮汤，水开后为了省燃气，合理的做法是？"
+   },
+   "options": [
+    {
+     "text": "改用小火继续加热"
+    },
+    {
+     "text": "继续用大火"
+    },
+    {
+     "text": "马上盖上盖并加大火"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沸腾后温度不变，改用小火即可保持沸腾，节约燃气。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e116",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k048"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“水开后保持小火”的物理依据是？"
+   },
+   "options": [
+    {
+     "text": "水沸腾时温度越来越高"
+    },
+    {
+     "text": "水沸腾时温度保持不变"
+    },
+    {
+     "text": "水沸腾时不再吸热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沸腾温度保持在沸点，火大不会提高水温。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e117",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k048"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "水沸腾后，若想快点把汤煮熟，大火比小火？"
+   },
+   "options": [
+    {
+     "text": "能使水温更高"
+    },
+    {
+     "text": "能使水的沸点降低"
+    },
+    {
+     "text": "不会使水温更高"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沸腾后水温保持沸点，火大只是消耗更多燃料。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e118",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k049"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "为什么被水蒸气烫伤比被同温度开水烫伤更严重？"
+   },
+   "options": [
+    {
+     "text": "水蒸气液化放热"
+    },
+    {
+     "text": "水蒸气密度更小"
+    },
+    {
+     "text": "水蒸气比水轻"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水蒸气遇到皮肤液化放热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e119",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k049"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "揭开刚煮好食物的锅盖时，应避开锅口上方，是因为？"
+   },
+   "options": [
+    {
+     "text": "上方温度反而更低"
+    },
+    {
+     "text": "上方水蒸气液化放热，容易烫伤"
+    },
+    {
+     "text": "锅盖会飞出"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "大量高温水蒸气遇冷液化放热会烫伤。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e120",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k049"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "蒸馒头时，揭锅盖要小心，主要是防止？"
+   },
+   "options": [
+    {
+     "text": "馒头变凉"
+    },
+    {
+     "text": "锅里水冻成冰"
+    },
+    {
+     "text": "水蒸气液化放热烫伤手"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "热水蒸气液化放热易烫伤。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e121",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k050"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "做厨房物态变化探究时，提出改进建议后应当？"
+   },
+   "options": [
+    {
+     "text": "实施并检验效果"
+    },
+    {
+     "text": "直接放弃"
+    },
+    {
+     "text": "不做记录"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "要把建议用实验检验，再展示交流。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e122",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k050"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "某同学想知道“煮粥时盖锅盖是否省能”，下列做法合理的是？"
+   },
+   "options": [
+    {
+     "text": "凭感觉说有用"
+    },
+    {
+     "text": "做对比实验，比较有无盖时烧开的时间"
+    },
+    {
+     "text": "只问别人"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "要用控制变量法做对比实验。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch03.e123",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k050"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "汇报探究成果时，较好的做法是？"
+   },
+   "options": [
+    {
+     "text": "只说结论"
+    },
+    {
+     "text": "只展示厨房的照片"
+    },
+    {
+     "text": "说明现象、物态变化及依据，并给出建议"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "展示交流应包含现象、原理和改进建议。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
