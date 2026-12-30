@@ -373,6 +373,8 @@ void main() {
           ),
         ));
         await t.pumpAndSettle();
+        // 开考页 golden（不含随机抽题，画面稳定）。
+        await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/math_exam_intro_${c.$2}.png'));
         await t.tap(find.byKey(const Key('exam-start')));
         await t.pumpAndSettle();
         expect(find.text('第 1/${c.$2} 题'), findsOneWidget);
