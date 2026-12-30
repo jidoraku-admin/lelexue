@@ -1,6 +1,7 @@
 import 'package:lelexue_physics/core/physics_assets.dart'
     show PhysicsAssetBundle;
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/audio/audio_failure.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/feedback/feedback.dart';
 import 'package:shared/identity/local_data_eraser.dart';
@@ -13,10 +14,13 @@ import 'package:shared/widgets/mascot.dart';
 import 'package:shared/daily_task/daily_task.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/growth/growth_summary.dart';
+import 'package:shared/growth/learned_overview.dart';
 
 import 'auth.dart';
 import 'feedback_audio.dart';
+import 'feedback_admin_page.dart' show FeedbackAdminEntryPage;
 import 'feedback_wiring.dart';
+import 'growth_learned.dart';
 import 'daily_task_card.dart';
 import 'edition_nav.dart';
 import 'edition_pages.dart';
@@ -85,6 +89,7 @@ class HubApp extends StatelessWidget {
     this.catalogLoader = loadEditionCatalogFromAssets,
     this.growthSource,
     this.growthStudents,
+    this.growthLearnedProviders,
     this.growthCatalog = const GrowthCatalog(),
     this.growthReviewDue,
   }) : editionMemory = editionMemory ?? InMemoryEditionMemory();
@@ -100,12 +105,16 @@ class HubApp extends StatelessWidget {
   /// 成长一页的数据源；null 时用数据平台 HTTP 源（S-51-b）。
   final MasterySummarySource? growthSource;
   final LinkedStudentsSource? growthStudents;
+
+  /// 成长页「学会了」来源；测试可替换，默认用四科本机进度。
+  final List<LearnedOverviewProvider>? growthLearnedProviders;
   final GrowthCatalog growthCatalog;
   final ReviewDueSource? growthReviewDue;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      scaffoldMessengerKey: AudioFailureReporter.messengerKey,
       title: '乐乐学',
       theme: UiTokens.theme(),
       initialRoute: '/',
@@ -126,11 +135,21 @@ class HubApp extends StatelessWidget {
             ),
           );
         }
+        if (name == '/admin/feedback') {
+          // 运营审核入口：没有任何界面链接到这里，运营直接输地址并输入令牌。
+          return MaterialPageRoute(
+            settings: settings,
+            builder: (_) => const FeedbackAdminEntryPage(baseUrl: _identityBaseUrl),
+          );
+        }
         if (name == '/growth') {
           return MaterialPageRoute(
             settings: settings,
             builder: (_) => GrowthPage(
               auth: auth,
+              // 数学、语文、物理、化学没有掌握度上报：用本机已有的进度显示「学会了几个、哪些再玩一次更牢」。
+              learnedProviders: growthLearnedProviders ??
+                  defaultLearnedProviders(auth.userId?.value),
               catalog: growthCatalog,
               reviewDue: growthReviewDue,
               students: growthStudents ??

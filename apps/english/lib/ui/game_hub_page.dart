@@ -264,7 +264,7 @@ class _GameHubPageState extends State<GameHubPage> {
       ),
       _Game(
         title: '听音摆放',
-        desc: '听指令，把物品拖到场景里的对应位置，摆错了可以重摆。',
+        desc: '听句子或单词，把物品拖到场景里的对应位置，摆错了可以重摆。',
         icon: Icons.touch_app,
         page: ListenPlacePage(assetPath: assetPath),
       ),
