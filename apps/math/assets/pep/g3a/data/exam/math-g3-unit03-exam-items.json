@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题，MA-201，决定 0096）",
   "subject": "math",
   "unit": "第 3 单元 毫米、分米和千米",
-  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；每个知识点 3 题，共 33 题"
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；每个知识点 3 题，共 39 题"
  },
  "items": [
   {
@@ -1449,6 +1449,270 @@
    },
    "explanation": {
     "text": "用石头替换大象，让船沉到同一条线，这就是等量替换。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v1.u03.e034",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "math.g3.v1.u03.k012"
+   ],
+   "itemType": "math.observe_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "小明先估计课桌长约 12 分米，再用尺量，量出来是 11 分米。这次测量说明了什么？"
+   },
+   "options": [
+    {
+     "text": "估计和实际量的结果可以有一点差别"
+    },
+    {
+     "text": "估计的一定是对的"
+    },
+    {
+     "text": "量出来的结果一定是错的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "先估再量，是为了看估得准不准；有一点差别很正常，以实际量的结果为准。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v1.u03.e035",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "math.g3.v1.u03.k012"
+   ],
+   "itemType": "math.observe_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "想知道教室门的高度，先估再量，估计时最合适的办法是什么？"
+   },
+   "options": [
+    {
+     "text": "拿自己熟悉的长度做参照，比如一庹或一步"
+    },
+    {
+     "text": "随便说一个数"
+    },
+    {
+     "text": "只量不估"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "用熟悉的长度做参照来估，估完再用尺量，比一比差多少。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v1.u03.e036",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "math.g3.v1.u03.k012"
+   ],
+   "itemType": "math.observe_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "数学书的厚度估计约 1 厘米，实际量是 8 毫米，估计的结果比实际量的结果："
+   },
+   "options": [
+    {
+     "text": "小"
+    },
+    {
+     "text": "大"
+    },
+    {
+     "text": "一样"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "1 厘米 = 10 毫米，10 毫米比 8 毫米大，所以估大了。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v1.u03.e037",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "math.g3.v1.u03.k013"
+   ],
+   "itemType": "math.observe_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "称一只母鸡的质量，选哪个单位最合适？"
+   },
+   "options": [
+    {
+     "text": "千克"
+    },
+    {
+     "text": "克"
+    },
+    {
+     "text": "吨"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "一只母鸡有几千克重，用千克最合适。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v1.u03.e038",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "math.g3.v1.u03.k013"
+   ],
+   "itemType": "math.observe_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一粒花生米的质量，选哪个单位最合适？"
+   },
+   "options": [
+    {
+     "text": "吨"
+    },
+    {
+     "text": "千克"
+    },
+    {
+     "text": "克"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "一粒花生米很轻，不到 1 克，用克最合适。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v1.u03.e039",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "math.g3.v1.u03.k013"
+   ],
+   "itemType": "math.observe_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一辆大卡车可以装 5 (   ) 的货物，括号里该填什么单位？"
+   },
+   "options": [
+    {
+     "text": "吨"
+    },
+    {
+     "text": "克"
+    },
+    {
+     "text": "千克"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "大卡车装的货很重，用吨作单位最合适。"
    },
    "source": {
     "origin": "original",
