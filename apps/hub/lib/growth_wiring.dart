@@ -86,10 +86,9 @@ final Map<SubjectCode, SubjectGrowthLoader> defaultGrowthLoaders = {
     );
   },
   SubjectCode.chemistry: () async {
-    // 首页还没进化学入口时当前册未装入，资源路径会拼成 assets///；先装缺省册。
+    // 化学资源路径带版本与册（#8749）：还没进过化学入口时当前册为空，先装入缺省册。
     if (ChemistryEdition.current.edition.isEmpty) {
-      final eds = await loadChemistryEditions(chemistryBundle);
-      eds.install(null, null);
+      (await loadChemistryEditions(chemistryBundle)).install(null, null);
     }
     final c = await loadChemistryCatalog(chemistryBundle);
     return SubjectGrowthData(
