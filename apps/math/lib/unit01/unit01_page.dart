@@ -12,8 +12,10 @@ import '../mastery/mastery_rules.dart';
 import '../mastery/mastery_tracker.dart';
 import '../layout/math_layout.dart';
 import 'concept_animation.dart';
+import 'practice_layout.dart';
 import '../unlock/island1_intro.dart';
 import 'judge.dart';
+import 'worked_steps.dart';
 import 'shishi_guide.dart';
 import '../units/unit_concepts.dart';
 import '../units/unit_manifest.dart';
@@ -38,7 +40,11 @@ class Unit01Page extends StatefulWidget {
     this.onPositionChanged,
     this.onItemResult,
     this.onSettled,
+    this.lessonNo,
   });
+
+  /// 课号（只用来找本课场景图与考点文字，不影响作答）。
+  final int? lessonNo;
 
   /// 一组题数（MA-46-b：一组约 5 分钟）；为空则一次做完全部。
   /// 每题作答即记入掌握度，中途离开不丢进度；一组做完可「再来一组」。
@@ -114,9 +120,18 @@ class _Unit01PageState extends State<Unit01Page> {
   /// 本组已答对的题号（「本次学会了」小结用）。
   final Set<String> _learned = {};
 
+  /// 本组首次作答就答错的题号（结算页「错题」列表用，只展示、不参与判分）。
+  final Set<String> _missed = {};
+
   /// 本轮（本组）首次作答的成绩；「再玩一组」「再来一组」时清零，结算页只用它（MA-184）。
   int _roundCorrect = 0;
   int _roundTotal = 0;
+
+  /// 当前题已选错的选项（答错后标 ✗，并在旁边标出正确答案 ✓）。
+  final Set<String> _wrongPicks = {};
+
+  /// 题的唯一键：数据里 [Unit01Item.id] 是知识点编号、同点多题重复，不能当题号用。
+  String _k(Unit01Item it) => it.sourceId ?? '${it.id}#${_base.indexOf(it)}';
 
   /// 当前题是否已记入掌握度。只记第一次作答，重试不重复计数，避免靠重试刷次数。
   bool _recorded = false;
@@ -247,6 +262,7 @@ class _Unit01PageState extends State<Unit01Page> {
       _guide = ShishiState.idle;
       _solved = false;
       _recorded = false;
+      _wrongPicks.clear();
       _maybeConcept();
     });
   }
@@ -255,6 +271,7 @@ class _Unit01PageState extends State<Unit01Page> {
     _roundCorrect = 0;
     _roundTotal = 0;
     _learned.clear();
+    _missed.clear();
   }
 
   void _restartGroup() {
@@ -272,6 +289,7 @@ class _Unit01PageState extends State<Unit01Page> {
       _guide = ShishiState.idle;
       _solved = false;
       _recorded = false;
+      _wrongPicks.clear();
       _maybeConcept();
     });
   }
@@ -293,6 +311,7 @@ class _Unit01PageState extends State<Unit01Page> {
       _guide = ShishiState.idle;
       _solved = false;
       _recorded = false;
+      _wrongPicks.clear();
     });
   }
 
@@ -315,13 +334,17 @@ class _Unit01PageState extends State<Unit01Page> {
       _guide = ShishiState.idle;
       _solved = false;
       _recorded = false;
+      _wrongPicks.clear();
       _concept = null;
       _unitConcept = null;
     });
   }
 
-  void _answer(Unit01Item item, String choice) =>
-      _record(item, judgeChoice(item, choice));
+  void _answer(Unit01Item item, String choice) {
+    final ok = judgeChoice(item, choice);
+    if (!ok) _wrongPicks.add(choice);
+    _record(item, ok);
+  }
 
   /// 填空题交卷（MA-94）：每个空一个输入框，全部填完才可提交。
   void _answerFill(Unit01Item item, List<String> values) =>
@@ -342,7 +365,11 @@ class _Unit01PageState extends State<Unit01Page> {
       _recorded = true;
       if (!_applyPhase) {
         _roundTotal++;
-        if (correct) _roundCorrect++;
+        if (correct) {
+          _roundCorrect++;
+        } else {
+          _missed.add(_k(item));
+        }
       }
       final tracker = _applyPhase ? _applyTracker : _tracker;
       tracker.record(item.id, correct);
@@ -351,7 +378,7 @@ class _Unit01PageState extends State<Unit01Page> {
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
     if (correct) {
-      (_applyPhase ? _applyLearned : _learned).add(item.id);
+      (_applyPhase ? _applyLearned : _learned).add(_k(item));
       final delay = widget.autoAdvanceDelay;
       if (delay != null) {
         final at = _index;
@@ -361,12 +388,16 @@ class _Unit01PageState extends State<Unit01Page> {
         });
       }
     }
+    final steps = correct ? null : workedSteps(item.prompt, item.answer);
     setState(() {
       _solved = correct;
       _guide = correct ? ShishiState.cheer : ShishiState.wrong;
       _feedback = correct
           ? (widget.spec ?? mathUnitManifest.first).correctText
-          : (item.hint ?? '别着急，换个角度再看一次。');
+          : [
+              if (steps != null) '正确做法：$steps。',
+              item.hint ?? '别着急，换个角度再看一次。',
+            ].join('\n');
     });
   }
 
@@ -403,6 +434,7 @@ class _Unit01PageState extends State<Unit01Page> {
       _guide = ShishiState.idle;
       _solved = false;
       _recorded = false;
+      _wrongPicks.clear();
       _maybeConcept();
     });
     if (_applyPhase == widget.startInApply) {
@@ -423,22 +455,42 @@ class _Unit01PageState extends State<Unit01Page> {
       if (_applyPhase) {
         // MA-106：应用挑战结算也用共通结算页（乐乐、星级随首次正确率、下一步）。
         final flow = MathStepFlow.maybeOf(context);
+        final applyReached =
+            settlementStars(
+              _applyTracker.totalCorrect,
+              _applyTracker.totalAttempts,
+            ) >=
+            1;
+        final applyReplay = (
+          label: applyReached ? '再玩一组' : '再练一组',
+          key: const Key('math-replay'),
+          onTap: _replayApply,
+        );
+        final applyNext = flow?.onNext;
+        final applyForward = applyNext != null
+            ? (
+                label: (flow?.isLast ?? false) ? '完成，回到课' : '下一步',
+                key: const Key('math-settlement-next'),
+                onTap: applyNext,
+              )
+            : (
+                label: '回到课',
+                key: const Key('math-back-lesson'),
+                onTap: () => Navigator.of(context).maybePop(),
+              );
+        final applyPrimary = applyReached ? applyForward : applyReplay;
+        final applyOther = applyReached ? applyReplay : applyForward;
         return Column(
           children: [
             Expanded(
               child: mathSettlementBody(
                 firstTryCorrect: _applyTracker.totalCorrect,
                 total: _applyTracker.totalAttempts,
-                // 在步骤流里「完成，回到课」就是回课，不再另放一个「回到课」。
                 learned: mathLearnedItems([
                   for (final it in widget.applyItems)
-                    if (_applyLearned.contains(it.id))
+                    if (_applyLearned.contains(_k(it)))
                       (title: it.prompt, hint: it.hint),
                 ]),
-                onReplay: _replayApply,
-                onBackToLesson: flow?.onNext == null
-                    ? () => Navigator.of(context).maybePop()
-                    : null,
               ),
             ),
             if (flow?.onNext != null)
@@ -450,74 +502,167 @@ class _Unit01PageState extends State<Unit01Page> {
                   textAlign: TextAlign.center,
                 ),
               ),
-            mathSettlementNextButton(flow),
             Text(
               '应用题答对 ${_applyTracker.totalCorrect} / ${_applyTracker.totalAttempts} 题',
               key: const Key('apply-summary'),
             ),
-            const SizedBox(height: 12),
+            Padding(
+              key: const Key('settlement-bottom-bar'),
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 640),
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 12,
+                    runSpacing: 8,
+                    children: [
+                      SizedBox(
+                        width: 300,
+                        child: LxButton.secondary(
+                          key: applyOther.key,
+                          label: applyOther.label,
+                          onPressed: applyOther.onTap,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 300,
+                        child: LxButton.primary(
+                          key: applyPrimary.key,
+                          label: applyPrimary.label,
+                          onPressed: applyPrimary.onTap,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ],
         );
       }
-      // MA-67：结算统一用共通 ResultScaffold（吉祥物、星级、奖励、再来一次）。
+      // MA-67：结算统一用共通 ResultScaffold（吉祥物、星级、奖励）。
+      final flow = MathStepFlow.maybeOf(context);
+      final info = practiceLessonInfo(spec.unitNo, widget.lessonNo);
+      final reached = settlementStars(_roundCorrect, _roundTotal) >= 1;
+      // 知识点＝题的 id（同点多题共用一个 id）；学会＝本组里该知识点至少有一道题最终答对。
+      final learnedIds = {
+        for (final it in _base)
+          if (_learned.contains(_k(it))) it.id,
+      };
+      final retryLabel = '还要再练：${info.name ?? spec.title}';
+      // 主按钮随成绩：没到 1★ 是「再练一组」；到了是「下一步：应用挑战」（没有应用题则「再来一组」/ 课内下一步）。
+      final hasApply = widget.applyItems.isNotEmpty;
+      final nextStep = flow?.onNext;
+      final nextStepLabel = (flow?.isLast ?? false) ? '完成，回到课' : '下一步';
+      final replay = (
+        label: reached ? '再玩一组' : '再练一组',
+        key: const Key('math-replay'),
+        onTap: _restartGroup,
+      );
+      final forward = hasApply
+          ? (
+              label: '下一步：应用挑战',
+              key: const Key('math-apply-start'),
+              onTap: _startApply,
+            )
+          : _remaining > 0
+          ? (
+              label: '再来一组（还剩 $_remaining 题，随时可停）',
+              key: const Key('math-next-group'),
+              onTap: _nextGroup,
+            )
+          : nextStep != null
+          ? (
+              label: nextStepLabel,
+              key: const Key('math-settlement-next'),
+              onTap: nextStep,
+            )
+          : (
+              label: '回到课',
+              key: const Key('math-back-lesson'),
+              onTap: () => Navigator.of(context).maybePop(),
+            );
+      final primary = reached ? forward : replay;
+      final other = reached ? replay : forward;
       return Column(
         children: [
           Expanded(
-            child: Builder(
-              builder: (context) {
-                final flow = MathStepFlow.maybeOf(context);
-                return mathSettlementBody(
-                  firstTryCorrect: _roundCorrect,
-                  total: _roundTotal,
-                  rewardText: _roundCorrect == 0
-                      ? '「${spec.title}」这一轮做完了，先看看下面的讲解，再来一组吧！'
-                      : spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！',
-                  learned: mathLearnedItems([
-                    // 0 分时也列出本组题目的讲解，不让「学到了什么」整块消失。
-                    for (final it in _base)
-                      if (_roundCorrect == 0 || _learned.contains(it.id))
-                        (title: it.prompt, hint: it.hint),
-                  ]),
-                  onReplay: _restartGroup,
-                  onBackToLesson: flow == null
-                      ? () => Navigator.of(context).maybePop()
-                      : null,
-                );
-              },
+            child: mathSettlementBody(
+              firstTryCorrect: _roundCorrect,
+              total: _roundTotal,
+              rewardText: reached
+                  ? (spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！')
+                  : retryLabel,
+              learnedTitle: '这一局的错题',
+              learned: mathLearnedItems([
+                // 只列首次答错的题和对应讲解；做对的不列。
+                for (final it in _base)
+                  if (_missed.contains(_k(it)))
+                    (title: '错题：${it.prompt}', hint: it.hint),
+              ]),
             ),
           ),
-          // 「下一步」固定在底部，和「再来一组」一样首屏可见，不埋在长列表末尾。
-          mathSettlementNextButton(MathStepFlow.maybeOf(context)),
-          Text(
-            '本轮答对 $_roundCorrect / $_roundTotal 题',
-            key: const Key('summary'),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            _learned.isEmpty
-                ? '这一轮还没有一次答对的题，看看上面的讲解'
-                : '本次学会了 ${_learned.length} 个知识点',
-            key: const Key('learned-summary'),
-          ),
-          if (_remaining > 0) ...[
-            const SizedBox(height: 8),
-            LxButton.primary(
-              key: const Key('math-next-group'),
-              onPressed: _nextGroup,
-              label: '再来一组（还剩 $_remaining 题，随时可停）',
-              expand: false,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 12,
+              children: [
+                Text(
+                  '本轮答对 $_roundCorrect / $_roundTotal 题',
+                  key: const Key('summary'),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: LxColors.textSecondary,
+                  ),
+                ),
+                Text(
+                  reached
+                      ? '本次学会了 ${learnedIds.length} 个知识点'
+                      : '有 ${_missed.length} 道题要再练',
+                  key: const Key('learned-summary'),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: LxColors.textSecondary,
+                  ),
+                ),
+              ],
             ),
-          ],
-          if (widget.applyItems.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            LxButton.secondary(
-              key: const Key('math-apply-start'),
-              onPressed: _startApply,
-              label: '应用挑战（2★，${widget.applyItems.length} 题）',
-              expand: false,
+          ),
+          // 两个按钮固定在底栏：主按钮实心，另一个白底。
+          Padding(
+            key: const Key('settlement-bottom-bar'),
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 640),
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 12,
+                  runSpacing: 8,
+                  children: [
+                    SizedBox(
+                      width: 300,
+                      child: LxButton.secondary(
+                        key: other.key,
+                        label: other.label,
+                        onPressed: other.onTap,
+                      ),
+                    ),
+                    SizedBox(
+                      width: 300,
+                      child: LxButton.primary(
+                        key: primary.key,
+                        label: primary.label,
+                        onPressed: primary.onTap,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ],
-          const SizedBox(height: 12),
+          ),
         ],
       );
     }
@@ -526,6 +671,7 @@ class _Unit01PageState extends State<Unit01Page> {
       return UnitConceptAnimation(
         key: ValueKey('unit-concept-$_index-${unitConcept.key}'),
         concept: unitConcept,
+        lessonNo: widget.lessonNo,
         service: widget.service,
         onDone: () => setState(_maybeConcept),
       );
@@ -535,78 +681,160 @@ class _Unit01PageState extends State<Unit01Page> {
       return ConceptAnimation(
         key: ValueKey('concept-$_index-${concept.name}'),
         kind: concept,
+        unitNo: widget.spec?.unitNo,
+        lessonNo: widget.lessonNo,
         service: widget.service,
         onDone: () => setState(_maybeConcept),
       );
     }
-    final item = _items[_index];
-    return MathContentWidth(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: ShishiGuide(service: _service, state: _guide),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              widget.guideOpening ??
-                  (widget.spec ?? mathUnitManifest.first).guideOpening,
-              key: const Key('guide-opening'),
-              style: const TextStyle(fontSize: 16),
-            ),
-            const SizedBox(height: 12),
-            if (item.imageAsset != null) ...[
-              Image.asset(
-                item.imageAsset!,
-                key: const Key('prompt-image'),
-                height: 160,
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    return _buildPractice(context, _items[_index]);
+  }
+
+  /// 答题页新版版面（只换样式）：题干与选项在一张卡里；答错的讲解与「回到学习」固定在卡下方同屏可见；
+  /// 宽屏右栏放「本课进度」「本题考的知识点」。
+  Widget _buildPractice(BuildContext context, Unit01Item item) {
+    final wide = practiceIsWide(context);
+    final spec = widget.spec ?? mathUnitManifest.first;
+    final info = practiceLessonInfo(spec.unitNo, widget.lessonNo);
+    final streakText = _streak >= 2
+        ? Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              '连击 $_streak',
+              key: const Key('streak'),
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: LxColors.textSecondary,
               ),
-              const SizedBox(height: 8),
-            ],
-            Text(
-              item.prompt,
-              key: const Key('prompt'),
-              style: const TextStyle(fontSize: 20),
             ),
-            const SizedBox(height: 16),
-            if (item.isFill)
-              _FillInput(
-                key: ValueKey('fill-$_index-${item.id}'),
-                blanks: item.blanks!.length,
-                locked: _solved,
-                onSubmit: (values) => _answerFill(item, values),
-              )
-            else
-              MathOptionGrid(
-                children: [
-                  for (final option in displayOptions(item))
-                    ChoiceTile(
-                      key: Key('option-$option'),
-                      subject: 'math',
-                      label: option,
-                      onTap: _solved ? null : () => _answer(item, option),
-                    ),
-                ],
-              ),
-            const SizedBox(height: 16),
-            // 随时可停（A3）：作答已逐题记入掌握度，先到这里直接看小结，不丢进度。
+          )
+        : null;
+    final wrongNow = !_solved && _wrongPicks.isNotEmpty;
+    PracticeOptionState optState(Unit01Item item, String option) {
+      if (_wrongPicks.contains(option)) return PracticeOptionState.wrong;
+      if (wrongNow && option == item.answer) return PracticeOptionState.correct;
+      if (_solved && option == item.answer) return PracticeOptionState.correct;
+      return PracticeOptionState.normal;
+    }
+
+    // 手机答完出反馈时：反馈钉在下面占大半屏，题卡收紧（选项压到 48 高），「你选的」和「正确的」同屏可见。
+    final tight = !wide && _feedback != null;
+    Widget cardOf(double minHeight) => LxCard(
+      padding: EdgeInsets.all(wide ? 24 : 14),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // 「先到这里」放右上角小字（A3）：作答已逐题记入掌握度，直接看小结，不丢进度。
+          if (!tight)
             Align(
               alignment: Alignment.centerRight,
-              child: LxButton.secondary(
+              child: TextButton(
                 key: const Key('practice-pause'),
-                label: '先到这里',
-                expand: false,
                 onPressed: _pause,
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(48, 36),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  foregroundColor: LxColors.textSecondary,
+                  textStyle: const TextStyle(fontSize: 13),
+                ),
+                child: const Text('先到这里'),
               ),
             ),
-            if (_streak >= 2) ...[
-              Text('连击 $_streak', key: const Key('streak')),
-              const SizedBox(height: 8),
-            ],
-            if (_feedback != null) ...[
+          PracticeSceneStrip(
+            unitNo: spec.unitNo,
+            lessonNo: widget.lessonNo,
+            height: wide ? (_feedback == null ? 96 : 64) : (tight ? 36 : 56),
+            guide: ShishiGuide(service: _service, state: _guide),
+            // 作答前只放鼓励，不说方法（方法一说等于先把答案说了）；答错后才出现方法提示。
+            opening: Text(
+              wrongNow
+                  ? (widget.guideOpening ?? spec.guideOpening)
+                  : '视视：慢慢看题，选一个你觉得对的答案。',
+              key: const Key('guide-opening'),
+              maxLines: tight ? 1 : 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: tight ? 13 : 15,
+                fontWeight: FontWeight.w600,
+                color: LxColors.text,
+              ),
+            ),
+          ),
+          // 题干与选项在卡里垂直居中，下半不留空。
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: (minHeight - 150).clamp(0.0, 4000.0),
+            ),
+            child: Align(
+              alignment: Alignment.center,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(height: wide ? 16 : (tight ? 6 : 12)),
+                  if (item.imageAsset != null) ...[
+                    Center(
+                      child: Image.asset(
+                        item.imageAsset!,
+                        key: const Key('prompt-image'),
+                        height: wide ? 140 : 110,
+                        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                  Text(
+                    item.prompt,
+                    key: const Key('prompt'),
+                    textAlign: wide ? TextAlign.center : TextAlign.start,
+                    style: TextStyle(
+                      fontSize: wide ? 38 : (tight ? 20 : 22),
+                      fontWeight: FontWeight.w800,
+                      height: 1.35,
+                      color: LxColors.text,
+                    ),
+                  ),
+                  SizedBox(height: wide ? 28 : (tight ? 8 : 16)),
+                  if (item.isFill)
+                    _FillInput(
+                      key: ValueKey('fill-$_index-${item.id}'),
+                      blanks: item.blanks!.length,
+                      locked: _solved,
+                      onSubmit: (values) => _answerFill(item, values),
+                    )
+                  else
+                    MathOptionGrid(
+                      children: [
+                        for (final option in displayOptions(item))
+                          PracticeOption(
+                            key: Key('option-$option'),
+                            label: option,
+                            big: wide,
+                            compact: tight,
+                            state: optState(item, option),
+                            onTap: _solved ? null : () => _answer(item, option),
+                          ),
+                      ],
+                    ),
+                  SizedBox(height: wide ? 16 : (tight ? 0 : 8)),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    final canLearnBack =
+        widget.learnLesson != null && widget.onBackToLearn != null;
+    // 答完后固定在题卡下方的反馈区：讲解、「我知道了/下一题」、「回到学习」同屏可见。
+    final Widget? feedback = _feedback == null
+        ? null
+        : Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
               // 答错直接翻出讲解卡（不出失败画面，0043）；答对仍是一句话。v2 反馈面板（MA-50-b）。
               if (_solved)
                 FeedbackSheet.correct(
@@ -619,38 +847,172 @@ class _Unit01PageState extends State<Unit01Page> {
                   message: _feedback!,
                   onContinue: _next,
                 ),
-              const SizedBox(height: 8),
-              if (!_solved &&
-                  _wrongRun >= 2 &&
-                  widget.learnLesson != null &&
-                  widget.onBackToLearn != null) ...[
-                const Text('连着两题没答对，先看一遍学习再来，不着急。', key: Key('wrong-run-hint')),
-                const SizedBox(height: 8),
+              if (!_solved && _wrongRun >= 2 && canLearnBack) ...[
+                const SizedBox(height: 6),
+                const Text(
+                  '连着两题没答对，先看一遍学习再来，不着急。',
+                  key: Key('wrong-run-hint'),
+                  style: TextStyle(fontSize: 14, color: LxColors.textSecondary),
+                ),
               ],
-              if (!_solved &&
-                  widget.learnLesson != null &&
-                  widget.onBackToLearn != null) ...[
+              if (!_solved && canLearnBack) ...[
+                const SizedBox(height: 8),
                 LxButton.secondary(
                   key: const Key('learn-back'),
                   onPressed: () =>
                       widget.onBackToLearn!(_backScreen(widget.learnLesson!)),
                   label: '回到学习',
                 ),
-                const SizedBox(height: 8),
               ],
               // MA-185 ⑥：答错时讲解卡自带「我知道了」继续键，不再并排放第二个前进键。
-              if (_solved)
+              if (_solved) ...[
+                const SizedBox(height: 8),
                 LxButton.primary(
                   key: const Key('math-next-item'),
                   onPressed: _next,
                   label: '下一题',
                 ),
+              ],
             ],
-          ],
+          );
+    // 题号固定「第 i / 本组题数」；补的「再练」题另算，不改总数、不让环倒退。
+    final total = _base.length;
+    final inRetry = _index >= _base.length;
+    final retryNo = inRetry ? _index - _base.length + 1 : 0;
+    final done = _index.clamp(0, total);
+    final main = Column(
+      children: [
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, c) => SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (tight && streakText != null) streakText,
+                  if (!wide && !tight) ...[
+                    _NarrowInfo(
+                      done: done,
+                      total: total,
+                      retryNo: retryNo,
+                      unitTitle: spec.title,
+                      lessonName: info.name,
+                      streak: streakText,
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                  cardOf(
+                    wide && feedback == null
+                        ? (c.maxHeight - 48).clamp(0.0, 4000.0)
+                        : 0,
+                  ),
+                  // 宽屏：反馈卡紧跟题卡、同宽同圆角，一起滚，题卡底边不被截断。
+                  if (wide && feedback != null) ...[
+                    const SizedBox(height: 12),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+                      child: feedback,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
         ),
-      ),
+        if (!wide && feedback != null) ...[const SizedBox(height: 8), feedback],
+      ],
+    );
+    if (!wide) return main;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(flex: 7, child: main),
+        const SizedBox(width: 20),
+        Expanded(
+          flex: 4,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                PracticeSideCard(
+                  title: '本课进度',
+                  child: PracticeProgressBody(
+                    done: done,
+                    total: total,
+                    streak: streakText,
+                    retryNo: retryNo,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                PracticeSideCard(
+                  title: '本题考的知识点',
+                  child: PracticeKnowledgeBody(
+                    unitTitle: spec.title,
+                    lessonName: info.name,
+                    goal: info.goal,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
+}
+
+/// 窄屏顶部一行：进度条 + 本题考点（小字）。
+class _NarrowInfo extends StatelessWidget {
+  const _NarrowInfo({
+    required this.done,
+    required this.total,
+    required this.retryNo,
+    required this.unitTitle,
+    required this.lessonName,
+    required this.streak,
+  });
+  final int done;
+  final int total;
+  final int retryNo;
+  final String unitTitle;
+  final String? lessonName;
+  final Widget? streak;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Row(
+        children: [
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: total <= 0 ? 0 : done / total,
+                minHeight: 8,
+                backgroundColor: LxColors.tileEdge,
+                color: LxColors.subjectColor('math'),
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Text(
+            retryNo > 0
+                ? '再练 $retryNo 题'
+                : '第 ${(done + 1).clamp(1, total)} / $total 题',
+            style: const TextStyle(fontSize: 13, color: LxColors.textSecondary),
+          ),
+          if (streak != null) ...[const SizedBox(width: 8), streak!],
+        ],
+      ),
+      const SizedBox(height: 4),
+      Text(
+        '考点：${lessonName ?? unitTitle}',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontSize: 13, color: LxColors.textSecondary),
+      ),
+    ],
+  );
 }
 
 /// 数字输入/填空作答区（MA-94）：按空数给输入框，全部有内容才能提交；答对后锁定。

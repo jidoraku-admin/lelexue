@@ -81,9 +81,7 @@ bool judgeChoice(Unit01Item item, String choice) {
 /// 同一道题每次顺序相同，便于复现；不同题答案位置分散。
 List<String> displayOptions(Unit01Item item) {
   final answerIndex = item.options.indexOf(item.answer);
-  if (item.options.length < 2 ||
-      item.options.length > 6 ||
-      answerIndex < 0) {
+  if (item.options.length < 2 || item.options.length > 6 || answerIndex < 0) {
     return item.options.toList();
   }
   // MA-93：改用共通 shuffleChoiceOptions（Web 与 VM 序列一致）。
@@ -95,7 +93,11 @@ List<String> displayOptions(Unit01Item item) {
   // MA-136：纯随机在 500 题量级上位置占比会偏出 18%～32%。
   // 按题号尾数分块，每块 n 题内答案位置各出现一次（块内顺序由共通洗牌决定），
   // 答案与目标位置上的选项对调，其余顺序保持洗牌结果。
-  final target = _balancedAnswerSlot(item.sourceId, item.seq, item.options.length);
+  final target = _balancedAnswerSlot(
+    item.sourceId,
+    item.seq,
+    item.options.length,
+  );
   final shown = shuffled.options.toList();
   if (target != null) {
     final at = shuffled.answerIndex;

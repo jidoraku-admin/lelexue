@@ -12,6 +12,7 @@ import 'package:lelexue_math/units/lesson_manifest.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:lelexue_math/unit01/practice_layout.dart' show PracticeOption;
 import 'package:shared/widgets/widgets.dart' show ChoiceTile;
 
 import 'lesson_nav.dart';
@@ -82,7 +83,7 @@ void main() {
       await tester.tap(
         find
             .byWidgetPredicate(
-              (w) => w is ChoiceTile && w.key.toString().contains('option-'),
+              (w) => (w is ChoiceTile || w is PracticeOption) && w.key.toString().contains('option-'),
             )
             .first,
       );
@@ -111,7 +112,7 @@ void main() {
       await tester.tap(
         find
             .byWidgetPredicate(
-              (w) => w is ChoiceTile && w.key.toString().contains('option-'),
+              (w) => (w is ChoiceTile || w is PracticeOption) && w.key.toString().contains('option-'),
             )
             .first,
       );

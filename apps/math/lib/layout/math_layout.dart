@@ -353,6 +353,7 @@ class MathOptionGrid extends StatelessWidget {
         final two = c.maxWidth >= mathTwoColumnBreakpoint;
         final w = two ? (c.maxWidth - 12) / 2 : c.maxWidth;
         return Wrap(
+          alignment: WrapAlignment.center,
           spacing: 12,
           runSpacing: 8,
           children: [for (final ch in children) SizedBox(width: w, child: ch)],

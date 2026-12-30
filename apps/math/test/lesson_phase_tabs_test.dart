@@ -81,6 +81,8 @@ void main() {
     await tester.pumpAndSettle();
     await _openLesson1(tester);
     await _tap(tester, 'lesson-step-challenge');
+    await tester.ensureVisible(find.text('去闯关').first);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('去闯关').first);
     await tester.pumpAndSettle();
     final start = find.byWidgetPredicate(

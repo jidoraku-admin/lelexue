@@ -39,7 +39,11 @@ class Unit01Loader extends StatefulWidget {
     this.onPositionChanged,
     this.onItemResult,
     this.onSettled,
+    this.lessonNo,
   });
+
+  /// 课号（场景图与考点文字用）。
+  final int? lessonNo;
 
   /// 每题首次作答回调（题号，是否答对），用于错题本（MA-46-e）。
   final void Function(String itemId, bool correct)? onItemResult;
@@ -179,6 +183,7 @@ class _Unit01LoaderState extends State<Unit01Loader> {
             onMasteryDrafts: widget.onMasteryDrafts,
             onItemResult: widget.onItemResult,
             onSettled: widget.onSettled,
+            lessonNo: widget.lessonNo,
           ),
         );
       },

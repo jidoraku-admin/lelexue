@@ -75,6 +75,7 @@ Widget mathSettlementBody({
   required int total,
   String? rewardText,
   List<SettlementLearnedItem> learned = const [],
+  String learnedTitle = '这一局学到了什么',
   VoidCallback? onReplay,
   VoidCallback? onBackToLesson,
 }) {
@@ -112,15 +113,80 @@ Widget mathSettlementBody({
       ),
     );
   }
-  return SettlementPanel(
+  return _panelArea(
     firstTryCorrect: firstTryCorrect,
     total: total,
     rewardText: rewardText,
     learned: learned,
+    learnedTitle: learnedTitle,
     onReplay: onReplay,
     onBackToLesson: onBackToLesson,
-    completed: true, // 进入结算＝做完了一组
-    pinActions: true,
+  );
+}
+
+/// 结算主区（新版版面）：宽屏（≥900）左边是乐乐、星级和得了几颗星/做对几题，右边是一张卡列「错题和对应知识点」；
+/// 窄屏仍是单列，列表在星级下面一起滚。「下一步」等按钮固定在下面，不盖住列表。
+Widget _panelArea({
+  required int firstTryCorrect,
+  required int total,
+  String? rewardText,
+  required List<SettlementLearnedItem> learned,
+  required String learnedTitle,
+  VoidCallback? onReplay,
+  VoidCallback? onBackToLesson,
+}) {
+  return Builder(
+    builder: (context) {
+      final wide = MediaQuery.sizeOf(context).width >= 900;
+      if (!wide || learned.isEmpty) {
+        return SettlementPanel(
+          firstTryCorrect: firstTryCorrect,
+          total: total,
+          rewardText: rewardText,
+          learned: learned,
+          learnedTitle: learnedTitle,
+          onReplay: onReplay,
+          onBackToLesson: onBackToLesson,
+          completed: true, // 进入结算＝做完了一组
+          pinActions: true,
+        );
+      }
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            flex: 5,
+            child: SettlementPanel(
+              firstTryCorrect: firstTryCorrect,
+              total: total,
+              rewardText: rewardText,
+              onReplay: onReplay,
+              onBackToLesson: onBackToLesson,
+              completed: true,
+              pinActions: true,
+            ),
+          ),
+          const SizedBox(width: 20),
+          Expanded(
+            flex: 6,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(0, 16, 16, 8),
+              child: LxCard(
+                key: const Key('math-settlement-learned-card'),
+                padding: EdgeInsets.zero,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(20),
+                  child: SettlementLearnedList(
+                    items: learned,
+                    title: learnedTitle,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+    },
   );
 }
 
@@ -156,15 +222,14 @@ Widget _settlement({
       child: Column(
         children: [
           Expanded(
-            child: SettlementPanel(
+            child: _panelArea(
               firstTryCorrect: firstTryCorrect ?? tracker.totalCorrect,
               total: total ?? tracker.totalAttempts,
               learned: learned,
+              learnedTitle: '这一局学到了什么',
               onReplay: onReplay,
               // 最后一步的「完成，回到课」就是回课，不再另放一个「回到课」（MA-106，C5）。
               onBackToLesson: (isLast && onNext != null) ? null : onBack,
-              completed: true, // 进入结算＝做完了一组
-              pinActions: true,
             ),
           ),
           // MA-108：休息提示放在「下一步」上方，「下一步」固定在底部，不随内容滚走、不被遮。
