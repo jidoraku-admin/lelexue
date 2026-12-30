@@ -1,0 +1,27 @@
+name: english-audio-fill-run
+on:
+  push:
+    branches: ["claude/english-audio-fill-run-*"]
+permissions:
+  contents: write
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install piper-tts
+      - run: |
+          mkdir -p voices
+          python -m piper.download_voices --download-dir voices en_US-amy-medium
+          python3 scripts/english/fill_audio.py --model voices/en_US-amy-medium.onnx
+          python3 scripts/english/fill_audio.py --list
+      - name: 推回本分支
+        run: |
+          git config user.name "claude[bot]"
+          git config user.email "noreply@anthropic.com"
+          git add apps/english/assets/audio
+          git commit -m "chore(english): 补句型模板读法的正常与慢速语音"
+          git push origin HEAD:${GITHUB_REF_NAME}
