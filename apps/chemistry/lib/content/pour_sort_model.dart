@@ -134,7 +134,11 @@ class PourLevel {
     this.checks = const [],
     this.reactions = const [],
     this.elements = const {},
+    this.twinOnly = false,
   });
+
+  /// 只作「答错回到学习后换一关」用的备用关（C-IN-284）：不进课里的入口，学生不会多出一个要玩的关。
+  final bool twinOnly;
 
   /// 空为倒水分类；balance 为点加减系数配平方程式（瓶子和物品的 bottle 都可以不写）；
   /// invariant 为先亲手做反应、看读数，再把各项拖进「一定不变／一定改变／可能改变」；
@@ -259,6 +263,7 @@ List<PourLevel> parsePourLevels(String raw) {
         checks: isCollect ? _parseChecks(r['checks'], id) : const [],
         reactions: isInv ? _parseReactions(r['reactions'], id) : const [],
         elements: isInv ? _parseElements(r['elements'], id) : const {},
+        twinOnly: r['twinOnly'] == true,
       ),
     );
   }

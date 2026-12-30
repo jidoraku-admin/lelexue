@@ -37,7 +37,12 @@ class FragmentLevel {
     required this.targets,
     required this.extraFragments,
     required this.explain,
+    this.twinOnly = false,
   });
+
+  /// 只作「答错回到学习后换一关」用的备用关（C-IN-284）：不进课里的入口，学生不会多出一个要玩的关。
+  final bool twinOnly;
+
   final String id;
   final String knowledgePointId;
   final int level;
@@ -118,6 +123,7 @@ List<FragmentLevel> parseFragmentLevels(String raw) {
         targets: targets,
         extraFragments: ex is List ? ex.cast<String>() : const [],
         explain: _str(r, 'explain'),
+        twinOnly: r['twinOnly'] == true,
       ),
     );
   }
