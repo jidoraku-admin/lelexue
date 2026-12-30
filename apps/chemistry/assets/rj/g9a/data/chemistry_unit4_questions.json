@@ -9,7 +9,7 @@
       "questions": [
         {
           "id": "u4a-q1",
-          "knowledgePointId": "chemistry.g9.v1.u04.k001",
+          "knowledgePointId": "chemistry.g9.v1.u04.k009",
           "level": 1,
           "prompt": "地球上的水很多，但人类容易利用的水为什么仍然紧张？",
           "options": [
@@ -22,7 +22,7 @@
         },
         {
           "id": "u4a-q2",
-          "knowledgePointId": "chemistry.g9.v1.u04.k001",
+          "knowledgePointId": "chemistry.g9.v1.u04.k010",
           "level": 1,
           "prompt": "下面哪种做法有利于保护水资源？",
           "options": [
@@ -48,7 +48,7 @@
         },
         {
           "id": "u4a-q4",
-          "knowledgePointId": "chemistry.g9.v1.u04.k002",
+          "knowledgePointId": "chemistry.g9.v1.u04.k014",
           "level": 1,
           "prompt": "活性炭在净水中主要起什么作用？",
           "options": [
@@ -92,7 +92,7 @@
       "questions": [
         {
           "id": "u4b-q1",
-          "knowledgePointId": "chemistry.g9.v1.u04.k004",
+          "knowledgePointId": "chemistry.g9.v1.u04.k013",
           "level": 1,
           "prompt": "能除去水中色素和异味的净水方法是？",
           "options": [
@@ -105,7 +105,7 @@
         },
         {
           "id": "u4b-q2",
-          "knowledgePointId": "chemistry.g9.v1.u04.k004",
+          "knowledgePointId": "chemistry.g9.v1.u04.k002",
           "level": 1,
           "prompt": "下列净水方法中，得到水的纯度最高的是？",
           "options": [
@@ -157,7 +157,7 @@
         },
         {
           "id": "u4b-q6",
-          "knowledgePointId": "chemistry.g9.v1.u04.k005",
+          "knowledgePointId": "chemistry.g9.v1.u04.k016",
           "level": 1,
           "prompt": "点燃氢气前必须先做什么？",
           "options": [
@@ -240,7 +240,7 @@
         },
         {
           "id": "u4c-q6",
-          "knowledgePointId": "chemistry.g9.v1.u04.k008",
+          "knowledgePointId": "chemistry.g9.v1.u04.k024",
           "level": 1,
           "prompt": "化合物中，正价总数与负价总数的代数和应等于？",
           "options": [
