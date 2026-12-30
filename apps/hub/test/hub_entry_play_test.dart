@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart' show FlutterExceptionHandler;
 import 'package:flutter/services.dart' show MissingPluginException;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/learn/learn_progress.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_hub/registry.dart';
@@ -154,6 +155,9 @@ void main() {
   }
 
   testWidgets('化学：从 hub 入口进分类篮，答对一次、答错一次，记分有变化', (t) async {
+    // 练习要先学完本课题才开放：预先写入「u01.l1 已学完」的学习进度。
+    await LearnProgress(storage: storage, userId: UserId('s-hub-play'))
+        .markLearned('u01.l1');
     await openFromHub(t, 'chemistry');
     await _tapKey(t, 'chem-lesson-u01.l1-light-practice-tap');
     await _settle(t);
@@ -285,8 +289,11 @@ void main() {
     await t.tap(find.text('学').at(1));
     await _settle(t);
     await _finishLearn(t);
-    await _tapKey(t, 'learn-done-back');
-    await _settle(t);
+    // 学完弹窗只剩「去练习」；点弹窗外面关掉，回到课程列表。
+    if (_k('learn-done-dialog').evaluate().isNotEmpty) {
+      await t.tapAt(const Offset(2, 2));
+      await _settle(t);
+    }
     await _tapKey(t, 'entry-ch01-gauge');
     await _settle(t);
     final scenes = ((jsonDecode(
