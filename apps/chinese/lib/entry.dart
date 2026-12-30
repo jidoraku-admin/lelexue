@@ -447,6 +447,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
 
   /// 各单元已通关的步骤。
   final Map<int, Set<String>> _done = {};
+
+  /// 登录后的取回完成前不上传：上传是整份替换，本机少于服务端时会盖掉另一台设备学完的步骤。
+  bool _pullDone = false;
   ChineseGrowth _growth = ChineseGrowth();
   ChineseProgressRepository? _progressRepo;
   ChineseGrowthRepository? _growthRepo;
@@ -707,9 +710,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
         done[u] = (await pr.load(u)).completedSteps;
       }
       final g = await gr.load();
-      for (final e in done.entries) {
-        if (e.value.isNotEmpty) widget.progressSync?.sync(e.key, e.value);
-      }
       if (!mounted) return;
       setState(() {
         for (final e in done.entries) {
@@ -720,13 +720,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
       // CH-67：从服务端取回进度，与本地取并集后写回并刷新单元地图；失败不影响进入。
       final sync = widget.progressSync;
       if (sync == null) return;
-      Map<int, Set<String>> remote;
+      Map<int, Set<String>>? remote;
       try {
         remote = await sync.pull(toc.unitNumbers);
       } catch (_) {
         return;
       }
-      for (final e in remote.entries) {
+      final got = remote;
+      if (got == null) return; // 取回失败：不上传
+      for (final e in got.entries) {
         final known = _done[e.key] ?? const <String>{};
         for (final step in e.value.difference(known)) {
           await pr.completeStep(e.key, step);
@@ -734,10 +736,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
       }
       if (!mounted) return;
       setState(() {
-        for (final e in remote.entries) {
+        for (final e in got.entries) {
           (_done[e.key] ??= {}).addAll(e.value);
         }
       });
+      // 取回合并之后才上传（整份替换）；取回失败（上面已返回）不上传。
+      _pullDone = true;
+      for (final e in _done.entries) {
+        if (e.value.isNotEmpty) sync.sync(e.key, e.value);
+      }
     }();
   }
 
@@ -814,7 +821,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
     if (!steps.add(key)) return;
     if (kps != null) _grantFirstStar(kps);
     _progressRepo?.completeStep(unit, key);
-    widget.progressSync?.sync(unit, steps);
+    if (_pullDone) widget.progressSync?.sync(unit, steps);
     if (!mounted) return;
     setState(() {});
     if (_unitComplete(unit) && unit < _toc!.units.last.no) {

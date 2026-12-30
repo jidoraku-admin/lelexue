@@ -152,7 +152,8 @@ void main() {
       baseUrl: base,
       client: MockClient((r) async {
         got.add(r);
-        return http.Response('{}', 200);
+        // 先取回再上传：取回接口返回空列表（服务端还没有进度）。
+        return http.Response(r.method == 'GET' ? '[]' : '{}', 200);
       }),
     );
     await tester.pumpWidget(
@@ -171,8 +172,48 @@ void main() {
     );
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     await tester.pump();
-    expect(got, isNotEmpty);
-    expect(got.first.headers['Authorization'], 'Bearer tok-e');
-    expect(jsonDecode(got.first.body)['unit'], 'chinese:tongbian:g3a:u1');
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pump();
+    final posts = got.where((r) => r.method == 'POST').toList();
+    expect(posts, isNotEmpty);
+    expect(got.first.method, 'GET'); // 先取回，后上传
+    expect(posts.first.headers['Authorization'], 'Bearer tok-e');
+    expect(jsonDecode(posts.first.body)['unit'], 'chinese:tongbian:g3a:u1');
+  });
+
+  testWidgets('取回失败：不上传，免得整份替换盖掉服务端另一台设备的进度', (tester) async {
+    final uid = UserId('u-sync-2');
+    final storage = InMemoryProgressStorage();
+    await ChineseProgressRepository(
+      storage,
+      userId: uid,
+    ).completeStep(1, 'match');
+    final got = <http.Request>[];
+    final sync = ChineseProgressSync(
+      userId: uid.value,
+      sessionToken: () => 'tok-e',
+      baseUrl: base,
+      client: MockClient((r) async {
+        got.add(r);
+        return http.Response('boom', r.method == 'GET' ? 500 : 200);
+      }),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: buildSubjectEntry(
+          tocLoader: testTocLoader,
+          userId: uid,
+          subject: SubjectCode.chinese,
+          onExit: () {},
+          loader: () => Completer<ChineseUnitData>().future,
+          storage: storage,
+          sessionToken: () => 'tok-e',
+          progressSync: sync,
+        ),
+      ),
+    );
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pump();
+    expect(got.where((r) => r.method == 'POST'), isEmpty);
   });
 }
