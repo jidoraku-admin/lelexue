@@ -58,3 +58,16 @@ class CiPendingTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PriorityTest(unittest.TestCase):
+    def test_red_fix_title(self):
+        self.assertTrue(q.is_red_fix("hub：修 main 上四条红测试"))
+        self.assertFalse(q.is_red_fix("feat: 新游戏"))
+
+    def test_blocked_count(self):
+        a = {"number": 1, "head": {"ref": "x"}, "base": {"ref": "main"}, "title": "a", "body": ""}
+        b = {"number": 2, "head": {"ref": "y"}, "base": {"ref": "x"}, "title": "b", "body": ""}
+        c = {"number": 3, "head": {"ref": "z"}, "base": {"ref": "main"}, "title": "c", "body": "依赖 #1 先合并"}
+        d = {"number": 4, "head": {"ref": "w"}, "base": {"ref": "main"}, "title": "d", "body": "无关 #10"}
+        self.assertEqual(q.blocked_count(a, [a, b, c, d]), 2)
