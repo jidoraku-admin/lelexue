@@ -11,6 +11,8 @@ import 'package:flutter_test/flutter_test.dart';
 const Set<int> _knownGaps = <int>{
   0x4E37, 0x4E5A, 0x530A, 0x5570, 0x5ECB, // 丷 乚 匊 啰 廋
   0x62C3, 0x665E, 0x6C3E, 0x7676, 0x8002, // 拃 晞 氾 癶 耂
+  // 英语 Unit5 考试题新增音标 ə ʊ（#8866），待 S-56-b 重跑 add_fallback_glyphs.py 补入后删除
+  0x259, 0x28A,
 };
 
 /// 默认彩色 emoji 呈现（Emoji_Presentation=Yes），由系统 emoji 字体渲染，不走 Symbols2 回退。
