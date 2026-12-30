@@ -108,7 +108,7 @@ void main() {
       find.byKey(const ValueKey<String>('acceptance-no-remediation')),
       findsNothing,
     );
-    expect(find.textContaining('间隔'), findsOneWidget);
+    expect(find.textContaining('后可以再考'), findsOneWidget);
     expect(
       find.byKey(const ValueKey<String>('acceptance-blocked-back')),
       findsOneWidget,

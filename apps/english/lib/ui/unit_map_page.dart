@@ -302,6 +302,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
           progress: progress,
           store: store,
           bank: bank,
+          unitAsset: widget.assetPath,
         ),
       ),
     );
