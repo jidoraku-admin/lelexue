@@ -77,7 +77,75 @@ Future<void> scrollToEntry(WidgetTester tester, Finder finder) async {
 }
 
 /// 等入口的数据读完（真实异步），再把 [finder] 滚到可见。
+///
+/// 化学入口现在是 科目页 → 单元页 → 课页 三级（共用模板）：[finder] 不在当前页时，
+/// 自动从科目页进到对应的单元页、课页去找（key 里带 `chem-lesson-uXX.yy` 的按课 id 直达，
+/// 其余的逐单元、逐课找）。找到后停在找到它的那一页。
 Future<void> findInEntry(WidgetTester tester, Finder finder) async {
+  await _waitLoaded(tester);
+  if (await _scrollFind(tester, finder, 8)) {
+    await tester.ensureVisible(finder.first);
+    await tester.pumpAndSettle();
+    return;
+  }
+  // 不在当前页：先退回科目页，再逐级往里找。
+  await _backToSubjectPage(tester);
+  if (await _scrollFind(tester, finder, 8)) {
+    await tester.ensureVisible(finder.first);
+    await tester.pumpAndSettle();
+    return;
+  }
+  final m = RegExp(r'chem-lesson-(u(\d+)\.[a-z0-9]+)').firstMatch(
+    finder.description,
+  );
+  final units = m != null
+      ? [int.parse(m.group(2)!)]
+      : [for (var u = 1; u <= 7; u++) u];
+  for (final u in units) {
+    if (find.byKey(Key('chem-unit-$u')).evaluate().isEmpty) continue;
+    await _scrollFind(tester, find.byKey(Key('chem-unit-$u')), 40);
+    await tester.tap(find.byKey(Key('chem-unit-$u')).first);
+    await tester.pumpAndSettle();
+    await _waitLoaded(tester);
+    if (await _scrollFind(tester, finder, 8)) {
+      await tester.ensureVisible(finder.first);
+      await tester.pumpAndSettle();
+      return;
+    }
+    final ids = m != null
+        ? [m.group(1)!]
+        : [
+            for (final k in find
+                .byWidgetPredicate((w) {
+                  final key = w.key;
+                  return key is ValueKey<String> &&
+                      RegExp(r'^chem-lesson-u\d+\.[a-z0-9]+$')
+                          .hasMatch(key.value);
+                })
+                .evaluate()
+                .map((e) => (e.widget.key as ValueKey<String>).value))
+              k.substring('chem-lesson-'.length),
+          ];
+    for (final id in ids) {
+      final tile = find.byKey(Key('chem-lesson-$id'));
+      if (!await _scrollFind(tester, tile, 20)) continue;
+      await tester.tap(tile.first, warnIfMissed: false);
+      await tester.pumpAndSettle();
+      if (await _scrollFind(tester, finder, 30)) {
+        await tester.ensureVisible(finder.first);
+        await tester.pumpAndSettle();
+        return;
+      }
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+  }
+  // 找不到：交给调用方的 expect 报错。
+}
+
+Future<void> _waitLoaded(WidgetTester tester) async {
   for (var i = 0; i < 60; i++) {
     if (find.byType(Scrollable).evaluate().isNotEmpty &&
         find.byType(LxSkeleton).evaluate().isEmpty) {
@@ -88,18 +156,38 @@ Future<void> findInEntry(WidgetTester tester, Finder finder) async {
     );
     await tester.pump(const Duration(milliseconds: 50));
   }
-  // C-IN-120 ③：入口多的课把后面的入口折进「更多练习」；沿途遇到就展开，再继续找。
-  final scrollable = find.byType(Scrollable).first;
-  for (var i = 0; i < 400 && finder.evaluate().isEmpty; i++) {
+}
+
+Future<void> _backToSubjectPage(WidgetTester tester) async {
+  for (var i = 0; i < 3; i++) {
+    final deeper = find
+        .byWidgetPredicate((w) {
+          final k = w.key;
+          return k is ValueKey<String> &&
+              (k.value.startsWith('chem-unit-page-') ||
+                  k.value.startsWith('chem-lesson-page-'));
+        })
+        .evaluate()
+        .isNotEmpty;
+    if (!deeper) return;
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+  }
+}
+
+/// 在当前页滚着找 [finder]（沿途展开「更多练习」）；[tries] 次内找到返回 true。
+Future<bool> _scrollFind(WidgetTester tester, Finder finder, int tries) async {
+  final scrollables = find.byType(Scrollable);
+  for (var i = 0; i < tries && finder.evaluate().isEmpty; i++) {
     final more = find.textContaining('更多练');
     if (more.evaluate().isNotEmpty) {
       await tester.tap(more.first, warnIfMissed: false);
       await tester.pumpAndSettle();
       if (finder.evaluate().isNotEmpty) break;
     }
-    await tester.drag(scrollable, const Offset(0, -200));
+    if (scrollables.evaluate().isEmpty) break;
+    await tester.drag(scrollables.last, const Offset(0, -200));
     await tester.pumpAndSettle();
   }
-  await tester.ensureVisible(finder.first);
-  await tester.pumpAndSettle();
+  return finder.evaluate().isNotEmpty;
 }

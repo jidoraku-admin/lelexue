@@ -68,7 +68,8 @@ class _LearnPageState extends State<LearnPage> {
   int? _picked;
 
   /// 第一屏的「讲明白」讲解卡：默认折成一条，点开才展开（保证题目/角色/按钮同屏）。
-  bool _explainOpen = false;
+  // 讲解默认展开（总监规则：课页讲解不折起来）。
+  bool _explainOpen = true;
 
   /// 第一次就答对的小检查数。
   int _checksRight = 0;

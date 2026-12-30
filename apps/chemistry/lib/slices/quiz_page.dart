@@ -20,7 +20,15 @@ class QuizPage extends StatefulWidget {
     this.guideCleared,
     this.onBackToLearn,
     this.twinPool = const [],
+    this.scene,
+    this.lessonName,
   });
+
+  /// 本课场景图（题卡顶部淡色横幅用）；没有传 null。
+  final Widget? scene;
+
+  /// 右栏「本题考的知识点」里的课名；没有就只写 [title]。
+  final String? lessonName;
 
   /// 先学后练（C-IN-12）：不为空时进入学习联动模式——答对自动进下一题并计连击；
   /// 答错直接给讲解与「回到学习」按钮，本组末尾再来一次。为空时保持原行为。
@@ -58,10 +66,27 @@ class _QuizPageState extends State<QuizPage> {
   int _streak = 0;
   int _wrongRun = 0;
   int _bestStreak = 0;
-  late final List<Question> _queue = [...widget.questions];
+  late List<Question> _queue = [...widget.questions];
   final Set<String> _retried = {};
   final Set<String> _missedFirst = {};
   final Set<String> _learnedPoints = {};
+
+  /// 再练一组：本组题目重新来一遍（计分照常累计，错题清单与连击重置）。
+  void _restart() {
+    setState(() {
+      _queue = [...widget.questions];
+      _index = 0;
+      _selected = null;
+      _finished = false;
+      _streak = 0;
+      _wrongRun = 0;
+      _bestStreak = 0;
+      _newMasteryCount = 0;
+      _retried.clear();
+      _missedFirst.clear();
+      _learnedPoints.clear();
+    });
+  }
 
   bool get _linked => widget.onBackToLearn != null;
   Question get _current => _queue[_index];
@@ -169,8 +194,6 @@ class _QuizPageState extends State<QuizPage> {
         ),
       );
     }
-    final q = _current;
-    final answered = _selected != null;
     return LessonScaffold(
       subject: 'chemistry',
       title: widget.title,
@@ -179,10 +202,180 @@ class _QuizPageState extends State<QuizPage> {
       step: _index + 1,
       total: _queue.length,
       onClose: () => Navigator.of(context).maybePop(),
-      body: SingleChildScrollView(child: _buildQuestion()),
-      feedback: answered && !(_linked && _selected == q.answerIndex)
-          ? _buildFeedback(q)
-          : null,
+      body: _buildPractice(context),
+    );
+  }
+
+  /// 答题页（共用 [PracticeCardLayout]）：题干与选项在一张卡里；作答前只放鼓励，不提示方法；
+  /// 答错后选错的标 ✗、正确的标 ✓，下面写过程（讲解）和「回到学习」；宽屏右栏是本课进度与知识点。
+  Widget _buildPractice(BuildContext context) {
+    final q = _current;
+    final answered = _selected != null;
+    final right = answered && _selected == q.answerIndex;
+    final wrongNow = answered && !right;
+    final wide = practiceIsWide(context);
+    final tight = !wide && answered && !(_linked && right);
+    final base = widget.questions.length;
+    final inRetry = _index >= base;
+    final done = _index.clamp(0, base);
+    final retryNo = inRetry ? _index - base + 1 : 0;
+    final streakText = _linked && _streak >= 2
+        ? Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              '连击 $_streak',
+              key: const Key('quiz-streak'),
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: LxColors.textSecondary,
+              ),
+            ),
+          )
+        : null;
+    PracticeOptionState optState(int i) {
+      if (!answered) return PracticeOptionState.normal;
+      if (i == q.answerIndex) return PracticeOptionState.correct;
+      if (i == _selected) return PracticeOptionState.wrong;
+      return PracticeOptionState.normal;
+    }
+
+    Widget options;
+    if (q.level == 2 && q.options.length >= 2) {
+      // C-IN-81 ⑦：应用档改成分类——把每个说法放进「对的」或「不对」。
+      options = _ClassifyOptions(
+        key: ValueKey('classify-${q.id}-$_index'),
+        options: q.options,
+        answerIndex: q.answerIndex,
+        selected: _selected,
+        answered: answered,
+        onSubmit: _submitClassify,
+      );
+    } else if (q.level == 3 && q.options.length >= 3) {
+      // C-IN-81 ⑦：迁移档改成排除法——逐个划掉不对的，剩下的就是答案。
+      options = _EliminateOptions(
+        key: ValueKey('eliminate-${q.id}-$_index'),
+        options: q.options,
+        answerIndex: q.answerIndex,
+        selected: _selected,
+        answered: answered,
+        onSubmit: _choose,
+      );
+    } else {
+      options = PracticeOptionGrid(
+        children: [
+          for (var i = 0; i < q.options.length; i++)
+            PracticeOption(
+              key: Key('option-$i'),
+              subject: 'chemistry',
+              label: q.options[i],
+              big: wide,
+              compact: tight,
+              state: optState(i),
+              onTap: answered ? null : () => _choose(i),
+            ),
+        ],
+      );
+    }
+
+    // 作答前不说方法（先把方法说了等于说了答案）；答错之后才出现开场台词里的方法提示。
+    final opening = wrongNow
+        ? (widget.guideOpening ?? guideOpeningLine)
+        : '慢慢看题，选一个你觉得对的答案。';
+    Widget cardOf(double minHeight) => PracticeQuestionCard(
+      wide: wide,
+      tight: tight,
+      minHeight: minHeight,
+      onPause: () => Navigator.of(context).maybePop(),
+      strip: PracticeSceneStrip(
+        subject: 'chemistry',
+        image: widget.scene,
+        height: wide ? (answered ? 56 : 96) : (tight ? 36 : 56),
+        guide: const Mascot(MascotPose.think),
+        opening: Text(
+          '向导：$opening',
+          key: const Key('guide-opening'),
+          maxLines: tight ? 1 : 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: tight ? 13 : 15,
+            fontWeight: FontWeight.w600,
+            color: LxColors.text,
+          ),
+        ),
+      ),
+      stem: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (widget.experiment) ...[
+            Text(
+              '向导提醒：$guideSafetyLine',
+              key: const Key('guide-safety'),
+              style: const TextStyle(color: LxColors.text),
+            ),
+            const SizedBox(height: 8),
+          ],
+          if (widget.safetyNotice != null) ...[
+            _SafetyBanner(text: widget.safetyNotice!),
+            const SizedBox(height: 8),
+          ],
+          Text(
+            q.prompt,
+            key: const Key('prompt'),
+            textAlign: wide ? TextAlign.center : TextAlign.start,
+            style: TextStyle(
+              fontSize: wide ? (answered ? 26 : 30) : (tight ? 19 : 21),
+              fontWeight: FontWeight.w800,
+              height: 1.4,
+              color: LxColors.text,
+            ),
+          ),
+        ],
+      ),
+      options: options,
+    );
+    final feedback = answered && !(_linked && right) ? _buildFeedback(q) : null;
+    return PracticeCardLayout(
+      card: cardOf,
+      feedback: feedback,
+      tight: tight,
+      tightTop: streakText,
+      narrowInfo: Row(
+        children: [
+          Expanded(
+            child: Text(
+              retryNo > 0
+                  ? '再练 $retryNo 题'
+                  : '第 ${done + 1} / $base 题',
+              style: const TextStyle(
+                fontSize: 13,
+                color: LxColors.textSecondary,
+              ),
+            ),
+          ),
+          ?streakText,
+        ],
+      ),
+      sideCards: [
+        PracticeSideCard(
+          title: '本课进度',
+          child: PracticeProgressBody(
+            subject: 'chemistry',
+            done: done,
+            total: base,
+            streak: streakText,
+            retryNo: retryNo,
+          ),
+        ),
+        PracticeSideCard(
+          title: '本题考的知识点',
+          child: PracticeKnowledgeBody(
+            unitTitle: widget.title,
+            lessonName: widget.lessonName,
+          ),
+        ),
+      ],
     );
   }
 
@@ -275,113 +468,32 @@ class _QuizPageState extends State<QuizPage> {
     );
   }
 
-  Widget _buildQuestion() {
-    final q = _current;
-    final answered = _selected != null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (widget.experiment) ...[
-          Text(
-            '向导提醒：$guideSafetyLine',
-            key: const Key('guide-safety'),
-            style: const TextStyle(color: LxColors.text),
-          ),
-          const SizedBox(height: 12),
-        ],
-        if (widget.safetyNotice != null) ...[
-          _SafetyBanner(text: widget.safetyNotice!),
-          const SizedBox(height: 12),
-        ],
-        if (_index == 0) ...[
-          Text(
-            '向导：${widget.guideOpening ?? guideOpeningLine}',
-            key: const Key('guide-opening'),
-          ),
-          const SizedBox(height: 12),
-        ],
-        if (_linked && _streak >= 2)
-          Text(
-            '连击 $_streak',
-            key: const Key('quiz-streak'),
-            style: const TextStyle(color: LxColors.text),
-          ),
-        LxCard(
-          large: true,
-          child: Text(
-            q.prompt,
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w800,
-              color: LxColors.text,
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        if (q.level == 2 && q.options.length >= 2)
-          // C-IN-81 ⑦：应用档改成分类——把每个说法放进「对的」或「不对」。
-          _ClassifyOptions(
-            key: ValueKey('classify-${q.id}-$_index'),
-            options: q.options,
-            answerIndex: q.answerIndex,
-            answered: answered,
-            onSubmit: _submitClassify,
-          )
-        else if (q.level == 3 && q.options.length >= 3)
-          // C-IN-81 ⑦：迁移档改成排除法——逐个划掉不对的，剩下的就是答案。
-          _EliminateOptions(
-            key: ValueKey('eliminate-${q.id}-$_index'),
-            options: q.options,
-            answerIndex: q.answerIndex,
-            answered: answered,
-            onSubmit: _choose,
-          )
-        else
-          // 手机单列、宽屏（内容区≥600）两列；选项大卡高≥64、字号≥18。
-          LayoutBuilder(
-            builder: (context, c) {
-              final twoCols = c.maxWidth >= 600;
-              final w = twoCols ? (c.maxWidth - 12) / 2 : c.maxWidth;
-              return Wrap(
-                spacing: 12,
-                runSpacing: 12,
-                children: [
-                  for (var i = 0; i < q.options.length; i++)
-                    SizedBox(
-                      width: w,
-                      child: ChoiceTile(
-                        subject: 'chemistry',
-                        label: q.options[i],
-                        state: !answered
-                            ? ChoiceState.normal
-                            : i == q.answerIndex
-                            ? ChoiceState.correct
-                            : i == _selected
-                            ? ChoiceState.selected
-                            : ChoiceState.normal,
-                        onTap: answered ? null : () => _choose(i),
-                      ),
-                    ),
-                ],
-              );
-            },
-          ),
-      ],
-    );
-  }
-
   Widget _buildSummary() {
     // 星级随首次正确率：错题回收再答对不算首次答对，总数按原题数。
     final total = widget.questions.length;
+    final missed = _missedFirst.length;
     return ChemistryResult(
-      correct: total - _missedFirst.length,
+      correct: total - missed,
       total: total,
       learnedCount: _linked ? _learnedPoints.length : _newMasteryCount,
       extraLine: _linked
           ? '本次学会了：${_learnedPoints.length} 个知识点，最高连击 $_bestStreak'
           : null,
       guideLine: widget.guideCleared ?? guideClearedLine,
-      learned: learnedFromQuestions(_queue),
+      // 只列首次答错的题和对应讲解；做对的不列。
+      learned: [
+        for (final it in learnedFromQuestions(
+          _queue.where((q) => _missedFirst.contains(q.id)),
+        ))
+          SettlementLearnedItem(
+            title: '错题：${it.title}',
+            explanation: it.explanation,
+          ),
+      ],
+      reviewLabel: widget.lessonName == null
+          ? null
+          : '还要再练：${widget.lessonName}',
+      onReplay: _restart,
     );
   }
 }
@@ -393,12 +505,14 @@ class _ClassifyOptions extends StatelessWidget {
     super.key,
     required this.options,
     required this.answerIndex,
+    required this.selected,
     required this.answered,
     required this.onSubmit,
   });
 
   final List<String> options;
   final int answerIndex;
+  final int? selected;
   final bool answered;
   final void Function(List<bool> placed) onSubmit;
 
@@ -420,16 +534,36 @@ class _ClassifyOptions extends StatelessWidget {
               key: Key('classify-card-$i'),
               color: answered && i == answerIndex
                   ? LxColors.correctBg
-                  : Colors.white,
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                  : (answered && i == selected
+                        ? const Color(0xFFFFEDED)
+                        : Colors.white),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              child: Row(
                 children: [
-                  Text(
-                    options[i],
-                    style: const TextStyle(fontSize: 18, color: LxColors.text),
+                  Expanded(
+                    child: Text(
+                      options[i],
+                      style: const TextStyle(fontSize: 18, color: LxColors.text),
+                    ),
                   ),
-                  const SizedBox(height: 8),
+                  if (answered && i == answerIndex)
+                    const Padding(
+                      padding: EdgeInsets.only(right: 8),
+                      child: Text('✓',
+                          style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w900,
+                              color: LxColors.correct)),
+                    )
+                  else if (answered && i == selected)
+                    const Padding(
+                      padding: EdgeInsets.only(right: 8),
+                      child: Text('✗',
+                          style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w900,
+                              color: Color(0xFFD64545))),
+                    ),
                   LxButton.secondary(
                     key: Key('classify-yes-$i'),
                     label: '对的',
@@ -455,12 +589,14 @@ class _EliminateOptions extends StatefulWidget {
     super.key,
     required this.options,
     required this.answerIndex,
+    required this.selected,
     required this.answered,
     required this.onSubmit,
   });
 
   final List<String> options;
   final int answerIndex;
+  final int? selected;
   final bool answered;
   final void Function(int option) onSubmit;
 
@@ -495,15 +631,36 @@ class _EliminateOptionsState extends State<_EliminateOptions> {
               child: LxCard(
                 color: widget.answered && i == widget.answerIndex
                     ? LxColors.correctBg
-                    : (_out[i] ? LxColors.explainBg : Colors.white),
+                    : (widget.answered && i == widget.selected
+                          ? const Color(0xFFFFEDED)
+                          : (_out[i] ? LxColors.explainBg : Colors.white)),
                 padding: const EdgeInsets.all(12),
-                child: Text(
-                  widget.options[i],
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: LxColors.text,
-                    decoration: _out[i] ? TextDecoration.lineThrough : null,
-                  ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        widget.options[i],
+                        style: TextStyle(
+                          fontSize: 18,
+                          color: LxColors.text,
+                          decoration:
+                              _out[i] ? TextDecoration.lineThrough : null,
+                        ),
+                      ),
+                    ),
+                    if (widget.answered && i == widget.answerIndex)
+                      const Text('✓',
+                          style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w900,
+                              color: LxColors.correct))
+                    else if (widget.answered && i == widget.selected)
+                      const Text('✗',
+                          style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w900,
+                              color: Color(0xFFD64545))),
+                  ],
                 ),
               ),
             ),

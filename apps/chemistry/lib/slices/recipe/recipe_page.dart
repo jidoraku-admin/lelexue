@@ -262,27 +262,42 @@ class _RecipePageState extends State<RecipePage> {
     );
   }
 
+  /// 闯关入口页（共用 [LessonStepsLayout]）：第一屏是本课现象画面 + 关名与一句介绍，
+  /// 下面是三档（自选，不排名）的 [LessonCard]；没有本课图时退回单元图、再退回学科渐变。
   Widget _buildTierChoice(Recipe r) {
-    return ListView(
-      children: [
-        LxCard(
-          child: Text(
-            r.intro,
-            key: const Key('recipe-intro'),
-            style: const TextStyle(color: LxColors.text),
-          ),
+    final m = RegExp(r'^u0?(\d+)\.l(\d+)$').firstMatch(r.lessonShortId);
+    final img = m == null
+        ? null
+        : SceneAssets.lesson(
+                'chemistry',
+                int.parse(m.group(1)!),
+                int.parse(m.group(2)!),
+              ) ??
+              SceneAssets.unit('chemistry', int.parse(m.group(1)!));
+    return LessonStepsLayout(
+      art: LessonStepsLayout.artImage(
+        'chemistry',
+        img,
+        key: const Key('recipe-art'),
+      ),
+      heading: KeyedSubtree(
+        key: const Key('recipe-intro'),
+        child: LessonStepsLayout.headingText(
+          ordinal: '闯一闯 · 选一档（自选，不排名）',
+          title: r.title,
+          goal: r.intro,
         ),
-        const SizedBox(height: 12),
-        const Text('选一档（自选，不排名）：', style: TextStyle(color: LxColors.text)),
-        const SizedBox(height: 8),
+      ),
+      steps: [
         for (final t in RecipeTier.values)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: LxButton.subject(
-              'chemistry',
-              key: Key('recipe-tier-${t.name}'),
-              label: t.label,
-              onPressed: () => setState(() {
+          KeyedSubtree(
+            key: Key('recipe-tier-${t.name}'),
+            child: LessonCard(
+              subject: 'chemistry',
+              lead: LessonCard.iconBlock('chemistry', Icons.flag_rounded),
+              title: t.label,
+              trailing: '去闯关',
+              onTap: () => setState(() {
                 _tier = t;
                 _hintShown = t == RecipeTier.basic;
               }),

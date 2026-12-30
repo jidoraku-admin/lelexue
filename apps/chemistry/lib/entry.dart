@@ -523,6 +523,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
 
   @override
   void dispose() {
+    _rev.dispose();
     if (_phaseNav != null) LessonPhaseNav.remove(_phaseNav!);
     super.dispose();
   }
@@ -530,7 +531,44 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   /// 打开页面，返回后刷新（作答可能开放了新的单元或星级）。
   Future<void> _open(Widget Function() page) async {
     await Navigator.of(context).push(MaterialPageRoute(builder: (_) => page()));
-    if (mounted) setState(() {});
+    if (mounted) {
+      setState(() {});
+      _rev.value++; // 单元页、课页是单独的路由，返回后跟着刷新星级和灯
+    }
+  }
+
+  /// 单元页、课页随进度刷新的信号（作答返回后加 1）。
+  final ValueNotifier<int> _rev = ValueNotifier<int>(0);
+
+  /// 单元页、课页共用的外壳：顶栏返回 + 标题，内容随 [_rev] 刷新。
+  Widget _screen(String title, Widget Function(BuildContext) body,
+      {Key? key}) {
+    return Scaffold(
+      key: key,
+      backgroundColor: LxColors.background,
+      appBar: AppBar(
+        title: Text(
+          title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+              fontWeight: FontWeight.w800, color: LxColors.text, fontSize: 18),
+        ),
+        backgroundColor: LxColors.background,
+        surfaceTintColor: LxColors.background,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        leading: LxIconButton(
+          icon: Icons.arrow_back_rounded,
+          tooltip: '返回',
+          onPressed: () => Navigator.of(context).maybePop(),
+        ),
+      ),
+      body: ValueListenableBuilder<int>(
+        valueListenable: _rev,
+        builder: (ctx, _, _) => LxTheme.ultraScaled(ctx, body(ctx)),
+      ),
+    );
   }
 
   /// 练习答错后「回到学习」：打开该课学习关，落在讲这道题的那一屏（C-IN-284，按题干、
@@ -876,30 +914,6 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       alignment: 0.02,
       duration: animate ? const Duration(milliseconds: 300) : Duration.zero,
       curve: Curves.easeOut,
-    );
-  }
-
-  /// 单元跳转条：七个单元一排，点哪个滚到哪个；当前要学的单元高亮。
-  Widget _unitJumpBar(_UnitsData data, ChemistryUnitGate gate) {
-    final cur = _currentUnit();
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        for (final u in data.manifest)
-          ChoiceChip(
-            key: Key('chem-unit-chip-${u.unit}'),
-            label: Text('单元 ${u.unit}'),
-            avatar: gate.unitUnlocked(u.unit)
-                ? null
-                : const Icon(Icons.lock_rounded, size: 16),
-            selected: u.unit == cur,
-            // 点击区高 ≥44（默认芯片只有 32 + 内边距）。
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
-            materialTapTargetSize: MaterialTapTargetSize.padded,
-            onSelected: (_) => _jumpToUnit(u.unit),
-          ),
-      ],
     );
   }
 
@@ -1276,8 +1290,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                   key: const Key('chem-progress'),
                 ),
                 const SizedBox(height: 8),
-                _unitJumpBar(data, gate),
-                const SizedBox(height: 12),
+                const SizedBox(height: 4),
                 for (final unit in data.manifest)
                   ..._unitSection(context, unit, data, gate),
               ],
@@ -1313,6 +1326,31 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     );
   }
 
+  /// 某单元「已完成 N / M 课」（C-IN-103、C-IN-324）：学完且练到 1★ 算完成，闯是加分项。
+  int _unitDoneCount(int n, _UnitsData data) {
+    final questions = data.questions[n]!;
+    return lessonsDoneCount([
+      for (final l in lessonsOfUnit(n))
+        LessonDoneFlags(
+          hasLearn: _learnLib[l.id] != null,
+          learned: _learn.isLearned(l.id),
+          practiced:
+              lessonStars(
+                l,
+                questions.sets.values.expand((x) => x),
+                _scoring,
+              ) >=
+              1,
+          hasChallenge: recipeIn(_recipes, l.id) != null,
+          challenged: _challenge.isCleared(
+            recipeIn(_recipes, l.id)?.lessonShortId ?? l.id,
+          ),
+        ),
+    ]);
+  }
+
+  /// 科目页上的单元入口：共用 [LessonCard]（单元小图、单元名、已完成 N / M 课）；
+  /// 未开放的单元压淡并写开放条件。点开进单元页（[UnitPageLayout]）。
   List<Widget> _unitSection(
     BuildContext context,
     UnitManifestEntry unit,
@@ -1321,152 +1359,124 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   ) {
     final n = unit.unit;
     final unlocked = gate.unitUnlocked(n);
-    final header = KeyedSubtree(
-      key: _unitKey(n),
-      child: Padding(
-        padding: const EdgeInsets.only(top: 12, bottom: 8),
-        // 单元卡：64 的场景小图（SceneAssets.unitThumb，缺图回退单元清单的缩略图）+ 单元名 + 1★ 进度。
-        child: LxCard(
-          padding: const EdgeInsets.all(10),
-          child: Row(
-            children: [
-              ClipRRect(
-                key: Key('chem-unit-$n-thumb'),
-                borderRadius: BorderRadius.circular(12),
-                child: SizedBox(
-                  width: 64,
-                  height: 64,
-                  child:
-                      SceneAssets.unit(
-                        'chemistry',
-                        n,
-                        alignment: const Alignment(0.7, 0),
-                      ) ??
-                      ChemSvg(unit.thumbnailAssetPath, size: 64),
-                ),
-              ),
-              const SizedBox(width: 12),
-              // 开放后不显示锁标；只有未开放的单元显示锁（C-IN-8）。
-              if (!unlocked) ...[
-                Icon(
-                  Icons.lock_rounded,
-                  key: Key('chem-unit-$n-locked'),
-                  color: LxColors.textSecondary,
-                ),
-                const SizedBox(width: 8),
-              ],
-              Expanded(
-                child: Text(
-                  unit.title.startsWith('第')
-                      ? unit.title
-                      : '第 $n 单元 · ${unit.title}',
-                  key: Key('chem-unit-$n'),
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                    color: LxColors.text,
-                  ),
-                ),
-              ),
-            ],
+    final title = unit.title.startsWith('第') ? unit.title : '第 $n 单元 · ${unit.title}';
+    final thumb =
+        SceneAssets.unitThumb(
+          'chemistry',
+          n,
+          fallback: ChemSvg(
+            unit.thumbnailAssetPath,
+            key: Key('chem-unit-$n-thumb'),
+            size: 40,
           ),
-        ),
-      ),
-    );
+        );
     if (!unlocked) {
-      // 未开放单元：共通 UnitTile 锁定态（视觉 v2 §5.4），下方一行说明开放条件。
       return [
         KeyedSubtree(
           key: _unitKey(n),
-          child: Padding(
-            padding: const EdgeInsets.only(top: 12, bottom: 8),
-            child: UnitTile(
-              key: Key('chem-unit-$n'),
-              subject: 'chemistry',
-              title: unit.title.startsWith('第')
-                  ? unit.title
-                  : '第 $n 单元 · ${unit.title}',
-              status: UnitStatus.locked,
-              thumbnail: SceneAssets.unitThumb(
-                'chemistry',
-                n,
-                fallback: ChemSvg(
-                  unit.thumbnailAssetPath,
-                  key: Key('chem-unit-$n-thumb'),
-                  size: 40,
-                ),
-              ),
-              onTap: null,
-            ),
+          child: LessonCard(
+            key: Key('chem-unit-$n'),
+            subject: 'chemistry',
+            lead: LessonCard.thumb(thumb, key: Key('chem-unit-$n-thumb')),
+            title: title,
+            subtitle: '还没开放',
+            locked: true,
           ),
         ),
-        Text(
-          '（第 ${n - 1} 单元知识点全部达到 1★ 后开放）',
-          key: Key('chem-unit-$n-hint'),
-          style: const TextStyle(color: LxColors.textSecondary),
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 8),
+          child: Text(
+            '（第 ${n - 1} 单元知识点全部达到 1★ 后开放）',
+            key: Key('chem-unit-$n-hint'),
+            style: const TextStyle(color: LxColors.textSecondary),
+          ),
         ),
-        const SizedBox(height: 8),
       ];
     }
-    final questions = data.questions[n]!;
-    final children = <Widget>[header];
-
-    // 单元页顶部「已完成 N / M 课」（C-IN-103、C-IN-324）：学完且练到 1★ 算完成，闯是加分项。
-    final unitLessons = lessonsOfUnit(n);
-    children.add(
-      UnitLessonsDone(
-        key: Key('chem-unit-$n-lessons-done'),
-        done: lessonsDoneCount([
-          for (final l in unitLessons)
-            LessonDoneFlags(
-              hasLearn: _learnLib[l.id] != null,
-              learned: _learn.isLearned(l.id),
-              practiced:
-                  lessonStars(
-                    l,
-                    questions.sets.values.expand((x) => x),
-                    _scoring,
-                  ) >=
-                  1,
-              hasChallenge: recipeIn(_recipes, l.id) != null,
-              challenged: _challenge.isCleared(
-                recipeIn(_recipes, l.id)?.lessonShortId ?? l.id,
-              ),
+    final total = lessonsOfUnit(n).length;
+    final done = _unitDoneCount(n, data);
+    return [
+      KeyedSubtree(
+        key: _unitKey(n),
+        child: KeyedSubtree(
+          key: Key('chem-unit-$n'),
+          child: LessonCard(
+            subject: 'chemistry',
+            lead: LessonCard.thumb(
+              SceneAssets.unit(
+                    'chemistry',
+                    n,
+                    alignment: const Alignment(0.7, 0),
+                  ) ??
+                  ChemSvg(unit.thumbnailAssetPath, size: 52),
+              key: Key('chem-unit-$n-thumb'),
             ),
-        ]),
-        total: unitLessons.length,
+            title: title,
+            subtitle: unitLessonsDoneText(done, total),
+            onTap: () => _openUnit(unit, data, gate),
+          ),
+        ),
+      ),
+    ];
+  }
+
+  void _openUnit(
+    UnitManifestEntry unit,
+    _UnitsData data,
+    ChemistryUnitGate gate,
+  ) {
+    final n = unit.unit;
+    final title = unit.title.startsWith('第') ? unit.title : '第 $n 单元 · ${unit.title}';
+    _open(
+      () => _screen(
+        title,
+        (ctx) => _unitPage(ctx, unit, data, gate),
+        key: Key('chem-unit-page-$n'),
       ),
     );
+  }
 
-    // 单元故事片（C-IN-28）：最上方「看故事」卡片，没有片子不显示；点开才播放。
+  /// 单元页（共用 [UnitPageLayout]）：横幅（单元场景 + 已完成 N / M 课）→ 看故事 → 课卡。
+  Widget _unitPage(
+    BuildContext context,
+    UnitManifestEntry unit,
+    _UnitsData data,
+    ChemistryUnitGate gate,
+  ) {
+    final n = unit.unit;
+    final questions = data.questions[n]!;
+    final unitLessons = lessonsOfUnit(n);
+    final done = _unitDoneCount(n, data);
+    final title = unit.title.startsWith('第') ? unit.title : '第 $n 单元 · ${unit.title}';
+    final bg = SceneAssets.unit('chemistry', n, alignment: const Alignment(0.7, 0));
+    final ink = bg == null ? Colors.white : _bannerInk;
+    final banner = SceneBanner(
+      key: Key('chem-unit-$n-banner'),
+      minHeight: 150,
+      colors: LxColors.gradientOf('chemistry'),
+      title: title,
+      subtitle: unitLessonsDoneText(done, unitLessons.length),
+      background: bg,
+      textBackdrop: bg == null ? null : const Color(0xCCFFFFFF),
+      titleColor: ink,
+      subtitleColor: ink,
+      child: const SizedBox.shrink(),
+    );
+
+    // 单元故事片（C-IN-28）：没有片子不显示；点开才播放。
     final film = unit.storyFilm;
-    if (film != null) {
-      children.add(
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: StoryFilmCard(
+    final story = film == null
+        ? null
+        : StoryFilmCard(
             key: Key('chem-unit-$n-story'),
             film: film,
             // 没有封面时用本单元场景图，不显示灰块。
             fallbackCover: SceneAssets.unit('chemistry', n),
             onOpen: () => _open(() => UnitStoryPage(film: film)),
-          ),
-        ),
-      );
-    }
+          );
 
-    // 单元动画（C-IN-3）：第 2–7 单元各一段，可跳过，放在本单元开头。
-    final spec = chemistryCatalog.animations[n];
-    if (spec != null) {
-      children.add(
-        _button('看动画 · ${spec.title}', () => UnitAnimationPage(spec: spec)),
-      );
-    }
-
-    // 按课组织（C-IN-7）：单元 → 课 → 该课的掌握步骤。题目按课筛选，进度仍按知识点。
-    final lessons = [...lessonsOfUnit(n)];
     // 兜底：没有归入任何课的知识点与玩法，放进「其他练习」，保证不丢入口。
-    final owned = lessons.expand((l) => l.points).toSet();
+    final owned = unitLessons.expand((l) => l.points).toSet();
     final strayPoints = {
       for (final q in questions.sets.values.expand((l) => l))
         if (!owned.any((p) => q.knowledgePointId.endsWith('.$p')))
@@ -1478,38 +1488,168 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       LessonKind.lesson,
       points: strayPoints,
     );
-    children.add(
-      FutureBuilder<Map<int, _PlayEntries>>(
-        future: _play,
-        builder: (context, snap) => FutureBuilder<Map<String, List<Question>>>(
-          future: _lessonQs,
-          builder: (context, qsSnap) {
-            final d = snap.data?[n];
-            final lq = qsSnap.data ?? const <String, List<Question>>{};
-            final strayPlay = d != null && _hasStrayPlay(n, d);
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final lesson in lessons)
-                  _lessonAt(
-                    n,
-                    lesson,
-                    _lessonSection(context, unit, lesson, data, gate, d, lq),
+    // 单元动画（C-IN-3）：第 2–7 单元各一段，可跳过。
+    final spec = chemistryCatalog.animations[n];
+
+    return FutureBuilder<Map<int, _PlayEntries>>(
+      future: _play,
+      builder: (context, snap) => FutureBuilder<Map<String, List<Question>>>(
+        future: _lessonQs,
+        builder: (context, qsSnap) {
+          final d = snap.data?[n];
+          final lq = qsSnap.data ?? const <String, List<Question>>{};
+          final strayPlay = d != null && _hasStrayPlay(n, d);
+          Widget tile(ChemistryLesson lesson) {
+            final parts = _lessonParts(context, unit, lesson, data, gate, d, lq);
+            if (parts.locked) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  KeyedSubtree(
+                    key: Key('chem-lesson-${lesson.id}'),
+                    child: LessonCard(
+                      subject: 'chemistry',
+                      lead: _lessonThumb(n, lesson),
+                      title: lesson.title,
+                      subtitle: '还没开放',
+                      locked: true,
+                    ),
                   ),
-                if (strayPoints.isNotEmpty || strayPlay)
-                  _lessonAt(
-                    n,
-                    stray,
-                    _lessonSection(context, unit, stray, data, gate, d, lq),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 4, bottom: 8),
+                    child: Text(
+                      '（上一课达到 1★ 后开放）',
+                      key: Key('chem-lesson-${lesson.id}-locked'),
+                      style: const TextStyle(color: LxColors.textSecondary),
+                    ),
                   ),
-              ],
+                ],
+              );
+            }
+            final suffix = switch (lesson.kind) {
+              LessonKind.lesson => '',
+              LessonKind.activity => '（实验活动）',
+              LessonKind.practice => '（实践活动）',
+            };
+            return KeyedSubtree(
+              key: Key('chem-lesson-${lesson.id}'),
+              child: LessonCard(
+                subject: 'chemistry',
+                lead: _lessonThumb(n, lesson),
+                title: '${lesson.title}$suffix',
+                trailing: lesson.points.isEmpty
+                    ? null
+                    : '${'★' * parts.stars}${'☆' * (3 - parts.stars)}',
+                trailingKey: Key('chem-lesson-${lesson.id}-stars'),
+                bottom: parts.lights,
+                onTap: () => _openLesson(unit, lesson, data, gate),
+              ),
             );
-          },
-        ),
+          }
+
+          return UnitPageLayout(
+            listKey: Key('lesson-list-$n'),
+            banner: banner,
+            story: story,
+            tiles: [
+              if (spec != null)
+                LessonCard(
+                  key: Key('chem-unit-$n-animation'),
+                  subject: 'chemistry',
+                  lead: LessonCard.iconBlock('chemistry', Icons.play_circle_rounded),
+                  title: '看动画 · ${spec.title}',
+                  onTap: () => _open(() => UnitAnimationPage(spec: spec)),
+                ),
+              for (final lesson in unitLessons) tile(lesson),
+              if (strayPoints.isNotEmpty || strayPlay) tile(stray),
+            ],
+          );
+        },
       ),
     );
-    children.add(const Divider(color: LxColors.tileEdge, thickness: 1));
-    return children;
+  }
+
+  /// 本课场景图（没有本课图退回单元图），没有就 null。
+  Widget? _sceneOf(ChemistryLesson lesson) {
+    final m = RegExp(r'^u0?(\d+)\.l(\d+)$').firstMatch(lesson.id);
+    if (m == null) return null;
+    final u = int.parse(m.group(1)!);
+    return SceneAssets.lesson('chemistry', u, int.parse(m.group(2)!)) ??
+        SceneAssets.unit('chemistry', u, alignment: const Alignment(0.7, 0));
+  }
+
+  Widget _lessonThumb(int n, ChemistryLesson lesson) {
+    final m = RegExp(r'\.l(\d+)$').firstMatch(lesson.id);
+    final img = m == null
+        ? null
+        : SceneAssets.lesson('chemistry', n, int.parse(m.group(1)!));
+    return img == null
+        ? LessonCard.iconBlock('chemistry', Icons.science_rounded)
+        : LessonCard.thumb(img);
+  }
+
+  void _openLesson(
+    UnitManifestEntry unit,
+    ChemistryLesson lesson,
+    _UnitsData data,
+    ChemistryUnitGate gate,
+  ) {
+    _open(
+      () => _screen(
+        lesson.title,
+        (ctx) => _lessonPage(ctx, unit, lesson, data, gate),
+        key: Key('chem-lesson-page-${lesson.id}'),
+      ),
+    );
+  }
+
+  /// 课页（共用 [LessonStepsLayout]）：第一屏是本课现象画面 + 课名；右侧（手机在下）是学、练、闯各步。
+  Widget _lessonPage(
+    BuildContext context,
+    UnitManifestEntry unit,
+    ChemistryLesson lesson,
+    _UnitsData data,
+    ChemistryUnitGate gate,
+  ) {
+    final n = unit.unit;
+    final m = RegExp(r'\.l(\d+)$').firstMatch(lesson.id);
+    final art = LessonStepsLayout.artImage(
+      'chemistry',
+      m == null
+          ? SceneAssets.unit('chemistry', n)
+          : SceneAssets.lesson('chemistry', n, int.parse(m.group(1)!)) ??
+                SceneAssets.unit('chemistry', n),
+      key: Key('chem-lesson-art-${lesson.id}'),
+    );
+    return FutureBuilder<Map<int, _PlayEntries>>(
+      future: _play,
+      builder: (context, snap) => FutureBuilder<Map<String, List<Question>>>(
+        future: _lessonQs,
+        builder: (context, qsSnap) {
+          final d = snap.data?[n];
+          final lq = qsSnap.data ?? const <String, List<Question>>{};
+          final parts = _lessonParts(context, unit, lesson, data, gate, d, lq);
+          return Listener(
+            behavior: HitTestBehavior.translucent,
+            onPointerDown: (_) =>
+                LearningLocation.enterLesson('chemistry', '$n', lesson.id),
+            child: LessonStepsLayout(
+              art: art,
+              heading: LessonStepsLayout.headingText(
+                ordinalKey: Key('chem-lesson-ordinal-${lesson.id}'),
+                ordinal: '第 $n 单元',
+                title: lesson.title,
+                goal: _learnLib[lesson.id]?.goal,
+              ),
+              steps: [
+                if (parts.lights != null) parts.lights!,
+                ...parts.steps,
+              ],
+            ),
+          );
+        },
+      ),
+    );
   }
 
   /// 玩法条目的课归属键：预测题用 id，搭建/排序题用标题首词（编号）。
@@ -1547,21 +1687,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     );
   }
 
-  /// 这一课的整块入口：手指按下时先写好当前学习位置（单元、课），
-  /// 之后点开的任何页面里的反馈入口都据此补单元、课。
-  Widget _lessonAt(int n, ChemistryLesson lesson, List<Widget> children) =>
-      Listener(
-        behavior: HitTestBehavior.translucent,
-        onPointerDown: (_) =>
-            LearningLocation.enterLesson('chemistry', '$n', lesson.id),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: children,
-        ),
-      );
-
-  /// 一节课：标题与星级，下面列出该课的掌握步骤按钮（题组按课筛选）。
-  List<Widget> _lessonSection(
+  /// 一节课：星级、三盏灯，以及该课的掌握步骤按钮（题组按课筛选）。
+  _LessonParts _lessonParts(
     BuildContext context,
     UnitManifestEntry unit,
     ChemistryLesson lesson,
@@ -1581,26 +1708,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final stars = lessonStars(lesson, unitQs, _scoring);
     if (!isStray &&
         !lessonUnlocked(lesson, unitQs, _scoring, unlockAll: gate.unlockAll)) {
-      return [
-        // 未开放的课：共通 UnitTile 锁定态（视觉 v2 §5.4）。
-        Padding(
-          padding: const EdgeInsets.only(top: 8, bottom: 4),
-          child: UnitTile(
-            key: Key('chem-lesson-${lesson.id}'),
-            subject: 'chemistry',
-            title: lesson.title,
-            status: UnitStatus.locked,
-            onTap: null,
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Text(
-            '（上一课达到 1★ 后开放）',
-            key: Key('chem-lesson-${lesson.id}-locked'),
-          ),
-        ),
-      ];
+      return const _LessonParts(locked: true);
     }
     // 先学后练：课页第一项是「学」；首次学完才开放练习，UNLOCK_ALL 不拦并保留「先去学」。
     final learnLesson = isStray ? null : _learnLib[lesson.id];
@@ -1697,6 +1805,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               questions: qs,
               scoring: _scoring,
               safetyNotice: entry.safetyNotice,
+              scene: _sceneOf(lesson),
+              lessonName: lesson.title,
             ),
           ),
         );
@@ -1748,6 +1858,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 safetyNotice: item.safetyNotice,
                 guideOpening: unit2OpeningLine,
                 guideCleared: unit2ClearedLine,
+                scene: _sceneOf(lesson),
+                lessonName: lesson.title,
               ),
             ),
           );
@@ -1786,6 +1898,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 ? null
                 : (q) => _backToLearn(learnLesson, learnTitle, q),
             twinPool: lessonPool,
+            scene: _sceneOf(lesson),
+            lessonName: lesson.title,
           ),
           key: Key('chem-lesson-${lesson.id}-extra-$level'),
         ),
@@ -2059,11 +2173,6 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       }
     }
 
-    final suffix = switch (lesson.kind) {
-      LessonKind.lesson => '',
-      LessonKind.activity => '（实验活动）',
-      LessonKind.practice => '（实践活动）',
-    };
     // 课内玩法页顶部「学练闯」胶囊要用的本课事实与去向（共用 LessonPhaseTabs）。
     final dareOpen =
         recipe != null &&
@@ -2103,33 +2212,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         LessonLampSlot.dare: _firstEntryTap(challengeButtons),
       };
     }
-    final section = <Widget>[
-      Padding(
-        padding: const EdgeInsets.only(top: 8, bottom: 8),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                '${lesson.title}$suffix',
-                key: Key('chem-lesson-${lesson.id}'),
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: LxColors.text,
-                ),
-              ),
-            ),
-            if (lesson.points.isNotEmpty)
-              Text(
-                '${'★' * stars}${'☆' * (3 - stars)}',
-                style: TextStyle(fontSize: 16, color: LxColors.sun),
-                key: Key('chem-lesson-${lesson.id}-stars'),
-              ),
-          ],
-        ),
-      ),
-      if (!isStray)
-        LessonLights(
+    final Widget? lights = isStray
+        ? null
+        : LessonLights(
           lessonId: lesson.id,
           learned: learned,
           practiced: stars >= 1,
@@ -2153,7 +2238,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           practiceHint: practiceGated ? '先学完再练' : '本课练习准备中',
           onChallenge: _firstEntryTap(challengeButtons),
           challengeHint: '先学完本单元知识卡再闯',
-        ),
+        );
+    final section = <Widget>[
       if (learnLesson != null)
         learnButton(learned ? '学 · 重看本课（已学完）' : '学 · 先看本课'),
       if (practiceGated)
@@ -2211,17 +2297,36 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       ...challengeButtons,
     ];
     // 手指按在本课任何入口上，就记下「现在在这一课」，进玩法页后胶囊据此判定。
-    return [
-      for (final w in section)
-        Listener(
-          // 沿用子项的键身份，折叠、展开等状态不因多包一层而丢。
-          key: w.key == null ? null : ValueKey(('nav', w.key)),
-          behavior: HitTestBehavior.translucent,
-          onPointerDown: (_) => _navLesson = lesson.id,
-          child: w,
-        ),
-    ];
+    return _LessonParts(
+      locked: false,
+      stars: stars,
+      lights: lights,
+      steps: [
+        for (final w in section)
+          Listener(
+            // 沿用子项的键身份，折叠、展开等状态不因多包一层而丢。
+            key: w.key == null ? null : ValueKey(('nav', w.key)),
+            behavior: HitTestBehavior.translucent,
+            onPointerDown: (_) => _navLesson = lesson.id,
+            child: w,
+          ),
+      ],
+    );
   }
+}
+
+/// 一节课算出来的版面部件：星级、「学练闯」三盏灯、各步入口；未开放时 [locked]。
+class _LessonParts {
+  const _LessonParts({
+    required this.locked,
+    this.stars = 0,
+    this.lights,
+    this.steps = const [],
+  });
+  final bool locked;
+  final int stars;
+  final Widget? lights;
+  final List<Widget> steps;
 }
 
 /// C-IN-170：入口列表里第一个能点的入口，供「练」「闯」灯跳转；没有则为 null。
