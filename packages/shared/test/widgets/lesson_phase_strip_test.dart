@@ -36,9 +36,9 @@ void main() {
 
   testWidgets('宽屏 1280：LessonScaffold 内容居中不撑满', (tester) async {
     tester.view.devicePixelRatio = 1;
-    await tester.binding.setSurfaceSize(const Size(1280, 800));
+    tester.view.physicalSize = const Size(1280, 800);
     addTearDown(tester.view.resetDevicePixelRatio);
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+    addTearDown(tester.view.resetPhysicalSize);
     await tester.pumpWidget(MaterialApp(
       theme: UiTokens.theme(),
       home: LessonScaffold(
@@ -55,9 +55,9 @@ void main() {
 
   Future<void> hint(WidgetTester tester, Size size) async {
     tester.view.devicePixelRatio = 1;
-    await tester.binding.setSurfaceSize(size);
+    tester.view.physicalSize = size;
     addTearDown(tester.view.resetDevicePixelRatio);
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+    addTearDown(tester.view.resetPhysicalSize);
     await tester.pumpWidget(MaterialApp(
       theme: UiTokens.theme(),
       home: LessonScaffold(

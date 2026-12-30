@@ -9,6 +9,7 @@ import 'package:shared/daily_task/daily_task.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/widgets/ui_kit.dart';
 import 'package:shared/widgets/lx_ui.dart';
+import 'package:shared/widgets/scene_layout.dart';
 
 import 'registry.dart';
 
@@ -32,11 +33,11 @@ class DailyTaskRecord {
   final List<String> learnedNames;
 
   String encode() => jsonEncode({
-        'date': date,
-        'at': atMillis,
-        'taskKey': taskKey,
-        'learned': learnedNames,
-      });
+    'date': date,
+    'at': atMillis,
+    'taskKey': taskKey,
+    'learned': learnedNames,
+  });
 
   static DailyTaskRecord? decode(SubjectCode subject, String? raw) {
     if (raw == null) return null;
@@ -116,7 +117,9 @@ class DailyTaskController extends ChangeNotifier {
     for (final m in modules) {
       try {
         final r = DailyTaskRecord.decode(
-            m.code, await storage.read(_key(m.code, user)));
+          m.code,
+          await storage.read(_key(m.code, user)),
+        );
         if (r != null) out.add(r);
       } catch (_) {
         // 读取失败当作没有记录。
@@ -130,11 +133,11 @@ class DailyTaskController extends ChangeNotifier {
     final last = records.isEmpty
         ? null
         : (records.toList()..sort((a, b) => b.atMillis.compareTo(a.atMillis)))
-            .first
-            .subject;
+              .first
+              .subject;
     final doneToday = {
       for (final r in records)
-        if (r.date == today) r.subject
+        if (r.date == today) r.subject,
     };
     final cands = modules.where((m) => m.dailyTaskOffer != null).toList();
     bool notDone(SubjectModule m) => !doneToday.contains(m.code);
@@ -152,7 +155,9 @@ class DailyTaskController extends ChangeNotifier {
     if (user == null) return null;
     try {
       final o = await m.dailyTaskOffer!(user, _stage).timeout(offerTimeout);
-      if (o == null || o.subject != m.code || !o.isValidFor(_stage)) return null;
+      if (o == null || o.subject != m.code || !o.isValidFor(_stage)) {
+        return null;
+      }
       return o;
     } catch (_) {
       return null;
@@ -167,8 +172,10 @@ class DailyTaskController extends ChangeNotifier {
     var order = _order(records, today).where((m) => !_skipped.contains(m.code));
     var list = order.toList();
     if (prefer != null) {
-      list.sort((a, b) =>
-          (a.code == prefer ? 0 : 1).compareTo(b.code == prefer ? 0 : 1));
+      list.sort(
+        (a, b) =>
+            (a.code == prefer ? 0 : 1).compareTo(b.code == prefer ? 0 : 1),
+      );
     }
     for (final m in list) {
       final o = await _fetch(m);
@@ -257,44 +264,52 @@ class DailyTaskCard extends StatelessWidget {
           case DailyTaskView.hidden:
             return const SizedBox.shrink();
           case DailyTaskView.loggedOut:
-            return _wrap(HubTaskCard(
-              state: TaskCardState.signedOut,
-              title: '',
-              headingKey: const Key('daily-task-logged-out'),
-              buttonKey: const Key('daily-task-login'),
-              onPressed: onLogin,
-            ));
+            return _wrap(
+              HubTaskCard(
+                state: TaskCardState.signedOut,
+                title: '',
+                headingKey: const Key('daily-task-logged-out'),
+                buttonKey: const Key('daily-task-login'),
+                onPressed: onLogin,
+              ),
+            );
           case DailyTaskView.hasTask:
             final o = controller.offer!;
-            return _wrap(HubTaskCard(
-              state: TaskCardState.available,
-              title: o.title,
-              minutes: o.estimatedMinutes,
-              headingKey: const Key('daily-task-title'),
-              buttonKey: const Key('daily-task-start'),
-              onPressed: () => onStart(o),
-              extra: Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton(
-                  key: const Key('daily-task-switch'),
-                  onPressed: controller.switchSubject,
-                  child: const Text('换一科'),
+            return _wrap(
+              HubTaskCard(
+                state: TaskCardState.available,
+                title: o.title,
+                minutes: o.estimatedMinutes,
+                headingKey: const Key('daily-task-title'),
+                buttonKey: const Key('daily-task-start'),
+                onPressed: () => onStart(o),
+                extra: Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    key: const Key('daily-task-switch'),
+                    onPressed: controller.switchSubject,
+                    child: const Text('换一科'),
+                  ),
                 ),
               ),
-            ));
+            );
           case DailyTaskView.done:
             final names = controller.lastDone?.learnedNames ?? const [];
-            return _wrap(HubTaskCard(
-              state: TaskCardState.done,
-              title: '',
-              headingKey: const Key('daily-task-done'),
-              buttonKey: const Key('daily-task-another'),
-              onPressed: controller.another,
-              extra: names.isEmpty
-                  ? null
-                  : Text('学会了：${names.join('、')}',
-                      key: const Key('daily-task-learned')),
-            ));
+            return _wrap(
+              HubTaskCard(
+                state: TaskCardState.done,
+                title: '',
+                headingKey: const Key('daily-task-done'),
+                buttonKey: const Key('daily-task-another'),
+                onPressed: controller.another,
+                extra: names.isEmpty
+                    ? null
+                    : Text(
+                        '学会了：${names.join('、')}',
+                        key: const Key('daily-task-learned'),
+                      ),
+              ),
+            );
         }
       },
     );
@@ -328,95 +343,102 @@ class HubTaskCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (heading, button) = switch (state) {
-      TaskCardState.available => (title, '开始'),
+      TaskCardState.available => (title, '继续'),
       TaskCardState.done => ('今天完成了', '再来一组'),
       TaskCardState.signedOut => ('登录后开始今天的小任务', '登录'),
     };
     final done = state == TaskCardState.done;
     final secondary = done;
+    final buttonWidget = secondary
+        ? LxButton.secondary(
+            key: buttonKey,
+            label: button,
+            onPressed: onPressed,
+          )
+        : LxButton.primary(key: buttonKey, label: button, onPressed: onPressed);
+    final texts = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (state == TaskCardState.available)
+          const Text(
+            '今日小任务',
+            style: TextStyle(fontSize: 14, color: LxColors.textSecondary),
+          ),
+        Text(
+          heading,
+          key: headingKey,
+          style: const TextStyle(
+            fontSize: 20,
+            height: 1.25,
+            fontWeight: FontWeight.w800,
+            color: LxColors.text,
+          ),
+        ),
+        if (state == TaskCardState.available)
+          Text(
+            '约 $minutes 分钟',
+            style: const TextStyle(fontSize: 14, color: LxColors.textSecondary),
+          ),
+        ?extra,
+      ],
+    );
+    final ring = state == TaskCardState.signedOut
+        ? null
+        : TaskProgressRing(done: done ? 1 : 0, total: 1);
     return LxCard(
       padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              if (state != TaskCardState.signedOut) ...[
-                TaskProgressRing(done: done ? 1 : 0, total: 1),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          // 宽卡：环 | 文字 | 按钮 一行；窄卡：环+文字一行，按钮在下全宽。
+          if (c.maxWidth >= 440) {
+            return Row(
+              children: [
+                if (ring != null) ...[ring, const SizedBox(width: 16)],
+                Expanded(child: texts),
                 const SizedBox(width: 16),
+                SizedBox(width: 160, child: buttonWidget),
               ],
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(heading,
-                        key: headingKey,
-                        style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w800,
-                            color: LxColors.text)),
-                    if (state == TaskCardState.available)
-                      Text('约 $minutes 分钟',
-                          style: const TextStyle(
-                              fontSize: 14, color: LxColors.textSecondary)),
-                    ?extra,
-                  ],
-                ),
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  if (ring != null) ...[ring, const SizedBox(width: 16)],
+                  Expanded(child: texts),
+                ],
               ),
+              const SizedBox(height: 12),
+              buttonWidget,
             ],
-          ),
-          const SizedBox(height: 12),
-          if (secondary)
-            LxButton.secondary(
-                key: buttonKey, label: button, onPressed: onPressed)
-          else
-            LxButton.primary(
-                key: buttonKey, label: button, onPressed: onPressed),
-        ],
+          );
+        },
       ),
     );
   }
 }
 
-/// 今日任务进度环（橙色，静态，不做动画）。
+/// 今日任务进度环（橙色，静态，不做动画）；用共用 [ProgressRing]。
 class TaskProgressRing extends StatelessWidget {
-  const TaskProgressRing({super.key, required this.done, required this.total, this.size = 56});
+  const TaskProgressRing({
+    super.key,
+    required this.done,
+    required this.total,
+    this.size = 64,
+  });
 
   final int done;
   final int total;
   final double size;
 
   @override
-  Widget build(BuildContext context) {
-    final ratio = total <= 0 ? 0.0 : (done / total).clamp(0.0, 1.0);
-    return Semantics(
-      label: '今日任务 $done / $total',
-      child: SizedBox(
-        width: size,
-        height: size,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            SizedBox(
-              width: size,
-              height: size,
-              child: CircularProgressIndicator(
-                value: ratio,
-                strokeWidth: 6,
-                backgroundColor: const Color(0xFFFFE3CC),
-                valueColor: const AlwaysStoppedAnimation(Color(0xFFE8650F)),
-              ),
-            ),
-            ExcludeSemantics(
-              child: Text('$done/$total',
-                  style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w800,
-                      color: LxColors.text)),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ProgressRing(
+    done: done,
+    total: total,
+    size: size,
+    color: const Color(0xFFE8650F),
+    semanticLabel: '今日任务 $done / $total',
+  );
 }

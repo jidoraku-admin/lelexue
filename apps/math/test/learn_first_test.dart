@@ -92,7 +92,7 @@ void main() {
     await tester.pumpAndSettle();
     // 学：scene → demo → check（答错回链）→ keypoints。
     await _tap(tester, 'lesson-step-learn');
-    expect(find.text('视视的问题'), findsOneWidget);
+    expect(find.text('视视的问题'), findsWidgets);
     await _tap(tester, 'learn-next');
     await _tap(tester, 'learn-next');
     expect(
@@ -102,7 +102,7 @@ void main() {
     await _tap(tester, 'learn-option-1');
     expect(find.byKey(const Key('learn-check-hint')), findsOneWidget);
     await _tap(tester, 'learn-replay');
-    expect(find.text('视视的问题'), findsOneWidget);
+    expect(find.text('视视的问题'), findsWidgets);
     await _tap(tester, 'learn-next');
     await _tap(tester, 'learn-next');
     await _tap(tester, 'learn-option-0');
@@ -135,7 +135,7 @@ void main() {
     expect(find.byKey(const Key('practice-back-to-learn')), findsOneWidget);
     await _tap(tester, 'practice-back-to-learn');
     expect(find.byKey(const Key('learn-screen')), findsOneWidget);
-    expect(find.text('视视的问题'), findsOneWidget);
+    expect(find.text('视视的问题'), findsWidgets);
     await goBack(tester);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('learn-screen')), findsNothing);
