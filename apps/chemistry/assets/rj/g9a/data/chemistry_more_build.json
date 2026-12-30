@@ -13,6 +13,7 @@
         "slots": [
           {
             "id": "sl1",
+            "label": "反应容器",
             "acceptsKind": [
               "vessel"
             ],
@@ -23,6 +24,7 @@
           },
           {
             "id": "sl2",
+            "label": "加液的漏斗",
             "acceptsKind": [
               "feed"
             ],
@@ -33,6 +35,7 @@
           },
           {
             "id": "sl3",
+            "label": "瓶口的塞子",
             "acceptsKind": [
               "stopper"
             ],
@@ -43,6 +46,7 @@
           },
           {
             "id": "sl4",
+            "label": "收集气体的集气瓶",
             "acceptsKind": [
               "collector"
             ],
@@ -130,6 +134,7 @@
         "slots": [
           {
             "id": "sl1",
+            "label": "氮气占比",
             "acceptsKind": [
               "n2"
             ],
@@ -140,6 +145,7 @@
           },
           {
             "id": "sl2",
+            "label": "氧气占比",
             "acceptsKind": [
               "o2"
             ],
@@ -150,6 +156,7 @@
           },
           {
             "id": "sl3",
+            "label": "稀有气体占比",
             "acceptsKind": [
               "rare"
             ],
@@ -160,6 +167,7 @@
           },
           {
             "id": "sl4",
+            "label": "其他气体和杂质占比",
             "acceptsKind": [
               "other"
             ],
