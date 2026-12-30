@@ -1,0 +1,194 @@
+{
+ "_meta": {
+  "format": "question-model v1（单元测试专用题：听音）",
+  "subject": "english",
+  "unit": "The colourful world",
+  "note": "听音选词；录音只用 docs/data/english-audio-verified-2026-12-30.json 里 verified 或 regenerated_verified 的词；知识点号为服务端编码；status=draft；；盲核后 4 题；盲核后 4 题"
+ },
+ "items": [
+  {
+   "id": "en.g3a.v1.u05.l001",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "itemType": "english.exam_listen_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "听录音，你听到的是哪个单词？"
+   },
+   "options": [
+    {
+     "text": "draw"
+    },
+    {
+     "text": "sea"
+    },
+    {
+     "text": "bear"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true,
+    "audio": "audio/sea.wav",
+    "audioLabel": "sea"
+   },
+   "explanation": {
+    "text": "录音读的是 sea。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.l002",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "itemType": "english.exam_listen_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "听录音，你听到的是哪个单词？"
+   },
+   "options": [
+    {
+     "text": "blue"
+    },
+    {
+     "text": "sea"
+    },
+    {
+     "text": "green"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true,
+    "audio": "audio/green.wav",
+    "audioLabel": "green"
+   },
+   "explanation": {
+    "text": "录音读的是 green。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.l003",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k006"
+   ],
+   "itemType": "english.exam_listen_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "听录音，你听到的是哪个单词？"
+   },
+   "options": [
+    {
+     "text": "white"
+    },
+    {
+     "text": "black"
+    },
+    {
+     "text": "blue"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true,
+    "audio": "audio/white.wav",
+    "audioLabel": "white"
+   },
+   "explanation": {
+    "text": "录音读的是 white。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u05.l004",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k006"
+   ],
+   "itemType": "english.exam_listen_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "听录音，你听到的是哪个单词？"
+   },
+   "options": [
+    {
+     "text": "white"
+    },
+    {
+     "text": "orange"
+    },
+    {
+     "text": "blue"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true,
+    "audio": "audio/orange.wav",
+    "audioLabel": "orange"
+   },
+   "explanation": {
+    "text": "录音读的是 orange。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 The colourful world（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

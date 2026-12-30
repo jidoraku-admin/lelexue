@@ -30,10 +30,21 @@ void main() {
       find.textContaining('一次答对 ${e1Questions.length} / ${e1Questions.length}'),
       findsOneWidget,
     );
+    // C-IN-316：知识点细分后，这页的 6 题分属不同细点，单页不一定凑够门槛；
+    // 草稿只给本页作答已达门槛的细点，其余细点的作答累计到各自的计数里，与别的玩法合起来再判掌握。
+    final byKp = <String, int>{};
+    for (final q in e1Questions) {
+      byKp[q.knowledgePointId] = (byKp[q.knowledgePointId] ?? 0) + 1;
+    }
+    final expected = {
+      for (final e in byKp.entries)
+        if (e.value >= ChemistryScoring.minAttempts) e.key,
+    };
     final drafts = scoring.drainPendingMastery();
-    expect(drafts.length, 1);
-    expect(drafts.single.knowledgePointId, 'chemistry.g9.v1.u02.k001');
-    expect(drafts.single.level, 1);
+    expect(drafts.map((d) => d.knowledgePointId).toSet(), expected);
+    for (final d in drafts) {
+      expect(d.level, 1);
+    }
   });
 
   testWidgets('E1 选错后显示正确答案与原理解释，选项不可再选', (tester) async {

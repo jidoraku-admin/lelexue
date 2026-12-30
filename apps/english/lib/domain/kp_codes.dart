@@ -2,9 +2,12 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
-/// 词句 → 知识点编码（EN-T-802，映射在数据文件 assets/data/pep/kp_codes.json，随册走，换册只换文件）。
+/// 词句 → 知识点编码（EN-T-802，映射在数据文件 assets/data/pep/kp-idmap.json + kp-terms.json，随册走，换册只换文件）。
 class KpCodes {
-  KpCodes(this.points);
+  KpCodes(this.points, {this.names = const {}});
+
+  /// 知识点编码 → 中文名（结算页小结用）。
+  final Map<String, String> names;
 
   final List<KpPoint> points;
 
@@ -24,14 +27,24 @@ class KpCodes {
     Map<String, dynamic> terms,
   ) {
     final t = terms['terms'] as Map<String, dynamic>;
-    return KpCodes([
-      for (final e in idmap['map'] as List)
-        KpPoint(
-          point: e['mapId'] as String,
-          code: e['serviceId'] as String,
-          terms: [for (final x in (t[e['mapId']] as List? ?? [])) x as String],
-        ),
-    ]);
+    final names = (terms['names'] as Map<String, dynamic>? ?? const {});
+    return KpCodes(
+      names: {
+        for (final e in idmap['map'] as List)
+          if (names[e['mapId']] != null)
+            e['serviceId'] as String: names[e['mapId']] as String,
+      },
+      [
+        for (final e in idmap['map'] as List)
+          KpPoint(
+            point: e['mapId'] as String,
+            code: e['serviceId'] as String,
+            terms: [
+              for (final x in (t[e['mapId']] as List? ?? [])) x as String,
+            ],
+          ),
+      ],
+    );
   }
 
   static String _norm(String s) => s

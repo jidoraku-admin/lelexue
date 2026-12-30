@@ -24,6 +24,9 @@ class SpeechPlayer {
     return _index!;
   }
 
+  /// 索引里有这段文本的语音吗（没有时页面不显示可点的喇叭，等音频进索引后自动出现）。
+  Future<bool> hasAudio(String text) async => (await _load()).containsKey(text);
+
   /// 文本没有对应语音、或播放失败时：写 [audio-fail] 日志并提示（AudioFailureReporter），不再静默。
   Future<void> speak(String text) => _play(text);
 
