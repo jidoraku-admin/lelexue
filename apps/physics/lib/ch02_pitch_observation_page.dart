@@ -162,6 +162,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
             segments: [story[1]],
             service: echoServiceFor(),
             animationKey: echoAnimationKey,
+            voiceDir: 'ch2',
             onFinished: (_) => Navigator.of(ctx).pop(),
           ),
         ),

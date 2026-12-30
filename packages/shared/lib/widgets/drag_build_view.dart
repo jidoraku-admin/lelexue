@@ -202,7 +202,9 @@ class _DragBuildViewState extends State<DragBuildView> {
           onTap: () => _tapSlot(slot),
           child: Container(
             width: w,
-            height: h,
+            // 高度按内容增高（h 只是最小高度），长标签换行而不是被截断。
+            constraints: BoxConstraints(minHeight: h),
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: color,
@@ -219,13 +221,19 @@ class _DragBuildViewState extends State<DragBuildView> {
                       ? null
                       : Text(
                           slot.label!,
+                          textAlign: TextAlign.center,
                           style: const TextStyle(color: Color(0xFF9E9E9E)),
                         ))
                 : Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (locked) const Icon(Icons.lock, size: 14),
-                      Flexible(child: Text(_labelOf(partId))),
+                      Flexible(
+                        child: Text(
+                          _labelOf(partId),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
                     ],
                   ),
           ),
