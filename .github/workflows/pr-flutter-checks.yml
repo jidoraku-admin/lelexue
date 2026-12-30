@@ -102,7 +102,7 @@ jobs:
           set -uo pipefail
           CH=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "$SHA")
           if echo "$CH" | grep -qE '^(apps|packages)/'; then
-            ( cd packages/shared && flutter pub get && flutter test test/font/no_google_dependency_test.dart )
+            ( cd packages/shared && flutter pub get && flutter test test/font/no_google_dependency_test.dart test/font/bundled_font_chars_test.dart )
           else
             echo "无 apps/packages 改动，跳过"
           fi

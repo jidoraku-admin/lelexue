@@ -1,7 +1,10 @@
 // S-81-m：用真实内容包名称表核对首页卡片的「已学课数」（hub 首页与成长页同口径）。
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/content/chemistry_edition.dart'
+    show ChemistryEditions;
 import 'package:lelexue_hub/growth_wiring.dart';
 import 'package:lelexue_physics/growth/growth.dart'
     show physicsKnowledgePointId;
@@ -10,6 +13,12 @@ import 'package:shared/growth/growth_summary.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  // 化学资源路径依赖册别；生产环境启动时从 editions.json 装入，测试里同样装入缺省册。
+  setUpAll(() {
+    ChemistryEditions.parse(
+      File('../chemistry/assets/editions.json').readAsStringSync(),
+    ).install(null, null);
+  });
 
   test('五科真实名称表都非空且总数与名称数一致', () async {
     for (final s in SubjectCode.values) {
