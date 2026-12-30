@@ -181,6 +181,7 @@ class _LearnPageState extends State<LearnPage> {
       phase: 0,
       step: _i + 1,
       total: total,
+      stepUnit: '屏',
       onClose: () => Navigator.of(context).maybePop(),
       report: MathFeedback.forGame(
         gameId: 'learn:${widget.lesson.lessonId}',
@@ -215,7 +216,7 @@ class _LearnPageState extends State<LearnPage> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              '第 ${_i + 1} / $total 屏｜${_typeLabels[s.type] ?? ''}',
+                              _typeLabels[s.type] ?? '',
                               key: const Key('learn-progress'),
                               style: const TextStyle(fontSize: 14),
                             ),

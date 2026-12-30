@@ -442,12 +442,6 @@ class _LearnPageState extends State<LearnPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              '${_i + 1} / $_count',
-              key: const ValueKey('learn-progress'),
-              style: const TextStyle(color: LxColors.textSecondary),
-            ),
-            const SizedBox(height: 12),
             Expanded(
               // CH-141：内容靠上排，顶部不留大块空白（原 CH-91 垂直居中会把内容推到屏中）。
               child: LayoutBuilder(

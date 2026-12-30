@@ -157,7 +157,7 @@ void main() {
     await tester.ensureVisible(find.byKey(const ValueKey('chain-next')));
     await tester.tap(find.byKey(const ValueKey('chain-next')));
     await tester.pump();
-    expect(find.textContaining('第 2/3 题'), findsOneWidget);
+    expect(find.text('第 2 / 3 题'), findsOneWidget);
   });
 
   testWidgets('A3：接完一题稍停后自动进下一题，不必点按钮', (tester) async {
@@ -174,7 +174,7 @@ void main() {
     }
     expect(find.byKey(const ValueKey('chain-done')), findsOneWidget);
     await tester.pump(autoNextDelayForTest + const Duration(milliseconds: 50));
-    expect(find.textContaining('第 2/3 题'), findsOneWidget);
+    expect(find.text('第 2 / 3 题'), findsOneWidget);
     expect(find.byKey(const ValueKey('chain-done')), findsNothing);
   });
 }
