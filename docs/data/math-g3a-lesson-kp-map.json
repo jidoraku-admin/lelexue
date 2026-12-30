@@ -1446,6 +1446,17 @@
                   2
                 ]
               }
+            },
+            {
+              "kp": "math.g3.v1.u06.k011",
+              "name": "分数表示长度和时间：分米、米尺、小时的几分之几",
+              "pages": "76、79、89",
+              "learn": {
+                "lessonId": "math.g3.v1.u06.l02",
+                "keyPoints": [
+                  3
+                ]
+              }
             }
           ],
           "gaps": [
@@ -1797,8 +1808,7 @@
                 "lessonId": "math.g3.v1.u07.l05",
                 "keyPoints": [
                   0,
-                  1,
-                  2
+                  1
                 ]
               }
             },
@@ -1809,7 +1819,29 @@
               "learn": {
                 "lessonId": "math.g3.v1.u07.l05",
                 "keyPoints": [
+                  2
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u07.k014",
+              "name": "用 2、5、7 组成没有重复数字的两位数",
+              "pages": "102",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l05",
+                "keyPoints": [
                   3
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u07.k015",
+              "name": "搭配两种方式对比：只选一种用加法，分两步用乘法",
+              "pages": "101、102",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l05",
+                "keyPoints": [
+                  4
                 ]
               }
             }
