@@ -14,14 +14,16 @@ const List<String> kExtNotes = [
 ];
 
 class ExtinguishFigure extends StatefulWidget {
-  const ExtinguishFigure({super.key});
+  const ExtinguishFigure({super.key, this.initial = 0});
+
+  final int initial;
 
   @override
   State<ExtinguishFigure> createState() => _ExtinguishFigureState();
 }
 
 class _ExtinguishFigureState extends State<ExtinguishFigure> with SingleTickerProviderStateMixin {
-  int _m = 0;
+  late int _m = widget.initial;
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 700),

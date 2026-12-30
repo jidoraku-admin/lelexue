@@ -8,6 +8,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch04-l1",
           "figure": "code:ch04_beam",
           "text": "阳光透过树叶缝隙，地上出现一束束笔直的光；手电筒的光也是一条直线。"
         },
@@ -113,6 +114,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch04-l3",
           "figure": "code:ch04_mir_scene",
           "text": "站在镜子前，镜子里的你好像在镜子后面，和你离镜子一样远。它是真的在那里吗？"
         },
@@ -186,6 +188,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch04-l4",
           "figure": "code:ch04_rf_chop",
           "text": "把筷子斜插进水里，看起来像是折断了；水池看上去比实际浅。"
         },
@@ -232,6 +235,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch04-l5",
           "figure": "code:ch04_ds_rainbow",
           "text": "雨后的天空会出现彩虹；电视屏幕上的各种颜色，又是怎么变出来的？"
         },
