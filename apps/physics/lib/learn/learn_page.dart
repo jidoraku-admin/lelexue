@@ -164,7 +164,10 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       report: physicsReportButton(
         targetId: widget.lesson.lessonId,
         kind: FeedbackTargetKind.video,
-        sceneId: () => '${widget.lesson.lessonId}#${_i + 1}',
+        unit: widget.lesson.lessonId.split('-').first,
+        lesson: widget.lesson.lessonId,
+        // 第几屏：服务端标识只收字母数字和 _.:-，不能带 #。
+        sceneId: () => '${widget.lesson.lessonId}:s${_i + 1}',
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),

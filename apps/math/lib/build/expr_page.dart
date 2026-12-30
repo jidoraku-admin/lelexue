@@ -198,7 +198,10 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
           for (var i = 0; i < _count; i++)
             (title: widget.items[i].prompt, hint: widget.items[i].hint),
         ]),
-        onBack: widget.onBackToLearn,
+        // MA-301：结算页「回到课」是回课页（退出本页），不是再开一层「学」页叠在结算上。
+        onBack: widget.onBackToLearn == null
+            ? null
+            : () => Navigator.of(context).maybePop(),
       );
     }
     final item = _item;
@@ -207,23 +210,32 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
     // 步骤结果变长时按钮也不会被推出屏外；题号固定在顶部，其余内容在中间滚动。
     return MathPinnedActions(
       key: ValueKey('expr-scroll-$_index'),
-      header: Text(
-        '第 ${_index + 1} / $_count 题',
-        key: const Key('expr-progress'),
-      ),
-      content: Column(
+      // MA-301：题干和算式一起固定在顶部，摆错后反馈出现、内容滚动时题干不会被顶出屏。
+      header: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Text(
+            '第 ${_index + 1} / $_count 题',
+            key: const Key('expr-progress'),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 4),
           Text(
             item.prompt,
             key: const Key('expr-prompt'),
-            style: const TextStyle(fontSize: 20),
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 18),
           ),
-          const SizedBox(height: 8),
           Text(
             item.formula(withParens: _parens),
             key: const Key('expr-formula'),
-            style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
           ),
+        ],
+      ),
+      content: Column(
+        children: [
           if (item.askParens) ...[
             const SizedBox(height: 12),
             const Text('括号牌：选一段圈起来'),

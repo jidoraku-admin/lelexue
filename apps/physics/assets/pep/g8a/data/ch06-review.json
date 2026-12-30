@@ -1935,6 +1935,98 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i930",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k005"
+   ],
+   "kp": "6.3.2",
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：测盐水密度时，先测烧杯和盐水的总质量 m₁，倒一部分到量筒后，再测剩余盐水和烧杯的质量 m₂。这样做的主要好处是什么？"
+   },
+   "options": [
+    {
+     "text": "让盐水的密度变大"
+    },
+    {
+     "text": "省去使用量筒"
+    },
+    {
+     "text": "倒出盐水的质量与量筒测得的体积一一对应，避免盐水沾在杯壁上带来误差"
+    },
+    {
+     "text": "让天平更灵敏"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "倒出盐水的质量 = m₁ − m₂，与量筒里的体积正好对应。若直接测空杯再测盐水，盐水残留在杯壁上，质量与体积就对不上，误差变大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 3 节 6.3.2（p.149）（概括，不入库原文）。PH-IN-201 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i931",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k005"
+   ],
+   "kp": "6.3.2",
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：测得烧杯和盐水总质量 m₁ = 120 g，倒出一部分到量筒，读得体积 V = 40 mL，再测得剩余盐水和烧杯的质量 m₂ = 76 g。盐水的密度是多少？"
+   },
+   "options": [
+    {
+     "text": "3.0 g/cm³"
+    },
+    {
+     "text": "1.9 g/cm³"
+    },
+    {
+     "text": "0.9 g/cm³"
+    },
+    {
+     "text": "1.1 g/cm³"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "倒出盐水的质量 = 120 g − 76 g = 44 g，体积 40 mL = 40 cm³，ρ = m / V = 44 g ÷ 40 cm³ = 1.1 g/cm³。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 3 节 6.3.2（p.149）（概括，不入库原文）。PH-IN-201 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }

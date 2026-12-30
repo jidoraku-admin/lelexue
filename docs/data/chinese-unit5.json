@@ -1680,6 +1680,19 @@
         "knowledgePoints": [
           "chinese.g3.v1.u05.k207"
         ]
+      },
+      {
+        "id": "r5",
+        "question": "小明用了哪些办法来观察蚂蚁和叶子？",
+        "options": [
+          "看、听、摸都用上了",
+          "只看了看，没有听也没有摸",
+          "看了也听了，但是没有摸"
+        ],
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u05.k207"
+        ]
       }
     ]
   }

@@ -79,7 +79,7 @@ class _SortPageState extends State<SortPage> {
       return LessonScaffold(
         subject: 'chemistry',
         title: displayName(q.title),
-        report: ChemReportButton(targetId: q.title),
+        report: ChemReportButton(targetId: q.title, questionId: q.id),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: Padding(
@@ -105,7 +105,7 @@ class _SortPageState extends State<SortPage> {
       return LessonScaffold(
         subject: 'chemistry',
         title: displayName(q.title),
-        report: ChemReportButton(targetId: q.title),
+        report: ChemReportButton(targetId: q.title, questionId: q.id),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
@@ -123,7 +123,7 @@ class _SortPageState extends State<SortPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: displayName(q.title),
-      report: ChemReportButton(targetId: q.title),
+      report: ChemReportButton(targetId: q.title, questionId: q.id),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(

@@ -529,6 +529,22 @@ class _MathEntryState extends State<MathEntry> {
     _posRepo?.save(_positions);
   }
 
+  // 应用挑战分局累计成绩（首次答对数、作答数），编码进同一张位置表：答对×1000＋作答。
+  (int, int) _applyCarry(LessonSpec lesson, LessonStepKind kind) {
+    final v = _positions['${_posKey(lesson, kind)}|score'] ?? 0;
+    return (v ~/ 1000, v % 1000);
+  }
+
+  void _saveApplyCarry(String key, int correct, int total) {
+    final k = '$key|score';
+    if (total <= 0) {
+      if (_positions.remove(k) == null) return;
+    } else {
+      _positions[k] = correct * 1000 + total;
+    }
+    _posRepo?.save(_positions);
+  }
+
   // 错题本：每题首次作答后记录，答对移出（MA-46-e）。
   void _onItemResult(
     LessonSpec lesson,
@@ -701,6 +717,11 @@ class _MathEntryState extends State<MathEntry> {
           onSettled: (apply) => _markSettled(lesson, dare: apply),
           initialIndex: _positions[_posKey(lesson, kind)] ?? 0,
           onPositionChanged: (i) => _savePosition(_posKey(lesson, kind), i),
+          // 应用挑战分局：前面各局累计成绩随续做位置一起存，退出再进不丢星。
+          initialApplyCorrect: _applyCarry(lesson, kind).$1,
+          initialApplyTotal: _applyCarry(lesson, kind).$2,
+          onApplyCarryChanged: (c, t) =>
+              _saveApplyCarry(_posKey(lesson, kind), c, t),
           learnLesson: learn,
           onBackToLearn: learn == null
               ? null

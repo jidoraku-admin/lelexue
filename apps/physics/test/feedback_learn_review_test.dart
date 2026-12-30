@@ -45,7 +45,7 @@ void main() {
     await t.tap(find.text('提交'));
     await t.pumpAndSettle();
     expect(fake.submitted.single.context.targetId, 'a');
-    expect(fake.submitted.single.context.sceneId, 'a#2');
+    expect(fake.submitted.single.context.sceneId, 'a:s2');
     expect(fake.submitted.single.context.hasPosition, isTrue);
   });
 }
