@@ -154,7 +154,7 @@ jobs:
           if [ -z "$PKGS" ]; then BODY="本次改动不涉及 Flutter 包，未运行测试。head: $SHA"
           else
             # 失败信息优先：先列出各包的 FAILED 行和失败用例（[E]），再接各包输出末尾，避免被 Web 测试的浏览器日志淹没
-            FAILS=$(for f in $(find "$RUNNER_TEMP/all" -name result.txt | sort); do grep -hE '^(FAILED|WEB FAILED):|\[E\]|Some tests failed|^Error:|error •' "$f" | head -20; done | head -c 2500)
+            FAILS=$(for f in $(find "$RUNNER_TEMP/all" -name result.txt | sort); do grep -hE '^(FAILED|WEB FAILED):|\[E\]|Some tests failed|^Error:|error •' "$f" | head -20; done | head -c 2500 || true)
             TAIL=$(echo "$FAILS"; echo ----; for f in $(find "$RUNNER_TEMP/all" -name result.txt | sort); do tail -c 800 "$f"; echo; done)
             TAIL=$(echo "$TAIL" | head -c 6000)
             BODY="## Flutter 检查（head \`$SHA\`）
