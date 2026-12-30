@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "note": "旧粗编码 → 细分后的新编码；旧进度（作答与掌握）一次性继承到新编码，见 ChemistryScoring.restore",
+ "note": "旧粗编码 → 细分后的新编码；旧进度（作答与掌握）一次性继承到新编码，见 ChemistryScoring.restore；lessons：每课旧编码与新编码，旧版整课某星级已掌握（旧点全掌握）则新点同星级都算掌握，课级灯和星只升不降",
  "split": {
   "chemistry.g9.v1.u01.k001": [
    "chemistry.g9.v1.u01.k003",
@@ -283,5 +283,389 @@
    "chemistry.g9.v1.u07.k019",
    "chemistry.g9.v1.u07.k021"
   ]
+ },
+ "lessons": {
+  "u01.l1": {
+   "old": [
+    "chemistry.g9.v1.u01.k001"
+   ],
+   "new": [
+    "chemistry.g9.v1.u01.k001",
+    "chemistry.g9.v1.u01.k003",
+    "chemistry.g9.v1.u01.k004",
+    "chemistry.g9.v1.u01.k005",
+    "chemistry.g9.v1.u01.k006",
+    "chemistry.g9.v1.u01.k007",
+    "chemistry.g9.v1.u01.k008",
+    "chemistry.g9.v1.u01.k009",
+    "chemistry.g9.v1.u01.k010",
+    "chemistry.g9.v1.u01.k011",
+    "chemistry.g9.v1.u01.k012",
+    "chemistry.g9.v1.u01.k013",
+    "chemistry.g9.v1.u01.k014",
+    "chemistry.g9.v1.u01.k015"
+   ]
+  },
+  "u01.l2": {
+   "old": [
+    "chemistry.g9.v1.u01.k002"
+   ],
+   "new": [
+    "chemistry.g9.v1.u01.k002",
+    "chemistry.g9.v1.u01.k016",
+    "chemistry.g9.v1.u01.k017",
+    "chemistry.g9.v1.u01.k018",
+    "chemistry.g9.v1.u01.k019",
+    "chemistry.g9.v1.u01.k020",
+    "chemistry.g9.v1.u01.k021",
+    "chemistry.g9.v1.u01.k022",
+    "chemistry.g9.v1.u01.k023",
+    "chemistry.g9.v1.u01.k024",
+    "chemistry.g9.v1.u01.k025",
+    "chemistry.g9.v1.u01.k026",
+    "chemistry.g9.v1.u01.k027",
+    "chemistry.g9.v1.u01.k028",
+    "chemistry.g9.v1.u01.k029",
+    "chemistry.g9.v1.u01.k030",
+    "chemistry.g9.v1.u01.k031",
+    "chemistry.g9.v1.u01.k032"
+   ]
+  },
+  "u02.l1": {
+   "old": [
+    "chemistry.g9.v1.u02.k005",
+    "chemistry.g9.v1.u02.k006",
+    "chemistry.g9.v1.u02.k013",
+    "chemistry.g9.v1.u02.k014",
+    "chemistry.g9.v1.u02.k015"
+   ],
+   "new": [
+    "chemistry.g9.v1.u02.k005",
+    "chemistry.g9.v1.u02.k006",
+    "chemistry.g9.v1.u02.k013",
+    "chemistry.g9.v1.u02.k014",
+    "chemistry.g9.v1.u02.k015",
+    "chemistry.g9.v1.u02.k019",
+    "chemistry.g9.v1.u02.k020",
+    "chemistry.g9.v1.u02.k021",
+    "chemistry.g9.v1.u02.k022",
+    "chemistry.g9.v1.u02.k023",
+    "chemistry.g9.v1.u02.k024",
+    "chemistry.g9.v1.u02.k025"
+   ]
+  },
+  "u02.l2": {
+   "old": [
+    "chemistry.g9.v1.u02.k001",
+    "chemistry.g9.v1.u02.k004",
+    "chemistry.g9.v1.u02.k007",
+    "chemistry.g9.v1.u02.k011"
+   ],
+   "new": [
+    "chemistry.g9.v1.u02.k003",
+    "chemistry.g9.v1.u02.k007",
+    "chemistry.g9.v1.u02.k011",
+    "chemistry.g9.v1.u02.k026",
+    "chemistry.g9.v1.u02.k027",
+    "chemistry.g9.v1.u02.k028",
+    "chemistry.g9.v1.u02.k029",
+    "chemistry.g9.v1.u02.k030",
+    "chemistry.g9.v1.u02.k031"
+   ]
+  },
+  "u02.l3": {
+   "old": [
+    "chemistry.g9.v1.u02.k002",
+    "chemistry.g9.v1.u02.k003",
+    "chemistry.g9.v1.u02.k008",
+    "chemistry.g9.v1.u02.k009",
+    "chemistry.g9.v1.u02.k010",
+    "chemistry.g9.v1.u02.k016",
+    "chemistry.g9.v1.u02.k017"
+   ],
+   "new": [
+    "chemistry.g9.v1.u02.k008",
+    "chemistry.g9.v1.u02.k009",
+    "chemistry.g9.v1.u02.k010",
+    "chemistry.g9.v1.u02.k016",
+    "chemistry.g9.v1.u02.k017",
+    "chemistry.g9.v1.u02.k032",
+    "chemistry.g9.v1.u02.k033",
+    "chemistry.g9.v1.u02.k034",
+    "chemistry.g9.v1.u02.k035"
+   ]
+  },
+  "u02.x1": {
+   "old": [
+    "chemistry.g9.v1.u02.k012"
+   ],
+   "new": [
+    "chemistry.g9.v1.u02.k006"
+   ]
+  },
+  "u03.l1": {
+   "old": [
+    "chemistry.g9.v1.u03.k001",
+    "chemistry.g9.v1.u03.k002",
+    "chemistry.g9.v1.u03.k003"
+   ],
+   "new": [
+    "chemistry.g9.v1.u03.k001",
+    "chemistry.g9.v1.u03.k002",
+    "chemistry.g9.v1.u03.k003",
+    "chemistry.g9.v1.u03.k010",
+    "chemistry.g9.v1.u03.k011",
+    "chemistry.g9.v1.u03.k012",
+    "chemistry.g9.v1.u03.k013",
+    "chemistry.g9.v1.u03.k014",
+    "chemistry.g9.v1.u03.k015",
+    "chemistry.g9.v1.u03.k016",
+    "chemistry.g9.v1.u03.k017",
+    "chemistry.g9.v1.u03.k018"
+   ]
+  },
+  "u03.l2": {
+   "old": [
+    "chemistry.g9.v1.u03.k004",
+    "chemistry.g9.v1.u03.k005",
+    "chemistry.g9.v1.u03.k006"
+   ],
+   "new": [
+    "chemistry.g9.v1.u03.k004",
+    "chemistry.g9.v1.u03.k005",
+    "chemistry.g9.v1.u03.k006",
+    "chemistry.g9.v1.u03.k019",
+    "chemistry.g9.v1.u03.k020",
+    "chemistry.g9.v1.u03.k021",
+    "chemistry.g9.v1.u03.k022",
+    "chemistry.g9.v1.u03.k024"
+   ]
+  },
+  "u03.l3": {
+   "old": [
+    "chemistry.g9.v1.u03.k007",
+    "chemistry.g9.v1.u03.k008",
+    "chemistry.g9.v1.u03.k009"
+   ],
+   "new": [
+    "chemistry.g9.v1.u03.k007",
+    "chemistry.g9.v1.u03.k008",
+    "chemistry.g9.v1.u03.k009",
+    "chemistry.g9.v1.u03.k025",
+    "chemistry.g9.v1.u03.k026",
+    "chemistry.g9.v1.u03.k027",
+    "chemistry.g9.v1.u03.k029"
+   ]
+  },
+  "u04.l1": {
+   "old": [
+    "chemistry.g9.v1.u04.k001",
+    "chemistry.g9.v1.u04.k002",
+    "chemistry.g9.v1.u04.k003",
+    "chemistry.g9.v1.u04.k004"
+   ],
+   "new": [
+    "chemistry.g9.v1.u04.k001",
+    "chemistry.g9.v1.u04.k002",
+    "chemistry.g9.v1.u04.k003",
+    "chemistry.g9.v1.u04.k004",
+    "chemistry.g9.v1.u04.k009",
+    "chemistry.g9.v1.u04.k010",
+    "chemistry.g9.v1.u04.k011",
+    "chemistry.g9.v1.u04.k012",
+    "chemistry.g9.v1.u04.k013",
+    "chemistry.g9.v1.u04.k014"
+   ]
+  },
+  "u04.l2": {
+   "old": [
+    "chemistry.g9.v1.u04.k005"
+   ],
+   "new": [
+    "chemistry.g9.v1.u04.k005",
+    "chemistry.g9.v1.u04.k015",
+    "chemistry.g9.v1.u04.k016",
+    "chemistry.g9.v1.u04.k017",
+    "chemistry.g9.v1.u04.k018",
+    "chemistry.g9.v1.u04.k019",
+    "chemistry.g9.v1.u04.k020",
+    "chemistry.g9.v1.u04.k021"
+   ]
+  },
+  "u04.l3": {
+   "old": [
+    "chemistry.g9.v1.u04.k006",
+    "chemistry.g9.v1.u04.k007",
+    "chemistry.g9.v1.u04.k008"
+   ],
+   "new": [
+    "chemistry.g9.v1.u04.k006",
+    "chemistry.g9.v1.u04.k007",
+    "chemistry.g9.v1.u04.k008",
+    "chemistry.g9.v1.u04.k022",
+    "chemistry.g9.v1.u04.k023",
+    "chemistry.g9.v1.u04.k024",
+    "chemistry.g9.v1.u04.k025",
+    "chemistry.g9.v1.u04.k026",
+    "chemistry.g9.v1.u04.k027",
+    "chemistry.g9.v1.u04.k028",
+    "chemistry.g9.v1.u04.k029",
+    "chemistry.g9.v1.u04.k032"
+   ]
+  },
+  "u05.l1": {
+   "old": [
+    "chemistry.g9.v1.u05.k001",
+    "chemistry.g9.v1.u05.k002",
+    "chemistry.g9.v1.u05.k003"
+   ],
+   "new": [
+    "chemistry.g9.v1.u05.k001",
+    "chemistry.g9.v1.u05.k002",
+    "chemistry.g9.v1.u05.k003",
+    "chemistry.g9.v1.u05.k010",
+    "chemistry.g9.v1.u05.k011",
+    "chemistry.g9.v1.u05.k012",
+    "chemistry.g9.v1.u05.k013"
+   ]
+  },
+  "u05.l2": {
+   "old": [
+    "chemistry.g9.v1.u05.k004",
+    "chemistry.g9.v1.u05.k005",
+    "chemistry.g9.v1.u05.k006",
+    "chemistry.g9.v1.u05.k007",
+    "chemistry.g9.v1.u05.k008",
+    "chemistry.g9.v1.u05.k009"
+   ],
+   "new": [
+    "chemistry.g9.v1.u05.k005",
+    "chemistry.g9.v1.u05.k006",
+    "chemistry.g9.v1.u05.k007",
+    "chemistry.g9.v1.u05.k008",
+    "chemistry.g9.v1.u05.k009",
+    "chemistry.g9.v1.u05.k014",
+    "chemistry.g9.v1.u05.k016"
+   ]
+  },
+  "u06.l1": {
+   "old": [
+    "chemistry.g9.v1.u06.k001",
+    "chemistry.g9.v1.u06.k002",
+    "chemistry.g9.v1.u06.k003"
+   ],
+   "new": [
+    "chemistry.g9.v1.u06.k001",
+    "chemistry.g9.v1.u06.k002",
+    "chemistry.g9.v1.u06.k003",
+    "chemistry.g9.v1.u06.k012",
+    "chemistry.g9.v1.u06.k013",
+    "chemistry.g9.v1.u06.k014",
+    "chemistry.g9.v1.u06.k015",
+    "chemistry.g9.v1.u06.k016",
+    "chemistry.g9.v1.u06.k017",
+    "chemistry.g9.v1.u06.k018",
+    "chemistry.g9.v1.u06.k019"
+   ]
+  },
+  "u06.l2": {
+   "old": [
+    "chemistry.g9.v1.u06.k004",
+    "chemistry.g9.v1.u06.k005",
+    "chemistry.g9.v1.u06.k007",
+    "chemistry.g9.v1.u06.k009",
+    "chemistry.g9.v1.u06.k010"
+   ],
+   "new": [
+    "chemistry.g9.v1.u06.k004",
+    "chemistry.g9.v1.u06.k005",
+    "chemistry.g9.v1.u06.k007",
+    "chemistry.g9.v1.u06.k009",
+    "chemistry.g9.v1.u06.k020",
+    "chemistry.g9.v1.u06.k021",
+    "chemistry.g9.v1.u06.k022",
+    "chemistry.g9.v1.u06.k023",
+    "chemistry.g9.v1.u06.k024",
+    "chemistry.g9.v1.u06.k025",
+    "chemistry.g9.v1.u06.k026",
+    "chemistry.g9.v1.u06.k027",
+    "chemistry.g9.v1.u06.k028"
+   ]
+  },
+  "u06.l3": {
+   "old": [
+    "chemistry.g9.v1.u06.k008"
+   ],
+   "new": [
+    "chemistry.g9.v1.u06.k008",
+    "chemistry.g9.v1.u06.k029",
+    "chemistry.g9.v1.u06.k030",
+    "chemistry.g9.v1.u06.k031",
+    "chemistry.g9.v1.u06.k032",
+    "chemistry.g9.v1.u06.k033",
+    "chemistry.g9.v1.u06.k034"
+   ]
+  },
+  "u06.x5": {
+   "old": [
+    "chemistry.g9.v1.u06.k006",
+    "chemistry.g9.v1.u06.k011"
+   ],
+   "new": [
+    "chemistry.g9.v1.u06.k006",
+    "chemistry.g9.v1.u06.k011"
+   ]
+  },
+  "u07.l1": {
+   "old": [
+    "chemistry.g9.v1.u07.k001",
+    "chemistry.g9.v1.u07.k002",
+    "chemistry.g9.v1.u07.k003",
+    "chemistry.g9.v1.u07.k004",
+    "chemistry.g9.v1.u07.k005"
+   ],
+   "new": [
+    "chemistry.g9.v1.u07.k001",
+    "chemistry.g9.v1.u07.k002",
+    "chemistry.g9.v1.u07.k003",
+    "chemistry.g9.v1.u07.k004",
+    "chemistry.g9.v1.u07.k005",
+    "chemistry.g9.v1.u07.k009",
+    "chemistry.g9.v1.u07.k010",
+    "chemistry.g9.v1.u07.k011",
+    "chemistry.g9.v1.u07.k012",
+    "chemistry.g9.v1.u07.k013",
+    "chemistry.g9.v1.u07.k014"
+   ]
+  },
+  "u07.l2": {
+   "old": [
+    "chemistry.g9.v1.u07.k006",
+    "chemistry.g9.v1.u07.k007"
+   ],
+   "new": [
+    "chemistry.g9.v1.u07.k006",
+    "chemistry.g9.v1.u07.k007",
+    "chemistry.g9.v1.u07.k008",
+    "chemistry.g9.v1.u07.k015",
+    "chemistry.g9.v1.u07.k016",
+    "chemistry.g9.v1.u07.k017",
+    "chemistry.g9.v1.u07.k018",
+    "chemistry.g9.v1.u07.k019",
+    "chemistry.g9.v1.u07.k020",
+    "chemistry.g9.v1.u07.k021",
+    "chemistry.g9.v1.u07.k023",
+    "chemistry.g9.v1.u07.k024"
+   ]
+  },
+  "u07.x6": {
+   "old": [
+    "chemistry.g9.v1.u07.k008"
+   ],
+   "new": [
+    "chemistry.g9.v1.u07.k008",
+    "chemistry.g9.v1.u07.k018"
+   ]
+  }
  }
 }
