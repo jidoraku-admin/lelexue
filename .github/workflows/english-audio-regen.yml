@@ -31,7 +31,7 @@ jobs:
       GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
       VARIANTS: ${{ inputs.variants }}
       MODE: ${{ inputs.mode }}
-      WBS: ${WBS}
+      WBS: ${{ inputs.wbs }}
     steps:
       - uses: actions/checkout@v4
 
