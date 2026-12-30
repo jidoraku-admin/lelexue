@@ -12,6 +12,7 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/sentence_blocks_adapter.dart';
 import '../domain/sentence_blocks_round.dart';
+import 'en_sentence_build_view.dart';
 import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
@@ -171,7 +172,7 @@ class _SentenceBlocksPageState extends State<SentenceBlocksPage> {
                 label: const Text('听整句'),
               ),
               EnDragScope(
-                child: DragBuildView(
+                child: EnSentenceBuildView(
                   key: ValueKey(
                     'sentence-blocks-${r.index}-${r.engine.hashCode}',
                   ),

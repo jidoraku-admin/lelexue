@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart' show CachingAssetBundle, rootBundle;
+import 'package:lelexue_english/ui/en_one_row.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/widgets/settlement_panel.dart';
 import 'package:shared/widgets/widgets.dart' show Mascot;
@@ -18,10 +19,7 @@ const _items = [
   SentenceTapItem(id: 'b', en: 'Nice to meet you.', zh: '很高兴认识你。'),
 ];
 
-const _pendingAudio = {
-  "Hello! I'm Mike Black.",
-  'Hi! My name is Wu Binbin.',
-};
+const _pendingAudio = {"Hello! I'm Mike Black.", 'Hi! My name is Wu Binbin.'};
 
 void main() {
   SpeechPlayer.enabled = false;
@@ -97,7 +95,11 @@ void main() {
       for (var u = 1; u <= 6; u++) {
         final items = sentenceTapItemsFromJson(data, 'unit$u', count: 99);
         // 第 1 单元带语音且不少于 3 个词的本单元句子只有 4 句（How are you? 等超出教材的句子已去掉，新句需补语音后再增）。
-        expect(items.length, greaterThanOrEqualTo(u == 1 ? 4 : 5), reason: 'unit$u');
+        expect(
+          items.length,
+          greaterThanOrEqualTo(u == 1 ? 4 : 5),
+          reason: 'unit$u',
+        );
         expect(
           items.map((e) => e.en.toLowerCase()).toSet().length,
           items.length,
@@ -141,7 +143,7 @@ void main() {
     ) as Text).data!;
     final words = byZh[zh]!.words;
     Finder card(String w) =>
-        find.descendant(of: find.byType(Wrap), matching: find.text(w));
+        find.descendant(of: find.byType(EnOneRow), matching: find.text(w));
     final before = {
       for (final w in words.skip(1).toSet())
         w: tester.getTopLeft(card(w).first),
@@ -200,7 +202,7 @@ void main() {
                   .toList(),
           };
           final card = find.descendant(
-            of: find.byType(Wrap),
+            of: find.byType(EnOneRow),
             matching: find.text(w),
           );
           await tester.tap(card.hitTestable().first);

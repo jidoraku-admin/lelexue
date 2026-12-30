@@ -78,6 +78,7 @@ const _film = StoryFilm(
 Widget _wrap(Widget c) => MaterialApp(home: Scaffold(body: c));
 
 void main() {
+  coverUrlTests();
   group('S-76-m 启动配置入口', () {
     test('构建参数决定初始地址：未传为空（各科退回图标卡片），传了则可解析', () {
       final saved = StoryFilmConfig.baseUrl;
@@ -137,8 +138,8 @@ void main() {
     await t
         .pumpWidget(_wrap(StoryFilmCard(film: null, onOpen: () => opened++)));
     expect(find.text('看故事'), findsNothing);
-    await t.pumpWidget(
-        _wrap(StoryFilmCard(film: _film, onOpen: () => opened++)));
+    await t
+        .pumpWidget(_wrap(StoryFilmCard(film: _film, onOpen: () => opened++)));
     expect(find.text('小灯灯的难题'), findsOneWidget);
     expect(find.text('1:00'), findsOneWidget);
     expect(opened, 0);
@@ -280,5 +281,24 @@ void main() {
     )));
     await t.pump();
     expect(fb, 2);
+  });
+}
+
+void coverUrlTests() {
+  StoryFilm film(String url, {String? cover}) => StoryFilm(
+        id: 'x',
+        title: 't',
+        url: url,
+        duration: const Duration(seconds: 1),
+        coverUrl: cover,
+      );
+  test('封面地址：没写 cover 时由片子地址推出（同目录同名换 .jpg）', () {
+    expect(film('en/en-u1-story-01-f547c31e-v6.mp4').effectiveCoverUrl,
+        'en/en-u1-story-01-f547c31e-v6.jpg');
+    expect(film('a/b.MP4').effectiveCoverUrl, 'a/b.jpg');
+  });
+  test('封面地址：数据里写了 cover 就用它；非 mp4 推不出', () {
+    expect(film('a/b.mp4', cover: 'c/d.png').effectiveCoverUrl, 'c/d.png');
+    expect(film('a/b.webm').effectiveCoverUrl, isNull);
   });
 }

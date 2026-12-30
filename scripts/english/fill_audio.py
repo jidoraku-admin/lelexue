@@ -19,6 +19,16 @@ def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
+def speakable(t):
+    """与 apps/english/lib/data/speech_player.dart 的 speakableText 同规则。"""
+    i = t.find("___")
+    if i >= 0:
+        return re.sub(r"[,，\s]+$", "", t[:i].strip())
+    if " / " in t:
+        t = " ".join(x.strip() for x in t.split(" / "))
+    return t
+
+
 def _ok(t):
     return (isinstance(t, str) and re.search(r"[A-Za-z]", t)
             and not re.search(r"[\u4e00-\u9fff]", t) and "___" not in t and "…" not in t
@@ -48,6 +58,10 @@ def spoken():
         out.add(l["exampleWord"])
     for r in A["revision"]:
         out.update(r["points"])
+    U = json.loads((ASSETS / "data/pep/unit_sentences.json").read_text(encoding="utf-8"))
+    for v in U["units"].values():
+        out.update(speakable(x) for x in v)
+    out = {speakable(t) for t in out}  # 句型模板按读法取（含 ___ 的只读前半）
     return sorted(t for t in out if _ok(t))
 
 
@@ -58,10 +72,14 @@ def main():
     a = ap.parse_args()
     idx_path = ASSETS / "audio" / "audio_index.json"
     idx = json.loads(idx_path.read_text(encoding="utf-8"))
-    miss = [t for t in spoken() if t not in idx]
+    texts = spoken()
+    # 重点句型页每条都有「慢读」：慢速档也要齐
+    slow_src = set(speakable(x) for v in json.loads((ASSETS / "data/pep/unit_sentences.json").read_text(encoding="utf-8"))["units"].values() for x in v)
+    miss = [t for t in texts if t not in idx]
+    miss_slow = [t for t in sorted(slow_src) if _ok(t) and "slow|" + t not in idx]
     if a.list or not a.model:
-        print("\n".join(miss) or "无缺口")
-        sys.exit(1 if miss else 0)
+        print("\n".join(miss + ["slow|" + t for t in miss_slow]) or "无缺口")
+        sys.exit(1 if (miss or miss_slow) else 0)
     from piper import PiperVoice
     voice = PiperVoice.load(a.model)
     for t in miss:
@@ -69,8 +87,23 @@ def main():
         with wave.open(str(ASSETS / "audio" / name), "wb") as w:
             voice.synthesize_wav(t, w)
         idx[t] = name
+    sys.path.insert(0, str(ROOT / "apps" / "english" / "tool"))
+    import gen_slow_audio as gs
+    (ASSETS / "audio" / "slow").mkdir(exist_ok=True)
+    for t in miss_slow:
+        if t not in idx:  # 慢速档由正常档拉伸得到，正常档要先有
+            name = slug(t) + ".wav"
+            with wave.open(str(ASSETS / "audio" / name), "wb") as w:
+                voice.synthesize_wav(t, w)
+            idx[t] = name
+        rate, x = gs.read(str(ASSETS / "audio" / idx[t]))
+        y = gs.stretch(x, 0.7)
+        with wave.open(str(ASSETS / "audio" / "slow" / (slug(t) + ".wav")), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
+            w.writeframes(y.tobytes())
+        idx["slow|" + t] = "slow/" + slug(t) + ".wav"
     idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"补 {len(miss)} 条")
+    print(f"补 {len(miss)} 条正常、{len(miss_slow)} 条慢速")
 
 
 if __name__ == "__main__":
