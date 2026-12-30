@@ -237,13 +237,14 @@ class _GuessSortPageState extends State<GuessSortPage> {
           phase: 1,
           step: r.setIndex + 1,
           total: r.total,
+          stepUnit: '组',
           onClose: close,
           report: englishReportButton(gameId: 'guess_sort'),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                '第 ${r.setIndex + 1} / ${r.total} 组：${s.title}',
+                s.title,
                 key: const ValueKey('guess-sort-round'),
                 textAlign: TextAlign.center,
                 style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 18),

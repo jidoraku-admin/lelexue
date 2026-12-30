@@ -95,12 +95,22 @@ List<({int rows, int cols, List<MatchPair> pairs})>? matchClearLevelsFromJson(
   }
   var pool = all;
   if (lesson != null) {
-    pool = scopeByLesson<MatchPair>(all, lesson, (p) => tags[p.id], seed: seed);
+    // 本课优先，前面课的词对最多补 4 对（EN-T-806，首轮减量）。
+    pool = scopeByLessonCapped<MatchPair>(
+      all,
+      lesson,
+      (p) => tags[p.id],
+      seed: seed,
+      maxPrior: 4,
+    );
   }
   // 近义词不同盘：同组只留一个。
   pool = pickDistinctGroups(pool, pool.length, strict: true);
   if (pool.length < 2) return null;
-  final sizes = pool.length >= 10
+  // 课内玩法首轮只出 4、6 对两关（共 10 对，首轮减量，EN-T-806）；整单元玩法（没给课号）不受限。
+  final sizes = lesson != null && pool.length >= 6
+      ? [4, 6]
+      : pool.length >= 10
       ? [4, 6, 8, 10]
       : pool.length >= 8
       ? [4, 6, 8]

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../../content/atom_palette.dart';
 import '../../content/pour_sort_model.dart';
 import '../../scoring/chemistry_scoring.dart';
 import '../back_to_learn.dart';
@@ -32,12 +33,6 @@ class InvariantLevelPage extends StatefulWidget {
   @override
   State<InvariantLevelPage> createState() => _InvariantLevelPageState();
 }
-
-const _atomColor = {
-  'H': Color(0xFF64B5F6),
-  'O': Color(0xFFE57373),
-  'Cl': Color(0xFF81C784),
-};
 
 /// 读数的行：键、行名。顺序即显示顺序。
 const _rows = [
@@ -339,8 +334,9 @@ class _InvariantLevelPageState extends State<InvariantLevelPage> {
     height: size,
     alignment: Alignment.center,
     decoration: BoxDecoration(
-      color: _atomColor[sym] ?? const Color(0xFF90A4AE),
+      color: atomColorOf(sym),
       shape: BoxShape.circle,
+      border: Border.all(color: const Color(0x66506080)),
     ),
     child: Text(
       sym,
