@@ -7,6 +7,8 @@
    "Let's sing"
   ],
   "en.g3a.u01.a.hello-hi": [
+   "Bye",
+   "Goodbye",
    "Hello",
    "Hi"
   ],
@@ -28,8 +30,7 @@
   ],
   "en.g3a.u01.a.listen-do": [
    "Listen!",
-   "Smile!",
-   "Bye"
+   "Smile!"
   ],
   "en.g3a.u01.a.listen-do-cmds": [
    "Look into my eyes",
