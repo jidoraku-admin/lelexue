@@ -59,8 +59,26 @@ void main() {
   });
 
   test('停用的音节 hasReading 为 false，其余为 true', () {
+    addTearDown(CharVoice.unverifiedSyllables.clear);
     expect(CharVoice.hasReading('tiān'), isTrue);
+    expect(CharVoice.hasReading('wāng'), isTrue);
+    CharVoice.unverifiedSyllables.addAll({'wang1', 'bei0'});
     expect(CharVoice.hasReading('wāng'), isFalse);
     expect(CharVoice.hasReading('bei'), isFalse);
+    expect(CharVoice.hasReading('tiān'), isTrue);
+  });
+
+  test('原 11 个停用音节都已有录音文件并启用（未经真人听过）', () {
+    expect(CharVoice.unverifiedSyllables, isEmpty);
+    for (final s in [
+      'ao4', 'bei0', 'bi4', 'er3', 'ju4', 'liao4', 'ou3', 'pin2', 'pu2', //
+      'wa1', 'wang1',
+    ]) {
+      expect(
+        File('assets/tongbian/g3a/voice/syllables/$s.mp3').existsSync(),
+        isTrue,
+        reason: s,
+      );
+    }
   });
 }
