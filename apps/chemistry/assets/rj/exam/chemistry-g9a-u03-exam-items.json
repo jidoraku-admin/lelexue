@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "chemistry",
   "unit": "第 3 单元 物质构成的奥秘",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 79 题"
  },
  "items": [
   {
@@ -67,13 +67,13 @@
    },
    "options": [
     {
-     "text": "品红会变成水"
+     "text": "品红与水反应生成了新物质"
     },
     {
      "text": "构成物质的粒子在不断运动"
     },
     {
-     "text": "水分子会消失"
+     "text": "品红粒子受重力沉到水底"
     }
    ],
    "answer": {
@@ -155,13 +155,13 @@
    },
    "options": [
     {
-     "text": "只有分子"
+     "text": "分子、原子、中子"
     },
     {
      "text": "分子、原子、离子"
     },
     {
-     "text": "只有电子"
+     "text": "分子、质子、电子"
     }
    ],
    "answer": {
@@ -287,13 +287,13 @@
    },
    "options": [
     {
-     "text": "在不断运动"
+     "text": "总是在不停运动"
     },
     {
-     "text": "之间有间隔"
+     "text": "彼此之间有间隔"
     },
     {
-     "text": "质量和体积都很小"
+     "text": "质量体积都极小"
     }
    ],
    "answer": {
@@ -375,13 +375,13 @@
    },
    "options": [
     {
-     "text": "墨水在水中扩散"
+     "text": "墨水滴入水中会扩散开"
     },
     {
-     "text": "一滴水中约含 10 的 21 次方个水分子"
+     "text": "一滴水中含有极多水分子"
     },
     {
-     "text": "气体容易被压缩"
+     "text": "气体受压后体积缩小"
     }
    ],
    "answer": {
@@ -463,13 +463,13 @@
    },
    "options": [
     {
-     "text": "分子变大了"
+     "text": "分子受热后体积变大"
     },
     {
      "text": "温度越高，分子运动越快"
     },
     {
-     "text": "分子数目变多"
+     "text": "温度升高分子数目增多"
     }
    ],
    "answer": {
@@ -579,94 +579,6 @@
    "status": "draft"
   },
   {
-   "id": "chemistry.g9.v1.u03.e014",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u03.k012"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "该实验说明？"
-   },
-   "options": [
-    {
-     "text": "酚酞会运动"
-    },
-    {
-     "text": "浓氨水能变成酚酞"
-    },
-    {
-     "text": "氨分子在不断运动"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "A、B 不接触而 A 变红，说明氨分子运动过去。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u03.e015",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u03.k012"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 2,
-   "stem": {
-    "text": "把该装置放入热水中，酚酞变红的速度会？"
-   },
-   "options": [
-    {
-     "text": "变快"
-    },
-    {
-     "text": "变慢"
-    },
-    {
-     "text": "不变"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "温度升高，分子运动加快。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "chemistry.g9.v1.u03.e016",
    "subject": "chemistry",
    "stage": "junior",
@@ -730,10 +642,10 @@
      "text": "分子之间的间隔变大"
     },
     {
-     "text": "分子体积变大"
+     "text": "分子本身的体积变大"
     },
     {
-     "text": "分子数目增多"
+     "text": "分子的数目逐渐增多"
     }
    ],
    "answer": {
@@ -1079,13 +991,13 @@
    },
    "options": [
     {
-     "text": "原子变成别的原子"
+     "text": "原子再分成更小粒子并重新组合"
     },
     {
-     "text": "分子变小"
+     "text": "分子相互碰撞直接结合成新分子"
     },
     {
-     "text": "分子分成原子，原子重新组合成新分子"
+     "text": "分子分成原子，原子重新组合"
     }
    ],
    "answer": {
@@ -1255,13 +1167,13 @@
    },
    "options": [
     {
-     "text": "氢分子"
+     "text": "氢分子和氯分子"
     },
     {
      "text": "氢原子和氯原子"
     },
     {
-     "text": "氯分子"
+     "text": "氢分子和氯化氢分子"
     }
    ],
    "answer": {
@@ -1475,13 +1387,13 @@
    },
    "options": [
     {
-     "text": "质子和中子"
+     "text": "质子与中子两部分"
     },
     {
-     "text": "分子和电子"
+     "text": "中子与核外电子两部分"
     },
     {
-     "text": "原子核和核外电子"
+     "text": "原子核与核外电子两部分"
     }
    ],
    "answer": {
@@ -1651,13 +1563,13 @@
    },
    "options": [
     {
-     "text": "原子里没有带电的粒子"
+     "text": "原子中没有任何带电的粒子"
     },
     {
-     "text": "质子所带正电荷与电子所带负电荷数量相等、电性相反"
+     "text": "质子与电子电量相等、电性相反"
     },
     {
-     "text": "中子带负电荷"
+     "text": "中子所带负电与质子抵消"
     }
    ],
    "answer": {
@@ -1871,13 +1783,13 @@
    },
    "options": [
     {
-     "text": "中子数"
+     "text": "原子的中子数目"
     },
     {
-     "text": "相对原子质量"
+     "text": "原子的相对质量"
     },
     {
-     "text": "质子数（核电荷数）"
+     "text": "原子的质子数目"
     }
    ],
    "answer": {
@@ -1915,13 +1827,13 @@
    },
    "options": [
     {
-     "text": "该电子层上的电子数"
+     "text": "该电子层的电子数"
     },
     {
-     "text": "质子数"
+     "text": "该原子的质子数"
     },
     {
-     "text": "中子数"
+     "text": "该原子的中子数"
     }
    ],
    "answer": {
@@ -2311,18 +2223,18 @@
    },
    "options": [
     {
-     "text": "1（通常省略不写）"
+     "text": "克（g）"
     },
     {
-     "text": "克"
+     "text": "千克（kg）"
     },
     {
-     "text": "千克"
+     "text": "1（常省略）"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -2531,13 +2443,13 @@
    },
    "options": [
     {
-     "text": "中子数"
+     "text": "核内中子数"
     },
     {
-     "text": "质子数（核电荷数）"
+     "text": "核内质子数"
     },
     {
-     "text": "电子数"
+     "text": "最外层电子数"
     }
    ],
    "answer": {
@@ -2971,10 +2883,10 @@
    },
    "options": [
     {
-     "text": "氧气"
+     "text": "氧气和一个氧分子"
     },
     {
-     "text": "一个氧分子"
+     "text": "一个氧原子和氧气"
     },
     {
      "text": "氧元素和一个氧原子"
@@ -3235,13 +3147,13 @@
    },
    "options": [
     {
-     "text": "中子数"
+     "text": "中子数目"
     },
     {
-     "text": "核电荷数（质子数）"
+     "text": "质子数目"
     },
     {
-     "text": "相对原子质量"
+     "text": "电子层数"
     }
    ],
    "answer": {
@@ -3370,10 +3282,10 @@
      "text": "代替真实的原子"
     },
     {
-     "text": "证明原子可以看见"
+     "text": "证明原子肉眼可见"
     },
     {
-     "text": "直观地表示微观粒子的结构"
+     "text": "形象表示微粒结构"
     }
    ],
    "answer": {
@@ -3411,13 +3323,13 @@
    },
    "options": [
     {
-     "text": "科学认识随新证据不断修正"
+     "text": "科学认识会随新证据而修正"
     },
     {
-     "text": "科学认识永远不变"
+     "text": "科学认识一旦形成就不变"
     },
     {
-     "text": "不需要实验证据"
+     "text": "科学认识不需要实验证据"
     }
    ],
    "answer": {
@@ -3455,13 +3367,13 @@
    },
    "options": [
     {
-     "text": "识别所有分子"
+     "text": "识别任何种类分子"
     },
     {
-     "text": "制造新分子"
+     "text": "合成各种新分子"
     },
     {
-     "text": "识别特定的目标分子"
+     "text": "识别特定目标分子"
     }
    ],
    "answer": {
@@ -3499,13 +3411,13 @@
    },
    "options": [
     {
-     "text": "医学和科学研究中识别特定分子"
+     "text": "医学上识别疾病相关分子"
     },
     {
-     "text": "制造炸药"
+     "text": "工业上合成各种炸药"
     },
     {
-     "text": "加快食物变质"
+     "text": "食品加工中加速变质"
     }
    ],
    "answer": {
@@ -3543,18 +3455,18 @@
    },
    "options": [
     {
-     "text": "所有分子都相同"
+     "text": "所有分子的结构完全相同"
     },
     {
-     "text": "不同分子有不同的结构和性质，可被选择性识别"
+     "text": "分子太小所以无法被识别"
     },
     {
-     "text": "分子不运动"
+     "text": "不同分子性质不同可被识别"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 1
+    "index": 2
    },
    "params": {
     "examPool": true

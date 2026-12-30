@@ -433,12 +433,6 @@
      "kpClass": "A"
     },
     {
-     "kpId": "chemistry.g9.v1.u03.k012",
-     "name": "探究：分子运动现象(酚酞与浓氨水)",
-     "lessonId": "chemistry.g9.v1.u03.l1",
-     "kpClass": "A"
-    },
-    {
      "kpId": "chemistry.g9.v1.u03.k013",
      "name": "分子之间有间隔(压缩、热胀冷缩、三态体积差异)",
      "lessonId": "chemistry.g9.v1.u03.l1",
@@ -910,12 +904,6 @@
      "kpId": "chemistry.g9.v1.u06.k017",
      "name": "物质的性质与结构、用途的关系",
      "lessonId": "chemistry.g9.v1.u06.l1",
-     "kpClass": "A"
-    },
-    {
-     "kpId": "chemistry.g9.v1.u06.k004",
-     "name": "实验6-3 倾倒二氧化碳(蜡烛熄灭)",
-     "lessonId": "chemistry.g9.v1.u06.l2",
      "kpClass": "A"
     },
     {
