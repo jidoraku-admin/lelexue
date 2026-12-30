@@ -455,22 +455,42 @@ class _Unit01PageState extends State<Unit01Page> {
       if (_applyPhase) {
         // MA-106：应用挑战结算也用共通结算页（乐乐、星级随首次正确率、下一步）。
         final flow = MathStepFlow.maybeOf(context);
+        final applyReached =
+            settlementStars(
+              _applyTracker.totalCorrect,
+              _applyTracker.totalAttempts,
+            ) >=
+            1;
+        final applyReplay = (
+          label: applyReached ? '再玩一组' : '再练一组',
+          key: const Key('math-replay'),
+          onTap: _replayApply,
+        );
+        final applyNext = flow?.onNext;
+        final applyForward = applyNext != null
+            ? (
+                label: (flow?.isLast ?? false) ? '完成，回到课' : '下一步',
+                key: const Key('math-settlement-next'),
+                onTap: applyNext,
+              )
+            : (
+                label: '回到课',
+                key: const Key('math-back-lesson'),
+                onTap: () => Navigator.of(context).maybePop(),
+              );
+        final applyPrimary = applyReached ? applyForward : applyReplay;
+        final applyOther = applyReached ? applyReplay : applyForward;
         return Column(
           children: [
             Expanded(
               child: mathSettlementBody(
                 firstTryCorrect: _applyTracker.totalCorrect,
                 total: _applyTracker.totalAttempts,
-                // 在步骤流里「完成，回到课」就是回课，不再另放一个「回到课」。
                 learned: mathLearnedItems([
                   for (final it in widget.applyItems)
                     if (_applyLearned.contains(_k(it)))
                       (title: it.prompt, hint: it.hint),
                 ]),
-                onReplay: _replayApply,
-                onBackToLesson: flow?.onNext == null
-                    ? () => Navigator.of(context).maybePop()
-                    : null,
               ),
             ),
             if (flow?.onNext != null)
@@ -482,12 +502,42 @@ class _Unit01PageState extends State<Unit01Page> {
                   textAlign: TextAlign.center,
                 ),
               ),
-            mathSettlementNextButton(flow),
             Text(
               '应用题答对 ${_applyTracker.totalCorrect} / ${_applyTracker.totalAttempts} 题',
               key: const Key('apply-summary'),
             ),
-            const SizedBox(height: 12),
+            Padding(
+              key: const Key('settlement-bottom-bar'),
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 640),
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 12,
+                    runSpacing: 8,
+                    children: [
+                      SizedBox(
+                        width: 300,
+                        child: LxButton.secondary(
+                          key: applyOther.key,
+                          label: applyOther.label,
+                          onPressed: applyOther.onTap,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 300,
+                        child: LxButton.primary(
+                          key: applyPrimary.key,
+                          label: applyPrimary.label,
+                          onPressed: applyPrimary.onTap,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ],
         );
       }
@@ -850,7 +900,11 @@ class _Unit01PageState extends State<Unit01Page> {
                     ),
                     const SizedBox(height: 8),
                   ],
-                  cardOf(wide && feedback == null ? (c.maxHeight - 48).clamp(0.0, 4000.0) : 0),
+                  cardOf(
+                    wide && feedback == null
+                        ? (c.maxHeight - 48).clamp(0.0, 4000.0)
+                        : 0,
+                  ),
                   // 宽屏：反馈卡紧跟题卡、同宽同圆角，一起滚，题卡底边不被截断。
                   if (wide && feedback != null) ...[
                     const SizedBox(height: 12),
