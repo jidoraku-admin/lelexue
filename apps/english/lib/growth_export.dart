@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'data/english_assets.dart';
 import 'data/progress_store.dart';
 import 'data/unit_index.dart';
+import 'data/user_scope.dart';
 
 /// 知识点名称表：knowledgePointId → 名称。名称为空或缺失的知识点不导出。
 Future<Map<String, String>> englishKnowledgePointNames() async {
@@ -38,9 +39,10 @@ Future<int> englishKnowledgePointTotal() async =>
 
 /// 今日待复习数：本科各单元复习调度中已到期的知识点数（按知识点去重）。
 ///
-/// 本科暂无调度记录时返回 0。本科进度存于设备本地、不分账号，[userId] 仅为与 hub 接口一致。
+/// 本科暂无调度记录时返回 0。本科进度存于设备本地，按学生分开保存（data/user_scope.dart），读之前先换成 [userId] 的。
 /// [now] 供测试注入，缺省取系统时间。
 Future<int> englishDueCount(String userId, {DateTime? now}) async {
+  await ensureEnglishUser(userId); // 换学生登录后读的是这名学生的本地数据
   final today = now ?? DateTime.now();
   final due = <String>{};
   for (final unit in await const UnitIndex().load()) {
@@ -59,6 +61,7 @@ Future<int> englishDueCount(String userId, {DateTime? now}) async {
 /// 所以只做了一两课时首页卡会一直显示「还没开始」，而课程页已显示进度；hub 用本数补上（取两者较大值）。
 /// 只读，不写任何存储。
 Future<int> englishStartedCount(String userId) async {
+  await ensureEnglishUser(userId);
   final names = await englishKnowledgePointNames();
   final started = <String>{};
   final lessonOf = RegExp(r'^lesson-(\d+)-');

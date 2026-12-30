@@ -14,6 +14,7 @@ import 'data/progress_sync_scope.dart';
 import 'domain/identity_service_config.dart';
 import 'domain/screen_time_limit.dart';
 import 'domain/screen_time_usage_store.dart';
+import 'data/user_scope.dart';
 import 'domain/student_identity.dart';
 import 'ui/minor_mode_scope.dart';
 import 'ui/english_session.dart';
@@ -36,7 +37,9 @@ Widget buildSubjectEntry({
 }) {
   // hub 以包依赖引用英语时，资源在 packages/lelexue_english/ 下（见 data/english_assets.dart）。
   return withEnglishAssets(
-    EnglishSession(
+    EnglishUserScopeGate(
+      userId: userId.value,
+      child: EnglishSession(
       identity: HubStudentIdentity(userId.value),
       masterySender: createMasterySender(
         sessionToken: sessionToken,
@@ -74,6 +77,7 @@ Widget buildSubjectEntry({
             ),
           ),
         ),
+      ),
       ),
     ),
   );
