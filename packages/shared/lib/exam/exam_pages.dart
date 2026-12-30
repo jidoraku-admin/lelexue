@@ -89,6 +89,7 @@ class ExamIntroPage extends StatelessWidget {
     this.onResumeDraft,
     this.onBack,
     this.subjectCode,
+    this.kindCounts,
   });
 
   final ExamScope scope;
@@ -96,6 +97,10 @@ class ExamIntroPage extends StatelessWidget {
   final ExamSpec spec;
   final ExamReadiness readiness;
   final ExamAttempt? lastAttempt;
+
+  /// 本场范围内题库的题型分布（ExamQuestion.kind → 题数）。只供展示；null 或空表示不显示。
+  /// 是题库里范围内各题型的数量，不是某一份卷子的题数（卷子点「开始」才按种子组出来）。
+  final Map<String, int>? kindCounts;
   final bool hasDraft;
   final VoidCallback onStart;
   final VoidCallback? onResumeDraft;
