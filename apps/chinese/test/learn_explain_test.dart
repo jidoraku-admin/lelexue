@@ -64,8 +64,9 @@ void main() {
 
   testWidgets('1280 宽内容居中并放大', (t) async {
     await pump(t, const Size(1280, 800));
-    final r = t.getRect(find.byKey(const ValueKey('learn-progress')));
+    final r = t.getRect(find.byKey(const ValueKey('learn-screen-0')));
     expect(r.left, greaterThan(60));
+    expect((r.left - (1280 - r.right)).abs(), lessThan(1));
     final scaler = MediaQuery.of(
       t.element(find.byKey(const ValueKey('learn-explain'))),
     ).textScaler;
