@@ -79,4 +79,9 @@ void main() {
   test('陆：释义含「陆续」', () {
     expect(_card(8, 25, '陆')['meaning'], contains('陆续'));
   });
+
+  test('庭、挑：释义补上本课古诗里的用法（洞庭是湖名；挑促织是拨动）', () {
+    expect(_card(2, 4, '庭')['meaning'], contains('洞庭'));
+    expect(_card(2, 4, '挑')['meaning'], contains('拨动'));
+  });
 }
