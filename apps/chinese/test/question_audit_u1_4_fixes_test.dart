@@ -61,7 +61,7 @@ void main() {
     expect(_byId(u1, 'sfw39')['sentence'], contains('摇篮'));
   });
 
-  test('找茬 spot-u1-4 / spot-u4-2：正确字在选项里，错字下标对得上，单错点', () {
+  test('找茬 spot-u1-4 / spot-u4-2：正确字在选项里、选项不含原错字，错字下标对得上，单错点', () {
     final root = _json('chinese-g3a-spot-items.json') as Map<String, dynamic>;
     for (final id in ['spot-u1-4', 'spot-u4-2']) {
       final p = _byId(root, id);
@@ -71,7 +71,7 @@ void main() {
       final e = errors.single as Map<String, dynamic>;
       expect(text[e['at'] as int], e['wrong'], reason: id);
       expect(e['options'], contains(e['right']), reason: id);
-      expect(e['options'], contains(e['wrong']), reason: id);
+      expect(e['options'], isNot(contains(e['wrong'])), reason: '$id 选项里不放原错字（CH-243）');
       expect((e['options'] as List).first, isNot(e['right']), reason: '$id 正确字不放第 1 位');
     }
     expect(jsonEncode(root), isNot(contains('涌跃')));
