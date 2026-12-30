@@ -4562,10 +4562,7 @@
               "pdfPages": "138",
               "learn": {
                 "lessonId": "ch05-l5",
-                "keyPoints": [
-                  3,
-                  4
-                ],
+                "keyPoints": [],
                 "screens": [
                   2,
                   4
@@ -4613,7 +4610,7 @@
                 "lessonId": "ch05-l5",
                 "keyPoints": [
                   0,
-                  4
+                  3
                 ],
                 "screens": [
                   0,
