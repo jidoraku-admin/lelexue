@@ -4,6 +4,7 @@ import '../domain/kp_codes.dart';
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -96,6 +97,8 @@ class _LessonListPageState extends State<LessonListPage> {
 
   Future<_Loaded> _load() async {
     final unit = await const UnitRepository().load(widget.assetPath);
+    // 当前学习位置（反馈入口据此补单元、课）。
+    LearningLocation.enterUnit('english', unit.code);
     final store = ProgressStore(unitCode: unit.code);
     await loadLearnContent(unit.code);
     final banks = await const QuestionTypeBankRepository().load(
@@ -156,6 +159,12 @@ class _LessonListPageState extends State<LessonListPage> {
     );
   }
 
+  void _enterLesson(_Loaded d, Lesson lesson) => LearningLocation.enterLesson(
+    'english',
+    d.unit.code,
+    '${lesson.number}',
+  );
+
   void _reload() {
     final next = _load();
     setState(() {
@@ -176,6 +185,7 @@ class _LessonListPageState extends State<LessonListPage> {
     Lesson lesson, {
     LearnScreenType? startAt,
   }) async {
+    _enterLesson(d, lesson);
     final content = learnContentForUnit(d.unit.code);
     if (content == null) return;
     Future<void> done() async {
@@ -286,6 +296,7 @@ class _LessonListPageState extends State<LessonListPage> {
     Lesson lesson, {
     bool resume = true,
   }) async {
+    _enterLesson(d, lesson);
     if (lessonNeedsLearnFirst(
       d.progress,
       lesson,
@@ -310,13 +321,17 @@ class _LessonListPageState extends State<LessonListPage> {
           stages: stages,
           startAt: start,
           onStage: (stage, o) async {
-            // 玩到这一关结束就算练过：至少 1★，答得好再加星（与原来各步骤一致）。
-            final stars = bankStepStars(o.firstTryCorrect, o.total).clamp(1, 3);
+            // 首答正确率 ≥80% 才给 1★（EN-T-804，不再「玩完即 1★」）；不到的标「还需再练」，不卡死。
+            final stars = bankStepStars(o.firstTryCorrect, o.total);
             // 同一课里用同一个玩法的几个步骤（第 1 课认读、听选）一起记。
             var changed = false;
             for (final st in stage.allSteps) {
               if (stars > lessonStepStars(d.progress, st, d.unit)) {
                 d.progress.record(st.level.id, stars);
+                changed = true;
+              }
+              if (!d.progress.tried.contains(st.level.id)) {
+                d.progress.markTried(st.level.id);
                 changed = true;
               }
             }
@@ -352,6 +367,7 @@ class _LessonListPageState extends State<LessonListPage> {
   }
 
   Future<void> _openStep(_Loaded d, Lesson lesson, LessonStep step) async {
+    _enterLesson(d, lesson);
     if (lessonNeedsLearnFirst(
       d.progress,
       lesson,
@@ -372,12 +388,18 @@ class _LessonListPageState extends State<LessonListPage> {
         MaterialPageRoute(
           builder: (_) =>
               build(widget.assetPath, lesson.number, (score, total) async {
-                // 玩到结算页就算练过：至少 1★，答得好再加星。
-                final stars = bankStepStars(score, total).clamp(1, 3);
+                // 首答正确率 ≥80% 才给 1★（EN-T-804）；不到的标「还需再练」。
+                final stars = bankStepStars(score, total);
+                var changed = false;
                 if (stars > lessonStepStars(d.progress, step, d.unit)) {
                   d.progress.record(step.level.id, stars);
-                  await d.store.save(d.progress);
+                  changed = true;
                 }
+                if (!d.progress.tried.contains(step.level.id)) {
+                  d.progress.markTried(step.level.id);
+                  changed = true;
+                }
+                if (changed) await d.store.save(d.progress);
               }),
         ),
       );
@@ -605,6 +627,20 @@ class _LessonListPageState extends State<LessonListPage> {
     return x.learn && x.practice;
   }
 
+  /// 玩过但首答正确率不到 80% 的步骤：不给星，课卡写明「还需再练」（EN-T-804）。
+  List<Widget> _retryHint(_Loaded d, Lesson lesson) {
+    final retry = lesson.steps.any((s) => d.progress.needsRetry(s.level.id));
+    if (!retry) return const [];
+    return [
+      const SizedBox(height: 4),
+      Text(
+        '还需再练：有一关首答没到 80%，再玩一次就能拿星',
+        key: ValueKey<String>('lesson-${lesson.number}-retry'),
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+    ];
+  }
+
   /// 玩了一部分但还没全部玩完：课上的星取各步最低，会显示 0 颗，
   /// 这里写明「已完成 k/N 步，全部完成后给星」，满分的孩子才不会困惑（重玩复验）。
   List<Widget> _partialHint(_Loaded d, Lesson lesson, int stars) {
@@ -655,6 +691,7 @@ class _LessonListPageState extends State<LessonListPage> {
               const SizedBox(height: 4),
               _lights(d, lesson),
               ..._partialHint(d, lesson, stars),
+              ..._retryHint(d, lesson),
               const SizedBox(height: 8),
               _primaryButton(d, lessons, i),
               const SizedBox(height: 8),
@@ -849,12 +886,19 @@ class _LessonListPageState extends State<LessonListPage> {
               key: ValueKey<String>('play-${lesson.number}-${g.key}'),
               label: '玩 · ${g.value.title}',
               expand: false,
-              onPressed: () => Navigator.of(context).push<void>(
-                MaterialPageRoute(
-                  builder: (_) =>
-                      g.value.build(widget.assetPath, lesson.number),
-                ),
-              ),
+              onPressed: () {
+                LearningLocation.enterLesson(
+                  'english',
+                  d.unit.code,
+                  '${lesson.number}',
+                );
+                Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        g.value.build(widget.assetPath, lesson.number),
+                  ),
+                );
+              },
             ),
         ],
       ),

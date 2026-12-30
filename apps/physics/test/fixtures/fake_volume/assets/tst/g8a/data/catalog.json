@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "subject": "physics",
+  "edition": "tst",
+  "volume": "g8a",
+  "root": "assets/tst/g8a/",
+  "levelsIndex": "assets/tst/g8a/data/levels.json",
+  "units": [
+    {
+      "code": "u01",
+      "key": "ch07",
+      "chapterLabel": "第一章",
+      "title": "第一章 力（假）",
+      "unlockAfter": [],
+      "badge": "",
+      "lessons": [
+        {
+          "code": "l01",
+          "title": "力（假）"
+        },
+        {
+          "code": "l02",
+          "title": "弹力（假）"
+        }
+      ],
+      "levels": [
+        {
+          "id": "ch07-force-concept",
+          "lesson": 1,
+          "extraLessons": [
+            2
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "type": "levels"
+        }
+      ],
+      "review": {
+        "title": "第一章 复习（假）",
+        "asset": "ch07-review.json"
+      },
+      "boss": {
+        "page": "basket_boss",
+        "title": "第一章 Boss（假）",
+        "asset": "bossbasket-ch07.json"
+      }
+    }
+  ]
+}

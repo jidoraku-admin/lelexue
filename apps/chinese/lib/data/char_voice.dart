@@ -1,8 +1,9 @@
 import 'package:audioplayers/audioplayers.dart';
 
+import '../audio/guarded_play.dart';
 import 'asset_paths.dart';
 
-/// 生字单字读音（CH-73）：文件 `voice/chars/<码位十六进制>.mp3`。播放失败一律静默。
+/// 生字单字读音（CH-73）：文件 `voice/chars/<码位十六进制>.mp3`。播放失败走 AudioFailureReporter（日志加提示），不再静默。
 class CharVoice {
   /// 读音文件已入库（PR #4124），生字卡喇叭可点；缺文件时 play 静默。
   static const bool ready = true;
@@ -30,15 +31,8 @@ class CharVoice {
     if (!ready || !enabled || char.isEmpty) return;
     final dir = chineseVolumeDir(edition: edition, volume: volume);
     final file = '$dir/voice/chars/${fileName(char)}';
-    try {
-      final p = _player ??= AudioPlayer()..audioCache = AudioCache(prefix: '');
-      await p.stop();
-      try {
-        await p.play(AssetSource('packages/lelexue_chinese/$file'));
-      } catch (_) {
-        await p.play(AssetSource(file));
-      }
-    } catch (_) {}
+    final p = _player ??= AudioPlayer()..audioCache = AudioCache(prefix: '');
+    await playGuarded(p, '单字读音 $char', file);
   }
 
   void dispose() => _player?.dispose();

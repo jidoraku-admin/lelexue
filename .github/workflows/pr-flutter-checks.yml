@@ -10,6 +10,11 @@ permissions:
   contents: read
   pull-requests: write
 
+# 同一 PR 有新提交就取消旧检查，少占并发
+concurrency:
+  group: pr-flutter-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   flutter:
     # 按作业分流到 Lisa 自托管运行器：仓库变量 SELF_HOSTED_JOBS 为逗号分隔、无空格的清单（本作业的名字是 flutter），
@@ -48,7 +53,10 @@ jobs:
         if: steps.pk.outputs.pkgs != ''
         run: |
           pip install pyyaml >/dev/null 2>&1 || true
-          python3 scripts/check_pubspec_assets.py ${{ steps.pk.outputs.pkgs }}
+          # 检查脚本取 main 上的版本：PR 分支若还没合并 main，自己的 checkout 里没有这个脚本
+          git fetch -q --depth=1 origin main
+          git show FETCH_HEAD:scripts/check_pubspec_assets.py > "$RUNNER_TEMP/check_pubspec_assets.py"
+          python3 "$RUNNER_TEMP/check_pubspec_assets.py" ${{ steps.pk.outputs.pkgs }}
 
       - name: analyze 与 test
         id: run
