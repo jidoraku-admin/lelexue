@@ -79,6 +79,7 @@ class FeedbackButton extends StatelessWidget {
         content: Text(switch (result) {
           FeedbackResult.ok => '已收到，谢谢你帮我们改进',
           FeedbackResult.rateLimited => '今天提交得够多啦，明天再来吧。',
+          FeedbackResult.queued => '没发出去，已保存，会再试',
           _ => '没发出去，请稍后再试',
         }),
       ),
