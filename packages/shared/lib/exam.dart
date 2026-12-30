@@ -9,7 +9,6 @@ export 'exam/exam_scorer.dart';
 export 'exam/exam_spec_codec.dart';
 export 'exam/exam_weak_points.dart';
 export 'exam/exam_spec_source.dart';
-export 'exam/exam_weak_points.dart';
 export 'exam/exam_controller.dart';
 export 'exam/exam_pages.dart';
 export 'exam/exam_flow.dart';
