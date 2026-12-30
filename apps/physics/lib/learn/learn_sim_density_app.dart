@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// (名称, 质量 g, 体积 cm³)
 const List<(String, double, double)> kDensityAppSamples = [
-  ('铁块', 78, 10),
+  ('铁块', 79, 10),
   ('铝块', 27, 10),
   ('铜块', 89, 10),
   ('冰块', 9, 10),
@@ -11,7 +11,7 @@ const List<(String, double, double)> kDensityAppSamples = [
 
 /// 常见物质密度 g/cm³。
 const Map<String, double> kDensityTable = {
-  '铁': 7.8,
+  '铁': 7.9,
   '铝': 2.7,
   '铜': 8.9,
   '冰': 0.9,
