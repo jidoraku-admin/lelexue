@@ -98,17 +98,17 @@ void main() {
         expect(compact, findsOneWidget);
         // 滚一下就能看到再玩一组（不是固定区把它挤没了）
         await t.scrollUntilVisible(
-          find.text('再玩一组'),
+          find.text('再来一次'),
           80,
           scrollable: find
               .descendant(of: compact, matching: find.byType(Scrollable))
               .first,
         );
-        final r = t.getRect(find.text('再玩一组'));
+        final r = t.getRect(find.text('再来一次'));
         expect(r.bottom, lessThanOrEqualTo(size.height));
       } else {
         expect(compact, findsNothing);
-        expect(find.text('再玩一组'), findsOneWidget);
+        expect(find.text('再来一次'), findsOneWidget);
       }
     });
   }

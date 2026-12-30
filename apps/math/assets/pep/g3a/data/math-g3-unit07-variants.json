@@ -318,6 +318,186 @@
       },
       "version": 1,
       "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.v008",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k014"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "用 2、5、7 三张卡片中的两张摆两位数，数字不能重复。十位是 5 的两位数有哪些？"
+      },
+      "options": [
+        {
+          "text": "52 和 57"
+        },
+        {
+          "text": "55 和 57"
+        },
+        {
+          "text": "25 和 75"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：十位定了 5，个位从剩下的里选。"
+      },
+      "explanation": {
+        "text": "十位是 5，个位只能是 2 或 7，所以是 52 和 57。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.v009",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k014"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "用 2、5、7 三张卡片摆两位数，数字不能重复，一共能摆几个？"
+      },
+      "options": [
+        {
+          "text": "6 个"
+        },
+        {
+          "text": "3 个"
+        },
+        {
+          "text": "9 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：十位有 3 种选法，个位有 2 种。"
+      },
+      "explanation": {
+        "text": "3 × 2 = 6，一共 6 个：25、27、52、57、72、75。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.v010",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k015"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "去学校，走路有 2 条路，坐车有 3 路。只选一种方式去，一共有几种选法？"
+      },
+      "options": [
+        {
+          "text": "5 种"
+        },
+        {
+          "text": "6 种"
+        },
+        {
+          "text": "1 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：只选一种方式，用加法。"
+      },
+      "explanation": {
+        "text": "只选一种方式，2 + 3 = 5（种）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.v011",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k015"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "先走路到车站（2 条路），再坐车（3 路）去学校，分两步，一共有几种走法？"
+      },
+      "options": [
+        {
+          "text": "6 种"
+        },
+        {
+          "text": "5 种"
+        },
+        {
+          "text": "2 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分两步搭配，用乘法。"
+      },
+      "explanation": {
+        "text": "分两步搭配，2 × 3 = 6（种）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
     }
   ]
 }
