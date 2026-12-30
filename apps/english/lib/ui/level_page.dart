@@ -288,7 +288,12 @@ class _LevelPageState extends State<LevelPage> {
       child: LessonScaffold(
         subject: 'english',
         title: level.title,
-        phase: 1,
+        phase:
+            (level.isBoss ||
+                level.stage == Stage.review ||
+                level.stage == Stage.remediation)
+            ? 2
+            : 1,
         onClose: () => Navigator.of(context).maybePop(),
         report: englishReportButton(gameId: 'level'),
         body: Column(
@@ -376,7 +381,7 @@ class _LevelPageState extends State<LevelPage> {
           const SizedBox(height: 16),
           if (_spellMode(q))
             SpellPad(
-            key: ValueKey('spell-${run.index}-${q.id}'),
+              key: ValueKey('spell-${run.index}-${q.id}'),
               word: q.options[q.answer],
               enabled: !run.lastCorrect,
               // 点错一张牌记一次错（与选错同一条路径）；拼完记答对。
