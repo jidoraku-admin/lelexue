@@ -18,12 +18,12 @@ import 'package:shared/widgets/widgets.dart'
         ChoiceTile,
         LessonScaffold,
         LxColors,
-        SettlementLearnedItem,
-        SettlementPanel;
+        SettlementLearnedItem;
 
 import '../domain/streak.dart';
 import 'learn_page.dart';
 import '../feedback_entry.dart';
+import 'chinese_settlement.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
@@ -195,10 +195,9 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
-          height: 480,
-          child: SettlementPanel(
+          height: 560,
+          child: chineseSettlement(
             key: const ValueKey('pick-settlement'),
-            completed: _engine.won,
             firstTryCorrect: _engine.won
                 ? (widget.config.targets.length - _wrong.length).clamp(
                     0,
@@ -206,6 +205,7 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
                   )
                 : 0,
             total: widget.config.targets.length,
+            learnedTitle: '这一局学到了什么',
             learned: [
               for (final t in widget.config.targets)
                 SettlementLearnedItem(
@@ -216,9 +216,7 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
                 ),
             ],
             onReplay: () => setState(_begin),
-            onNext:
-                widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
-            onBackToLesson:
+            onForward:
                 widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
           ),
         ),

@@ -837,40 +837,33 @@ class _ScrollWithMoreHintState extends State<_ScrollWithMoreHint> {
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) => _check());
-    return Stack(
+    // 提示放在滚动区下方、单独占一行（不再浮在内容上面压住图和选项）。
+    return Column(
       children: [
-        NotificationListener<ScrollNotification>(
-          onNotification: (_) {
-            _check();
-            return false;
-          },
-          child: SingleChildScrollView(
-            controller: _controller,
-            // 底部留白：滑到底时最后一项完整露出，不贴着底栏。
-            padding: const EdgeInsets.only(bottom: _bottomGap),
-            child: widget.child,
+        Expanded(
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (_) {
+              _check();
+              return false;
+            },
+            child: SingleChildScrollView(
+              controller: _controller,
+              // 底部留白：滑到底时最后一项完整露出，不贴着底栏。
+              padding: const EdgeInsets.only(bottom: _bottomGap),
+              child: widget.child,
+            ),
           ),
         ),
         if (_more)
-          const Positioned(
+          const Padding(
             key: ValueKey('learn-more-hint'),
-            left: 0,
-            right: 0,
-            bottom: 0,
+            padding: EdgeInsets.only(top: 2),
             child: IgnorePointer(
-              child: Center(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: Color(0xF2FFFFFF),
-                    borderRadius: BorderRadius.all(Radius.circular(12)),
-                  ),
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-                    child: Text(
-                      '↓ 往下滑，还有',
-                      style: TextStyle(color: LxColors.textSecondary),
-                    ),
-                  ),
+              child: Text(
+                '↓ 往下滑，还有',
+                style: TextStyle(
+                  fontSize: 13,
+                  color: LxColors.textSecondary,
                 ),
               ),
             ),

@@ -14,11 +14,11 @@ import 'package:shared/widgets/widgets.dart'
         LessonScaffold,
         LxCard,
         LxColors,
-        SettlementLearnedItem,
-        SettlementPanel;
+        SettlementLearnedItem;
 
 import '../domain/streak.dart';
 import '../domain/radical_pick_session.dart';
+import 'chinese_settlement.dart';
 import 'learn_page.dart';
 import '../feedback_entry.dart';
 
@@ -150,12 +150,6 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
           ],
           if (_wrongNow) const BackToLearnButton(kind: 'char'),
           const SizedBox(height: 16),
-          if (_explain == null && q != null && _streak.needsHint)
-            const Text(
-              '没关系，这一题给你个提示：看带框的字。',
-              key: ValueKey('hint-note'),
-              style: TextStyle(color: LxColors.text),
-            ),
           if (_explain != null)
             LxCard(
               key: const ValueKey('explain-card'),
@@ -189,9 +183,8 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
                 key: ValueKey('option-${q.options[i].id}'),
                 subject: 'chinese',
                 label: q.options[i].prompt,
-                state: _streak.needsHint && q.options[i].id == q.answer.id
-                    ? ChoiceState.selected
-                    : ChoiceState.normal,
+                // 作答前不框出答案、不提示方法。
+                state: ChoiceState.normal,
                 onTap: () => _pick(i),
               ),
               const SizedBox(height: 8),
@@ -204,33 +197,31 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
               style: const TextStyle(color: LxColors.text),
             ),
             SizedBox(
-              height: 480,
-              child: SettlementPanel(
+              height: 560,
+              child: chineseSettlement(
                 key: const ValueKey('rp-settlement'),
-                completed: true,
                 firstTryCorrect: (_session.total - _missed.length).clamp(
                   0,
                   _session.total,
                 ),
                 total: _session.total,
+                // 只列首次答错的题；没答错就不列。
                 learned: [
                   for (final q in widget.config.questions)
-                    SettlementLearnedItem(
-                      title: q.sound
-                          ? '读「${q.radical}」的字是「${q.answer.prompt}」'
-                          : '偏旁「${q.radical}」配「${q.answer.prompt}」',
-                      explanation: q.answer.hint?.isNotEmpty == true
-                          ? q.answer.hint!
-                          : (q.sound
-                                ? '「${q.answer.prompt}」读作「${q.radical}」。'
-                                : '「${q.answer.prompt}」是带「${q.radical}」偏旁的字。'),
-                    ),
+                    if (_missed.contains(q.answer.id))
+                      SettlementLearnedItem(
+                        title: q.sound
+                            ? '错题：读「${q.radical}」的字是「${q.answer.prompt}」'
+                            : '错题：偏旁「${q.radical}」配「${q.answer.prompt}」',
+                        explanation: q.answer.hint?.isNotEmpty == true
+                            ? q.answer.hint!
+                            : (q.sound
+                                  ? '「${q.answer.prompt}」读作「${q.radical}」。'
+                                  : '「${q.answer.prompt}」是带「${q.radical}」偏旁的字。'),
+                      ),
                 ],
-                onNext:
-                    widget.onExit ??
-                    () => Navigator.maybeOf(context)?.maybePop(),
                 onReplay: _restart,
-                onBackToLesson:
+                onForward:
                     widget.onExit ??
                     () => Navigator.maybeOf(context)?.maybePop(),
               ),

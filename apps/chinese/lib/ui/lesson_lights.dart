@@ -33,8 +33,9 @@ class LessonLights extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    // 窄屏课卡里文字栏很窄：灯放不下一行就折行，不溢出。
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         _lamp('学', learned),
         _lamp('练', practiced),

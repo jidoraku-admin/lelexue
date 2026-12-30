@@ -165,7 +165,7 @@ void main() {
     expect(find.text('开始学习'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('chinese-continue')));
     await t.pumpAndSettle();
-    expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+    expect(find.byKey(const ValueKey('lesson-heading')), findsOneWidget);
   });
 
   UnitLearn learnUnit() =>

@@ -158,13 +158,13 @@ void main() {
           ),
         );
         await t.pumpAndSettle();
-        expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+        expect(find.byKey(const ValueKey('lesson-heading')), findsOneWidget);
         await t.tap(find.byKey(const ValueKey('lesson-back')));
         await t.pumpAndSettle();
         // 2) 点卡片中心坐标（模拟自动点测按坐标点击）
         await t.tapAt(t.getCenter(find.byKey(const ValueKey('lesson-1'))));
         await t.pumpAndSettle();
-        expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+        expect(find.byKey(const ValueKey('lesson-heading')), findsOneWidget);
       });
     }
 
@@ -197,14 +197,14 @@ void main() {
       await t.pump();
       await t.pumpAndSettle();
       expect(find.byType(StoryPage), findsOneWidget);
-      expect(find.byKey(const ValueKey('lesson-title')), findsNothing);
+      expect(find.byKey(const ValueKey('lesson-heading')), findsNothing);
       t.state<NavigatorState>(find.byType(Navigator).first).pop();
       await t.pumpAndSettle();
       await t.pumpAndSettle(const Duration(seconds: 6));
       // 本测试没有「学」数据，练不被「先学」拦住：点「练」灯直接进课页。
       await t.tap(lamp('练'));
       await t.pumpAndSettle();
-      expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+      expect(find.byKey(const ValueKey('lesson-heading')), findsOneWidget);
       for (final s in chineseLessonSteps) {
         expect(find.byKey(ValueKey('step-$s')), findsOneWidget, reason: s);
       }

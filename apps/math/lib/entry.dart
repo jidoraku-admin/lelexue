@@ -72,8 +72,12 @@ Widget buildSubjectEntry({
   Stage? stage,
   String? Function()? sessionToken,
   Future<String?> Function(String? failed)? renewToken,
+  String? edition,
+  String? volume,
 }) {
   return MathCatalogGate(
+    edition: edition,
+    volume: volume,
     child: MathEntry(
       sessionToken: sessionToken,
       renewToken: renewToken,
@@ -82,31 +86,89 @@ Widget buildSubjectEntry({
       storage: ProgressStorageHolder.current,
       onExit: onExit,
       // hub 引用数学包时必须用包路径，否则第 1 单元读取失败（#191）。
-      loadUnit01Source: () => rootBundle.loadString(unit01PackageAssetPath),
+      // 取当前册的第一单元数据文件（换册后不能沿用默认册的路径）。
+      loadUnit01Source: () => rootBundle.loadString(
+        packageAssetPath(mathUnitManifest.first.dataFile!),
+      ),
     ),
   );
 }
 
 /// 目录数据加载门（MA-49-a）：目录装好前显示加载圈，失败时给出提示；已装好则直接进入。
+///
+/// [edition]、[volume]（S-54-a 第 2.2 节）为 hub 选定的版本与册；null 沿用已装目录或默认册，
+/// 未发布的册回落默认册。装入的册与所选不同则重装（换册）。
 class MathCatalogGate extends StatefulWidget {
-  const MathCatalogGate({super.key, required this.child});
+  const MathCatalogGate({
+    super.key,
+    required this.child,
+    this.edition,
+    this.volume,
+    this.read,
+  });
 
   final Widget child;
+  final String? edition;
+  final String? volume;
+
+  /// 资源读取（仅测试注入；默认读包内资源）。
+  final MathAssetReader? read;
 
   @override
   State<MathCatalogGate> createState() => _MathCatalogGateState();
 }
 
 class _MathCatalogGateState extends State<MathCatalogGate> {
-  late final Future<void> _ready = MathCatalogRegistry.isInstalled
-      ? Future.value()
-      : loadMathCatalog(loadMathAsset).then((_) {});
+  Future<void>? _ready;
+
+  /// 已装目录是否就是所选的册（未指定则认当前已装的）。
+  bool _satisfied() {
+    if (!MathCatalogRegistry.isInstalled) return false;
+    final c = MathCatalogRegistry.current;
+    final e = widget.edition, v = widget.volume;
+    if (v == null && e == null) return true;
+    return (e == null || e == c.edition) && (v == null || v == c.volume);
+  }
+
+  void _prepare() {
+    if (_satisfied()) {
+      _ready = null;
+      return;
+    }
+    _ready = loadMathCatalog(
+      widget.read ?? loadMathAsset,
+      edition: widget.edition,
+      volume: widget.volume,
+      force: true,
+    ).then((_) {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _prepare();
+  }
+
+  @override
+  void didUpdateWidget(MathCatalogGate old) {
+    super.didUpdateWidget(old);
+    if (old.edition != widget.edition || old.volume != widget.volume) {
+      _prepare();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    if (MathCatalogRegistry.isInstalled) return widget.child;
+    final ready = _ready;
+    if (ready == null) {
+      final c = MathCatalogRegistry.current;
+      return KeyedSubtree(
+        key: ValueKey('math-vol-${c.edition}-${c.volume}'),
+        child: widget.child,
+      );
+    }
     return FutureBuilder<void>(
-      future: _ready,
+      future: ready,
       builder: (context, snap) {
         if (snap.hasError) {
           return mathLoadFrame(
@@ -122,7 +184,11 @@ class _MathCatalogGateState extends State<MathCatalogGate> {
             ),
           );
         }
-        return widget.child;
+        final c = MathCatalogRegistry.current;
+        return KeyedSubtree(
+          key: ValueKey('math-vol-${c.edition}-${c.volume}'),
+          child: widget.child,
+        );
       },
     );
   }

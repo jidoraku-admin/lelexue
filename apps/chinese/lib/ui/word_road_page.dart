@@ -12,12 +12,12 @@ import 'package:shared/widgets/widgets.dart'
         LxButton,
         LxCard,
         LxColors,
-        SettlementLearnedItem,
-        SettlementPanel;
+        SettlementLearnedItem;
 
 import '../domain/word_chain_session.dart';
 import 'word_road_board.dart';
 import '../feedback_entry.dart';
+import 'chinese_settlement.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
@@ -211,11 +211,11 @@ class _WordRoadPageState extends State<WordRoadPage> {
               style: const TextStyle(fontSize: 22, color: LxColors.text),
             ),
             Expanded(
-              child: SettlementPanel(
+              child: chineseSettlement(
                 key: const ValueKey('road-settlement'),
-                completed: true,
                 firstTryCorrect: _firstTry,
                 total: _queue.length,
+                learnedTitle: '这一局学到了什么',
                 learned: [
                   for (final r in widget.rounds)
                     SettlementLearnedItem(
@@ -225,9 +225,8 @@ class _WordRoadPageState extends State<WordRoadPage> {
                           : '含有「${r.start.key}」的词语都能接在它后面。',
                     ),
                 ],
-                onNext: () => Navigator.of(context).maybePop(),
+                onForward: () => Navigator.of(context).maybePop(),
                 onReplay: _again,
-                onBackToLesson: () => Navigator.of(context).maybePop(),
               ),
             ),
           ],
