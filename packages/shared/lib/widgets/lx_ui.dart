@@ -1500,9 +1500,7 @@ class LessonScaffold extends StatelessWidget {
                       onPressed: onClose,
                     ),
                     Expanded(
-                      child: LessonTitleText(
-                        '$title · ${phases[phase.clamp(0, 2)]}',
-                      ),
+                      child: LessonTitleText(title),
                     ),
                     if (report != null) report!,
                     SizedBox(

@@ -798,7 +798,7 @@ class _MathEntryState extends State<MathEntry> {
         continue;
       }
       last = u;
-      final lessons = lessonsOfUnit(u.unitNo).where((l) => !l.extension);
+      final lessons = lessonsOfUnit(u.unitNo);
       if (lessons.any((l) => !_learned.contains(learnLessonId(l)))) return u;
     }
     return last;
@@ -809,15 +809,15 @@ class _MathEntryState extends State<MathEntry> {
     u.unitNo == 1 ? _openUnit(u) : _openIsland(u);
   }
 
-  /// 本册课数（不含综合与实践拓展课）与已学课数。
+  /// 本册课数（含综合与实践拓展课，共 40 课）与已学课数。
   int get _totalLessons => [
     for (final u in mathUnitManifest)
-      ...lessonsOfUnit(u.unitNo).where((l) => !l.extension),
+      ...lessonsOfUnit(u.unitNo),
   ].length;
 
   int get _learnedLessons => [
     for (final u in mathUnitManifest)
-      ...lessonsOfUnit(u.unitNo).where((l) => !l.extension),
+      ...lessonsOfUnit(u.unitNo),
   ].where((l) => _learned.contains(learnLessonId(l))).length;
 
   /// 数学横幅上的深色字（在浅薄荷底与白色底衬上 ≥ 4.5:1，实测约 11:1）。
@@ -896,7 +896,7 @@ class _MathEntryState extends State<MathEntry> {
     final total = _totalLessons;
     final done = _learnedLessons;
     final cur = _currentUnit();
-    final lessons = lessonsOfUnit(cur.unitNo).where((l) => !l.extension);
+    final lessons = lessonsOfUnit(cur.unitNo);
     final color = LxColors.subjectColor('math');
     return LxCard(
       large: true,

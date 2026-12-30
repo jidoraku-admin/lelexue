@@ -8,7 +8,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const expected = {
-    SubjectCode.math: 38, // 本册课数，不含综合与实践拓展课（数学首页「已学 N / 38 课」同口径）
+    SubjectCode.math: 40, // 本册 7 单元 40 课（含 2 节综合与实践拓展课；数学线程确认）
     SubjectCode.english: 18, // 6 个单元 × 3 课
     SubjectCode.chinese: 26, // 课本目录 8 个单元的课
     SubjectCode.physics: 28, // 6 章的节

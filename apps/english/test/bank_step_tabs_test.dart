@@ -41,7 +41,7 @@ void main() {
       );
       await tester.pump();
       expect(find.byType(LessonScaffold), findsOneWidget);
-      expect(find.text('Lesson 1 · 练'), findsOneWidget);
+      expect(find.text('Lesson 1'), findsOneWidget);
     });
   }
 }

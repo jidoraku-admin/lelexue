@@ -166,7 +166,7 @@ void main() {
         feedback: const FeedbackSheet.correct(message: '很好'),
       ),
     ));
-    expect(find.text('加法 · 练'), findsOneWidget);
+    expect(find.text('加法'), findsOneWidget);
     expect(find.text('第 2 / 5 题'), findsOneWidget);
     expect(find.text('题干'), findsOneWidget);
     expect(find.text('✓ 答对了！'), findsOneWidget);

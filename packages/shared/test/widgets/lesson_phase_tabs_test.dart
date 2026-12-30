@@ -128,7 +128,7 @@ void main() {
     ));
     await tester.tap(find.text('go'));
     await tester.pumpAndSettle();
-    expect(find.text('闯关 · 闯'), findsOneWidget);
+    expect(find.text('闯关'), findsOneWidget);
     await tester.tap(find.byKey(const Key('lesson-phase-1')));
     await tester.pumpAndSettle();
     expect(find.text('要离开吗？'), findsOneWidget);

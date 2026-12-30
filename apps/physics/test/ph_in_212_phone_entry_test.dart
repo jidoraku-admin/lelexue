@@ -57,6 +57,6 @@ void main() {
         ),
       ),
     );
-    expect(find.textContaining('· 闯'), findsOneWidget);
+    expect(find.textContaining('闯'), findsOneWidget);
   });
 }

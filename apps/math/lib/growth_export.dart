@@ -53,19 +53,18 @@ Future<int> dueCount(String userId) async {
   }
 }
 
-/// ④ 本册课表（不含综合与实践拓展课，与数学首页「已学 N / M 课」同口径）：
+/// ④ 本册课表（含综合与实践拓展课，共 40 课，与数学首页「已学 N / M 课」同口径）：
 /// 单元序号、课序号、课名、挂的完整知识点编号。
 List<LessonRef> mathLessonRefs([MathCatalog? catalog]) {
   final c = catalog ?? MathCatalogRegistry.current;
   return [
     for (final l in c.lessons)
-      if (!l.extension)
-        LessonRef(
-          unitNo: l.unitNo,
-          lessonNo: l.lessonNo,
-          name: l.name,
-          kpIds: (l.kpIds.toList()..sort()),
-        ),
+      LessonRef(
+        unitNo: l.unitNo,
+        lessonNo: l.lessonNo,
+        name: l.name,
+        kpIds: (l.kpIds.toList()..sort()),
+      ),
   ];
 }
 
@@ -84,7 +83,6 @@ Future<Set<String>> mathLearnedLessonKeys(
   ).load();
   final out = <String>{};
   for (final l in c.lessons) {
-    if (l.extension) continue;
     final u = l.unitNo.toString().padLeft(2, '0');
     final n = l.lessonNo.toString().padLeft(2, '0');
     if (ids.contains('${l.kpPrefix}.u$u.l$n')) {

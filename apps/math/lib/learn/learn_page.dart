@@ -268,7 +268,7 @@ class _LearnPageState extends State<LearnPage> {
     final unit = widget.unitNo;
     final lessons = unit == null
         ? const <LessonSpec>[]
-        : lessonsOfUnit(unit).where((l) => !l.extension).toList();
+        : lessonsOfUnit(unit).toList();
     return Column(
       key: const Key('learn-side'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
