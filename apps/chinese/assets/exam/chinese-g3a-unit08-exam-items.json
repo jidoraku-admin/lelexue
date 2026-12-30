@@ -1,0 +1,1858 @@
+{
+  "_meta": {
+    "format": "question-model v1（单元测试专用题）",
+    "subject": "chinese",
+    "unit": "第 8 单元",
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；每个知识点 3 题，共 42 题"
+  },
+  "items": [
+    {
+      "id": "chinese.g3.v1.u08.e001",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“司马光”的“司”读音是？"
+      },
+      "options": [
+        {
+          "text": "shī"
+        },
+        {
+          "text": "sì"
+        },
+        {
+          "text": "sī"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“司”读 sī。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e002",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“众皆弃去”的“皆”读音是？"
+      },
+      "options": [
+        {
+          "text": "jiē"
+        },
+        {
+          "text": "jié"
+        },
+        {
+          "text": "jiě"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“皆”读 jiē。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e003",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“跌倒”的“跌”读音是？"
+      },
+      "options": [
+        {
+          "text": "dié"
+        },
+        {
+          "text": "diē"
+        },
+        {
+          "text": "tiē"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“跌”读 diē。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e004",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“众皆弃去”中的“皆”意思是？"
+      },
+      "options": [
+        {
+          "text": "都"
+        },
+        {
+          "text": "只"
+        },
+        {
+          "text": "不"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“皆”是“都”的意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e005",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“众皆弃去”中的“弃”意思是？"
+      },
+      "options": [
+        {
+          "text": "捡起"
+        },
+        {
+          "text": "丢下"
+        },
+        {
+          "text": "喜欢"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“弃”是丢下、离开的意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e006",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“光持石击瓮破之”中的“持”意思是？"
+      },
+      "options": [
+        {
+          "text": "丢掉"
+        },
+        {
+          "text": "背着"
+        },
+        {
+          "text": "拿着"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“持”是拿着的意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e007",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "司马光是怎样救出掉进缸里的小伙伴的？"
+      },
+      "options": [
+        {
+          "text": "跳进水里去游"
+        },
+        {
+          "text": "用石头砸破了缸"
+        },
+        {
+          "text": "回家叫大人来"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "故事讲司马光拿石头砸破缸，水流出来，孩子得救。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e008",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“一儿登瓮”的意思是？"
+      },
+      "options": [
+        {
+          "text": "一个孩子在缸里洗澡"
+        },
+        {
+          "text": "一个孩子把缸搬走"
+        },
+        {
+          "text": "一个孩子爬上了缸"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“儿”指孩子，“登”指爬上，“瓮”指缸。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e009",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“足跌没水中”的意思是？"
+      },
+      "options": [
+        {
+          "text": "脚一滑掉进水里，沉了下去"
+        },
+        {
+          "text": "脚被水冻住"
+        },
+        {
+          "text": "在水里游得很快"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“足”指脚，“跌”指失足掉下，“没”是沉没。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e010",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“富裕”的“裕”读音是？"
+      },
+      "options": [
+        {
+          "text": "yú"
+        },
+        {
+          "text": "rù"
+        },
+        {
+          "text": "yù"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“裕”读 yù。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e011",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“耐心”的“耐”读音是？"
+      },
+      "options": [
+        {
+          "text": "nài"
+        },
+        {
+          "text": "nèi"
+        },
+        {
+          "text": "lài"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“耐”读 nài。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e012",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“鼓励”的“励”读音是？"
+      },
+      "options": [
+        {
+          "text": "lǐ"
+        },
+        {
+          "text": "lì"
+        },
+        {
+          "text": "lè"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“励”读 lì。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e013",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“刻苦”的近义词是？"
+      },
+      "options": [
+        {
+          "text": "勤奋"
+        },
+        {
+          "text": "偷懒"
+        },
+        {
+          "text": "轻松"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“刻苦”指肯下苦功夫，与“勤奋”相近。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e014",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“努力”的反义词是？"
+      },
+      "options": [
+        {
+          "text": "勤奋"
+        },
+        {
+          "text": "偷懒"
+        },
+        {
+          "text": "认真"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“努力”的反义词是“偷懒”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e015",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“成就”在“他取得了很大成就”中的意思是？"
+      },
+      "options": [
+        {
+          "text": "失败的教训"
+        },
+        {
+          "text": "一次游戏"
+        },
+        {
+          "text": "事业上的成绩"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“成就”指事业上取得的成绩。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e016",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "他每天练习到很晚，学习非常（  ）。"
+      },
+      "options": [
+        {
+          "text": "兴奋"
+        },
+        {
+          "text": "刻苦"
+        },
+        {
+          "text": "难得"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“刻苦”指肯下苦功夫，与“练习到很晚”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e017",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "这次数学考试，他得了（  ）。"
+      },
+      "options": [
+        {
+          "text": "学期"
+        },
+        {
+          "text": "值班"
+        },
+        {
+          "text": "满分"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "考试得到最高分叫“满分”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e018",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "我们三个人的身高（  ）是一米四。"
+      },
+      "options": [
+        {
+          "text": "平均"
+        },
+        {
+          "text": "满分"
+        },
+        {
+          "text": "考试"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“平均”指把总数匀分后的数值。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e019",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“硝烟”的“硝”读音是？"
+      },
+      "options": [
+        {
+          "text": "xiào"
+        },
+        {
+          "text": "shāo"
+        },
+        {
+          "text": "xiāo"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“硝”读 xiāo。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e020",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“门帘”的“帘”读音是？"
+      },
+      "options": [
+        {
+          "text": "lián"
+        },
+        {
+          "text": "liǎn"
+        },
+        {
+          "text": "lán"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“帘”读 lián。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e021",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“匆忙”的“匆”读音是？"
+      },
+      "options": [
+        {
+          "text": "chōng"
+        },
+        {
+          "text": "cōng"
+        },
+        {
+          "text": "sōng"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“匆”读 cōng。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e022",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“争分夺秒”的意思是？"
+      },
+      "options": [
+        {
+          "text": "一分一秒也不放过，抓紧时间"
+        },
+        {
+          "text": "慢慢地做事"
+        },
+        {
+          "text": "把时间浪费掉"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“争分夺秒”形容抓紧每一分每一秒。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e023",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“迅速”的近义词是？"
+      },
+      "options": [
+        {
+          "text": "缓慢"
+        },
+        {
+          "text": "快速"
+        },
+        {
+          "text": "平静"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“迅速”与“快速”意思相近。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e024",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“陆续”的意思是？"
+      },
+      "options": [
+        {
+          "text": "同时全部到"
+        },
+        {
+          "text": "永远不来"
+        },
+        {
+          "text": "一个接着一个，先先后后"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“陆续”指先先后后地、时断时续地。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e025",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "医生们（  ），抢救每一个伤员。"
+      },
+      "options": [
+        {
+          "text": "一本正经"
+        },
+        {
+          "text": "争分夺秒"
+        },
+        {
+          "text": "慢慢吞吞"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“争分夺秒”与“抢救”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e026",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "受伤的战士（  ）被送进了医院。"
+      },
+      "options": [
+        {
+          "text": "阵地"
+        },
+        {
+          "text": "手术台"
+        },
+        {
+          "text": "陆续"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“陆续”指一个接一个，与“被送进”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e027",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "他（  ）地跑向教室。"
+      },
+      "options": [
+        {
+          "text": "匆匆"
+        },
+        {
+          "text": "阵地"
+        },
+        {
+          "text": "战斗"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“匆匆”形容急急忙忙。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e028",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l04.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“瓷碗”的“瓷”读音是？"
+      },
+      "options": [
+        {
+          "text": "cì"
+        },
+        {
+          "text": "zí"
+        },
+        {
+          "text": "cí"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“瓷”读 cí。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e029",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l04.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“水缸”的“缸”读音是？"
+      },
+      "options": [
+        {
+          "text": "gāng"
+        },
+        {
+          "text": "gǎng"
+        },
+        {
+          "text": "kāng"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“缸”读 gāng。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e030",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l04.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“沾上”的“沾”读音是？"
+      },
+      "options": [
+        {
+          "text": "zhàn"
+        },
+        {
+          "text": "zhān"
+        },
+        {
+          "text": "chān"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“沾”读 zhān。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e031",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l04.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“侦察”的意思是？"
+      },
+      "options": [
+        {
+          "text": "暗中察看、了解情况"
+        },
+        {
+          "text": "大声喊叫"
+        },
+        {
+          "text": "整理房间"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“侦察”指暗中察看情况。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e032",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l04.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“抗击”的“抗”意思是？"
+      },
+      "options": [
+        {
+          "text": "跳跃"
+        },
+        {
+          "text": "抵抗"
+        },
+        {
+          "text": "躲藏"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“抗”是抵抗的意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e033",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l04.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“炉灶”的“灶”指？"
+      },
+      "options": [
+        {
+          "text": "睡觉的床"
+        },
+        {
+          "text": "写字的桌子"
+        },
+        {
+          "text": "用来做饭的设备"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“灶”是做饭烧火用的设备。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e034",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l04.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一（  ）鲜花送给老师。"
+      },
+      "options": [
+        {
+          "text": "缸"
+        },
+        {
+          "text": "束"
+        },
+        {
+          "text": "灶"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“花”的量词常用“束”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e035",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l04.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "别让泥巴（  ）到衣服上。"
+      },
+      "options": [
+        {
+          "text": "抗"
+        },
+        {
+          "text": "束"
+        },
+        {
+          "text": "沾"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“沾”指附着上。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e036",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l04.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "奶奶在（  ）台前烧饭。"
+      },
+      "options": [
+        {
+          "text": "灶"
+        },
+        {
+          "text": "侦"
+        },
+        {
+          "text": "赵"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“灶台”是做饭的地方。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e037",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l05.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪个字不是目字旁？"
+      },
+      "options": [
+        {
+          "text": "睁"
+        },
+        {
+          "text": "瞪"
+        },
+        {
+          "text": "怒"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“怒”是心字底；“睁”“瞪”是目字旁。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e038",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l05.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“目瞪口呆”形容？"
+      },
+      "options": [
+        {
+          "text": "惊讶得说不出话"
+        },
+        {
+          "text": "特别高兴"
+        },
+        {
+          "text": "特别生气"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“目瞪口呆”形容惊讶发愣。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e039",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l05.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“怒目圆睁”的意思是？"
+      },
+      "options": [
+        {
+          "text": "微笑着看"
+        },
+        {
+          "text": "生气地瞪大眼睛"
+        },
+        {
+          "text": "闭着眼睛"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“怒”是生气，“睁”是睁大眼睛。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e040",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l05.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "默读的正确做法是？"
+      },
+      "options": [
+        {
+          "text": "不出声，不指读"
+        },
+        {
+          "text": "大声朗读"
+        },
+        {
+          "text": "用手指着一字一字念"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "默读要求不出声、不指读。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e041",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l05.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "带着问题默读，应该怎么做？"
+      },
+      "options": [
+        {
+          "text": "读完再随便猜"
+        },
+        {
+          "text": "先看清问题，再边读边找答案"
+        },
+        {
+          "text": "不看问题直接读"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "带着问题读，才能有目的地找答案。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e042",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "zh.g3a.u08.l05.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "默读时遇到不懂的词语，下面哪种做法合适？"
+      },
+      "options": [
+        {
+          "text": "马上把书合上"
+        },
+        {
+          "text": "大声喊叫"
+        },
+        {
+          "text": "圈出来，联系上下文想一想或查字典"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "圈画后联系上下文或查字典是好办法。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
