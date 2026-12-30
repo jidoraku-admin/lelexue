@@ -10,11 +10,47 @@ import 'progress_scope.dart';
 
 import '../xp/xp_ledger.dart';
 
+/// 「已学/已练/已闯」事实键（`<课>`、`<课>#practice`…）压缩成上传用的短串：每课一条
+/// `<课>:<后缀>,<后缀>`，学过本身记作 `L`。进度快照上限 8 KB，不能一条事实一个串。
+List<String> encodeLearned(Set<String> ids) {
+  final by = <String, Set<String>>{};
+  for (final id in ids) {
+    final i = id.indexOf('#');
+    final lesson = i < 0 ? id : id.substring(0, i);
+    by.putIfAbsent(lesson, () => <String>{}).add(i < 0 ? 'L' : id.substring(i + 1));
+  }
+  final keys = by.keys.toList()..sort();
+  return [for (final k in keys) '$k:${(by[k]!.toList()..sort()).join(',')}'];
+}
+
+/// [encodeLearned] 的逆运算；格式不对的条目跳过。同一课出现多条时合并。
+Set<String> decodeLearned(Iterable<Object?> raw) {
+  final out = <String>{};
+  for (final e in raw) {
+    if (e is! String) continue;
+    final i = e.lastIndexOf(':');
+    if (i <= 0) continue;
+    final lesson = e.substring(0, i);
+    for (final f in e.substring(i + 1).split(',')) {
+      if (f.isEmpty) continue;
+      out.add(f == 'L' ? lesson : '$lesson#$f');
+    }
+  }
+  return out;
+}
+
 class MathProgress {
-  const MathProgress({this.xp = 0, this.awarded = const {}});
+  const MathProgress({
+    this.xp = 0,
+    this.awarded = const {},
+    this.learned = const {},
+  });
 
   final int xp;
   final Set<String> awarded;
+
+  /// 已学/已练/已闯的事实键。只随进度快照上传和取回；本机另存在学习状态里，不写进本机 `toJson`。
+  final Set<String> learned;
 
   static const int version = 1;
 
@@ -29,6 +65,14 @@ class MathProgress {
     'xp': xp,
     'awarded': awarded.toList()..sort(),
   });
+
+  /// 上传服务端的快照：经验、已发放、已完成记录（压缩）。
+  Map<String, Object?> toSnapshot() => {
+    'version': version,
+    'xp': xp,
+    'awarded': awarded.toList()..sort(),
+    'learned': encodeLearned(learned),
+  };
 
   /// 无法解析时返回 null，由调用方按空进度处理。
   static MathProgress? tryParse(String raw) {

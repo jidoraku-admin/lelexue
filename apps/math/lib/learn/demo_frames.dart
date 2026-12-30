@@ -151,10 +151,24 @@ class DemoFramesDemo extends StatelessWidget {
   final List<DemoFrame> frames;
   final int step;
 
+  static Widget _caption(bool moved, Widget w) =>
+      moved ? MathEnsureVisible(child: w) : w;
+
   @override
   Widget build(BuildContext context) {
     final i = demoFrameIndex(frames.length, step);
     final f = frames[i];
+    // MA-300：宽屏上演示画布限宽 560（原来铺满 1040 宽、490 高，把文字和「动一动」顶出第一屏）。
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 560),
+        child: _frames(i, f),
+      ),
+    );
+  }
+
+  Widget _frames(int i, DemoFrame f) {
     return Column(
       key: const Key('frames-demo'),
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -174,8 +188,10 @@ class DemoFramesDemo extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         // MA-200：每点一次「动一动」，新一步的文字滚进可见区，不被底栏盖住。
-        MathEnsureVisible(
-          child: Text(
+        // 还没点过（step==0）不滚，否则一进屏幕就把上面的文字顶出屏幕。
+        _caption(
+          step > 0,
+          Text(
             '第 ${i + 1}/${frames.length} 步：${f.caption}',
             key: const Key('frames-demo-caption'),
             style: const TextStyle(fontSize: 16),
