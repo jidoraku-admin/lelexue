@@ -1,7 +1,10 @@
-// 故事配音播放（PH-IN-183）：每个分镜进入时播放 assets/voice/<章>/<分镜号>.mp3。
-// 播放失败（无插件、系统静音、文件缺失）一律静默，不影响看故事；字幕始终在（0043）。
+// 故事配音播放（PH-IN-211）：每个分镜进入时播放 assets/voice/<章>/<分镜号>.mp3。
+// 播放失败不影响看故事（字幕始终在，0043），但不再静默：上报共通 AudioFailureReporter。
 import 'package:audioplayers/audioplayers.dart';
 
+import 'package:shared/audio/audio_failure.dart';
+
+import 'audio_guard.dart';
 import 'audio_sfx_player.dart';
 
 /// 故事配音出口；测试里换成假实现。
@@ -27,13 +30,18 @@ class AudioStoryVoice implements StoryVoice {
   Future<void> _playAsync(String asset) async {
     try {
       _player ??= AudioPlayer();
-      await _player!.stop();
-      _player!.audioCache = AudioCache(
+      final p = _player!;
+      await p.stop();
+      p.audioCache = AudioCache(
         prefix: await AudioSfxPlayer.resolveSfxPrefix(),
       );
-      await _player!.play(AssetSource(asset.replaceFirst('assets/', '')));
-    } catch (_) {
-      // 配音失败不影响看故事。
+      await guardedPlay(
+        what: '故事配音 $asset',
+        start: () => p.play(AssetSource(asset.replaceFirst('assets/', ''))),
+        states: p.onPlayerStateChanged,
+      );
+    } catch (e) {
+      AudioFailureReporter.report('故事配音 $asset', e);
     }
   }
 

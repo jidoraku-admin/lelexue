@@ -29,7 +29,7 @@ class ConceptPlayer extends StatefulWidget {
   /// 播完或跳过后回调；参数 true 表示被跳过。
   final void Function(bool skipped)? onFinished;
 
-  /// 配音目录名（如 ch2）；不为空时每个分镜进入就播放对应配音（PH-IN-183）。
+  /// 配音目录名（如 ch2）；不为空时每个分镜进入就播放对应配音（PH-IN-211）。
   final String? voiceDir;
 
   /// 配音出口；为空且有 [voiceDir] 时用默认播放器（测试可注入假实现）。

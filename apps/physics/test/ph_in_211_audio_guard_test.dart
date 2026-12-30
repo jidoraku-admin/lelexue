@@ -1,4 +1,4 @@
-// PH-IN-185：播放抛错、或 4 秒内没开始播放，都要上报 AudioFailureReporter（共通 #8685），不再静默。
+// PH-IN-211：播放抛错、或 4 秒内没开始播放，都要上报 AudioFailureReporter（共通 #8685），不再静默。
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
