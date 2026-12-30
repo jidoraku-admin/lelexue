@@ -430,7 +430,7 @@ class _MathEntryState extends State<MathEntry> {
             awardedKeys: () => _ledger.awardedKeys,
             openStep: _openLessonStep,
             openChallengeStep: (l, k, s, n) =>
-                _openLessonStep(l, k, s, n, dare: true),
+                _openLessonStep(l, k, s, n, dare: true, leaveIsNext: true),
             openChallenge: (l, k, s, finish) {
               // 闯关里「过没过」看这一关的结算成绩：首次答对至少拿 1 星才算过；1～2 题的小关不按比例（见 mathDarePassed）。
               var passed = false;
@@ -440,6 +440,7 @@ class _MathEntryState extends State<MathEntry> {
                 s,
                 () => finish(passed),
                 dare: true,
+                leaveIsNext: true,
                 onResult: (c, t) => passed = mathDarePassed(c, t),
               );
             },
@@ -733,6 +734,7 @@ class _MathEntryState extends State<MathEntry> {
     VoidCallback? openNext, {
     bool dare = false,
     void Function(int firstTryCorrect, int total)? onResult,
+    bool leaveIsNext = false,
   }) async {
     final nextName = LessonStepHint.take();
     LearnLesson? learn;
@@ -884,6 +886,7 @@ class _MathEntryState extends State<MathEntry> {
             isLast: openNext == null,
             nextName: nextName,
             onResult: onResult,
+            leaveIsNext: leaveIsNext,
             onSettled:
                 kind == LessonStepKind.observe || kind == LessonStepKind.apply
                 ? null

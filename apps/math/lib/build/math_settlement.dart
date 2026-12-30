@@ -16,10 +16,15 @@ class MathStepFlow extends InheritedWidget {
     this.onSettled,
     this.onResult,
     this.nextName,
+    this.leaveIsNext = false,
   });
 
   final VoidCallback onNext;
   final bool isLast;
+
+  /// 闯关地图里的一关：结算页的「回到课」与主按钮一样要把这一关交回地图（记通过、回地图），
+  /// 不能只关掉本页留下「开始这一关」介绍页（MA-306）。
+  final bool leaveIsNext;
 
   /// 本课下一个活动的名字（如「应用挑战」）；有则主按钮写「下一步：应用挑战」，没有写「下一步」。
   final String? nextName;
@@ -52,6 +57,7 @@ class MathStepFlow extends InheritedWidget {
       old.onNext != onNext ||
       old.isLast != isLast ||
       old.nextName != nextName ||
+      old.leaveIsNext != leaveIsNext ||
       old.onSettled != onSettled ||
       old.onResult != onResult;
 }
@@ -84,7 +90,7 @@ Widget mathSettlement({
         prefix: prefix,
         tracker: tracker,
         learned: learned,
-        onBack: onBack,
+        onBack: (flow?.leaveIsNext ?? false) ? flow?.onNext : onBack,
         onReplay: onReplay,
         firstTryCorrect: firstTryCorrect,
         total: total,
