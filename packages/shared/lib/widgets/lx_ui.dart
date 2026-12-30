@@ -1442,7 +1442,12 @@ class LessonScaffold extends StatelessWidget {
     this.report,
     this.onPhaseSelect,
     this.hiddenPhases = const {},
+    this.contentMaxWidth,
   });
+
+  /// 版心最大宽；缺省按 [LxContentFrame] 的标准（≥1000 为 1200）。
+  /// 宽屏要一屏放下左右两栏的课页（如物理学页）可放宽。
+  final double? contentMaxWidth;
 
   /// 本课不存在的环节序号（如没有闯：{2}）。登记了 [LessonPhaseNav] 时以其 states 为准。
   final Set<int> hiddenPhases;
@@ -1517,6 +1522,7 @@ class LessonScaffold extends StatelessWidget {
       backgroundColor: LxColors.background,
       body: SafeArea(
         child: LxContentFrame(
+          maxWidth: contentMaxWidth,
           child: Column(
             children: [
               Padding(

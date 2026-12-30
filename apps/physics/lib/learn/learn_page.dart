@@ -25,7 +25,13 @@ import 'learn_texts.dart';
 const double kLearnWideBreakpoint = 900;
 
 /// 宽屏右栏示意图的排版宽度；整体按右栏可用空间缩放。
-const double kLearnFigureDesignWidth = 560;
+const double kLearnFigureDesignWidth = 400;
+
+/// 宽屏通栏示意图（无情景图的短文字屏）的排版宽度。
+const double kLearnFigureWideDesignWidth = 560;
+
+/// 宽屏课页版心最大宽（共通默认 1200，两栏放不开示意图，放宽到 1500）。
+const double kLearnContentMaxWidth = 1500;
 
 /// 点「朗读这一屏」时交给设备朗读的文字（每屏必须有可读内容，见 learn_speaker_test）。
 String learnSpokenText(LearnScreen s) {
@@ -171,6 +177,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
         s.type == LearnScreenType.check && _picked != s.check!.answer;
     return LessonScaffold(
       subject: 'physics',
+      contentMaxWidth: kLearnContentMaxWidth,
       title: tx.fill('lessonTitle', {'title': widget.title}),
       phase: 0,
       step: _i + 1,
@@ -196,13 +203,15 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
             const SizedBox(height: 12),
             if (_i == 0 && widget.lesson.goal != null)
               Padding(
-                padding: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.only(bottom: 8),
+                // 「学完你能」收成小字，别压过下面的问题正文。
                 child: Text(
                   widget.lesson.goal!,
                   key: const Key('learn-goal'),
                   style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                    height: 1.35,
+                    color: Color(0xFF5B6478),
                   ),
                 ),
               ),
@@ -245,12 +254,6 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                               ),
                               const SizedBox(height: 12),
                             ],
-                            if (s.figure != null &&
-                                !(compact &&
-                                    s.type == LearnScreenType.check)) ...[
-                              _figureWidget(s, compact),
-                              const SizedBox(height: 12),
-                            ],
                             if (_i == 0 && widget.explain != null)
                               Padding(
                                 padding: const EdgeInsets.only(bottom: 16),
@@ -286,6 +289,12 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                                     alignment: Alignment.topCenter,
                                     child: _body(s, tx, compact),
                                   ),
+                            if (s.figure != null &&
+                                !(compact &&
+                                    s.type == LearnScreenType.check)) ...[
+                              const SizedBox(height: 12),
+                              _figureWidget(s, compact),
+                            ],
                             if (s.visual != null) ...[
                               const SizedBox(height: 16),
                               _visualWidget(s),
@@ -381,17 +390,63 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       ? _LearnStepList(key: ValueKey('learn-visual-$_i'), data: s.visual!.data)
       : ExplainDemoView(key: ValueKey('learn-visual-$_i'), spec: s.visual!);
 
-  /// 宽屏（≥900）有示意图的屏：左（flex 11）情景图 + 朗读 + 问题和正文，右（flex 9）示意图。
-  /// 间距、圆角与共通 LessonStepsLayout 一致（外边距 16、两栏间距 24）。
-  /// 右栏示意图按 [kLearnFigureDesignWidth] 宽排好再整体缩放到右栏放得下的最大尺寸：
-  /// 一屏内看全，不被底栏挡住，也不留大片空白。
+  /// 宽屏（≥900）有示意图的屏。
+  /// - 有情景图（第 1 屏）或正文较长：左（flex 11）情景图 + 朗读 + 问题和正文，右（flex 9）示意图，
+  ///   示意图与情景图顶端对齐，按右栏宽（不够高则按高）整体放大。
+  /// - 无情景图且正文短（如 ch04-l2、ch05-l3 的首屏）：正文在上，示意图横跨全宽在下。
+  /// 间距与共通 LessonStepsLayout 一致（外边距 16、两栏间距 24）。一屏内看全，不被底栏挡住。
   Widget _wideTwoColumn(LearnScreen s, LearnTexts tx, BoxConstraints c) {
+    final stacked = s.scene == null && s.text.length <= 120;
+    Widget figures(double designWidth) => FittedBox(
+      fit: BoxFit.contain,
+      alignment: Alignment.topCenter,
+      child: SizedBox(
+        key: const Key('learn-wide-right'),
+        width: designWidth,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (s.figure != null) _figureWidget(s, false),
+            if (s.visual != null) ...[
+              const SizedBox(height: 16),
+              _visualWidget(s),
+            ],
+          ],
+        ),
+      ),
+    );
+    final speaker = Align(
+      alignment: Alignment.centerLeft,
+      child: IconButton(
+        visualDensity: VisualDensity.compact,
+        key: const Key('learn-speaker'),
+        tooltip: '朗读这一屏',
+        icon: const Icon(Icons.volume_up),
+        onPressed: _readAloud,
+      ),
+    );
+    final hint = _speakerHint
+        ? const Text('这台设备暂时不能朗读，请自己读一读。', key: Key('learn-speaker-hint'))
+        : const SizedBox.shrink();
+    if (stacked) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          speaker,
+          hint,
+          _body(s, tx, false, true),
+          const SizedBox(height: 12),
+          Expanded(child: figures(kLearnFigureWideDesignWidth)),
+        ],
+      );
+    }
     // 左栏：情景图高度 = 可用高度 − 朗读条与正文所需高度（按字数估行数），整张不裁，正文放得下。
     final fs = s.text.length > 150 ? 16.0 : (s.text.length > 90 ? 18.0 : 20.0);
     final colW = (c.maxWidth - 24) * 11 / 20;
     final lines = (s.text.length / (colW / fs)).ceil().clamp(1, 12);
     final reserve = 48 + 8 + lines * fs * 1.5 + 12;
-    final sceneMaxH = (c.maxHeight - reserve).clamp(120.0, 340.0);
+    final sceneMaxH = (c.maxHeight - reserve).clamp(120.0, 420.0);
     final left = SingleChildScrollView(
       controller: _scroll,
       child: Column(
@@ -415,40 +470,10 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                     VideoPlayerStoryFilmBackend.new,
               ),
             ),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: IconButton(
-              visualDensity: VisualDensity.compact,
-              key: const Key('learn-speaker'),
-              tooltip: '朗读这一屏',
-              icon: const Icon(Icons.volume_up),
-              onPressed: _readAloud,
-            ),
-          ),
-          if (_speakerHint)
-            const Text('这台设备暂时不能朗读，请自己读一读。', key: Key('learn-speaker-hint')),
+          speaker,
+          hint,
           _body(s, tx, false, true),
         ],
-      ),
-    );
-    final right = Center(
-      child: FittedBox(
-        fit: BoxFit.contain,
-        child: SizedBox(
-          key: const Key('learn-wide-right'),
-          width: kLearnFigureDesignWidth,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (s.figure != null) _figureWidget(s, false),
-              if (s.visual != null) ...[
-                const SizedBox(height: 16),
-                _visualWidget(s),
-              ],
-            ],
-          ),
-        ),
       ),
     );
     return Row(
@@ -456,7 +481,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       children: [
         Expanded(flex: 11, child: left),
         const SizedBox(width: 24),
-        Expanded(flex: 9, child: right),
+        Expanded(flex: 9, child: figures(kLearnFigureDesignWidth)),
       ],
     );
   }
