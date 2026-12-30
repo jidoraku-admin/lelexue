@@ -273,6 +273,186 @@
       },
       "version": 1,
       "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.v007",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k012"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "要知道数学书有多宽，下面哪种做法对？"
+      },
+      "options": [
+        {
+          "text": "先估一估，再用尺子量一量，比一比"
+        },
+        {
+          "text": "只用尺子量，不估"
+        },
+        {
+          "text": "只估一估，不量"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先估，再量，最后比一比。"
+      },
+      "explanation": {
+        "text": "先估再量，能看出自己估得准不准。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.v008",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k012"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小华估计铅笔长 18 厘米，量得 17 厘米。他估得怎么样？"
+      },
+      "options": [
+        {
+          "text": "很接近"
+        },
+        {
+          "text": "差得很远"
+        },
+        {
+          "text": "不能比"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：估的和量的差多少？"
+      },
+      "explanation": {
+        "text": "18 和 17 只差 1 厘米，估得很接近。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.v009",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "称一头大象的质量，用什么单位合适？"
+      },
+      "options": [
+        {
+          "text": "克"
+        },
+        {
+          "text": "千克"
+        },
+        {
+          "text": "吨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：大象很重很重。"
+      },
+      "explanation": {
+        "text": "大象很重，用吨作单位合适。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.v010",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一个鸡蛋的质量大约是 50 ______。"
+      },
+      "options": [
+        {
+          "text": "克"
+        },
+        {
+          "text": "千克"
+        },
+        {
+          "text": "吨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：鸡蛋很轻。"
+      },
+      "explanation": {
+        "text": "鸡蛋很轻，大约 50 克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
     }
   ]
 }

@@ -40,20 +40,20 @@ void main() {
       ),
     );
     await _solve(t);
-    expect(find.text('再玩一组'), findsOneWidget);
+    expect(find.text('再来一次'), findsOneWidget);
     final firstRun = reports;
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/ma106_angle_settlement.png'),
     );
 
-    await t.tap(find.text('再玩一组'));
+    await t.tap(find.text('再来一次'));
     await t.pump();
     expect(find.byKey(const Key('angle-prompt')), findsOneWidget);
     expect(find.byKey(const Key('angle-progress')), findsOneWidget);
 
     await _solve(t);
-    expect(find.text('再玩一组'), findsOneWidget);
+    expect(find.text('再来一次'), findsOneWidget);
     expect(reports, firstRun, reason: '重玩不再上报掌握度');
   });
 }

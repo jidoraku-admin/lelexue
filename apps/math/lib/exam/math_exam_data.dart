@@ -4,8 +4,8 @@ import 'dart:convert';
 
 import 'package:shared/exam.dart';
 
-/// 样板阶段开放单元测试的单元（MA-202 推到第 1–7 单元后删除这个限制）。
-const Set<int> mathExamUnits = {3};
+/// 开放单元测试的单元（MA-202：第 1–7 单元）。
+const Set<int> mathExamUnits = {1, 2, 3, 4, 5, 6, 7};
 
 const String mathExamSpecPath = 'assets/pep/g3a/data/exam/math-g3a-exam-spec.json';
 
@@ -63,18 +63,23 @@ ExamQuestion? _toQuestion(Map item) {
 }
 
 /// 单元 [unitNo] 的考题库：平时练习题库 + 考试专用题。读不到的文件跳过。
+/// 只收考试规则里列出的知识点的题：缺口点、待核点（题已备好但学页未上）不进正式卷。
 Future<List<ExamQuestion>> loadMathExamBank(
   Iterable<int> unitNos,
   Future<String> Function(String dataFile) read,
   String? Function(int unitNo) practiceFileOf,
 ) async {
   final out = <ExamQuestion>[];
+  final inSpec = {
+    for (final u in parseExamSpec(await read(mathExamSpecPath)).units)
+      for (final p in u.points) p.kpId,
+  };
   for (final n in unitNos) {
     final files = [practiceFileOf(n), mathExamItemsPath(n)];
     for (final f in files) {
       if (f == null) continue;
       try {
-        out.addAll(parseMathExamItems(await read(f)));
+        out.addAll(parseMathExamItems(await read(f)).where((q) => inSpec.contains(q.kpId)));
       } catch (_) {
         // 该单元没有这类数据时跳过。
       }

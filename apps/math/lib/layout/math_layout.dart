@@ -1,12 +1,50 @@
 // 数学统一布局（MA-44-b，五科口径）：宽屏内容区最大宽 840 居中；
 // 目录/课/关卡入口用左对齐卡片；作答选项（共通 ChoiceTile）高≥48，手机单列、宽屏两列。
+import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/ux_labels.dart';
 import 'package:shared/widgets/widgets.dart'
     show LessonScaffold, LxCard, LxColors, LxTheme;
 
 /// 视觉 v2 顶栏：v2 底色、无阴影与滚动着色、标题加粗用 v2 文字色。
+/// 把 Material 自带的英文「Back」换成「返回」：只改返回按钮的提示和读屏文字。
+class _BackZh extends DefaultMaterialLocalizations {
+  const _BackZh();
+  @override
+  String get backButtonTooltip => UxLabels.back;
+}
+
+class _BackZhDelegate extends LocalizationsDelegate<MaterialLocalizations> {
+  const _BackZhDelegate();
+  @override
+  bool isSupported(Locale locale) => true;
+  @override
+  Future<MaterialLocalizations> load(Locale locale) =>
+      SynchronousFuture<MaterialLocalizations>(const _BackZh());
+  @override
+  bool shouldReload(covariant LocalizationsDelegate<MaterialLocalizations> o) =>
+      false;
+}
+
+/// 页间「返回」：仍是系统返回按钮（手势、测试里的 pageBack 照常），提示和读屏文字写「返回」，
+/// 不留英文 Back；没有上一页时不显示。
+class MathBackButton extends StatelessWidget {
+  const MathBackButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!Navigator.canPop(context)) return const SizedBox.shrink();
+    return Localizations.override(
+      context: context,
+      delegates: const [_BackZhDelegate()],
+      child: const BackButton(key: Key('math-back')),
+    );
+  }
+}
+
 AppBar mathAppBar(String title, {List<Widget>? actions}) => AppBar(
+  leading: const MathBackButton(),
   actions: actions,
   title: Text(
     title,
@@ -124,7 +162,7 @@ class _MathEnsureVisibleState extends State<MathEnsureVisible> {
   Widget build(BuildContext context) => widget.child;
 }
 
-class MathPinnedActions extends StatelessWidget {
+class MathPinnedActions extends StatefulWidget {
   const MathPinnedActions({
     super.key,
     required this.content,
@@ -154,39 +192,74 @@ class MathPinnedActions extends StatelessWidget {
   /// 内容区左右留白；窄屏上并排多列时可调小。
   final double horizontal;
 
-  Widget _maybeScrollbar(Widget child) => controller == null
+  @override
+  State<MathPinnedActions> createState() => _MathPinnedActionsState();
+}
+
+class _MathPinnedActionsState extends State<MathPinnedActions> {
+  // MA-301：内容缩短（反馈消失、重新排）而滚动位置被回弹时，读屏语义矩形会停在旧位置
+  // （偏差 −55～+104px，点读屏会点偏）。检测到「滚动区变短」就换滚动区的 key，整个重建。
+  int _epoch = 0;
+  double _lastMax = 0;
+
+  bool _onMetrics(ScrollMetricsNotification n) {
+    final max = n.metrics.maxScrollExtent;
+    final shrunk = max < _lastMax - 0.5;
+    _lastMax = max;
+    if (shrunk) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() => _epoch++);
+      });
+    }
+    return false;
+  }
+
+  Widget _maybeScrollbar(Widget child) => widget.controller == null
       ? child
-      : Scrollbar(controller: controller, thumbVisibility: true, child: child);
+      : Scrollbar(
+          controller: widget.controller,
+          thumbVisibility: true,
+          child: child,
+        );
 
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      if (header != null)
+      if (widget.header != null)
         // 不透明底：内容滚到题干下面时不和题干文字叠在一起。
         ColoredBox(
           color: Theme.of(context).scaffoldBackgroundColor,
           child: Padding(
-            padding: EdgeInsets.fromLTRB(horizontal, 16, horizontal, 8),
-            child: header,
+            padding: EdgeInsets.fromLTRB(
+              widget.horizontal,
+              16,
+              widget.horizontal,
+              8,
+            ),
+            child: widget.header,
           ),
         ),
       Expanded(
-        child: _maybeScrollbar(
-          SingleChildScrollView(
-            controller: controller,
-            padding: EdgeInsets.fromLTRB(
-              horizontal,
-              topPadding ?? (header == null ? 24 : 12),
-              horizontal,
-              bottomPadding,
+        child: NotificationListener<ScrollMetricsNotification>(
+          onNotification: _onMetrics,
+          child: _maybeScrollbar(
+            SingleChildScrollView(
+              key: ValueKey('math-pinned-scroll-$_epoch'),
+              controller: widget.controller,
+              padding: EdgeInsets.fromLTRB(
+                widget.horizontal,
+                widget.topPadding ?? (widget.header == null ? 24 : 12),
+                widget.horizontal,
+                widget.bottomPadding,
+              ),
+              child: widget.content,
             ),
-            child: content,
           ),
         ),
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
-        child: actions,
+        child: widget.actions,
       ),
     ],
   );

@@ -138,13 +138,13 @@ class _Unit01PageState extends State<Unit01Page> {
 
   /// 同一知识点下可用来补做的题（不含本组首轮题）：先备用题，再排在本组之外的本课同点题。
   List<Unit01Item> _poolOf(String kp) {
-    if (_applyPhase) return const [];
     final inGroup = {for (final i in _base) i.itemId};
     return [
       for (final i in widget.variantItems)
         if (i.kpId == kp) i,
-      for (final i in widget.items)
-        if (i.kpId == kp && !inGroup.contains(i.itemId)) i,
+      if (!_applyPhase)
+        for (final i in widget.items)
+          if (i.kpId == kp && !inGroup.contains(i.itemId)) i,
     ];
   }
 
@@ -186,8 +186,9 @@ class _Unit01PageState extends State<Unit01Page> {
     _concept = null;
     _unitConcept = null;
     if (_applyPhase) return;
-    if (!widget.showConcepts || _index >= _base.length) return;
-    final item = _base[_index];
+    if (!widget.showConcepts || _index >= _seqLen) return;
+    final item = _items[_index];
+    if (_isExtra(item)) return;
     if (item.game == 'observe_choice') {
       // MA-04-i：k006 六个面（MA-69：并排计数、遮挡已移出本册），各自答题前播一次。
       final uc = unitConceptForItem(item.id);
@@ -249,6 +250,32 @@ class _Unit01PageState extends State<Unit01Page> {
   final List<Unit01Item> _retry = [];
   final Set<String> _requeued = {};
 
+  /// 答错后紧接着补做的同点备用题：键是答错那道题的题号，值排在它后面（MA-205）。
+  final Map<String, List<Unit01Item>> _after = {};
+  final Set<String> _extraIds = {};
+  final Set<String> _extraRecorded = {};
+
+  void _clearExtras() {
+    _after.clear();
+    _extraIds.clear();
+    _extraRecorded.clear();
+  }
+
+  bool _isExtra(Unit01Item i) => _extraIds.contains(i.itemId);
+
+  /// 主序列（首轮题加插入的备用题）的长度；其后才是「错题再做一次」的队尾。
+  int get _seqLen => _base.length + _extraIds.length;
+
+  /// 第 [idx] 个位置之前（含）有几道首轮题（备用题不算）。
+  int _baseOrdinal(int idx) {
+    final all = _items;
+    var n = 0;
+    for (var k = 0; k < all.length && k <= idx; k++) {
+      if (!_isExtra(all[k]) && k < _seqLen) n++;
+    }
+    return n;
+  }
+
   /// 当前组在 [Unit01Page.items] 中的起点。
   int _groupStart = 0;
 
@@ -277,6 +304,7 @@ class _Unit01PageState extends State<Unit01Page> {
       _groupStart += _base.length;
       _resetRound();
       _retry.clear();
+      _clearExtras();
       _index = 0;
       _feedback = null;
       _guide = ShishiState.idle;
@@ -303,6 +331,7 @@ class _Unit01PageState extends State<Unit01Page> {
       }
       _resetRound();
       _retry.clear();
+      _clearExtras();
       _index = 0;
       _feedback = null;
       _guide = ShishiState.idle;
@@ -324,6 +353,7 @@ class _Unit01PageState extends State<Unit01Page> {
       _applyTracker = MasteryTracker(rule: mathLevel2Rule);
       _applyLearned.clear();
       _retry.clear();
+      _clearExtras();
       _requeued.clear();
       _index = 0;
       _feedback = null;
@@ -335,7 +365,7 @@ class _Unit01PageState extends State<Unit01Page> {
   }
 
   List<Unit01Item> get _items => [
-    ..._base,
+    for (final b in _base) ...[b, ...?_after[b.itemId]],
     ..._retry.where((i) => _applyPhase == widget.applyItems.contains(i)),
   ];
 
@@ -347,6 +377,7 @@ class _Unit01PageState extends State<Unit01Page> {
 
   void _startApply() {
     setState(() {
+      _clearExtras();
       _applyPhase = true;
       _index = 0;
       _feedback = null;
@@ -369,7 +400,8 @@ class _Unit01PageState extends State<Unit01Page> {
       _record(item, judgeFill(item, values));
 
   void _record(Unit01Item item, bool correct) {
-    final isRetry = _index >= _base.length;
+    final isExtra = _isExtra(item);
+    final isRetry = isExtra || _index >= _seqLen;
     final canBack = widget.learnLesson != null && widget.onBackToLearn != null;
     if (!correct && !isRetry && canBack && _requeued.add(item.itemId)) {
       // 答错：回讲解屏后换同点另一道备用题（MA-205）；池空才退回原题（原行为）。
@@ -386,7 +418,22 @@ class _Unit01PageState extends State<Unit01Page> {
           if (i.itemId == next) backup = i;
         }
       }
-      _retry.add(backup ?? item);
+      if (backup != null) {
+        // 紧接着出同点另一道题（应用挑战与基础练习一样）；没有备用才在队尾重出原题。
+        (_after[item.itemId] ??= []).add(backup);
+        _extraIds.add(backup.itemId);
+      } else {
+        _retry.add(item);
+      }
+    } else if (isExtra && _extraRecorded.add(item.itemId)) {
+      // 补做的备用题：记入这个知识点的掌握情况，但不计本组成绩，不重复计分。
+      _run.record(
+        PointAnswer(
+          knowledgePointId: item.kpId,
+          questionId: item.itemId,
+          correct: correct,
+        ),
+      );
     } else if (!_recorded && !isRetry && !_applyPhase) {
       _run.record(
         PointAnswer(
@@ -501,7 +548,11 @@ class _Unit01PageState extends State<Unit01Page> {
     });
     if (_applyPhase == widget.startInApply) {
       final total = (_applyPhase ? widget.applyItems : widget.items).length;
-      final global = _applyPhase ? _index : _groupStart + _index;
+      final ord = _baseOrdinal(_index);
+      final at = _index >= _items.length
+          ? _base.length
+          : (_isExtra(_items[_index]) ? ord : ord - 1);
+      final global = _applyPhase ? at : _groupStart + at;
       widget.onPositionChanged?.call(global >= total ? 0 : global);
     }
   }
@@ -540,11 +591,13 @@ class _Unit01PageState extends State<Unit01Page> {
         );
         final extras = <Widget>[
           if (flow?.onNext != null)
-            const Padding(
-              key: Key('apply-next-hint'),
-              padding: EdgeInsets.fromLTRB(24, 8, 24, 0),
+            Padding(
+              key: const Key('apply-next-hint'),
+              padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
               child: Text(
-                '下一步：这一课的练习都做完啦，回到课页看看下一课。',
+                _applyTracker.totalCorrect == 0
+                    ? '这一组还没答对，可以再来一次，或回到课页再学一学。'
+                    : '这一课的练习都做完啦，回到课页看看下一课。',
                 textAlign: TextAlign.center,
               ),
             ),
@@ -706,9 +759,11 @@ class _Unit01PageState extends State<Unit01Page> {
               const SizedBox(height: 8),
             ],
             Text(
-              _index < _base.length
-                  ? '第 ${_index + 1} / ${_base.length} 题'
-                  : '错题再做一次（${_index - _base.length + 1} / ${_retry.where((i) => _applyPhase == widget.applyItems.contains(i)).length}）',
+              _isExtra(item)
+                  ? '补做同一个点的另一道题'
+                  : _index < _seqLen
+                  ? '第 ${_baseOrdinal(_index)} / ${_base.length} 题'
+                  : '错题再做一次（${_index - _seqLen + 1} / ${_retry.where((i) => _applyPhase == widget.applyItems.contains(i)).length}）',
               key: const Key('item-progress'),
               style: const TextStyle(
                 fontSize: 14,
@@ -807,6 +862,14 @@ class _Unit01PageState extends State<Unit01Page> {
                       const Text(
                         '连着两题没答对，先看一遍学习再来，不着急。',
                         key: Key('wrong-run-hint'),
+                      ),
+                      const SizedBox(height: 8),
+                      LxButton.primary(
+                        key: const Key('wrong-run-back'),
+                        onPressed: () => widget.onBackToLearn!(
+                          _backScreen(widget.learnLesson!, item.kpId),
+                        ),
+                        label: '回去看一看',
                       ),
                       const SizedBox(height: 8),
                     ],

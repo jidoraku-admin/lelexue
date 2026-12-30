@@ -43,6 +43,21 @@ enum LessonStepKind {
 
   const LessonStepKind(this.label);
   final String label;
+
+  /// 不带星级括号的短名，用在按钮上：「下一步：应用挑战」。
+  String get shortLabel => label.replaceAll(RegExp(r'（.*?）'), '');
+}
+
+/// 课页打开一个步骤时，顺手告诉步骤页「接下来是哪个活动」，结算主按钮据此写「下一步：名字」。
+/// 打开步骤时同步设置，步骤页在第一个 await 之前取走并清空。
+abstract final class LessonStepHint {
+  static String? nextName;
+
+  static String? take() {
+    final n = nextName;
+    nextName = null;
+    return n;
+  }
 }
 
 /// 读取某单元某步骤的全部题目数据（未筛选）；该单元没有这种步骤或读取失败时返回 null。
@@ -451,7 +466,7 @@ class _LessonListPageState extends State<LessonListPage> {
       locked: !open,
       leading: open ? Icons.menu_book : Icons.lock,
       title: '第 ${lesson.lessonNo} 课 ${lesson.name}',
-      subtitle: open ? '点开选择练习步骤' : '先拿到上一课的 1★ 再来',
+      subtitle: open ? null : '先拿到上一课的 1★ 再来',
       trailing: open ? starText(stars) : null,
       trailingKey: Key('lesson-stars-${lesson.unitNo}-${lesson.lessonNo}'),
       bottom: Builder(
@@ -692,6 +707,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
   ) {
     final i = steps.indexOf(kind);
     final next = i >= 0 && i + 1 < steps.length ? steps[i + 1] : null;
+    LessonStepHint.nextName = next?.shortLabel;
     widget.openStep(
       lesson,
       kind,
