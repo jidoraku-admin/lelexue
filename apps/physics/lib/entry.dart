@@ -563,12 +563,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     return _learn.containsKey(k) && !_learned(k);
   }
 
-  Future<void> _openLearn(int ch, int lesson, {int screen = 0}) {
+  Future<void> _openLearn(int ch, int lesson, {int screen = 0}) async {
     final k = lessonKey(ch, lesson);
     final data = _learn[k];
-    if (data == null) return Future.value();
-    return Navigator.of(context).push(
-      physicsRoute(
+    if (data == null) return;
+    final goPractice = await Navigator.of(context).push<bool>(
+      physicsRoute<bool>(
         LearnLessonPage(
           title: lessonTitle(ch, lesson),
           lesson: data,
@@ -589,6 +589,17 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         ),
       ),
     );
+    // 学完弹窗点「去练习」：回到本节列表后直接打开本课第一个能进的练习。
+    if (goPractice == true && mounted) {
+      final levels = await _dataLevels;
+      if (!mounted) return;
+      for (final i in _itemsOf(ch, levels)) {
+        if (i.lesson == lesson && i.onTap != null) {
+          i.onTap!();
+          return;
+        }
+      }
+    }
   }
 
   // 章页「看故事」（PH-IN-31）：点开才播放；看完或跳过进第一课；加载失败退回章页（原故事仍在各关卡里）。

@@ -316,22 +316,24 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
 
   /// 学完：先给完成反馈（要点卡已收入），确认后再回列表（PH-IN-120 ⑦）。
   Future<void> _finish(LearnTexts tx) async {
-    await showDialog<void>(
+    // 学完弹窗只有一个主按钮「去练习」，点了直接进练习；点弹窗外面则回到课程。
+    final go = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         key: const Key('learn-done-dialog'),
         title: Text(tx['doneTitle']),
         content: Text(tx['doneBody']),
         actions: [
-          TextButton(
-            key: const Key('learn-done-back'),
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(tx['doneBack']),
+          LxButton.primary(
+            key: const Key('learn-done-practice'),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            label: tx['donePractice'],
+            expand: false,
           ),
         ],
       ),
     );
-    if (mounted) Navigator.of(context).maybePop();
+    if (mounted) Navigator.of(context).pop(go == true);
   }
 
   bool _centered(LearnScreen s) =>
