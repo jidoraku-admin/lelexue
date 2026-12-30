@@ -15,9 +15,9 @@ void main() {
     );
   });
 
-  test('2★ 判定：31 题，每题 4 个互不相同选项，判题只认正确项', () {
+  test('2★ 判定：34 题，每题 4 个互不相同选项，判题只认正确项', () {
     expect(level.id, 'ch04-application');
-    expect(level.questions.length, 31); // PH-IN-203 补 4.2.8、4.3.6、4.5.6 共 11 题
+    expect(level.questions.length, 34); // PH-IN-203 补 4.2.8、4.3.6、4.5.6 共 11 题；PH-IN-201 补 4.3.1、4.5.3 共 3 题
     for (final q in level.questions) {
       expect(q.options.length, 4, reason: q.prompt);
       expect(q.options.toSet().length, q.options.length, reason: q.prompt);

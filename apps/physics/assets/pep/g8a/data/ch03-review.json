@@ -3197,6 +3197,374 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i930",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k002"
+   ],
+   "kp": "3.2.1",
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：冰雕在阳光下慢慢变成水，水在锅里又变成水蒸气。冰、水、水蒸气分别处于什么状态？"
+   },
+   "options": [
+    {
+     "text": "液态、固态、气态"
+    },
+    {
+     "text": "气态、液态、固态"
+    },
+    {
+     "text": "固态、液态、气态"
+    },
+    {
+     "text": "固态、气态、液态"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "冰是固态，水是液态，水蒸气是气态。物质在固、液、气三态之间的转变叫物态变化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 2 节 3.2.1（p.64）（概括，不入库原文）。PH-IN-201 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i931",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k002"
+   ],
+   "kp": "3.2.1",
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列哪一个变化属于物态变化？"
+   },
+   "options": [
+    {
+     "text": "木头被锯成两段"
+    },
+    {
+     "text": "纸被撕成碎片"
+    },
+    {
+     "text": "铁钉生锈"
+    },
+    {
+     "text": "湿衣服晾干，水变成水蒸气跑到空气中"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "物态变化是物质在固态、液态、气态之间的变化。锯断、撕碎只改变形状，生锈生成了新物质，都不是物态变化；晾干是水由液态变成气态。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 2 节 3.2.1（p.64）（概括，不入库原文）。PH-IN-201 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i932",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k004"
+   ],
+   "kp": "3.4.1",
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：在密封的玻璃管里放少量碘，用热水加热，看到紫色的碘蒸气；停止加热后，管壁上出现细小的碘颗粒。这两个过程依次是什么物态变化？"
+   },
+   "options": [
+    {
+     "text": "汽化、液化"
+    },
+    {
+     "text": "熔化、凝固"
+    },
+    {
+     "text": "升华、凝华"
+    },
+    {
+     "text": "凝华、升华"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "固态碘直接变成碘蒸气是升华；碘蒸气遇冷直接变回固态小颗粒是凝华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 4 节 3.4.1（p.77）（概括，不入库原文）。PH-IN-201 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i933",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k004"
+   ],
+   "kp": "3.4.1",
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：做碘的升华实验，用热水浴加热比用酒精灯直接加热更合适，关键理由是哪一项？"
+   },
+   "options": [
+    {
+     "text": "酒精灯的火焰没有热水热"
+    },
+    {
+     "text": "热水的温度低于碘的熔点，碘不会先熔化，才能看清它直接升华"
+    },
+    {
+     "text": "热水能使碘变成液态"
+    },
+    {
+     "text": "酒精灯会使碘变轻"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "沸水约 100 ℃，低于碘的熔点，碘只会由固态直接变成蒸气，现象才是升华；用酒精灯直接加热温度太高，碘可能先熔化，就看不出直接升华了。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 4 节 3.4.1（p.77）（概括，不入库原文）。PH-IN-201 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i934",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "kp": "3.5.1",
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：厨房里有这些现象：①煮饺子时锅口冒“白气”；②冰棍放在碗里变软；③湿抹布慢慢晾干；④冷冻室壁上结霜。属于液化的是哪一个？"
+   },
+   "options": [
+    {
+     "text": "②冰棍变软"
+    },
+    {
+     "text": "③湿抹布晾干"
+    },
+    {
+     "text": "①锅口冒“白气”"
+    },
+    {
+     "text": "④冷冻室壁结霜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "“白气”是锅里的水蒸气遇冷变成的小水珠，是液化；冰棍变软是熔化，抹布晾干是汽化，结霜是凝华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 5 节 3.5.1（p.82）（概括，不入库原文）。PH-IN-201 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i935",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "kp": "3.5.2",
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：汤已经沸腾了，想省燃气又让汤保持沸腾，应该怎么做？"
+   },
+   "options": [
+    {
+     "text": "把火开到最大，汤温会更高"
+    },
+    {
+     "text": "把火调小，仍保持沸腾"
+    },
+    {
+     "text": "直接关火，汤会继续沸腾"
+    },
+    {
+     "text": "往汤里加冷水压住沸腾"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "汤沸腾后温度保持在沸点不变，大火只是让汽化更快、浪费燃气；调成小火，只要持续吸热，汤仍能保持沸腾。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 5 节 3.5.2（p.82–83）（概括，不入库原文）。PH-IN-201 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i936",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "kp": "3.5.3",
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：蒸汽熨斗喷出的蒸汽落在手上，比同温度的热水更容易烫伤。下列解释合理的是哪一项？"
+   },
+   "options": [
+    {
+     "text": "蒸汽的温度总比热水高很多"
+    },
+    {
+     "text": "蒸汽碰到皮肤会汽化吸热"
+    },
+    {
+     "text": "蒸汽比热水更重，压得更紧"
+    },
+    {
+     "text": "蒸汽先在皮肤上液化放出大量热，再以水的温度继续放热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "水蒸气遇到皮肤先液化并放出大量热，变成的热水还会继续放热，所以比同温度的热水烫得更重。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 5 节 3.5.3（p.83）（概括，不入库原文）。PH-IN-201 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i937",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "kp": "3.5.4",
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：想检验“火调小比大火更省燃气地保持水沸腾”，下面哪种设计最合理？"
+   },
+   "options": [
+    {
+     "text": "两次用不同量的水，比较谁先烧开"
+    },
+    {
+     "text": "两次用同样多的水烧开后，分别用大火、小火保持沸腾相同时间，比较燃气用量"
+    },
+    {
+     "text": "只做一次大火，凭感觉判断"
+    },
+    {
+     "text": "把火调到最大，比较水温谁更高"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "要控制水量、沸腾时间相同，只改变火的大小，再比较消耗的燃气，这样的对比才公平。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 5 节 3.5.4（p.83）（概括，不入库原文）。PH-IN-201 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
