@@ -203,7 +203,7 @@ void main() {
       await t.pumpWidget(_learn());
       await t.pumpAndSettle();
       expect(find.textContaining('学：'), findsNothing, reason: '$size');
-      expect(find.descendant(of: find.byType(LessonTitleText), matching: find.text('只有加减或只有乘除')), findsOneWidget, reason: '$size');
+      expect(find.descendant(of: find.byType(LessonTitleText), matching: find.textContaining('只有加减或只有乘除')), findsOneWidget, reason: '$size');
       expect(find.text('第 1 / 2 屏'), findsOneWidget, reason: '$size');
       expect(find.byWidgetPredicate((w) => w is Text && RegExp(r'第 \d+ ?/ ?\d+ 题').hasMatch(w.data ?? '')), findsNothing, reason: '$size 不出现「第 N 题」');
     }

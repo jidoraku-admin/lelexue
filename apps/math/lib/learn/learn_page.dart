@@ -605,18 +605,6 @@ class _LearnPageState extends State<LearnPage> {
                                   crossAxisAlignment:
                                       CrossAxisAlignment.stretch,
                                   children: [
-                                    Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: IconButton(
-                                        visualDensity: compact
-                                            ? VisualDensity.compact
-                                            : VisualDensity.standard,
-                                        key: const Key('learn-speaker'),
-                                        tooltip: '朗读这一屏',
-                                        icon: const Icon(Icons.volume_up),
-                                        onPressed: _readAloud,
-                                      ),
-                                    ),
                                     if (stage != null) ...[
                                       stage,
                                       const SizedBox(height: 12),
