@@ -19,6 +19,7 @@ KEYS = re.compile(r'^(knowledgePoints?|knowledge_points?|kpIds?|kp_ids?|kp|knowl
 def load(p):
     return json.load(open(p, encoding='utf-8'))
 
+RETAGGED = {'math', 'chemistry'}   # 题库已全部按服务端码标注的科
 OVERLAYS = []   # --overlay DIR：把在途 PR 的 apps/<科>/assets、docs/data（映射、tiers）按相对路径覆盖/新增后一起算
 
 def bank_counts(sub):
@@ -127,8 +128,8 @@ def run(sub):
         sid = imap.get(pid)
         if sid:
             ekeys = ekeys + [sid]
-            if q is not None and sub != 'chemistry': pass
-            q = prac.get(sid, 0)
+            # 题库已按服务端码重标的科（数学、化学）只数题库；其余科题库还没重标，取题库与 kp-map 一侧较大者
+            q = prac.get(sid, 0) if sub in RETAGGED else max(prac.get(sid, 0), q or 0)
             pid = sid
         if q is None: q = prac.get(pid, 0)
         e = exam_key(sub, ekeys, exam)
