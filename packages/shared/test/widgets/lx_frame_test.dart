@@ -21,7 +21,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_scaffold());
     final box = tester.getRect(find.byKey(const Key('lx-content-frame')));
-    expect(box.width, LxContentFrame.defaultMaxWidth);
+    expect(box.width, LxContentFrame.desktopMaxWidth);
     expect(box.center.dx, closeTo(640, 0.5));
     final ctx = tester.element(find.text('题干'));
     expect(MediaQuery.textScalerOf(ctx).scale(10), closeTo(12.5, 0.01));

@@ -421,4 +421,44 @@ void main() {
         throwsA(isA<GrowthAccessException>()
             .having((e) => e.forbidden, 'forbidden', isTrue)));
   });
+
+  testWidgets('服务端记录取不到：孩子仍看到本机进度、总数取较大值，并提示可重试', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 1200));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final auth = await _login(AuthKind.student);
+    await tester.pumpWidget(MaterialApp(
+      home: GrowthPage(
+        auth: auth,
+        source: _Source(Exception('down')),
+        catalog: _catalog,
+        learnedProviders: [
+          _Learned(SubjectLearned(subject: SubjectCode.math, learnedCount: 3)),
+        ],
+        now: _now,
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('growthServerDown')), findsOneWidget);
+    expect(find.text('你已经学会了 3 个知识点'), findsOneWidget);
+    expect(find.byKey(const Key('learned-math')), findsOneWidget);
+    expect(find.byKey(const Key('growthRetry')), findsOneWidget);
+  });
+
+  testWidgets('没有任何记录：写明还没有记录，不留空', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 1200));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final auth = await _login(AuthKind.student);
+    await tester.pumpWidget(MaterialApp(
+      home: GrowthPage(
+        auth: auth,
+        source: _Source(<SubjectCode, List<MasteryRecord>>{}),
+        learnedProviders: [
+          _Learned(SubjectLearned(subject: SubjectCode.physics, learnedCount: 0)),
+        ],
+        now: _now,
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('还没有记录，玩几课就会出现在这里'), findsWidgets);
+  });
 }

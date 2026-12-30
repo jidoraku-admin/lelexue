@@ -1,0 +1,52 @@
+{
+  "idSpace": "service",
+  "note": "英语线程 2026-12-30 确认：了解类 28 点 = kp-idmap 里 class C 的全部点（开篇页、角色扮演、活动页、歌曲/chant 复习、附录等，教材只要求听、说、唱、做，不考）；字词类并组 2 组（Unit 1 A、Unit 6 A 的词汇与 Letters and sounds，同一 Part 内合计练习≥5 且每点≥1，页内练习计入）。号已换成服务端码 english.g3.v1.uNN.kNNN。",
+  "subject": "english",
+  "edition": "pep-g3a",
+  "aware": [
+    "english.g3.v1.u01.k013",
+    "english.g3.v1.u01.k016",
+    "english.g3.v1.u01.k020",
+    "english.g3.v1.u02.k011",
+    "english.g3.v1.u02.k013",
+    "english.g3.v1.u02.k017",
+    "english.g3.v1.u03.k005",
+    "english.g3.v1.u03.k012",
+    "english.g3.v1.u03.k014",
+    "english.g3.v1.u03.k018",
+    "english.g3.v1.u04.k011",
+    "english.g3.v1.u04.k012",
+    "english.g3.v1.u04.k016",
+    "english.g3.v1.u05.k011",
+    "english.g3.v1.u05.k012",
+    "english.g3.v1.u05.k016",
+    "english.g3.v1.u06.k010",
+    "english.g3.v1.u06.k011",
+    "english.g3.v1.u06.k014",
+    "english.g3.v1.u06.k016",
+    "english.g3.v1.u06.k020",
+    "english.g3.v1.u06.k021",
+    "english.g3.v1.u06.k022",
+    "english.g3.v1.u06.k023",
+    "english.g3.v1.u06.k024",
+    "english.g3.v1.u06.k025",
+    "english.g3.v1.u06.k026",
+    "english.g3.v1.u06.k027"
+  ],
+  "groups": {
+    "en-unit1-a-words": {
+      "name": "Unit 1 A 词汇组",
+      "members": [
+        "english.g3.v1.u01.k015",
+        "english.g3.v1.u01.k017"
+      ]
+    },
+    "en-unit6-a-words": {
+      "name": "Unit 6 A 词汇组",
+      "members": [
+        "english.g3.v1.u06.k015",
+        "english.g3.v1.u06.k017"
+      ]
+    }
+  }
+}

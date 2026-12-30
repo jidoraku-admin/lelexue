@@ -206,8 +206,8 @@ class _ExamHallPageState extends State<ExamHallPage> {
     if (s is ListenPlaceStage) {
       // 不再把位置名一个个列在题面上（列出来就能对着中文答，不用听）；位置名只在场景里的格子上。
       return s.round.current.also == null
-          ? '听指令，拿一张牌（牌都一样）放到对应的位置上（只放一张）'
-          : '听两句指令，拿两张牌（牌都一样），分别放到对应的两个位置上';
+          ? '听句子，拿一张牌（牌都一样）放到对应的位置上（只放一张）'
+          : '听两句句子，拿两张牌（牌都一样），分别放到对应的两个位置上';
     }
     return '';
   }
@@ -286,7 +286,9 @@ class _ExamHallPageState extends State<ExamHallPage> {
     return FutureBuilder<_ExamData>(
       future: _future,
       builder: (context, snap) {
-        if (snap.hasError) return Center(child: Text('加载失败：${snap.error}'));
+        if (snap.hasError) {
+          return const LxEmptyState(message: '这个单元的考场题还在整理中');
+        }
         if (!snap.hasData) return const LxLoadingView();
         if (_data == null) {
           _data = snap.data;

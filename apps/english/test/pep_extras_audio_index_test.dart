@@ -9,6 +9,14 @@ void main() {
     File('assets/audio/audio_index.json').readAsStringSync(),
   ) as Map<String, dynamic>).keys.toSet();
 
+  // 字母页新增、等配音工作流补音频的词（docs/data/english-audio-new-words.json）；补进索引后自动不再豁免。
+  final pending = {
+    for (final e in (jsonDecode(
+      File('../../docs/data/english-audio-new-words.json').readAsStringSync(),
+    ) as List))
+      (e as Map)['text'] as String,
+  };
+
   test('字母页例词、拼读小词、听音题词都有语音', () {
     final d = jsonDecode(
       File('assets/learn/pep/letters.json').readAsStringSync(),
@@ -27,7 +35,7 @@ void main() {
         if (!idx.contains(q['word'])) miss.add(q['word'] as String);
       }
     }
-    expect(miss, isEmpty);
+    expect(miss.difference(pending), isEmpty);
   });
 
   test('Reading time 每个句子都有语音', () {

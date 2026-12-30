@@ -1,0 +1,1418 @@
+{
+  "_meta": {
+    "format": "question-model v1（单元测试专用题）",
+    "subject": "chinese",
+    "unit": "第 4 单元",
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；每个知识点 3 题，共 33 题"
+  },
+  "items": [
+    {
+      "id": "chinese.g3.v1.u04.e001",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“规矩”的“矩”读音是？"
+      },
+      "options": [
+        {
+          "text": "jù"
+        },
+        {
+          "text": "jǔ"
+        },
+        {
+          "text": "qǔ"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“矩”读 jǔ。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e002",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“挖掘”的“掘”读音是？"
+      },
+      "options": [
+        {
+          "text": "juè"
+        },
+        {
+          "text": "qué"
+        },
+        {
+          "text": "jué"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“掘”读 jué。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e003",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“向日葵”的“葵”读音是？"
+      },
+      "options": [
+        {
+          "text": "kuí"
+        },
+        {
+          "text": "guī"
+        },
+        {
+          "text": "kuì"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“葵”读 kuí。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e005",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“可怜”在“小猫真可怜”中的意思是？"
+      },
+      "options": [
+        {
+          "text": "值得同情"
+        },
+        {
+          "text": "非常可爱"
+        },
+        {
+          "text": "十分凶猛"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“可怜”这里指值得怜悯、同情。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e006",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“让步”的意思是？"
+      },
+      "options": [
+        {
+          "text": "坚决不肯改变"
+        },
+        {
+          "text": "在争执中自己作出退让"
+        },
+        {
+          "text": "跑到前面去"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“让步”指在争执中作出退让。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e007",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "（  ）你努力学习，就会取得好成绩。"
+      },
+      "options": [
+        {
+          "text": "要是"
+        },
+        {
+          "text": "所以"
+        },
+        {
+          "text": "因为"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“要是……就……”表示假设，与“就会”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e008",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "他生病了，（  ）今天没来上学。"
+      },
+      "options": [
+        {
+          "text": "要是"
+        },
+        {
+          "text": "所以"
+        },
+        {
+          "text": "如果"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“所以”表示结果，前一句“生病”是原因。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e009",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "我长大后想当一名（  ）家，去研究宇宙的奥秘。"
+      },
+      "options": [
+        {
+          "text": "神仙"
+        },
+        {
+          "text": "衣服"
+        },
+        {
+          "text": "科学"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "研究宇宙的奥秘，应是“科学家”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e010",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“旅行”的“旅”读音是？"
+      },
+      "options": [
+        {
+          "text": "lǔ"
+        },
+        {
+          "text": "lǚ"
+        },
+        {
+          "text": "lù"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“旅”读 lǚ。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e011",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“牙齿”的“齿”读音是？"
+      },
+      "options": [
+        {
+          "text": "chī"
+        },
+        {
+          "text": "cǐ"
+        },
+        {
+          "text": "chǐ"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“齿”读 chǐ。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e012",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“胃口”的“胃”读音是？"
+      },
+      "options": [
+        {
+          "text": "wèi"
+        },
+        {
+          "text": "wěi"
+        },
+        {
+          "text": "wéi"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“胃”读 wèi。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e013",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“刚才”的近义词是？"
+      },
+      "options": [
+        {
+          "text": "马上"
+        },
+        {
+          "text": "明天"
+        },
+        {
+          "text": "刚刚"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“刚才”指不久以前，与“刚刚”相近。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e014",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“来得及”的反义词是？"
+      },
+      "options": [
+        {
+          "text": "来不及"
+        },
+        {
+          "text": "来得早"
+        },
+        {
+          "text": "来不来"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“来得及”表示还有时间，反义词是“来不及”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e015",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“答应”在“他答应了我的请求”中的近义词是？"
+      },
+      "options": [
+        {
+          "text": "拒绝"
+        },
+        {
+          "text": "同意"
+        },
+        {
+          "text": "忘记"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“答应”这里是同意的意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e016",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "再不走就（  ）了，快跑！"
+      },
+      "options": [
+        {
+          "text": "来不及"
+        },
+        {
+          "text": "来得及"
+        },
+        {
+          "text": "刚才"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“再不走”说明时间紧，只能是“来不及”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e017",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "吃饭要细嚼慢咽，食物才容易（  ）。"
+      },
+      "options": [
+        {
+          "text": "旅行"
+        },
+        {
+          "text": "消化"
+        },
+        {
+          "text": "刚才"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“消化”指食物在胃里被分解吸收。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e018",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "牛用（  ）把草嚼碎。"
+      },
+      "options": [
+        {
+          "text": "尾巴"
+        },
+        {
+          "text": "救命"
+        },
+        {
+          "text": "牙齿"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "嚼东西靠牙齿。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e019",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“恐怕”的“恐”读音是？"
+      },
+      "options": [
+        {
+          "text": "kōng"
+        },
+        {
+          "text": "kǒng"
+        },
+        {
+          "text": "kěng"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“恐”读 kǒng。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e020",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“引诱”的“诱”读音是？"
+      },
+      "options": [
+        {
+          "text": "xiù"
+        },
+        {
+          "text": "yǒu"
+        },
+        {
+          "text": "yòu"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“诱”读 yòu。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e021",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“渣”在“面包渣”中的读音是？"
+      },
+      "options": [
+        {
+          "text": "zhā"
+        },
+        {
+          "text": "zhǎ"
+        },
+        {
+          "text": "chā"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“渣”读 zhā。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e022",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“坚毅”的近义词是？"
+      },
+      "options": [
+        {
+          "text": "软弱"
+        },
+        {
+          "text": "胆小"
+        },
+        {
+          "text": "坚强"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“坚毅”指坚强有毅力。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e023",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“禁止”的意思是？"
+      },
+      "options": [
+        {
+          "text": "不许可"
+        },
+        {
+          "text": "允许"
+        },
+        {
+          "text": "提倡"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“禁止”就是不许做某事。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e024",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“旧”的反义词是？"
+      },
+      "options": [
+        {
+          "text": "脏"
+        },
+        {
+          "text": "新"
+        },
+        {
+          "text": "破"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“旧”的反义词是“新”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e025",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "同学们（  ）在操场上做游戏。"
+      },
+      "options": [
+        {
+          "text": "聚"
+        },
+        {
+          "text": "犯"
+        },
+        {
+          "text": "禁"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“聚”指聚集、集合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e026",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "做错了事要勇于承认，不要再（  ）同样的错误。"
+      },
+      "options": [
+        {
+          "text": "聚"
+        },
+        {
+          "text": "犯"
+        },
+        {
+          "text": "诱"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“犯错误”是固定搭配。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e027",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "图书馆里（  ）止大声说话。"
+      },
+      "options": [
+        {
+          "text": "聚"
+        },
+        {
+          "text": "渣"
+        },
+        {
+          "text": "禁"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“禁止”指不许可。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e028",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l04.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“到处”的“处”读音是？"
+      },
+      "options": [
+        {
+          "text": "chǔ"
+        },
+        {
+          "text": "chù"
+        },
+        {
+          "text": "zhù"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“到处”读 dào chù；“相处”的“处”才读 chǔ。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e029",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l04.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“放假”的“假”读音是？"
+      },
+      "options": [
+        {
+          "text": "jiǎ"
+        },
+        {
+          "text": "xià"
+        },
+        {
+          "text": "jià"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“放假”“假期”的“假”读 jià；“假装”读 jiǎ。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e030",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l04.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "形容做事不专心、犹豫不定的成语是？"
+      },
+      "options": [
+        {
+          "text": "三心二意"
+        },
+        {
+          "text": "一心一意"
+        },
+        {
+          "text": "全心全意"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“三心二意”指不专心；“一心一意”“全心全意”是专心。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e031",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l04.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "童话最突出的特点是？"
+      },
+      "options": [
+        {
+          "text": "全部是真人真事"
+        },
+        {
+          "text": "没有任何人物"
+        },
+        {
+          "text": "有丰富神奇的想象"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "童话以丰富的想象为特点。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e032",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l04.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "童话里常让小动物像人一样说话，这种写法是？"
+      },
+      "options": [
+        {
+          "text": "拟人"
+        },
+        {
+          "text": "排比"
+        },
+        {
+          "text": "夸张"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "把动物当作人来写，是拟人。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e033",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "zh.g3a.u04.l04.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪个情节更符合童话的特点？"
+      },
+      "options": [
+        {
+          "text": "一个孩子今天按时去上学"
+        },
+        {
+          "text": "一个葫芦能让人变出想要的东西"
+        },
+        {
+          "text": "妈妈在厨房里做饭"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "神奇的葫芦能变出东西，需要丰富的想象。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}

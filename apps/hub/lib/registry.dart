@@ -155,11 +155,14 @@ const List<SubjectModule> subjectRegistry = [
     code: SubjectCode.english,
     displayName: '英语',
     stagedEntry: english.buildSubjectEntry,
+    volumeEntry: english.buildSubjectEntry,
+    editionsAsset: 'packages/lelexue_english/assets/editions.json',
   ),
   SubjectModule(
     code: SubjectCode.math,
     displayName: '数学',
     stagedEntry: math.buildSubjectEntry,
+    volumeEntry: math.buildSubjectEntry,
     editionsAsset: 'packages/lelexue_math/assets/editions.json',
   ),
   SubjectModule(
@@ -167,6 +170,7 @@ const List<SubjectModule> subjectRegistry = [
     displayName: '语文',
     stagedEntry: chinese.buildSubjectEntry,
     volumeEntry: chinese.buildSubjectEntry,
+    editionsAsset: 'packages/lelexue_chinese/assets/editions.json',
   ),
   SubjectModule(
     code: SubjectCode.physics,
@@ -179,6 +183,8 @@ const List<SubjectModule> subjectRegistry = [
     code: SubjectCode.chemistry,
     displayName: '化学',
     stagedEntry: chemistry.buildSubjectEntry,
+    volumeEntry: chemistry.buildSubjectEntry,
+    editionsAsset: 'packages/lelexue_chemistry/assets/editions.json',
   ),
 ];
 

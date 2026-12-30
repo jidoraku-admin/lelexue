@@ -19,6 +19,7 @@ import 'package:shared/widgets/widgets.dart'
 import 'package:shared/feedback/caption_settings.dart';
 
 import '../data/caption_store.dart';
+import '../data/char_voice.dart';
 import '../domain/dictation_session.dart';
 import '../feedback_entry.dart';
 import '../domain/lesson_learn.dart';
@@ -209,6 +210,7 @@ class _DictationPageState extends State<DictationPage> {
           icon: Icons.volume_up,
           onPressed: () {
             widget.onSpeak?.call(_clue(ch));
+            CharVoice.rememberReading(ch, widget.cards[ch]!.pinyin);
             widget.onSpeakChar?.call(ch);
             setState(() => _plays++);
           },

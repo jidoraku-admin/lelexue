@@ -47,6 +47,8 @@ class _AnalyticsFlushScopeState extends State<AnalyticsFlushScope>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    // 离开英语（退出登录、换学生）前尽量把本学生的埋点发出去；发不出的留在队列里，随学生收起。
+    _flush();
     super.dispose();
   }
 

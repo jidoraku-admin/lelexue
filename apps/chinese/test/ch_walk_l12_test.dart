@@ -65,7 +65,7 @@ void main() {
   });
 
   test('A1 第 2 课「假」连线与配对池都读 jià（放假的假）', () {
-    final point = _json('$testVolumeDir/chinese-g3a-textbook-point-items.json');
+    final point = _json('$testVolumeDir/chinese-textbook-point-items.json');
     final groups = point['groups'] as List;
     final cl2a1 = groups.firstWhere(
       (g) =>
@@ -92,7 +92,7 @@ void main() {
   });
 
   test('B2 第八单元近义词替换题能构成练习', () {
-    final point = _json('$testVolumeDir/chinese-g3a-textbook-point-items.json');
+    final point = _json('$testVolumeDir/chinese-textbook-point-items.json');
     final g = (point['groups'] as List).firstWhere(
       (g) => g['id'] == 'synonym-u8',
     );
