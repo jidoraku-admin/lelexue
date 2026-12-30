@@ -147,21 +147,8 @@ class _LearnPageState extends State<LearnPage> {
     _speaker.speak(_speechText);
   }
 
-  /// 朗读内容：检查屏要把题干和选项读出来，要点屏要把每一条读出来；
-  /// 只读屏标题（「小检查」「本课要点」）等于没读。
-  String get _speechText {
-    final s = _s;
-    final parts = <String>[s.text];
-    final c = s.check;
-    if (s.type == 'check' && c != null) {
-      parts.add(c.stem);
-      for (final (i, o) in c.options.indexed) {
-        parts.add('选项 ${i + 1}：$o');
-      }
-    }
-    if (s.type == 'keypoints') parts.addAll(s.keyPoints);
-    return parts.join('。');
-  }
+  /// 朗读内容见 [mathLearnSpeechText]。
+  String get _speechText => mathLearnSpeechText(_s);
 
   @override
   void initState() {
@@ -752,4 +739,15 @@ class KnowledgeAlbumPage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 「学」页一屏要朗读的文字（浏览器朗读与配音清单共用，改这里要同步 scripts/narration/export_narration.py）：
+/// 小检查屏只念屏标题和题干，不念选项（选项在页面上每次进入会洗牌，念出来的「选项 1」会和屏幕对不上）；
+/// 本课要点屏把每一条念出来；其余屏念屏文。多段之间用句号接，题干自带的「？」「！」后不再补句号。
+String mathLearnSpeechText(LearnScreen s) {
+  final parts = <String>[s.text];
+  final c = s.check;
+  if (s.type == 'check' && c != null) parts.add(c.stem);
+  if (s.type == 'keypoints') parts.addAll(s.keyPoints);
+  return parts.join('。').replaceAll('？。', '？').replaceAll('！。', '！');
 }

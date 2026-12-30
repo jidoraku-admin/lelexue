@@ -267,8 +267,15 @@ def items_of(subject):
                     if kp:
                         yield unit, lid, i, "keypoints", "本课题要点。" + "。".join(kp)
                 else:
+                    # 数学：与 apps/math/lib/learn/learn_page.dart 的 mathLearnSpeechText 保持一致。
+                    # 小检查只念屏标题和题干（选项页面上会洗牌，不念）；要点屏念每一条。
                     if s.get("text"):
-                        yield unit, lid, i, t, s["text"]
+                        parts = [s["text"]]
+                        if t == "check" and c:
+                            parts.append(c.get("stem", ""))
+                        if t == "keypoints":
+                            parts.extend(map(str, kp))
+                        yield unit, lid, i, t, "。".join(parts).replace("？。", "？").replace("！。", "！")
     if subject == "chemistry":
         f = os.path.join(ROOT, "apps/chemistry/assets/rj/g9a/learn/explain_scripts.json")
         for l in json.load(open(f, encoding="utf-8"))["lessons"]:
