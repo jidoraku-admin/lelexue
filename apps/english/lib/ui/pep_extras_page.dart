@@ -177,7 +177,11 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
           p.practice[i].prompt,
           p.practice[i].options,
           p.practice[i].answer,
-          kp: p.practice[i].kind == 'read' ? p.kpRead : p.kpSounds,
+          kp: switch (p.practice[i].kind) {
+            'read' => p.kpRead,
+            'names' => p.kpNames,
+            _ => p.kpSounds,
+          },
           pageId: p.pageId,
         ),
     ];
@@ -206,6 +210,8 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
           p.questions[i].q,
           p.questions[i].options,
           p.questions[i].answer,
+          kp: p.kp,
+          pageId: p.passageId,
         ),
     ];
   }

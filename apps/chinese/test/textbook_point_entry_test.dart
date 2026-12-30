@@ -48,6 +48,15 @@ void main() {
     final entry = find.byKey(const ValueKey('point-similar-chars-u4'));
     expect(entry, findsOneWidget);
     expect(find.byKey(const ValueKey('point-polyphone-u4')), findsOneWidget);
+    // 手机宽度下按钮标题放不下长点名：按钮只写「教材点专练」，点名在上方可换行，分得清是哪一项。
+    expect(find.text('教材点专练'), findsWidgets);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('point-polyphone-u4')).hitTestable(),
+        matching: find.textContaining('：'),
+      ),
+      findsNothing,
+    );
     await t.tap(entry);
     await t.pumpAndSettle();
     expect(find.textContaining('教材点专练'), findsWidgets);

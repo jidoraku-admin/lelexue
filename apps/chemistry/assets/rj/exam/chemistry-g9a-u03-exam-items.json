@@ -3129,6 +3129,270 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e082",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k029"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "钠元素的元素符号是？"
+   },
+   "options": [
+    {
+     "text": "Na"
+    },
+    {
+     "text": "N"
+    },
+    {
+     "text": "Ni"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "钠的符号是 Na，N 是氮，Ni 是镍，书写时第一个字母大写、第二个字母小写。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e083",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k029"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列元素名称与元素符号的对应，错误的是？"
+   },
+   "options": [
+    {
+     "text": "钾—K"
+    },
+    {
+     "text": "银—Ag"
+    },
+    {
+     "text": "锌—Sn"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "锌的符号是 Zn，Sn 是锡；钾 K、银 Ag 都正确。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e084",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k029"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "查阅相对原子质量表，氧、氢、碳三种原子的相对原子质量依次约为？"
+   },
+   "options": [
+    {
+     "text": "32、1、12"
+    },
+    {
+     "text": "16、1、12"
+    },
+    {
+     "text": "16、2、6"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧约 16、氢约 1、碳约 12。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e085",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "用大烧杯罩住一杯酚酞溶液和一杯浓氨水（两杯不接触），一段时间后会变红的是？"
+   },
+   "options": [
+    {
+     "text": "盛浓氨水的烧杯"
+    },
+    {
+     "text": "盛酚酞溶液的烧杯"
+    },
+    {
+     "text": "两个烧杯都不变红"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氨分子运动到酚酞溶液中，使酚酞变红；浓氨水本身不是酚酞，不会因此变色。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e086",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "探究分子运动时，常在大烧杯外另放一杯酚酞溶液，主要目的是？"
+   },
+   "options": [
+    {
+     "text": "作对照，说明空气不能使酚酞变红"
+    },
+    {
+     "text": "吸收多余的氨气"
+    },
+    {
+     "text": "使变红现象更快出现"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "大烧杯外的酚酞溶液不变红，作对照，说明变红是氨分子运动造成的，不是空气所致。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e087",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "在酚酞与浓氨水的实验中，把盛浓氨水的烧杯放进热水里（其他不变），酚酞溶液变红的速度会？"
+   },
+   "options": [
+    {
+     "text": "变慢"
+    },
+    {
+     "text": "不变"
+    },
+    {
+     "text": "变快"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "温度升高，分子运动加剧，氨分子更快到达酚酞溶液。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }

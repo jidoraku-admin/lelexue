@@ -67,8 +67,12 @@ for u, pg in enumerate(d['pages'], 1):
             opts, a = pick(pool, ans, 3, j)
         prac.append({'kind': k, 'prompt': f(w), 'options': opts, 'answer': a,
                      'backup': j >= 3})
-    pg['practice'] = prac
+    keep = [q for q in pg.get('practice', []) if q['kind'] == 'names']  # 字母大小写题（手写生成，保留）
+    names_kp = (pg.get('kp') or {}).get('names')
+    pg['practice'] = prac + keep
     pg['kp'] = {'sounds': code(u, 'sounds'), 'read': code(u, 'read')}
+    if names_kp:
+        pg['kp']['names'] = names_kp
 
 json.dump(d, open(P, 'w'), ensure_ascii=False, indent=1)
 open(P, 'a').write('\n')

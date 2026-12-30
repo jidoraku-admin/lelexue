@@ -47,8 +47,11 @@ int _rightIdx(int lesson) {
 }
 
 Future<void> _toSummary(WidgetTester t) async {
-  await t.tap(find.byKey(const ValueKey('learn-skip')));
-  await t.pumpAndSettle();
+  final skip = find.byKey(const ValueKey('learn-skip'));
+  if (skip.evaluate().isNotEmpty) {
+    await t.tap(skip);
+    await t.pumpAndSettle();
+  }
 }
 
 void main() {
