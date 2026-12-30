@@ -7,6 +7,10 @@ Future<void> goBack(WidgetTester tester) async {
   if (close.evaluate().isNotEmpty) {
     await tester.tap(close);
     await tester.pumpAndSettle();
+  } else if (find.byTooltip('返回').evaluate().isNotEmpty) {
+    // 页间返回的提示是「返回」（不留英文 Back）；flutter_test 的 pageBack 只认 Back。
+    await tester.tap(find.byTooltip('返回'));
+    await tester.pumpAndSettle();
   } else {
     await tester.pageBack();
   }

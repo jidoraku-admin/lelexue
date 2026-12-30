@@ -327,6 +327,7 @@ class _MathEntryState extends State<MathEntry> {
       MaterialPageRoute(
         builder: (_) => Scaffold(
           appBar: AppBar(
+            leading: const MathBackButton(),
             title: Text('${mathUnitLabel(spec.unitNo)} ${spec.title}'),
             actions: [if (spec.tool != null) _toolButton(spec)],
           ),
@@ -436,6 +437,7 @@ class _MathEntryState extends State<MathEntry> {
       MaterialPageRoute(
         builder: (_) => Scaffold(
           appBar: AppBar(
+            leading: const MathBackButton(),
             title: const Text('错题回收小关'),
             actions: [
               MathFeedback.forGame(

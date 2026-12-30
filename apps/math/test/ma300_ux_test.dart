@@ -2,6 +2,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_math/build/math_settlement.dart';
+import 'back_helper.dart';
+import 'package:lelexue_math/layout/math_layout.dart';
 import 'package:lelexue_math/units/lesson_pages.dart';
 
 Widget _host(Widget child) => MaterialApp(home: Scaffold(body: child));
@@ -41,5 +43,33 @@ void main() {
     expect(find.text('再来一次'), findsOneWidget);
     expect(find.text('再玩一组'), findsNothing);
     expect(find.widgetWithText(TextButton, '回到课'), findsOneWidget);
+  });
+
+  testWidgets('页间返回：提示写「返回」，不是英文 Back；首页无上一页时不显示', (t) async {
+    await t.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (c) => Scaffold(
+            appBar: mathAppBar('首页'),
+            body: TextButton(
+              onPressed: () => Navigator.of(c).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => Scaffold(appBar: mathAppBar('第二页')),
+                ),
+              ),
+              child: const Text('进去'),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.byKey(const Key('math-back')), findsNothing);
+    await t.tap(find.text('进去'));
+    await t.pumpAndSettle();
+    expect(find.byTooltip('返回'), findsOneWidget);
+    expect(find.byTooltip('Back'), findsNothing);
+    await goBack(t);
+    await t.pumpAndSettle();
+    expect(find.text('进去'), findsOneWidget);
   });
 }
