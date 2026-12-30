@@ -77,6 +77,7 @@ Widget mathSettlementBody({
   List<SettlementLearnedItem> learned = const [],
   VoidCallback? onReplay,
   VoidCallback? onBackToLesson,
+  bool pinActions = true,
 }) {
   if (total <= 0) {
     return Center(
@@ -120,7 +121,66 @@ Widget mathSettlementBody({
     onReplay: onReplay,
     onBackToLesson: onBackToLesson,
     completed: true, // 进入结算＝做完了一组
-    pinActions: true,
+    pinActions: pinActions,
+  );
+}
+
+/// 手机竖屏且矮（如 360×640）：结算页内容、再玩一组、小结、应用挑战放进同一个滚动区，
+/// 只把「下一步」固定在底部，免得固定区把滚动区挤成一小条、「学到了什么」和「再玩一组」看不到。
+bool mathCompactSettlement(BuildContext context) {
+  final s = MediaQuery.sizeOf(context);
+  return s.width < 500 && s.height < 700;
+}
+
+class MathCompactSettlement extends StatefulWidget {
+  const MathCompactSettlement({
+    super.key,
+    required this.body,
+    required this.extras,
+    required this.pinned,
+  });
+
+  /// 结算主体（不固定按钮的那种，自己会随外层滚动）。
+  final Widget body;
+  final List<Widget> extras;
+  final Widget pinned;
+
+  @override
+  State<MathCompactSettlement> createState() => _MathCompactSettlementState();
+}
+
+class _MathCompactSettlementState extends State<MathCompactSettlement> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    key: const Key('math-compact-settlement'),
+    children: [
+      Expanded(
+        child: Scrollbar(
+          controller: _scroll,
+          thumbVisibility: true,
+          child: SingleChildScrollView(
+            controller: _scroll,
+            child: Column(
+              children: [
+                widget.body,
+                ...widget.extras,
+                const SizedBox(height: 12),
+              ],
+            ),
+          ),
+        ),
+      ),
+      widget.pinned,
+      const SizedBox(height: 8),
+    ],
   );
 }
 
