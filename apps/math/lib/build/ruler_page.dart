@@ -142,104 +142,130 @@ class _RulerPracticePageState extends State<RulerPracticePage> {
           for (var i = 0; i < _count; i++)
             (title: widget.items[i].prompt, hint: widget.items[i].hint),
         ]),
-        onBack: widget.onBackToLearn,
+        // MA-301：结算页「回到课」是回课页（退出本页），不是再开一层「学」页叠在结算上。
+        onBack: widget.onBackToLearn == null
+            ? null
+            : () => Navigator.of(context).maybePop(),
       );
     }
     final item = _item;
     final unitMm = rulerUnitMm[_curUnit]!;
     final step = unitMm; // 一次加减一个当前单位
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        children: [
-          Text('第 ${_index + 1} / $_count 题', key: const Key('ruler-progress')),
-          const SizedBox(height: 8),
-          Text(
-            item.prompt,
-            key: const Key('ruler-prompt'),
-            style: const TextStyle(fontSize: 20),
-          ),
-          const SizedBox(height: 12),
-          LxCard(
-            key: const Key('ruler-object'),
-            child: Text('${item.objectName}（左端对着 0 刻度）'),
-          ),
-          const SizedBox(height: 8),
-          _ruler(item, unitMm),
-          Slider(
-            key: const Key('ruler-slider'),
-            value: _marked.toDouble(),
-            min: 0,
-            max: item.rulerMm.toDouble(),
-            divisions: item.rulerMm,
-            onChanged: _solved ? null : (v) => _setMark(v.round()),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              LxButton.secondary(
-                key: const Key('ruler-minus'),
-                label: '−',
-                expand: false,
-                onPressed: _solved ? null : () => _setMark(_marked - step),
-              ),
-              const SizedBox(width: 12),
-              Text(
+    // MA-300：「量好了/下一题」固定在底栏（原先跟在内容后面，360×640 上提示一出现就被推出屏）。
+    final header = Text(
+      '第 ${_index + 1} / $_count 题',
+      key: const Key('ruler-progress'),
+    );
+    final content = Column(
+      children: [
+        Text(
+          item.prompt,
+          key: const Key('ruler-prompt'),
+          style: const TextStyle(fontSize: 20),
+        ),
+        const SizedBox(height: 12),
+        LxCard(
+          key: const Key('ruler-object'),
+          child: Text('${item.objectName}（左端对着 0 刻度）'),
+        ),
+        const SizedBox(height: 8),
+        _ruler(item, unitMm),
+        Slider(
+          key: const Key('ruler-slider'),
+          value: _marked.toDouble(),
+          min: 0,
+          max: item.rulerMm.toDouble(),
+          divisions: item.rulerMm,
+          onChanged: _solved ? null : (v) => _setMark(v.round()),
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            LxButton.secondary(
+              key: const Key('ruler-minus'),
+              label: '−',
+              expand: false,
+              onPressed: _solved ? null : () => _setMark(_marked - step),
+            ),
+            const SizedBox(width: 12),
+            // MA-301：360 宽下「厘米+小数」读数一行放不下会溢出，允许收缩换行。
+            Flexible(
+              child: Text(
                 '端点读数：${rulerReading(_marked, _curUnit)}',
                 key: const Key('ruler-reading'),
+                textAlign: TextAlign.center,
               ),
-              const SizedBox(width: 12),
-              LxButton.secondary(
-                key: const Key('ruler-plus'),
-                label: '+',
-                expand: false,
-                onPressed: _solved ? null : () => _setMark(_marked + step),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final u in item.allowedUnits)
-                ChoiceChip(
-                  key: Key('ruler-unit-$u'),
-                  label: Text(rulerUnitName[u]!),
-                  selected: _curUnit == u,
-                  onSelected: (_) => setState(() => _unit = u),
-                ),
-            ],
-          ),
-          if (_feedback != null) ...[
-            const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('ruler-feedback')),
-            if (!_solved && _checked && item.hint != null)
-              Text(
-                '视视提示：${item.hint}（现在用${rulerUnitName[_curUnit]}量，一格是 ${rulerReading(rulerUnitMm[_curUnit]!, _curUnit)}）',
-                key: const Key('ruler-hint'),
-              ),
-            if (!_solved && _checked && widget.onBackToLearn != null)
-              LxButton.secondary(
-                key: const Key('ruler-learn'),
-                label: '回去看讲解',
-                onPressed: widget.onBackToLearn,
+            ),
+            const SizedBox(width: 12),
+            LxButton.secondary(
+              key: const Key('ruler-plus'),
+              label: '+',
+              expand: false,
+              onPressed: _solved ? null : () => _setMark(_marked + step),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final u in item.allowedUnits)
+              ChoiceChip(
+                key: Key('ruler-unit-$u'),
+                label: Text(rulerUnitName[u]!),
+                selected: _curUnit == u,
+                onSelected: (_) => setState(() => _unit = u),
               ),
           ],
-          const SizedBox(height: 12),
-          if (_solved)
-            LxButton.primary(
-              key: const Key('ruler-next'),
-              onPressed: _next,
-              label: _index + 1 < _count ? '下一题' : '完成',
-            )
-          else
-            LxButton.primary(
-              key: const Key('ruler-check'),
-              label: '量好了',
-              onPressed: _check,
+        ),
+        if (_feedback != null) ...[
+          const SizedBox(height: 8),
+          Text(_feedback!, key: const Key('ruler-feedback')),
+          if (!_solved && _checked && item.hint != null)
+            Text(
+              '视视提示：${item.hint}（现在用${rulerUnitName[_curUnit]}量，一格是 ${rulerReading(rulerUnitMm[_curUnit]!, _curUnit)}）',
+              key: const Key('ruler-hint'),
+            ),
+          if (!_solved && _checked && widget.onBackToLearn != null)
+            LxButton.secondary(
+              key: const Key('ruler-learn'),
+              label: '回去看讲解',
+              onPressed: widget.onBackToLearn,
             ),
         ],
-      ),
+      ],
+    );
+    final actions = _solved
+        ? LxButton.primary(
+            key: const Key('ruler-next'),
+            onPressed: _next,
+            label: _index + 1 < _count ? '下一题' : '完成',
+          )
+        : LxButton.primary(
+            key: const Key('ruler-check'),
+            label: '量好了',
+            onPressed: _check,
+          );
+    // MA-300：矮屏上操作按钮固定在底栏（提示出现也不被推出屏）；高屏沿用原排法，按钮紧跟内容。
+    if (MediaQuery.sizeOf(context).height >= 700) {
+      return SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            header,
+            const SizedBox(height: 8),
+            content,
+            const SizedBox(height: 12),
+            actions,
+          ],
+        ),
+      );
+    }
+    return MathPinnedActions(
+      key: ValueKey('ruler-q$_index'),
+      header: header,
+      content: content,
+      actions: actions,
     );
   }
 

@@ -204,15 +204,18 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
           for (var i = 0; i < _count; i++)
             (title: widget.items[i].prompt, hint: widget.items[i].hint),
         ]),
-        onBack: widget.onBackToLearn,
+        // MA-301：结算页「回到课」是回课页（退出本页），不是再开一层「学」页叠在结算上。
+        onBack: widget.onBackToLearn == null
+            ? null
+            : () => Navigator.of(context).maybePop(),
       );
     }
     final item = _item;
     // MA-141：换题时滚动位置复位（key 随题号变），语义树与画面不错位。
-    return SingleChildScrollView(
+    // 题号与题干固定在上，「摆好了/下一题」固定在下：手机矮屏上数完数不用滚动就能点到。
+    return MathPinnedActions(
       key: ValueKey('pairing-scroll-$_index'),
-      padding: const EdgeInsets.all(24),
-      child: Column(
+      header: Column(
         children: [
           Text(
             '第 ${_index + 1} / $_count 题',
@@ -224,7 +227,10 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
             key: const Key('pairing-prompt'),
             style: const TextStyle(fontSize: 20),
           ),
-          const SizedBox(height: 16),
+        ],
+      ),
+      content: Column(
+        children: [
           if (item.mode == PairingMode.product)
             ..._productBody(item)
           else ...[
@@ -238,7 +244,9 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
           ],
           if (_feedback != null) ...[
             const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('pairing-feedback')),
+            MathEnsureVisible(
+              child: Text(_feedback!, key: const Key('pairing-feedback')),
+            ),
             if (!_solved && _checked && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('pairing-hint')),
             if (!_solved && _checked && widget.onBackToLearn != null)
@@ -248,21 +256,19 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
                 onPressed: widget.onBackToLearn,
               ),
           ],
-          const SizedBox(height: 12),
-          if (_solved)
-            LxButton.primary(
+        ],
+      ),
+      actions: _solved
+          ? LxButton.primary(
               key: const Key('pairing-next'),
               onPressed: _next,
               label: _index + 1 < _count ? '下一题' : '完成',
             )
-          else
-            LxButton.primary(
+          : LxButton.primary(
               key: const Key('pairing-check'),
               label: '摆好了',
               onPressed: _check,
             ),
-        ],
-      ),
     );
   }
 
@@ -404,7 +410,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
       Column(
         key: const Key('pairing-tree'),
         children: [
-          const Text('🌳', style: TextStyle(fontSize: 32)),
+          const Icon(Icons.park, size: 36, color: Color(0xFF2E7D32)),
           for (var i = 0; i < item.groupA.length; i++)
             _treeRow(item, i, grown, missing),
         ],
@@ -544,7 +550,9 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(grown ? '🌿' : '？'),
+          grown
+              ? const Icon(Icons.eco, size: 20, color: Color(0xFF2E7D32))
+              : const Text('？'),
           CustomPaint(
             size: const Size(24, 24),
             painter: _GarmentPainter(

@@ -13,6 +13,9 @@ import '../feedback/math_feedback.dart';
 import '../layout/math_layout.dart';
 import '../learn/learn_data.dart';
 import '../learn/learn_page.dart';
+import '../exam/math_exam_data.dart' show mathExamUnits;
+import '../exam/math_exam_gate.dart';
+import '../exam/math_exam_launch.dart';
 import 'lesson_manifest.dart';
 import 'final_map.dart';
 import 'lesson_progress.dart';
@@ -40,6 +43,21 @@ enum LessonStepKind {
 
   const LessonStepKind(this.label);
   final String label;
+
+  /// 不带星级括号的短名，用在按钮上：「下一步：应用挑战」。
+  String get shortLabel => label.replaceAll(RegExp(r'（.*?）'), '');
+}
+
+/// 课页打开一个步骤时，顺手告诉步骤页「接下来是哪个活动」，结算主按钮据此写「下一步：名字」。
+/// 打开步骤时同步设置，步骤页在第一个 await 之前取走并清空。
+abstract final class LessonStepHint {
+  static String? nextName;
+
+  static String? take() {
+    final n = nextName;
+    nextName = null;
+    return n;
+  }
 }
 
 /// 读取某单元某步骤的全部题目数据（未筛选）；该单元没有这种步骤或读取失败时返回 null。
@@ -160,7 +178,11 @@ class LessonListPage extends StatefulWidget {
     this.onRecycle,
     this.storyFilm,
     this.storyBackendFactory,
+    this.openExam,
   });
+
+  /// 单元测试入口（MA-201）：为空或本单元未开放时不显示卡片。
+  final void Function(MathExamLaunch launch)? openExam;
 
   /// 本单元故事片（MA-53）；为空不显示「看故事」卡片。
   final StoryFilm? storyFilm;
@@ -363,6 +385,8 @@ class _LessonListPageState extends State<LessonListPage> {
               for (final lesson in lessonsOfUnit(widget.unitNo))
                 if (catalog.stepsOf(lesson).isNotEmpty)
                   _tile(catalog, lesson, starsOf, awarded),
+              if (widget.openExam != null && mathExamUnits.contains(widget.unitNo))
+                _examCard(catalog, starsOf),
             ],
           ),
         );
@@ -397,6 +421,38 @@ class _LessonListPageState extends State<LessonListPage> {
     );
   }
 
+  // MA-201：单元测试入口。没学完也可以进（先试试），提示还差几课。
+  Widget _examCard(LessonCatalog catalog, int Function(LessonSpec) starsOf) {
+    final readiness = mathUnitExamReadiness(
+      widget.unitNo,
+      starsOf,
+      unlockAll: widget.unlockAll,
+      hasItems: (l) => catalog.stepsOf(l).isNotEmpty,
+    );
+    return MathEntryCard(
+      key: Key('math-unit-exam-${widget.unitNo}'),
+      leading: Icons.edit_note,
+      title: '单元测试',
+      subtitle: readiness.ready
+          ? '这个单元都学会啦，来考一考，看看得多少分'
+          : '还有 ${readiness.remainingLessons} 课没到 2★，先学更稳；也可以先试试',
+      onTap: () => widget.openExam!(
+        MathExamLaunch(
+          unitNo: widget.unitNo,
+          readiness: readiness,
+          openLesson: (lessonId) {
+            for (final l in lessonsOfUnit(widget.unitNo)) {
+              if (learnLessonId(l) == lessonId) {
+                _openLesson(catalog, l);
+                return;
+              }
+            }
+          },
+        ),
+      ),
+    );
+  }
+
   Widget _tile(
     LessonCatalog catalog,
     LessonSpec lesson,
@@ -410,7 +466,7 @@ class _LessonListPageState extends State<LessonListPage> {
       locked: !open,
       leading: open ? Icons.menu_book : Icons.lock,
       title: '第 ${lesson.lessonNo} 课 ${lesson.name}',
-      subtitle: open ? '点开选择练习步骤' : '先拿到上一课的 1★ 再来',
+      subtitle: open ? null : '先拿到上一课的 1★ 再来',
       trailing: open ? starText(stars) : null,
       trailingKey: Key('lesson-stars-${lesson.unitNo}-${lesson.lessonNo}'),
       bottom: Builder(
@@ -651,6 +707,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
   ) {
     final i = steps.indexOf(kind);
     final next = i >= 0 && i + 1 < steps.length ? steps[i + 1] : null;
+    LessonStepHint.nextName = next?.shortLabel;
     widget.openStep(
       lesson,
       kind,

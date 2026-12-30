@@ -302,9 +302,10 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
     }
     final item = _item;
     final hint = _engine.hintsAvailable ? item.hint : null;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
+    // 题号与题干固定在上，反馈和「下一题」固定在下：手机矮屏上答对后不用滚动就能点到下一题。
+    return MathPinnedActions(
+      key: ValueKey('angle-q$_index'), // 换题时滚动回顶部
+      header: Column(
         children: [
           Text(
             '第 ${_index + 1} / ${widget.items.length} 题',
@@ -316,7 +317,10 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
             key: const Key('angle-prompt'),
             style: const TextStyle(fontSize: 20),
           ),
-          const SizedBox(height: 12),
+        ],
+      ),
+      content: Column(
+        children: [
           Builder(
             builder: (_) {
               final c = angleCountsOf(_engine.placements);
@@ -334,20 +338,20 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
           ),
           if (_feedback != null) ...[
             const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('angle-feedback')),
+            MathEnsureVisible(
+              child: Text(_feedback!, key: const Key('angle-feedback')),
+            ),
           ],
           if (hint != null) Text('视视提示：$hint', key: const Key('angle-hint')),
-          if (_engine.completed)
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: LxButton.primary(
-                key: const Key('angle-next'),
-                onPressed: _next,
-                label: _index + 1 < widget.items.length ? '下一题' : '完成',
-              ),
-            ),
         ],
       ),
+      actions: _engine.completed
+          ? LxButton.primary(
+              key: const Key('angle-next'),
+              onPressed: _next,
+              label: _index + 1 < widget.items.length ? '下一题' : '完成',
+            )
+          : const SizedBox.shrink(),
     );
   }
 }

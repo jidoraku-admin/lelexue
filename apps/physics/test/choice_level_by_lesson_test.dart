@@ -25,9 +25,29 @@ void main() {
   test('第一章应用关：一/2、3、4 各 5 题，均有入口课', () {
     final level = _load('ch01_application.json');
     expect(level.forLesson(lessonKey(1, 2)).questions.length, 5);
-    expect(level.forLesson(lessonKey(1, 3)).questions.length, 9); // PH-IN-49、PH-IN-51
-    expect(level.forLesson(lessonKey(1, 4)).questions.length, 7); // PH-IN-49
-    expect(level.forLesson(lessonKey(1, 1)).questions.length, 24); // PH-IN-49、PH-IN-51
+    expect(
+      level.forLesson(lessonKey(1, 3)).questions.length,
+      12,
+    ); // PH-IN-49、PH-IN-51；PH-IN-195 补 3 题
+    expect(
+      level.forLesson(lessonKey(1, 4)).questions.length,
+      9,
+    ); // PH-IN-49；PH-IN-195 补 2 题
+    expect(
+      level.forLesson(lessonKey(1, 1)).questions.length,
+      28,
+    ); // PH-IN-49、PH-IN-51；PH-IN-195 补 4 题
+    // PH-IN-195：第 1 课分两组各出一关，每组 14 题，互不相交。
+    final ga = level.forLesson(lessonKey(1, 1), group: 'a').questions;
+    final gb = level.forLesson(lessonKey(1, 1), group: 'b').questions;
+    expect([ga.length, gb.length], [14, 14]);
+    expect(
+      ga
+          .map((q) => q.prompt)
+          .toSet()
+          .intersection(gb.map((q) => q.prompt).toSet()),
+      isEmpty,
+    );
     expect(dataLevelLesson['ch01-application'], 2);
     expect(lessonExtra['ch01-application'], [1, 3, 4]);
   });

@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
+import 'package:shared/mastery_loop.dart';
 import 'package:shared/widgets/widgets.dart' hide XpBar;
 
 import '../build/math_settlement.dart';
@@ -37,8 +38,17 @@ class Unit01Page extends StatefulWidget {
     this.initialIndex = 0,
     this.onPositionChanged,
     this.onItemResult,
+    this.onItemAnswered,
     this.onSettled,
+    this.variantItems = const [],
+    this.onLessonSummary,
   });
+
+  /// 备用题（MA-205，数据里 variant:true）：不进首轮主序列；答错后补做同一知识点的另一道题时用。
+  final List<Unit01Item> variantItems;
+
+  /// 课末（基础练习结算）按知识点小结回调，每次只一次；上层据此登记间隔复习（MA-208）。
+  final void Function(LessonSummary summary)? onLessonSummary;
 
   /// 一组题数（MA-46-b：一组约 5 分钟）；为空则一次做完全部。
   /// 每题作答即记入掌握度，中途离开不丢进度；一组做完可「再来一组」。
@@ -52,6 +62,9 @@ class Unit01Page extends StatefulWidget {
 
   /// 每道题首次作答后回调（题号，是否答对），上层据此维护错题本（MA-46-e）。
   final void Function(String itemId, bool correct)? onItemResult;
+
+  /// 同 [onItemResult]，但给整题（含 itemId 与 kpId）。
+  final void Function(Unit01Item item, bool correct)? onItemAnswered;
 
   /// 进入结算页（一组做完）时回调，每个阶段只一次；参数＝是否应用挑战阶段（MA-187：课页灯据此点亮）。
   final void Function(bool applyPhase)? onSettled;
@@ -111,12 +124,29 @@ class _Unit01PageState extends State<Unit01Page> {
   /// 连续答错题数（只数首次作答；答对归零）。达 2 提示「先看一遍学习」。
   int _wrongRun = 0;
 
-  /// 本组已答对的题号（「本次学会了」小结用）。
+  /// 本组已答对的题号 itemId（小结「本次答对了 N 道题」和「学到了什么」列表用，MA-203）。
   final Set<String> _learned = {};
 
   /// 本轮（本组）首次作答的成绩；「再玩一组」「再来一组」时清零，结算页只用它（MA-184）。
   int _roundCorrect = 0;
   int _roundTotal = 0;
+
+  /// 每课掌握闭环（共用组件）：记录每次作答，答错时给同点另一道没做过的题，课末按点小结（MA-205/208）。
+  final MasteryRun _run = MasteryRun();
+
+  bool _summaryReported = false;
+
+  /// 同一知识点下可用来补做的题（不含本组首轮题）：先备用题，再排在本组之外的本课同点题。
+  List<Unit01Item> _poolOf(String kp) {
+    final inGroup = {for (final i in _base) i.itemId};
+    return [
+      for (final i in widget.variantItems)
+        if (i.kpId == kp) i,
+      if (!_applyPhase)
+        for (final i in widget.items)
+          if (i.kpId == kp && !inGroup.contains(i.itemId)) i,
+    ];
+  }
 
   /// 当前题是否已记入掌握度。只记第一次作答，重试不重复计数，避免靠重试刷次数。
   bool _recorded = false;
@@ -156,8 +186,9 @@ class _Unit01PageState extends State<Unit01Page> {
     _concept = null;
     _unitConcept = null;
     if (_applyPhase) return;
-    if (!widget.showConcepts || _index >= _base.length) return;
-    final item = _base[_index];
+    if (!widget.showConcepts || _index >= _seqLen) return;
+    final item = _items[_index];
+    if (_isExtra(item)) return;
     if (item.game == 'observe_choice') {
       // MA-04-i：k006 六个面（MA-69：并排计数、遮挡已移出本册），各自答题前播一次。
       final uc = unitConceptForItem(item.id);
@@ -219,6 +250,32 @@ class _Unit01PageState extends State<Unit01Page> {
   final List<Unit01Item> _retry = [];
   final Set<String> _requeued = {};
 
+  /// 答错后紧接着补做的同点备用题：键是答错那道题的题号，值排在它后面（MA-205）。
+  final Map<String, List<Unit01Item>> _after = {};
+  final Set<String> _extraIds = {};
+  final Set<String> _extraRecorded = {};
+
+  void _clearExtras() {
+    _after.clear();
+    _extraIds.clear();
+    _extraRecorded.clear();
+  }
+
+  bool _isExtra(Unit01Item i) => _extraIds.contains(i.itemId);
+
+  /// 主序列（首轮题加插入的备用题）的长度；其后才是「错题再做一次」的队尾。
+  int get _seqLen => _base.length + _extraIds.length;
+
+  /// 第 [idx] 个位置之前（含）有几道首轮题（备用题不算）。
+  int _baseOrdinal(int idx) {
+    final all = _items;
+    var n = 0;
+    for (var k = 0; k < all.length && k <= idx; k++) {
+      if (!_isExtra(all[k]) && k < _seqLen) n++;
+    }
+    return n;
+  }
+
   /// 当前组在 [Unit01Page.items] 中的起点。
   int _groupStart = 0;
 
@@ -247,6 +304,7 @@ class _Unit01PageState extends State<Unit01Page> {
       _groupStart += _base.length;
       _resetRound();
       _retry.clear();
+      _clearExtras();
       _index = 0;
       _feedback = null;
       _guide = ShishiState.idle;
@@ -273,6 +331,7 @@ class _Unit01PageState extends State<Unit01Page> {
       }
       _resetRound();
       _retry.clear();
+      _clearExtras();
       _index = 0;
       _feedback = null;
       _guide = ShishiState.idle;
@@ -294,6 +353,7 @@ class _Unit01PageState extends State<Unit01Page> {
       _applyTracker = MasteryTracker(rule: mathLevel2Rule);
       _applyLearned.clear();
       _retry.clear();
+      _clearExtras();
       _requeued.clear();
       _index = 0;
       _feedback = null;
@@ -305,7 +365,7 @@ class _Unit01PageState extends State<Unit01Page> {
   }
 
   List<Unit01Item> get _items => [
-    ..._base,
+    for (final b in _base) ...[b, ...?_after[b.itemId]],
     ..._retry.where((i) => _applyPhase == widget.applyItems.contains(i)),
   ];
 
@@ -317,6 +377,7 @@ class _Unit01PageState extends State<Unit01Page> {
 
   void _startApply() {
     setState(() {
+      _clearExtras();
       _applyPhase = true;
       _index = 0;
       _feedback = null;
@@ -339,13 +400,48 @@ class _Unit01PageState extends State<Unit01Page> {
       _record(item, judgeFill(item, values));
 
   void _record(Unit01Item item, bool correct) {
-    final isRetry = _index >= _base.length;
-    if (!correct &&
-        !isRetry &&
-        widget.learnLesson != null &&
-        widget.onBackToLearn != null &&
-        _requeued.add(item.id)) {
-      _retry.add(item);
+    final isExtra = _isExtra(item);
+    final isRetry = isExtra || _index >= _seqLen;
+    final canBack = widget.learnLesson != null && widget.onBackToLearn != null;
+    if (!correct && !isRetry && canBack && _requeued.add(item.itemId)) {
+      // 答错：回讲解屏后换同点另一道备用题（MA-205）；池空才退回原题（原行为）。
+      final pool = _poolOf(item.kpId);
+      final d = _run.onWrong(
+        knowledgePointId: item.kpId,
+        questionId: item.itemId,
+        pool: (_) => [for (final i in pool) i.itemId],
+      );
+      final next = d.nextQuestionId;
+      Unit01Item? backup;
+      if (next != null) {
+        for (final i in pool) {
+          if (i.itemId == next) backup = i;
+        }
+      }
+      if (backup != null) {
+        // 紧接着出同点另一道题（应用挑战与基础练习一样）；没有备用才在队尾重出原题。
+        (_after[item.itemId] ??= []).add(backup);
+        _extraIds.add(backup.itemId);
+      } else {
+        _retry.add(item);
+      }
+    } else if (isExtra && _extraRecorded.add(item.itemId)) {
+      // 补做的备用题：记入这个知识点的掌握情况，但不计本组成绩，不重复计分。
+      _run.record(
+        PointAnswer(
+          knowledgePointId: item.kpId,
+          questionId: item.itemId,
+          correct: correct,
+        ),
+      );
+    } else if (!_recorded && !isRetry && !_applyPhase) {
+      _run.record(
+        PointAnswer(
+          knowledgePointId: item.kpId,
+          questionId: item.itemId,
+          correct: correct,
+        ),
+      );
     }
     if (!_recorded && !isRetry) {
       _streak = correct ? _streak + 1 : 0;
@@ -357,12 +453,13 @@ class _Unit01PageState extends State<Unit01Page> {
       }
       final tracker = _applyPhase ? _applyTracker : _tracker;
       tracker.record(item.id, correct);
-      widget.onItemResult?.call(item.id, correct);
+      widget.onItemResult?.call(item.itemId, correct);
+      widget.onItemAnswered?.call(item, correct);
       final drafts = tracker.takeNewDrafts();
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
     if (correct) {
-      (_applyPhase ? _applyLearned : _learned).add(item.id);
+      (_applyPhase ? _applyLearned : _learned).add(item.itemId);
       final delay = widget.autoAdvanceDelay;
       if (delay != null) {
         final at = _index;
@@ -377,12 +474,44 @@ class _Unit01PageState extends State<Unit01Page> {
       _guide = correct ? ShishiState.cheer : ShishiState.wrong;
       _feedback = correct
           ? (widget.spec ?? mathUnitManifest.first).correctText
-          : (item.hint ?? '别着急，换个角度再看一次。');
+          : [
+              item.hint ?? '别着急，换个角度再看一次。',
+              if (item.explanation != null && item.explanation!.isNotEmpty)
+                '解析：${item.explanation}',
+            ].join('\n');
+    });
+  }
+
+  /// 课末按点小结（MA-208）：只含本轮作答过的知识点；课里没有知识点名数据时返回 null（沿用旧列表）。
+  LessonSummary? _pointSummary() {
+    final names = widget.learnLesson?.kpNames ?? const <String, String>{};
+    if (names.isEmpty) return null;
+    final done = [
+      for (final kp in names.keys)
+        if (_run.resultOf(kp).answers > 0) kp,
+    ];
+    if (done.isEmpty) return null;
+    return _run.summary(done);
+  }
+
+  String _kpName(String kp) => widget.learnLesson?.kpNames[kp] ?? kp;
+
+  /// 结算时把小结交给上层登记 1/3/7/15 天复习（每次进入结算只报一次）。
+  void _reportSummary() {
+    if (_summaryReported) return;
+    final summary = _pointSummary();
+    if (summary == null || widget.onLessonSummary == null) return;
+    _summaryReported = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onLessonSummary!(summary);
     });
   }
 
   /// 答错回链的目标屏：优先「方法小结」屏，没有则回第一屏。
-  int _backScreen(LearnLesson l) {
+  int _backScreen(LearnLesson l, [String? kp]) {
+    if (kp != null && l.screens.any((s) => s.kps.isNotEmpty)) {
+      return l.screenFor(kp);
+    }
     final i = l.screens.indexWhere((s) => s.type == 'method');
     return i < 0 ? 0 : i;
   }
@@ -419,7 +548,11 @@ class _Unit01PageState extends State<Unit01Page> {
     });
     if (_applyPhase == widget.startInApply) {
       final total = (_applyPhase ? widget.applyItems : widget.items).length;
-      final global = _applyPhase ? _index : _groupStart + _index;
+      final ord = _baseOrdinal(_index);
+      final at = _index >= _items.length
+          ? _base.length
+          : (_isExtra(_items[_index]) ? ord : ord - 1);
+      final global = _applyPhase ? at : _groupStart + at;
       widget.onPositionChanged?.call(global >= total ? 0 : global);
     }
   }
@@ -447,7 +580,7 @@ class _Unit01PageState extends State<Unit01Page> {
           // 在步骤流里「完成，回到课」就是回课，不再另放一个「回到课」。
           learned: mathLearnedItems([
             for (final it in widget.applyItems)
-              if (_applyLearned.contains(it.id))
+              if (_applyLearned.contains(it.itemId))
                 (title: it.prompt, hint: it.hint),
           ]),
           onReplay: _replayApply,
@@ -458,11 +591,13 @@ class _Unit01PageState extends State<Unit01Page> {
         );
         final extras = <Widget>[
           if (flow?.onNext != null)
-            const Padding(
-              key: Key('apply-next-hint'),
-              padding: EdgeInsets.fromLTRB(24, 8, 24, 0),
+            Padding(
+              key: const Key('apply-next-hint'),
+              padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
               child: Text(
-                '下一步：这一课的练习都做完啦，回到课页看看下一课。',
+                _applyTracker.totalCorrect == 0
+                    ? '这一组还没答对，可以再来一次，或回到课页再学一学。'
+                    : '这一课的练习都做完啦，回到课页看看下一课。',
                 textAlign: TextAlign.center,
               ),
             ),
@@ -488,6 +623,7 @@ class _Unit01PageState extends State<Unit01Page> {
           ],
         );
       }
+      _reportSummary();
       // MA-67：结算统一用共通 ResultScaffold（吉祥物、星级、奖励、再来一次）。
       final flow = MathStepFlow.maybeOf(context);
       flow?.reportResult(_roundCorrect, _roundTotal);
@@ -498,12 +634,14 @@ class _Unit01PageState extends State<Unit01Page> {
         rewardText: _roundCorrect == 0
             ? '「${spec.title}」这一轮做完了，先看看下面的讲解，再来一组吧！'
             : spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！',
-        learned: mathLearnedItems([
-          // 0 分时也列出本组题目的讲解，不让「学到了什么」整块消失。
-          for (final it in _base)
-            if (_roundCorrect == 0 || _learned.contains(it.id))
-              (title: it.prompt, hint: it.hint),
-        ]),
+        learned:
+            _pointSummary()?.toLearnedItems(_kpName) ??
+            mathLearnedItems([
+              // 0 分时也列出本组题目的讲解，不让「学到了什么」整块消失。
+              for (final it in _base)
+                if (_roundCorrect == 0 || _learned.contains(it.itemId))
+                  (title: it.prompt, hint: it.hint),
+            ]),
         onReplay: _restartGroup,
         onBackToLesson: flow == null
             ? () => Navigator.of(context).maybePop()
@@ -517,7 +655,7 @@ class _Unit01PageState extends State<Unit01Page> {
         Text(
           _learned.isEmpty
               ? '这一轮还没有一次答对的题，看看上面的讲解'
-              : '本次学会了 ${_learned.length} 个知识点',
+              : '本次答对了 ${_learned.length} 道题',
           key: const Key('learned-summary'),
         ),
         if (_remaining > 0) ...[
@@ -621,9 +759,11 @@ class _Unit01PageState extends State<Unit01Page> {
               const SizedBox(height: 8),
             ],
             Text(
-              _index < _base.length
-                  ? '第 ${_index + 1} / ${_base.length} 题'
-                  : '错题再做一次（${_index - _base.length + 1} / ${_retry.where((i) => _applyPhase == widget.applyItems.contains(i)).length}）',
+              _isExtra(item)
+                  ? '补做同一个点的另一道题'
+                  : _index < _seqLen
+                  ? '第 ${_baseOrdinal(_index)} / ${_base.length} 题'
+                  : '错题再做一次（${_index - _seqLen + 1} / ${_retry.where((i) => _applyPhase == widget.applyItems.contains(i)).length}）',
               key: const Key('item-progress'),
               style: const TextStyle(
                 fontSize: 14,
@@ -724,6 +864,14 @@ class _Unit01PageState extends State<Unit01Page> {
                         key: Key('wrong-run-hint'),
                       ),
                       const SizedBox(height: 8),
+                      LxButton.primary(
+                        key: const Key('wrong-run-back'),
+                        onPressed: () => widget.onBackToLearn!(
+                          _backScreen(widget.learnLesson!, item.kpId),
+                        ),
+                        label: '回去看一看',
+                      ),
+                      const SizedBox(height: 8),
                     ],
                     if (!_solved &&
                         widget.learnLesson != null &&
@@ -731,7 +879,7 @@ class _Unit01PageState extends State<Unit01Page> {
                       LxButton.secondary(
                         key: const Key('learn-back'),
                         onPressed: () => widget.onBackToLearn!(
-                          _backScreen(widget.learnLesson!),
+                          _backScreen(widget.learnLesson!, item.kpId),
                         ),
                         label: '回到学习',
                       ),

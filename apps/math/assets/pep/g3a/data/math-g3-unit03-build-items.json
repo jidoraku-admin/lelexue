@@ -34,7 +34,7 @@
       "mode": "estimate",
       "object": {
         "name": "回形针",
-        "icon": "📎"
+        "icon": "clip"
       },
       "estimateOptions": [
         "约 3 毫米",
@@ -92,7 +92,7 @@
       "mode": "compare",
       "object": {
         "name": "回形针",
-        "icon": "📎"
+        "icon": "clip"
       },
       "compareTarget": {
         "name": "小橡皮",
@@ -161,7 +161,7 @@
       "mode": "estimate",
       "object": {
         "name": "铅笔",
-        "icon": "✏️"
+        "icon": "pencil"
       },
       "estimateOptions": [
         "约 17 毫米",
@@ -213,7 +213,7 @@
       "mode": "estimate",
       "object": {
         "name": "橡皮",
-        "icon": "🧽"
+        "icon": "eraser"
       },
       "estimateOptions": [
         "约 4 毫米",
@@ -237,7 +237,7 @@
       "mode": "measure",
       "object": {
         "name": "铅笔盒",
-        "icon": "🧰"
+        "icon": "box"
       }
     },
     {
@@ -255,7 +255,7 @@
       "mode": "compare",
       "object": {
         "name": "铅笔",
-        "icon": "✏️"
+        "icon": "pencil"
       },
       "compareTarget": {
         "name": "数学书",
