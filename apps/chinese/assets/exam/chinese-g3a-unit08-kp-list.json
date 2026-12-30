@@ -8,98 +8,98 @@
  },
  "knowledgePoints": [
   {
-   "id": "zh.g3a.u08.l01.pinyin",
+   "id": "chinese.g3.v1.u08.k201",
    "name": "第23课 司马光·字音",
    "lesson": "23",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u08.l01.word",
+   "id": "chinese.g3.v1.u08.k202",
    "name": "第23课 司马光·词语",
    "lesson": "23",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u08.l01.sentence",
+   "id": "chinese.g3.v1.u08.k203",
    "name": "第23课 司马光·句子",
    "lesson": "23",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u08.l02.pinyin",
+   "id": "chinese.g3.v1.u08.k204",
    "name": "第24课 一定要争气·字音",
    "lesson": "24",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u08.l02.word",
+   "id": "chinese.g3.v1.u08.k205",
    "name": "第24课 一定要争气·词语",
    "lesson": "24",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u08.l02.sentence",
+   "id": "chinese.g3.v1.u08.k206",
    "name": "第24课 一定要争气·句子",
    "lesson": "24",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u08.l03.pinyin",
+   "id": "chinese.g3.v1.u08.k207",
    "name": "第25课 手术台就是阵地·字音",
    "lesson": "25",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u08.l03.word",
+   "id": "chinese.g3.v1.u08.k208",
    "name": "第25课 手术台就是阵地·词语",
    "lesson": "25",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u08.l03.sentence",
+   "id": "chinese.g3.v1.u08.k209",
    "name": "第25课 手术台就是阵地·句子",
    "lesson": "25",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u08.l04.pinyin",
+   "id": "chinese.g3.v1.u08.k210",
    "name": "第26课 一个粗瓷大碗·字音",
    "lesson": "26",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u08.l04.word",
+   "id": "chinese.g3.v1.u08.k211",
    "name": "第26课 一个粗瓷大碗·词语",
    "lesson": "26",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u08.l04.sentence",
+   "id": "chinese.g3.v1.u08.k212",
    "name": "第26课 一个粗瓷大碗·句子",
    "lesson": "26",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u08.l05.extend",
+   "id": "chinese.g3.v1.u08.k213",
    "name": "语文园地八·积累运用",
    "lesson": "园地八",
    "type": "extend",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u08.l05.element",
+   "id": "chinese.g3.v1.u08.k214",
    "name": "语文园地八·语文要素（带着问题默读）",
    "lesson": "园地八",
    "type": "element",
