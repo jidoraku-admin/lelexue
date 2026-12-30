@@ -467,7 +467,7 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
         Padding(
           padding: const EdgeInsets.only(top: 12),
           child: Text(
-            '第 ${_index + 1} / ${widget.items.length} 关',
+            '第 ${_index + 1} / ${widget.items.length} 题',
             key: const Key('lc-progress'),
           ),
         ),
@@ -503,7 +503,7 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
                       _solved = false;
                     }),
                     child: Text(
-                      _index + 1 >= widget.items.length ? '完成' : '下一关',
+                      _index + 1 >= widget.items.length ? '完成' : '下一题',
                     ),
                   ),
                 )

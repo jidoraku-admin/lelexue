@@ -191,7 +191,7 @@ class _SumPickPageState extends State<SumPickPracticePage> {
     final item = _item;
     // MA-300：「重新摆/下一关」固定在底栏，提示出现时不再把它推出 360×640 屏外。
     final header = Text(
-      '第 ${_index + 1} / $_count 关',
+      '第 ${_index + 1} / $_count 题',
       key: const Key('sum-pick-progress'),
     );
     final content = Column(
@@ -245,7 +245,7 @@ class _SumPickPageState extends State<SumPickPracticePage> {
         ? LxButton.primary(
             key: const Key('sum-pick-next'),
             onPressed: _next,
-            label: _index + 1 < _count ? '下一关' : '完成',
+            label: _index + 1 < _count ? '下一题' : '完成',
           )
         : LxButton.secondary(
             key: const Key('sum-pick-restart'),

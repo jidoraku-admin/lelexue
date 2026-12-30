@@ -1,4 +1,4 @@
-// MA-112：方块消行 390×844 玩完第 1 关，「下一关」固定在底部，页面其他元素不位移。
+// MA-112：方块消行 390×844 玩完第 1 关，「下一题」固定在底部，页面其他元素不位移。
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/build/line_clear_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -46,7 +46,7 @@ void main() {
     );
     await t.tap(next);
     await t.pump();
-    expect(find.text('第 2 / 2 关'), findsOneWidget);
+    expect(find.text('第 2 / 2 题'), findsOneWidget);
     expect(t.getTopLeft(piece), pieceBefore);
   });
 }
