@@ -101,7 +101,7 @@
   },
   {
    "id": "ps-u02-digital",
-   "knowledgePointId": "chemistry.g9.v1.u02.k015",
+   "knowledgePointId": "chemistry.g9.v1.u02.k021",
    "level": 2,
    "title": "倒水分类：数字化实验测氧气含量",
    "explain": "传感器能实时记录氧气含量并画出曲线，曲线趋于平稳说明氧气不再减少。",
@@ -199,7 +199,7 @@
   },
   {
    "id": "ps-u02-catalyst-use",
-   "knowledgePointId": "chemistry.g9.v1.u02.k017",
+   "knowledgePointId": "chemistry.g9.v1.u02.k009",
    "level": 2,
    "title": "倒水分类：催化剂在制氧中的应用",
    "explain": "过氧化氢制氧时加入二氧化锰，反应明显加快；但催化剂不能让本不可能的反应发生，用过之后质量也不会减少。",
