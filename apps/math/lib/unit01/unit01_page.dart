@@ -546,7 +546,7 @@ class _Unit01PageState extends State<Unit01Page> {
               child: Text(
                 _applyTracker.totalCorrect == 0
                     ? '这一组还没答对，可以再来一次，或回到课页再学一学。'
-                    : '下一步：这一课的练习都做完啦，回到课页看看下一课。',
+                    : '这一课的练习都做完啦，回到课页看看下一课。',
                 textAlign: TextAlign.center,
               ),
             ),
