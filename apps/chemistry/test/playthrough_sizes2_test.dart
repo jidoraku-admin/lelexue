@@ -8,6 +8,10 @@ import 'package:lelexue_chemistry/content/experiment_models.dart';
 import 'package:lelexue_chemistry/slices/experiment/fix_setup_page.dart';
 import 'package:lelexue_chemistry/slices/experiment/spot_error_page.dart';
 import 'package:lelexue_chemistry/slices/experiment/variable_dial_page.dart';
+import 'package:lelexue_chemistry/content/practice_lab_model.dart';
+import 'package:lelexue_chemistry/slices/practice_lab/air_station_page.dart';
+import 'package:lelexue_chemistry/slices/practice_lab/atom_model_page.dart';
+import 'package:lelexue_chemistry/slices/sim_trial/sim_trial_page.dart';
 import 'package:lelexue_chemistry/content/water_filter_model.dart';
 import 'package:lelexue_chemistry/slices/water_filter/water_filter_page.dart';
 import 'package:lelexue_chemistry/content/oxygen_maker_model.dart';
@@ -335,6 +339,117 @@ void main() {
             reason: d.id,
           );
         }
+      });
+
+      testWidgets('低碳与家用燃料：先不调就提交看建议，调好后到结算', (t) async {
+        t.view.physicalSize = e.value;
+        t.view.devicePixelRatio = 1.0;
+        addTearDown(t.view.reset);
+        await t.pumpWidget(
+          MaterialApp(
+            home: LowCarbonPage(scoring: ChemistryScoring(userId: UserId('u'))),
+          ),
+        );
+        await _tapKey(t, const Key('sim-submit'));
+        expect(find.byKey(const Key('sim-next')), findsNothing);
+        expect(find.byKey(const Key('sim-advice')), findsOneWidget);
+        for (final x in {
+          'sim-clean': 5.0,
+          'sim-saving': 3.0,
+          'sim-trees': 3.0,
+          'sim-capture': 4.0,
+        }.entries) {
+          await t.ensureVisible(find.byKey(Key(x.key)));
+          t.widget<Slider>(find.byKey(Key(x.key))).onChanged!(x.value);
+          await t.pump();
+        }
+        await _tapKey(t, const Key('sim-submit'));
+        await _tapKey(t, const Key('sim-next'));
+        expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+
+        await t.pumpWidget(
+          MaterialApp(
+            key: UniqueKey(),
+            home: HomeFuelPage(scoring: ChemistryScoring(userId: UserId('u'))),
+          ),
+        );
+        await _tapKey(t, const Key('sim-submit'));
+        expect(find.byKey(const Key('sim-next')), findsNothing);
+        await t.ensureVisible(find.byKey(const Key('sim-air')));
+        t.widget<Slider>(find.byKey(const Key('sim-air'))).onChanged!(45);
+        await t.pump();
+        await _tapKey(t, const Key('sim-vent'));
+        await _tapKey(t, const Key('sim-submit'));
+        await _tapKey(t, const Key('sim-next'));
+        expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+      });
+
+      testWidgets('空气检测站：先接错顺序看提示，改对后评价通关', (t) async {
+        t.view.physicalSize = e.value;
+        t.view.devicePixelRatio = 1.0;
+        addTearDown(t.view.reset);
+        await t.pumpWidget(
+          MaterialApp(
+            home: AirStationPage(
+              scoring: ChemistryScoring(userId: UserId('u')),
+              spec: parseAirStation(
+                File('assets/rj/g9a/data/chemistry_air_station.json')
+                    .readAsStringSync(),
+              ),
+            ),
+          ),
+        );
+        await _tapKey(t, const Key('as-site-road'));
+        expect(find.textContaining('还没选传感器'), findsOneWidget);
+        await _tapKey(t, const Key('as-sensor-s-so2'));
+        await _tapKey(t, const Key('as-slot-0-计算机'));
+        await _tapKey(t, const Key('as-slot-1-传感器'));
+        await _tapKey(t, const Key('as-slot-2-数据采集器'));
+        await _tapKey(t, const Key('as-site-road'));
+        expect(find.textContaining('连接顺序不对'), findsOneWidget);
+        await _tapKey(t, const Key('as-slot-0-传感器'));
+        await _tapKey(t, const Key('as-slot-1-数据采集器'));
+        await _tapKey(t, const Key('as-slot-2-计算机'));
+        await _tapKey(t, const Key('as-site-road'));
+        await _tapKey(t, const Key('as-site-factory'));
+        expect(find.byKey(const Key('as-missing')), findsOneWidget);
+        await _tapKey(t, const Key('as-sensor-s-pm25'));
+        await _tapKey(t, const Key('as-site-road'));
+        await _tapKey(t, const Key('as-site-factory'));
+        await _tapKey(t, const Key('as-eval-road'));
+        await _tapKey(t, const Key('as-eval-factory'));
+        expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+      });
+
+      testWidgets('原子模型：先选错模型看理由，检验完选出核式模型', (t) async {
+        t.view.physicalSize = e.value;
+        t.view.devicePixelRatio = 1.0;
+        addTearDown(t.view.reset);
+        final spec = parseAtomModel(
+          File('assets/rj/g9a/data/chemistry_atom_model.json')
+              .readAsStringSync(),
+        );
+        await t.pumpWidget(
+          MaterialApp(
+            home: AtomModelPage(
+              scoring: ChemistryScoring(userId: UserId('u')),
+              spec: spec,
+            ),
+          ),
+        );
+        await _tapKey(t, const Key('am-test-electron'));
+        await _tapKey(t, const Key('am-model-dalton'));
+        expect(find.textContaining('✗ 说不通'), findsOneWidget);
+        for (final m in spec.models) {
+          for (final p in spec.phenomena) {
+            await _tapKey(t, Key('am-test-${p.id}'));
+            await _tapKey(t, Key('am-model-${m.id}'));
+          }
+        }
+        await _tapKey(t, const Key('am-final-dalton'));
+        expect(find.byKey(const Key('am-final-msg')), findsOneWidget);
+        await _tapKey(t, const Key('am-final-rutherford'));
+        expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
       });
 
       testWidgets('仪器配对：${unit.rounds.length} 轮，第一件先配错看讲解', (t) async {
