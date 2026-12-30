@@ -1,4 +1,6 @@
 import 'combo_dedupe.dart';
+import 'item_result.dart';
+import 'kp_codes.dart';
 import 'level_run.dart';
 import 'mastery.dart';
 import 'mastery_rules.dart';
@@ -189,6 +191,39 @@ class Progress {
   void record(String levelId, int starCount) {
     final best = stars[levelId] ?? 0;
     if (starCount > best) stars[levelId] = starCount;
+  }
+
+  /// 记录玩法（词卡拖拼、点词成句、对话摆演、消除配对）里每个词/句的首答（EN-T-802）。
+  /// 词句按 [codes] 归到知识点；每个词句在每个玩法关只记第一次，之后重玩不改（「首答」）。
+  /// 记完立刻按掌握规则判一次，新达到 2★ 的点登记 1/3/7/15 天复习。返回记下的条数。
+  int recordGameItems(
+    List<ItemResult> items,
+    KpCodes codes, {
+    required String unitNo,
+    required String levelId,
+    required DateTime now,
+  }) {
+    final seen = {for (final a in attempts) a.questionId};
+    var added = 0;
+    for (final it in items) {
+      final kp = codes.codeOf(it.text, unit: unitNo);
+      if (kp == null) continue;
+      final id = 'game:$levelId:${it.text}';
+      if (!seen.add(id)) continue;
+      attempts.add(
+        QuestionAttempt(
+          questionId: id,
+          knowledgePointId: kp,
+          levelId: levelId,
+          correct: it.firstTry,
+          answeredAt: now,
+          itemType: Stage.use.name,
+        ),
+      );
+      added++;
+    }
+    if (added > 0) applyMastery(now);
+    return added;
   }
 
   /// 记录一关的首次作答；未标注知识点的题目不记录。
