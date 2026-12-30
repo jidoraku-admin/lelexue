@@ -89,6 +89,11 @@ void main() {
   }
 
   testWidgets('小检查答错：题面和选项不位移', (t) async {
+    // MA-300：矮屏上答错反馈放不下时会自动滚入可见（保证「回到学习」点得到）；
+    // 本用例验证的是「放得下时不位移」，所以给足高度。
+    t.view.physicalSize = const Size(800, 1000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
     await _openLesson(t);
     await t.tap(find.byKey(const Key('lesson-step-learn')));
     await t.pumpAndSettle();
