@@ -1,9 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/figures_u4_7.dart';
+import 'package:lelexue_chemistry/slices/learn/figures/u06/co2_demos.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/u06/gas_prep_model.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  test('倒二氧化碳：低处蜡烛先熄灭', () {
+    expect(candlesLit(0), (low: true, high: true));
+    expect(candlesLit(.5), (low: false, high: true));
+    expect(candlesLit(.9), (low: false, high: false));
+  });
+
   test('收集方法：按密度与溶解性判断', () {
     expect(gasCo2.validCollectors, {Collector.upAir});
     expect(gasO2.validCollectors, {Collector.water, Collector.upAir});
