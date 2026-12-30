@@ -29,7 +29,15 @@ class GrowthCatalog {
     this.names = const {},
     this.totalOnline = const {},
     this.localStarted = const {},
+    this.unitTitles = const {},
+    this.volumeLabels = const {},
   });
+
+  /// 没有 editions.json 的科（英语）自己给出的版本册次，如「人教版三年级上」。
+  final Map<SubjectCode, String> volumeLabels;
+
+  /// 各科单元序号 → 课本目录单元名（首页学科卡的「当前单元」用）。
+  final Map<SubjectCode, Map<int, String>> unitTitles;
 
   final Map<SubjectCode, Map<String, String>> names;
   final Map<SubjectCode, int> totalOnline;

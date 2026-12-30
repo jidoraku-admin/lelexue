@@ -101,8 +101,31 @@ class LxTheme {
   /// 宽屏主按钮最大宽。
   static const double wideButtonMaxWidth = 360;
 
-  /// 宽屏版心最大宽。
+  /// 宽屏版心最大宽（1000–1599）。
   static const double desktopMaxContentWidth = 1200;
+
+  /// 超宽屏（≥1600）起点、版心最大宽与字号倍率：卡片与字号一起放大，不只拉长。
+  static const double ultraBreakpoint = 1600;
+  static const double ultraMaxContentWidth = 1580;
+  static const double ultraTextScale = 1.15;
+
+  /// 当前窗口宽度对应的版心最大宽：<1000 为 [narrow]，1000–1599 为 1200，≥1600 为 1580。
+  static double contentWidthFor(double width, {double narrow = 960}) =>
+      width >= ultraBreakpoint
+          ? ultraMaxContentWidth
+          : (width >= desktopBreakpoint ? desktopMaxContentWidth : narrow);
+
+  /// ≥1600 时对子树文字再放大 [ultraTextScale]（只作用于该子树，不动全局 Theme）。
+  static Widget ultraScaled(BuildContext context, Widget child) {
+    final mq = MediaQuery.of(context);
+    if (mq.size.width < ultraBreakpoint) return child;
+    return MediaQuery(
+      data: mq.copyWith(
+        textScaler: TextScaler.linear(mq.textScaler.scale(1) * ultraTextScale),
+      ),
+      child: child,
+    );
+  }
 
   const LxTheme._();
 
@@ -544,11 +567,21 @@ class SubjectGradientCard extends StatelessWidget {
     this.tag,
     this.stars = 0,
     this.mastered = 0,
+    this.background,
+    this.startLabel,
   });
 
   final String subject;
   final String name;
+
+  /// 版本册次（如「人教版 三年级上册」）；取不到传 null 即省略。
   final String? subtitle;
+
+  /// 整卡底图（如 SceneAssets.banner(subject)）；上面压一层科目主题色渐变保证白字对比。
+  final Widget? background;
+
+  /// 没有学习记录时进度行显示的引导语（如「从这里开始」）；缺省仍为「还没开始」。
+  final String? startLabel;
 
   /// 当前单元/任务名（可空）；有则在科名下显示一行，前面可带 [unitThumb] 小图。
   final String? unitName;
@@ -576,13 +609,16 @@ class SubjectGradientCard extends StatelessWidget {
     final ratio = total <= 0 ? 0.0 : (learned / total).clamp(0.0, 1.0);
     final started = total > 0;
     final illuW = illustration != null ? illustrationSize + 8 : 0.0;
-    final head = Padding(
-      padding: EdgeInsets.only(right: illuW),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
+    // 窄卡（手机两列）：右上插画占掉大半宽度，册次放到底部整行、单元行不再让出插画宽度，
+    // 星星挪到「掌握」行，避免「人教版…」「已学 6 / 70…」被截断、单元名被挤没。
+    final compact = illustration != null && illustrationSize <= 64;
+    final head = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.only(right: illuW),
+          child: Text(
             name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -592,8 +628,11 @@ class SubjectGradientCard extends StatelessWidget {
               color: Colors.white,
             ),
           ),
-          if (subtitle != null)
-            Text(
+        ),
+        if (subtitle != null && !compact)
+          Padding(
+            padding: EdgeInsets.only(right: illuW),
+            child: Text(
               subtitle!,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -603,9 +642,12 @@ class SubjectGradientCard extends StatelessWidget {
                 fontWeight: FontWeight.w500,
               ),
             ),
-          if (tag != null) ...[
-            const SizedBox(height: 6),
-            FittedBox(
+          ),
+        if (tag != null) ...[
+          const SizedBox(height: 6),
+          Padding(
+            padding: EdgeInsets.only(right: illuW),
+            child: FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
               child: Container(
@@ -622,18 +664,21 @@ class SubjectGradientCard extends StatelessWidget {
                         color: LxColors.subjectTextColor(subject))),
               ),
             ),
-          ],
-          if (unitName != null) ...[
-            const SizedBox(height: 8),
-            Row(
+          ),
+        ],
+        if (unitName != null) ...[
+          const SizedBox(height: 8),
+          Padding(
+            padding: EdgeInsets.only(right: compact ? 0 : illuW),
+            child: Row(
               children: [
                 if (unitThumb != null) ...[
-                  SizedBox(width: 28, height: 28, child: unitThumb),
+                  SizedBox(width: 40, height: 40, child: unitThumb),
                   const SizedBox(width: 8),
                 ],
                 Expanded(
                   child: Text(unitName!,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                           fontSize: 14,
@@ -642,14 +687,47 @@ class SubjectGradientCard extends StatelessWidget {
                 ),
               ],
             ),
-          ],
+          ),
         ],
+      ],
+    );
+    Widget starBadge() => Semantics(
+      label: '星星 $stars',
+      child: ExcludeSemantics(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.star_rounded, size: 16, color: Colors.white),
+            const SizedBox(width: 2),
+            Text('$stars',
+                style: const TextStyle(
+                    fontSize: 14,
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800)),
+          ],
+        ),
       ),
     );
+    final showStars = started && stars > 0;
+    final showMastered = started && mastered > 0;
     final foot = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (subtitle != null && compact)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text(
+              subtitle!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 12,
+                color: Colors.white,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
         ClipRRect(
           borderRadius: BorderRadius.circular(5),
           child: Stack(
@@ -667,7 +745,9 @@ class SubjectGradientCard extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                lxProgressText(learned, total),
+                (!started && startLabel != null)
+                    ? startLabel!
+                    : lxProgressText(learned, total),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
@@ -677,36 +757,27 @@ class SubjectGradientCard extends StatelessWidget {
                 ),
               ),
             ),
-            if (started && stars > 0) ...[
+            if (showStars && !compact) ...[
               const SizedBox(width: 6),
-              Semantics(
-                label: '星星 $stars',
-                child: ExcludeSemantics(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.star_rounded,
-                          size: 16, color: Colors.white),
-                      const SizedBox(width: 2),
-                      Text('$stars',
-                          style: const TextStyle(
-                              fontSize: 14,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w800)),
-                    ],
-                  ),
-                ),
-              ),
+              starBadge(),
             ],
           ],
         ),
-        if (started && mastered > 0)
+        if (showMastered || (showStars && compact))
           Padding(
             padding: const EdgeInsets.only(top: 2),
-            child: Text('掌握 $mastered 个知识点',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 12, color: Colors.white)),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(showMastered ? '掌握 $mastered 个知识点' : '',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style:
+                          const TextStyle(fontSize: 12, color: Colors.white)),
+                ),
+                if (showStars && compact) starBadge(),
+              ],
+            ),
           ),
       ],
     );
@@ -717,6 +788,25 @@ class SubjectGradientCard extends StatelessWidget {
       gradient: LxColors.subjectGradient(subject),
       child: Stack(
         children: [
+          if (background != null) ...[
+            Positioned.fill(child: ExcludeSemantics(child: background!)),
+            // 主题色渐变盖住底图：左（文字区）几乎不透明，右（插画区）略透出底图，白字对比 ≥4.5。
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    colors: [
+                      for (final (i, c)
+                          in LxColors.subjectGradient(subject).colors.indexed)
+                        c.withValues(alpha: i == 0 ? 0.95 : 0.86),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
           if (illustration != null)
             Positioned(
               right: 8,
@@ -1728,11 +1818,9 @@ class ResultScaffold extends StatelessWidget {
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            maxWidth: MediaQuery.sizeOf(context).width >= LxTheme.desktopBreakpoint
-                ? LxTheme.desktopMaxContentWidth
-                : 960,
+            maxWidth: LxTheme.contentWidthFor(MediaQuery.sizeOf(context).width),
           ),
-          child: SingleChildScrollView(
+          child: LxTheme.ultraScaled(context, SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottomBarHeight),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1791,7 +1879,7 @@ class ResultScaffold extends StatelessWidget {
                 LxButton.secondary(label: '看看成长', onPressed: onGrowth),
               ],
             ),
-          ),
+          )),
         ),
       ),
     );

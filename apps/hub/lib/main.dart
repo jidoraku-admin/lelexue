@@ -19,6 +19,7 @@ import 'package:shared/growth/growth_summary.dart';
 import 'package:shared/growth/learned_overview.dart';
 
 import 'auth.dart';
+import 'demo_progress.dart';
 import 'feedback_audio.dart';
 import 'feedback_admin_page.dart' show FeedbackAdminEntryPage;
 import 'feedback_wiring.dart';
@@ -46,6 +47,11 @@ Future<void> main() async {
   PhysicsAssetBundle.preferPackaged();
   // S-47-a：注入持久化进度存储，学科入口经 ProgressStorageHolder.current 读取，重启不清空。
   await installPersistentProgressStorage();
+  // 仅演示构建（--dart-define=HUB_DEMO_PROGRESS=true）：给数学页写入演示进度；正式构建不传即无影响。
+  if (hubDemoProgress) {
+    final demoUser = currentDevUserId()?.value;
+    if (demoUser != null) await seedDemoMathProgress(demoUser);
+  }
   // S-61-a：读五科名称表、已上线总数，并组成待复习数来源；某科读不到只让该科缺席。
   final growth = await loadGrowthWiring();
   // S-73-b：安装对错反馈音效的进程级默认实例，各科 AnswerFeedback 自动使用。
@@ -94,6 +100,7 @@ class HubApp extends StatelessWidget {
     required this.auth,
     EditionMemory? editionMemory,
     this.catalogLoader = loadEditionCatalogFromAssets,
+    this.volumeLabelLoader = loadVolumeLabelFromAssets,
     this.growthSource,
     this.growthStudents,
     this.growthLearnedProviders,
@@ -108,6 +115,9 @@ class HubApp extends StatelessWidget {
 
   /// 读各科 editions.json 的方式；测试可替换。
   final EditionCatalogLoader catalogLoader;
+
+  /// 首页学科卡的版本册次读取方式；测试可替换。
+  final Future<String?> Function(SubjectModule) volumeLabelLoader;
 
   /// 成长一页的数据源；null 时用数据平台 HTTP 源（S-51-b）。
   final MasterySummarySource? growthSource;
@@ -135,11 +145,14 @@ class HubApp extends StatelessWidget {
               // S-81-l：学科卡进度与成长页同源（服务端掌握度汇总 + 各科已上线总数）。
               growthSource:
                   growthSource ??
-                  HttpMasterySummarySource(
-                    baseUrl: dataPlatformBaseUrl,
-                    tokenProvider: () => auth.session?.sessionToken,
-                  ),
+                  (hubDemoProgress
+                      ? DemoMasterySource(growthCatalog.names)
+                      : HttpMasterySummarySource(
+                          baseUrl: dataPlatformBaseUrl,
+                          tokenProvider: () => auth.session?.sessionToken,
+                        )),
               growthCatalog: growthCatalog,
+              volumeLabelLoader: volumeLabelLoader,
             ),
           );
         }
@@ -226,9 +239,13 @@ class HubHomePage extends StatefulWidget {
     this.taskController,
     this.growthSource,
     this.growthCatalog = const GrowthCatalog(),
+    this.volumeLabelLoader = loadVolumeLabelFromAssets,
   });
 
   final AuthController auth;
+
+  /// 读各科版本册次（学科卡显示）；测试可替换。
+  final Future<String?> Function(SubjectModule) volumeLabelLoader;
 
   /// 学科卡进度来源；null 时所有卡显示「还没开始」。
   final MasterySummarySource? growthSource;
@@ -261,6 +278,12 @@ class _HubHomePageState extends State<HubHomePage> {
   Map<SubjectCode, int> _starsBy = const {};
   Map<SubjectCode, int> _masteredBy = const {};
   String? _progressUser;
+
+  /// 各科「最后学到的一课」所在单元序号；没有记录或取不到为空（卡片退回第一单元）。
+  Map<SubjectCode, int> _lastUnit = const {};
+
+  /// 各科版本册次，如「人教版 三年级上册」；editions.json 读不到的科缺席（卡片省略）。
+  Map<SubjectCode, String> _volumeLabels = const {};
   final GlobalKey _gridKey = GlobalKey();
 
   @override
@@ -268,11 +291,42 @@ class _HubHomePageState extends State<HubHomePage> {
     super.initState();
     widget.auth.addListener(_refreshTasks);
     _refreshTasks();
+    _loadVolumeLabels();
+  }
+
+  Future<void> _loadVolumeLabels() async {
+    final out = <SubjectCode, String>{};
+    await Future.wait([
+      for (final m in subjectRegistry)
+        () async {
+          try {
+            final label = await widget.volumeLabelLoader(m);
+            if (label != null && label.isNotEmpty) out[m.code] = label;
+          } catch (_) {}
+        }(),
+    ]);
+    if (mounted && out.isNotEmpty) setState(() => _volumeLabels = out);
+  }
+
+  static final RegExp _unitOfKp = RegExp(r'\.u(\d+)\.');
+
+  /// 进度里最后学到的一课所在单元：取 achievedAt 最晚的知识点编号里的 uNN。
+  static int? _unitOfLatest(List<LearnedPoint> learned) {
+    LearnedPoint? last;
+    for (final p in learned) {
+      if (_unitOfKp.hasMatch(p.knowledgePointId) &&
+          (last == null || p.achievedAt.isAfter(last.achievedAt))) {
+        last = p;
+      }
+    }
+    if (last == null) return null;
+    return int.parse(_unitOfKp.firstMatch(last.knowledgePointId)!.group(1)!);
   }
 
   Future<void> _refreshProgress() async {
     final src = widget.growthSource;
-    final userId = widget.auth.userId?.value;
+    // 开发模式（HUB_DEV_USER_ID）没有登录会话，用开发用户读进度，与今日任务一致。
+    final userId = (widget.auth.userId ?? currentDevUserId())?.value;
     _progressUser = userId;
     if (src == null || userId == null) {
       if (_learned.isNotEmpty || _stars != null) {
@@ -282,6 +336,7 @@ class _HubHomePageState extends State<HubHomePage> {
           _mastered = null;
           _starsBy = const {};
           _masteredBy = const {};
+          _lastUnit = const {};
         });
       }
       return;
@@ -291,6 +346,7 @@ class _HubHomePageState extends State<HubHomePage> {
     int? mastered;
     var starsBy = <SubjectCode, int>{};
     var masteredBy = <SubjectCode, int>{};
+    var lastUnit = <SubjectCode, int>{};
     try {
       final records = await src.fetch(userId);
       if (!mounted || _progressUser != userId) return;
@@ -308,6 +364,8 @@ class _HubHomePageState extends State<HubHomePage> {
         starsBy[sub.subject] =
             sub.learned.fold<int>(0, (a, p) => a + p.level.clamp(1, 3));
         masteredBy[sub.subject] = sub.learned.where((p) => p.level >= 3).length;
+        final u = _unitOfLatest(sub.learned);
+        if (u != null) lastUnit[sub.subject] = u;
       }
     } catch (_) {
       // 进度只是展示，读取失败不阻塞首页；服务端读不到时仍可用本机进度补上。
@@ -328,6 +386,7 @@ class _HubHomePageState extends State<HubHomePage> {
         _mastered = mastered;
         _starsBy = starsBy;
         _masteredBy = masteredBy;
+        _lastUnit = lastUnit;
       });
     }
   }
@@ -531,7 +590,10 @@ class _HubHomePageState extends State<HubHomePage> {
             children: [
               const Expanded(child: text),
               const SizedBox(width: 16),
-              SizedBox(width: 160, child: button),
+              SizedBox(
+                width: 160 * MediaQuery.textScalerOf(context).scale(1),
+                child: button,
+              ),
             ],
           );
         }
@@ -574,12 +636,20 @@ class _HubHomePageState extends State<HubHomePage> {
           _tasks.view == DailyTaskView.hasTask &&
           _tasks.offer?.subject == m.code;
       final n = _learned[m.code] ?? 0;
+      // 当前单元：进度里最后学到的一课所在单元；没有记录或取不到 → 第一单元。
+      final titles = widget.growthCatalog.unitTitles[m.code] ?? const {};
+      final firstNo = titles.keys.isEmpty
+          ? null
+          : (titles.keys.toList()..sort()).first;
+      final unitNo = (n > 0 ? _lastUnit[m.code] : null) ?? firstNo;
       return _subjectCard(
         context,
         m,
         illustrationSize: illu,
         showDot: isTask,
-        unitName: isTask ? _tasks.offer?.title : null,
+        volumeLabel: _volumeLabels[m.code] ?? widget.growthCatalog.volumeLabels[m.code],
+        unitNo: unitNo,
+        unitName: unitNo == null ? null : titles[unitNo],
         learned: n,
         stars: _starsBy[m.code] ?? 0,
         mastered: _masteredBy[m.code] ?? 0,
@@ -591,10 +661,12 @@ class _HubHomePageState extends State<HubHomePage> {
     final mods = subjectRegistry;
     // 单卡尺寸：手机宽高比 1.3；宽屏固定高度。
     final cellW = (width - gap * (perRow - 1)) / perRow;
+    final ultra = screenW >= LxTheme.ultraBreakpoint;
+    // 卡面有册次、单元名、进度条、星星：比旧版高一些；超宽屏随字号 ×1.15 一起放大。
     final cardH = desktop
-        ? (cellW * 0.56).clamp(150.0, 200.0)
-        : (wide ? 170.0 : cellW / 1.1);
-    final illu = desktop ? 96.0 : (wide ? 96.0 : 56.0);
+        ? (cellW * 0.5).clamp(178.0, ultra ? 240.0 : 208.0)
+        : (wide ? 190.0 : cellW / 0.8);
+    final illu = ultra ? 112.0 : (desktop ? 96.0 : (wide ? 96.0 : 56.0));
     final rows = <Widget>[];
     for (var i = 0; i < mods.length; i += perRow) {
       final chunk = mods.sublist(i, (i + perRow).clamp(0, mods.length));
@@ -625,31 +697,27 @@ Widget _subjectCard(
   bool showDot = false,
   double illustrationSize = 64,
   String? unitName,
+  int? unitNo,
+  String? volumeLabel,
   int learned = 0,
   int total = 0,
   int stars = 0,
   int mastered = 0,
 }) {
   final code = module.code.wireName;
+  // 单元小图：该科有这一单元的插画才画，没有就不画（不放占位图）。
+  final thumb = unitNo == null ? null : SceneAssets.unit(code, unitNo);
   return SubjectGradientCard(
     subject: code,
     name: module.displayName,
+    subtitle: volumeLabel,
     tag: showDot ? '今日小任务' : null,
     unitName: unitName,
-    unitThumb: unitName == null
+    unitThumb: thumb == null
         ? null
-        : ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: ColoredBox(
-              color: Colors.white,
-              child: kSubjectIllustrationCodes.contains(code)
-                  ? Padding(
-                      padding: const EdgeInsets.all(2),
-                      child: SubjectIllustration(code, size: 24),
-                    )
-                  : null,
-            ),
-          ),
+        : ClipRRect(borderRadius: BorderRadius.circular(8), child: thumb),
+    background: SceneAssets.banner(code),
+    startLabel: '从这里开始',
     learned: learned,
     total: total,
     stars: stars,

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'lx_ui.dart';
+
 /// 版心（S-65-a，视觉 v2 §10 取证退回项）：宽屏时内容居中、限制最大宽度并整体放大字号与间距。
 /// 宽度不超过 [wideBreakpoint] 时原样返回子组件，小屏行为不变。
 class LxContentFrame extends StatelessWidget {
@@ -12,6 +14,10 @@ class LxContentFrame extends StatelessWidget {
   /// ≥此宽度用 1200 版心（宽屏标准）。
   static const double desktopBreakpoint = 1000;
   static const double desktopMaxWidth = 1200;
+
+  /// ≥1600 用 1580 版心，字号再 ×[LxTheme.ultraTextScale]（1000–1599 保持 1200）。
+  static const double ultraBreakpoint = LxTheme.ultraBreakpoint;
+  static const double ultraMaxWidth = LxTheme.ultraMaxContentWidth;
 
 
   /// 大于此宽度才启用版心。
@@ -27,11 +33,16 @@ class LxContentFrame extends StatelessWidget {
 
   /// 当前宽度下的版心最大宽。
   static double maxWidthFor(double width) =>
-      width >= desktopBreakpoint ? desktopMaxWidth : defaultMaxWidth;
+      width >= ultraBreakpoint
+          ? ultraMaxWidth
+          : (width >= desktopBreakpoint ? desktopMaxWidth : defaultMaxWidth);
 
   /// 当前宽度下的放大倍数：宽屏为 [wideScale]，否则 1。
-  static double scaleOf(BuildContext context) =>
-      MediaQuery.sizeOf(context).width > wideBreakpoint ? wideScale : 1.0;
+  static double scaleOf(BuildContext context) {
+    final w = MediaQuery.sizeOf(context).width;
+    if (w <= wideBreakpoint) return 1.0;
+    return w >= ultraBreakpoint ? wideScale * LxTheme.ultraTextScale : wideScale;
+  }
 
   @override
   Widget build(BuildContext context) {

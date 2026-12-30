@@ -187,9 +187,9 @@ void main() {
     });
   }
 
-  testWidgets('没有进度：科目卡显示「还没开始」，不出现星星和掌握数', (t) async {
+  testWidgets('没有进度：科目卡显示「从这里开始」，不出现星星和掌握数', (t) async {
     await _pump(t, const Size(360, 640));
-    expect(find.text('还没开始'), findsNWidgets(5));
+    expect(find.text('从这里开始'), findsNWidgets(5));
     expect(find.textContaining('掌握 '), findsNothing);
   });
 }

@@ -1025,20 +1025,29 @@ class _MathEntryState extends State<MathEntry> {
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1200),
-          child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              _banner(),
-              const SizedBox(height: 16),
-              // 宽屏：左单元目录、右进度；窄屏：目录在上，进度卡排在目录后面。
-              TwoColumnLayout(
-                sideOnTopWhenNarrow: false,
-                gap: 20,
-                main: _unitCatalog(),
-                side: _progressCard(),
-              ),
-            ],
+          // 版心分档：1000–1599 为 1200，≥1600 为 1580 且文字 ×1.15（LxTheme）。
+          constraints: BoxConstraints(
+            maxWidth: LxTheme.contentWidthFor(
+              MediaQuery.sizeOf(context).width,
+              narrow: double.infinity,
+            ).clamp(0, 1580).toDouble(),
+          ),
+          child: LxTheme.ultraScaled(
+            context,
+            ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                _banner(),
+                const SizedBox(height: 16),
+                // 宽屏：左单元目录、右进度；窄屏：目录在上，进度卡排在目录后面。
+                TwoColumnLayout(
+                  sideOnTopWhenNarrow: false,
+                  gap: 20,
+                  main: _unitCatalog(),
+                  side: _progressCard(),
+                ),
+              ],
+            ),
           ),
         ),
       ),
