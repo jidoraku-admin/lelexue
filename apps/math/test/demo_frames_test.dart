@@ -116,6 +116,27 @@ void main() {
     expect(result('math.g3.v1.u04.l05'), '915');
   });
 
+  // MA-221：同一课里自带分步文字的演示屏，按文字演示，不被整课分帧盖掉。
+  for (final id in ['math.g3.v1.u04.l04', 'math.g3.v1.u05.l05']) {
+    testWidgets('$id：分步文字演示屏显示自己的步骤', (t) async {
+      t.view.physicalSize = const Size(390, 1600);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      final l = _lesson(id);
+      final i = l.screens.indexWhere(
+        (s) => s.type == 'demo' && s.demoKind == 'steps',
+      );
+      expect(i, greaterThan(0));
+      await t.pumpWidget(_page(l, i));
+      await t.pump();
+      expect(find.byKey(const Key('frames-demo')), findsNothing);
+      await t.tap(find.byKey(const Key('learn-demo-act')));
+      await t.pump();
+      expect(find.byKey(const Key('steps-demo')), findsOneWidget);
+      expect(find.textContaining(l.screens[i].demoSteps[0]), findsWidgets);
+    });
+  }
+
   for (final id in _shellLessons) {
     testWidgets('$id：点「动一动」画面和说明都变化', (t) async {
       t.view.physicalSize = const Size(390, 1600);
