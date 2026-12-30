@@ -292,6 +292,14 @@ class _LearnPageState extends State<LearnPage> {
                       onPressed: _readAloud,
                     ),
                   ),
+                  if (_speakerFailed && !_speakerHint)
+                    const Padding(
+                      padding: EdgeInsets.only(bottom: 4),
+                      child: Text(
+                        AudioFailureReporter.hint,
+                        key: Key('learn-speaker-failed'),
+                      ),
+                    ),
                   if (_speakerHint)
                     const Text(
                       '这台设备暂时不能朗读，请自己读一读。',
@@ -597,6 +605,14 @@ class _LearnPageState extends State<LearnPage> {
                                       stage,
                                       const SizedBox(height: 12),
                                     ],
+                                    if (_speakerFailed && !_speakerHint)
+                                      const Padding(
+                                        padding: EdgeInsets.only(bottom: 8),
+                                        child: Text(
+                                          AudioFailureReporter.hint,
+                                          key: Key('learn-speaker-failed'),
+                                        ),
+                                      ),
                                     if (_speakerHint)
                                       const Text(
                                         '这台设备暂时不能朗读，请自己读一读。',
