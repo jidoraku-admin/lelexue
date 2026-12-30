@@ -10,6 +10,16 @@ import 'package:shared/widgets/widgets.dart' show LessonScaffold;
 
 import '../feedback_entry.dart';
 
+/// 标题栏只放得下约 5 个字（后面还有「· 学」），手机上长标题会被截成省略号：
+/// 去掉「第N单元」前缀，「口语交际」「习作园地」缩写；全名仍在页内正文标题里。
+String unitExplainHeaderTitle(String title) {
+  final t = title
+      .replaceFirst(RegExp(r'^第[一二三四五六七八九十]+单元'), '')
+      .replaceAll('口语交际', '口语')
+      .replaceAll('习作园地', '习作');
+  return t.isEmpty ? title : t;
+}
+
 class UnitExplainPage extends StatelessWidget {
   const UnitExplainPage({
     super.key,
@@ -24,7 +34,7 @@ class UnitExplainPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return LessonScaffold(
       subject: 'chinese',
-      title: lesson.title,
+      title: unitExplainHeaderTitle(lesson.title),
       phase: 0,
       onClose: () => Navigator.of(context).maybePop(),
       report: chineseReportButton(

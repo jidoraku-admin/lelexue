@@ -3,7 +3,7 @@
  "levels": [
   {
    "id": "ps-u02-k001-l3",
-   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "knowledgePointId": "chemistry.g9.v1.u02.k026",
    "level": 3,
    "title": "倒水分类：排水法收集氧气，哪里出了问题（迁移关）",
    "explain": "用排水法收集氧气，要先把集气瓶盛满水，等气泡连续均匀冒出再收集，集满后在水下盖好玻璃片；结束时先移出导管再熄灭酒精灯。做错了，要么氧气不纯，要么试管炸裂。",
@@ -62,7 +62,7 @@
   },
   {
    "id": "ps-u02-k002-l3",
-   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "knowledgePointId": "chemistry.g9.v1.u02.k009",
    "level": 3,
    "title": "倒水分类：催化剂对过氧化氢制氧的影响（迁移关）",
    "explain": "催化剂只改变反应速率，本身质量和化学性质不变，生成氧气的多少由过氧化氢的量决定。",
@@ -111,7 +111,7 @@
   },
   {
    "id": "ps-u02-k003-l3",
-   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "knowledgePointId": "chemistry.g9.v1.u02.k034",
    "level": 3,
    "title": "倒水分类：用木条区分不同气体（迁移关）",
    "explain": "氧气能使带火星的木条复燃，并使燃着的木条燃烧更旺；氮气不支持燃烧，空气中氧气含量较低。",
@@ -166,7 +166,7 @@
   },
   {
    "id": "ps-u02-k004-l3",
-   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "knowledgePointId": "chemistry.g9.v1.u02.k028",
    "level": 3,
    "title": "倒水分类：燃烧实验里的现象与结论（迁移关）",
    "explain": "现象是直接观察到的；结论是由现象推理得出的。",
@@ -335,7 +335,7 @@
   },
   {
    "id": "ps-u02-k008-l3",
-   "knowledgePointId": "chemistry.g9.v1.u02.k008",
+   "knowledgePointId": "chemistry.g9.v1.u02.k033",
    "level": 3,
    "title": "倒水分类：判断反应类型（迁移关）",
    "explain": "化合反应是多变一，分解反应是一变多；既不是多变一也不是一变多的反应，两者都不是。",
@@ -614,7 +614,7 @@
   },
   {
    "id": "ps-u02-k014-l3",
-   "knowledgePointId": "chemistry.g9.v1.u02.k014",
+   "knowledgePointId": "chemistry.g9.v1.u02.k023",
    "level": 3,
    "title": "倒水分类：稀有气体与其他气体的特点（迁移关）",
    "explain": "稀有气体包括氦、氖、氩等，在空气中约占0.94%，通电能发出不同颜色的光；氮气、氧气是空气的主要成分。",
@@ -842,7 +842,7 @@
   },
   {
    "id": "ps-u02-k007-l3",
-   "knowledgePointId": "chemistry.g9.v1.u02.k007",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
    "level": 3,
    "title": "倒水分类：氧气的性质与用途（迁移关）",
    "explain": "物理性质不需要化学变化就能表现出来；化学性质要在化学变化中才表现出来。氧气能支持燃烧，但本身不能燃烧。",
