@@ -1818,6 +1818,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     return [
       for (final w in section)
         Listener(
+          // 沿用子项的键身份，折叠、展开等状态不因多包一层而丢。
+          key: w.key == null ? null : ValueKey(('nav', w.key)),
           behavior: HitTestBehavior.translucent,
           onPointerDown: (_) => _navLesson = lesson.id,
           child: w,
