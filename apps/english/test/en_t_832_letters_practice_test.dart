@@ -109,4 +109,30 @@ void main() {
     final ids = pr.attemptsV1.map((a) => a.knowledgePointId).toList();
     expect(ids, ['english.g3.v1.u01.k018', 'english.g3.v1.u01.k017']);
   });
+
+  testWidgets('还没有音频的词只显示文字，不做可点的发音按钮', (tester) async {
+    (rootBundle as CachingAssetBundle).clear();
+    SpeechPlayer.enabled = false;
+    tester.view.physicalSize = const Size(390, 9000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      const MaterialApp(home: PepExtrasPage(unitCode: 'Unit 6')),
+    );
+    for (var i = 0; i < 25; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 200)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      if (find.text('yes').evaluate().isNotEmpty) break;
+    }
+    final idx = jsonDecode(
+      File('assets/audio/audio_index.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    for (final w in ['vat', 'won', 'yum', 'zig']) {
+      if (idx.containsKey(w)) continue;
+      expect(find.widgetWithText(Chip, w), findsOneWidget, reason: w);
+    }
+    expect(find.widgetWithText(Chip, 'yes'), findsNothing);
+  });
 }

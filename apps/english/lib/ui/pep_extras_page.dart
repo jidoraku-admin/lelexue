@@ -33,11 +33,22 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
   final SpeechPlayer _speech = SpeechPlayer();
   late final Future<(LettersPage?, ReadingPassage?)> _future = _load();
   final Map<String, int> _picked = {};
+  // 索引里还没有语音的词：只显示文字，不做可点的发音按钮。
+  final Set<String> _silent = {};
 
   Future<(LettersPage?, ReadingPassage?)> _load() async {
     final base = englishEditionBase('assets/learn');
     final l = await englishBundle.loadString('$base/letters.json');
     final r = await englishBundle.loadString('$base/reading_time.json');
+    final page = parseLettersPage(l, widget.unitCode);
+    if (page != null) {
+      for (final w in [
+        for (final x in page.letters) ...x.words,
+        ...page.readWords,
+      ]) {
+        if (!await _speech.hasAudio(w)) _silent.add(w);
+      }
+    }
     return (
       parseLettersPage(l, widget.unitCode),
       parseReadingPassage(r, widget.unitCode),
@@ -120,11 +131,13 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
     );
   }
 
-  Widget _word(String w) => LxButton.secondary(
-    label: w,
-    expand: false,
-    onPressed: () => _speech.speak(w),
-  );
+  Widget _word(String w) => _silent.contains(w)
+      ? Chip(label: Text(w))
+      : LxButton.secondary(
+          label: w,
+          expand: false,
+          onPressed: () => _speech.speak(w),
+        );
 
   List<Widget> _letters(LettersPage p) {
     final t = Theme.of(context).textTheme;
