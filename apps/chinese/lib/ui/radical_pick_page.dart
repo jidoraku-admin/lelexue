@@ -230,6 +230,8 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
                     widget.onExit ??
                     () => Navigator.maybeOf(context)?.maybePop(),
                 onReplay: _restart,
+                // 小屏不并排两个次按钮（「再玩一组」会被截断），改全宽按钮＋小字返回链接。
+                backAsLink: MediaQuery.sizeOf(context).width < 600,
                 onBackToLesson:
                     widget.onExit ??
                     () => Navigator.maybeOf(context)?.maybePop(),

@@ -54,6 +54,8 @@ class LearnPage extends StatefulWidget {
     required this.lesson,
     required this.onLearned,
     this.jumpTo = 0,
+    this.phase = 0,
+    this.onBackToQuestion,
     this.goal,
     this.unitNo,
     this.lessonNo,
@@ -77,6 +79,13 @@ class LearnPage extends StatefulWidget {
   final LearnLesson lesson;
   final VoidCallback onLearned;
   final int jumpTo;
+
+  /// 从练习（1）或闯（2）答错回来时的环节：步骤条保持原来的状态，「练」不显示未解锁。
+  final int phase;
+
+  /// 从练习/闯答错「回到学习」进来时给：屏内多一个「回到刚才那题」按钮，点后返回原题，
+  /// 练习页的题号、已答、得分原样保留（学页是压在练习页上的一层）。
+  final VoidCallback? onBackToQuestion;
 
   /// 本课学习目标（MA-51），只在第一屏显示；为空则不显示。
   final String? goal;
@@ -224,7 +233,7 @@ class _LearnPageState extends State<LearnPage> {
     return LessonScaffold(
       subject: 'math',
       title: widget.title,
-      phase: 0,
+      phase: widget.phase,
       step: _i + 1,
       total: total,
       stepUnit: '屏',
@@ -397,6 +406,15 @@ class _LearnPageState extends State<LearnPage> {
               },
             ),
           ),
+          if (widget.onBackToQuestion != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+              child: LxButton.secondary(
+                key: const Key('learn-back-to-question'),
+                label: '回到刚才那题',
+                onPressed: widget.onBackToQuestion,
+              ),
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: _last && _i > 0

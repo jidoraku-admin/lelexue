@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+
 // 第四章「光的折射」观测关整关流程（PH-405）：先预测偏折方向，再拖拽拼光路，结算 2★。
 import 'core/common_texts.dart';
 import 'core/catalog.dart';
@@ -261,6 +262,7 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
           BuildButtonTheme(
             child: DragBuildView(
               engine: _engine!,
+              fixedSlotHeight: true, // 长标签缩小，不撑高压住下面的槽位
               onSubmitted: (r) {
                 if (r.completed && !_buildDone) {
                   setState(() {

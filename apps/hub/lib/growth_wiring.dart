@@ -1,9 +1,9 @@
 import 'package:lelexue_chemistry/content/chemistry_assets.dart'
     show chemistryBundle;
-import 'package:lelexue_chemistry/content/chemistry_catalog.dart'
-    show loadChemistryCatalog;
 import 'package:lelexue_chemistry/content/chemistry_edition.dart'
     show ChemistryEdition, loadChemistryEditions;
+import 'package:lelexue_chemistry/content/chemistry_catalog.dart'
+    show loadChemistryCatalog;
 import 'package:lelexue_chemistry/growth_export.dart' as chemistry;
 import 'package:lelexue_chinese/growth_export.dart' as chinese;
 import 'package:lelexue_english/growth_export.dart' as english;
@@ -51,11 +51,11 @@ typedef SubjectGrowthLoader = Future<SubjectGrowthData> Function();
 /// 五科导出的默认读取方式（S-61-a）。各科内容包由各科自己的加载函数读取，hub 不硬编码名称。
 final Map<SubjectCode, SubjectGrowthLoader> defaultGrowthLoaders = {
   SubjectCode.english: () async => SubjectGrowthData(
-        names: await english.englishKnowledgePointNames(),
-        total: await english.englishKnowledgePointTotal(),
-        dueCount: english.dueCount,
-        startedCount: english.englishStartedCount,
-      ),
+    names: await english.englishKnowledgePointNames(),
+    total: await english.englishKnowledgePointTotal(),
+    dueCount: english.dueCount,
+    startedCount: english.englishStartedCount,
+  ),
   SubjectCode.math: () async {
     final c = await loadMathCatalog(loadMathAsset);
     return SubjectGrowthData(

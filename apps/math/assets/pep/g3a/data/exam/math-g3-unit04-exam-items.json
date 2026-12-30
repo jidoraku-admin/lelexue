@@ -3,7 +3,7 @@
     "format": "question-model v1（单元测试专用题，MA-201，决定 0096）",
     "subject": "math",
     "unit": "第 4 单元 多位数乘一位数",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；每个知识点 3 题，共 36 题"
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；每个知识点 3 题，共 39 题（MA-202 补缺口点题）"
   },
   "items": [
     {
@@ -1585,6 +1585,138 @@
       "source": {
         "origin": "original",
         "reference": "人教版三年级上册第 4 单元 多位数乘一位数（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.e037",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "笔算 29 × 5 得 1450。把 29 看成 30 估算：30 × 5 = 150。这个笔算结果合理吗？"
+      },
+      "options": [
+        {
+          "text": "不合理，比 150 大太多"
+        },
+        {
+          "text": "合理，和 150 很接近"
+        },
+        {
+          "text": "不合理，比 150 小很多"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "29 × 5 应该和 150 差不多，1450 比 150 大太多，说明笔算错了，要重新算。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 万以内的乘法（二）（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.e038",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用估算检验 81 × 6 的结果，下面哪个数最接近？"
+      },
+      "options": [
+        {
+          "text": "540"
+        },
+        {
+          "text": "480"
+        },
+        {
+          "text": "4800"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "把 81 看成 80，80 × 6 = 480，所以结果应该在 480 左右。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 万以内的乘法（二）（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.e039",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "笔算 33 × 3 得 99。估算 30 × 3 = 90，这个结果合理吗？"
+      },
+      "options": [
+        {
+          "text": "不合理，比 90 小很多"
+        },
+        {
+          "text": "合理，和 90 很接近"
+        },
+        {
+          "text": "不合理，比 90 大很多"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "33 × 3 的结果应该比 90 稍大一点，99 和 90 很接近，所以合理。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 万以内的乘法（二）（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,

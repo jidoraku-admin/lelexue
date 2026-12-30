@@ -15,6 +15,7 @@ class SortOrderView extends StatefulWidget {
     required this.engine,
     this.submitLabel = '检查',
     this.resetLabel = '重来',
+    this.wrongNotice = '还没全对，看看标红的位置再想想。',
     this.onSubmitted,
   });
 
@@ -22,6 +23,9 @@ class SortOrderView extends StatefulWidget {
   final SortEngine engine;
   final String submitLabel;
   final String resetLabel;
+
+  /// 判错后的文字提示（只靠红绿底色，色觉障碍与读屏用户收不到）；具体提示仍是连错 3 次后才出。
+  final String wrongNotice;
 
   /// 每次提交后回调（引擎本身也会上报）。
   final ValueChanged<SortResult>? onSubmitted;
@@ -129,6 +133,11 @@ class _SortOrderViewState extends State<SortOrderView> {
             Semantics(
               liveRegion: true,
               child: const Text('全部在位！', textAlign: TextAlign.center),
+            ),
+          if (_last != null && !done && hints.isEmpty)
+            Semantics(
+              liveRegion: true,
+              child: Text(widget.wrongNotice, textAlign: TextAlign.center),
             ),
           for (final h in hints)
             Semantics(liveRegion: true, child: Text('提示：$h')),

@@ -376,7 +376,7 @@ class _LevelPageState extends State<LevelPage> {
           const SizedBox(height: 16),
           if (_spellMode(q))
             SpellPad(
-            key: ValueKey('spell-${run.index}-${q.id}'),
+              key: ValueKey('spell-${run.index}-${q.id}'),
               word: q.options[q.answer],
               enabled: !run.lastCorrect,
               // 点错一张牌记一次错（与选错同一条路径）；拼完记答对。
@@ -623,6 +623,14 @@ class _LevelPageState extends State<LevelPage> {
     return _wrongFlash ? ChoiceState.selected : ChoiceState.normal;
   }
 
+  /// 没过关时的提示：说清还差几题到通关线，不再写含糊的「差一点」（星级只反映首次正确率）。
+  String _needMoreText() {
+    final total = widget.level.questions.length;
+    final need = (widget.level.passRate * total).ceil();
+    final gap = (need - run.firstTryCorrect).clamp(1, total);
+    return '这次还没过关，再答对 $gap 题就能通关，再挑战一次';
+  }
+
   /// 统一结算页（EN-T-400）：乐乐、星级随首次正确率、返回地图、「这一局学到了什么」。
   /// 过关状态用提示条显示；Boss 说明、题型加练与立即再挑战放在结算面板下方。
   Widget _result(BuildContext context) {
@@ -651,7 +659,7 @@ class _LevelPageState extends State<LevelPage> {
             firstTryCorrect: run.firstTryCorrect,
             total: widget.level.questions.length,
             completed: passed,
-            rewardText: passed ? '过关！' : '差一点，再挑战一次',
+            rewardText: passed ? '过关！' : _needMoreText(),
             learned: learned,
             pinActions: true,
             nextLabel: '返回地图',
