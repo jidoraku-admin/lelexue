@@ -1,0 +1,322 @@
+{
+ "note": "核心/了解分层与掌握分组（编码不动）；由 tool/kp_coverage.py 生成，改规则改脚本",
+ "know": [
+  "chemistry.g9.v1.u01.k001",
+  "chemistry.g9.v1.u01.k002",
+  "chemistry.g9.v1.u01.k003",
+  "chemistry.g9.v1.u01.k004",
+  "chemistry.g9.v1.u01.k032",
+  "chemistry.g9.v1.u02.k005",
+  "chemistry.g9.v1.u02.k006",
+  "chemistry.g9.v1.u02.k010",
+  "chemistry.g9.v1.u02.k013",
+  "chemistry.g9.v1.u02.k014",
+  "chemistry.g9.v1.u02.k017",
+  "chemistry.g9.v1.u02.k018",
+  "chemistry.g9.v1.u02.k021",
+  "chemistry.g9.v1.u02.k022",
+  "chemistry.g9.v1.u02.k023",
+  "chemistry.g9.v1.u02.k024",
+  "chemistry.g9.v1.u02.k025",
+  "chemistry.g9.v1.u02.k034",
+  "chemistry.g9.v1.u02.k037",
+  "chemistry.g9.v1.u02.k038",
+  "chemistry.g9.v1.u03.k007",
+  "chemistry.g9.v1.u03.k008",
+  "chemistry.g9.v1.u03.k009",
+  "chemistry.g9.v1.u03.k017",
+  "chemistry.g9.v1.u03.k018",
+  "chemistry.g9.v1.u03.k023",
+  "chemistry.g9.v1.u03.k024",
+  "chemistry.g9.v1.u03.k028",
+  "chemistry.g9.v1.u04.k001",
+  "chemistry.g9.v1.u04.k009",
+  "chemistry.g9.v1.u04.k010",
+  "chemistry.g9.v1.u04.k011",
+  "chemistry.g9.v1.u04.k018",
+  "chemistry.g9.v1.u04.k021",
+  "chemistry.g9.v1.u04.k029",
+  "chemistry.g9.v1.u04.k031",
+  "chemistry.g9.v1.u05.k001",
+  "chemistry.g9.v1.u05.k013",
+  "chemistry.g9.v1.u05.k015",
+  "chemistry.g9.v1.u06.k006",
+  "chemistry.g9.v1.u06.k011",
+  "chemistry.g9.v1.u06.k012",
+  "chemistry.g9.v1.u06.k013",
+  "chemistry.g9.v1.u06.k024",
+  "chemistry.g9.v1.u06.k026",
+  "chemistry.g9.v1.u06.k027",
+  "chemistry.g9.v1.u06.k036",
+  "chemistry.g9.v1.u07.k006",
+  "chemistry.g9.v1.u07.k007",
+  "chemistry.g9.v1.u07.k015",
+  "chemistry.g9.v1.u07.k016",
+  "chemistry.g9.v1.u07.k018",
+  "chemistry.g9.v1.u07.k019",
+  "chemistry.g9.v1.u07.k021",
+  "chemistry.g9.v1.u07.k022",
+  "chemistry.g9.v1.u07.k023",
+  "chemistry.g9.v1.u07.k024"
+ ],
+ "groups": {
+  "G-u01.l1-1": [
+   "chemistry.g9.v1.u01.k005",
+   "chemistry.g9.v1.u01.k006",
+   "chemistry.g9.v1.u01.k007"
+  ],
+  "G-u01.l1-2": [
+   "chemistry.g9.v1.u01.k008",
+   "chemistry.g9.v1.u01.k009",
+   "chemistry.g9.v1.u01.k010"
+  ],
+  "G-u01.l1-3": [
+   "chemistry.g9.v1.u01.k011",
+   "chemistry.g9.v1.u01.k012",
+   "chemistry.g9.v1.u01.k013"
+  ],
+  "G-u01.l1-4": [
+   "chemistry.g9.v1.u01.k014",
+   "chemistry.g9.v1.u01.k015"
+  ],
+  "G-u01.l2-1": [
+   "chemistry.g9.v1.u01.k016",
+   "chemistry.g9.v1.u01.k017",
+   "chemistry.g9.v1.u01.k018"
+  ],
+  "G-u01.l2-2": [
+   "chemistry.g9.v1.u01.k019",
+   "chemistry.g9.v1.u01.k020",
+   "chemistry.g9.v1.u01.k021"
+  ],
+  "G-u01.l2-3": [
+   "chemistry.g9.v1.u01.k022",
+   "chemistry.g9.v1.u01.k023",
+   "chemistry.g9.v1.u01.k024"
+  ],
+  "G-u01.l2-4": [
+   "chemistry.g9.v1.u01.k025",
+   "chemistry.g9.v1.u01.k026",
+   "chemistry.g9.v1.u01.k027"
+  ],
+  "G-u01.l2-5": [
+   "chemistry.g9.v1.u01.k028",
+   "chemistry.g9.v1.u01.k029",
+   "chemistry.g9.v1.u01.k030"
+  ],
+  "G-u01.l2-6": [
+   "chemistry.g9.v1.u01.k031"
+  ],
+  "G-u02.l1-1": [
+   "chemistry.g9.v1.u02.k019",
+   "chemistry.g9.v1.u02.k015",
+   "chemistry.g9.v1.u02.k020"
+  ],
+  "G-u02.l2-1": [
+   "chemistry.g9.v1.u02.k007",
+   "chemistry.g9.v1.u02.k003",
+   "chemistry.g9.v1.u02.k026"
+  ],
+  "G-u02.l2-2": [
+   "chemistry.g9.v1.u02.k027",
+   "chemistry.g9.v1.u02.k028",
+   "chemistry.g9.v1.u02.k029"
+  ],
+  "G-u02.l2-3": [
+   "chemistry.g9.v1.u02.k011",
+   "chemistry.g9.v1.u02.k030",
+   "chemistry.g9.v1.u02.k031"
+  ],
+  "G-u02.l3-1": [
+   "chemistry.g9.v1.u02.k032",
+   "chemistry.g9.v1.u02.k016",
+   "chemistry.g9.v1.u02.k033"
+  ],
+  "G-u02.l3-2": [
+   "chemistry.g9.v1.u02.k009",
+   "chemistry.g9.v1.u02.k008",
+   "chemistry.g9.v1.u02.k035"
+  ],
+  "G-u02.x-1": [
+   "chemistry.g9.v1.u02.k036",
+   "chemistry.g9.v1.u02.k001",
+   "chemistry.g9.v1.u02.k004"
+  ],
+  "G-u03.l1-1": [
+   "chemistry.g9.v1.u03.k001",
+   "chemistry.g9.v1.u03.k002",
+   "chemistry.g9.v1.u03.k010"
+  ],
+  "G-u03.l1-2": [
+   "chemistry.g9.v1.u03.k011",
+   "chemistry.g9.v1.u03.k012",
+   "chemistry.g9.v1.u03.k013"
+  ],
+  "G-u03.l1-3": [
+   "chemistry.g9.v1.u03.k003",
+   "chemistry.g9.v1.u03.k014",
+   "chemistry.g9.v1.u03.k015"
+  ],
+  "G-u03.l1-4": [
+   "chemistry.g9.v1.u03.k016"
+  ],
+  "G-u03.l2-1": [
+   "chemistry.g9.v1.u03.k004",
+   "chemistry.g9.v1.u03.k019",
+   "chemistry.g9.v1.u03.k020"
+  ],
+  "G-u03.l2-2": [
+   "chemistry.g9.v1.u03.k021",
+   "chemistry.g9.v1.u03.k005",
+   "chemistry.g9.v1.u03.k006"
+  ],
+  "G-u03.l2-3": [
+   "chemistry.g9.v1.u03.k022"
+  ],
+  "G-u03.l3-1": [
+   "chemistry.g9.v1.u03.k025",
+   "chemistry.g9.v1.u03.k026",
+   "chemistry.g9.v1.u03.k027"
+  ],
+  "G-u03.l3-2": [
+   "chemistry.g9.v1.u03.k029"
+  ],
+  "G-u04.l1-1": [
+   "chemistry.g9.v1.u04.k002",
+   "chemistry.g9.v1.u04.k012",
+   "chemistry.g9.v1.u04.k003"
+  ],
+  "G-u04.l1-2": [
+   "chemistry.g9.v1.u04.k013",
+   "chemistry.g9.v1.u04.k014",
+   "chemistry.g9.v1.u04.k004"
+  ],
+  "G-u04.l2-1": [
+   "chemistry.g9.v1.u04.k015",
+   "chemistry.g9.v1.u04.k016",
+   "chemistry.g9.v1.u04.k017"
+  ],
+  "G-u04.l2-2": [
+   "chemistry.g9.v1.u04.k005",
+   "chemistry.g9.v1.u04.k019",
+   "chemistry.g9.v1.u04.k020"
+  ],
+  "G-u04.l3-1": [
+   "chemistry.g9.v1.u04.k006",
+   "chemistry.g9.v1.u04.k022",
+   "chemistry.g9.v1.u04.k023"
+  ],
+  "G-u04.l3-2": [
+   "chemistry.g9.v1.u04.k007",
+   "chemistry.g9.v1.u04.k024",
+   "chemistry.g9.v1.u04.k008"
+  ],
+  "G-u04.l3-3": [
+   "chemistry.g9.v1.u04.k025",
+   "chemistry.g9.v1.u04.k026",
+   "chemistry.g9.v1.u04.k027"
+  ],
+  "G-u04.l3-4": [
+   "chemistry.g9.v1.u04.k028",
+   "chemistry.g9.v1.u04.k032"
+  ],
+  "G-u04.x-1": [
+   "chemistry.g9.v1.u04.k030"
+  ],
+  "G-u05.l1-1": [
+   "chemistry.g9.v1.u05.k002",
+   "chemistry.g9.v1.u05.k010",
+   "chemistry.g9.v1.u05.k011"
+  ],
+  "G-u05.l1-2": [
+   "chemistry.g9.v1.u05.k012",
+   "chemistry.g9.v1.u05.k003"
+  ],
+  "G-u05.l2-1": [
+   "chemistry.g9.v1.u05.k007",
+   "chemistry.g9.v1.u05.k008",
+   "chemistry.g9.v1.u05.k009"
+  ],
+  "G-u05.l2-2": [
+   "chemistry.g9.v1.u05.k005",
+   "chemistry.g9.v1.u05.k006",
+   "chemistry.g9.v1.u05.k014"
+  ],
+  "G-u05.l2-3": [
+   "chemistry.g9.v1.u05.k016"
+  ],
+  "G-u06.l1-1": [
+   "chemistry.g9.v1.u06.k001",
+   "chemistry.g9.v1.u06.k002",
+   "chemistry.g9.v1.u06.k014"
+  ],
+  "G-u06.l1-2": [
+   "chemistry.g9.v1.u06.k003",
+   "chemistry.g9.v1.u06.k015",
+   "chemistry.g9.v1.u06.k016"
+  ],
+  "G-u06.l1-3": [
+   "chemistry.g9.v1.u06.k017",
+   "chemistry.g9.v1.u06.k018",
+   "chemistry.g9.v1.u06.k019"
+  ],
+  "G-u06.l2-1": [
+   "chemistry.g9.v1.u06.k004",
+   "chemistry.g9.v1.u06.k020",
+   "chemistry.g9.v1.u06.k021"
+  ],
+  "G-u06.l2-2": [
+   "chemistry.g9.v1.u06.k007",
+   "chemistry.g9.v1.u06.k022",
+   "chemistry.g9.v1.u06.k023"
+  ],
+  "G-u06.l2-3": [
+   "chemistry.g9.v1.u06.k025",
+   "chemistry.g9.v1.u06.k009",
+   "chemistry.g9.v1.u06.k005"
+  ],
+  "G-u06.l2-4": [
+   "chemistry.g9.v1.u06.k028"
+  ],
+  "G-u06.l3-1": [
+   "chemistry.g9.v1.u06.k029",
+   "chemistry.g9.v1.u06.k030",
+   "chemistry.g9.v1.u06.k031"
+  ],
+  "G-u06.l3-2": [
+   "chemistry.g9.v1.u06.k032",
+   "chemistry.g9.v1.u06.k033",
+   "chemistry.g9.v1.u06.k034"
+  ],
+  "G-u06.l3-3": [
+   "chemistry.g9.v1.u06.k008"
+  ],
+  "G-u06.x-1": [
+   "chemistry.g9.v1.u06.k035"
+  ],
+  "G-u07.l1-1": [
+   "chemistry.g9.v1.u07.k001",
+   "chemistry.g9.v1.u07.k003",
+   "chemistry.g9.v1.u07.k009"
+  ],
+  "G-u07.l1-2": [
+   "chemistry.g9.v1.u07.k010",
+   "chemistry.g9.v1.u07.k002",
+   "chemistry.g9.v1.u07.k004"
+  ],
+  "G-u07.l1-3": [
+   "chemistry.g9.v1.u07.k011",
+   "chemistry.g9.v1.u07.k012",
+   "chemistry.g9.v1.u07.k005"
+  ],
+  "G-u07.l1-4": [
+   "chemistry.g9.v1.u07.k013",
+   "chemistry.g9.v1.u07.k014"
+  ],
+  "G-u07.l2-1": [
+   "chemistry.g9.v1.u07.k017",
+   "chemistry.g9.v1.u07.k020",
+   "chemistry.g9.v1.u07.k008"
+  ]
+ }
+}
