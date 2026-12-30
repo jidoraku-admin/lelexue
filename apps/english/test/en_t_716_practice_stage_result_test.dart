@@ -115,7 +115,7 @@ void main() {
     expect(find.byKey(const ValueKey('word-drag-build-area')), findsNothing);
     expect(saved.length, 1);
     expect(saved.single.startsWith('2:'), isTrue, reason: '两个步骤一起记');
-    expect(find.text('再玩一次这一关'), findsOneWidget);
+    expect(find.text('再玩本关'), findsOneWidget);
     await tester.tap(find.text('下一步'));
     await tester.pumpAndSettle();
     expect(find.text('next-game'), findsOneWidget);

@@ -162,7 +162,7 @@ class _OxygenMakerPageState extends State<OxygenMakerPage> {
                   FilledButton(
                     key: const Key('ox-next'),
                     onPressed: () => setState(() => _done = true),
-                    child: const Text('看本局结算'),
+                    child: const Text(UxLabels.viewResult),
                   ),
               ],
             ),

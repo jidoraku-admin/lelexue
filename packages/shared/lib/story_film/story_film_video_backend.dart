@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart';
 
 import 'story_film.dart';
@@ -22,7 +22,60 @@ class VideoPlayerStoryFilmBackend
   Widget buildView() {
     final c = _c;
     if (c == null || !c.value.isInitialized) return const SizedBox.shrink();
-    return AspectRatio(aspectRatio: c.value.aspectRatio, child: VideoPlayer(c));
+    return Builder(
+      builder: (context) {
+        // 宽屏下 16:9 的画面会比屏幕还高，把下面的播放按钮顶出屏幕，看起来「只有画面、不播放」：
+        // 画面占满标题栏和控制条（反馈、字幕开关、进度、按钮，约 300）之外的剩余高度，等比居中；
+        // 太矮的窗口至少给 160，其余内容可向下滚动。
+        final maxH = (MediaQuery.of(context).size.height - 300).clamp(
+          160.0,
+          double.infinity,
+        );
+        return Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: maxH),
+            child: AspectRatio(
+              aspectRatio: c.value.aspectRatio,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  VideoPlayer(c),
+                  // 点画面任意处：播放 / 暂停（不自动播放，0043）；没在播时盖大播放按钮
+                  ValueListenableBuilder<VideoPlayerValue>(
+                    valueListenable: c,
+                    builder: (_, v, __) {
+                      final ended = v.duration > Duration.zero &&
+                          v.position >= v.duration;
+                      return GestureDetector(
+                        key: const Key('storyFilmStartOverlay'),
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () async {
+                          if (v.isPlaying) {
+                            await c.pause();
+                          } else {
+                            if (ended) await c.seekTo(Duration.zero);
+                            await c.play();
+                          }
+                        },
+                        child: v.isPlaying
+                            ? const SizedBox.expand()
+                            : const ColoredBox(
+                                color: Color(0x66000000),
+                                child: Center(
+                                  child: Icon(Icons.play_circle_fill,
+                                      size: 72, color: Color(0xFFFFFFFF)),
+                                ),
+                              ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
 
   @override

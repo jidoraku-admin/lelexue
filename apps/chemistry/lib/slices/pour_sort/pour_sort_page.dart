@@ -146,6 +146,9 @@ class _PourSortPageState extends State<PourSortPage>
     });
   }
 
+  /// 矮屏时压缩固定区（见 build）。
+  bool _tight = false;
+
   @override
   Widget build(BuildContext context) {
     final lv = widget.level;
@@ -177,73 +180,79 @@ class _PourSortPageState extends State<PourSortPage>
       body: Stack(
         key: _stackKey,
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Text(
-                  '先点一个物品，再点它该倒进的瓶。',
-                  style: TextStyle(color: LxColors.text),
-                ),
-                // 讲解区高度固定：有没有讲解，瓶子和物品的位置都不动。
-                SizedBox(
-                  height: lv.items.length > 6 ? 150 : 108,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
+          LayoutBuilder(
+            builder: (context, box) {
+              // 矮屏（如 360×560）：固定区压缩，物品区才有地方露出来、可滚动。
+              _tight = box.maxHeight < 460;
+              return Padding(
+                padding: EdgeInsets.all(_tight ? 12 : 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text(
+                      '先点一个物品，再点它该倒进的瓶。',
+                      style: TextStyle(color: LxColors.text),
+                    ),
+                    // 讲解区高度固定：有没有讲解，瓶子和物品的位置都不动。
+                    SizedBox(
+                      height: _tight ? 48 : (lv.items.length > 6 ? 150 : 108),
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (_note != null)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 8),
+                                child: Text(
+                                  _note!,
+                                  key: const Key('ps-note'),
+                                  style: const TextStyle(color: LxColors.text),
+                                ),
+                              ),
+                            if (_reason != null)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 8),
+                                child: Text(
+                                  _reason!,
+                                  key: const Key('ps-reason'),
+                                  style: const TextStyle(color: LxColors.text),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (_note != null)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 8),
-                            child: Text(
-                              _note!,
-                              key: const Key('ps-note'),
-                              style: const TextStyle(color: LxColors.text),
-                            ),
-                          ),
-                        if (_reason != null)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 8),
-                            child: Text(
-                              _reason!,
-                              key: const Key('ps-reason'),
-                              style: const TextStyle(color: LxColors.text),
-                            ),
-                          ),
+                        for (final b in lv.bottles) Expanded(child: _bottle(b)),
                       ],
                     ),
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (final b in lv.bottles) Expanded(child: _bottle(b)),
+                    SizedBox(height: _tight ? 4 : 12),
+                    SizedBox(
+                      height: _tight ? 0 : 28,
+                      child: _selected == null && _in.isEmpty && _scored.isEmpty
+                          ? const Text(
+                              '先点一个物品试试',
+                              key: Key('ps-finger'),
+                              style: TextStyle(color: LxColors.brandAccent),
+                            )
+                          : null,
+                    ),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [for (final i in _left) _item(i)],
+                        ),
+                      ),
+                    ),
                   ],
                 ),
-                const SizedBox(height: 12),
-                SizedBox(
-                  height: 28,
-                  child: _selected == null && _in.isEmpty && _scored.isEmpty
-                      ? const Text(
-                          '👆 先点一个物品试试',
-                          key: Key('ps-finger'),
-                          style: TextStyle(color: LxColors.brandAccent),
-                        )
-                      : null,
-                ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [for (final i in _left) _item(i)],
-                    ),
-                  ),
-                ),
-              ],
-            ),
+              );
+            },
           ),
           Positioned.fill(
             child: IgnorePointer(
@@ -443,7 +452,7 @@ class _PourSortPageState extends State<PourSortPage>
                   ),
                 ),
                 Container(
-                  height: 168,
+                  height: _tight ? 96 : 168,
                   clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
                     color: cloudy
@@ -495,7 +504,7 @@ class _PourSortPageState extends State<PourSortPage>
                         child: Column(
                           children: [
                             Text(
-                              full ? '🌸 ${b.name}' : b.name,
+                              full ? '✓ ${b.name}' : b.name,
                               style: const TextStyle(
                                 color: LxColors.text,
                                 fontWeight: FontWeight.bold,

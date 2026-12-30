@@ -58,6 +58,8 @@ class LearnLessonPage extends StatefulWidget {
 }
 
 class _LearnLessonPageState extends State<LearnLessonPage> {
+  final _scroll = ScrollController();
+
   late int _i = widget.initialScreen.clamp(0, widget.lesson.screens.length - 1);
   int? _picked;
   bool _notified = false;
@@ -71,6 +73,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
   @override
   void dispose() {
     _speaker.stop();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -189,78 +192,95 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
               Text(tx['replayHint'], key: const Key('learn-replay-hint')),
             Expanded(
               child: LayoutBuilder(
-                builder: (context, c) => SingleChildScrollView(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: c.maxHeight),
-                    // 纯文字屏内容居中放大，下半屏不留整块空白（PH-IN-42）；
-                    // 检查屏、动手屏内容靠上，偏高视口不会整块往下沉出大片空白。
-                    child: Column(
-                      mainAxisAlignment: _centered(s)
-                          ? MainAxisAlignment.center
-                          : MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (s.figure != null) ...[
-                          SizedBox(
-                            height: 140,
-                            child: SvgPicture.asset(
-                              '${PhysicsCatalog.current.root}${s.figure}',
-                              key: ValueKey('learn-figure-$_i'),
-                              fit: BoxFit.contain,
-                              placeholderBuilder: (_) => const SizedBox.shrink(),
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                        ],
-                        if (_i == 0 && widget.explain != null)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 16),
-                            // 讲解片段随整屏一起滚动，不再固定 300 高自己内部滚（PH-IN-100）。
-                            child: ExplainPlayer(
-                              key: const Key('learn-explain'),
-                              lesson: widget.explain!,
-                              backendFactory:
-                                  widget.explainBackendFactory ??
-                                  VideoPlayerStoryFilmBackend.new,
-                            ),
-                          ),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: IconButton(
-                            key: const Key('learn-speaker'),
-                            tooltip: '朗读这一屏',
-                            icon: const Icon(Icons.volume_up),
-                            onPressed: _readAloud,
-                          ),
-                        ),
-                        if (_speakerHint)
-                          const Text(
-                            '这台设备暂时不能朗读，请自己读一读。',
-                            key: Key('learn-speaker-hint'),
-                          ),
-                        _centered(s)
-                            ? Center(child: _body(s, tx))
-                            : Align(
-                                alignment: Alignment.topCenter,
-                                child: _body(s, tx),
+                builder: (context, c) {
+                  // 矮视口（360×640 手机）：缩小配图与字号，检查屏不放配图，
+                  // 让题干和选项不被底栏截断（PH-IN-177）。
+                  final compact = c.maxHeight < 420;
+                  return Scrollbar(
+                    controller: _scroll,
+                    thumbVisibility: true,
+                    child: SingleChildScrollView(
+                      controller: _scroll,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: c.maxHeight),
+                        // 纯文字屏内容居中放大，下半屏不留整块空白（PH-IN-42）；
+                        // 检查屏、动手屏内容靠上，偏高视口不会整块往下沉出大片空白。
+                        child: Column(
+                          mainAxisAlignment: _centered(s)
+                              ? MainAxisAlignment.center
+                              : MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (s.figure != null &&
+                                !(compact &&
+                                    s.type == LearnScreenType.check)) ...[
+                              SizedBox(
+                                height: compact ? 104 : 140,
+                                child: SvgPicture.asset(
+                                  '${PhysicsCatalog.current.root}${s.figure}',
+                                  key: ValueKey('learn-figure-$_i'),
+                                  fit: BoxFit.contain,
+                                  placeholderBuilder: (_) =>
+                                      const SizedBox.shrink(),
+                                ),
                               ),
-                        if (s.visual != null) ...[
-                          const SizedBox(height: 16),
-                          if (s.visual!.template == ExplainTemplates.stepThrough)
-                            _LearnStepList(
-                              key: ValueKey('learn-visual-$_i'),
-                              data: s.visual!.data,
-                            )
-                          else
-                            ExplainDemoView(
-                              key: ValueKey('learn-visual-$_i'),
-                              spec: s.visual!,
+                              const SizedBox(height: 12),
+                            ],
+                            if (_i == 0 && widget.explain != null)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 16),
+                                // 讲解片段随整屏一起滚动，不再固定 300 高自己内部滚（PH-IN-100）。
+                                child: ExplainPlayer(
+                                  key: const Key('learn-explain'),
+                                  lesson: widget.explain!,
+                                  backendFactory:
+                                      widget.explainBackendFactory ??
+                                      VideoPlayerStoryFilmBackend.new,
+                                ),
+                              ),
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: IconButton(
+                                visualDensity: compact
+                                    ? VisualDensity.compact
+                                    : VisualDensity.standard,
+                                key: const Key('learn-speaker'),
+                                tooltip: '朗读这一屏',
+                                icon: const Icon(Icons.volume_up),
+                                onPressed: _readAloud,
+                              ),
                             ),
-                        ],
-                      ],
+                            if (_speakerHint)
+                              const Text(
+                                '这台设备暂时不能朗读，请自己读一读。',
+                                key: Key('learn-speaker-hint'),
+                              ),
+                            _centered(s)
+                                ? Center(child: _body(s, tx, compact))
+                                : Align(
+                                    alignment: Alignment.topCenter,
+                                    child: _body(s, tx, compact),
+                                  ),
+                            if (s.visual != null) ...[
+                              const SizedBox(height: 16),
+                              if (s.visual!.template ==
+                                  ExplainTemplates.stepThrough)
+                                _LearnStepList(
+                                  key: ValueKey('learn-visual-$_i'),
+                                  data: s.visual!.data,
+                                )
+                              else
+                                ExplainDemoView(
+                                  key: ValueKey('learn-visual-$_i'),
+                                  spec: s.visual!,
+                                ),
+                            ],
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
-                ),
+                  );
+                },
               ),
             ),
             Row(
@@ -296,22 +316,24 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
 
   /// 学完：先给完成反馈（要点卡已收入），确认后再回列表（PH-IN-120 ⑦）。
   Future<void> _finish(LearnTexts tx) async {
-    await showDialog<void>(
+    // 学完弹窗只有一个主按钮「去练习」，点了直接进练习；点弹窗外面则回到课程。
+    final go = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         key: const Key('learn-done-dialog'),
         title: Text(tx['doneTitle']),
         content: Text(tx['doneBody']),
         actions: [
-          TextButton(
-            key: const Key('learn-done-back'),
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(tx['doneBack']),
+          LxButton.primary(
+            key: const Key('learn-done-practice'),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            label: tx['donePractice'],
+            expand: false,
           ),
         ],
       ),
     );
-    if (mounted) Navigator.of(context).maybePop();
+    if (mounted) Navigator.of(context).pop(go == true);
   }
 
   bool _centered(LearnScreen s) =>
@@ -319,8 +341,11 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       s.type == LearnScreenType.card ||
       s.type == LearnScreenType.keypoints;
 
-  Widget _body(LearnScreen s, LearnTexts tx) {
-    final big = TextStyle(fontSize: _centered(s) ? 24 : 20, height: 1.5);
+  Widget _body(LearnScreen s, LearnTexts tx, [bool compact = false]) {
+    final big = TextStyle(
+      fontSize: compact ? 16 : (_centered(s) ? 24 : 20),
+      height: compact ? 1.35 : 1.5,
+    );
     switch (s.type) {
       case LearnScreenType.check:
         final c = s.check!;
@@ -374,8 +399,8 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                 s.formula!,
                 key: const Key('learn-formula'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 28,
+                style: TextStyle(
+                  fontSize: compact ? 24 : 28,
                   fontWeight: FontWeight.bold,
                 ),
               ),

@@ -2,6 +2,8 @@ import 'package:lelexue_chemistry/content/chemistry_assets.dart'
     show chemistryBundle;
 import 'package:lelexue_chemistry/content/chemistry_catalog.dart'
     show loadChemistryCatalog;
+import 'package:lelexue_chemistry/content/chemistry_edition.dart'
+    show ChemistryEdition, loadChemistryEditions;
 import 'package:lelexue_chemistry/growth_export.dart' as chemistry;
 import 'package:lelexue_chinese/growth_export.dart' as chinese;
 import 'package:lelexue_english/growth_export.dart' as english;
@@ -25,11 +27,15 @@ class SubjectGrowthData {
     required this.names,
     required this.total,
     required this.dueCount,
+    this.startedCount,
   });
 
   final Map<String, String> names;
   final int total;
   final Future<int> Function(String userId) dueCount;
+
+  /// 本机已开始学的知识点数（可选，S-81-m）；首页卡与服务端已学数取较大值。
+  final Future<int> Function(String userId)? startedCount;
 }
 
 /// 注入 [GrowthPage] 的两样东西：名称表与总数，待复习数来源。
@@ -48,6 +54,7 @@ final Map<SubjectCode, SubjectGrowthLoader> defaultGrowthLoaders = {
         names: await english.englishKnowledgePointNames(),
         total: await english.englishKnowledgePointTotal(),
         dueCount: english.dueCount,
+        startedCount: english.englishStartedCount,
       ),
   SubjectCode.math: () async {
     final c = await loadMathCatalog(loadMathAsset);
@@ -79,6 +86,10 @@ final Map<SubjectCode, SubjectGrowthLoader> defaultGrowthLoaders = {
     );
   },
   SubjectCode.chemistry: () async {
+    // 化学资源路径带版本与册（#8749）：还没进过化学入口时当前册为空，先装入缺省册。
+    if (ChemistryEdition.current.edition.isEmpty) {
+      (await loadChemistryEditions(chemistryBundle)).install(null, null);
+    }
     final c = await loadChemistryCatalog(chemistryBundle);
     return SubjectGrowthData(
       names: chemistry.chemistryKnowledgePointNames(catalog: c),
@@ -115,6 +126,10 @@ Future<GrowthWiring> loadGrowthWiring({
       totalOnline: {
         for (final e in data.entries)
           if (e.value.total > 0) e.key: e.value.total,
+      },
+      localStarted: {
+        for (final e in data.entries)
+          if (e.value.startedCount != null) e.key: e.value.startedCount!,
       },
     ),
     reviewDue: SubjectsReviewDueSource({

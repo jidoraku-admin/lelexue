@@ -82,19 +82,23 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
           final picked = (cur != null && index < cur.options.length)
               ? cur.options[index].prompt
               : null;
+          // 选择题的题干是「问句 ___」，不是句中填空，不能把答案塞进题干读整句（CH-218）。
           final isBlank =
               cur == null ||
-              cur.sentence.contains('（') ||
-              cur.sentence.contains('___') ||
-              cur.sentence.contains('＿');
+              (!_isQuestionStyle(cur) &&
+                  (cur.sentence.contains('（') ||
+                      cur.sentence.contains('___') ||
+                      cur.sentence.contains('＿')));
           final tail = '先看讲解，点「我知道了」稍后再来一次';
           _feedback = picked == null
               ? (isBlank
                     ? '再把整句读一读，看哪个词放进去最合适。$tail'
                     : '再把题目读一读，想想课文里是怎么说的。$tail')
               : (isBlank
-                    ? '「$picked」放在这里不合适。正确的是「${cur!.answer.prompt}」，整句读成：${_withStop(_filled(cur))}$tail'
-                    : '「$picked」不是这题要的答案。这题要选的是「${cur.answer.prompt}」，想一想它为什么对。$tail');
+                    ? (cur!.explain != null
+                          ? '「$picked」放在这里不合适。正确的是「${cur.answer.prompt}」。${cur.explain}$tail'
+                          : '「$picked」放在这里不合适。正确的是「${cur.answer.prompt}」，整句读成：${_withStop(_filled(cur))}$tail')
+                    : '「$picked」不对。这题的答案是「${cur.answer.prompt}」。${cur.explain ?? '再读一遍题目，想想为什么选它。'}$tail');
       }
     });
   }
@@ -131,11 +135,16 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
         : q.sentence;
   }
 
+  /// 选择题：题干以问句或冒号结尾，后面只跟一个收尾的空位（课后题、园地题等）。
+  static bool _isQuestionStyle(SentenceFillQuestion q) =>
+      RegExp(r'[？?：:]\s*_{3}$').hasMatch(q.sentence.trimRight());
+
   /// 填空题（句中有空位）才给「带框的选项」提示；选择题不框出答案。
   static bool _isBlankQuestion(SentenceFillQuestion q) =>
-      q.sentence.contains('（') ||
-      q.sentence.contains('___') ||
-      q.sentence.contains('＿');
+      !_isQuestionStyle(q) &&
+      (q.sentence.contains('（') ||
+          q.sentence.contains('___') ||
+          q.sentence.contains('＿'));
 
   @override
   Widget build(BuildContext context) {

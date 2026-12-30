@@ -137,6 +137,7 @@ class _WordDragPageState extends State<WordDragPage> {
             key: const ValueKey('word-drag-result'),
             firstTryCorrect: r.firstTryCorrect,
             total: r.learned.length,
+            items: r.itemResults,
             learned: [
               for (final w in r.learned)
                 SettlementLearnedItem(

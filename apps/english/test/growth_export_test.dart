@@ -40,4 +40,53 @@ void main() {
       2,
     );
   });
+
+  // S-81-m：服务端要应用题 5 题达标才有 2★ 事件，首页卡用本机已作答的知识点数补上。
+  test('已开始学的知识点数：作答过的与已掌握的按名称表内 id 去重', () async {
+    SharedPreferences.setMockInitialValues({});
+    expect(await englishStartedCount('u1'), 0);
+    final id = 'english.g3.pep.u01.k001';
+    final progress = Progress(
+      attempts: [
+        QuestionAttempt(
+          questionId: 'q1',
+          knowledgePointId: id,
+          levelId: 'l1',
+          correct: true,
+          answeredAt: DateTime.utc(2026, 12, 28),
+        ),
+        QuestionAttempt(
+          questionId: 'q2',
+          knowledgePointId: id,
+          levelId: 'l1',
+          correct: false,
+          answeredAt: DateTime.utc(2026, 12, 28),
+        ),
+        // 名称表里没有的不计入。
+        QuestionAttempt(
+          questionId: 'q3',
+          knowledgePointId: 'not.in.names',
+          levelId: 'l1',
+          correct: true,
+          answeredAt: DateTime.utc(2026, 12, 28),
+        ),
+      ],
+    );
+    await const ProgressStore(unitCode: 'Unit 1').save(progress);
+    expect(await englishStartedCount('u1'), 1);
+  });
+
+  test('词卡拖拼等玩法只记星不记逐题作答：拿过星的课也算已开始，同一课多步骤只算一次', () async {
+    SharedPreferences.setMockInitialValues({});
+    final progress = Progress(
+      stars: {
+        'lesson-1-word': 3,
+        'lesson-1-listen': 3,
+        'lesson-2-word': 0, // 没拿星不算
+        'boss': 2, // 不是课步骤，不算
+      },
+    );
+    await const ProgressStore(unitCode: 'Unit 1').save(progress);
+    expect(await englishStartedCount('u1'), 1);
+  });
 }

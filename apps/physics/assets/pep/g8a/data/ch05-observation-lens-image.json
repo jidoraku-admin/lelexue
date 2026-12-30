@@ -27,12 +27,12 @@
     "itemSize": "大小",
     "itemUpright": "正倒",
     "itemVirtual": "虚实",
-    "itemSep": "、",
+    "compareStage": "对照的是你预测的那一档（物距 {object} 厘米），图和读数已回到这一档。", "itemNone": "暂时没有", "itemSep": "、",
     "resultSep": "、",
     "fact": "该档成像：{result}。",
     "virtualExtra": "虚像在光屏上接不到，要透过透镜向物体一侧观察。",
     "conclusionRight": "预测正确。{fact}{extra}",
-    "conclusionWrong": "预测与模拟不一致。{fact}{extra}想一想：物距与焦距的大小关系决定了什么？"
+    "ruleBeyond2f": "物距 {object} 厘米大于 2F，所以成倒立缩小的实像。", "ruleAt2f": "物距 {object} 厘米等于 2F，所以成倒立等大的实像。", "ruleBetween": "物距 {object} 厘米在 F 与 2F 之间，所以成倒立放大的实像。", "ruleAtF": "物距 {object} 厘米等于 F，所以不成像，光线平行射出。", "ruleInsideF": "物距 {object} 厘米小于 F，所以成正立放大的虚像。", "conclusionWrong": "预测与模拟不一致。{fact}{extra}{rule}"
   },
   "stages": [
     {"label": "A", "object": 30, "star": 2},

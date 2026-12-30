@@ -95,8 +95,8 @@ class BuildQuestion {
 /// 大于 1 的值视为已是像素，原样使用。
 const double kBuildBoardW = 360;
 const double kBuildBoardH = 380;
-const double kSlotMinW = 120;
-const double kSlotMinH = 84;
+const double kSlotMinW = 156;
+const double kSlotMinH = 100;
 
 double slotPx(double v, double board) => v <= 1 ? v * board : v;
 
@@ -124,7 +124,7 @@ List<DragSlot> _fitSlots(List<DragSlot> raw) {
     }
   }
   if (!bad) return raw;
-  const cols = 3;
+  const cols = 2; // 槽放大后一行 2 个，文字完整不被截断
   return [
     for (final (i, s) in raw.indexed)
       DragSlot(

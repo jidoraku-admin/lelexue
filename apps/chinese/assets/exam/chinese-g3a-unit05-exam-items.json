@@ -1,0 +1,1066 @@
+{
+  "_meta": {
+    "format": "question-model v1（单元测试专用题）",
+    "subject": "chinese",
+    "unit": "第 5 单元",
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；每个知识点 3 题，共 24 题"
+  },
+  "items": [
+    {
+      "id": "chinese.g3.v1.u05.e001",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“船舱”的“舱”读音是？"
+      },
+      "options": [
+        {
+          "text": "cáng"
+        },
+        {
+          "text": "qāng"
+        },
+        {
+          "text": "cāng"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“舱”读 cāng。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e002",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“衔着”的“衔”读音是？"
+      },
+      "options": [
+        {
+          "text": "xián"
+        },
+        {
+          "text": "xiàn"
+        },
+        {
+          "text": "qián"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“衔”读 xián。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e003",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“翠绿”的“翠”读音是？"
+      },
+      "options": [
+        {
+          "text": "zuì"
+        },
+        {
+          "text": "cuì"
+        },
+        {
+          "text": "cùi"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“翠”读 cuì。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e004",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“外祖父”指的是？"
+      },
+      "options": [
+        {
+          "text": "妈妈的爸爸"
+        },
+        {
+          "text": "爸爸的爸爸"
+        },
+        {
+          "text": "爸爸的哥哥"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“外祖父”就是外公，妈妈的爸爸。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e005",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“静悄悄”形容？"
+      },
+      "options": [
+        {
+          "text": "非常热闹"
+        },
+        {
+          "text": "非常安静"
+        },
+        {
+          "text": "跑得很快"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“静悄悄”形容非常安静。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e006",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“翠绿”的意思是？"
+      },
+      "options": [
+        {
+          "text": "深深的黑色"
+        },
+        {
+          "text": "淡淡的黄色"
+        },
+        {
+          "text": "像翡翠一样鲜亮的绿色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“翠绿”指鲜亮的绿色。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e007",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "他们决定（  ）渡船过河。"
+      },
+      "options": [
+        {
+          "text": "披"
+        },
+        {
+          "text": "搭"
+        },
+        {
+          "text": "衔"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“搭船”指乘坐船。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e008",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "天冷了，他（  ）着外套出门。"
+      },
+      "options": [
+        {
+          "text": "搭"
+        },
+        {
+          "text": "衔"
+        },
+        {
+          "text": "披"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“披”指把衣服搭在肩上。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e009",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "鸟妈妈（  ）着一条小虫飞回巢里。"
+      },
+      "options": [
+        {
+          "text": "衔"
+        },
+        {
+          "text": "披"
+        },
+        {
+          "text": "搭"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "鸟用嘴叼着东西叫“衔”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e010",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“玩耍”的“耍”读音是？"
+      },
+      "options": [
+        {
+          "text": "shuā"
+        },
+        {
+          "text": "sǎ"
+        },
+        {
+          "text": "shuǎ"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“耍”读 shuǎ。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e011",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“合拢”的“拢”读音是？"
+      },
+      "options": [
+        {
+          "text": "lǒng"
+        },
+        {
+          "text": "lóng"
+        },
+        {
+          "text": "lǒu"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“拢”读 lǒng。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e012",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“钓鱼”的“钓”读音是？"
+      },
+      "options": [
+        {
+          "text": "tiào"
+        },
+        {
+          "text": "diào"
+        },
+        {
+          "text": "dào"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“钓”读 diào。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e013",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“合拢”的反义词是？"
+      },
+      "options": [
+        {
+          "text": "张开"
+        },
+        {
+          "text": "合上"
+        },
+        {
+          "text": "关闭"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“合拢”指合在一起，反义词是“张开”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e014",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“盛开”的意思是？"
+      },
+      "options": [
+        {
+          "text": "花刚刚凋谢"
+        },
+        {
+          "text": "花开得茂盛"
+        },
+        {
+          "text": "花被摘下来"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“盛开”指花开得旺盛。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e015",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“一本正经”形容？"
+      },
+      "options": [
+        {
+          "text": "满脸笑嘻嘻"
+        },
+        {
+          "text": "睡得很香"
+        },
+        {
+          "text": "态度庄重严肃"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“一本正经”形容态度庄重、认真。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e016",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "我们在草地上尽情地（  ）。"
+      },
+      "options": [
+        {
+          "text": "合拢"
+        },
+        {
+          "text": "玩耍"
+        },
+        {
+          "text": "一本正经"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“玩耍”指玩，与“尽情地”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e017",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "老师让我们仔细（  ）小蚂蚁怎么搬家。"
+      },
+      "options": [
+        {
+          "text": "玩耍"
+        },
+        {
+          "text": "合拢"
+        },
+        {
+          "text": "观察"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“观察”指仔细察看。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e018",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "他（  ）地向大家宣布了一个消息。"
+      },
+      "options": [
+        {
+          "text": "一本正经"
+        },
+        {
+          "text": "笑嘻嘻"
+        },
+        {
+          "text": "静悄悄"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“一本正经”形容态度严肃认真，与“宣布”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e019",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l03.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用鼻子闻到花香，用到的是哪种感官？"
+      },
+      "options": [
+        {
+          "text": "听觉"
+        },
+        {
+          "text": "味觉"
+        },
+        {
+          "text": "嗅觉"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "用鼻子闻是嗅觉。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e020",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l03.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "要写清楚一朵花从早到晚的变化，最适合按什么顺序写？"
+      },
+      "options": [
+        {
+          "text": "时间先后"
+        },
+        {
+          "text": "从大到小"
+        },
+        {
+          "text": "从里到外"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "写变化过程，按时间先后顺序最清楚。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e021",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l03.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "留心观察的好处是？"
+      },
+      "options": [
+        {
+          "text": "可以不用动脑"
+        },
+        {
+          "text": "能发现平时容易忽略的细节"
+        },
+        {
+          "text": "可以不看就写"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "留心观察才能发现细节。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e022",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l03.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪句话把观察到的颜色写得更具体？"
+      },
+      "options": [
+        {
+          "text": "花瓣是淡淡的粉色，边缘带一点白。"
+        },
+        {
+          "text": "花很好看。"
+        },
+        {
+          "text": "我很喜欢这朵花。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "具体写出了颜色的样子，另外两句只是笼统的感受。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e023",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l03.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“蚂蚁用触角碰了碰同伴，然后一起搬走了面包屑。”这句话主要写的是？"
+      },
+      "options": [
+        {
+          "text": "想象的故事"
+        },
+        {
+          "text": "观察到的动作"
+        },
+        {
+          "text": "心里的感受"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "句子写了蚂蚁实际的动作。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u05.e024",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "zh.g3a.u05.l03.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪句是观察到的内容，而不是想象？"
+      },
+      "options": [
+        {
+          "text": "小鸟在向朋友问好。"
+        },
+        {
+          "text": "小鸟说它想去远方旅行。"
+        },
+        {
+          "text": "小鸟站在树枝上，头一点一点地叫。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“头一点一点地叫”是看到的；另外两句是想象。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 5 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}

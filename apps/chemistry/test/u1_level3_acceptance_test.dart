@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/content/question.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/scoring/review_schedule.dart';
 import 'package:shared/core/core.dart';
@@ -114,15 +115,21 @@ void main() {
 
   test('验收：复习题取自题库中与 2★ 已答题不同的题', () {
     final fx = loadUnit1Fixture();
-    final pool = [
-      ...fx.of(unit1SetU1aL2),
-      ...fx.of(unit1SetU1bL2),
-    ].where((q) => q.knowledgePointId == _kp).toList();
+    final all = [...fx.of(unit1SetU1aL2), ...fx.of(unit1SetU1bL2)];
+    // 细分编码后（C-IN-316）取题最多的那个知识点来验。
+    final byKp = <String, List<Question>>{};
+    for (final q in all) {
+      byKp.putIfAbsent(q.knowledgePointId, () => []).add(q);
+    }
+    final kp = byKp.entries
+        .reduce((a, b) => a.value.length >= b.value.length ? a : b)
+        .key;
+    final pool = byKp[kp]!;
     expect(pool.length, greaterThan(1));
     final used = pool.first;
     final q = nextReviewQuestion(
       pool: pool,
-      knowledgePointId: _kp,
+      knowledgePointId: kp,
       twoStarQuestionId: used.id,
       twoStarAt: _t0,
       interval: _interval,
@@ -133,7 +140,7 @@ void main() {
     expect(
       nextReviewQuestion(
         pool: pool,
-        knowledgePointId: _kp,
+        knowledgePointId: kp,
         twoStarQuestionId: used.id,
         twoStarAt: _t0,
         interval: _interval,

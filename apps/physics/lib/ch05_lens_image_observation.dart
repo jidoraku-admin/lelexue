@@ -150,10 +150,25 @@ class LensData {
     ].join(text('resultSep'));
   }
 
-  String conclusion(bool predictionCorrect, LensResult r) {
+  /// 按物距所在区间直说成像规律（PH-IN-179）：物距与 F、2F 的关系决定像的性质。
+  String rule(int object) {
+    final key = object > 2 * focal
+        ? 'ruleBeyond2f'
+        : object == 2 * focal
+        ? 'ruleAt2f'
+        : object > focal
+        ? 'ruleBetween'
+        : object == focal
+        ? 'ruleAtF'
+        : 'ruleInsideF';
+    return text(key, {'object': object});
+  }
+
+  String conclusion(bool predictionCorrect, LensResult r, {int? object}) {
     final args = {
       'fact': text('fact', {'result': describe(r)}),
       'extra': r.virtual ? text('virtualExtra') : '',
+      'rule': object == null ? '' : rule(object),
     };
     return text(
       predictionCorrect ? 'conclusionRight' : 'conclusionWrong',

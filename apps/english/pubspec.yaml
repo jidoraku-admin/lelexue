@@ -18,7 +18,6 @@ dependencies:
     path: ../../packages/shared
   record: ^7.2.0
   path_provider: ^2.1.6
-  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:
@@ -35,6 +34,9 @@ flutter:
         - asset: assets/fonts/Roboto-Bold-latin.ttf
           weight: 700
   assets:
+    - assets/editions.json
+    - assets/pep/g3a/
+    - assets/data/exam/
     - assets/data/
     - assets/data/pep/
     - assets/data/pep/question_bank/
@@ -43,6 +45,7 @@ flutter:
     - assets/learn/
     - assets/learn/pep/
     - assets/audio/
+    - assets/audio/slow/
     - assets/audio/audio_index.json
     - assets/art/
     - assets/art/pep/words/
@@ -51,6 +54,7 @@ flutter:
     - assets/art/story/opening/
     - assets/art/story/pep/
     - assets/voice/u1/
+    - assets/voice/story/
     - assets/art/boss/
     # 知识点动画 001～006（EN-T-036～041）素材目录预先登记（S-44-02）：各行只往自己的目录放文件，不再改本文件
     - assets/art/concept/001/

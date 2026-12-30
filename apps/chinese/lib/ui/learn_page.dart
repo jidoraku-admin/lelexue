@@ -15,6 +15,7 @@ import 'package:shared/widgets/widgets.dart'
 
 import '../data/after_class_items.dart';
 import '../data/textbook_point_items.dart' show TextbookPointItem;
+import '../data/char_voice.dart';
 import '../domain/lesson_learn.dart';
 import '../domain/option_shuffle.dart';
 import 'char_card_view.dart';
@@ -320,6 +321,8 @@ class _LearnPageState extends State<LearnPage> {
     if (f == null) return;
     for (final c in chars) {
       if (!mounted) return;
+      final card = widget.lesson.charCards[c];
+      if (card != null) CharVoice.rememberReading(c, card.pinyin);
       f(c);
       await Future<void>.delayed(const Duration(milliseconds: 900));
     }
@@ -442,16 +445,33 @@ class _LearnPageState extends State<LearnPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              '${_i + 1} / $_count',
-              key: const ValueKey('learn-progress'),
-              style: const TextStyle(color: LxColors.textSecondary),
+            Row(
+              children: [
+                Text(
+                  '${_i + 1} / $_count',
+                  key: const ValueKey('learn-progress'),
+                  style: const TextStyle(color: LxColors.textSecondary),
+                ),
+                const Spacer(),
+                // 末屏就是要点，不再显示「跳到要点」。
+                if (!_isSummary)
+                  TextButton(
+                    key: const ValueKey('learn-skip'),
+                    onPressed: () => _go(_count - 1),
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(64, 44),
+                      foregroundColor: LxColors.textSecondary,
+                    ),
+                    child: const Text('跳到要点'),
+                  ),
+              ],
             ),
             const SizedBox(height: 12),
             Expanded(
               // CH-141：内容靠上排，顶部不留大块空白（原 CH-91 垂直居中会把内容推到屏中）。
               child: LayoutBuilder(
-                builder: (context, c) => SingleChildScrollView(
+                builder: (context, c) => _ScrollWithMoreHint(
+                  key: ValueKey('learn-scroll-$_i'),
                   child: ConstrainedBox(
                     constraints: BoxConstraints(minHeight: c.maxHeight),
                     child: Align(
@@ -468,19 +488,13 @@ class _LearnPageState extends State<LearnPage> {
                   child: _LearnNavButton(
                     key: const ValueKey('learn-prev'),
                     label: '上一屏',
+                    secondary: true,
                     onPressed: _i == 0 ? null : () => _go(_i - 1),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 12),
                 Expanded(
-                  child: _LearnNavButton(
-                    key: const ValueKey('learn-skip'),
-                    label: '跳到要点',
-                    onPressed: () => _go(_count - 1),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
+                  flex: 2,
                   child: _isSummary
                       ? _LearnNavButton(
                           key: const ValueKey('learn-finish'),
@@ -502,25 +516,110 @@ class _LearnPageState extends State<LearnPage> {
   }
 }
 
+/// CH-220：内容比屏高时（窄屏、小屏常见），在底栏上方提示「往下滑，还有」，
+/// 滑到底后提示消失，避免最后一个选项、进度条被底栏盖住一半而不知道还能滑。
+class _ScrollWithMoreHint extends StatefulWidget {
+  const _ScrollWithMoreHint({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<_ScrollWithMoreHint> createState() => _ScrollWithMoreHintState();
+}
+
+class _ScrollWithMoreHintState extends State<_ScrollWithMoreHint> {
+  static const _bottomGap = 24.0;
+  final _controller = ScrollController();
+  bool _more = false;
+
+  void _check() {
+    if (!mounted || !_controller.hasClients) return;
+    final p = _controller.position;
+    // 底部留白 24 本身算在可滑距离里，不算「还有内容」，所以门槛是 留白 + 8。
+    final more = p.maxScrollExtent - p.pixels > _bottomGap + 8;
+    if (more != _more) setState(() => _more = more);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) => _check());
+    return Stack(
+      children: [
+        NotificationListener<ScrollNotification>(
+          onNotification: (_) {
+            _check();
+            return false;
+          },
+          child: SingleChildScrollView(
+            controller: _controller,
+            // 底部留白：滑到底时最后一项完整露出，不贴着底栏。
+            padding: const EdgeInsets.only(bottom: _bottomGap),
+            child: widget.child,
+          ),
+        ),
+        if (_more)
+          const Positioned(
+            key: ValueKey('learn-more-hint'),
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: IgnorePointer(
+              child: Center(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Color(0xF2FFFFFF),
+                    borderRadius: BorderRadius.all(Radius.circular(12)),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                    child: Text(
+                      '↓ 往下滑，还有',
+                      style: TextStyle(color: LxColors.textSecondary),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 /// CH-143：底部三按钮窄屏也一行（压小内边距、字过宽时整体缩小）。
 class _LearnNavButton extends StatelessWidget {
   const _LearnNavButton({
     super.key,
     required this.label,
     required this.onPressed,
+    this.secondary = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
 
+  /// 次要样式：白底描边（上一屏）；主按钮只有一个（下一屏/完成）。
+  final bool secondary;
+
   @override
   Widget build(BuildContext context) => FilledButton(
     onPressed: onPressed,
     style: FilledButton.styleFrom(
-      backgroundColor: GameSubmitButton.background,
-      foregroundColor: GameSubmitButton.foreground,
-      disabledBackgroundColor: const Color(0xFFD9DCE5),
-      disabledForegroundColor: LxColors.text,
+      backgroundColor: secondary ? Colors.white : GameSubmitButton.background,
+      foregroundColor: secondary ? LxColors.text : GameSubmitButton.foreground,
+      side: secondary
+          ? const BorderSide(color: Color(0xFFD9DCE5), width: 2)
+          : null,
+      disabledBackgroundColor: secondary
+          ? Colors.white
+          : const Color(0xFFD9DCE5),
+      disabledForegroundColor: LxColors.textSecondary,
       minimumSize: const Size(48, 48),
       padding: const EdgeInsets.symmetric(horizontal: 8),
       textStyle: const TextStyle(
@@ -679,15 +778,42 @@ class PracticeLearnShell extends StatelessWidget {
     return Stack(
       children: [
         PracticeLearnScope(onLearnKind: onLearnKind, child: child),
+        // 放进标题栏右侧 48 px 的空位，宽屏跟着 1040 版心：原来是 96 px 宽的大按钮贴在整个窗口右上角，
+        // 手机上盖住「报告问题」旗标和标题，宽屏上离内容栏很远。
         Positioned(
           top: MediaQuery.of(context).padding.top,
-          right: 4,
+          left: 0,
+          right: 0,
           height: kToolbarHeight,
           child: Center(
-            child: GameSubmitButton(
-              key: const ValueKey('practice-go-learn'),
-              label: '先去学',
-              onPressed: onLearn,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1040),
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: SizedBox(
+                    width: 48,
+                    height: 36,
+                    child: FilledButton(
+                      key: const ValueKey('practice-go-learn'),
+                      onPressed: onLearn,
+                      style: FilledButton.styleFrom(
+                        backgroundColor: GameSubmitButton.background,
+                        foregroundColor: GameSubmitButton.foreground,
+                        minimumSize: const Size(48, 36),
+                        padding: EdgeInsets.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        textStyle: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      child: const Text('先去学'),
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
         ),

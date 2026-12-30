@@ -239,7 +239,10 @@ class _T4CurvePageState extends State<T4CurvePage> {
     _played.add(s.id);
     _results.add(_misses == 0);
     _learned.add(
-      SettlementLearnedItem(title: s.substance.name, explanation: s.explain),
+      SettlementLearnedItem(
+        title: s.title.isEmpty ? s.substance.name : s.title,
+        explanation: s.explain,
+      ),
     );
     _tip = null;
     _reason = msg;
@@ -556,6 +559,28 @@ class T4CurvePainter extends CustomPainter {
       ..strokeWidth = 2;
     canvas.drawRect(Offset.zero & size, frame);
     canvas.clipRect(Offset.zero & size);
+    // 坐标说明：加热前图框是空的，用文字标出纵轴温度、横轴时间（走查：图表空白）。
+    void label(String text, Offset at, {bool center = false}) {
+      final tp = TextPainter(
+        text: TextSpan(
+          text: text,
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            color: ink.withValues(alpha: 0.7),
+            fontSize: 12,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: size.width - 8);
+      tp.paint(canvas, center ? at - Offset(tp.width / 2, tp.height / 2) : at);
+    }
+
+    label('${tempMax.round()} ℃', const Offset(6, 4));
+    label('${tempMin.round()} ℃', Offset(6, size.height - 18));
+    label('时间 →', Offset(size.width - 50, size.height - 18));
+    if (points.length < 2) {
+      label('点一个火力，温度曲线就从这里画出来', size.center(Offset.zero), center: true);
+    }
     final xMax = points.last.t < 30 ? 30.0 : points.last.t + 5;
     Offset at(double t, double temp) => Offset(
       t / xMax * size.width,

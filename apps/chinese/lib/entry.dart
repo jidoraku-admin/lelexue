@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
+import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/game_kit/game_kit.dart';
@@ -53,6 +54,7 @@ import 'domain/mastery_publisher.dart';
 import 'domain/minor_mode.dart';
 import 'domain/radical_pick_adapter.dart';
 import 'domain/review_book.dart';
+import 'data/chinese_editions.dart';
 import 'domain/textbook_toc.dart';
 import 'domain/textbook_point_adapter.dart';
 import 'data/textbook_point_items.dart';
@@ -174,9 +176,100 @@ Widget buildSubjectEntry({
   ChineseProgressSync? progressSync,
   Future<List<ConceptAnimation>> Function()? animationLoader,
   Future<UnitLearn?> Function(int unit)? unitLearnLoader,
+  Future<ChineseEditions> Function()? editionsLoader,
 }) {
-  final ed = edition ?? defaultChineseEdition;
-  final vol = volume ?? defaultChineseVolume;
+  Widget build(String ed, String vol) => _buildChineseEntry(
+    ed: ed,
+    vol: vol,
+    userId: userId,
+    onExit: onExit,
+    tocLoader: tocLoader,
+    loader: loader,
+    onAnswer: onAnswer,
+    storyLoader: storyLoader,
+    wordChainLoader: wordChainLoader,
+    masteryLoader: masteryLoader,
+    storage: storage,
+    masterySender: masterySender,
+    knowledgeMapLoader: knowledgeMapLoader,
+    minorStateTransport: minorStateTransport,
+    clock: clock,
+    sessionToken: sessionToken,
+    renewToken: renewToken,
+    progressSync: progressSync,
+    animationLoader: animationLoader,
+    unitLearnLoader: unitLearnLoader,
+  );
+  // 没指定版本、册：沿用缺省册，不经异步（与单册时代行为一致）。
+  if (edition == null && volume == null) {
+    return build(defaultChineseEdition, defaultChineseVolume);
+  }
+  // hub 选了册：按 editions.json 校验，未发布或未知回落默认册。
+  return _ResolvedVolume(
+    edition: edition,
+    volume: volume,
+    editionsLoader: editionsLoader ?? ChineseEditions.load,
+    builder: build,
+  );
+}
+
+/// 把 hub 传来的版本、册按 editions.json 解析后再建入口。
+class _ResolvedVolume extends StatefulWidget {
+  const _ResolvedVolume({
+    required this.edition,
+    required this.volume,
+    required this.editionsLoader,
+    required this.builder,
+  });
+  final String? edition;
+  final String? volume;
+  final Future<ChineseEditions> Function() editionsLoader;
+  final Widget Function(String edition, String volume) builder;
+
+  @override
+  State<_ResolvedVolume> createState() => _ResolvedVolumeState();
+}
+
+class _ResolvedVolumeState extends State<_ResolvedVolume> {
+  late final Future<ChineseEditions> _editions = widget.editionsLoader();
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<ChineseEditions>(
+    future: _editions,
+    builder: (context, snap) {
+      final eds = snap.data;
+      if (eds == null) return const Center(child: CircularProgressIndicator());
+      final (ed, vol) = eds.resolve(widget.edition, widget.volume);
+      return KeyedSubtree(
+        key: ValueKey('chinese-volume-$ed-$vol'),
+        child: widget.builder(ed, vol),
+      );
+    },
+  );
+}
+
+Widget _buildChineseEntry({
+  required String ed,
+  required String vol,
+  required UserId userId,
+  required VoidCallback onExit,
+  Future<TextbookToc> Function()? tocLoader,
+  Future<ChineseUnitData> Function()? loader,
+  AnswerReporter? onAnswer,
+  Future<StoryChapter> Function(int chapter)? storyLoader,
+  Future<List<WordChainRound>> Function()? wordChainLoader,
+  Future<ChineseMastery> Function()? masteryLoader,
+  ProgressStorage? storage,
+  ChineseMasterySender? masterySender,
+  Future<ChineseKnowledgeMap> Function()? knowledgeMapLoader,
+  MinorStateTransport? minorStateTransport,
+  DateTime Function()? clock,
+  String? Function()? sessionToken,
+  Future<String?> Function(String? failed)? renewToken,
+  ChineseProgressSync? progressSync,
+  Future<List<ConceptAnimation>> Function()? animationLoader,
+  Future<UnitLearn?> Function(int unit)? unitLearnLoader,
+}) {
   return ChineseEntry(
     unitLearnLoader: unitLearnLoader,
     animationLoader: animationLoader,
@@ -184,8 +277,7 @@ Widget buildSubjectEntry({
     volume: vol,
     userId: userId,
     onExit: onExit,
-    tocLoader:
-        tocLoader ?? () => loadTextbookToc(edition: edition, volume: volume),
+    tocLoader: tocLoader ?? () => loadTextbookToc(edition: ed, volume: vol),
     loader: loader,
     unitLoader: (unit) => loadUnitData(unit, null, ed, vol),
     unitWordChainLoader: (unit) => loadWordChainRounds(unit, null, ed, vol),
@@ -196,10 +288,8 @@ Widget buildSubjectEntry({
     // CH-60-e：默认取 hub 注入的持久化存储（S-47-a），重启不清空；未注入时回退进程内存储。
     storage: storage ?? ProgressStorageHolder.current,
     masterySender:
-        masterySender ?? createMasterySender(
-          sessionToken: sessionToken,
-          renewToken: renewToken,
-        ),
+        masterySender ??
+        createMasterySender(sessionToken: sessionToken, renewToken: renewToken),
     knowledgeMapLoader:
         knowledgeMapLoader ??
         () => loadChineseKnowledgeMap(edition: ed, volume: vol),
@@ -357,6 +447,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
 
   /// 各单元已通关的步骤。
   final Map<int, Set<String>> _done = {};
+
+  /// 登录后的取回完成前不上传：上传是整份替换，本机少于服务端时会盖掉另一台设备学完的步骤。
+  bool _pullDone = false;
   ChineseGrowth _growth = ChineseGrowth();
   ChineseProgressRepository? _progressRepo;
   ChineseGrowthRepository? _growthRepo;
@@ -457,21 +550,20 @@ class _ChineseEntryState extends State<ChineseEntry> {
     return [
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: Row(
-          children: [
-            Expanded(
-              child: _stepRow(
-                key: const ValueKey('step-learn'),
-                iconKey: ValueKey('step-learn-${learned ? 'done' : 'todo'}'),
-                done: learned,
-                label: learned ? '学（已学，可重看）' : '第一步 学：先看一看这课',
-                onPressed: () => _openLearn(lesson, l),
-              ),
-            ),
-            LxButton.secondary(
+        // 手机宽 360 时「第一步 学…」被知识卡册按钮挤成「第一步 …」：窄屏上下排，宽屏并排。
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final stepRow = _stepRow(
+              key: const ValueKey('step-learn'),
+              iconKey: ValueKey('step-learn-${learned ? 'done' : 'todo'}'),
+              done: learned,
+              label: learned ? '学（已学，可重看）' : '第一步 学：先看一看这课',
+              onPressed: () => _openLearn(lesson, l),
+            );
+            final cardBook = LxButton.secondary(
               key: const ValueKey('card-book'),
               label: '知识卡册',
-              expand: false,
+              expand: c.maxWidth < 480,
               onPressed: () => _push(
                 KnowledgeCardBookPage(
                   lessons: u.lessons,
@@ -479,8 +571,20 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   cardFor: _afterClassFor,
                 ),
               ),
-            ),
-          ],
+            );
+            if (c.maxWidth < 480) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [stepRow, const SizedBox(height: 8), cardBook],
+              );
+            }
+            return Row(
+              children: [
+                Expanded(child: stepRow),
+                cardBook,
+              ],
+            );
+          },
         ),
       ),
     ];
@@ -540,15 +644,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ).then((g) {
       if (mounted) setState(() => _spotPassages = g);
     }, onError: (_) {});
-    loadGardenItems(
-      rootBundle,
-      edition: widget.edition,
-      volume: widget.volume,
-    ).then((g) {
-      if (mounted && g.isNotEmpty) {
-        setState(() => _pointGroups = [..._pointGroups, ...g]);
-      }
-    }, onError: (_) {});
     loadAfterClassItems(
       rootBundle,
       edition: widget.edition,
@@ -576,6 +671,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
       _unit = toc.firstUnit;
       _data = _loadUnit(_unit);
     });
+    // 园地类题组按目录的单元数读取（不再固定 1–8）。
+    loadGardenItems(
+      rootBundle,
+      edition: widget.edition,
+      volume: widget.volume,
+      units: toc.unitNumbers,
+    ).then((g) {
+      if (mounted && g.isNotEmpty) {
+        setState(() => _pointGroups = [..._pointGroups, ...g]);
+      }
+    }, onError: (_) {});
     // 失败由 FutureBuilder 显示；先挂空处理，避免首帧前出现未处理异常。
     _data!.then((_) {}, onError: (_) {});
     _loadRounds(_unit);
@@ -604,9 +710,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
         done[u] = (await pr.load(u)).completedSteps;
       }
       final g = await gr.load();
-      for (final e in done.entries) {
-        if (e.value.isNotEmpty) widget.progressSync?.sync(e.key, e.value);
-      }
       if (!mounted) return;
       setState(() {
         for (final e in done.entries) {
@@ -614,27 +717,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
         }
         if (_growth.totalXp == 0 && _growth.states.isEmpty) _growth = g;
       });
-      // CH-67：从服务端取回进度，与本地取并集后写回并刷新单元地图；失败不影响进入。
-      final sync = widget.progressSync;
-      if (sync == null) return;
-      Map<int, Set<String>> remote;
-      try {
-        remote = await sync.pull(toc.unitNumbers);
-      } catch (_) {
-        return;
-      }
-      for (final e in remote.entries) {
-        final known = _done[e.key] ?? const <String>{};
-        for (final step in e.value.difference(known)) {
-          await pr.completeStep(e.key, step);
-        }
-      }
-      if (!mounted) return;
-      setState(() {
-        for (final e in remote.entries) {
-          (_done[e.key] ??= {}).addAll(e.value);
-        }
-      });
+      await _pullMerge();
     }();
   }
 
@@ -696,6 +779,54 @@ class _ChineseEntryState extends State<ChineseEntry> {
     if ((u.xpGained > 0 || batch != null) && mounted) setState(() {});
   };
 
+  /// CH-209：听写每个字写完（第一次就写对 = 对，选过「再看看」= 错）按「单元·dictation」计入成长；
+  /// 听写是单元级玩法，不点亮某一课的练灯，也不写课步骤。
+  void Function(String char, bool correct) _dictationReporter(int unit) {
+    final r = _reporter(unit, 'dictation');
+    return (ch, ok) =>
+        r(GameAnswer(itemId: 'dictation-$ch', correct: ok, durationMs: 0));
+  }
+
+  Future<bool>? _pulling;
+
+  /// CH-67：从服务端取回进度，与本地取并集后写回并刷新单元地图；成功后才上传（整份替换）。
+  /// 失败（断网、401…）返回 false 且不上传；之后完成一步时会再试，网络恢复后本次进度即补传。
+  Future<bool> _pullMerge() =>
+      _pulling ??= _doPullMerge().whenComplete(() => _pulling = null);
+
+  Future<bool> _doPullMerge() async {
+    final pr = _progressRepo;
+    final toc = _toc;
+    final sync = widget.progressSync;
+    if (sync == null || pr == null || toc == null) return false;
+    Map<int, Set<String>>? remote;
+    try {
+      remote = await sync.pull(toc.unitNumbers);
+    } catch (_) {
+      return false;
+    }
+    final got = remote;
+    if (got == null) return false; // 取回失败：不上传
+    for (final e in got.entries) {
+      final known = _done[e.key] ?? const <String>{};
+      for (final step in e.value.difference(known)) {
+        await pr.completeStep(e.key, step);
+      }
+    }
+    if (!mounted) return true;
+    setState(() {
+      for (final e in got.entries) {
+        (_done[e.key] ??= {}).addAll(e.value);
+      }
+    });
+    // 取回合并之后才上传（整份替换）。
+    _pullDone = true;
+    for (final e in _done.entries) {
+      if (e.value.isNotEmpty) sync.sync(e.key, e.value);
+    }
+    return true;
+  }
+
   /// 完成一步：按课的步骤写 `lesson<N>.<step>`；单元阅读（[lesson] 为空）写原步骤名。
   void _complete(int unit, String step, {int? lesson, List<String>? kps}) {
     final key = lesson == null ? step : lessonStepKey(lesson, step);
@@ -703,7 +834,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
     if (!steps.add(key)) return;
     if (kps != null) _grantFirstStar(kps);
     _progressRepo?.completeStep(unit, key);
-    widget.progressSync?.sync(unit, steps);
+    if (_pullDone) {
+      widget.progressSync?.sync(unit, steps);
+    } else if (widget.progressSync != null) {
+      _pullMerge(); // 启动取回没成功：重试，成功后连同本次进度一起上传
+    }
     if (!mounted) return;
     setState(() {});
     if (_unitComplete(unit) && unit < _toc!.units.last.no) {
@@ -826,55 +961,76 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ];
   }
 
+  /// 本课剧情读完后接的词卡拖拼用的词。
+  List<WordTileItem> _storyTiles(ChineseUnitData data, int lesson) =>
+      wordTileFromUnitRecords(data.forLesson(lesson).sentenceFills)
+          .take(6)
+          .toList();
+
+  /// 打开剧情章节；读到最后一句即算「闯」通关（点亮本课的闯灯）。
+  void _openStory(int chapter, int lesson, List<WordTileItem> tiles) {
+    final unit = _unit;
+    _push(
+      FutureBuilder<StoryChapter>(
+        future: widget.storyLoader(chapter),
+        builder: (context, snap) {
+          final c = snap.data;
+          if (c != null) {
+            return StoryPage(
+              chapter: c,
+              title: _toc!.storyLabel(chapter),
+              edition: widget.edition,
+              volume: widget.volume,
+              onFinished: () =>
+                  _complete(unit, chineseDareStep, lesson: lesson),
+              // 读完故事接一局词卡拖拼：用本课的词把句子补完整。
+              then: tiles.length < 2
+                  ? null
+                  : () => WordTilePage(
+                      title: '故事里的词 · 词卡拖拼',
+                      items: tiles,
+                      onAnswer: _reporter(unit, 'sentence'),
+                    ),
+            );
+          }
+          return LessonScaffold(
+            subject: 'chinese',
+            title: _toc!.storyLabel(chapter),
+            onClose: () => Navigator.of(context).maybePop(),
+            body: snap.hasError
+                ? const LxEmptyState(
+                    message: '剧情加载失败，请稍后再试',
+                    illustration: Mascot(MascotPose.think),
+                  )
+                : const Center(
+                    child: LxSkeleton(
+                      height: 120,
+                      width: 240,
+                      delay: Duration.zero,
+                    ),
+                  ),
+          );
+        },
+      ),
+    );
+  }
+
   Widget _storyButton(
     BuildContext context,
-    int chapter, {
+    int chapter,
+    int lesson, {
     List<WordTileItem> tiles = const [],
   }) {
+    final cleared = lessonStepDone(
+      _done[_unit] ?? const <String>{},
+      lesson,
+      chineseDareStep,
+    );
     return _entryCard(
       key: ValueKey('story-ch$chapter'),
       title: _toc!.storyLabel(chapter),
-      onTap: () => _push(
-        FutureBuilder<StoryChapter>(
-          future: widget.storyLoader(chapter),
-          builder: (context, snap) {
-            final c = snap.data;
-            if (c != null) {
-              return StoryPage(
-                chapter: c,
-                title: _toc!.storyLabel(chapter),
-                edition: widget.edition,
-                volume: widget.volume,
-                // 读完故事接一局词卡拖拼：用本课的词把句子补完整。
-                then: tiles.length < 2
-                    ? null
-                    : () => WordTilePage(
-                        title: '故事里的词 · 词卡拖拼',
-                        items: tiles,
-                        onAnswer: _reporter(_unit, 'sentence'),
-                      ),
-              );
-            }
-            return LessonScaffold(
-              subject: 'chinese',
-              title: _toc!.storyLabel(chapter),
-              onClose: () => Navigator.of(context).maybePop(),
-              body: snap.hasError
-                  ? const LxEmptyState(
-                      message: '剧情加载失败，请稍后再试',
-                      illustration: Mascot(MascotPose.think),
-                    )
-                  : const Center(
-                      child: LxSkeleton(
-                        height: 120,
-                        width: 240,
-                        delay: Duration.zero,
-                      ),
-                    ),
-            );
-          },
-        ),
-      ),
+      subtitle: cleared ? '闯：已通关' : '闯：读完这一章，点亮「闯」灯',
+      onTap: () => _openStory(chapter, lesson, tiles),
     );
   }
 
@@ -1067,11 +1223,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
   }
 
   /// 课卡（视觉 v2 §5.3 第 4 条）：共通 UnitTile，右侧状态标签，学、练、闯三盏灯，星级。
-  /// 课的三盏灯状态（学、练、闯）。CH-136 ⑧：汉字工坊入口关闭时没有「闯」可玩。
-  ({bool learned, bool practiced, bool challenged}) _lessonLamps(
-    ChineseUnitData data,
-    int lesson,
-  ) {
+  /// 课的三盏灯状态（学、练、闯）。「闯」＝本课挂的剧情读完；没挂剧情的课没有「闯」（hasChallenge=false）。
+  ({bool learned, bool practiced, bool challenged, bool hasChallenge})
+  _lessonLamps(ChineseUnitData data, int lesson) {
     final done = _done[_unit] ?? const <String>{};
     return (
       learned: lessonLearned(done, lesson),
@@ -1082,20 +1236,21 @@ class _ChineseEntryState extends State<ChineseEntry> {
             (s) => _lessonStepStars(data, lesson, s) >= 1,
           ) ||
           lessonPracticeDone(done, lesson),
+      hasChallenge: _storiesOfLesson(_unit, lesson).isNotEmpty,
       challenged:
-          _workshopEntryEnabled &&
-          lessonStepDone(done, lesson, chineseWorkshopStep),
+          _storiesOfLesson(_unit, lesson).isNotEmpty &&
+          lessonStepDone(done, lesson, chineseDareStep),
     );
   }
 
-  /// CH-163：课学完＝学、练、闯都过（闯关入口关闭时，学且练过即算）。
+  /// CH-163：课学完＝学且练过。「闯」只点灯，不计入课与单元完成（已完成的课不会因新增的闯而退回）。
   bool _lessonFinished(ChineseUnitData data, int lesson) {
     final k = _lessonLamps(data, lesson);
     return lessonFinished(
       learned: k.learned,
       practiced: k.practiced,
       challenged: k.challenged,
-      workshopEnabled: _workshopEntryEnabled,
+      workshopEnabled: false,
     );
   }
 
@@ -1134,6 +1289,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
             learned: learned,
             practiced: practiced,
             challenged: challenged,
+            hasChallenge: lamps.hasChallenge,
             onTap: (lamp) => _onLampTap(lamp, l.no, learned, practiced),
           ),
         ),
@@ -1163,10 +1319,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
           setState(() => _lesson = lesson);
         }
       default:
-        if (!practiced && !widget.unlockAll) {
-          _lampHint('先练再闯');
-        } else {
+        // 闯＝本课剧情：直接打开第一章，读完点亮；没有剧情的课没有这盏灯。
+        final stories = _storiesOfLesson(_unit, lesson);
+        if (stories.isEmpty) {
           setState(() => _lesson = lesson);
+        } else {
+          final unit = _unit;
+          _data?.then((d) {
+            if (mounted && _unit == unit) {
+              _openStory(stories.first, lesson, _storyTiles(d, lesson));
+            }
+          });
         }
     }
   }
@@ -1255,6 +1418,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   if (l.charCards[c] != null) l.charCards[c]!,
               ],
               onSpeakChar: CharVoice.ready ? _charVoice.play : null,
+              onCharResult: _dictationReporter(_unit),
               onExit: () => Navigator.of(context).maybePop(),
             ),
           ),
@@ -1286,6 +1450,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
               cards: cards,
               rng: Random(),
               onSpeakChar: CharVoice.ready ? _charVoice.play : null,
+              onCharResult: _dictationReporter(_unit),
               onExit: () => Navigator.of(context).maybePop(),
             ),
           ),
@@ -1310,7 +1475,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
             onPressed: () => _push(
               SpotPage(
                 passages: spot,
-                onAnswer: widget.onAnswer,
+                onAnswer: _reporter(_unit, 'spot'),
                 onExit: () => Navigator.of(context).maybePop(),
               ),
             ),
@@ -1319,14 +1484,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
       // 字词连线（趣味 3 分、不合格）由课内「配对消除 · 字词」取代，同一批本单元字词数据。
       for (final g in pinyinGroups(_pointGroups, unit: _unit))
         if (!isWordLinkGroup(g) &&
-            buildTextbookPointMatchConfig(g, widget.onAnswer) != null)
+            buildTextbookPointMatchConfig(g, _reporter(_unit, 'link')) != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: LxButton.secondary(
               key: ValueKey('lesson-point-match-${g.id}'),
               label: pointMatchLabel(g),
               onPressed: () {
-                final cfg = buildTextbookPointMatchConfig(g, widget.onAnswer);
+                final cfg = buildTextbookPointMatchConfig(
+                  g,
+                  _reporter(_unit, 'link'),
+                );
                 if (cfg == null) return;
                 // 字音连线趣味 3 分、不合格：同一批字音数据改用已合格的配对消除。
                 _push(
@@ -1385,7 +1553,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
             onPressed: () => _push(
               SpotPage(
                 passages: spot,
-                onAnswer: widget.onAnswer,
+                onAnswer: _reporter(_unit, 'spot'),
                 onExit: () => Navigator.of(context).maybePop(),
               ),
             ),
@@ -1395,16 +1563,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
         if (buildTextbookPointFillConfig(g, widget.onAnswer) != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: LxButton.secondary(
+            child: _pointPracticeTile(
+              g.point,
               key: ValueKey('point-${g.id}'),
-              label: '教材点专练：${g.point}',
               onPressed: () {
                 final cfg = buildTextbookPointFillConfig(g, widget.onAnswer);
                 if (cfg == null) return;
                 _push(
                   SentenceFillPage(
-                    title: '教材点专练 · ${g.point}',
-                    hint: '读一读题目，选出正确的答案',
+                    // 手机上标题放不下「教材点专练 · …」会被截成省略号：标题只放点名，全名写进提示行。
+                    title: g.point,
+                    hint: '教材点专练：${g.point}。读一读题目，选出正确的答案',
                     config: cfg,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
@@ -1416,16 +1585,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
         if (buildTextbookPointChoiceConfig(g, widget.onAnswer) != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: LxButton.secondary(
+            child: _pointPracticeTile(
+              g.point,
               key: ValueKey('point-${g.id}'),
-              label: '教材点专练：${g.point}',
               onPressed: () {
                 final cfg = buildTextbookPointChoiceConfig(g, widget.onAnswer);
                 if (cfg == null) return;
                 _push(
                   SentenceFillPage(
-                    title: '教材点专练 · ${g.point}',
-                    hint: '读一读题目，选出正确的答案',
+                    // 手机上标题放不下「教材点专练 · …」会被截成省略号：标题只放点名，全名写进提示行。
+                    title: g.point,
+                    hint: '教材点专练：${g.point}。读一读题目，选出正确的答案',
                     config: cfg,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
@@ -1434,14 +1604,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
             ),
           ),
         if (!isWordLinkGroup(g) &&
-            buildTextbookPointMatchConfig(g, widget.onAnswer) != null)
+            buildTextbookPointMatchConfig(g, _reporter(_unit, 'link')) != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: LxButton.secondary(
               key: ValueKey('point-match-${g.id}'),
               label: pointMatchLabel(g),
               onPressed: () {
-                final cfg = buildTextbookPointMatchConfig(g, widget.onAnswer);
+                final cfg = buildTextbookPointMatchConfig(
+                  g,
+                  _reporter(_unit, 'link'),
+                );
                 if (cfg == null) return;
                 // 字音连线趣味 3 分、不合格：同一批字音数据改用已合格的配对消除。
                 _push(
@@ -1900,8 +2073,28 @@ class _ChineseEntryState extends State<ChineseEntry> {
     );
   }
 
+  /// 当前学习位置跟着本页的单元、课走（反馈入口据此补单元、课）。
+  /// 练习、学习、阅读等页都是从这里压栈，进入前最近一次构建已写好位置。
+  void _syncLocation() {
+    if (_toc == null) return;
+    final unit = '$_unit';
+    final lesson = _lesson;
+    if (lesson == null) {
+      if (LearningLocation.subject != 'chinese' ||
+          LearningLocation.unit != unit ||
+          LearningLocation.lesson != null) {
+        LearningLocation.enterUnit('chinese', unit);
+      }
+    } else if (LearningLocation.subject != 'chinese' ||
+        LearningLocation.unit != unit ||
+        LearningLocation.lesson != '$lesson') {
+      LearningLocation.enterLesson('chinese', unit, '$lesson');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    _syncLocation();
     final unit = _unit;
     if (_toc == null) {
       return LessonScaffold(
@@ -2073,9 +2266,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
                           _storyButton(
                             context,
                             c,
-                            tiles: wordTileFromUnitRecords(
-                              data.forLesson(_lesson!).sentenceFills,
-                            ).take(6).toList(),
+                            _lesson!,
+                            tiles: _storyTiles(data, _lesson!),
                           ),
                         ..._learnEntries(_lesson!),
                         ..._lessonSteps(data, _lesson!),
@@ -2105,4 +2297,27 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
     );
   }
+}
+
+/// 教材点专练入口：点名可能很长（如「园地一·成语特点」），按钮一行放不下会被截成省略号、分不清哪一项。
+/// 点名放在按钮上方并允许换行，按钮只写「教材点专练」。
+Widget _pointPracticeTile(
+  String point, {
+  required Key key,
+  required VoidCallback onPressed,
+}) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 6),
+        child: Text(
+          point,
+          softWrap: true,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        ),
+      ),
+      LxButton.secondary(key: key, label: '教材点专练', onPressed: onPressed),
+    ],
+  );
 }

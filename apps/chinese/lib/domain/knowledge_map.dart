@@ -31,6 +31,9 @@ class ChineseKnowledgeMap {
     'falling',
     'transfer',
     'reading',
+    'spot',
+    'dictation',
+    'link',
   ];
 
   String _fallback(int unit, String step) {

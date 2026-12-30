@@ -344,6 +344,23 @@ void main() {
       expect(find.text('说乙'), findsOneWidget);
     });
 
+    testWidgets('分步模板按钮文字可改（嵌在带上一屏/下一屏的页里避免叠在一起点错）', (t) async {
+      await t.pumpWidget(_wrap(const ExplainDemoView(
+          stepPrevLabel: '上一小步',
+          stepNextLabel: '下一小步',
+          spec: ExplainDemoSpec(template: ExplainTemplates.stepThrough, data: {
+            'steps': [
+              {'title': '一', 'text': 'a'},
+              {'title': '二', 'text': 'b'},
+            ]
+          }))));
+      expect(find.text('上一步'), findsNothing);
+      expect(find.text('下一步'), findsNothing);
+      await t.tap(find.text('下一小步'));
+      await t.pump();
+      expect(find.text('二'), findsOneWidget);
+    });
+
     group('tap_choices（S-76-n）', () {
       const spec = ExplainDemoSpec(template: ExplainTemplates.tapChoices, data: {
         'prompt': '植物需要什么？',

@@ -51,8 +51,8 @@ void main() {
       left.dy + t.getSize(box).height / 2,
     );
     final dx = (toX - fromX) / 120 * w;
-    // 触摸滑动阈值（18 px）会被吃掉，补上才能精确到位。
-    await t.dragFrom(start, Offset(dx + (dx.isNegative ? -18 : 18), 0));
+    // 起点取按下的位置（dragStartBehavior.down），越过阈值前的位移也计入，不用再补。
+    await t.dragFrom(start, Offset(dx, 0));
     await t.pump();
   }
 

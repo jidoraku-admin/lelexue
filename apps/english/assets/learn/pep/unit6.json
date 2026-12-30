@@ -48,6 +48,7 @@
             "year"
           ]
         },
+        {"type": "pattern", "text": "课本开头的几个小活动：开篇页看图想一想，跟着 chant 和数字歌说一说。是热身，不考，会跟着说就行。"},
         {
           "type": "check",
           "text": "小检查：选一选。",
@@ -111,6 +112,32 @@
           ]
         },
         {
+          "type": "pattern",
+          "text": "读一读（Start to read）：It's seven o'clock. 现在七点钟。朋友过生日，说 Happy birthday! 生日快乐！Cut the cake. 切蛋糕，eat 是吃蛋糕。时间不早了，说 Hurry! 快点！",
+          "words": [
+            "cake",
+            "cut",
+            "eat"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "Listen and chant：数身体部位。legs 是腿，wings 是翅膀，toes 是脚趾，eyes 是眼睛；bee 是蜜蜂，有六条腿；head 是头，spider 是蜘蛛，child 是孩子。问 How many eyes do you have? 答 Two."
+        },
+        {
+          "type": "pattern",
+          "text": "odd 和 even：odd 是单数，even 是双数。two、four、six、eight、ten 是双数；one、three、five、seven、nine 是单数。",
+          "words": [
+            "two",
+            "six"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "想说“我们去商店吧”，用 Let's go to the shop.（go to 是去，shop 是商店。）到了商店，可以问 How many apples? 数一数。"
+        },
+        {"type": "pattern", "text": "这一课的小活动：数一数、说一说；再读一读，圈出数字并分组说数。用到的数字都学过，边玩边说，不考。"},
+        {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
@@ -127,9 +154,10 @@
       ],
       "keyPoints": [
         "six 到 ten 是六到十。",
-        "问数量：How many apples?",
-        "回答数量：Two. Three.",
-        "付钱：Here you are."
+        "问数量：How many apples? 答：Two.",
+        "付钱：Here you are.",
+        "读一读：o'clock、Happy birthday",
+        "legs、wings、toes；odd 单 even 双"
       ]
     },
     {

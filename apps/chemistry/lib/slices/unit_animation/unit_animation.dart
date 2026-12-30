@@ -145,8 +145,13 @@ class UnitAnimation extends StatefulWidget {
     required this.spec,
     this.onFinished,
     this.service,
+    this.embedded = false,
   });
   final UnitAnimationSpec spec;
+
+  /// 嵌在「学」的一屏里时为真：自带按钮改叫「上一幕/下一幕/重播」，不再出现「完成」，
+  /// 避免和外层「上一屏/下一屏」叠在一起点错（窄屏实测）。
+  final bool embedded;
   final AnimationService? service;
   final VoidCallback? onFinished;
 
@@ -257,21 +262,21 @@ class _UnitAnimationState extends State<UnitAnimation> {
                 key: const Key('unit-anim-prev'),
                 expand: false,
                 onPressed: _index > 0 ? () => _goto(_index - 1) : null,
-                label: '上一步',
+                label: widget.embedded ? '上一幕' : '上一步',
               ),
               LxButton.secondary(
                 key: const Key('unit-anim-replay'),
                 expand: false,
                 onPressed: () => _goto(0),
-                label: '重看',
+                label: widget.embedded ? '重播' : '重看',
               ),
               LxButton.secondary(
                 key: const Key('unit-anim-next'),
                 expand: false,
                 onPressed: last ? null : () => _goto(_index + 1),
-                label: '下一步',
+                label: widget.embedded ? '下一幕' : '下一步',
               ),
-              if (last)
+              if (last && !widget.embedded)
                 LxButton.primary(
                   key: const Key('unit-anim-done'),
                   expand: false,

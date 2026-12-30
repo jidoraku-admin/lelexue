@@ -65,8 +65,13 @@ class LearnPage extends StatefulWidget {
 class _LearnPageState extends State<LearnPage> {
   late int _index;
   int? _picked;
+
+  /// 第一次就答对的小检查数。
   int _checksRight = 0;
   final Set<int> _checked = {};
+
+  /// 最终答对的小检查（含回看后答对的）。
+  final Set<int> _solved = {};
   VideoPlayerStoryFilmBackend? _video;
   late final LearnSpeaker _speaker = widget.speaker ?? createDeviceSpeaker();
 
@@ -144,7 +149,13 @@ class _LearnPageState extends State<LearnPage> {
               ),
             ),
             if (_video != null) _video!.buildView(),
-            ExplainPlayer(lesson: lesson, backendFactory: _makeBackend),
+            ExplainPlayer(
+              lesson: lesson,
+              backendFactory: _makeBackend,
+              // 与底部固定的「上一屏/下一屏」区分（窄屏实测两排按钮叠在一起易点错）。
+              stepPrevLabel: '上一小步',
+              stepNextLabel: '下一小步',
+            ),
             ..._lessonDemoLink(),
           ],
         ),
@@ -232,19 +243,28 @@ class _LearnPageState extends State<LearnPage> {
     );
   }
 
+  // 实验演示框的高度：手机窄屏上按钮会折成多行，多留高度，避免内容溢出被切。
+  double _labHeight(BuildContext context) =>
+      MediaQuery.sizeOf(context).width < 420 ? 560 : 450;
+
   List<Widget> _body() {
     final s = _screen;
     final spec = chemistryCatalog.animationByKey(s.animKey);
     return [
       if (spec != null && s.type == LearnScreenType.phenomenon)
-        SizedBox(
-          height: 320,
-          child: UnitAnimation(key: ValueKey('anim-$_index'), spec: spec),
+        // 动画框按内容自然高度，不再写死高度：字幕、安全提示一长就会溢出（两种屏幕实测）。
+        UnitAnimation(
+          key: ValueKey('anim-$_index'),
+          spec: spec,
+          embedded: true,
         ),
       if (s.type == LearnScreenType.labdemo && s.labId == 'u1_safety')
         SizedBox(
-          height: 320,
-          child: HeatTubeAnimation(key: ValueKey('lab-$_index')),
+          height: _labHeight(context),
+          child: HeatTubeAnimation(
+            key: ValueKey('lab-$_index'),
+            embedded: true,
+          ),
         ),
       // 没有动画的讲解屏补一张本课配图，下半屏不留空白（缺图回退学科主插画）。
       if (learnVisualOf(s) == LearnVisual.illustration &&
@@ -314,7 +334,9 @@ class _LearnPageState extends State<LearnPage> {
           ),
         if (_checked.isNotEmpty)
           Text(
-            '本次学会了：小检查答对 $_checksRight / ${_checked.length}',
+            // 答错后回看再答对的也算答对，只在末尾注明，避免「答对 0/1」与「已通过」互相矛盾。
+            '本次学会了：小检查答对 ${_solved.length} / ${_checked.length}'
+            '${_solved.length > _checksRight ? '（其中 ${_solved.length - _checksRight} 题是回看后答对）' : ''}',
             key: const Key('learn-summary'),
             style: const TextStyle(color: LxColors.text),
           ),
@@ -344,13 +366,12 @@ class _LearnPageState extends State<LearnPage> {
             key: Key('learn-option-$i'),
             subject: 'chemistry',
             label: c.options[i],
-            state: _picked == null
+            // 只标出所选的这一项：选对变绿，选错只描边，不直接亮出正确项，回看后再选。
+            state: _picked != i
                 ? ChoiceState.normal
                 : i == c.answer
                 ? ChoiceState.correct
-                : _picked == i
-                ? ChoiceState.selected
-                : ChoiceState.normal,
+                : ChoiceState.selected,
             onTap: _picked == i ? null : () => _pick(c, i),
           ),
         ),
@@ -383,8 +404,11 @@ class _LearnPageState extends State<LearnPage> {
   void _pick(LearnCheck c, int i) {
     setState(() {
       _picked = i;
-      if (i == c.answer && _checked.add(_index)) _checksRight++;
-      if (i != c.answer) _checked.add(_index);
+      final first = _checked.add(_index);
+      if (i == c.answer) {
+        _solved.add(_index);
+        if (first) _checksRight++;
+      }
     });
   }
 

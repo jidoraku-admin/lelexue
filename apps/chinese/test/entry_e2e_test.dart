@@ -49,6 +49,11 @@ void main() {
 
     await tester.tap(find.text('语文'));
     await tester.pumpAndSettle();
+    // 真实资源读取不走假时钟：给它一点真实时间，再继续排帧（题库加了知识点字段后文件更大，时序更紧）。
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 800)),
+    );
+    await tester.pumpAndSettle();
     expect(find.textContaining('乐乐学·语文'), findsOneWidget);
     expect(tester.widget<ChineseEntry>(find.byType(ChineseEntry)).userId, uid);
     expect(

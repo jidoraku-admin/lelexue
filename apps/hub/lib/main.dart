@@ -1,4 +1,7 @@
+import 'package:lelexue_physics/core/physics_assets.dart'
+    show PhysicsAssetBundle;
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/audio/audio_failure.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/feedback/feedback.dart';
 import 'package:shared/identity/local_data_eraser.dart';
@@ -11,9 +14,13 @@ import 'package:shared/widgets/mascot.dart';
 import 'package:shared/daily_task/daily_task.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/growth/growth_summary.dart';
+import 'package:shared/growth/learned_overview.dart';
 
 import 'auth.dart';
 import 'feedback_audio.dart';
+import 'feedback_admin_page.dart' show FeedbackAdminEntryPage;
+import 'feedback_wiring.dart';
+import 'growth_learned.dart';
 import 'daily_task_card.dart';
 import 'edition_nav.dart';
 import 'edition_pages.dart';
@@ -31,6 +38,8 @@ const _identityBaseUrl =
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // hub 里物理资源只在包路径下：直接包路径优先，不再先探测一次不存在的 assets/editions.json（404）。
+  PhysicsAssetBundle.preferPackaged();
   // S-47-a：注入持久化进度存储，学科入口经 ProgressStorageHolder.current 读取，重启不清空。
   await installPersistentProgressStorage();
   // S-61-a：读五科名称表、已上线总数，并组成待复习数来源；某科读不到只让该科缺席。
@@ -48,6 +57,8 @@ Future<void> main() async {
   );
   // 决定 0084：刷新或重开后用已保存令牌恢复登录。
   await auth.restore();
+  // 五科的「报告问题」「评价」此前用的是假客户端（显示已收到但没发出）：换成真实的身份服务客户端。
+  installFeedbackClients(buildFeedbackClient(auth, _identityBaseUrl));
   WidgetsBinding.instance.addObserver(_TabSync(auth));
   runApp(HubApp(
     growthCatalog: growth.catalog,
@@ -78,6 +89,7 @@ class HubApp extends StatelessWidget {
     this.catalogLoader = loadEditionCatalogFromAssets,
     this.growthSource,
     this.growthStudents,
+    this.growthLearnedProviders,
     this.growthCatalog = const GrowthCatalog(),
     this.growthReviewDue,
   }) : editionMemory = editionMemory ?? InMemoryEditionMemory();
@@ -93,12 +105,16 @@ class HubApp extends StatelessWidget {
   /// 成长一页的数据源；null 时用数据平台 HTTP 源（S-51-b）。
   final MasterySummarySource? growthSource;
   final LinkedStudentsSource? growthStudents;
+
+  /// 成长页「学会了」来源；测试可替换，默认用四科本机进度。
+  final List<LearnedOverviewProvider>? growthLearnedProviders;
   final GrowthCatalog growthCatalog;
   final ReviewDueSource? growthReviewDue;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      scaffoldMessengerKey: AudioFailureReporter.messengerKey,
       title: '乐乐学',
       theme: UiTokens.theme(),
       initialRoute: '/',
@@ -119,11 +135,21 @@ class HubApp extends StatelessWidget {
             ),
           );
         }
+        if (name == '/admin/feedback') {
+          // 运营审核入口：没有任何界面链接到这里，运营直接输地址并输入令牌。
+          return MaterialPageRoute(
+            settings: settings,
+            builder: (_) => const FeedbackAdminEntryPage(baseUrl: _identityBaseUrl),
+          );
+        }
         if (name == '/growth') {
           return MaterialPageRoute(
             settings: settings,
             builder: (_) => GrowthPage(
               auth: auth,
+              // 数学、语文、物理、化学没有掌握度上报：用本机已有的进度显示「学会了几个、哪些再玩一次更牢」。
+              learnedProviders: growthLearnedProviders ??
+                  defaultLearnedProviders(auth.userId?.value),
               catalog: growthCatalog,
               reviewDue: growthReviewDue,
               students: growthStudents ??
@@ -232,6 +258,7 @@ class _HubHomePageState extends State<HubHomePage> {
       if (_learned.isNotEmpty) setState(() => _learned = const {});
       return;
     }
+    var learned = <SubjectCode, int>{};
     try {
       final records = await src.fetch(userId);
       if (!mounted || _progressUser != userId) return;
@@ -241,11 +268,23 @@ class _HubHomePageState extends State<HubHomePage> {
         totalOnline: widget.growthCatalog.totalOnline,
         now: DateTime.now().toUtc(),
       );
-      setState(() => _learned = {
-            for (final s in summary.subjects) s.subject: s.learnedCount,
-          });
+      learned = {
+        for (final s in summary.subjects) s.subject: s.learnedCount,
+      };
     } catch (_) {
-      // 进度只是展示，读取失败不阻塞首页，卡片保持「还没开始」。
+      // 进度只是展示，读取失败不阻塞首页；服务端读不到时仍可用本机进度补上。
+    }
+    // 学科本机已开始学的知识点数（S-81-m）：取两者较大值，读不到就只用服务端数。
+    for (final e in widget.growthCatalog.localStarted.entries) {
+      try {
+        final local = await e.value(userId);
+        if (!mounted || _progressUser != userId) return;
+        if (local > (learned[e.key] ?? 0)) learned[e.key] = local;
+      } catch (_) {}
+    }
+    if (!mounted || _progressUser != userId) return;
+    if (learned.isNotEmpty || _learned.isNotEmpty) {
+      setState(() => _learned = learned);
     }
   }
 
@@ -562,6 +601,8 @@ class _SubjectEntryPageState extends State<SubjectEntryPage> {
       // 每次请求时取当前令牌：刷新后取新值，登出后为 null；
       // HUB_DEV_USER_ID 开发模式没有会话，同样返回 null（S-49-b）。
       sessionToken: () => auth.session?.sessionToken,
+      // 进度推送 401 后取新令牌重发一次（S-81-k、S-81-n）。
+      renewToken: auth.renewToken,
       edition: choice?.edition,
       volume: choice?.volume,
       onExit: () => Navigator.of(context).popUntil((r) => r.isFirst),

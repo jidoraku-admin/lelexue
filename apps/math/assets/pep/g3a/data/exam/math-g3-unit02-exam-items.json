@@ -1,0 +1,1462 @@
+{
+  "_meta": {
+    "format": "question-model v1（单元测试专用题，MA-201，决定 0096）",
+    "subject": "math",
+    "unit": "第 2 单元 混合运算",
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；每个知识点 3 题，共 33 题"
+  },
+  "items": [
+    {
+      "id": "math.g3.v1.u02.e001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "算一算：65 − 28 + 14 = ？"
+      },
+      "options": [
+        {
+          "text": "23"
+        },
+        {
+          "text": "51"
+        },
+        {
+          "text": "79"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "只有加减，从左往右算：65 − 28 = 37，37 + 14 = 51。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "算一算：84 ÷ 7 × 2 = ？"
+      },
+      "options": [
+        {
+          "text": "6"
+        },
+        {
+          "text": "168"
+        },
+        {
+          "text": "24"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "只有乘除，从左往右算：84 ÷ 7 = 12，12 × 2 = 24。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "算式 56 ÷ 8 × 3 里，第一步应该算什么？"
+      },
+      "options": [
+        {
+          "text": "56 ÷ 8"
+        },
+        {
+          "text": "8 × 3"
+        },
+        {
+          "text": "56 × 3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "只有乘除时从左往右算，所以先算 56 ÷ 8。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "算一算：30 + 6 × 5 = ？"
+      },
+      "options": [
+        {
+          "text": "180"
+        },
+        {
+          "text": "36"
+        },
+        {
+          "text": "60"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "有乘法又有加法，先算乘法：6 × 5 = 30，再算 30 + 30 = 60。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "算一算：100 − 45 ÷ 5 = ？"
+      },
+      "options": [
+        {
+          "text": "91"
+        },
+        {
+          "text": "11"
+        },
+        {
+          "text": "109"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "先算除法：45 ÷ 5 = 9，再算 100 − 9 = 91。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "算一算：18 ÷ 3 + 4 × 5 = ？"
+      },
+      "options": [
+        {
+          "text": "50"
+        },
+        {
+          "text": "26"
+        },
+        {
+          "text": "30"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "先算乘除：18 ÷ 3 = 6，4 × 5 = 20，再算 6 + 20 = 26。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "算一算：(45 − 15) ÷ 5 = ？"
+      },
+      "options": [
+        {
+          "text": "6"
+        },
+        {
+          "text": "42"
+        },
+        {
+          "text": "9"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "先算小括号里的：45 − 15 = 30，再算 30 ÷ 5 = 6。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "算一算：4 × (30 − 12) = ？"
+      },
+      "options": [
+        {
+          "text": "108"
+        },
+        {
+          "text": "72"
+        },
+        {
+          "text": "42"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "先算小括号里的：30 − 12 = 18，再算 4 × 18 = 72。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "算式 90 − (27 + 3) × 2 里，第一步应该算什么？"
+      },
+      "options": [
+        {
+          "text": "90 − 27"
+        },
+        {
+          "text": "3 × 2"
+        },
+        {
+          "text": "27 + 3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "有小括号，要先算括号里面的 27 + 3。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "比一比：24 ÷ 4 × 2 和 24 ÷ (4 × 2)，结果怎样？"
+      },
+      "options": [
+        {
+          "text": "后一个比前一个大"
+        },
+        {
+          "text": "前一个比后一个大"
+        },
+        {
+          "text": "两个一样大"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "24 ÷ 4 × 2 = 6 × 2 = 12；24 ÷ (4 × 2) = 24 ÷ 8 = 3。12 比 3 大。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "比一比：60 − 12 × 3 和 (60 − 12) × 3，两个结果相差多少？"
+      },
+      "options": [
+        {
+          "text": "24"
+        },
+        {
+          "text": "144"
+        },
+        {
+          "text": "120"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "60 − 12 × 3 = 60 − 36 = 24；(60 − 12) × 3 = 48 × 3 = 144。144 − 24 = 120。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "8 × (5 − 3) 和 8 × 5 − 3，结果分别是多少？"
+      },
+      "options": [
+        {
+          "text": "16 和 37"
+        },
+        {
+          "text": "37 和 16"
+        },
+        {
+          "text": "16 和 16"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "8 × (5 − 3) = 8 × 2 = 16；8 × 5 − 3 = 40 − 3 = 37。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e013",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "先算 8 × 6 = 48，再算 100 − 48 = 52。合成一个综合算式是？"
+      },
+      "options": [
+        {
+          "text": "(100 − 8) × 6"
+        },
+        {
+          "text": "100 − 48 × 6"
+        },
+        {
+          "text": "100 − 8 × 6"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "48 是 8 × 6 的结果，用 8 × 6 代替 48，写成 100 − 8 × 6，乘法先算，不用加括号。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e014",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "先算 15 + 9 = 24，再算 24 ÷ 3 = 8。合成一个综合算式是？"
+      },
+      "options": [
+        {
+          "text": "(15 + 9) ÷ 3"
+        },
+        {
+          "text": "15 + 9 ÷ 3"
+        },
+        {
+          "text": "15 + 9 × 3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "24 要先算出来，所以 15 + 9 要加小括号，写成 (15 + 9) ÷ 3。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e015",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "先算 36 ÷ 4 = 9，再算 9 + 21 = 30。合成一个综合算式是？"
+      },
+      "options": [
+        {
+          "text": "36 ÷ (4 + 21)"
+        },
+        {
+          "text": "36 ÷ 4 + 21"
+        },
+        {
+          "text": "36 ÷ 4 × 21"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "把 9 换成 36 ÷ 4，写成 36 ÷ 4 + 21，除法先算，不用加括号。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e016",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小军算 60 − 20 ÷ 4：先算 60 − 20 = 40，再算 40 ÷ 4 = 10。他错在哪里？"
+      },
+      "options": [
+        {
+          "text": "应该先算 20 ÷ 4，正确结果是 55"
+        },
+        {
+          "text": "应该先算 60 − 20，他没有错"
+        },
+        {
+          "text": "正确结果是 10，他算对了"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "有减法又有除法，要先算除法 20 ÷ 4 = 5，再算 60 − 5 = 55。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e017",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小丽算 3 × (8 − 2) 时，写成 3 × 8 − 2 = 22。她错在哪里？"
+      },
+      "options": [
+        {
+          "text": "不应该用乘法"
+        },
+        {
+          "text": "没有先算括号里的 8 − 2"
+        },
+        {
+          "text": "3 × 8 − 2 = 22 是对的，括号可以不管"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "有小括号要先算括号里面的：8 − 2 = 6，再算 3 × 6 = 18。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e018",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪道题计算对了？"
+      },
+      "options": [
+        {
+          "text": "(9 + 6) ÷ 3 = 11"
+        },
+        {
+          "text": "20 − 5 × 2 = 30"
+        },
+        {
+          "text": "9 + 6 ÷ 3 = 11"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "9 + 6 ÷ 3：先算 6 ÷ 3 = 2，再算 9 + 2 = 11，对。(9 + 6) ÷ 3 = 5；20 − 5 × 2 = 10。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e019",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "食堂有 120 千克大米，第一天吃了 35 千克，第二天吃了 28 千克。还剩多少千克？"
+      },
+      "options": [
+        {
+          "text": "85 千克"
+        },
+        {
+          "text": "57 千克"
+        },
+        {
+          "text": "63 千克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "120 − 35 − 28 = 85 − 28 = 57（千克）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e020",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "每个书架有 4 层，每层放 15 本书。3 个这样的书架一共放多少本？"
+      },
+      "options": [
+        {
+          "text": "60 本"
+        },
+        {
+          "text": "22 本"
+        },
+        {
+          "text": "180 本"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "4 × 15 × 3 = 60 × 3 = 180（本）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e021",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "96 块糖平均分给 6 个小组，每组再平均分给 4 个同学。每个同学分到几块？"
+      },
+      "options": [
+        {
+          "text": "4 块"
+        },
+        {
+          "text": "16 块"
+        },
+        {
+          "text": "24 块"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "96 ÷ 6 ÷ 4 = 16 ÷ 4 = 4（块）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e022",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小华有 25 张邮票，小丽的邮票是小华的 4 倍，小丽又送给同学 30 张。小丽还剩多少张？"
+      },
+      "options": [
+        {
+          "text": "130 张"
+        },
+        {
+          "text": "75 张"
+        },
+        {
+          "text": "70 张"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "先算小丽有 25 × 4 = 100（张），再算 100 − 30 = 70（张）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e023",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "买 3 支钢笔，每支 12 元，再买 1 个 8 元的本子，一共多少元？"
+      },
+      "options": [
+        {
+          "text": "44 元"
+        },
+        {
+          "text": "60 元"
+        },
+        {
+          "text": "23 元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "先算钢笔 12 × 3 = 36（元），再加本子 36 + 8 = 44（元）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e024",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一件上衣 45 元，一条裤子的价钱是上衣的 2 倍少 10 元。一条裤子多少元？"
+      },
+      "options": [
+        {
+          "text": "100 元"
+        },
+        {
+          "text": "80 元"
+        },
+        {
+          "text": "35 元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "先算 45 × 2 = 90，再算 90 − 10 = 80（元）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e025",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "学校买了 5 盒彩笔，每盒 12 支，又买了 3 盒，每盒也是 12 支。求一共多少支，下面哪个算式不能求出结果？"
+      },
+      "options": [
+        {
+          "text": "12 × 5 + 3"
+        },
+        {
+          "text": "12 × (5 + 3)"
+        },
+        {
+          "text": "12 × 5 + 12 × 3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "一共 8 盒，每盒 12 支，可以写 12 × (5 + 3) 或 12 × 5 + 12 × 3；12 × 5 + 3 只把 3 盒当成了 3 支。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e026",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明有 24 本书，小红有 36 本书，把他们的书合起来平均分给 4 个小组，每组分几本？下面哪个算式能求出结果？"
+      },
+      "options": [
+        {
+          "text": "24 + 36 ÷ 4"
+        },
+        {
+          "text": "24 ÷ 4 + 36 ÷ 4"
+        },
+        {
+          "text": "24 ÷ 4 + 36"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "每人的书分别分给 4 个组再相加：24 ÷ 4 + 36 ÷ 4 = 15（本）。另外两个算式都漏掉了一部分。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e027",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一本书 80 页，每天看 20 页，看了 3 天，还剩多少页？下面哪个算式也能求出答案？"
+      },
+      "options": [
+        {
+          "text": "(80 − 20) × 3"
+        },
+        {
+          "text": "80 − 20 + 3"
+        },
+        {
+          "text": "80 − 20 − 20 − 20"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "每天看 20 页，3 天就连续减 3 个 20：80 − 20 − 20 − 20 = 20（页），也就是 80 − 20 × 3。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e028",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "在 ○ 里填 >、<、=：18 ÷ 3 + 3 ○ 18 ÷ (3 + 3)"
+      },
+      "options": [
+        {
+          "text": "<"
+        },
+        {
+          "text": ">"
+        },
+        {
+          "text": "="
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "左边 18 ÷ 3 + 3 = 6 + 3 = 9，右边 18 ÷ 6 = 3，9 > 3。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e029",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "在 ○ 里填 >、<、=：15 + 5 × 2 ○ (15 + 5) × 2"
+      },
+      "options": [
+        {
+          "text": ">"
+        },
+        {
+          "text": "="
+        },
+        {
+          "text": "<"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "左边 15 + 10 = 25，右边 20 × 2 = 40，25 < 40。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e030",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "在 ○ 里填 >、<、=：30 − 6 − 4 ○ 30 − (6 + 4)"
+      },
+      "options": [
+        {
+          "text": "="
+        },
+        {
+          "text": "<"
+        },
+        {
+          "text": ">"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "左边 30 − 6 − 4 = 20，右边 30 − 10 = 20，两边相等。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e031",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "线段图中，甲线段长 6 厘米，乙线段是甲线段的 4 倍。乙线段长多少厘米？"
+      },
+      "options": [
+        {
+          "text": "10 厘米"
+        },
+        {
+          "text": "18 厘米"
+        },
+        {
+          "text": "24 厘米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "乙线段有 4 个 6 厘米，6 × 4 = 24（厘米）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e032",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "线段图中，总长 45 厘米，分成两部分，其中一部分长 18 厘米。另一部分长多少厘米？"
+      },
+      "options": [
+        {
+          "text": "27 厘米"
+        },
+        {
+          "text": "63 厘米"
+        },
+        {
+          "text": "33 厘米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "总长减去已知的一部分：45 − 18 = 27（厘米）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.e033",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "线段图中，小红有 9 个贝壳，画 1 段；小明的贝壳是小红的 2 倍，画 2 段。两人一共有几个贝壳？"
+      },
+      "options": [
+        {
+          "text": "18 个"
+        },
+        {
+          "text": "27 个"
+        },
+        {
+          "text": "11 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "一共是 3 段，每段 9 个，9 × 3 = 27（个）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}

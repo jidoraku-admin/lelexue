@@ -157,7 +157,7 @@ class _BuildPageState extends State<BuildPage> {
                           key: const Key('build-to-settlement'),
                           onPressed: () =>
                               setState(() => _showSettlement = true),
-                          label: '看本局结算',
+                          label: UxLabels.viewResult,
                         ),
                       ],
                     )

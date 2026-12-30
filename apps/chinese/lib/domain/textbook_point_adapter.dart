@@ -45,6 +45,7 @@ SentenceFillConfig? buildTextbookPointFillConfig(
         sentence: sentence,
         options: options,
         answer: options.firstWhere((o) => o.prompt == answer),
+        explain: i.why,
       ),
     );
   }
@@ -91,9 +92,9 @@ SentenceFillConfig? buildTextbookPointChoiceConfig(
       for (var k = 0; k < i.options.length; k++)
         GameItem(id: '${i.id}-$k', prompt: i.options[k]),
     ]);
-    // 组内按出题顺序轮转答案位置，保证各位置占比均衡（小样本下纯哈希会偏）。
+    // 组内每 n 题用一个按组 id 洗过的排列分配答案位置：各位置占比均衡，又不是固定的首、中、末循环（CH-216）。
     final from = shuffled.indexWhere((o) => o.prompt == answer);
-    final to = seq++ % shuffled.length;
+    final to = _answerSlot(group.id, seq++, shuffled.length);
     final options = [...shuffled];
     options.insert(to, options.removeAt(from));
     questions.add(
@@ -102,11 +103,20 @@ SentenceFillConfig? buildTextbookPointChoiceConfig(
         sentence: '${i.question}  ___',
         options: options,
         answer: options.firstWhere((o) => o.prompt == answer),
+        explain: i.why,
       ),
     );
   }
   if (questions.isEmpty) return null;
   return SentenceFillConfig(questions: questions, onAnswer: onAnswer);
+}
+
+/// 第 [seq] 题的答案位置：每 [n] 题为一轮，每轮一个按「组 id＋轮次」固定洗出的排列。
+int _answerSlot(String groupId, int seq, int n) {
+  final perm = shuffledById('$groupId#${seq ~/ n}', [
+    for (var k = 0; k < n; k++) GameItem(id: '$k', prompt: '$k'),
+  ]);
+  return int.parse(perm[seq % n].id);
 }
 
 /// CH-112、CH-125：按题 id 固定种子洗牌（同一题每次顺序一致，可复现），避免答案恒在第 1 项。

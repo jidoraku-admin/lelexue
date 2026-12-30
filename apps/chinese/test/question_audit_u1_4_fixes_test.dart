@@ -44,7 +44,7 @@ void main() {
 
   test('假（第 2 课）读 jià：c-jia 与 cl2a1', () {
     expect(_byId(_json('chinese-unit1.json'), 'c-jia')['pinyin'], 'jià');
-    final pairs = _byId(_json('chinese-g3a-textbook-point-items.json'), 'cl2a1')['pairs'] as List;
+    final pairs = _byId(_json('chinese-textbook-point-items.json'), 'cl2a1')['pairs'] as List;
     expect(pairs.firstWhere((p) => p[0] == '假')[1], 'jià');
   });
 
@@ -61,8 +61,8 @@ void main() {
     expect(_byId(u1, 'sfw39')['sentence'], contains('摇篮'));
   });
 
-  test('找茬 spot-u1-4 / spot-u4-2：正确字在选项里，错字下标对得上，单错点', () {
-    final root = _json('chinese-g3a-spot-items.json') as Map<String, dynamic>;
+  test('找茬 spot-u1-4 / spot-u4-2：正确字在选项里、选项不含原错字，错字下标对得上，单错点', () {
+    final root = _json('chinese-spot-items.json') as Map<String, dynamic>;
     for (final id in ['spot-u1-4', 'spot-u4-2']) {
       final p = _byId(root, id);
       final text = p['text'] as String;
@@ -71,7 +71,7 @@ void main() {
       final e = errors.single as Map<String, dynamic>;
       expect(text[e['at'] as int], e['wrong'], reason: id);
       expect(e['options'], contains(e['right']), reason: id);
-      expect(e['options'], contains(e['wrong']), reason: id);
+      expect(e['options'], isNot(contains(e['wrong'])), reason: '$id 选项里不放原错字（CH-243）');
       expect((e['options'] as List).first, isNot(e['right']), reason: '$id 正确字不放第 1 位');
     }
     expect(jsonEncode(root), isNot(contains('涌跃')));
@@ -80,7 +80,7 @@ void main() {
 
   test('咽（第 12 课）读 yàn：match、连线、字卡一致，组词不再用咽喉', () {
     expect(_byId(_json('chinese-unit4.json'), 'cz12-咽')['pinyin'], 'yàn');
-    final pairs = _byId(_json('chinese-g3a-textbook-point-items.json'), 'cl12a1')['pairs'] as List;
+    final pairs = _byId(_json('chinese-textbook-point-items.json'), 'cl12a1')['pairs'] as List;
     expect(pairs.firstWhere((p) => p[0] == '咽')[1], 'yàn');
     final learn = jsonEncode(_json('chinese-learn-unit4.json'));
     expect(learn, isNot(contains('咽喉')));
@@ -106,7 +106,7 @@ void main() {
     expect(_byId(u4, 'tr18')['sentence'], contains('追___'));
     expect(_byId(u4, 'sfx12')['options'], isNot(contains('呑')));
     expect(_byId(u4, 'sfw40')['sentence'], startsWith('鸟妈妈'));
-    final tp = _json('chinese-g3a-textbook-point-items.json');
+    final tp = _json('chinese-textbook-point-items.json');
     expect(_byId(tp, 'sc5')['q'], startsWith('先到的同学'));
     expect(_byId(tp, 'sc6')['q'], contains('疲____'));
   });
@@ -118,14 +118,16 @@ void main() {
     expect(_answer(_byId(u4, 'sfx4')), '矩');
     expect(_byId(u4, 'sfx5')['sentence'], contains('小___头'));
     expect(_answer(_byId(u4, 'sfx5')), '丫');
-    final tp = _json('chinese-g3a-textbook-point-items.json');
+    final tp = _json('chinese-textbook-point-items.json');
     const wrong = {
       'sc1': '伸', 'sc2': '界', 'sc3': '棕', 'sc4': '指', 'sc5': '站', 'sc6': '泛',
     };
     wrong.forEach((id, w) {
       final q = _byId(tp, id);
-      expect((q['options'] as List)[1], w, reason: id);
-      expect(q['answer'], (q['options'] as List)[0], reason: id);
+      // CH-207：答案位置已打乱，只核对选项含形近干扰字与答案，不再限定位置。
+      expect(q['options'], contains(w), reason: id);
+      expect(q['options'], contains(q['answer']), reason: id);
+      expect(q['answer'], isNot(w), reason: id);
     });
     for (final n in [1, 2, 3, 4]) {
       final raw = File('assets/tongbian/g3a/chinese-unit$n-wordchain-items.json')
@@ -146,7 +148,7 @@ void main() {
     expect(raw('chinese-learn-unit4.json'), isNot(contains('葫芦的第一个字')));
     expect(raw('chinese-learn-unit2.json'), contains('冰；也指杂乱（凌乱）'));
     expect(raw('chinese-learn-unit2.json'), contains('水果、植物、天气'));
-    final spot = _json('chinese-g3a-spot-items.json');
+    final spot = _json('chinese-spot-items.json');
     final u1 = (spot['units'] as List).first['items'] as List;
     final it = u1.firstWhere((e) => e['id'] == 'spot-u1-1');
     expect(jsonEncode(it['errors']), isNot(contains('清')));
@@ -189,7 +191,7 @@ void main() {
         isNot(contains('chinese.g3a.u03.i303')));
   });
   test('B2：U1–U4 找茬正确字取自本单元字表示例，单错点、下标对得上、正确字不在第 1 位', () {
-    final root = _json('chinese-g3a-spot-items.json') as Map<String, dynamic>;
+    final root = _json('chinese-spot-items.json') as Map<String, dynamic>;
     const right = {
       'spot-u1-1': '洁', 'spot-u1-2': '球', 'spot-u1-3': '招', 'spot-u1-4': '粗',
       'spot-u1-5': '急', 'spot-u2-1': '枫', 'spot-u2-2': '落', 'spot-u2-3': '邮',
