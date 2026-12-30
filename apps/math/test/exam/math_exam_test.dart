@@ -25,11 +25,11 @@ Future<(ExamSpec, List<ExamQuestion>)> _load() async {
 
 void main() {
   group('数据', () {
-    test('规则文件解析成功：七个单元、分界在上半册、第 3 单元 11 个知识点', () async {
+    test('规则文件解析成功：七个单元、分界在上半册、第 3 单元 13 个知识点', () async {
       final (spec, _) = await _load();
       expect(spec.units.length, 7);
       expect(spec.midtermUnitIds, ['u01', 'u02', 'u03', 'u04']);
-      expect(spec.unit('u03')!.points.length, 11);
+      expect(spec.unit('u03')!.points.length, 13);
       expect(spec.unit('u03')!.points.first.lessonId, 'math.g3.v1.u03.l01');
     });
 
@@ -72,13 +72,13 @@ void main() {
   });
 
   group('组卷与评分（第 3 单元）', () {
-    test('20 题、11 个知识点全覆盖、不超纲、同种子复现、换种子换题', () async {
+    test('20 题、13 个知识点全覆盖、不超纲、同种子复现、换种子换题', () async {
       final (spec, bank) = await _load();
       final scope = ExamScope.unit('u03');
       for (var s = 0; s < 30; s++) {
         final p = composeExam(spec: spec, scope: scope, bank: bank, seed: s);
         expect(p.questions.length, 20);
-        expect({for (final q in p.questions) q.kpId}.length, 11, reason: 'seed $s');
+        expect({for (final q in p.questions) q.kpId}.length, 13, reason: 'seed $s');
         expect(p.shortfalls, isEmpty);
         expect(p.points.fold<int>(0, (a, b) => a + b), 100);
         expect(p.questions.map((q) => q.id).toSet().length, 20);
@@ -111,7 +111,7 @@ void main() {
       };
       final w = scoreExam(p, wrong, spec.defaults);
       expect(w.score, 0);
-      expect(w.unmasteredKpIds.length, 11);
+      expect(w.unmasteredKpIds.length, 13);
     });
 
     test('「只考没掌握的」重考：只出指定知识点的题', () async {
