@@ -1,3 +1,4 @@
+import 'item_result.dart';
 import 'package:shared/game_kit/game_kit.dart' as kit;
 
 import 'game_kit_bridge.dart' show EnglishKitScorer;
@@ -86,6 +87,9 @@ class DialoguePlayRound {
 
   /// 一次就选对的步数（结算页星级依据）。
   int firstTryCorrect = 0;
+
+  /// 每步选对的回应的首答结果（EN-T-802）。
+  final List<ItemResult> itemResults = [];
   final Set<int> _hidden = {};
 
   DialogueScene get scene => scenes[sceneIndex];
@@ -137,6 +141,7 @@ class DialoguePlayRound {
       learned.add(c.text);
       learnedResults.add(c.result);
       if (wrongInStep == 0) firstTryCorrect++;
+      itemResults.add(ItemResult(c.text, firstTry: wrongInStep == 0));
       return true;
     }
     wrongInStep++;

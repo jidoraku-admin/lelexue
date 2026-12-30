@@ -59,7 +59,7 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
                 padding: const EdgeInsets.only(top: 8),
                 child: LxButton.secondary(
                   key: Key('$id-listen'),
-                  label: '🔊 听单词',
+                  label: '听单词',
                   expand: false,
                   onPressed: () => _speech.speak(listenWord),
                 ),

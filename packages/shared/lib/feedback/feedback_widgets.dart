@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../widgets/lx_ui.dart';
 import 'feedback_models.dart';
+import 'learning_location.dart';
 
 /// 报告问题按钮：小号图标按钮，放在角落，不挡操作区与字卡。
 /// 点开前调用 [onOpen]（视频页在此暂停），关闭后调用 [onClosed]（可继续）。
@@ -27,7 +28,8 @@ class FeedbackButton extends StatelessWidget {
 
   Future<void> _open(BuildContext c) async {
     onOpen?.call();
-    final ctx = contextBuilder();
+    // 接入方没传单元、课时，从「当前学习位置」取（各科进入单元、进入课时各设一次）。
+    final ctx = LearningLocation.fill(contextBuilder());
     await showModalBottomSheet<void>(
       context: c,
       isScrollControlled: true,

@@ -102,13 +102,18 @@ class FeedbackContext {
       ? (positionSec != null || (sceneId?.isNotEmpty ?? false))
       : ((sceneId?.isNotEmpty ?? false) || recentOps.isNotEmpty);
 
-  FeedbackContext copyWith({int? positionSec, String? sceneId}) =>
+  FeedbackContext copyWith({
+    int? positionSec,
+    String? sceneId,
+    String? unit,
+    String? lesson,
+  }) =>
       FeedbackContext(
         subject: subject,
         targetKind: targetKind,
         targetId: targetId,
-        unit: unit,
-        lesson: lesson,
+        unit: unit ?? this.unit,
+        lesson: lesson ?? this.lesson,
         positionSec: positionSec ?? this.positionSec,
         sceneId: sceneId ?? this.sceneId,
         recentOps: recentOps,

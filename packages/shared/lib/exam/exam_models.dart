@@ -2,6 +2,16 @@
 /// 依据 docs/architecture/shared/unit-exam.md。纯 Dart，不读存储、不读时钟。
 library exam_models;
 
+/// 知识点分类（掌握标准 v2，决定 0097）：A 核心、B 识记、C 了解。
+enum ExamKpClass { a, b, c }
+
+ExamKpClass? examKpClassFromCode(String code) => switch (code) {
+      'A' => ExamKpClass.a,
+      'B' => ExamKpClass.b,
+      'C' => ExamKpClass.c,
+      _ => null,
+    };
+
 /// 考试类型。
 enum ExamKind { unit, midterm, final_ }
 
@@ -47,10 +57,17 @@ class ExamQuestion {
     this.options = const [],
     this.explanation = '',
     this.examPool,
+    this.extraKpIds = const [],
   });
 
   final String id;
   final String kpId;
+
+  /// 同时考到的其他知识点（决定 0097：一题可记两三个相关点，每个点各记一次结果）。
+  final List<String> extraKpIds;
+
+  /// 本题考到的全部知识点（主知识点在前）。
+  List<String> get kpIds => [kpId, ...extraKpIds];
   final String unitId;
 
   /// 题型编码，渲染用（choice、judge、fill、order、match 或学科自定义）。
@@ -73,8 +90,12 @@ class ExamKnowledgePoint {
     required this.name,
     required this.lessonId,
     this.weight = 1,
+    this.kpClass = ExamKpClass.a,
   });
   final String kpId;
+
+  /// 缺省按 A（核心）处理，兼容没有分类的旧 spec。
+  final ExamKpClass kpClass;
   final String name;
 
   /// 学习页跳转用的课编号。
@@ -83,7 +104,11 @@ class ExamKnowledgePoint {
 }
 
 class ExamUnit {
-  const ExamUnit({required this.unitId, required this.title, required this.points});
+  const ExamUnit({
+    required this.unitId,
+    required this.title,
+    required this.points,
+  });
   final String unitId;
   final String title;
   final List<ExamKnowledgePoint> points;
@@ -150,7 +175,8 @@ class ExamSpec {
   /// 范围内的单元（按册内顺序）。
   List<ExamUnit> unitsIn(ExamScope s) => switch (s.kind) {
         ExamKind.unit => [if (unit(s.unitId!) != null) unit(s.unitId!)!],
-        ExamKind.midterm => units.where((u) => midtermUnitIds.contains(u.unitId)).toList(),
+        ExamKind.midterm =>
+          units.where((u) => midtermUnitIds.contains(u.unitId)).toList(),
         ExamKind.final_ => units,
       };
 }
@@ -164,8 +190,13 @@ class ExamPaper {
     required this.points,
     required this.shortfalls,
     required this.poolShare,
+    this.part = 0,
+    this.partCount = 1,
   });
   final ExamScope scope;
+
+  /// 核心点放不下的单元分上、下（多）次考：本卷是第 [part]+1 部分，共 [partCount] 部分。
+  final int part, partCount;
   final int seed;
   final List<ExamQuestion> questions;
 
@@ -181,7 +212,11 @@ class ExamPaper {
 
 /// 开放状态。
 class ExamReadiness {
-  const ExamReadiness({required this.ready, required this.remainingLessons, this.unlockAll = false});
+  const ExamReadiness({
+    required this.ready,
+    required this.remainingLessons,
+    this.unlockAll = false,
+  });
   final bool ready;
   final int remainingLessons;
   final bool unlockAll;
