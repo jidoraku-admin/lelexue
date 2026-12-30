@@ -744,25 +744,54 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   }
 
   // 单元 → 课 → 该课掌握步骤：每课一个小标题，下列步骤按钮；章尾放复习与 Boss。
-  List<Widget> _lessonSections(int ch, List<_Item> items) => [
-    for (var l = 1; l <= physicsLessons[ch]!.length; l++) ...[
-      Padding(
-        padding: const EdgeInsets.only(top: 16),
-        child: _lessonTile(ch, l),
-      ),
-      if (_learn.containsKey(lessonKey(ch, l))) _button(_learnItem(ch, l)),
-      for (final i in items.where((i) => i.lesson == l))
-        _button(
-          _practiceLocked(ch, l)
-              ? (
-                  key: i.key,
-                  label: i.label + _h('learnFirstSuffix'),
-                  onTap: null,
-                  lesson: i.lesson,
-                )
-              : i,
+  List<Widget> _lessonSections(int ch, List<_Item> items) {
+    final blocks = _lessonBlocks(ch, items);
+    // 宽屏（≥1000）两课并排，不再是一条窄长的单列（版面走查 ①）。
+    final wide = MediaQuery.sizeOf(context).width >= 1000;
+    return [
+      if (!wide)
+        for (final b in blocks) ...b
+      else
+        for (var i = 0; i < blocks.length; i += 2)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: Column(children: blocks[i])),
+              const SizedBox(width: 24),
+              Expanded(
+                child: i + 1 < blocks.length
+                    ? Column(children: blocks[i + 1])
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+      ..._chapterTail(ch, items),
+    ];
+  }
+
+  List<List<Widget>> _lessonBlocks(int ch, List<_Item> items) => [
+    for (var l = 1; l <= physicsLessons[ch]!.length; l++)
+      [
+        Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: _lessonTile(ch, l),
         ),
-    ],
+        if (_learn.containsKey(lessonKey(ch, l))) _button(_learnItem(ch, l)),
+        for (final i in items.where((i) => i.lesson == l))
+          _button(
+            _practiceLocked(ch, l)
+                ? (
+                    key: i.key,
+                    label: i.label + _h('learnFirstSuffix'),
+                    onTap: null,
+                    lesson: i.lesson,
+                  )
+                : i,
+          ),
+      ],
+  ];
+
+  List<Widget> _chapterTail(int ch, List<_Item> items) => [
     // 章末：复习属于「练」，单列一个「章末练习」小标题；Boss 是闯关，放在它后面。
     for (final i in items.where((i) => i.lesson == 0 && _isReview(i))) ...[
       Padding(
@@ -857,23 +886,69 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   Widget _button(_Item i) {
     final status = _statusOf(i);
     final label = status == null ? i.label : '${i.label}  · $status';
+    final isLearn = '${i.key}'.contains('entry-learn-');
+    // 学是主线，用实心主色；其余练习、观测、游戏入口用白底描边的行，文字可换行不再被「…」截断，
+    // 不再整排深蓝大按钮压过课卡（版面走查 ②）。
+    if (isLearn && i.onTap != null) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: LxButton.subject(
+          'physics',
+          key: i.key,
+          label: label,
+          onPressed: i.onTap,
+        ),
+      );
+    }
+    final enabled = i.onTap != null;
     return Padding(
-      padding: const EdgeInsets.only(top: 12),
-      child: i.onTap == null
-          ? Opacity(
-              opacity: 0.55,
-              child: LxButton.secondary(
-                key: i.key,
-                label: label,
-                onPressed: null,
-              ),
-            )
-          : LxButton.subject(
-              'physics',
-              key: i.key,
-              label: label,
-              onPressed: i.onTap,
+      padding: const EdgeInsets.only(top: 8),
+      child: Opacity(
+        opacity: enabled ? 1 : 0.55,
+        child: Semantics(
+          button: true,
+          enabled: enabled,
+          label: label,
+          excludeSemantics: true,
+          child: Material(
+            color: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: const BorderSide(color: LxColors.outline),
             ),
+            child: InkWell(
+              key: i.key,
+              borderRadius: BorderRadius.circular(14),
+              onTap: i.onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        label,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: LxColors.text,
+                        ),
+                      ),
+                    ),
+                    if (enabled)
+                      const Icon(
+                        Icons.chevron_right_rounded,
+                        color: LxColors.text,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -949,7 +1024,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           final data = snapshot.data ?? const <LevelIndexEntry>[];
           return Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 840),
+              constraints: const BoxConstraints(maxWidth: 1200),
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
@@ -1451,13 +1526,12 @@ final Map<String, Widget Function()> _pageRegistry = {
   ),
   't4_curve_boil': () => _CheckedGame(
     'heat_control',
-    (c, f) =>
-        T4CurvePage(
-          check: c,
-          onCheckPassed: f,
-          sceneIds: const ['water', 'keep', 'boil-low'],
-          checkSeed: 1,
-        ),
+    (c, f) => T4CurvePage(
+      check: c,
+      onCheckPassed: f,
+      sceneIds: const ['water', 'keep', 'boil-low'],
+      checkSeed: 1,
+    ),
     mappingGameId: 'heat_control_scene',
     knowledgeIds: const ['heat-boil'],
   ),
