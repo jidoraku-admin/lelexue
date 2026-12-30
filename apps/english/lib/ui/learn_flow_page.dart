@@ -249,7 +249,7 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
     if (onlyUnitArt && lessonSceneAsset(widget.script.lessonId) != null) {
       return Padding(
         key: const Key('learn-pictures'),
-        padding: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.only(top: 8, bottom: 12),
         child: LessonSceneImage(
           key: const Key('learn-scene-image'),
           lessonId: widget.script.lessonId,
