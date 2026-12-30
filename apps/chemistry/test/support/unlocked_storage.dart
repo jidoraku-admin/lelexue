@@ -96,7 +96,7 @@ Future<void> findInEntry(WidgetTester tester, Finder finder) async {
     return;
   }
   final m = RegExp(r'chem-lesson-(u(\d+)\.[a-z0-9]+)').firstMatch(
-    finder.description,
+    finder.toString(),
   );
   final units = m != null
       ? [int.parse(m.group(2)!)]
