@@ -1,0 +1,4 @@
+{"unit":1,"source":"测试自编","reviewStatus":"test","safetyTip":"假提示：只在老师指导下做实验","sets":[{"set":"FA","questions":[
+  {"id":"fk-q1","knowledgePointId":"chemistry.g9.v2.u01.k001","level":1,"prompt":"假题一：冰化成水有没有新物质？","options":["没有","有"],"answerIndex":0,"explanation":"还是水，只是状态变了。"},
+  {"id":"fk-q2","knowledgePointId":"chemistry.g9.v2.u01.k001","level":1,"prompt":"假题二：纸燃烧有没有新物质？","options":["没有","有"],"answerIndex":1,"explanation":"生成了新的物质。"}
+]}]}
