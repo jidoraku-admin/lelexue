@@ -141,19 +141,24 @@ void main() {
 
     // 展开第 1 题看讲解与双方答案。
     await t.scrollUntilVisible(find.byKey(const Key('exam-item-0')), 200, scrollable: find.byType(Scrollable).first);
+    await t.ensureVisible(find.byKey(const Key('exam-item-0')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('exam-item-0')));
     await t.pumpAndSettle();
     expect(find.textContaining('你的答案：B'), findsOneWidget);
     expect(find.textContaining('正确答案：A'), findsOneWidget);
     expect(find.textContaining('的讲解'), findsOneWidget);
 
-    await t.scrollUntilVisible(find.byKey(const Key('exam-retake-weak')), 200, scrollable: find.byType(Scrollable).first);
+    await t.ensureVisible(find.byKey(const Key('exam-retake-weak')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('exam-retake-weak')));
     expect(weak, got!.unmasteredKpIds.toSet());
-    await t.scrollUntilVisible(find.byKey(const Key('exam-retake')), 200, scrollable: find.byType(Scrollable).first);
+    await t.ensureVisible(find.byKey(const Key('exam-retake')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('exam-retake')));
     expect(retook, isTrue);
-    await t.scrollUntilVisible(find.byKey(const Key('exam-exit')), 200, scrollable: find.byType(Scrollable).first);
+    await t.ensureVisible(find.byKey(const Key('exam-exit')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('exam-exit')));
     expect(exited, isTrue);
     expect(t.takeException(), isNull);

@@ -34,7 +34,8 @@ void main() {
   test('SVG 无外链', () {
     final files = Directory('assets/rj/g9a/images')
         .listSync(recursive: true)
-        .whereType<File>();
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.svg'));
     expect(files, isNotEmpty);
     for (final f in files) {
       expect(f.readAsStringSync(), isNot(contains('href')), reason: f.path);

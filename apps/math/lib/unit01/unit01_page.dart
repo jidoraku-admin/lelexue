@@ -1,5 +1,6 @@
 // 第 1 单元「观察物体」的作答界面（学科内实现，#3）。
 // 两种玩法共用一个界面：显示题干与选项，作答后给出对错反馈。
+import '../layout/math_layout.dart';
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -19,6 +20,7 @@ import 'worked_steps.dart';
 import 'shishi_guide.dart';
 import '../units/unit_concepts.dart';
 import '../units/unit_manifest.dart';
+import 'apply_rounds.dart';
 
 class Unit01Page extends StatefulWidget {
   const Unit01Page({
@@ -44,7 +46,17 @@ class Unit01Page extends StatefulWidget {
     this.lessonNo,
     this.variantItems = const [],
     this.onLessonSummary,
+    this.initialApplyCorrect = 0,
+    this.initialApplyTotal = 0,
+    this.onApplyCarryChanged,
   });
+
+  /// 应用挑战分局续做时，前面各局已累计的首次答对数与作答数（0 表示从头做）。
+  final int initialApplyCorrect;
+  final int initialApplyTotal;
+
+  /// 应用挑战累计成绩变化时回调（答对数，作答数），上层据此保存，退出再进入不丢星。
+  final void Function(int correct, int total)? onApplyCarryChanged;
 
   /// 备用题（MA-205，数据里 variant:true）：答错后补做同一知识点的另一道题时用。
   final List<Unit01Item> variantItems;
@@ -145,13 +157,13 @@ class _Unit01PageState extends State<Unit01Page> {
   bool _summaryReported = false;
 
   List<Unit01Item> _poolOf(String kp) {
-    if (_applyPhase) return const [];
     final inGroup = {for (final i in _base) i.itemId};
     return [
       for (final i in widget.variantItems)
         if (i.kpId == kp) i,
-      for (final i in widget.items)
-        if (i.kpId == kp && !inGroup.contains(i.itemId)) i,
+      if (!_applyPhase)
+        for (final i in widget.items)
+          if (i.kpId == kp && !inGroup.contains(i.itemId)) i,
     ];
   }
 
@@ -202,7 +214,22 @@ class _Unit01PageState extends State<Unit01Page> {
     final n = (widget.startInApply ? widget.applyItems : widget.items).length;
     final start = n == 0 ? 0 : widget.initialIndex.clamp(0, n - 1);
     final size = widget.groupSize;
-    if (!widget.startInApply && size != null && size > 0) {
+    if (widget.startInApply) {
+      // 应用挑战分局：续做位置是全部局拼起来的序号，折算为「第几局＋局内序号」。
+      var rest = start;
+      final rounds = _applyRoundList;
+      var r = 0;
+      while (r < rounds.length - 1 && rest >= rounds[r].length) {
+        rest -= rounds[r].length;
+        r++;
+      }
+      _applyRound = r;
+      _index = rest;
+      if (r > 0 || rest > 0) {
+        _carryCorrect = widget.initialApplyCorrect;
+        _carryTotal = widget.initialApplyTotal;
+      }
+    } else if (!widget.startInApply && size != null && size > 0) {
       // 续做位置是全部题里的序号；分组时折算为「组起点＋组内序号」。
       _groupStart = start ~/ size * size;
       _index = start - _groupStart;
@@ -217,8 +244,9 @@ class _Unit01PageState extends State<Unit01Page> {
     _concept = null;
     _unitConcept = null;
     if (_applyPhase) return;
-    if (!widget.showConcepts || _index >= _base.length) return;
-    final item = _base[_index];
+    if (!widget.showConcepts || _index >= _seqLen) return;
+    final item = _items[_index];
+    if (_isExtra(item)) return;
     if (item.game == 'observe_choice') {
       // MA-04-i：k006 六个面（MA-69：并排计数、遮挡已移出本册），各自答题前播一次。
       final uc = unitConceptForItem(item.id);
@@ -280,16 +308,81 @@ class _Unit01PageState extends State<Unit01Page> {
   final List<Unit01Item> _retry = [];
   final Set<String> _requeued = {};
 
+  /// 答错后紧接着补做的同点备用题：键是答错那道题的题号，值排在它后面（MA-205）。
+  final Map<String, List<Unit01Item>> _after = {};
+  final Set<String> _extraIds = {};
+  final Set<String> _extraRecorded = {};
+
+  void _clearExtras() {
+    _after.clear();
+    _extraIds.clear();
+    _extraRecorded.clear();
+  }
+
+  bool _isExtra(Unit01Item i) => _extraIds.contains(i.itemId);
+
+  /// 主序列（首轮题加插入的备用题）的长度；其后才是「错题再做一次」的队尾。
+  int get _seqLen => _base.length + _extraIds.length;
+
+  /// 第 [idx] 个位置之前（含）有几道首轮题（备用题不算）。
+  int _baseOrdinal(int idx) {
+    final all = _items;
+    var n = 0;
+    for (var k = 0; k < all.length && k <= idx; k++) {
+      if (!_isExtra(all[k]) && k < _seqLen) n++;
+    }
+    return n;
+  }
+
   /// 当前组在 [Unit01Page.items] 中的起点。
   int _groupStart = 0;
 
   /// 应用挑战「再玩一组」的轮换位移：本科应用题就这些，换一组＝换起点和顺序重来（MA-183）。
+  /// 只有一局时轮换题序；分成多局时整局轮换。
   int _applyStart = 0;
+
+  /// 应用挑战分局（一局≤10 题，每点≤3 题）；题读到后按题表缓存。
+  List<Unit01Item>? _roundsSource;
+  List<List<Unit01Item>> _roundsCache = const [];
+  List<List<Unit01Item>> get _applyRoundList {
+    if (!identical(_roundsSource, widget.applyItems)) {
+      _roundsSource = widget.applyItems;
+      _roundsCache = planApplyRounds(widget.applyItems);
+    }
+    return _roundsCache;
+  }
+
+  int get _applyRoundCount => _applyRoundList.length;
+  bool get _multiRound => _applyPhase && _applyRoundCount > 1;
+
+  /// 当前是第几局（从 0 数）；前面各局累计的首次答对数、作答数（续做时从存档带回）。
+  int _applyRound = 0;
+  int _carryCorrect = 0;
+  int _carryTotal = 0;
+
+  /// 本局之前所有局的题数（保存进度用）。
+  int get _applyRoundOffset {
+    var n = 0;
+    final rounds = _applyRoundList;
+    for (var r = 0; r < _applyRound && r < rounds.length; r++) {
+      n += rounds[r].length;
+    }
+    return n;
+  }
+
+  /// 应用挑战累计成绩：前面各局（含上次退出前）加本次已作答。
+  int get _applyCorrectAll => _carryCorrect + _applyTracker.totalCorrect;
+  int get _applyTotalAll => _carryTotal + _applyTracker.totalAttempts;
 
   List<Unit01Item> get _base {
     if (_applyPhase) {
       final all = widget.applyItems;
-      if (_applyStart == 0 || all.isEmpty) return all;
+      if (all.isEmpty) return all;
+      final rounds = _applyRoundList;
+      if (rounds.length > 1) {
+        return rounds[(_applyRound + _applyStart) % rounds.length];
+      }
+      if (_applyStart == 0) return all;
       final k = _applyStart % all.length;
       return [...all.sublist(k), ...all.sublist(0, k)];
     }
@@ -308,6 +401,7 @@ class _Unit01PageState extends State<Unit01Page> {
       _groupStart += _base.length;
       _resetRound();
       _retry.clear();
+      _clearExtras();
       _index = 0;
       _feedback = null;
       _guide = ShishiState.idle;
@@ -335,6 +429,7 @@ class _Unit01PageState extends State<Unit01Page> {
       }
       _resetRound();
       _retry.clear();
+      _clearExtras();
       _index = 0;
       _feedback = null;
       _guide = ShishiState.idle;
@@ -349,13 +444,24 @@ class _Unit01PageState extends State<Unit01Page> {
   void _replayApply() {
     setState(() {
       final all = widget.applyItems;
-      // 换一组：从下一半开始，先做上一轮靠后的题；题少于 2 道时原样重来。
-      if (all.length > 1) {
+      final rounds = _applyRoundList;
+      if (rounds.length > 1) {
+        // 分局：全部局做完后重来，从下一局开始轮换，成绩重新累计。
+        _applyStart = (_applyStart + 1) % rounds.length;
+      } else if (all.length > 1) {
+        // 换一组：从下一半开始，先做上一轮靠后的题；题少于 2 道时原样重来。
         _applyStart = (_applyStart + (all.length + 1) ~/ 2) % all.length;
       }
+      _applyRound = 0;
+      _carryCorrect = 0;
+      _carryTotal = 0;
+      _roundCorrect = 0;
+      _roundTotal = 0;
+      widget.onApplyCarryChanged?.call(0, 0);
       _applyTracker = MasteryTracker(rule: mathLevel2Rule);
       _applyLearned.clear();
       _retry.clear();
+      _clearExtras();
       _requeued.clear();
       _index = 0;
       _feedback = null;
@@ -367,7 +473,7 @@ class _Unit01PageState extends State<Unit01Page> {
   }
 
   List<Unit01Item> get _items => [
-    ..._base,
+    for (final b in _base) ...[b, ...?_after[b.itemId]],
     ..._retry.where((i) => _applyPhase == widget.applyItems.contains(i)),
   ];
 
@@ -377,8 +483,42 @@ class _Unit01PageState extends State<Unit01Page> {
     super.dispose();
   }
 
+  /// 应用挑战进入下一局：本局成绩并入累计，题号、反馈、补做队列清零。
+  void _nextApplyRound() {
+    setState(() {
+      _applyRound++;
+      _roundCorrect = 0;
+      _roundTotal = 0;
+      _retry.clear();
+      _clearExtras();
+      _index = 0;
+      _feedback = null;
+      _guide = ShishiState.idle;
+      _solved = false;
+      _recorded = false;
+      _wrongPicks.clear();
+    });
+    _saveApplyProgress(0);
+  }
+
+  void _saveApplyProgress(int at) {
+    final total = widget.applyItems.length;
+    final global = _applyRoundOffset + at;
+    widget.onApplyCarryChanged?.call(
+      global >= total ? 0 : _applyCorrectAll,
+      global >= total ? 0 : _applyTotalAll,
+    );
+    widget.onPositionChanged?.call(global >= total ? 0 : global);
+  }
+
   void _startApply() {
     setState(() {
+      _clearExtras();
+      _roundCorrect = 0;
+      _roundTotal = 0;
+      _applyRound = 0;
+      _carryCorrect = 0;
+      _carryTotal = 0;
       _applyPhase = true;
       _index = 0;
       _feedback = null;
@@ -402,7 +542,8 @@ class _Unit01PageState extends State<Unit01Page> {
       _record(item, judgeFill(item, values));
 
   void _record(Unit01Item item, bool correct) {
-    final isRetry = _index >= _base.length;
+    final isExtra = _isExtra(item);
+    final isRetry = isExtra || _index >= _seqLen;
     final canBack = widget.learnLesson != null && widget.onBackToLearn != null;
     if (!correct && !isRetry && canBack && _requeued.add(item.itemId)) {
       // 答错：回讲解屏后换同点另一道备用题（MA-205）；池空才退回原题（原行为）。
@@ -419,7 +560,22 @@ class _Unit01PageState extends State<Unit01Page> {
           if (i.itemId == next) backup = i;
         }
       }
-      _retry.add(backup ?? item);
+      if (backup != null) {
+        // 紧接着出同点另一道题（应用挑战与基础练习一样）；没有备用才在队尾重出原题。
+        (_after[item.itemId] ??= []).add(backup);
+        _extraIds.add(backup.itemId);
+      } else {
+        _retry.add(item);
+      }
+    } else if (isExtra && _extraRecorded.add(item.itemId)) {
+      // 补做的备用题：记入这个知识点的掌握情况，但不计本组成绩，不重复计分。
+      _run.record(
+        PointAnswer(
+          knowledgePointId: item.kpId,
+          questionId: item.itemId,
+          correct: correct,
+        ),
+      );
     } else if (!_recorded && !isRetry && !_applyPhase) {
       _run.record(
         PointAnswer(
@@ -485,7 +641,7 @@ class _Unit01PageState extends State<Unit01Page> {
   void _pause() {
     _autoTimer?.cancel();
     // 一题没答就停：不出「别灰心」之类的 0 题结算，直接回到课（MA-106，C6）。
-    final answered = (_applyPhase ? _applyTracker : _tracker).totalAttempts;
+    final answered = _applyPhase ? _applyTotalAll : _tracker.totalAttempts;
     if (answered == 0) {
       Navigator.of(context).maybePop();
       return;
@@ -513,19 +669,81 @@ class _Unit01PageState extends State<Unit01Page> {
     });
     if (_applyPhase == widget.startInApply) {
       final total = (_applyPhase ? widget.applyItems : widget.items).length;
-      final global = _applyPhase ? _index : _groupStart + _index;
-      widget.onPositionChanged?.call(global >= total ? 0 : global);
+      final ord = _baseOrdinal(_index);
+      final at = _index >= _items.length
+          ? _base.length
+          : (_isExtra(_items[_index]) ? ord : ord - 1);
+      if (_applyPhase) {
+        _saveApplyProgress(at);
+      } else {
+        final global = _groupStart + at;
+        widget.onPositionChanged?.call(global >= total ? 0 : global);
+      }
     }
+  }
+
+  /// 应用挑战一局做完、后面还有局：显示本局成绩，点「下一局」继续；总星等全部局做完再评。
+  Widget _applyRoundBreak(BuildContext context) {
+    final spec = widget.spec ?? mathUnitManifest.first;
+    final left = _applyRoundCount - _applyRound - 1;
+    return MathContentWidth(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(child: ShishiGuide(service: _service, state: ShishiState.cheer)),
+            const SizedBox(height: 12),
+            Text(
+              '第 ${_applyRound + 1} 局 / 共 $_applyRoundCount 局做完啦',
+              key: const Key('apply-round-title'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 22),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '这一局答对 $_roundCorrect / $_roundTotal 题',
+              key: const Key('apply-round-score'),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '「${spec.title}」还有 $left 局，全部做完再给星星。',
+              key: const Key('apply-round-left'),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            LxButton.primary(
+              key: const Key('apply-next-round'),
+              onPressed: _nextApplyRound,
+              label: '下一局',
+              expand: false,
+            ),
+            const SizedBox(height: 8),
+            LxButton.secondary(
+              key: const Key('apply-round-leave'),
+              onPressed: () => Navigator.of(context).maybePop(),
+              label: '先到这里，下次接着做',
+              expand: false,
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     if (_index >= _items.length) {
       final spec = widget.spec ?? mathUnitManifest.first;
+      final lastApplyRound = _applyRound >= _applyRoundCount - 1;
+      if (_applyPhase && _multiRound && !lastApplyRound) {
+        return _applyRoundBreak(context);
+      }
       _notifySettled(
         _applyPhase,
-        _applyPhase ? _applyTracker.totalCorrect : _roundCorrect,
-        _applyPhase ? _applyTracker.totalAttempts : _roundTotal,
+        _applyPhase ? _applyCorrectAll : _roundCorrect,
+        _applyPhase ? _applyTotalAll : _roundTotal,
       );
       if (_applyPhase) {
         // MA-106：应用挑战结算也用共通结算页（乐乐、星级随首次正确率、下一步）。

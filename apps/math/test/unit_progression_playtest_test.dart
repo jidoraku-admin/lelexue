@@ -51,6 +51,11 @@ class _Run {
     for (var guard = 0; guard < 400; guard++) {
       await tester.pumpAndSettle();
       if (has(doneKey)) return;
+      if (has('apply-next-round')) {
+        // MA-302：应用挑战分局，局间点「下一局」。
+        await tester.tap(find.byKey(const Key('apply-next-round')));
+        continue;
+      }
       final skip = _skips.where(has).firstOrNull;
       if (skip != null) {
         await tester.tap(find.byKey(Key(skip)));

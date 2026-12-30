@@ -43,7 +43,15 @@ class Unit01Loader extends StatefulWidget {
     this.onSettled,
     this.onLessonSummary,
     this.lessonNo,
+    this.initialApplyCorrect = 0,
+    this.initialApplyTotal = 0,
+    this.onApplyCarryChanged,
   });
+
+  /// 应用挑战分局：前面各局累计的首次答对数、作答数，及变化回调（续做时不丢星）。
+  final int initialApplyCorrect;
+  final int initialApplyTotal;
+  final void Function(int correct, int total)? onApplyCarryChanged;
 
   /// 课号（场景图与考点文字用）。
   final int? lessonNo;
@@ -142,6 +150,8 @@ class _Unit01LoaderState extends State<Unit01Loader> {
         allowedGames: spec.allowedGames,
       );
       _apply = apply;
+      // 应用挑战、闯也要有同点备用题：答错回讲解后换题（与基础练习口径一致）。
+      await _loadVariants(file, spec);
       return apply;
     }
     final source = await (widget.loadSource ?? () => read(file))();
@@ -201,6 +211,9 @@ class _Unit01LoaderState extends State<Unit01Loader> {
             applyItems: _apply,
             variantItems: _variants,
             onLessonSummary: widget.onLessonSummary,
+            initialApplyCorrect: widget.initialApplyCorrect,
+            initialApplyTotal: widget.initialApplyTotal,
+            onApplyCarryChanged: widget.onApplyCarryChanged,
             startInApply: widget.applyOnly,
             guideOpening: widget.guideOpening,
             learnLesson: widget.learnLesson,

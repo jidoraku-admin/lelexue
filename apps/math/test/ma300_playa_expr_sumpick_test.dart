@@ -152,7 +152,7 @@ Future<void> _sumWalk(
     expect(
       find.byKey(const Key('sum-pick-next')),
       findsOneWidget,
-      reason: '${items[i].id} 按 solution 框完应出现「下一关」',
+      reason: '${items[i].id} 按 solution 框完应出现「下一题」',
     );
     await _tap(t, 'sum-pick-next');
   }

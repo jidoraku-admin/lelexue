@@ -56,20 +56,65 @@ class LearnLesson {
       if (s.type == 'keypoints') ...s.keyPoints,
   ];
 
-  /// 答错某知识点后要回看的屏（MA-204）：优先讲该点的「方法」屏，其次任何讲该点的屏
+  /// 答错某知识点后要回看的屏（MA-204）：优先讲该点的「方法」屏，其次讲该点的演示屏，再其次任何讲该点的屏
   /// （不含检查屏和「本课要点」总览）；都没有就回本课第一屏，不崩。
   int screenFor(String kpId) {
     int firstOf(bool Function(LearnScreen) ok) =>
         screens.indexWhere((s) => s.kps.contains(kpId) && ok(s));
     final method = firstOf((s) => s.type == 'method');
     if (method >= 0) return method;
+    // 没有「方法」屏时，先回演示屏（比情景引入屏更具体），再回其他讲该点的屏。
+    final demo = firstOf((s) => s.type == 'demo');
+    if (demo >= 0) return demo;
     final explain = firstOf(
       (s) => s.type != 'keypoints' && s.type != 'check',
     );
     if (explain >= 0) return explain;
     return 0;
   }
+
+  /// 玩法页答错后要回看的屏：先找讲同一种操作的「动一动」演示屏（如展开图→unfold、
+  /// 刻度尺→ruler、分数→fraction），再回本课知识点的方法屏（[screenFor]）。
+  /// [gameKind] 为 LessonStepKind 的名字；[kpIds] 为本课知识点。
+  int screenForGame(String gameKind, Iterable<String> kpIds) {
+    final kinds = _gameDemoKinds[gameKind] ?? const <String>[];
+    final own = kpIds.toSet();
+    for (final k in kinds) {
+      final i = screens.indexWhere(
+        (s) =>
+            s.type == 'demo' &&
+            s.demoKind == k &&
+            (s.kps.isEmpty || s.kps.any(own.contains)),
+      );
+      if (i >= 0) return i;
+    }
+    // 没有同类演示屏：本课第一个有「方法」屏的知识点；都没有回到第一个知识点。
+    for (final kp in kpIds) {
+      final i = screenFor(kp);
+      if (i > 0) return i;
+    }
+    return 0;
+  }
 }
+
+/// 各玩法对应的学页「动一动」演示种类（按优先级）。
+const Map<String, List<String>> _gameDemoKinds = {
+  'net': ['unfold'],
+  'length': ['ruler', 'steps'],
+  'ruler': ['ruler'],
+  'measure': ['scale', 'weigh'],
+  'expr': ['steps', 'brackets'],
+  'fraction': ['fraction'],
+  'fractionOps': ['fraction', 'steps'],
+  'angle': ['angle'],
+  'findAngle': ['angle'],
+  'geometry': ['line', 'compass'],
+  'pairing': ['steps', 'code'],
+  'placeValue': ['vertical', 'blocks'],
+  'sumPick': ['steps', 'blocks', 'estimate', 'fraction'],
+  'tilePlace': ['fraction', 'blocks', 'vertical', 'steps'],
+  'lineClear': ['fraction', 'blocks', 'vertical', 'steps'],
+};
 
 /// 学页检查题选项排布（MA-91）：数据里答案多在第 1 项，按题干种子做确定性洗牌
 /// 并重映射 answer，同一题每次顺序相同；答案越界时原样返回。

@@ -14,6 +14,7 @@ import 'learned_knowledge.dart';
 import 'math_settlement.dart';
 import 'angle_judge.dart' show AngleTarget;
 import 'find_angle_judge.dart';
+import 'math_verdict.dart';
 
 String findAngleFeedback(FindAngleItem item, Set<String> selected) {
   final r = judgeFindAngle(item, selected);
@@ -188,7 +189,10 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
         learned: knowledgeItems([
           for (var i = 0; i < _count; i++) widget.items[i].prompt,
         ], findAngleKnowledge),
-        onBack: widget.onBackToLearn,
+        // MA-301：结算页「回到课」是回课页（退出本页），不是再开一层「学」页叠在结算上。
+        onBack: widget.onBackToLearn == null
+            ? null
+            : () => Navigator.of(context).maybePop(),
       );
     }
     final item = _item;
@@ -240,15 +244,25 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
           if (_feedback != null) ...[
             const SizedBox(height: 8),
             MathEnsureVisible(
-              child: Text(_feedback!, key: const Key('find-angle-feedback')),
+              child: (_solved || _checked)
+                  ? MathVerdict(
+                      ok: _solved,
+                      child: Text(
+                        _feedback!,
+                        key: const Key('find-angle-feedback'),
+                      ),
+                    )
+                  : Text(_feedback!, key: const Key('find-angle-feedback')),
             ),
             if (!_solved && _checked && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('find-angle-hint')),
             if (!_solved && _checked && widget.onBackToLearn != null)
-              LxButton.secondary(
-                key: const Key('find-angle-learn'),
-                label: '回去看讲解',
-                onPressed: widget.onBackToLearn,
+              MathEnsureVisible(
+                child: LxButton.secondary(
+                  key: const Key('find-angle-learn'),
+                  label: '回去看讲解',
+                  onPressed: widget.onBackToLearn,
+                ),
               ),
           ],
         ],
@@ -416,7 +430,16 @@ class _MovableAngleToolState extends State<MovableAngleTool> {
   }
 
   /// MA-192：不方便拖（读屏、手指不稳）时，用「小一点／大一点」一次转 15°。
-  void _step(double delta) => _setDeg(_deg + delta);
+  /// MA-302：拖过之后角度不一定是 15 的倍数（如 144°），点按要先落到最近的 15° 刻度，
+  /// 这样无论从哪里起步，点几下都能落在 90° 上。
+  void _step(double delta) {
+    const grid = 15.0;
+    final k = _deg / grid;
+    final next = delta > 0
+        ? (k.floorToDouble() + 1) * grid
+        : (k.ceilToDouble() - 1) * grid;
+    _setDeg(next);
+  }
 
   void _setDeg(double v) {
     var a = v;
