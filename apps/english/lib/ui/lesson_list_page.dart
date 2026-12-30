@@ -1,6 +1,10 @@
+import 'english_settlement.dart' show GameOutcome;
+import '../domain/kp_codes.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -93,6 +97,8 @@ class _LessonListPageState extends State<LessonListPage> {
 
   Future<_Loaded> _load() async {
     final unit = await const UnitRepository().load(widget.assetPath);
+    // 当前学习位置（反馈入口据此补单元、课）。
+    LearningLocation.enterUnit('english', unit.code);
     final store = ProgressStore(unitCode: unit.code);
     await loadLearnContent(unit.code);
     final banks = await const QuestionTypeBankRepository().load(
@@ -153,6 +159,12 @@ class _LessonListPageState extends State<LessonListPage> {
     );
   }
 
+  void _enterLesson(_Loaded d, Lesson lesson) => LearningLocation.enterLesson(
+    'english',
+    d.unit.code,
+    '${lesson.number}',
+  );
+
   void _reload() {
     final next = _load();
     setState(() {
@@ -173,6 +185,7 @@ class _LessonListPageState extends State<LessonListPage> {
     Lesson lesson, {
     LearnScreenType? startAt,
   }) async {
+    _enterLesson(d, lesson);
     final content = learnContentForUnit(d.unit.code);
     if (content == null) return;
     Future<void> done() async {
@@ -283,6 +296,7 @@ class _LessonListPageState extends State<LessonListPage> {
     Lesson lesson, {
     bool resume = true,
   }) async {
+    _enterLesson(d, lesson);
     if (lessonNeedsLearnFirst(
       d.progress,
       lesson,
@@ -321,7 +335,9 @@ class _LessonListPageState extends State<LessonListPage> {
                 changed = true;
               }
             }
-            if (changed) await d.store.save(d.progress);
+            // 每个词/句的首答按知识点记下，达到 2★ 的点登记间隔复习（EN-T-802）。
+            final recorded = await _recordItems(d, stage, o);
+            if (changed || recorded) await d.store.save(d.progress);
           },
         ),
       ),
@@ -329,7 +345,29 @@ class _LessonListPageState extends State<LessonListPage> {
     if (mounted) _reload();
   }
 
+  static Future<KpCodes>? _kpCodes;
+
+  Future<bool> _recordItems(
+    _Loaded d,
+    PracticeStage stage,
+    GameOutcome o,
+  ) async {
+    if (o.items.isEmpty) return false;
+    final codes = await (_kpCodes ??= KpCodes.load(englishBundle));
+    final digits = RegExp(r'\d+').firstMatch(d.unit.code)?.group(0);
+    if (digits == null) return false;
+    return d.progress.recordGameItems(
+          o.items,
+          codes,
+          unitNo: 'u${digits.padLeft(2, '0')}',
+          levelId: stage.step.level.id,
+          now: DateTime.now(),
+        ) >
+        0;
+  }
+
   Future<void> _openStep(_Loaded d, Lesson lesson, LessonStep step) async {
+    _enterLesson(d, lesson);
     if (lessonNeedsLearnFirst(
       d.progress,
       lesson,
@@ -848,12 +886,19 @@ class _LessonListPageState extends State<LessonListPage> {
               key: ValueKey<String>('play-${lesson.number}-${g.key}'),
               label: '玩 · ${g.value.title}',
               expand: false,
-              onPressed: () => Navigator.of(context).push<void>(
-                MaterialPageRoute(
-                  builder: (_) =>
-                      g.value.build(widget.assetPath, lesson.number),
-                ),
-              ),
+              onPressed: () {
+                LearningLocation.enterLesson(
+                  'english',
+                  d.unit.code,
+                  '${lesson.number}',
+                );
+                Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        g.value.build(widget.assetPath, lesson.number),
+                  ),
+                );
+              },
             ),
         ],
       ),
