@@ -44,6 +44,12 @@ jobs:
           echo "pkgs=$(echo $PKGS | xargs)" >> "$GITHUB_OUTPUT"
           echo "测试包：${PKGS:-无}"
 
+      - name: 资源目录必须登记进 pubspec
+        if: steps.pk.outputs.pkgs != ''
+        run: |
+          pip install pyyaml >/dev/null 2>&1 || true
+          python3 scripts/check_pubspec_assets.py ${{ steps.pk.outputs.pkgs }}
+
       - name: analyze 与 test
         id: run
         if: steps.pk.outputs.pkgs != ''

@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart' show CachingAssetBundle, rootBundle;
+import 'package:lelexue_english/ui/english_settlement.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/match_clear_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -83,4 +84,37 @@ void main() {
       expect(find.textContaining('配成一对'), findsNothing);
     });
   }
+
+  testWidgets('EN-T-802：嵌入玩完把每个词的首答结果交给外层', (tester) async {
+    tester.view.physicalSize = const Size(390, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    GameOutcome? outcome;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MatchClearPage(assetPath: _unit, onFinished: (o) => outcome = o),
+      ),
+    );
+    await _settle(tester);
+    var guard = 0;
+    while (outcome == null && guard++ < 200) {
+      final cards = _cards();
+      if (cards.isEmpty) break;
+      final a = cards.first;
+      for (final b in cards.skip(1)) {
+        await tester.tap(find.byKey(ValueKey('$_prefix$a')));
+        await tester.pump();
+        await tester.tap(find.byKey(ValueKey('$_prefix$b')));
+        await tester.pump();
+        if (find.byKey(ValueKey('$_prefix$a')).evaluate().isEmpty) break;
+      }
+    }
+    await tester.pump(const Duration(seconds: 1));
+    expect(outcome, isNotNull);
+    expect(outcome!.items, isNotEmpty);
+    expect(
+      outcome!.items.where((e) => e.firstTry).length,
+      outcome!.firstTryCorrect,
+    );
+  });
 }
