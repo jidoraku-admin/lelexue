@@ -1,3 +1,4 @@
+import '../domain/lesson_point_summary.dart';
 import 'english_settlement.dart' show GameOutcome;
 import '../domain/kp_codes.dart';
 
@@ -320,6 +321,15 @@ class _LessonListPageState extends State<LessonListPage> {
           lesson: lesson.number,
           stages: stages,
           startAt: start,
+          summarize: (outcomes) async {
+            final codes = await (_kpCodes ??= KpCodes.load(englishBundle));
+            final digits = RegExp(r'\d+').firstMatch(d.unit.code)?.group(0);
+            return lessonPointSummary(
+              [for (final o in outcomes) o.items],
+              codes,
+              unitNo: 'u${(digits ?? '1').padLeft(2, '0')}',
+            );
+          },
           onStage: (stage, o) async {
             // 首答正确率 ≥80% 才给 1★（EN-T-804，不再「玩完即 1★」）；不到的标「还需再练」，不卡死。
             final stars = bankStepStars(o.firstTryCorrect, o.total);

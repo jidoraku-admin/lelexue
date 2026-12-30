@@ -7,7 +7,7 @@
 数据来源：docs/data/<科>-*-kp-map.json（课、点、学、练）、apps/<科>/assets 下题库与考试 JSON（含 /exam/ 的算考试）、
 docs/data/<科>-*-kp-tiers.json（了解类 aware 与并组 groups，写服务端码；有则按组合计）。
 号还没对齐的科（kp-idmap 未合并）按 kp-map 一侧的号匹配考试题（化学 KP-xxx、物理 ref、英语 en.g3a.*）；语文 kp-map 没有点编码，暂无法逐点核对。
-用法：python3 scripts/kpmap/mastery_coverage.py [--subject math] [--md out.md] [--strict]
+用法：python3 scripts/kpmap/mastery_coverage.py [--subject math] [--md out.md] [--strict] [--overlay 在途PR的文件目录]…
 """
 import glob, json, os, re, sys, collections
 
@@ -17,7 +17,15 @@ SEC_PER_Q = 25                       # 15 分钟 / 36 题 ≈ 25 秒
 KEYS = re.compile(r'^(knowledgePoints?|knowledge_points?|kpIds?|kp_ids?|kp|knowledgePointIds?)$')
 
 def load(p):
+    # 在途 PR 的同名相对路径文件优先（它是更新版）；后一个 --overlay 覆盖前一个
+    for ov in reversed(OVERLAYS):
+        q = os.path.join(ov, p) if not os.path.isabs(p) else None
+        if q and os.path.exists(q):
+            return json.load(open(q, encoding='utf-8'))
     return json.load(open(p, encoding='utf-8'))
+
+RETAGGED = {'math', 'chemistry'}   # 题库已全部按服务端码标注的科
+OVERLAYS = []   # --overlay DIR：把在途 PR 的 apps/<科>/assets、docs/data（映射、tiers）按相对路径覆盖/新增后一起算
 
 def bank_counts(sub):
     """服务端码/kp-map 码 -> (练习题数, 考试题数)，按字段名 knowledgePoints 等逐题计数。"""
@@ -32,15 +40,34 @@ def bank_counts(sub):
                 else: walk(v, target)
         elif isinstance(o, list):
             for x in o: walk(x, target)
-    for p in glob.glob(f'apps/{sub}/assets/**/*.json', recursive=True):
+    files = glob.glob(f'apps/{sub}/assets/**/*.json', recursive=True)
+    seen = {os.path.basename(f) for f in files}
+    for ov in OVERLAYS:   # 在途 PR 的文件按相对路径覆盖或新增（它是更新版）
+        for f in glob.glob(f'{ov}/apps/{sub}/assets/**/*.json', recursive=True):
+            rel = os.path.relpath(f, ov)
+            files = [x for x in files if x != rel] + [f]
+    for p in files:
         try: d = load(p)
         except Exception: continue
         walk(d, exam if '/exam/' in p else prac)
+
     return prac, exam
+
+def data_files(pattern):
+    fs = {os.path.basename(f): f for f in glob.glob(pattern)}
+    for ov in OVERLAYS:
+        for f in glob.glob(f'{ov}/{pattern}'): fs[os.path.basename(f)] = f
+    return list(fs.values())
+
+def idmap(sub):
+    m = {}
+    for p in data_files(f'docs/data/{sub}-*-kp-idmap.json'):
+        for e in load(p)['map']: m[e['mapId']] = e['serviceId']
+    return m
 
 def tiers(sub):
     aware, groups = set(), {}
-    for p in glob.glob(f'docs/data/{sub}-*-kp-tiers.json'):
+    for p in data_files(f'docs/data/{sub}-*-kp-tiers.json'):
         d = load(p)
         aware |= set(d.get('aware', []))
         for g, v in d.get('groups', {}).items(): groups[g] = v['members']
@@ -100,8 +127,15 @@ def run(sub):
     pts = points(sub)
     prac, exam = bank_counts(sub)
     aware, groups = tiers(sub)
+    imap = idmap(sub)   # 有映射：kp-map 号换成服务端码，练习题数按题库里该服务端码数
     rows, lessons = [], collections.OrderedDict()
     for (les, pid, name, cls, learn, q, ekeys) in pts:
+        sid = imap.get(pid)
+        if sid:
+            ekeys = ekeys + [sid]
+            # 题库已按服务端码重标的科（数学、化学）只数题库；其余科题库还没重标，取题库与 kp-map 一侧较大者
+            q = prac.get(sid, 0) if sub in RETAGGED else max(prac.get(sid, 0), q or 0)
+            pid = sid
         if q is None: q = prac.get(pid, 0)
         e = exam_key(sub, ekeys, exam)
         if pid in aware: cls = 'C'
@@ -110,15 +144,30 @@ def run(sub):
         if cls in MIN_PRACTICE:
             if q < SPARE[cls]: need.append(f'练习题差 {SPARE[cls] - q} 道（含备用）')
             if e < 1: need.append('考试无题')
-        rows.append((les, pid, name, cls, learn, q, e, need))
+        rows.append([les, pid, name, cls, learn, q, e, need])
         L = lessons.setdefault(les, {'pts': 0, 'q': 0, 'gap': 0})
         L['pts'] += 1
         if cls in MIN_PRACTICE: L['q'] += min(q, MIN_PRACTICE[cls])
         L['gap'] += 1 if need else 0
+    # 并组：组内每个点至少 1 次、合计 >= 5 次即算练习够；考试只要组内有一道。组内点的「练习题差」「考试无题」不再单独算。
+    by = {r[1]: r for r in rows}
+    for gid, members in groups.items():
+        mem = [by[m] for m in members if m in by]
+        if not mem: continue
+        tot, tot_e = sum(r[5] for r in mem), sum(r[6] for r in mem)
+        ok_p = tot >= 5 and all(r[5] >= 1 for r in mem)
+        for r in mem:
+            r[7] = [n for n in r[7] if not (n.startswith('练习题差') and ok_p) and not (n == '考试无题' and tot_e >= 1)]
+            if not ok_p and not any(n.startswith('练习题差') for n in r[7]):
+                r[7].append(f'整组练习合计 {tot} 次，不足 5 或有点没问到')
+    for l in lessons.values(): l['gap'] = 0
+    for r in rows:
+        if r[7]: lessons[r[0]]['gap'] += 1
     return rows, lessons
 
 def main(argv):
     only = argv[argv.index('--subject') + 1] if '--subject' in argv else None
+    OVERLAYS.extend(argv[i + 1] for i, a in enumerate(argv) if a == '--overlay')
     md = argv[argv.index('--md') + 1] if '--md' in argv else None
     lines, total_gap = ['# 五科每课「学、练、考」覆盖总表（脚本生成）', '', '代码追踪，非真人验证。缺口 0 才算过。', ''], 0
     for sub in ('math', 'chinese', 'physics', 'chemistry', 'english'):

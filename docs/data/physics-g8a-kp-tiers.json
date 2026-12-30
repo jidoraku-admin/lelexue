@@ -1,0 +1,506 @@
+{
+ "subject": "physics",
+ "edition": "pep-g8a",
+ "note": "核心/了解分层与掌握分组（编码不动；格式见 packages/shared MasteryTiers）；由 apps/physics/tool/kp_tiers.py 生成",
+ "aware": [
+  "physics.g8.v1.u01.k014",
+  "physics.g8.v1.u01.k016",
+  "physics.g8.v1.u01.k018",
+  "physics.g8.v1.u01.k031",
+  "physics.g8.v1.u01.k036",
+  "physics.g8.v1.u02.k011",
+  "physics.g8.v1.u02.k017",
+  "physics.g8.v1.u02.k021",
+  "physics.g8.v1.u02.k022",
+  "physics.g8.v1.u02.k026",
+  "physics.g8.v1.u02.k031",
+  "physics.g8.v1.u02.k035",
+  "physics.g8.v1.u02.k037",
+  "physics.g8.v1.u03.k015",
+  "physics.g8.v1.u03.k016",
+  "physics.g8.v1.u03.k017",
+  "physics.g8.v1.u03.k023",
+  "physics.g8.v1.u03.k025",
+  "physics.g8.v1.u03.k026",
+  "physics.g8.v1.u03.k029",
+  "physics.g8.v1.u03.k030",
+  "physics.g8.v1.u03.k032",
+  "physics.g8.v1.u03.k039",
+  "physics.g8.v1.u03.k046",
+  "physics.g8.v1.u04.k010",
+  "physics.g8.v1.u04.k013",
+  "physics.g8.v1.u04.k016",
+  "physics.g8.v1.u04.k017",
+  "physics.g8.v1.u04.k024",
+  "physics.g8.v1.u04.k028",
+  "physics.g8.v1.u04.k029",
+  "physics.g8.v1.u04.k036",
+  "physics.g8.v1.u04.k040",
+  "physics.g8.v1.u04.k041",
+  "physics.g8.v1.u05.k011",
+  "physics.g8.v1.u05.k013",
+  "physics.g8.v1.u05.k015",
+  "physics.g8.v1.u05.k016",
+  "physics.g8.v1.u05.k021",
+  "physics.g8.v1.u05.k022",
+  "physics.g8.v1.u05.k032",
+  "physics.g8.v1.u05.k033",
+  "physics.g8.v1.u05.k039",
+  "physics.g8.v1.u06.k012",
+  "physics.g8.v1.u06.k013",
+  "physics.g8.v1.u06.k017",
+  "physics.g8.v1.u06.k024",
+  "physics.g8.v1.u06.k029",
+  "physics.g8.v1.u06.k034"
+ ],
+ "groups": {
+  "g01": {
+   "name": "单位与换算",
+   "members": [
+    "physics.g8.v1.u01.k010",
+    "physics.g8.v1.u01.k011",
+    "physics.g8.v1.u01.k015"
+   ]
+  },
+  "g02": {
+   "name": "刻度尺的读数与使用",
+   "members": [
+    "physics.g8.v1.u01.k012",
+    "physics.g8.v1.u01.k013"
+   ]
+  },
+  "g03": {
+   "name": "误差",
+   "members": [
+    "physics.g8.v1.u01.k017"
+   ]
+  },
+  "g04": {
+   "name": "机械运动与参照物判断",
+   "members": [
+    "physics.g8.v1.u01.k019",
+    "physics.g8.v1.u01.k020"
+   ]
+  },
+  "g05": {
+   "name": "参照物选择与相对性",
+   "members": [
+    "physics.g8.v1.u01.k021",
+    "physics.g8.v1.u01.k022"
+   ]
+  },
+  "g06": {
+   "name": "比较快慢与速度公式单位",
+   "members": [
+    "physics.g8.v1.u01.k023",
+    "physics.g8.v1.u01.k024",
+    "physics.g8.v1.u01.k025"
+   ]
+  },
+  "g07": {
+   "name": "匀速、变速与曲直线分类",
+   "members": [
+    "physics.g8.v1.u01.k026",
+    "physics.g8.v1.u01.k027",
+    "physics.g8.v1.u01.k028"
+   ]
+  },
+  "g08": {
+   "name": "平均速度及其计算",
+   "members": [
+    "physics.g8.v1.u01.k029",
+    "physics.g8.v1.u01.k030"
+   ]
+  },
+  "g09": {
+   "name": "测速原理与区间测速",
+   "members": [
+    "physics.g8.v1.u01.k032",
+    "physics.g8.v1.u01.k033"
+   ]
+  },
+  "g10": {
+   "name": "斜面小车测平均速度",
+   "members": [
+    "physics.g8.v1.u01.k034",
+    "physics.g8.v1.u01.k035"
+   ]
+  },
+  "g11": {
+   "name": "振动发声与传声需介质",
+   "members": [
+    "physics.g8.v1.u02.k010",
+    "physics.g8.v1.u02.k012"
+   ]
+  },
+  "g12": {
+   "name": "各介质传声与声波",
+   "members": [
+    "physics.g8.v1.u02.k013",
+    "physics.g8.v1.u02.k014"
+   ]
+  },
+  "g13": {
+   "name": "声速与回声",
+   "members": [
+    "physics.g8.v1.u02.k015",
+    "physics.g8.v1.u02.k016"
+   ]
+  },
+  "g14": {
+   "name": "音调与频率",
+   "members": [
+    "physics.g8.v1.u02.k018",
+    "physics.g8.v1.u02.k019",
+    "physics.g8.v1.u02.k020"
+   ]
+  },
+  "g15": {
+   "name": "响度与音色",
+   "members": [
+    "physics.g8.v1.u02.k023",
+    "physics.g8.v1.u02.k024",
+    "physics.g8.v1.u02.k025"
+   ]
+  },
+  "g16": {
+   "name": "声传递信息的实例",
+   "members": [
+    "physics.g8.v1.u02.k027",
+    "physics.g8.v1.u02.k028",
+    "physics.g8.v1.u02.k030"
+   ]
+  },
+  "g17": {
+   "name": "回声测距",
+   "members": [
+    "physics.g8.v1.u02.k029",
+    "physics.g8.v1.u02.k034"
+   ]
+  },
+  "g18": {
+   "name": "声传递能量",
+   "members": [
+    "physics.g8.v1.u02.k032",
+    "physics.g8.v1.u02.k033"
+   ]
+  },
+  "g19": {
+   "name": "噪声与分贝",
+   "members": [
+    "physics.g8.v1.u02.k036",
+    "physics.g8.v1.u02.k038"
+   ]
+  },
+  "g20": {
+   "name": "声级、危害",
+   "members": [
+    "physics.g8.v1.u02.k039",
+    "physics.g8.v1.u02.k040"
+   ]
+  },
+  "g21": {
+   "name": "控制噪声",
+   "members": [
+    "physics.g8.v1.u02.k041",
+    "physics.g8.v1.u02.k042"
+   ]
+  },
+  "g22": {
+   "name": "隔音方案设计",
+   "members": [
+    "physics.g8.v1.u02.k043",
+    "physics.g8.v1.u02.k044"
+   ]
+  },
+  "g23": {
+   "name": "隔音测试与评价",
+   "members": [
+    "physics.g8.v1.u02.k045",
+    "physics.g8.v1.u02.k046"
+   ]
+  },
+  "g24": {
+   "name": "温度与温度计原理",
+   "members": [
+    "physics.g8.v1.u03.k010",
+    "physics.g8.v1.u03.k011"
+   ]
+  },
+  "g25": {
+   "name": "摄氏温度与温度计使用",
+   "members": [
+    "physics.g8.v1.u03.k012",
+    "physics.g8.v1.u03.k013",
+    "physics.g8.v1.u03.k014"
+   ]
+  },
+  "g26": {
+   "name": "物态变化与熔化实验",
+   "members": [
+    "physics.g8.v1.u03.k018",
+    "physics.g8.v1.u03.k019",
+    "physics.g8.v1.u03.k020"
+   ]
+  },
+  "g27": {
+   "name": "晶体、熔点与吸放热",
+   "members": [
+    "physics.g8.v1.u03.k021",
+    "physics.g8.v1.u03.k022",
+    "physics.g8.v1.u03.k024"
+   ]
+  },
+  "g28": {
+   "name": "沸腾",
+   "members": [
+    "physics.g8.v1.u03.k027",
+    "physics.g8.v1.u03.k028",
+    "physics.g8.v1.u03.k031"
+   ]
+  },
+  "g29": {
+   "name": "蒸发",
+   "members": [
+    "physics.g8.v1.u03.k033",
+    "physics.g8.v1.u03.k034",
+    "physics.g8.v1.u03.k035"
+   ]
+  },
+  "g30": {
+   "name": "液化",
+   "members": [
+    "physics.g8.v1.u03.k036",
+    "physics.g8.v1.u03.k037",
+    "physics.g8.v1.u03.k038"
+   ]
+  },
+  "g31": {
+   "name": "升华与凝华现象",
+   "members": [
+    "physics.g8.v1.u03.k040",
+    "physics.g8.v1.u03.k041",
+    "physics.g8.v1.u03.k042"
+   ]
+  },
+  "g32": {
+   "name": "吸放热与水的三态循环",
+   "members": [
+    "physics.g8.v1.u03.k043",
+    "physics.g8.v1.u03.k044",
+    "physics.g8.v1.u03.k045"
+   ]
+  },
+  "g33": {
+   "name": "厨房现象归类与小火",
+   "members": [
+    "physics.g8.v1.u03.k047",
+    "physics.g8.v1.u03.k048"
+   ]
+  },
+  "g34": {
+   "name": "烫伤避让与改进建议",
+   "members": [
+    "physics.g8.v1.u03.k049",
+    "physics.g8.v1.u03.k050"
+   ]
+  },
+  "g35": {
+   "name": "直线传播与光线",
+   "members": [
+    "physics.g8.v1.u04.k011",
+    "physics.g8.v1.u04.k012"
+   ]
+  },
+  "g36": {
+   "name": "影子与小孔成像",
+   "members": [
+    "physics.g8.v1.u04.k014",
+    "physics.g8.v1.u04.k015"
+   ]
+  },
+  "g37": {
+   "name": "反射现象、镜面与漫反射",
+   "members": [
+    "physics.g8.v1.u04.k018",
+    "physics.g8.v1.u04.k019",
+    "physics.g8.v1.u04.k023"
+   ]
+  },
+  "g38": {
+   "name": "反射定律与光路可逆",
+   "members": [
+    "physics.g8.v1.u04.k020",
+    "physics.g8.v1.u04.k021",
+    "physics.g8.v1.u04.k022"
+   ]
+  },
+  "g39": {
+   "name": "平面镜成像",
+   "members": [
+    "physics.g8.v1.u04.k025",
+    "physics.g8.v1.u04.k026",
+    "physics.g8.v1.u04.k027"
+   ]
+  },
+  "g40": {
+   "name": "折射现象与规律",
+   "members": [
+    "physics.g8.v1.u04.k030",
+    "physics.g8.v1.u04.k031",
+    "physics.g8.v1.u04.k032"
+   ]
+  },
+  "g41": {
+   "name": "垂直入射、可逆与池水变浅",
+   "members": [
+    "physics.g8.v1.u04.k033",
+    "physics.g8.v1.u04.k034",
+    "physics.g8.v1.u04.k035"
+   ]
+  },
+  "g42": {
+   "name": "色散与彩虹",
+   "members": [
+    "physics.g8.v1.u04.k037",
+    "physics.g8.v1.u04.k038"
+   ]
+  },
+  "g43": {
+   "name": "色光三原色",
+   "members": [
+    "physics.g8.v1.u04.k039"
+   ]
+  },
+  "g44": {
+   "name": "透镜与焦点",
+   "members": [
+    "physics.g8.v1.u05.k010",
+    "physics.g8.v1.u05.k012",
+    "physics.g8.v1.u05.k014"
+   ]
+  },
+  "g45": {
+   "name": "照相机与投影仪成像性质",
+   "members": [
+    "physics.g8.v1.u05.k017",
+    "physics.g8.v1.u05.k018"
+   ]
+  },
+  "g46": {
+   "name": "放大镜与实像虚像",
+   "members": [
+    "physics.g8.v1.u05.k019",
+    "physics.g8.v1.u05.k020"
+   ]
+  },
+  "g47": {
+   "name": "物距与像的虚实大小",
+   "members": [
+    "physics.g8.v1.u05.k023",
+    "physics.g8.v1.u05.k024"
+   ]
+  },
+  "g48": {
+   "name": "成像规律与物距像距",
+   "members": [
+    "physics.g8.v1.u05.k025",
+    "physics.g8.v1.u05.k026"
+   ]
+  },
+  "g49": {
+   "name": "眼睛成像与调节",
+   "members": [
+    "physics.g8.v1.u05.k027",
+    "physics.g8.v1.u05.k028",
+    "physics.g8.v1.u05.k029"
+   ]
+  },
+  "g50": {
+   "name": "近视远视与矫正",
+   "members": [
+    "physics.g8.v1.u05.k030",
+    "physics.g8.v1.u05.k031"
+   ]
+  },
+  "g51": {
+   "name": "望远镜原理与视角",
+   "members": [
+    "physics.g8.v1.u05.k034",
+    "physics.g8.v1.u05.k035"
+   ]
+  },
+  "g52": {
+   "name": "倍率、选镜与制作",
+   "members": [
+    "physics.g8.v1.u05.k036",
+    "physics.g8.v1.u05.k037",
+    "physics.g8.v1.u05.k038"
+   ]
+  },
+  "g53": {
+   "name": "质量及其单位",
+   "members": [
+    "physics.g8.v1.u06.k010",
+    "physics.g8.v1.u06.k011"
+   ]
+  },
+  "g54": {
+   "name": "托盘天平的使用",
+   "members": [
+    "physics.g8.v1.u06.k014",
+    "physics.g8.v1.u06.k015",
+    "physics.g8.v1.u06.k016"
+   ]
+  },
+  "g55": {
+   "name": "探究质量与体积、密度定义",
+   "members": [
+    "physics.g8.v1.u06.k018",
+    "physics.g8.v1.u06.k019"
+   ]
+  },
+  "g56": {
+   "name": "密度单位与密度表",
+   "members": [
+    "physics.g8.v1.u06.k020",
+    "physics.g8.v1.u06.k021"
+   ]
+  },
+  "g57": {
+   "name": "密度计算与性质",
+   "members": [
+    "physics.g8.v1.u06.k022",
+    "physics.g8.v1.u06.k023"
+   ]
+  },
+  "g58": {
+   "name": "量筒的使用与测体积",
+   "members": [
+    "physics.g8.v1.u06.k025",
+    "physics.g8.v1.u06.k027"
+   ]
+  },
+  "g59": {
+   "name": "测盐水与小石块密度",
+   "members": [
+    "physics.g8.v1.u06.k026",
+    "physics.g8.v1.u06.k028"
+   ]
+  },
+  "g60": {
+   "name": "由密度求质量与体积",
+   "members": [
+    "physics.g8.v1.u06.k030",
+    "physics.g8.v1.u06.k031"
+   ]
+  },
+  "g61": {
+   "name": "鉴别物质与选材",
+   "members": [
+    "physics.g8.v1.u06.k032",
+    "physics.g8.v1.u06.k033"
+   ]
+  }
+ }
+}

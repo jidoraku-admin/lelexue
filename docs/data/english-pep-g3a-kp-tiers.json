@@ -1,0 +1,52 @@
+{
+ "idSpace": "kpmap",
+ "note": "草稿（总监 2026-12-30）：了解类=kp-map 里 class C；字词类 B 按同一课内（Part）并成一组。号现在是 kp-map 一侧；EN-T-840 写好 kp-idmap 后改成服务端码 english.g3.v1.uNN.kNNN。待英语线程确认。",
+ "subject": "english",
+ "edition": "pep-g3a",
+ "aware": [
+  "en.g3a.back.app1-songs",
+  "en.g3a.back.app2-chants",
+  "en.g3a.back.app3-unit-words",
+  "en.g3a.back.app4-vocabulary",
+  "en.g3a.back.app5-expressions",
+  "en.g3a.back.app6-alphabet",
+  "en.g3a.back.revision",
+  "en.g3a.u01.a.open",
+  "en.g3a.u01.a.role-play",
+  "en.g3a.u01.b.activities",
+  "en.g3a.u02.a.open",
+  "en.g3a.u02.a.sing-play",
+  "en.g3a.u02.b.activities",
+  "en.g3a.u03.a.listen-do",
+  "en.g3a.u03.a.open",
+  "en.g3a.u03.a.survey",
+  "en.g3a.u03.b.activities",
+  "en.g3a.u04.a.activities",
+  "en.g3a.u04.a.open",
+  "en.g3a.u04.b.activities",
+  "en.g3a.u05.a.activities",
+  "en.g3a.u05.a.open",
+  "en.g3a.u05.b.activities",
+  "en.g3a.u06.a.activities",
+  "en.g3a.u06.a.open",
+  "en.g3a.u06.b.activities",
+  "en.g3a.u06.b.chant-body",
+  "en.g3a.u06.b.odd-even"
+ ],
+ "groups": {
+  "en-unit1-a-words": {
+   "name": "Unit 1 A 词汇组",
+   "members": [
+    "en.g3a.u01.a.words-name-nice",
+    "en.g3a.u01.a.letters-sounds"
+   ]
+  },
+  "en-unit6-a-words": {
+   "name": "Unit 6 A 词汇组",
+   "members": [
+    "en.g3a.u06.a.words-old-year",
+    "en.g3a.u06.a.letters-sounds"
+   ]
+  }
+ }
+}
