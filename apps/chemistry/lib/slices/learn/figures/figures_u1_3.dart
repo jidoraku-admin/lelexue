@@ -3,8 +3,10 @@
 
 import 'figure_kit.dart';
 import 'u01/fig_u01_l2_s5.dart';
+import 'u01/fig_u01_l2_s7.dart';
 import 'u02/fig_u02_l1_air.dart';
 import 'u02/fig_u02_l1_phosphorus.dart';
+import 'u02/fig_u02_l2_burn.dart';
 import 'u03/fig_u03_l1_react.dart';
 import 'u03/fig_u03_l1_s3.dart';
 import 'u03/fig_u03_l1_s4.dart';
@@ -13,8 +15,12 @@ import 'u03/fig_u03_l2_atoms.dart';
 
 final Map<String, ScreenFigureBuilder> kFiguresU1to3 = {
   'u01.l2#5': (c) => const CylinderReadingFigure(),
+  'u01.l2#7': (c) => const TightnessFigure(),
   'u02.l1#2': (c) => const AirCompositionFigure(),
   'u02.l1#3': (c) => const PhosphorusAirFigure(),
+  'u02.l2#3': (c) => const BurnCompareFigure(initial: BurnSubstance.charcoal),
+  'u02.l2#4': (c) => const BurnCompareFigure(initial: BurnSubstance.iron),
+  'u02.l2#5': (c) => const BurnCompareFigure(),
   'u03.l1#3': (c) => const HeatMotionFigure(),
   'u03.l1#4': (c) => const DiffusionFigure(),
   'u03.l1#5': (c) => const StageDiagramFigure(lessonId: 'u03.l1'),
