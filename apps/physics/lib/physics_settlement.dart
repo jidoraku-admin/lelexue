@@ -55,6 +55,54 @@ class _PhysicsSettlementState extends State<PhysicsSettlement> {
     }
   }
 
+  bool _wide(BuildContext context) =>
+      MediaQuery.sizeOf(context).width >= kTemplateWideBreakpoint;
+
+  /// 电脑版：与共用版面同样左乐乐星级、右错题/要点卡，但右卡高度随内容、两块都垂直居中，
+  /// 错题少时不留大片空白（共用 SettlementLayout 会把右卡拉到满高）。
+  Widget _wideBody(int correct, int total) {
+    return Row(
+      key: const Key('physics-settlement-wide'),
+      children: [
+        Expanded(
+          flex: 5,
+          child: SettlementPanel(
+            firstTryCorrect: correct,
+            total: total,
+            rewardText: widget.summaryLine,
+            completed: true,
+            pinActions: true,
+          ),
+        ),
+        const SizedBox(width: 20),
+        Expanded(
+          flex: 6,
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(0, 16, 16, 8),
+              child: LxCard(
+                key: const Key('settlement-learned-card'),
+                padding: EdgeInsets.zero,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: MediaQuery.sizeOf(context).height - 220,
+                  ),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(20),
+                    child: SettlementLearnedList(
+                      items: widget.learned,
+                      title: widget.learnedTitle,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final correct = widget.results.where((r) => r).length;
@@ -89,13 +137,15 @@ class _PhysicsSettlementState extends State<PhysicsSettlement> {
     final body = Column(
       children: [
         Expanded(
-          child: SettlementLayout(
-            firstTryCorrect: correct,
-            total: total,
-            rewardText: widget.summaryLine,
-            learned: widget.learned,
-            learnedTitle: widget.learnedTitle,
-          ),
+          child: _wide(context) && widget.learned.isNotEmpty
+              ? _wideBody(correct, total)
+              : SettlementLayout(
+                  firstTryCorrect: correct,
+                  total: total,
+                  rewardText: widget.summaryLine,
+                  learned: widget.learned,
+                  learnedTitle: widget.learnedTitle,
+                ),
         ),
         if (replayTap != null)
           LessonBottomBar(

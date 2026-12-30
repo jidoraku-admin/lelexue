@@ -324,9 +324,8 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
       options: PracticeOptionGrid(
         children: [
           for (var i = 0; i < q.options.length; i++)
-            // 手机答错后反馈占大半屏：只留「你选的 ✗」和「正确的 ✓」两项，同屏看全。
-            if (!(tight && wrongNow && i != chosen && i != q.correctIndex))
-              PracticeOption(
+            // 手机答错后反馈占大半屏：题卡区可上下滑，四个选项都能滑到。
+            PracticeOption(
                 key: Key('choice-option-$i'),
                 subject: 'physics',
                 label: q.options[i],
@@ -360,14 +359,24 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
                       '${q.explain == null ? widget.level.wrongFeedback : '这道题的关键：${q.explain}'}',
                   onContinue: _next,
                 ),
-              if (wrongNow && widget.onGoLearn != null) ...[
-                const SizedBox(height: 8),
-                LxButton.secondary(
-                  key: const Key('practice-back-to-learn'),
-                  onPressed: () => widget.onGoLearn!(0),
-                  label: widget.level.text('backToLearn'),
+              if (wrongNow && widget.onGoLearn != null)
+                // 「回到学习」放进同一块讲解底色里，和讲解框同宽，一眼是一个整体。
+                ColoredBox(
+                  color: LxColors.explainBg,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 360),
+                        child: LxButton.secondary(
+                          key: const Key('practice-back-to-learn'),
+                          onPressed: () => widget.onGoLearn!(0),
+                          label: widget.level.text('backToLearn'),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
-              ],
               if (correct) ...[
                 const SizedBox(height: 8),
                 LxButton.primary(
@@ -472,7 +481,7 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
                 : [
                     for (final q in _missed)
                       SettlementLearnedItem(
-                        title: '错题：${q.prompt}',
+                        title: _stripGuide(q.prompt),
                         explanation:
                             '正确答案：${q.options[q.correctIndex]}。'
                             '${q.explain ?? ''}',
@@ -559,3 +568,7 @@ class _NarrowInfo extends StatelessWidget {
     ],
   );
 }
+
+/// 错题列表里只写题干本身：去掉「灯灯：」这类说话人前缀。
+String _stripGuide(String prompt) =>
+    prompt.replaceFirst(RegExp(r'^\s*灯灯[:：]\s*'), '');
