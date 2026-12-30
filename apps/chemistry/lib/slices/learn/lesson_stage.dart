@@ -15,9 +15,14 @@ const Rect kApparatusArea = Rect.fromLTRB(0.50, 0.30, 0.97, 0.97);
 /// 哪些课要叠装置（课 id 如 u02.l3）。新增课只需在这里加一行并写对应的 painter。
 const Map<String, ApparatusKind> kStageApparatus = {
   'u02.l3': ApparatusKind.heatSolidWaterCollect,
+  'u02.a1': ApparatusKind.heatSolidWaterCollect,
+  'u04.l2': ApparatusKind.electrolysis,
+  'u04.a2': ApparatusKind.electrolysis,
+  'u06.l3': ApparatusKind.co2Prep,
+  'u06.a3': ApparatusKind.co2Prep,
 };
 
-enum ApparatusKind { heatSolidWaterCollect }
+enum ApparatusKind { heatSolidWaterCollect, electrolysis, co2Prep }
 
 /// 舞台：[background] 为情景图（可空），[lessonId] 如 u02.l3。
 class ChemLessonStage extends StatelessWidget {
@@ -86,6 +91,10 @@ class _ApparatusPainter extends CustomPainter {
     switch (kind) {
       case ApparatusKind.heatSolidWaterCollect:
         _heatSolidWater(canvas, size);
+      case ApparatusKind.electrolysis:
+        _electrolysis(canvas, size);
+      case ApparatusKind.co2Prep:
+        _co2Prep(canvas, size);
     }
   }
 
@@ -392,6 +401,289 @@ class _ApparatusPainter extends CustomPainter {
         fill(const Color(0xCCFFFFFF)),
       );
     }
+  }
+
+  Paint _ln(double w, Color c, [double k = 1]) => Paint()
+    ..color = c
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = math.max(1.2, w * 0.007) * k
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round;
+  Paint _fl(Color c) => Paint()..color = c;
+
+  /// 电解水（课本 P78 装置）：水槽里两支倒立的玻璃管（各套一根电极），通直流电；
+  /// 与电源负极相连的一管气体约是另一管的 2 倍。电源只画结构和正负记号，不写字。
+  void _electrolysis(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    Offset p(double x, double y) => Offset(x * w, y * h);
+    const edge = Color(0xFF7F9ABF);
+    const glass = Color(0x55D6EBFF);
+    const waterC = Color(0xFF8FD0F2);
+    const metal = Color(0xFF6F7C92);
+    final line = _ln(h, edge);
+
+    // 水槽
+    final tr = Rect.fromLTRB(0.06 * w, 0.58 * h, 0.64 * w, 0.84 * h);
+    final trRR = RRect.fromRectAndCorners(
+      tr,
+      bottomLeft: Radius.circular(h * .05),
+      bottomRight: Radius.circular(h * .05),
+    );
+    canvas.drawRRect(trRR, _fl(glass));
+    final surf = 0.64 * h;
+    canvas.drawRRect(
+      RRect.fromRectAndCorners(
+        Rect.fromLTRB(tr.left, surf, tr.right, tr.bottom),
+        bottomLeft: Radius.circular(h * .05),
+        bottomRight: Radius.circular(h * .05),
+      ),
+      _fl(waterC.withValues(alpha: .6)),
+    );
+    canvas.drawRRect(trRR, line);
+
+    // 两支倒立管：负极管气体多（约 2 份），正极管气体少（约 1 份）
+    void tube(double cx, double gasBottom, {required bool neg}) {
+      final left = (cx - 0.055) * w;
+      final right = (cx + 0.055) * w;
+      final top = 0.10 * h;
+      final bottom = 0.80 * h;
+      final r = (right - left) / 2;
+      final body = Path()
+        ..moveTo(left, bottom)
+        ..lineTo(left, top + r)
+        ..arcToPoint(Offset(right, top + r), radius: Radius.circular(r))
+        ..lineTo(right, bottom);
+      canvas.save();
+      canvas.clipPath(Path.from(body)..close());
+      canvas.drawRect(
+        Rect.fromLTRB(left, top, right, bottom),
+        _fl(const Color(0x66EAF6FF)),
+      );
+      canvas.drawRect(
+        Rect.fromLTRB(left, gasBottom * h, right, bottom),
+        _fl(waterC.withValues(alpha: .8)),
+      );
+      canvas.drawLine(
+        Offset(left, gasBottom * h),
+        Offset(right, gasBottom * h),
+        _ln(h, const Color(0xCCFFFFFF), 1.4),
+      );
+      canvas.restore();
+      canvas.drawPath(body, line);
+      canvas.drawLine(
+        Offset(left + r * .45, top + r * 1.2),
+        Offset(left + r * .45, gasBottom * h - h * .04),
+        _ln(h, const Color(0xCCFFFFFF), 2),
+      );
+      // 电极：从槽底伸进管里
+      final ex = cx * w;
+      canvas.drawRect(
+        Rect.fromLTRB(ex - w * .006, 0.64 * h, ex + w * .006, 0.84 * h),
+        _fl(const Color(0xFF3F4756)),
+      );
+      // 电极上冒出的气泡
+      for (var i = 0; i < 3; i++) {
+        canvas.drawCircle(
+          Offset(ex + (i - 1) * w * .012, 0.62 * h - i * h * .045),
+          h * .014,
+          _fl(const Color(0xCCFFFFFF)),
+        );
+      }
+    }
+
+    tube(0.20, 0.10 + 0.52 * 0.64, neg: true); // 气体约 2 份
+    tube(0.44, 0.10 + 0.26 * 0.64, neg: false); // 气体约 1 份（上半管比下面更满）
+
+    // 电源（右侧）：小方盒，上面两个接线柱，加减记号用线画
+    final box = Rect.fromLTRB(0.72 * w, 0.62 * h, 0.94 * w, 0.90 * h);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(box, Radius.circular(h * .03)),
+      _fl(const Color(0xFFDCE4EE)),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(box, Radius.circular(h * .03)),
+      line,
+    );
+    final negT = Offset(0.76 * w, 0.62 * h);
+    final posT = Offset(0.90 * w, 0.62 * h);
+    for (final t in [negT, posT]) {
+      canvas.drawCircle(t, h * .018, _fl(metal));
+    }
+    final mk = _ln(h, const Color(0xFF3F4756), 1.6);
+    canvas.drawLine(
+      negT + Offset(-w * .012, -h * .06),
+      negT + Offset(w * .012, -h * .06),
+      mk,
+    );
+    canvas.drawLine(
+      posT + Offset(-w * .012, -h * .06),
+      posT + Offset(w * .012, -h * .06),
+      mk,
+    );
+    canvas.drawLine(
+      posT + Offset(0, -h * .06 - w * .012),
+      posT + Offset(0, -h * .06 + w * .012),
+      mk,
+    );
+
+    // 导线：负极管电极 → 电源负极；正极管电极 → 电源正极
+    final wire = _ln(h, const Color(0xFF55627A), 1.4);
+    final wA = Path()
+      ..moveTo(p(0.20, 0.84).dx, p(0.20, 0.84).dy)
+      ..lineTo(p(0.20, 0.93).dx, p(0.20, 0.93).dy)
+      ..lineTo(p(0.76, 0.93).dx, p(0.76, 0.93).dy)
+      ..lineTo(negT.dx, negT.dy + h * .03);
+    final wB = Path()
+      ..moveTo(p(0.44, 0.84).dx, p(0.44, 0.84).dy)
+      ..lineTo(p(0.44, 0.97).dx, p(0.44, 0.97).dy)
+      ..lineTo(p(0.90, 0.97).dx, p(0.90, 0.97).dy)
+      ..lineTo(posT.dx, posT.dy + h * .03);
+    canvas.drawPath(wA, wire);
+    canvas.drawPath(wB, wire);
+  }
+
+  /// 实验室制二氧化碳（课本 P113 装置）：锥形瓶里放大理石，经双孔橡皮塞插长颈漏斗
+  /// （下端浸在液面以下）和导管（刚伸出塞子），导管通到集气瓶底，向上排空气法，瓶口盖玻璃片。
+  void _co2Prep(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    const edge = Color(0xFF7F9ABF);
+    const glass = Color(0x55D6EBFF);
+    final line = _ln(h, edge);
+    final cx = 0.22 * w;
+
+    // 锥形瓶
+    final neckL = cx - 0.035 * w, neckR = cx + 0.035 * w;
+    final neckTop = 0.38 * h, shoulder = 0.54 * h, base = 0.94 * h;
+    final halfBase = 0.15 * w;
+    final flask = Path()
+      ..moveTo(neckL, neckTop)
+      ..lineTo(neckL, shoulder)
+      ..lineTo(cx - halfBase, base - h * .04)
+      ..quadraticBezierTo(cx - halfBase, base, cx - halfBase + h * .04, base)
+      ..lineTo(cx + halfBase - h * .04, base)
+      ..quadraticBezierTo(cx + halfBase, base, cx + halfBase, base - h * .04)
+      ..lineTo(neckR, shoulder)
+      ..lineTo(neckR, neckTop);
+    canvas.save();
+    canvas.clipPath(Path.from(flask)..close());
+    canvas.drawRect(Rect.fromLTWH(0, 0, w, h), _fl(const Color(0x33EAF6FF)));
+    final liquidTop = 0.76 * h;
+    canvas.drawRect(
+      Rect.fromLTRB(0, liquidTop, w, h),
+      _fl(const Color(0xAAB9DDF2)),
+    );
+    canvas.restore();
+    // 大理石块（灰白色，沉在底部）
+    for (final o in [
+      Offset(-0.07, 0.0),
+      Offset(0.0, -0.02),
+      Offset(0.07, 0.01),
+      Offset(-0.03, -0.07),
+    ]) {
+      final c = Offset(cx + o.dx * w, 0.89 * h + o.dy * h);
+      final lump = Path()
+        ..moveTo(c.dx - w * .026, c.dy + h * .03)
+        ..lineTo(c.dx - w * .03, c.dy - h * .01)
+        ..lineTo(c.dx, c.dy - h * .04)
+        ..lineTo(c.dx + w * .03, c.dy - h * .005)
+        ..lineTo(c.dx + w * .024, c.dy + h * .03)
+        ..close();
+      canvas.drawPath(lump, _fl(const Color(0xFFEFEDE6)));
+      canvas.drawPath(lump, _ln(h, const Color(0xFFB7B4AB), .8));
+    }
+    // 气泡
+    for (var i = 0; i < 4; i++) {
+      canvas.drawCircle(
+        Offset(cx + (i - 1.5) * w * .02, 0.80 * h - i * h * .035),
+        h * .014,
+        _fl(const Color(0xCCFFFFFF)),
+      );
+    }
+    canvas.drawPath(flask, line);
+    canvas.drawLine(
+      Offset(neckL + w * .008, shoulder + h * .05),
+      Offset(cx - halfBase + w * .02, base - h * .1),
+      _ln(h, const Color(0xCCFFFFFF), 2),
+    );
+
+    // 双孔橡皮塞
+    final stop = Path()
+      ..moveTo(neckL - w * .014, 0.33 * h)
+      ..lineTo(neckR + w * .014, 0.33 * h)
+      ..lineTo(neckR - w * .004, 0.415 * h)
+      ..lineTo(neckL + w * .004, 0.415 * h)
+      ..close();
+    canvas.drawPath(stop, _fl(const Color(0xFFC98A5E)));
+
+    // 长颈漏斗：漏斗口在上，长管穿过塞子，下端在液面以下
+    final fx = cx - 0.018 * w;
+    final bowl = Path()
+      ..moveTo(fx - w * .05, 0.10 * h)
+      ..lineTo(fx + w * .05, 0.10 * h)
+      ..lineTo(fx + w * .008, 0.22 * h)
+      ..lineTo(fx - w * .008, 0.22 * h)
+      ..close();
+    canvas.drawPath(bowl, _fl(glass));
+    canvas.drawPath(bowl, line);
+    final stem = _ln(h, edge, 3.2);
+    canvas.drawLine(Offset(fx, 0.22 * h), Offset(fx, 0.88 * h), stem);
+    canvas.drawLine(
+      Offset(fx, 0.22 * h),
+      Offset(fx, 0.88 * h),
+      _ln(h, const Color(0xFFEAF6FF), 1.6),
+    );
+
+    // 导管：刚伸出塞子 → 向上、向右 → 向下伸到集气瓶底
+    final tx = cx + 0.018 * w;
+    final jar = Rect.fromLTRB(0.60 * w, 0.46 * h, 0.86 * w, 0.94 * h);
+    final jx = jar.left + jar.width * .28;
+    final pipe = Path()
+      ..moveTo(tx, 0.43 * h)
+      ..lineTo(tx, 0.30 * h)
+      ..lineTo(jx, 0.30 * h)
+      ..lineTo(jx, jar.bottom - h * .07);
+    canvas.drawPath(pipe, _ln(h, edge, 3.2));
+    canvas.drawPath(pipe, _ln(h, const Color(0xFFEAF6FF), 1.6));
+
+    // 集气瓶：口朝上，口上盖着玻璃片（略错开留出导管的缝）
+    final jarPath = Path()
+      ..moveTo(jar.left, jar.top)
+      ..lineTo(jar.left, jar.bottom - h * .03)
+      ..quadraticBezierTo(jar.left, jar.bottom, jar.left + h * .03, jar.bottom)
+      ..lineTo(jar.right - h * .03, jar.bottom)
+      ..quadraticBezierTo(
+        jar.right,
+        jar.bottom,
+        jar.right,
+        jar.bottom - h * .03,
+      )
+      ..lineTo(jar.right, jar.top);
+    canvas.save();
+    canvas.clipPath(Path.from(jarPath)..close());
+    canvas.drawRect(jar, _fl(const Color(0x33EAF6FF)));
+    canvas.restore();
+    canvas.drawPath(jarPath, line);
+    final plate = Rect.fromLTRB(
+      jar.left + w * .04,
+      jar.top - h * .035,
+      jar.right + w * .02,
+      jar.top,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(plate, Radius.circular(h * .01)),
+      _fl(const Color(0x88D6EBFF)),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(plate, Radius.circular(h * .01)),
+      line,
+    );
+    canvas.drawLine(
+      Offset(jar.left + w * .012, jar.top + h * .06),
+      Offset(jar.left + w * .012, jar.bottom - h * .1),
+      _ln(h, const Color(0xCCFFFFFF), 2),
+    );
   }
 
   @override
