@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "chemistry",
   "unit": "第 3 单元 物质构成的奥秘",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 79 题；盲核后 79 题；盲核后 78 题"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 79 题；盲核后 79 题；盲核后 78 题；盲核后 71 题"
  },
  "items": [
   {
@@ -535,50 +535,6 @@
    "status": "draft"
   },
   {
-   "id": "chemistry.g9.v1.u03.e016",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u03.k013"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "气体容易被压缩，说明？"
-   },
-   "options": [
-    {
-     "text": "分子很大"
-    },
-    {
-     "text": "分子不运动"
-    },
-    {
-     "text": "分子之间有间隔"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "气体分子间隔大，加压间隔变小。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "chemistry.g9.v1.u03.e017",
    "subject": "chemistry",
    "stage": "junior",
@@ -789,50 +745,6 @@
    },
    "explanation": {
     "text": "化学变化生成新分子；物理变化分子不变；二氧化碳由二氧化碳分子保持其性质。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u03.e022",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u03.k014"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "一个水分子由什么构成？"
-   },
-   "options": [
-    {
-     "text": "一个氢分子和一个氧原子"
-    },
-    {
-     "text": "两个氢原子和一个氧原子"
-    },
-    {
-     "text": "两个氢元素和一个氧元素"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "水分子由 2 个氢原子和 1 个氧原子构成。"
    },
    "source": {
     "origin": "original",
@@ -1723,50 +1635,6 @@
    "status": "draft"
   },
   {
-   "id": "chemistry.g9.v1.u03.e043",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u03.k021"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "原子结构示意图中，圆圈内的数字表示？"
-   },
-   "options": [
-    {
-     "text": "原子的中子数目"
-    },
-    {
-     "text": "原子的相对质量"
-    },
-    {
-     "text": "原子的质子数目"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "圆圈内数字是核电荷数，即质子数。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "chemistry.g9.v1.u03.e044",
    "subject": "chemistry",
    "stage": "junior",
@@ -2383,50 +2251,6 @@
    "status": "draft"
   },
   {
-   "id": "chemistry.g9.v1.u03.e058",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u03.k025"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "元素是具有相同什么的一类原子的总称？"
-   },
-   "options": [
-    {
-     "text": "核内中子数"
-    },
-    {
-     "text": "核内质子数"
-    },
-    {
-     "text": "最外层电子数"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "质子数相同的一类原子属于同种元素。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "chemistry.g9.v1.u03.e059",
    "subject": "chemistry",
    "stage": "junior",
@@ -2505,50 +2329,6 @@
    },
    "explanation": {
     "text": "质子数相同才是同种元素。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u03.e061",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u03.k007"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "地壳中含量最多的元素是？"
-   },
-   "options": [
-    {
-     "text": "硅"
-    },
-    {
-     "text": "铝"
-    },
-    {
-     "text": "氧"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "地壳中含量最多的是氧元素。"
    },
    "source": {
     "origin": "original",
@@ -2769,50 +2549,6 @@
    },
    "explanation": {
     "text": "元素讲种类，原子讲个数；氧气宏观上由氧元素组成。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u03.e067",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u03.k027"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "下列元素符号书写正确的是？"
-   },
-   "options": [
-    {
-     "text": "MG"
-    },
-    {
-     "text": "Mg"
-    },
-    {
-     "text": "mg"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "元素符号第一个字母大写，第二个字母小写。"
    },
    "source": {
     "origin": "original",

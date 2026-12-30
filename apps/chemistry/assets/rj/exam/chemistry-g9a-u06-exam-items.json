@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "chemistry",
   "unit": "第 6 单元 碳和碳的氧化物",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 94 题；盲核后 94 题；盲核后 92 题"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 94 题；盲核后 94 题；盲核后 92 题；盲核后 88 题"
  },
  "items": [
   {
@@ -1855,50 +1855,6 @@
    "status": "draft"
   },
   {
-   "id": "chemistry.g9.v1.u06.e051",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k025"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "下列属于二氧化碳用途的是？"
-   },
-   "options": [
-    {
-     "text": "用于供给呼吸"
-    },
-    {
-     "text": "用作家用燃料"
-    },
-    {
-     "text": "用作制尿素的原料"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "二氧化碳是化工原料。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "chemistry.g9.v1.u06.e052",
    "subject": "chemistry",
    "stage": "junior",
@@ -2681,50 +2637,6 @@
    },
    "explanation": {
     "text": "先脱离现场。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u06.e070",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k029"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "实验室制取二氧化碳常用的药品是？"
-   },
-   "options": [
-    {
-     "text": "碳酸钠粉末和浓盐酸"
-    },
-    {
-     "text": "碳酸钙和水"
-    },
-    {
-     "text": "石灰石（或大理石）和稀盐酸"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "常用块状石灰石与稀盐酸。"
    },
    "source": {
     "origin": "original",

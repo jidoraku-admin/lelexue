@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "chemistry",
   "unit": "第 4 单元 自然界的水",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 93 题；盲核后 93 题；盲核后 93 题"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 93 题；盲核后 93 题；盲核后 93 题；盲核后 91 题"
  },
  "items": [
   {
@@ -887,50 +887,6 @@
    "status": "draft"
   },
   {
-   "id": "chemistry.g9.v1.u04.e021",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u04",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u04.k003"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 2,
-   "stem": {
-    "text": "过滤后滤液仍浑浊，可能的原因是？"
-   },
-   "options": [
-    {
-     "text": "漏斗下端紧靠烧杯内壁"
-    },
-    {
-     "text": "液面低于滤纸边缘"
-    },
-    {
-     "text": "滤纸破损"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "滤纸破损会使杂质漏过。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "chemistry.g9.v1.u04.e022",
    "subject": "chemistry",
    "stage": "junior",
@@ -1713,50 +1669,6 @@
    },
    "explanation": {
     "text": "烧杯不干燥无法判断水是否来自反应。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u04.e040",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u04",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u04.k005"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "电解水时，与电源负极相连的玻璃管中产生的气体是？"
-   },
-   "options": [
-    {
-     "text": "氧气"
-    },
-    {
-     "text": "氢气"
-    },
-    {
-     "text": "氮气"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "负极产生氢气。"
    },
    "source": {
     "origin": "original",

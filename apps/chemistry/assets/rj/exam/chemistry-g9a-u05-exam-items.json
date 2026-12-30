@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "chemistry",
   "unit": "第 5 单元 化学反应的定量关系",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 41 题；盲核后 41 题；盲核后 41 题"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 41 题；盲核后 41 题；盲核后 41 题；盲核后 40 题"
  },
  "items": [
   {
@@ -1141,50 +1141,6 @@
    },
    "explanation": {
     "text": "系数比即分子个数比。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u05.e028",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u05",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u05.k009"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "书写化学方程式必须遵守的两个原则是？"
-   },
-   "options": [
-    {
-     "text": "反应要剧烈，颜色要明显，现象要多"
-    },
-    {
-     "text": "反应条件要多，化学计量数要大"
-    },
-    {
-     "text": "以客观事实为基础，遵守质量守恒"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "这是书写化学方程式的两个原则。"
    },
    "source": {
     "origin": "original",

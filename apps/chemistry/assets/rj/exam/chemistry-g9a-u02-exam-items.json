@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "chemistry",
   "unit": "第 2 单元 空气和氧气",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 98 题；盲核后 98 题；盲核后 98 题"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 98 题；盲核后 98 题；盲核后 98 题；盲核后 90 题"
  },
  "items": [
   {
@@ -315,50 +315,6 @@
    "status": "draft"
   },
   {
-   "id": "chemistry.g9.v1.u02.e008",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u02",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u02.k019"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "空气中氧气的体积分数约为？"
-   },
-   "options": [
-    {
-     "text": "21%"
-    },
-    {
-     "text": "78%"
-    },
-    {
-     "text": "0.94%"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "氧气约占空气体积的 21%。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 2 单元 空气和氧气（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "chemistry.g9.v1.u02.e009",
    "subject": "chemistry",
    "stage": "junior",
@@ -525,50 +481,6 @@
    },
    "explanation": {
     "text": "氧气被消耗，进入水的体积约等于氧气体积，约占空气的 1/5。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 2 单元 空气和氧气（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u02.e013",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u02",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u02.k020"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "下列物质属于混合物的是？"
-   },
-   "options": [
-    {
-     "text": "氧气"
-    },
-    {
-     "text": "空气"
-    },
-    {
-     "text": "蒸馏水"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "空气中含有氮气、氧气等多种物质，是混合物。"
    },
    "source": {
     "origin": "original",
@@ -789,50 +701,6 @@
    },
    "explanation": {
     "text": "传感器可实时采集并显示数据，结果更精确。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 2 单元 空气和氧气（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u02.e019",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u02",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u02.k005"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "下列属于氧气用途的是？"
-   },
-   "options": [
-    {
-     "text": "充入食品包装，防止腐败"
-    },
-    {
-     "text": "制作霓虹灯，发出彩色光"
-    },
-    {
-     "text": "供给呼吸，用于医疗急救"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "氧气能供给呼吸，可用于医疗急救。"
    },
    "source": {
     "origin": "original",
@@ -1723,50 +1591,6 @@
    "status": "draft"
   },
   {
-   "id": "chemistry.g9.v1.u02.e040",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u02",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u02.k026"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "木炭在氧气中燃烧的现象是？"
-   },
-   "options": [
-    {
-     "text": "火星四射"
-    },
-    {
-     "text": "发出白光，放出热量"
-    },
-    {
-     "text": "产生蓝紫色火焰"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "木炭在氧气中燃烧发出白光，放热。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 2 单元 空气和氧气（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "chemistry.g9.v1.u02.e041",
    "subject": "chemistry",
    "stage": "junior",
@@ -1933,94 +1757,6 @@
    },
    "explanation": {
     "text": "硫在空气中燃烧发出微弱的淡蓝色火焰。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 2 单元 空气和氧气（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u02.e045",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u02",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u02.k027"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 2,
-   "stem": {
-    "text": "硫在氧气中燃烧的实验，集气瓶底放少量水的主要目的是？"
-   },
-   "options": [
-    {
-     "text": "防止高温熔融物炸裂瓶底"
-    },
-    {
-     "text": "吸收二氧化硫，防止污染空气"
-    },
-    {
-     "text": "吸收多余的氧气，防止爆炸"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "二氧化硫有毒，水可吸收它，减少污染。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 2 单元 空气和氧气（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u02.e046",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u02",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u02.k028"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "铁丝在氧气中燃烧的现象是？"
-   },
-   "options": [
-    {
-     "text": "剧烈燃烧，火星四射，生成黑色固体"
-    },
-    {
-     "text": "产生大量白烟，生成白色固体"
-    },
-    {
-     "text": "发出蓝紫色火焰，生成刺激性气体"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "铁丝在氧气中剧烈燃烧，火星四射，生成黑色固体。"
    },
    "source": {
     "origin": "original",
@@ -2241,50 +1977,6 @@
    },
    "explanation": {
     "text": "纯氧中氧气浓度更高，燃烧更剧烈。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 2 单元 空气和氧气（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u02.e052",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u02",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u02.k011"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "下列反应属于化合反应的是？"
-   },
-   "options": [
-    {
-     "text": "过氧化氢 二氧化锰 水+氧气"
-    },
-    {
-     "text": "高锰酸钾 加热 锰酸钾+二氧化锰+氧气"
-    },
-    {
-     "text": "硫+氧气 点燃 二氧化硫"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "化合反应是由两种或两种以上物质生成一种物质的反应。"
    },
    "source": {
     "origin": "original",
@@ -3033,50 +2725,6 @@
    },
    "explanation": {
     "text": "催化剂改变反应速率，自身质量和化学性质不变。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 2 单元 空气和氧气（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u02.e071",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u02",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u02.k009"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 2,
-   "stem": {
-    "text": "关于催化剂，下列说法正确的是？"
-   },
-   "options": [
-    {
-     "text": "反应前后，催化剂的质量和化学性质不变"
-    },
-    {
-     "text": "使用催化剂后，生成物的质量会增加"
-    },
-    {
-     "text": "催化剂只能加快反应速率，不能减慢"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "催化剂不增加生成物质量，也可能减慢反应。"
    },
    "source": {
     "origin": "original",
