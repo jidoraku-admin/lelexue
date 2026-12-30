@@ -4,12 +4,17 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/content/basket_model.dart';
+import 'package:lelexue_chemistry/slices/basket/basket_page.dart';
+import 'package:lelexue_chemistry/content/particle_bench_model.dart';
+import 'package:lelexue_chemistry/slices/particle/particle_bench_page.dart';
+import 'package:lelexue_chemistry/content/valence_build_model.dart';
+import 'package:lelexue_chemistry/slices/valence/valence_build_page.dart';
 import 'package:lelexue_chemistry/content/build_loader.dart';
 import 'package:lelexue_chemistry/content/recipe_data.dart';
 import 'package:lelexue_chemistry/learn/challenge_progress.dart';
 import 'package:lelexue_chemistry/slices/recipe/recipe_page.dart';
 import 'package:shared/progress/progress_store.dart';
-
 
 import 'package:lelexue_chemistry/content/sort_loader.dart';
 import 'package:lelexue_chemistry/slices/f02_sort/sort_page.dart';
@@ -368,6 +373,252 @@ void main() {
         // ignore: avoid_print
         print(
           '实验配方 ${recipes.length} 个，真拖拽 $dragged 次；放不进同一屏改点选 ${needTap.length} 次 $needTap；看总结按钮够不着 $offFinish',
+        );
+      });
+
+      testWidgets('分类篮（含仪器归位）：全部题，卡片真拖到篮子', (t) async {
+        await _size(t, e.value);
+        final qs = parseBasketQuestions(_file('chemistry_basket.json'));
+        expect(qs.length, greaterThan(5));
+        final needTap = <String>[];
+        for (final q in qs) {
+          await t.pumpWidget(
+            MaterialApp(
+              home: BasketPage(
+                key: ValueKey(q.id),
+                scoring: ChemistryScoring(userId: UserId('u')),
+                question: q,
+              ),
+            ),
+          );
+          await t.pump();
+          if (find.text('我读完了').evaluate().isNotEmpty) {
+            await _tapText(t, '我读完了');
+          }
+          final group = q.items.take(q.groupSize).toList();
+          Future<void> put(String item, String basket) => _realDrag(
+            t,
+            find.byKey(Key('basket-card-$item')),
+            find.byKey(Key('basket-$basket')),
+            needTap,
+            '${q.id} $item→$basket',
+          );
+          // 先故意放错第一张，应出现判据提示、卡仍在。
+          final wrong = q.baskets.firstWhere(
+            (b) => b.id != group.first.basketId,
+          );
+          await put(group.first.id, wrong.id);
+          expect(
+            find.byKey(const Key('basket-hint')),
+            findsOneWidget,
+            reason: '${q.id} 放错后应有提示',
+          );
+          for (final i in group) {
+            await put(i.id, i.basketId);
+          }
+          await t.pumpAndSettle();
+          expect(
+            find.byKey(const Key('chem-settlement')),
+            findsOneWidget,
+            reason: '${q.id} 应走到结算',
+          );
+        }
+        // ignore: avoid_print
+        print('分类篮 ${qs.length} 题；放不进同一屏改点选 ${needTap.length} 次 $needTap');
+      });
+
+      testWidgets('粒子台·配平：5 个方程式点 + 配平，先少放一个看提示', (t) async {
+        await _size(t, e.value);
+        final tasks = parseParticleTasks(
+          _file('chemistry_particle_tasks.json'),
+        );
+        const solutions = <String, Map<String, int>>{
+          'particle-u05-water': {'h2': 2, 'o2': 1, 'h2o': 2},
+          'particle-u05-mg': {'mg': 2, 'o2': 1, 'mgo': 2},
+          'particle-u05-p': {'p': 4, 'o2': 5, 'p2o5': 2},
+          'particle-u05-electrolysis': {'h2o': 2, 'h2': 2, 'o2': 1},
+          'particle-u05-fe': {'fe': 3, 'o2': 2, 'fe3o4': 1},
+        };
+        for (final en in solutions.entries) {
+          final task = tasks.firstWhere((x) => x.id == en.key);
+          await t.pumpWidget(
+            MaterialApp(
+              home: ParticleBenchPage(
+                key: ValueKey(en.key),
+                scoring: ChemistryScoring(userId: UserId('u')),
+                task: task,
+              ),
+            ),
+          );
+          await t.pump();
+          Future<void> plus(String id, int n) async {
+            for (var i = 0; i < n; i++) {
+              final f = find.byKey(Key('particle-plus-$id'));
+              await t.ensureVisible(f);
+              await t.tap(f);
+              await t.pump();
+            }
+          }
+
+          Future<void> check() async {
+            await t.ensureVisible(find.text('检查'));
+            await t.tap(find.text('检查'));
+            await t.pump();
+          }
+
+          // 先每种各放 1 个（除非标准答案就是全 1），检查应给方向提示、不过关。
+          for (final k in en.value.keys) {
+            await plus(k, 1);
+          }
+          if (en.value.values.any((v) => v != 1)) {
+            await check();
+            expect(
+              find.byKey(const Key('particle-hint')),
+              findsOneWidget,
+              reason: '${en.key} 配错后应有提示',
+            );
+          }
+          for (final x in en.value.entries) {
+            await plus(x.key, x.value - 1);
+          }
+          await check();
+          await t.pumpAndSettle();
+          expect(
+            find.byKey(const Key('chem-settlement')),
+            findsOneWidget,
+            reason: '${en.key} 应走到结算',
+          );
+        }
+      });
+
+      testWidgets('粒子台·搭原子/离子/比例：按规则数出个数，先多放一个看提示', (t) async {
+        await _size(t, e.value);
+        final tasks = parseParticleTasks(_file('chemistry_particle_tasks.json'))
+            .where((x) => x.id.startsWith('atom-'));
+        expect(tasks.length, greaterThanOrEqualTo(8));
+        for (final task in tasks) {
+          await t.pumpWidget(
+            MaterialApp(
+              home: ParticleBenchPage(
+                key: ValueKey(task.id),
+                scoring: ChemistryScoring(userId: UserId('u')),
+                task: task,
+              ),
+            ),
+          );
+          await t.pump();
+          if (find.text('我读完了').evaluate().isNotEmpty) {
+            await _tapText(t, '我读完了');
+          }
+          final want = <String, int>{};
+          for (final r in task.rules) {
+            if (r.type == 'count_equals') {
+              want[r.args['particle']! as String] = r.args['count']! as int;
+            } else if (r.type == 'ratio') {
+              want[r.args['a']! as String] = r.args['ra']! as int;
+              want[r.args['b']! as String] = r.args['rb']! as int;
+            }
+          }
+          expect(want, isNotEmpty, reason: '${task.id} 无法从规则得到目标个数');
+          Future<void> plus(String id, int n) async {
+            for (var i = 0; i < n; i++) {
+              final f = find.byKey(Key('particle-plus-$id'));
+              await t.ensureVisible(f);
+              await t.tap(f);
+              await t.pump();
+            }
+          }
+
+          Future<void> check() async {
+            await t.ensureVisible(find.text('检查'));
+            await t.tap(find.text('检查'));
+            await t.pump();
+          }
+
+          // 先只放 1 个质子/第一种粒子并检查：应给提示、不过关。
+          if (want.values.any((v) => v > 1)) {
+            await plus(want.keys.first, 1);
+            await check();
+            expect(
+              find.byKey(const Key('particle-hint')),
+              findsWidgets,
+              reason: '${task.id} 没搭对时应有提示',
+            );
+            await plus(want.keys.first, want.values.first - 1);
+          } else {
+            await plus(want.keys.first, 1);
+          }
+          for (final x in want.entries.skip(1)) {
+            await plus(x.key, x.value);
+          }
+          await check();
+          await t.pumpAndSettle();
+          expect(
+            find.byKey(const Key('chem-settlement')),
+            findsOneWidget,
+            reason: '${task.id} 应走到结算',
+          );
+        }
+      });
+
+      testWidgets('化合价积木：8 个化学式，点 +/− 配到天平放平', (t) async {
+        await _size(t, e.value);
+        final lv = parseValenceLevel(_file('chemistry_valence_build.json'));
+        expect(lv.items.length, greaterThanOrEqualTo(8));
+        await t.pumpWidget(
+          MaterialApp(
+            home: ValenceBuildPage(
+              scoring: ChemistryScoring(userId: UserId('u')),
+              level: lv,
+            ),
+          ),
+        );
+        await t.pump();
+        Future<void> tapKey(String k, int n) async {
+          for (var i = 0; i < n; i++) {
+            final f = find.byKey(Key(k));
+            await t.ensureVisible(f);
+            await t.tap(f);
+            await t.pump();
+          }
+        }
+
+        bool nextOn() =>
+            t
+                .widget<FilledButton>(find.byKey(const Key('val-next')))
+                .onPressed !=
+            null;
+        int gcd(int a, int b) => b == 0 ? a : gcd(b, a % b);
+        for (final it in lv.items) {
+          final l = it.pos.v * it.neg.v ~/ gcd(it.pos.v, it.neg.v);
+          final a = l ~/ it.pos.v, b = l ~/ it.neg.v;
+          await tapKey('val-pos-minus', 12);
+          await tapKey('val-neg-minus', 12);
+          // 下限是 1：先把正价一边调多，天平不平，不能下一题（a>1 才测）。
+          await tapKey('val-pos-plus', a);
+          if (a > 1) {
+            expect(nextOn(), isFalse, reason: '${it.id} 只调一边不该能下一题');
+          }
+          await tapKey('val-pos-minus', a);
+          await tapKey('val-pos-plus', a - 1);
+          await tapKey('val-neg-plus', b - 1);
+          if (!nextOn()) {
+            await tapKey('val-pos-plus', 1);
+            await tapKey('val-neg-plus', 1);
+          }
+          expect(nextOn(), isTrue, reason: '${it.id} 配平后应能下一题');
+          expect(
+            find.text(it.formula),
+            findsWidgets,
+            reason: '${it.id} 应显示 ${it.formula}',
+          );
+          await tapKey('val-next', 1);
+        }
+        await t.pumpAndSettle();
+        expect(
+          find.byKey(const Key('chem-settlement')),
+          findsOneWidget,
+          reason: '化合价积木应走到结算',
         );
       });
 
