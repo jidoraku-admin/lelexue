@@ -24,3 +24,18 @@ List<String> chineseAssetKeys(
   final path = '${chineseVolumeDir(edition: edition, volume: volume)}/$file';
   return ['packages/lelexue_chinese/$path', path];
 }
+
+/// 册内按「统一文件名」读取的数据文件（换册只换数据，文件名不带册码）：
+/// 先找 `chinese-<stem>.json`，再兼容旧的带册码名 `chinese-<volume>-<stem>.json`。
+List<String> chineseVolumeFileKeys(
+  String stem, {
+  String edition = defaultChineseEdition,
+  String volume = defaultChineseVolume,
+}) => [
+  ...chineseAssetKeys('chinese-$stem.json', edition: edition, volume: volume),
+  ...chineseAssetKeys(
+    'chinese-$volume-$stem.json',
+    edition: edition,
+    volume: volume,
+  ),
+];
