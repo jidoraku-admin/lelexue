@@ -407,7 +407,11 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   late final Future<List<LevelIndexEntry>> _dataLevels = _repository
       .loadIndex();
 
-  Future<void> _openDataLevel(LevelIndexEntry entry, {int? lesson}) async {
+  Future<void> _openDataLevel(
+    LevelIndexEntry entry, {
+    int? lesson,
+    String? group,
+  }) async {
     final ChoiceLevel level;
     final LampTexts lampTexts;
     try {
@@ -434,6 +438,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     if (!mounted) return;
     // 合并题库按课筛选题目（PH-IN-10）；章号取自关卡 id（chNN-…）。
     final chapter = PhysicsCatalog.current.chapterOfLevel(entry.id) ?? 1;
+    // 同一课分多组时，第二组起用「关卡 id-组名」作步骤 id，进度与通关各记各的（PH-IN-195）。
+    final stepId = group == null || group == 'a'
+        ? level.id
+        : '${level.id}-$group';
     await Navigator.of(context).push(
       physicsRoute(
         PhysicsSettleScope(
@@ -450,14 +458,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
             lampTexts: lampTexts,
             level: lesson == null
                 ? level
-                : level.forLesson(lessonKey(chapter, lesson)),
+                : level.forLesson(lessonKey(chapter, lesson), group: group),
             onGoLearn:
                 lesson != null && _learn.containsKey(lessonKey(chapter, lesson))
                 ? (screen) => _openLearn(chapter, lesson, screen: screen)
                 : null,
             initialIndex: lesson == null
                 ? 0
-                : _progress.partial[lessonStepKey(chapter, lesson, level.id)] ??
+                : _progress.partial[lessonStepKey(chapter, lesson, stepId)] ??
                       0,
             onProgress: lesson == null
                 ? null
@@ -465,7 +473,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                     if (mounted) {
                       _update(
                         _progress.withPartial(
-                          lessonStepKey(chapter, lesson, level.id),
+                          lessonStepKey(chapter, lesson, stepId),
                           n,
                         ),
                       );
@@ -476,7 +484,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                 : () {
                     if (mounted) {
                       _update(
-                        _progress.withLessonStep(chapter, lesson, level.id),
+                        _progress.withLessonStep(chapter, lesson, stepId),
                       );
                     }
                   },
@@ -694,23 +702,36 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         if (byId[l.id] != null) byId[l.id]!,
     ];
     int lessonOf(String id) => dataLevelLesson[id] ?? 1;
+    // 同一课的题分几组时每组一个入口：第一组沿用原键，后面的组键加 -g<组名>（PH-IN-195）。
+    List<String?> groupsOf(String id, int l) {
+      final g = unit.levels
+          .where((x) => x.id == id)
+          .expand((x) => x.lessonGroups[l] ?? const <String>[])
+          .toList();
+      return g.isEmpty ? [null] : g;
+    }
+
+    _Item levelItem(LevelIndexEntry e, int l, String keyBase, String? group) {
+      final idx = groupsOf(e.id, l).indexOf(group);
+      final multi = groupsOf(e.id, l).length > 1;
+      final label = _levelLabel(e, l);
+      return (
+        key: Key(idx > 0 ? '$keyBase-g$group' : keyBase),
+        label: multi ? '$label · 第 ${idx + 1} 组' : label,
+        onTap: () => _openDataLevel(e, lesson: l, group: group),
+        lesson: l,
+      );
+    }
+
     final levels = <_Item>[
       for (final e in chapterData)
-        (
-          key: Key('entry-level-${e.id}'),
-          label: _levelLabel(e, lessonOf(e.id)),
-          onTap: () => _openDataLevel(e, lesson: lessonOf(e.id)),
-          lesson: lessonOf(e.id),
-        ),
+        for (final g in groupsOf(e.id, lessonOf(e.id)))
+          levelItem(e, lessonOf(e.id), 'entry-level-${e.id}', g),
       // 合并题库在其余各课的入口（同一关卡数据，按课筛选题目）。
       for (final e in chapterData)
         for (final l in lessonExtra[e.id] ?? const <int>[])
-          (
-            key: Key('entry-level-${e.id}-l$l'),
-            label: _levelLabel(e, l),
-            onTap: () => _openDataLevel(e, lesson: l),
-            lesson: l,
-          ),
+          for (final g in groupsOf(e.id, l))
+            levelItem(e, l, 'entry-level-${e.id}-l$l', g),
     ];
     final review = (
       key: Key('entry-review-$ch'),
