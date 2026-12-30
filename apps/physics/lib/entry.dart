@@ -1,3 +1,5 @@
+import 'exam/physics_exam.dart';
+import 'package:shared/exam.dart' show ExamReadiness, ExamScope;
 import 'dart:async';
 import 'dart:convert';
 
@@ -891,6 +893,72 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
 
   bool _isReview(_Item i) => '${i.key}'.contains('entry-review-');
 
+  // 考试：本课「学」「练」两盏灯都亮才算够开考（≈2★）；没到不锁，只提示。
+  bool _lessonReadyForExam(int ch, int l) {
+    final lamps = _lampsOf(ch, l);
+    return lamps.learn && lamps.practice;
+  }
+
+  ExamReadiness _examReadiness(Iterable<int> chapters) => physicsExamReadiness(
+    chapters: chapters,
+    lessonReady: _lessonReadyForExam,
+    lessonCount: (ch) => physicsLessons[ch]!.length,
+    unlockAll: widget.unlockAll,
+  );
+
+  Future<void> _openExam(ExamScope scope, String title) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final spec = await loadPhysicsExamSpec();
+      final unitIds = [for (final u in spec.unitsIn(scope)) u.unitId];
+      final bank = await loadPhysicsExamBank(unitIds);
+      if (!mounted) return;
+      if (bank.isEmpty || unitIds.isEmpty) {
+        messenger.showSnackBar(const SnackBar(content: Text('这场考试还在准备')));
+        return;
+      }
+      final chapters = [
+        for (var ch = 1; ch <= physicsChapterCount; ch++)
+          if (unitIds.contains(PhysicsCatalog.current.unitKey(ch))) ch,
+      ];
+      await openPhysicsExam(
+        context,
+        userId: widget.userId,
+        storage: widget.storage,
+        scope: scope,
+        title: title,
+        spec: spec,
+        bank: bank,
+        readiness: _examReadiness(chapters),
+        onStudyLesson: (key) {
+          for (final ch in chapters) {
+            for (var l = 1; l <= physicsLessons[ch]!.length; l++) {
+              if (lessonKey(ch, l) == key) {
+                if (_learn.containsKey(key)) _openLearn(ch, l);
+                return;
+              }
+            }
+          }
+        },
+      );
+    } catch (_) {
+      messenger.showSnackBar(const SnackBar(content: Text('考试暂时打不开，请稍后再试')));
+    }
+  }
+
+  Widget _examButton(Key key, String label, ExamScope scope, String title) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: Align(
+      alignment: Alignment.centerLeft,
+      child: LxButton.secondary(
+        key: key,
+        label: label,
+        expand: false,
+        onPressed: () => _openExam(scope, title),
+      ),
+    ),
+  );
+
   // 三盏灯统一走共享判定（PH-IN-155）：闯灯只看本课的闯关（slice）步骤是否全部通过，
   // 本课没有闯关则没有闯灯；整章 Boss 不再算到每一课上。
   LessonLampState _lampsOf(int ch, int l) {
@@ -1185,8 +1253,22 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                         ),
                       _unitLearned(ch),
                       ..._lessonSections(ch, _itemsOf(ch, data)),
+                      _examButton(
+                        Key('entry-unit-exam-$ch'),
+                        '单元测试',
+                        ExamScope.unit(PhysicsCatalog.current.unitKey(ch)),
+                        '${_chapterName(ch)} 单元测试',
+                      ),
                     ],
                   ],
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      _examButton(const Key('entry-midterm-exam'), '期中考试', const ExamScope.midterm(), '期中考试'),
+                      _examButton(const Key('entry-final-exam'), '期末考试', const ExamScope.final_(), '期末考试'),
+                    ],
+                  ),
                 ],
               ),
             ),
