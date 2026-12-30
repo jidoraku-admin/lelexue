@@ -38,6 +38,7 @@ jobs:
           if echo "$CH" | grep -qE '^(packages/shared/|\.github/workflows/pr-flutter-checks\.yml$)'; then PKGS="$ALL"; else
             PKGS=""
             for d in $ALL; do echo "$CH" | grep -q "^$d/" && PKGS="$PKGS $d" || true; done
+            case " $PKGS " in *" apps/chinese "*|*" apps/english "*|*" apps/math "*|*" apps/physics "*|*" apps/chemistry "*) case " $PKGS " in *" apps/hub "*) ;; *) PKGS="apps/hub $PKGS";; esac;; esac
           fi
           PKGS=$(echo $PKGS | xargs)
           echo "pkgs=$PKGS" >> "$GITHUB_OUTPUT"
