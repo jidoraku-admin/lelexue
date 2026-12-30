@@ -91,9 +91,12 @@ class ChemLessonStage extends StatelessWidget {
                         (1 - area.right) * sw,
                         (1 - area.bottom) * sw / ratio,
                       ),
-                      child: CustomPaint(
-                        key: Key('chem-stage-apparatus-${kind.name}'),
-                        painter: _ApparatusPainter(kind),
+                      child: _withLegend(
+                        kind,
+                        CustomPaint(
+                          key: Key('chem-stage-apparatus-${kind.name}'),
+                          painter: _ApparatusPainter(kind),
+                        ),
                       ),
                     ),
                 ],
@@ -104,6 +107,63 @@ class ChemLessonStage extends StatelessWidget {
       },
     );
   }
+}
+
+/// 微观示意图要配图例：每种颜色是什么，并注明是示意图。其余装置图没有图例。
+Widget _withLegend(ApparatusKind kind, Widget painter) {
+  final (items, note) = switch (kind) {
+    ApparatusKind.microHcl => (
+      [(atomColorOf('H'), '氢原子'), (atomColorOf('Cl'), '氯原子')],
+      '示意图，原子大小按比例',
+    ),
+    ApparatusKind.microCarbon => (
+      [(kProtonColor, '质子'), (kNeutronColor, '中子'), (kElectronColor, '电子')],
+      '示意图，电子并不沿固定轨道运动',
+    ),
+    _ => (<(Color, String)>[], ''),
+  };
+  if (items.isEmpty) return painter;
+  return Column(
+    key: const Key('chem-stage-legend'),
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Expanded(child: painter),
+      Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 10,
+        children: [
+          for (final (c, t) in items)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 11,
+                  height: 11,
+                  decoration: BoxDecoration(
+                    color: c,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: const Color(0x66506080)),
+                  ),
+                ),
+                const SizedBox(width: 3),
+                Text(
+                  t,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF3F4756),
+                  ),
+                ),
+              ],
+            ),
+          Text(
+            note,
+            style: const TextStyle(fontSize: 10, color: Color(0xFF6B7587)),
+          ),
+        ],
+      ),
+    ],
+  );
 }
 
 class _ApparatusPainter extends CustomPainter {
@@ -808,7 +868,11 @@ class _ApparatusPainter extends CustomPainter {
           }
         }
       }
-      if (i < hclReaction.length - 1) {
+    }
+    // 箭头最后画，盖在面板之上，不被右边的面板挡住
+    for (var i = 0; i < hclReaction.length - 1; i++) {
+      final cx = (0.16 + i * 0.34) * w;
+      {
         final ax = cx + panelW / 2 + 0.015 * w;
         final bx = ax + 0.045 * w;
         canvas.drawLine(Offset(ax, 0.5 * h), Offset(bx, 0.5 * h), arrow);
@@ -841,15 +905,11 @@ class _ApparatusPainter extends CustomPainter {
     final n = kCarbonProtons + kCarbonNeutrons;
     final rn = 0.040 * h;
     for (var i = 0; i < n; i++) {
-      final rad = rn * 1.15 * math.sqrt(i + .5);
+      final rad = rn * 1.05 * math.sqrt(i + .5);
       final ang = i * 2.399963;
       final pos = c + Offset(math.cos(ang) * rad, math.sin(ang) * rad);
       final proton = i.isEven;
-      canvas.drawCircle(
-        pos,
-        rn,
-        _fl(proton ? const Color(0xFFE5534B) : const Color(0xFFA9B2BD)),
-      );
+      canvas.drawCircle(pos, rn, _fl(proton ? kProtonColor : kNeutronColor));
       canvas.drawCircle(pos, rn, _ln(h, const Color(0x66506080), .5));
     }
     // 电子：内层 2 个、外层 4 个，各自均匀分布
@@ -857,7 +917,7 @@ class _ApparatusPainter extends CustomPainter {
       for (var i = 0; i < count; i++) {
         final a = phase + i * 2 * math.pi / count;
         final pos = c + Offset(math.cos(a) * rad, math.sin(a) * rad);
-        canvas.drawCircle(pos, 0.03 * h, _fl(const Color(0xFF2F7DD1)));
+        canvas.drawCircle(pos, 0.03 * h, _fl(kElectronColor));
         canvas.drawCircle(pos, 0.03 * h, _ln(h, const Color(0x66FFFFFF), .5));
       }
     }

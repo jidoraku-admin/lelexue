@@ -47,3 +47,8 @@ Color atomColorOf(String sym) => kAtomColor[sym] ?? const Color(0xFF90A4AE);
 
 /// 取半径（pm）。
 double atomRadiusOf(String sym) => kAtomRadiusPm[sym] ?? 100;
+
+/// 原子内部粒子的颜色：质子红、中子灰、电子蓝（原子构成示意图统一用）。
+const Color kProtonColor = Color(0xFFE5534B);
+const Color kNeutronColor = Color(0xFFA9B2BD);
+const Color kElectronColor = Color(0xFF2F7DD1);

@@ -47,6 +47,31 @@ void main() {
       });
     }
   }
+  testWidgets('微观图带图例（颜色是什么、注明示意图），装置图没有图例', (t) async {
+    for (final id in ['u03.l1', 'u03.l2', 'u02.l3']) {
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 1000,
+              height: 460,
+              child: ChemLessonStage(lessonId: id),
+            ),
+          ),
+        ),
+      );
+      expect(
+        find.byKey(const Key('chem-stage-legend')),
+        id == 'u02.l3' ? findsNothing : findsOneWidget,
+        reason: id,
+      );
+      if (id != 'u02.l3') {
+        expect(find.textContaining('示意图'), findsOneWidget);
+      }
+    }
+    await t.pumpWidget(const SizedBox());
+    expect(find.text('氢原子'), findsNothing);
+  });
   testWidgets('活动课与对应课题共用同一套装置', (t) async {
     expect(kStageApparatus['u02.a1'], kStageApparatus['u02.l3']);
     expect(kStageApparatus['u04.a2'], kStageApparatus['u04.l2']);

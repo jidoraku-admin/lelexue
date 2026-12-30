@@ -5,6 +5,7 @@ import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../../content/atom_palette.dart';
 import '../../content/build_loader.dart';
 import '../../content/build_run_model.dart';
 import '../../scoring/chemistry_scoring.dart';
@@ -349,14 +350,6 @@ class _MoleculeStage extends StatelessWidget {
   }
 }
 
-const Map<String, Color> _atomColors = {
-  'H': LxColors.starOff,
-  'O': LxColors.brandAccent,
-  'C': LxColors.textSecondary,
-  'S': LxColors.sun,
-  'P': LxColors.correct,
-};
-
 /// 把原子画成一排圆：[spread]=0 紧挨成团，=1 彼此分开；[ghost] 只画空心轮廓。
 class _AtomsPainter extends CustomPainter {
   _AtomsPainter({
@@ -394,7 +387,7 @@ class _AtomsPainter extends CustomPainter {
           (row - (rows - 1) / 2) * radius * 1.7 +
           (spread > 0 ? math.sin(i * 1.7) * radius * 0.5 * spread : 0);
       final c = Offset(x, y);
-      final color = _atomColors[list[i]] ?? LxColors.outline;
+      final color = atomColorOf(list[i]);
       if (ghost) {
         canvas.drawCircle(
           c,
@@ -422,7 +415,11 @@ class _AtomsPainter extends CustomPainter {
             fontFamily: LxTheme.fontFamily,
             fontSize: radius * 0.9,
             fontWeight: FontWeight.w700,
-            color: ghost ? LxColors.textSecondary : LxColors.text,
+            color: ghost
+                ? LxColors.textSecondary
+                : (color.computeLuminance() < 0.35
+                      ? const Color(0xFFFFFFFF)
+                      : LxColors.text),
           ),
         ),
         textDirection: TextDirection.ltr,
