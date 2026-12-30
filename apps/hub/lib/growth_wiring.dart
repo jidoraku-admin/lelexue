@@ -4,6 +4,8 @@ import 'package:lelexue_chemistry/content/chemistry_edition.dart'
     show ChemistryEdition, loadChemistryEditions;
 import 'package:lelexue_chemistry/content/chemistry_catalog.dart'
     show loadChemistryCatalog;
+import 'package:lelexue_chemistry/content/chemistry_edition.dart'
+    show ChemistryEdition, loadChemistryEditions;
 import 'package:lelexue_chemistry/growth_export.dart' as chemistry;
 import 'package:lelexue_chinese/growth_export.dart' as chinese;
 import 'package:lelexue_english/growth_export.dart' as english;

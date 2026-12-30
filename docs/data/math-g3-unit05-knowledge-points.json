@@ -49,7 +49,7 @@
       {
         "id": "math.g3.v1.u05.k006",
         "name": "直角及其辨认（三角尺比一比）",
-        "pages": "66、67、68",
+        "pages": "67、68、69",
         "game": "observe_choice",
         "level": 1,
         "validation": "pending"
@@ -57,7 +57,7 @@
       {
         "id": "math.g3.v1.u05.k007",
         "name": "锐角与钝角：与直角比大小",
-        "pages": "68",
+        "pages": "68、69",
         "game": "observe_choice",
         "level": 1,
         "validation": "pending"

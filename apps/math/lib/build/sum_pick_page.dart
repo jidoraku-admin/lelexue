@@ -187,62 +187,79 @@ class _SumPickPageState extends State<SumPickPracticePage> {
   Widget build(BuildContext context) {
     if (_index >= _count) return _summary();
     final item = _item;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        children: [
-          Text(
-            '第 ${_index + 1} / $_count 关',
-            key: const Key('sum-pick-progress'),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            item.prompt,
-            key: const Key('sum-pick-prompt'),
-            style: const TextStyle(fontSize: 20),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            '目标：${item.target}　已消 $_groups / ${item.needGroups} 组',
-            key: const Key('sum-pick-target'),
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 12),
-          _grid(item),
-          if (_index == 0 && _groups == 0)
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
-              child: Row(
-                key: Key('sum-pick-tutorial'),
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.touch_app, size: 32),
-                  SizedBox(width: 8),
-                  Text('用手指在数字上滑一下，框住相邻的数'),
-                ],
-              ),
+    // MA-300：「重新摆/下一关」固定在底栏，提示出现时不再把它推出 360×640 屏外。
+    final header = Text(
+      '第 ${_index + 1} / $_count 关',
+      key: const Key('sum-pick-progress'),
+    );
+    final content = Column(
+      children: [
+        Text(
+          item.prompt,
+          key: const Key('sum-pick-prompt'),
+          style: const TextStyle(fontSize: 20),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          '目标：${item.target}　已消 $_groups / ${item.needGroups} 组',
+          key: const Key('sum-pick-target'),
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 12),
+        _grid(item),
+        if (_index == 0 && _groups == 0)
+          const Padding(
+            padding: EdgeInsets.only(top: 8),
+            child: Row(
+              key: Key('sum-pick-tutorial'),
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.touch_app, size: 32),
+                SizedBox(width: 8),
+                // MA-300：窄屏上这句被裁成「框住相邻的…」，放进 Flexible 让它换行。
+                Flexible(child: Text('用手指在数字上滑一下，框住相邻的数')),
+              ],
             ),
-          if (_feedback != null) ...[
-            const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('sum-pick-feedback')),
-            if (!_passed && _missed && item.hint != null)
-              Text('视视提示：${item.hint}', key: const Key('sum-pick-hint')),
-          ],
-          const SizedBox(height: 12),
-          if (_passed)
-            LxButton.primary(
-              key: const Key('sum-pick-next'),
-              onPressed: _next,
-              label: _index + 1 < _count ? '下一关' : '完成',
-            )
-          else
-            LxButton.secondary(
-              key: const Key('sum-pick-restart'),
-              label: '重新摆',
-              onPressed: _restart,
-            ),
+          ),
+        if (_feedback != null) ...[
+          const SizedBox(height: 8),
+          Text(_feedback!, key: const Key('sum-pick-feedback')),
+          if (!_passed && _missed && item.hint != null)
+            Text('视视提示：${item.hint}', key: const Key('sum-pick-hint')),
         ],
-      ),
+      ],
+    );
+    final actions = _passed
+        ? LxButton.primary(
+            key: const Key('sum-pick-next'),
+            onPressed: _next,
+            label: _index + 1 < _count ? '下一关' : '完成',
+          )
+        : LxButton.secondary(
+            key: const Key('sum-pick-restart'),
+            label: '重新摆',
+            onPressed: _restart,
+          );
+    // MA-300：矮屏上操作按钮固定在底栏（提示出现也不被推出屏）；高屏沿用原排法，按钮紧跟内容。
+    if (MediaQuery.sizeOf(context).height >= 700) {
+      return SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            header,
+            const SizedBox(height: 8),
+            content,
+            const SizedBox(height: 12),
+            actions,
+          ],
+        ),
+      );
+    }
+    return MathPinnedActions(
+      key: ValueKey('sum-pick-$_index'),
+      header: header,
+      content: content,
+      actions: actions,
     );
   }
 
