@@ -80,7 +80,18 @@ void main() {
     expect(_stars(tester), '★☆');
 
     await enterLessonStep(tester, 2, 3, step: 'apply');
+    // 应用挑战分局（每局最多 10 题）：一局做完点「下一局」，直到出总结。
     await _playAll(tester, apply);
+    for (var r = 0;
+        r < 10 && find.byKey(const Key('apply-summary')).evaluate().isEmpty;
+        r++) {
+      final next = find.byKey(const Key('apply-next-round'));
+      if (next.evaluate().isEmpty) break;
+      await tester.ensureVisible(next);
+      await tester.tap(next);
+      await tester.pumpAndSettle();
+      await _playAll(tester, apply);
+    }
     expect(find.byKey(const Key('apply-summary')), findsOneWidget);
     await goBack(tester);
     await tester.pumpAndSettle();
