@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -16,6 +17,8 @@ import '../domain/lesson_catalog.dart';
 import '../domain/lesson_play.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
+import '../domain/kp_codes.dart';
+import '../domain/practice_mastery.dart';
 import 'explain_page.dart';
 import 'learn_cards_page.dart';
 import 'learn_flow_page.dart';
@@ -299,6 +302,13 @@ class _LessonListPageState extends State<LessonListPage> {
       (s) => lessonStepStars(d.progress, s.step, d.unit) == 0,
     );
     if (!resume || start < 0) start = 0;
+    KpCodes? codes;
+    try {
+      codes = await KpCodes.load(rootBundle);
+    } catch (_) {
+      codes = null; // 映射读不到不挡练习
+    }
+    if (!mounted) return;
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (_) => LessonPracticePage(
@@ -306,7 +316,20 @@ class _LessonListPageState extends State<LessonListPage> {
           lesson: lesson.number,
           stages: stages,
           startAt: start,
+          codes: codes,
+          unitCode: d.unit.code,
           onStage: (stage, o) async {
+            // 每个词/句的首答按知识点记入 attempts，达 2★ 时登记间隔复习（EN-T-802）。
+            if (codes != null && o.items.isNotEmpty) {
+              d.progress.recordPractice(
+                stage.step.level.id,
+                o.items,
+                codes,
+                DateTime.now(),
+                unit: kpUnitOf(d.unit.code),
+              );
+              await d.store.save(d.progress);
+            }
             // 首答正确率 ≥80% 才给 1★（EN-T-804，不再「玩完即 1★」）；不到的标「还需再练」，不卡死。
             final stars = bankStepStars(o.firstTryCorrect, o.total);
             // 同一课里用同一个玩法的几个步骤（第 1 课认读、听选）一起记。

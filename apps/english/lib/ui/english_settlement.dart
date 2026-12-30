@@ -44,7 +44,11 @@ class EnglishSettlement extends StatelessWidget {
     this.onResult,
     this.onEmbeddedFinish,
     this.onNext,
+    this.summary,
   });
+
+  /// 按知识点的小结（EN-T-802），放在按钮上方。
+  final Widget? summary;
 
   /// 「下一步」（EN-T-682）：默认回到课，由课页的「下一步」接着走。
   final VoidCallback? onNext;
@@ -120,6 +124,13 @@ class EnglishSettlement extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
+                        if (summary != null) ...[
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxHeight: 96),
+                            child: SingleChildScrollView(child: summary),
+                          ),
+                          const SizedBox(height: 8),
+                        ],
                         if (short) ...[
                           LxButton.primary(
                             key: const ValueKey('english-settlement-next'),

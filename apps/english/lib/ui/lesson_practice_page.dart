@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/settlement_panel.dart';
 
+import '../domain/kp_codes.dart';
 import '../domain/lesson_catalog.dart';
+import '../domain/practice_mastery.dart';
 import 'english_settlement.dart';
 import 'lesson_play_games.dart';
 
@@ -72,7 +74,13 @@ class LessonPracticePage extends StatefulWidget {
     required this.onStage,
     this.startAt = 0,
     this.builders,
+    this.codes,
+    this.unitCode,
   });
+
+  /// 词句→知识点映射；给出时总结算页按知识点列「本课学会/还要再练」（EN-T-802）。
+  final KpCodes? codes;
+  final String? unitCode;
 
   final String assetPath;
   final int lesson;
@@ -133,6 +141,34 @@ class _LessonPracticePageState extends State<LessonPracticePage> {
     _round++;
   });
 
+  Widget? _pointSummary() {
+    final codes = widget.codes;
+    if (codes == null) return null;
+    final points = summarizePoints(
+      [for (final o in _outcomes) ...o.items],
+      codes,
+      unit: widget.unitCode == null ? null : kpUnitOf(widget.unitCode!),
+    );
+    if (points.isEmpty) return null;
+    final done = [
+      for (final p in points)
+        if (p.learned) p.name,
+    ];
+    final more = [
+      for (final p in points)
+        if (!p.learned) p.name,
+    ];
+    return Column(
+      key: const ValueKey('practice-point-summary'),
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (done.isNotEmpty) Text('本课学会：${done.join('、')}'),
+        if (more.isNotEmpty) Text('还要再练：${more.join('、')}，下次接着来'),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final sr = _stageResult;
@@ -173,6 +209,7 @@ class _LessonPracticePageState extends State<LessonPracticePage> {
       total: total,
       learned: learned,
       replayLabel: '再练一次',
+      summary: _pointSummary(),
       onReplay: _again,
       onBack: () => Navigator.of(context).maybePop(),
     );

@@ -20,9 +20,18 @@ class KpCodes {
       KpPoint(
         point: p['point'] as String,
         code: p['code'] as String,
+        name: (p['name'] as String?) ?? '',
         terms: [for (final t in p['terms'] as List) t as String],
       ),
   ]);
+
+  /// 知识点编码对应的中文名（没有则回到编码本身）。
+  String nameOf(String code) {
+    for (final p in points) {
+      if (p.code == code && p.name.isNotEmpty) return p.name;
+    }
+    return code;
+  }
 
   static String _norm(String s) => s
       .toLowerCase()
@@ -60,7 +69,13 @@ class KpCodes {
 }
 
 class KpPoint {
-  const KpPoint({required this.point, required this.code, required this.terms});
+  const KpPoint({
+    required this.point,
+    required this.code,
+    required this.terms,
+    this.name = '',
+  });
+  final String name;
   final String point;
   final String code;
   final List<String> terms;
