@@ -25,7 +25,11 @@ String? chemFeedbackUnit(String? lessonId) {
 
 /// 反馈用的目标标识：服务端只收字母数字和 _.:-，页面标题是中文，不能直接用。
 /// 有课时用「课编号:页面标题的稳定短码」，没有课时用「chem:短码」；页面本身靠 sceneId 与课定位。
-String chemFeedbackTargetId(String title, String? lessonId) {
+String chemFeedbackTargetId(String title, String? lessonId, {String? questionId}) {
+  // 有题号（题目或关卡 id）时直接用题号，管理员端能对到具体哪一题。
+  if (questionId != null && RegExp(r'^[A-Za-z0-9_.:\-]{1,64}$').hasMatch(questionId)) {
+    return questionId;
+  }
   if (RegExp(r'^[A-Za-z0-9_.:\-]{1,64}$').hasMatch(title)) return title;
   var h = 0x811c9dc5;
   for (final c in title.codeUnits) {
@@ -47,6 +51,7 @@ class ChemReportButton extends StatelessWidget {
     this.unit,
     this.lesson,
     this.sceneId = 'page',
+    this.questionId,
     this.recentOps = const [],
     this.elements = const [],
     this.answerCandidates = const [],
@@ -57,6 +62,9 @@ class ChemReportButton extends StatelessWidget {
   final String? unit;
   final String? lesson;
   final String sceneId;
+
+  /// 当前题或关卡的 id；有就作为反馈的题号。
+  final String? questionId;
   final List<String> recentOps;
   final List<FeedbackElement> elements;
   final List<String> answerCandidates;
@@ -69,7 +77,7 @@ class ChemReportButton extends StatelessWidget {
     contextBuilder: () => FeedbackContext(
       subject: 'chemistry',
       targetKind: kind,
-      targetId: chemFeedbackTargetId(targetId, lesson ?? LearningLocation.lesson),
+      targetId: chemFeedbackTargetId(targetId, lesson ?? LearningLocation.lesson, questionId: questionId),
       unit: unit ?? chemFeedbackUnit(lesson ?? LearningLocation.lesson) ?? LearningLocation.unit,
       lesson: lesson ?? LearningLocation.lesson,
       sceneId: sceneId,
