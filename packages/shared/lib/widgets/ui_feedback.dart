@@ -28,14 +28,19 @@ class FeedbackBar extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(correct ? Icons.check_circle : Icons.lightbulb_outline,
-                color: color),
+            Icon(
+              correct ? Icons.check_circle : Icons.lightbulb_outline,
+              color: color,
+            ),
             const SizedBox(width: 8),
-            Text(word,
-                style: TextStyle(
-                    fontSize: UiTokens.buttonFont,
-                    color: color,
-                    fontWeight: FontWeight.w600)),
+            Text(
+              word,
+              style: TextStyle(
+                fontSize: UiTokens.buttonFont,
+                color: color,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ],
         ),
       ),
@@ -57,7 +62,9 @@ class SpeakButton extends StatelessWidget {
     if (speak == null) return const SizedBox.shrink();
     return IconButton(
       constraints: const BoxConstraints(
-          minWidth: UiTokens.minTouch, minHeight: UiTokens.minTouch),
+        minWidth: UiTokens.minTouch,
+        minHeight: UiTokens.minTouch,
+      ),
       iconSize: 28,
       tooltip: tooltip,
       icon: const Icon(Icons.volume_up),
@@ -85,21 +92,23 @@ class EmptyStateView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => UiContentFrame(
-        child: Padding(
-          padding: const EdgeInsets.all(UiTokens.pagePadding),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Icon(Icons.explore_outlined, size: 72),
-              const SizedBox(height: 16),
-              Text(message,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: UiTokens.buttonFont)),
-              const SizedBox(height: 24),
-              PrimaryActionButton(label: '回首页', onPressed: onHome),
-            ],
+    child: Padding(
+      padding: const EdgeInsets.all(UiTokens.pagePadding),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Icon(Icons.explore_outlined, size: 72),
+          const SizedBox(height: 16),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: UiTokens.buttonFont),
           ),
-        ),
-      );
+          const SizedBox(height: 24),
+          PrimaryActionButton(label: '回首页', onPressed: onHome),
+        ],
+      ),
+    ),
+  );
 }

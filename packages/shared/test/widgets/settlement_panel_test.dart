@@ -123,8 +123,8 @@ void main() {
         const SettlementPanel(firstTryCorrect: 6, total: 6, completed: true)));
     expect(find.text('太棒了！'), findsOneWidget);
     expect(find.text('再试一次，就能拿到星星'), findsNothing);
-    await tester.pumpWidget(
-        _wrap(const SettlementPanel(firstTryCorrect: 0, total: 6)));
+    await tester
+        .pumpWidget(_wrap(const SettlementPanel(firstTryCorrect: 0, total: 6)));
     expect(find.text('别灰心，再来一次'), findsOneWidget);
     expect(find.text('再试一次，就能拿到星星'), findsNothing);
   });
@@ -137,10 +137,10 @@ void main() {
     testWidgets('S-76-o golden：${c.$1}', (tester) async {
       await tester.binding.setSurfaceSize(const Size(420, 640));
       addTearDown(() => tester.binding.setSurfaceSize(null));
-      await tester.pumpWidget(_wrap(SettlementPanel(
-          firstTryCorrect: c.$2, total: 6, completed: c.$3)));
-      await expectLater(find.byType(MaterialApp),
-          matchesGoldenFile('goldens/${c.$4}.png'));
+      await tester.pumpWidget(_wrap(
+          SettlementPanel(firstTryCorrect: c.$2, total: 6, completed: c.$3)));
+      await expectLater(
+          find.byType(MaterialApp), matchesGoldenFile('goldens/${c.$4}.png'));
     });
   }
 

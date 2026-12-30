@@ -17,9 +17,12 @@ class NotificationList extends StatelessWidget {
         for (final n in items)
           ListTile(
             leading: Icon(n.isRead ? Icons.drafts : Icons.mark_email_unread),
-            title: Text(n.title,
-                style: TextStyle(
-                    fontWeight: n.isRead ? FontWeight.normal : FontWeight.bold)),
+            title: Text(
+              n.title,
+              style: TextStyle(
+                fontWeight: n.isRead ? FontWeight.normal : FontWeight.bold,
+              ),
+            ),
             subtitle: n.body.isEmpty ? null : Text(n.body),
             onTap: onTap == null ? null : () => onTap!(n),
           ),

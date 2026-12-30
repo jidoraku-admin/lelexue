@@ -27,7 +27,8 @@ Widget _col(List<Widget> children) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      for (final c in children) Padding(padding: const EdgeInsets.only(bottom: 12), child: c),
+      for (final c in children)
+        Padding(padding: const EdgeInsets.only(bottom: 12), child: c),
     ],
   );
 }

@@ -7,8 +7,8 @@ class XpBar extends StatelessWidget {
     required this.current,
     required this.total,
     this.label = '经验',
-  })  : assert(total > 0, 'total 必须大于 0'),
-        assert(current >= 0, 'current 不能为负数');
+  }) : assert(total > 0, 'total 必须大于 0'),
+       assert(current >= 0, 'current 不能为负数');
 
   /// 当前经验值。超过 total 时进度条按满格显示。
   final int current;

@@ -20,6 +20,7 @@ class LearnedOverviewCard extends StatelessWidget {
   const LearnedOverviewCard({super.key, required this.subjects, this.onOpen});
 
   final List<SubjectLearned> subjects;
+
   /// 为空时只读（家长视图）：知识点只显示，不跳转。
   final void Function(SubjectCode subject, ReplayItem item)? onOpen;
 
@@ -31,7 +32,10 @@ class LearnedOverviewCard extends StatelessWidget {
         for (final s in subjects)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: _SubjectTile(data: s, onOpen: onOpen == null ? null : (i) => onOpen!(s.subject, i)),
+            child: _SubjectTile(
+              data: s,
+              onOpen: onOpen == null ? null : (i) => onOpen!(s.subject, i),
+            ),
           ),
       ],
     );
@@ -68,51 +72,79 @@ class _SubjectTileState extends State<_SubjectTile> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(_subjectNames[d.subject]!,
-              style: TextStyle(
-                  fontSize: UiTokens.bodyFont + 2,
-                  fontWeight: FontWeight.bold,
-                  color: color)),
+          Text(
+            _subjectNames[d.subject]!,
+            style: TextStyle(
+              fontSize: UiTokens.bodyFont + 2,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
+          ),
           const SizedBox(height: 8),
           if (d.isEmpty)
-            const Text('玩几课就会出现在这里',
-                style: TextStyle(fontSize: UiTokens.bodyFont, color: LxColors.textSecondary))
+            const Text(
+              '玩几课就会出现在这里',
+              style: TextStyle(
+                fontSize: UiTokens.bodyFont,
+                color: LxColors.textSecondary,
+              ),
+            )
           else ...[
-            Text('学会了 ${d.learnedCount} 个',
-                style: const TextStyle(fontSize: UiTokens.bodyFont, color: LxColors.text)),
+            Text(
+              '学会了 ${d.learnedCount} 个',
+              style: const TextStyle(
+                fontSize: UiTokens.bodyFont,
+                color: LxColors.text,
+              ),
+            ),
             if (d.allLearned)
-              const Text('全都学会啦，真棒！',
-                  style: TextStyle(fontSize: UiTokens.bodyFont, color: LxColors.correct))
+              const Text(
+                '全都学会啦，真棒！',
+                style: TextStyle(
+                  fontSize: UiTokens.bodyFont,
+                  color: LxColors.correct,
+                ),
+              )
             else
-              Text('再玩一次更牢 ${d.replayCount} 个',
-                  style: TextStyle(fontSize: UiTokens.bodyFont, color: color)),
+              Text(
+                '再玩一次更牢 ${d.replayCount} 个',
+                style: TextStyle(fontSize: UiTokens.bodyFont, color: color),
+              ),
           ],
           for (final item in items)
             if (widget.onOpen == null)
               Padding(
                 key: Key('replay-${item.id}'),
                 padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Text(item.title,
-                    style: TextStyle(fontSize: UiTokens.bodyFont, color: color)),
+                child: Text(
+                  item.title,
+                  style: TextStyle(fontSize: UiTokens.bodyFont, color: color),
+                ),
               )
             else
               TextButton(
-              key: Key('replay-${item.id}'),
-              style: TextButton.styleFrom(
+                key: Key('replay-${item.id}'),
+                style: TextButton.styleFrom(
                   alignment: Alignment.centerLeft,
-                  minimumSize: const Size(UiTokens.minTouch, UiTokens.minTouch)),
-              onPressed: () => widget.onOpen!(item),
-              child: Text('${item.title} ›',
-                  style: TextStyle(fontSize: UiTokens.bodyFont, color: color)),
-            ),
+                  minimumSize: const Size(UiTokens.minTouch, UiTokens.minTouch),
+                ),
+                onPressed: () => widget.onOpen!(item),
+                child: Text(
+                  '${item.title} ›',
+                  style: TextStyle(fontSize: UiTokens.bodyFont, color: color),
+                ),
+              ),
           if (d.replay.length > _collapsed)
             TextButton(
               key: Key('toggle-$key'),
               style: TextButton.styleFrom(
-                  minimumSize: const Size(UiTokens.minTouch, UiTokens.minTouch)),
+                minimumSize: const Size(UiTokens.minTouch, UiTokens.minTouch),
+              ),
               onPressed: () => setState(() => _all = !_all),
-              child: Text(_all ? '收起' : '看全部 ${d.replayCount} 个',
-                  style: const TextStyle(fontSize: UiTokens.bodyFont)),
+              child: Text(
+                _all ? '收起' : '看全部 ${d.replayCount} 个',
+                style: const TextStyle(fontSize: UiTokens.bodyFont),
+              ),
             ),
         ],
       ),

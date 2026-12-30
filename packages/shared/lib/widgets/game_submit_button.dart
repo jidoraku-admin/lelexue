@@ -20,19 +20,19 @@ class GameSubmitButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FilledButton(
-        onPressed: onPressed,
-        style: FilledButton.styleFrom(
-          backgroundColor: background,
-          foregroundColor: foreground,
-          disabledBackgroundColor: const Color(0xFFD9DCE5),
-          disabledForegroundColor: LxColors.text,
-          minimumSize: const Size(48, 48),
-          textStyle: const TextStyle(
-            fontFamily: LxTheme.fontFamily,
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        child: Text(label),
-      );
+    onPressed: onPressed,
+    style: FilledButton.styleFrom(
+      backgroundColor: background,
+      foregroundColor: foreground,
+      disabledBackgroundColor: const Color(0xFFD9DCE5),
+      disabledForegroundColor: LxColors.text,
+      minimumSize: const Size(48, 48),
+      textStyle: const TextStyle(
+        fontFamily: LxTheme.fontFamily,
+        fontSize: 20,
+        fontWeight: FontWeight.w800,
+      ),
+    ),
+    child: Text(label),
+  );
 }

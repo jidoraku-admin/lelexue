@@ -48,7 +48,8 @@ void main() {
         expect(tester.takeException(), isNull);
         final stars = tester.getRect(find.byType(LxStars));
         expect(stars.height, greaterThanOrEqualTo(44));
-        expect(tester.getSize(find.text('一次答对 5 / 5 题')).height, greaterThan(0));
+        expect(
+            tester.getSize(find.text('一次答对 5 / 5 题')).height, greaterThan(0));
         expect(tester.getSize(find.text('这一局学到了什么')).height, greaterThan(0));
         for (final b in find.byType(LxButton).evaluate()) {
           final r = tester.getRect(find.byWidget(b.widget));

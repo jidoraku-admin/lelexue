@@ -27,8 +27,8 @@ void main() {
 
   testWidgets('读屏播报第几步与当前', (tester) async {
     final h = tester.ensureSemantics();
-    await tester.pumpWidget(
-        _wrap(const LessonPhaseStrip(subject: 'math', phase: 1)));
+    await tester
+        .pumpWidget(_wrap(const LessonPhaseStrip(subject: 'math', phase: 1)));
     expect(find.bySemanticsLabel('第 2 步，共 3 步：练，当前'), findsOneWidget);
     expect(find.bySemanticsLabel('第 1 步，共 3 步：学，已完成'), findsOneWidget);
     h.dispose();

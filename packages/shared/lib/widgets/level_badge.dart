@@ -2,7 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// 等级徽标，显示「Lv.N」。只接收数据（决定 0027 第 4 条）。
 class LevelBadge extends StatelessWidget {
-  const LevelBadge({super.key, required this.level}) : assert(level >= 1, '等级从 1 开始');
+  const LevelBadge({super.key, required this.level})
+    : assert(level >= 1, '等级从 1 开始');
 
   /// 等级数，从 1 开始。
   final int level;
