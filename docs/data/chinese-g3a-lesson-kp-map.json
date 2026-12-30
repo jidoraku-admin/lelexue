@@ -266,9 +266,10 @@
     "kind": "快乐读书吧书目",
     "tier": "C",
     "textbook": "快乐读书吧书目 P57–58：《安徒生童话》（P57 你读过吗、拇指姑娘选段）、《稻草人》《格林童话》（P58 相信你可以读更多）；读法提示：想象自己是主人公、阅读时发挥想象",
-    "productIds": [],
-    "status": "missing",
-    "note": "产品 reading-bar4 只覆盖「推荐读童话、打卡清单」，没有这三本书目与读法提示"
+    "productIds": [
+     "reading-bar4"
+    ],
+    "status": "covered"
    }
   ],
   "5": [
@@ -312,8 +313,7 @@
     "productIds": [
      "composition5"
     ],
-    "status": "partial",
-    "note": "产品 composition5-2 只考「读例文学怎样写具体」，没有两项任务本身（找淘气可爱的部分、填表）"
+    "status": "covered"
    }
   ],
   "6": [
@@ -1183,9 +1183,10 @@
     {
      "textbook": "阅读链接（《太阳时钟》选段）P21",
      "tier": "C",
-     "productIds": [],
-     "status": "missing",
-     "note": "第5、21课的阅读链接有要点卡，第6课 after-class-l6 没有"
+     "productIds": [
+      "after-class-l6#card5"
+     ],
+     "status": "covered"
     }
    ],
    "title": "秋天的雨",
@@ -4112,9 +4113,10 @@
     {
      "textbook": "课后提示：查资料了解赵一曼的事迹并向他人介绍 P103",
      "tier": "C",
-     "productIds": [],
-     "status": "missing",
-     "note": "产品 after-class-l26 只有「带着问题默读」一张卡"
+     "productIds": [
+      "after-class-l26#card2"
+     ],
+     "status": "covered"
     }
    ],
    "title": "一个粗瓷大碗",
