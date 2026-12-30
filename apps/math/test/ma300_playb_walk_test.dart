@@ -134,8 +134,9 @@ void main() {
                 await t.pumpAndSettle();
               }
             });
-            if (ov.isNotEmpty)
+            if (ov.isNotEmpty) {
               debugPrint('布局溢出（已记录）：${ov.toSet().join(" / ")}');
+            }
             expect(find.byKey(const Key('lc-rest')), findsOneWidget);
             expect(find.byKey(const Key('lc-summary')), findsOneWidget);
             final expectCorrect =
@@ -183,8 +184,9 @@ List<({String id, Cell at})>? _tiling(TileItem it) {
         ..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
       final dy = f.$1 - cs.first.$1, dx = f.$2 - cs.first.$2;
       final placed = [for (final c in cs) (c.$1 + dy, c.$2 + dx)];
-      if (placed.any((c) => !it.target.contains(c) || used.contains(c)))
+      if (placed.any((c) => !it.target.contains(c) || used.contains(c))) {
         continue;
+      }
       used.addAll(placed);
       done.add(p.id);
       final minR = placed.map((c) => c.$1).reduce((a, b) => a < b ? a : b);
@@ -287,8 +289,9 @@ void tileWalks() {
                 await t.pumpAndSettle();
               }
             });
-            if (ov.isNotEmpty)
+            if (ov.isNotEmpty) {
               debugPrint('布局溢出（已记录）：${ov.toSet().join(" / ")}');
+            }
             expect(find.byKey(const Key('tile-rest')), findsOneWidget);
             expect(find.byKey(const Key('tile-summary')), findsOneWidget);
             final right = wrongFirst ? items.length - 1 : items.length;
