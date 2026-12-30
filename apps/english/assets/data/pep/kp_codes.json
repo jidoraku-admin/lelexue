@@ -806,6 +806,334 @@
     "Reading time"
    ],
    "new": true
+  },
+  {
+   "point": "en.g3a.u01.a.open",
+   "code": "english.g3.v1.u01.k013",
+   "name": "开篇页：Look and think、Let's chant、Let's sing（附录 1 p78）",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u01.a.nice-to-meet-too",
+   "code": "english.g3.v1.u01.k014",
+   "name": "Nice to meet you too（应答）",
+   "kind": "sentence",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u01.a.words-name-nice",
+   "code": "english.g3.v1.u01.k015",
+   "name": "词 name、nice",
+   "kind": "word",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u01.a.role-play",
+   "code": "english.g3.v1.u01.k016",
+   "name": "Role-play",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u01.a.letters-sounds",
+   "code": "english.g3.v1.u01.k017",
+   "name": "Letters and sounds 字母音与例词",
+   "kind": "phonics-sound",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u01.a.letters-read",
+   "code": "english.g3.v1.u01.k018",
+   "name": "Letters and sounds：Can you read the words（拼读）",
+   "kind": "phonics-read",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u01.b.word-can",
+   "code": "english.g3.v1.u01.k019",
+   "name": "词 can",
+   "kind": "word",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u01.b.activities",
+   "code": "english.g3.v1.u01.k020",
+   "name": "Part B 活动：Look and match、Listen and chant（I ___）、Start to read 圈词与 Are you a good friend",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u02.a.open",
+   "code": "english.g3.v1.u02.k011",
+   "name": "开篇页：Look and think、Let's chant、Let's sing（附录 1 My family、Finger family song p78）",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u02.a.look-family",
+   "code": "english.g3.v1.u02.k012",
+   "name": "Look! This is my family / 词 family",
+   "kind": "sentence",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u02.a.sing-play",
+   "code": "english.g3.v1.u02.k013",
+   "name": "Listen, sing and play",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u02.a.letters-sounds",
+   "code": "english.g3.v1.u02.k014",
+   "name": "Letters and sounds 字母音与例词",
+   "kind": "phonics-sound",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u02.a.letters-read",
+   "code": "english.g3.v1.u02.k015",
+   "name": "Letters and sounds：Can you read the words（拼读）",
+   "kind": "phonics-read",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u02.b.words-have-big",
+   "code": "english.g3.v1.u02.k016",
+   "name": "词 have、big",
+   "kind": "word",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u02.b.activities",
+   "code": "english.g3.v1.u02.k017",
+   "name": "Part B 活动：Ask and answer、Listen and chant（I have an uncle）、Start to read 勾家人与画家人",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u03.a.open",
+   "code": "english.g3.v1.u03.k012",
+   "name": "开篇页：Look and think、Let's chant、Let's sing（附录 1 Animal song p78-79）",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u03.a.good-morning-have",
+   "code": "english.g3.v1.u03.k013",
+   "name": "Good morning! / Yes, I do. I have a ___.",
+   "kind": "sentence",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u03.a.survey",
+   "code": "english.g3.v1.u03.k014",
+   "name": "Do a survey",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u03.a.letters-sounds",
+   "code": "english.g3.v1.u03.k015",
+   "name": "Letters and sounds 字母音与例词",
+   "kind": "phonics-sound",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u03.a.letters-read",
+   "code": "english.g3.v1.u03.k016",
+   "name": "Letters and sounds：Can you read the words（拼读）",
+   "kind": "phonics-read",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u03.b.word-go",
+   "code": "english.g3.v1.u03.k017",
+   "name": "词 go",
+   "kind": "word",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u03.b.activities",
+   "code": "english.g3.v1.u03.k018",
+   "name": "Part B 活动：Play with hand shadows、Listen and chant（What's this?）、Start to read 圈动物与分组",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u04.a.open",
+   "code": "english.g3.v1.u04.k011",
+   "name": "开篇页：Look and think、Let's chant、Let's sing（附录 1 Plants and us p79）",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u04.a.activities",
+   "code": "english.g3.v1.u04.k012",
+   "name": "Part A 活动：Ask and answer、Listen and chant（水果歌谣）",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u04.a.letters-sounds",
+   "code": "english.g3.v1.u04.k013",
+   "name": "Letters and sounds 字母音与例词",
+   "kind": "phonics-sound",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u04.a.letters-read",
+   "code": "english.g3.v1.u04.k014",
+   "name": "Letters and sounds：Can you read the words（拼读）",
+   "kind": "phonics-read",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u04.b.word-them",
+   "code": "english.g3.v1.u04.k015",
+   "name": "词 them（We can help them）",
+   "kind": "word",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u04.b.activities",
+   "code": "english.g3.v1.u04.k016",
+   "name": "Part B 活动：Look and talk、Listen and chant（air/water/sun）、Start to read 圈物与说植物",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u05.a.open",
+   "code": "english.g3.v1.u05.k011",
+   "name": "开篇页：Look and think、Let's chant、Let's sing（附录 1 Colour song p79）",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u05.a.activities",
+   "code": "english.g3.v1.u05.k012",
+   "name": "Part A 活动：Guess and check、Listen and chant（I see colours）",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u05.a.letters-sounds",
+   "code": "english.g3.v1.u05.k013",
+   "name": "Letters and sounds 字母音与例词（Qq 的音为 /kw/）",
+   "kind": "phonics-sound",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u05.a.letters-read",
+   "code": "english.g3.v1.u05.k014",
+   "name": "Letters and sounds：Can you read the words（拼读）",
+   "kind": "phonics-read",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u05.b.draw-some",
+   "code": "english.g3.v1.u05.k015",
+   "name": "Let's draw some ___",
+   "kind": "sentence",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u05.b.activities",
+   "code": "english.g3.v1.u05.k016",
+   "name": "Part B 活动：Colour and say、Start to read 圈颜色与混色涂色",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u06.a.open",
+   "code": "english.g3.v1.u06.k014",
+   "name": "开篇页：Look and think、Let's chant、Let's sing（附录 1 Numbers p79）",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u06.a.words-old-year",
+   "code": "english.g3.v1.u06.k015",
+   "name": "词 old、year",
+   "kind": "word",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u06.a.activities",
+   "code": "english.g3.v1.u06.k016",
+   "name": "Part A 活动：Choose and role-play、Listen and chant（数数）",
+   "kind": "activity",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u06.a.letters-sounds",
+   "code": "english.g3.v1.u06.k017",
+   "name": "Letters and sounds 字母音与例词",
+   "kind": "phonics-sound",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u06.a.letters-read",
+   "code": "english.g3.v1.u06.k018",
+   "name": "Letters and sounds：Can you read the words（拼读）",
+   "kind": "phonics-read",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u06.b.go-to-shop",
+   "code": "english.g3.v1.u06.k019",
+   "name": "go to the shop",
+   "kind": "sentence",
+   "terms": [],
+   "new": true
+  },
+  {
+   "point": "en.g3a.u06.b.activities",
+   "code": "english.g3.v1.u06.k020",
+   "name": "Part B 活动：Count and say、Start to read 圈数与分组说数",
+   "kind": "activity",
+   "terms": [],
+   "new": true
   }
  ]
 }

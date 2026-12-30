@@ -14,13 +14,13 @@ void main() {
         .readAsStringSync(),
   ) as Map<String, dynamic>;
 
-  test('63 个点全部有编码且无重复，格式合法', () {
+  test('kp-map 全部点（104）都有编码且无重复，格式合法', () {
     final ids = [
       for (final u in kp['units'] as List)
         for (final p in u['parts'] as List)
           for (final q in p['points'] as List) q['id'] as String,
     ];
-    expect(ids.length, 63);
+    expect(ids.length, 104);
     final byPoint = {for (final p in codes.points) p.point: p.code};
     for (final id in ids) {
       expect(byPoint[id], isNotNull, reason: id);
