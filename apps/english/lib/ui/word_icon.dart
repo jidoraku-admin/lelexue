@@ -70,8 +70,6 @@ const Map<String, IconData> _byWord = {
   'fish': Icons.set_meal,
   'dinner': Icons.dinner_dining,
   'noodle': Icons.ramen_dining,
-  'mum': Icons.woman,
-  'dad': Icons.man,
   'friend': Icons.people,
   'drink': Icons.local_cafe,
   'fruit': Icons.local_grocery_store,
@@ -293,7 +291,8 @@ Widget wordPicture(String en, {required double size, Color? color}) {
   }
   // 插画加载失败时退回通用图标，题干卡片不留空白（EN-T-324）。
   Widget icon() => _plain(en, size, color);
-  return SvgPicture.asset(bundle: englishBundle, 
+  return SvgPicture.asset(
+    bundle: englishBundle,
     asset,
     width: size,
     height: size,

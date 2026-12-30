@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/domain/word_art_index.dart';
 import 'package:lelexue_english/ui/word_icon.dart';
 
 void main() {
@@ -10,7 +11,9 @@ void main() {
       final text = f.readAsStringSync();
       for (final m in RegExp(r'"en":\s*"([^"]+)"').allMatches(text)) {
         final w = m.group(1)!;
-        if (wordIllustration(w) == null && wordIcon(w) == null) {
+        if (wordIllustration(w) == null &&
+            wordIcon(w) == null &&
+            wordArtAssetFor(w) == null) {
           expect(initialBadgeWords.contains(w.toLowerCase()), isTrue,
               reason: '$w 无图也不在首字圆标清单');
         }
