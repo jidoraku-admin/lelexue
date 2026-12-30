@@ -1,5 +1,6 @@
 // 微观示意图的数据：分子由哪些原子、原子怎么摆。画图和测试都读这里，
 // 保证「变化前后原子种类和个数相等」「分子里原子相切」不会画错（C-IN-341）。
+import 'dart:math' as math;
 import 'dart:ui' show Offset;
 
 import '../../content/atom_palette.dart';
@@ -14,6 +15,26 @@ class MolSpec {
   factory MolSpec.diatomic(String a, String b) {
     final d = atomRadiusOf(a) + atomRadiusOf(b);
     return MolSpec([a, b], [Offset(-d / 2, 0), Offset(d / 2, 0)]);
+  }
+
+  /// 水分子：氧在中心，两个氢在下方，夹角 104.5°，球相切。
+  factory MolSpec.water() {
+    final d = atomRadiusOf('O') + atomRadiusOf('H');
+    final half = 104.5 / 2 * math.pi / 180;
+    return MolSpec(
+      ['O', 'H', 'H'],
+      [
+        Offset.zero,
+        Offset(-d * math.sin(half), d * math.cos(half)),
+        Offset(d * math.sin(half), d * math.cos(half)),
+      ],
+    );
+  }
+
+  /// 二氧化碳分子：碳在中间，两个氧在两侧，一条直线。
+  factory MolSpec.co2() {
+    final d = atomRadiusOf('C') + atomRadiusOf('O');
+    return MolSpec(['O', 'C', 'O'], [Offset(-d, 0), Offset.zero, Offset(d, 0)]);
   }
 
   /// 单个原子。
@@ -64,3 +85,11 @@ final List<MicroStage> hclReaction = [
 const int kCarbonProtons = 6;
 const int kCarbonNeutrons = 6;
 const List<int> kCarbonShells = [2, 4];
+
+/// 元素（课本 P79–P80，书页 72–73）：氧气、水、二氧化碳三种物质的分子里都有氧原子，
+/// 也就是都含氧元素（质子数为 8 的一类原子）。
+final List<MolSpec> oxygenInThreeSubstances = [
+  MolSpec.diatomic('O', 'O'),
+  MolSpec.water(),
+  MolSpec.co2(),
+];

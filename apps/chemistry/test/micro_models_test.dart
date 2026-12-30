@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/atom_palette.dart';
 import 'package:lelexue_chemistry/slices/learn/micro_models.dart';
@@ -57,6 +59,30 @@ void main() {
       expect(seen.containsKey(v), isFalse, reason: '${e.key} 与 ${seen[v]} 同色');
       seen[v] = e.key;
     }
+  });
+
+  test('三种含氧物质：氧气 O₂、水 H₂O、二氧化碳 CO₂，每个分子里都有氧原子，个数对', () {
+    final m = oxygenInThreeSubstances;
+    expect(m.map((e) => e.atoms.where((a) => a == 'O').length), [2, 1, 2]);
+    expect(m[1].atoms.where((a) => a == 'H').length, 2);
+    expect(m[2].atoms.where((a) => a == 'C').length, 1);
+    for (final mol in m) {
+      expect(mol.atoms.length, mol.centers.length);
+    }
+  });
+
+  test('水分子里两个氢与氧相切，夹角 104.5°', () {
+    final w = MolSpec.water();
+    for (var i = 1; i <= 2; i++) {
+      expect(
+        (w.centers[i] - w.centers[0]).distance,
+        closeTo(atomRadiusOf('O') + atomRadiusOf('H'), 1e-9),
+      );
+    }
+    final a = w.centers[1] - w.centers[0];
+    final b = w.centers[2] - w.centers[0];
+    final cos = (a.dx * b.dx + a.dy * b.dy) / (a.distance * b.distance);
+    expect(math.acos(cos) * 180 / math.pi, closeTo(104.5, 1e-6));
   });
 
   test('碳原子：质子数等于核外电子数，电子层 2 + 4', () {

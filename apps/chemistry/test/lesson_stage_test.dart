@@ -1,4 +1,6 @@
 // 课页情境舞台：u02.l3 的制氧装置由代码画在右侧中下部；两种屏幕各出一张图核对。
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/slices/learn/lesson_stage.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,6 +13,8 @@ const _cases = {
   'u07l1': ('u07.l1', 'burnCopper'),
   'u03l1': ('u03.l1', 'microHcl'),
   'u03l2': ('u03.l2', 'microCarbon'),
+  'u03l3': ('u03.l3', 'microElements'),
+  'u03x2': ('u03.x2', 'microModels'),
 };
 
 void main() {
@@ -122,6 +126,87 @@ void _oldMain() {
       );
     });
   }
+  testWidgets('手机版背景取景从场景图 40% 以右开始，宽屏不裁', (t) async {
+    expect(kPhoneSceneCropLeft, 0.40);
+    Future<void> pump(Size size) async {
+      t.view.physicalSize = size;
+      t.view.devicePixelRatio = 1;
+      await t.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(body: ChemLessonStage(lessonId: 'u02.a1')),
+        ),
+      );
+    }
+
+    await pump(const Size(360, 320));
+    expect(find.byKey(const Key('chem-stage-scene-phone')), findsOneWidget);
+    final align = t.widget<Align>(
+      find
+          .descendant(
+            of: find.byKey(const Key('chem-stage-scene-phone')),
+            matching: find.byType(Align),
+          )
+          .first,
+    );
+    expect(align.alignment, Alignment.centerRight);
+    expect(align.widthFactor, closeTo(0.60, 1e-9));
+    await pump(const Size(1000, 460));
+    expect(find.byKey(const Key('chem-stage-scene-phone')), findsNothing);
+    addTearDown(t.view.reset);
+  });
+  for (final e in {'wide': (2, 1400.0), 'phone': (4, 1500.0)}.entries) {
+    testWidgets('全部场景图总览 · ${e.key}（人工核对用）', (t) async {
+      final ids = kStageScene.keys.toList()..sort();
+      final cols = e.value.$1;
+      final cellW = e.value.$2 / cols - 8;
+      final cellH = e.key == 'wide' ? cellW * 0.42 + 22 : cellW / 1.25 + 22;
+      final rows = (ids.length / cols).ceil();
+      t.view.physicalSize = Size(e.value.$2, rows * (cellH + 8) + 8);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: RepaintBoundary(
+              key: const Key('shot'),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final id in ids)
+                    SizedBox(
+                      width: cellW,
+                      height: cellH,
+                      child: Column(
+                        children: [
+                          Text(id, style: const TextStyle(fontSize: 12)),
+                          Expanded(child: ChemLessonStage(lessonId: id)),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 800)),
+      );
+      await t.pump();
+      await expectLater(
+        find.byKey(const Key('shot')),
+        matchesGoldenFile('goldens/lesson_stage_overview_${e.key}.png'),
+      );
+    });
+  }
+  testWidgets('登记了场景图的课：文件都在、每张不超过 80 KB', (t) async {
+    for (final e in kStageScene.entries) {
+      final f = File('assets/rj/g9a/images/stage/${e.value.file}');
+      expect(f.existsSync(), isTrue, reason: e.key);
+      expect(f.lengthSync() <= 80 * 1024, isTrue, reason: e.key);
+    }
+  });
   testWidgets('没有登记装置的课只出背景', (t) async {
     await t.pumpWidget(
       const MaterialApp(

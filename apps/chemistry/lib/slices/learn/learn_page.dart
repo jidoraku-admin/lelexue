@@ -271,7 +271,8 @@ class _LearnPageState extends State<LearnPage> {
       if (learnVisualOf(s) == LearnVisual.illustration &&
           _index == 0 &&
           widget.explain == null &&
-          kStageApparatus.containsKey(widget.lesson.shortId))
+          (kStageApparatus.containsKey(widget.lesson.shortId) ||
+              kStageScene.containsKey(widget.lesson.shortId)))
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: ChemLessonStage(
