@@ -194,7 +194,10 @@ class _WordShadowViewState extends State<WordShadowView> {
     widget.speech.speak(item.audioId);
     final example = widget.card?.example ?? '';
     _speakTimer = Timer(const Duration(milliseconds: 1200), () {
-      if (example.isNotEmpty) widget.speech.speak(example);
+      if (example.isEmpty) return;
+      widget.speech.hasAudio(example).then((ok) {
+        if (ok && mounted) widget.speech.speak(example);
+      });
     });
     _autoTimer = Timer(widget.autoNextDelay, () {
       if (mounted) widget.onAutoNext();
@@ -496,7 +499,12 @@ class _WordShadowViewState extends State<WordShadowView> {
       data: k,
       dragAnchorStrategy: (_, _, _) =>
           const Offset(_tileSize / 2, _tileSize / 2),
-      onDragStarted: () => widget.speech.speak(_label(k)),
+      onDragStarted: () async {
+        // 单个字母名多数没有录音：没有就不读，免得弹「声音没放出来」
+        if (await widget.speech.hasAudio(_label(k))) {
+          widget.speech.speak(_label(k));
+        }
+      },
       feedback: SizedBox(
         width: (_parts.length > 8 ? 38 : _tileSize) + 12,
         height: _tileSize,
