@@ -1,6 +1,7 @@
 // MA-105「凑数框选」练习页：数字方阵里滑动（或先点一角再点对角）框出相邻的数，
 // 加起来等于目标数就消掉；消够组数过关。无倒计时、无体力、无排行；框错不扣分，只给方向提示。
 // 过关页列出这一局学到的内容，点开看解释。
+import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -273,6 +274,7 @@ class _SumPickPageState extends State<SumPickPracticePage> {
         return GestureDetector(
           key: const Key('sum-pick-grid'),
           behavior: HitTestBehavior.opaque,
+          dragStartBehavior: DragStartBehavior.down,
           onPanStart: (d) {
             final p = _cellAt(d.localPosition, cell);
             if (p != null) setState(() => _dragFrom = p);
@@ -372,8 +374,11 @@ class _SumPickPageState extends State<SumPickPracticePage> {
     prefix: 'sum-pick',
     tracker: _tracker,
     onReplay: _again,
+    // 同一条讲解只列一次（几道题共用同一条「学到了什么」时不重复）。
     learned: [
-      for (final d in _done)
+      for (final d in {
+        for (final d in _done) '${d.learnedTitle}\n${d.learnedExplain}': d,
+      }.values)
         SettlementLearnedItem(
           title: d.learnedTitle,
           explanation: d.learnedExplain,
