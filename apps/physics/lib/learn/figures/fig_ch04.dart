@@ -282,14 +282,24 @@ class ReflectionPainter extends FigurePainter {
     }
     // 角标：入射角（法线到入射光线）
     drawArc(canvas, o, 32, -math.pi / 2 - rad(theta), -math.pi / 2, color: FigColors.hi, width: 2);
-    drawText(canvas, showR ? (numeric ? '入射角 ${theta.round()}°' : '入射角 i') : '入射角 30°',
-        o + dir(90 + theta / 2) * 44, color: FigColors.hi, bold: true,
-        anchor: const Offset(1, 0.5), background: FigColors.bg);
-    if (showR) {
+    if (numeric) {
+      // 拖动版：角标只写字母 i、r，放在弧外侧；数值写在镜面下方两角，不压光线
+      drawText(canvas, 'i', o + dir(90 + theta / 2) * 62, color: FigColors.hi, bold: true, background: FigColors.bg);
       drawArc(canvas, o, 32, -math.pi / 2, -math.pi / 2 + rad(theta), color: FigColors.hi, width: 2);
-      drawText(canvas, numeric ? '反射角 ${reflectionAngle(theta).round()}°' : '反射角 r', o + dir(90 - theta / 2) * 44, color: FigColors.hi, bold: true,
-          anchor: const Offset(0, 0.5), background: FigColors.bg);
-      if (!numeric) drawText(canvas, 'r = i', const Offset(160, 160), bold: true, color: FigColors.hi, size: 14);
+      drawText(canvas, 'r', o + dir(90 - theta / 2) * 62, color: FigColors.hi, bold: true, background: FigColors.bg);
+      drawText(canvas, '入射角 i = ${theta.round()}°', const Offset(10, 166), color: FigColors.hi, bold: true, anchor: const Offset(0, 0.5));
+      drawText(canvas, '反射角 r = ${reflectionAngle(theta).round()}°', const Offset(310, 166), color: FigColors.hi, bold: true, anchor: const Offset(1, 0.5));
+      drawText(canvas, '反射光线', b + const Offset(6, 0), anchor: const Offset(0, 0.5));
+    } else {
+      drawText(canvas, showR ? '入射角 i' : '入射角 30°',
+          o + dir(90 + theta / 2) * 44, color: FigColors.hi, bold: true,
+          anchor: const Offset(1, 0.5), background: FigColors.bg);
+      if (showR) {
+        drawArc(canvas, o, 32, -math.pi / 2, -math.pi / 2 + rad(theta), color: FigColors.hi, width: 2);
+        drawText(canvas, '反射角 r', o + dir(90 - theta / 2) * 44, color: FigColors.hi, bold: true,
+            anchor: const Offset(0, 0.5), background: FigColors.bg);
+        drawText(canvas, 'r = i', const Offset(160, 160), bold: true, color: FigColors.hi, size: 14);
+      }
     }
     drawText(canvas, '入射光线', a + const Offset(-6, 0), anchor: const Offset(1, 0.5));
   }
@@ -588,7 +598,7 @@ class RefractionPainter extends FigurePainter {
     final apparentBottom = Offset(bottom.dx, surfaceY + apparentDepth(bottom.dy - surfaceY, kNWater));
     canvas.drawLine(enter, apparentBottom, stroke(FigColors.obj, 5));
     drawText(canvas, '看起来折断了', const Offset(172, 34), anchor: const Offset(0, 0.5), color: FigColors.hi, bold: true);
-    drawText(canvas, '真实位置', bottom + const Offset(8, 0), anchor: const Offset(0, 0.5), color: FigColors.normal);
+    drawText(canvas, '真实位置', bottom + const Offset(-6, 10), anchor: const Offset(1, 0.5), color: FigColors.normal);
     drawText(canvas, '水', const Offset(86, 152), bold: true, color: FigColors.glassEdge);
   }
 }

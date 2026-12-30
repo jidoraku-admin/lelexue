@@ -248,26 +248,30 @@ class SoundPainter extends FigurePainter {
   void _bat(Canvas canvas) {
     canvas.drawRect(const Rect.fromLTWH(262, 30, 16, 120), fill(FigColors.wall));
     canvas.drawRect(const Rect.fromLTWH(262, 30, 16, 120), stroke(FigColors.ink, 1.4));
-    // 蝙蝠（侧面）：身体、头与尖耳、向上展开的翅膀（下缘是几段弧）、尾
-    final wing = Path()
-      ..moveTo(68, 88)
-      ..lineTo(30, 56)
-      ..quadraticBezierTo(38, 74, 48, 72)
-      ..quadraticBezierTo(52, 84, 60, 82)
-      ..quadraticBezierTo(60, 90, 68, 92)
-      ..close();
-    canvas.drawPath(wing, fill(FigColors.ink));
-    canvas.drawOval(Rect.fromCenter(center: const Offset(74, 94), width: 30, height: 16), fill(FigColors.ink));
-    canvas.drawCircle(const Offset(92, 90), 8, fill(FigColors.ink));
-    canvas.drawPath(Path()..addPolygon(const [Offset(87, 84), Offset(88, 72), Offset(94, 83)], true), fill(FigColors.ink));
-    canvas.drawPath(Path()..addPolygon(const [Offset(93, 83), Offset(98, 72), Offset(99, 85)], true), fill(FigColors.ink));
-    canvas.drawCircle(const Offset(95, 90), 1.4, fill(Colors.white));
-    canvas.drawLine(const Offset(60, 98), const Offset(44, 108), stroke(FigColors.ink, 3));
+    // 蝙蝠（正面）：身体、头与尖耳、左右展开的一对翅膀（下缘是几段弧）
+    for (final sgn in [-1.0, 1.0]) {
+      double x(double d) => 60 + sgn * d;
+      final wing = Path()
+        ..moveTo(x(5), 88)
+        ..lineTo(x(44), 66)
+        ..quadraticBezierTo(x(40), 84, x(32), 84)
+        ..quadraticBezierTo(x(30), 96, x(21), 96)
+        ..quadraticBezierTo(x(18), 106, x(9), 104)
+        ..lineTo(x(5), 108)
+        ..close();
+      canvas.drawPath(wing, fill(FigColors.ink));
+    }
+    canvas.drawOval(Rect.fromCenter(center: const Offset(60, 96), width: 16, height: 30), fill(FigColors.ink));
+    canvas.drawCircle(const Offset(60, 78), 8, fill(FigColors.ink));
+    canvas.drawPath(Path()..addPolygon(const [Offset(53, 76), Offset(52, 62), Offset(59, 71)], true), fill(FigColors.ink));
+    canvas.drawPath(Path()..addPolygon(const [Offset(67, 76), Offset(68, 62), Offset(61, 71)], true), fill(FigColors.ink));
+    canvas.drawCircle(const Offset(57, 78), 1.4, fill(Colors.white));
+    canvas.drawCircle(const Offset(63, 78), 1.4, fill(Colors.white));
     for (var i = 0; i < 3; i++) {
-      drawArc(canvas, const Offset(100, 90), 20.0 + i * 18, -0.5, 0.5, color: FigColors.sound.withAlpha(255 - i * 70), width: 2);
+      drawArc(canvas, const Offset(108, 82), 20.0 + i * 18, -0.5, 0.5, color: FigColors.sound.withAlpha(255 - i * 70), width: 2);
     }
     // 回声：从墙面出发，回到蝙蝠
-    drawArrow(canvas, const Offset(258, 116), const Offset(104, 100), color: FigColors.rayEdge, width: 2);
+    drawArrow(canvas, const Offset(258, 116), const Offset(112, 100), color: FigColors.rayEdge, width: 2);
     drawText(canvas, '回声', const Offset(170, 126), bold: true, color: FigColors.rayEdge);
     drawText(canvas, '发出超声', const Offset(150, 54), bold: true, color: FigColors.sound);
     drawText(canvas, '墙', const Offset(270, 162), bold: true);
@@ -345,7 +349,7 @@ class SoundPainter extends FigurePainter {
     final marks = [(0.0, '刚能听到', 108.0), (50.0, '睡眠 ≤50', 128.0), (70.0, '学习工作 ≤70', 148.0), (90.0, '保护听力 ≤90', 168.0)];
     for (final (db, label, ty) in marks) {
       final x = xOf(db);
-      drawDashed(canvas, Offset(x, y + 4), Offset(x, ty - 8), color: FigColors.hi, width: 1);
+      drawDashed(canvas, Offset(x, y + 26), Offset(x, ty - 8), color: FigColors.hi, width: 1);
       drawText(canvas, label, Offset(math.min(math.max(x, 52), 268), ty), size: 12, bold: true, color: FigColors.hi);
     }
   }
@@ -394,7 +398,7 @@ class SoundPainter extends FigurePainter {
     // 盒外：声音变弱（弧淡且少）
     drawArc(canvas, const Offset(120, 96), 72, -0.5, 0.5, color: FigColors.sound.withAlpha(110), width: 2);
     drawText(canvas, '盒壁：隔音材料', const Offset(120, 40), size: 12, bold: true);
-    drawText(canvas, '盒外听到的声音变弱', const Offset(240, 96), size: 12, bold: true, color: FigColors.hi);
+    drawText(canvas, '盒外听到的声音变弱', const Offset(254, 96), size: 12, bold: true, color: FigColors.hi);
     drawText(canvas, '前后比较分贝数，检验隔音效果', const Offset(160, 166), size: 12);
   }
 }
