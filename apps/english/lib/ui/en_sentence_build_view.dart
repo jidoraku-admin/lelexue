@@ -227,7 +227,17 @@ class _EnSentenceBuildViewState extends State<EnSentenceBuildView> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (locked) const Icon(Icons.lock, size: 14),
-                      Flexible(child: Text(_labelOf(partId))),
+                      Flexible(
+                        // 槽宽固定：长词（birthday!）整体缩小，不在词中间断行
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            _labelOf(partId),
+                            maxLines: 1,
+                            softWrap: false,
+                          ),
+                        ),
+                      ),
                     ],
                   ),
           ),
