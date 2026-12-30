@@ -147,7 +147,6 @@ def run(sub):
         rows.append([les, pid, name, cls, learn, q, e, need])
         L = lessons.setdefault(les, {'pts': 0, 'q': 0, 'gap': 0})
         L['pts'] += 1
-        if cls in MIN_PRACTICE: L['q'] += min(q, MIN_PRACTICE[cls])
         L['gap'] += 1 if need else 0
     # 并组：组内每个点至少 1 次、合计 >= 5 次即算练习够；考试只要组内有一道。组内点的「练习题差」「考试无题」不再单独算。
     by = {r[1]: r for r in rows}
@@ -163,6 +162,20 @@ def run(sub):
     for l in lessons.values(): l['gap'] = 0
     for r in rows:
         if r[7]: lessons[r[0]]['gap'] += 1
+    # 首轮题量估算（口径：并组按每组 5 次计，了解类（C 或 tiers aware）按 1 次，其余 A 3、B 2）：
+    ingroup = {}
+    for gid, members in groups.items():
+        for m in members: ingroup[m] = gid
+    done_groups = set()
+    for r in rows:
+        les, pid, cls = r[0], r[1], r[3]
+        gid = ingroup.get(pid)
+        if gid is not None:
+            if gid in done_groups: continue   # 一组只在第一个成员所在课计一次
+            done_groups.add(gid); n = 5
+        elif cls == 'C': n = 1
+        else: n = MIN_PRACTICE.get(cls, 1)
+        lessons[les]['q'] += n
     return rows, lessons
 
 def main(argv):
