@@ -30,8 +30,8 @@ void main() {
       ),
       5,
     );
-    expect(p.attempts.map((a) => a.knowledgePointId).toSet().length, 1);
-    expect(p.attempts.where((a) => !a.correct).length, 1);
+    expect(p.attemptsV1.map((a) => a.knowledgePointId).toSet().length, 1);
+    expect(p.attemptsV1.where((a) => !a.correct).length, 1);
     // 同一关重玩：不改首答。
     expect(
       p.recordGameItems(
@@ -43,7 +43,7 @@ void main() {
       ),
       0,
     );
-    expect(p.attempts.where((a) => !a.correct).length, 1);
+    expect(p.attemptsV1.where((a) => !a.correct).length, 1);
   });
 
   test('一个点的应用题首答 ≥5 道且 ≥80% 时达到 2★，并登记间隔复习', () {
@@ -55,8 +55,8 @@ void main() {
       levelId: 'L1',
       now: now,
     );
-    expect(p.mastered.any((k) => k.endsWith('#2')), isTrue);
-    expect(p.reviews, hasLength(1));
+    expect(p.masteredV1.any((k) => k.endsWith('#2')), isTrue);
+    expect(p.reviewsV1, hasLength(1));
   });
 
   test('没有对应知识点的词句不记', () {
@@ -71,6 +71,6 @@ void main() {
       ),
       0,
     );
-    expect(p.attempts, isEmpty);
+    expect(p.attemptsV1, isEmpty);
   });
 }

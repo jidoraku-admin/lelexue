@@ -1,4 +1,5 @@
 import 'combo_dedupe.dart';
+import 'content_entry.dart' show kKnowledgeCodePattern;
 import 'item_result.dart';
 import 'kp_codes.dart';
 import 'level_run.dart';
@@ -62,6 +63,9 @@ class Progress {
     List<String>? remediation,
     List<String>? missed,
     List<QuestionAttempt>? attempts,
+    List<QuestionAttempt>? attemptsV1,
+    List<String>? masteredV1,
+    List<ReviewSchedule>? reviewsV1,
     List<MasteryAchievement>? pendingAchievements,
     List<String>? mastered,
     List<DateTime>? acceptanceAttempts,
@@ -84,6 +88,9 @@ class Progress {
        remediation = remediation ?? [],
        missed = missed ?? [],
        attempts = attempts ?? [],
+       attemptsV1 = attemptsV1 ?? [],
+       masteredV1 = masteredV1 ?? [],
+       reviewsV1 = reviewsV1 ?? [],
        pendingAchievements = pendingAchievements ?? [],
        mastered = mastered ?? [],
        reviews = reviews ?? [],
@@ -141,6 +148,16 @@ class Progress {
 
   /// 带知识点编码的逐题首次作答记录（按时间追加）。
   final List<QuestionAttempt> attempts;
+
+  /// 按 v1 知识点编码（english.g3.v1.uNN.kNNN）记的首答（EN-T-802，与旧 pep 号的 [attempts] 并行双写，
+  /// 全部页面切到 v1 后旧号停写）。掌握上传、复习登记以 v1 为准；旧号只给现有界面用。
+  final List<QuestionAttempt> attemptsV1;
+
+  /// v1 点已达到的掌握（key 同 [mastered]）。
+  final List<String> masteredV1;
+
+  /// v1 点的间隔复习排程，每点至多一条。界面切到 v1 之前不展示，避免同一个词排两次。
+  final List<ReviewSchedule> reviewsV1;
 
   /// 已首次达到的掌握规则，键为 `knowledgePointId#level`。
   final List<String> mastered;
@@ -203,14 +220,14 @@ class Progress {
     required String levelId,
     required DateTime now,
   }) {
-    final seen = {for (final a in attempts) a.questionId};
+    final seen = {for (final a in attemptsV1) a.questionId};
     var added = 0;
     for (final it in items) {
       final kp = codes.codeOf(it.text, unit: unitNo);
       if (kp == null) continue;
       final id = 'game:$levelId:${it.text}';
       if (!seen.add(id)) continue;
-      attempts.add(
+      attemptsV1.add(
         QuestionAttempt(
           questionId: id,
           knowledgePointId: kp,
@@ -233,6 +250,20 @@ class Progress {
     DateTime answeredAt,
   ) {
     for (final a in answers) {
+      // v1 编码（题库逐题标注，可多个）：每个点各记一次首答。
+      for (final v1 in a.question.knowledgePointIdsV1) {
+        attemptsV1.add(
+          QuestionAttempt(
+            questionId: a.question.id,
+            knowledgePointId: v1,
+            levelId: levelId,
+            correct: a.correct,
+            answeredAt: answeredAt,
+            itemType: a.stage.name,
+            hintUsed: a.hintUsed,
+          ),
+        );
+      }
       final kp = a.question.knowledgePointId;
       if (kp == null) continue;
       attempts.add(
@@ -258,6 +289,7 @@ class Progress {
     DateTime now, {
     List<MasteryRule> rules = englishMasteryRules,
   }) {
+    _applyMasteryV1(now, rules);
     final found = evaluateMastery(
       attempts: attempts,
       rules: rules,
@@ -270,10 +302,39 @@ class Progress {
         continue;
       }
       mastered.add(m.key);
-      pendingAchievements.add(m);
+      // 上传只用 v1 编码：旧 pep 号不进上传队列（服务端只认 v1 格式）。
+      if (kKnowledgeCodePattern.hasMatch(m.knowledgePointId)) {
+        pendingAchievements.add(m);
+      }
       if (m.level == xpMasteryLevel) xp += xpPerMastery;
       if (m.level == 2 && !_hasReview(m.knowledgePointId)) {
         reviews.add(
+          ReviewSchedule.afterFirstTwoStar(
+            knowledgePointId: m.knowledgePointId,
+            masteredOn: now,
+          ),
+        );
+      }
+    }
+  }
+
+  /// v1 点的掌握判定（规则同 [applyMastery]）：新达到的进待上传队列，2★ 登记 [reviewsV1]。不加经验（经验只算一次，仍走旧号）。
+  void _applyMasteryV1(DateTime now, List<MasteryRule> rules) {
+    final found = evaluateMastery(
+      attempts: attemptsV1,
+      rules: rules,
+      alreadyMastered: masteredV1.toSet(),
+      now: now,
+    );
+    for (final m in found) {
+      if (m.level == 2 && !appliedWithoutHint(m.knowledgePointId, attemptsV1)) {
+        continue;
+      }
+      masteredV1.add(m.key);
+      pendingAchievements.add(m);
+      if (m.level == 2 &&
+          !reviewsV1.any((r) => r.knowledgePointId == m.knowledgePointId)) {
+        reviewsV1.add(
           ReviewSchedule.afterFirstTwoStar(
             knowledgePointId: m.knowledgePointId,
             masteredOn: now,
@@ -425,6 +486,11 @@ class Progress {
     'remediation': remediation,
     'missed': missed,
     'attempts': [for (final a in attempts) a.toJson()],
+    if (attemptsV1.isNotEmpty)
+      'attemptsV1': [for (final a in attemptsV1) a.toJson()],
+    if (masteredV1.isNotEmpty) 'masteredV1': masteredV1,
+    if (reviewsV1.isNotEmpty)
+      'reviewsV1': [for (final r in reviewsV1) r.toJson()],
     'mastered': mastered,
     'acceptanceAttempts': [
       for (final t in acceptanceAttempts) t.toUtc().toIso8601String(),
@@ -454,6 +520,15 @@ class Progress {
       for (final a in (json['attempts'] as List?) ?? const [])
         QuestionAttempt.fromJson(a as Map<String, dynamic>),
     ],
+    attemptsV1: [
+      for (final a in (json['attemptsV1'] as List?) ?? const [])
+        QuestionAttempt.fromJson(a as Map<String, dynamic>),
+    ],
+    masteredV1: (json['masteredV1'] as List?)?.cast<String>(),
+    reviewsV1: [
+      for (final r in (json['reviewsV1'] as List?) ?? const [])
+        ReviewSchedule.fromJson(r as Map<String, dynamic>),
+    ],
     mastered: (json['mastered'] as List?)?.cast<String>(),
     acceptanceAttempts: [
       for (final t in (json['acceptanceAttempts'] as List?) ?? const [])
@@ -467,10 +542,11 @@ class Progress {
     bossPassAttempts: json['bossPassAttempts'] as int? ?? 0,
     remediationCleared: json['remediationCleared'] as bool? ?? false,
     remedialComeback: json['remedialComeback'] as bool? ?? false,
+    // 旧进度里排队等上传的 pep 号成就服务端不认，读入时丢掉（掌握本身 [mastered] 保留）。
     pendingAchievements: [
       for (final m in (json['pendingAchievements'] as List?) ?? const [])
         MasteryAchievement.fromJson(m as Map<String, dynamic>),
-    ],
+    ].where((m) => kKnowledgeCodePattern.hasMatch(m.knowledgePointId)).toList(),
     reviews: [
       for (final r in (json['reviews'] as List?) ?? const [])
         ReviewSchedule.fromJson(r as Map<String, dynamic>),
