@@ -7,12 +7,19 @@
     {
       "code": "pep",
       "name": "人教版",
-      "volumes": [
+      "grades": [
         {
-          "code": "g8a",
-          "name": "八年级上册",
-          "catalog": "assets/pep/g8a/data/catalog.json",
-          "status": "published"
+          "grade": 8,
+          "name": "八年级",
+          "stage": "junior",
+          "volumes": [
+            {
+              "code": "g8a",
+              "name": "上册",
+              "catalog": "pep/g8a/data/catalog.json",
+              "status": "published"
+            }
+          ]
         }
       ]
     }

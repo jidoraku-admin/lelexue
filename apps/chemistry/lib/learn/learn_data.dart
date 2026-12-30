@@ -157,15 +157,18 @@ LearnLibrary parseLearnUnit(String raw) {
   return out;
 }
 
-const learnUnitCount = 7;
-
 String learnAssetPath(int unit) =>
     chemistryAssetPath('learn/unit${unit.toString().padLeft(2, '0')}.json');
 
 /// 读取全部单元的学习数据；某单元文件缺失或损坏时只少该单元（不影响练习入口）。
 Future<LearnLibrary> loadLearnLibrary(AssetBundle bundle) async {
   final out = <String, LearnLesson>{};
-  for (var n = 1; n <= learnUnitCount; n++) {
+  // 单元数取自目录（单元清单），不写死。
+  final count = chemistryCatalog.unitTitles.keys.fold<int>(
+    0,
+    (m, k) => k > m ? k : m,
+  );
+  for (var n = 1; n <= count; n++) {
     try {
       out.addAll(parseLearnUnit(await bundle.loadString(learnAssetPath(n))));
     } catch (_) {

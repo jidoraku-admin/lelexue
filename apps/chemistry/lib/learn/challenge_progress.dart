@@ -1,6 +1,9 @@
 import 'dart:convert';
 
 import 'package:shared/core/core.dart';
+
+import '../content/chemistry_edition.dart';
+
 import 'package:shared/progress/progress_store.dart';
 
 /// 「闯」进度（C-IN-15）：已通关的实验配方课、选过的档位、待回收的错步。
@@ -17,7 +20,7 @@ class ChallengeProgress {
   ProgressKey get _key => ProgressKey(
     subject: SubjectCode.chemistry,
     userId: userId,
-    scope: 'challenge',
+    scope: chemistryProgressScope('challenge'),
   );
 
   bool isCleared(String lessonShortId) => _cleared.contains(lessonShortId);

@@ -23,11 +23,11 @@ class PhysicsEditions {
     final m = jsonDecode(source) as Map<String, dynamic>;
     final vs = <EditionVolume>[
       for (final e in (m['editions'] as List).cast<Map<String, dynamic>>())
-        for (final v in (e['volumes'] as List).cast<Map<String, dynamic>>())
+        for (final v in _volumesOf(e))
           EditionVolume(
             e['code'] as String,
             v['code'] as String,
-            v['catalog'] as String,
+            _catalogPath(v['catalog'] as String),
             v['status'] == 'published',
           ),
     ];
@@ -37,6 +37,17 @@ class PhysicsEditions {
       vs,
     );
   }
+
+  /// 契约 1.3：版本 → grades[] → volumes[]；兼容没有年级层的旧写法（版本下直接 volumes）。
+  static List<Map<String, dynamic>> _volumesOf(Map<String, dynamic> e) => [
+    for (final g in ((e['grades'] as List?) ?? const []).cast<Map<String, dynamic>>())
+      ...(g['volumes'] as List).cast<Map<String, dynamic>>(),
+    ...((e['volumes'] as List?) ?? const []).cast<Map<String, dynamic>>(),
+  ];
+
+  /// 契约：catalog 路径相对 assets/；旧写法已带 `assets/` 前缀的原样保留。
+  static String _catalogPath(String c) =>
+      c.startsWith('assets/') ? c : 'assets/$c';
 
   EditionVolume? _find(String? edition, String? volume) {
     for (final v in volumes) {
