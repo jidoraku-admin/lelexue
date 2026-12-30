@@ -3,7 +3,7 @@
     "format": "question-model v1（单元测试专用题，MA-201，决定 0096）",
     "subject": "math",
     "unit": "第 7 单元 复习与关联",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；每个知识点 3 题，共 39 题"
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；每个知识点 3 题，共 44 题（MA-202 补缺口点题）"
   },
   "items": [
     {
@@ -1669,6 +1669,270 @@
       },
       "explanation": {
         "text": "书包 45 × 2 = 90 元，再加笔 8 元，一共 98 元。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.e040",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k014"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用 2、5、7 三个数字组成两位数，十位和个位的数字不能相同，最小的是几？"
+      },
+      "options": [
+        {
+          "text": "25"
+        },
+        {
+          "text": "52"
+        },
+        {
+          "text": "27"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "十位用最小的 2，个位用剩下最小的 5，是 25；22 的数字重复了，不能用。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.e041",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k014"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用 2、5、7 组成没有重复数字的两位数，个位是 7 的有哪两个？"
+      },
+      "options": [
+        {
+          "text": "72、75"
+        },
+        {
+          "text": "27、57"
+        },
+        {
+          "text": "77、27"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "个位是 7，十位可以是 2 或 5，所以是 27 和 57；77 的数字重复了。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.e042",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k014"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用 2、5、7 组成没有重复数字的两位数，比 60 大的有几个？"
+      },
+      "options": [
+        {
+          "text": "1 个"
+        },
+        {
+          "text": "3 个"
+        },
+        {
+          "text": "2 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "比 60 大的十位只能是 7，有 72 和 75，共 2 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.e043",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k015"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "去公园可以坐 3 路公交车中的 1 路，也可以走 2 条小路中的 1 条。只选一种方式去，有几种去法？"
+      },
+      "options": [
+        {
+          "text": "5 种"
+        },
+        {
+          "text": "6 种"
+        },
+        {
+          "text": "1 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "只选一种方式，要把两种方式的办法数加起来：3 + 2 = 5（种）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.e044",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k015"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小丽有 3 件上衣、4 条裤子，各选 1 件搭成一套，有几种搭法？"
+      },
+      "options": [
+        {
+          "text": "7 种"
+        },
+        {
+          "text": "12 种"
+        },
+        {
+          "text": "1 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "先选上衣，再选裤子，分两步完成，要用乘法：3 × 4 = 12（种）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.e045",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k015"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪个问题应该用乘法来算？"
+      },
+      "options": [
+        {
+          "text": "从 3 本书和 2 本杂志中只拿 1 本，有几种拿法"
+        },
+        {
+          "text": "从 3 种主食、2 种汤里各选 1 种，有几种搭法"
+        },
+        {
+          "text": "从 5 个苹果和 4 个梨中拿 1 个，有几种拿法"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "要先选主食、再选汤，分两步完成，用乘法；其余两个只选一样，用加法。"
       },
       "source": {
         "origin": "original",
