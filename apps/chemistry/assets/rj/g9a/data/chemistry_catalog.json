@@ -273,7 +273,7 @@
       {"kind": "phenomenon", "label": "U2 现象播放 木炭在氧气中燃烧", "page": "U2-X2-2-a"}
     ]},
     {"id": "u02.l3", "title": "课题3 制取氧气", "kind": "lesson", "points": ["u02.k008", "u02.k009", "u02.k010", "u02.k016", "u02.k017", "u02.k032", "u02.k033", "u02.k034", "u02.k035"], "practiceIds": ["fw-u02-k002", "fw-u02-k003", "fw-u02-k003-l2", "fw-u02-k002-l2", "fw-u02-k008-l2", "fw-u02-k016-l2", "fw-u02-k016-l3", "fw-u02-k017-l3", "tm-u02-k010", "tm-u02-k009", "tm-u02-k008", "tm-u02-k002", "tm-u02-k003", "tm-u02-k016", "tm-u02-k017", "ps-u02-catalyst", "ps-u02-catalyst-use", "ps-u02-k008-l3", "ps-u02-k010-l2", "ps-u02-k008", "S2-2"], "plays": ["B2-1", "B2-2", "S2-2"]},
-    {"id": "u02.a1", "title": "实验活动1 氧气的实验室制取与性质", "kind": "activity", "practiceIds": ["S2-1", "extra-1"], "plays": ["S2-1"]},
+    {"id": "u02.a1", "title": "实验活动1 氧气的实验室制取与性质", "kind": "activity", "points": ["u02.k001", "u02.k004", "u02.k036"], "practiceIds": ["S2-1", "extra-1"], "plays": ["S2-1"]},
     {"id": "u02.x1", "title": "跨学科实践活动1 微型空气质量检测站", "kind": "practice", "points": ["u02.k006"], "practiceIds": ["tm-u02-k012"], "entries": [
       {"kind": "airstation", "label": "微型空气质量检测站：选传感器、接线、去不同地点测", "page": "air-station-u02"}
     ]},
@@ -294,7 +294,7 @@
       {"kind": "basket", "label": "U4 分类篮 化学式里数字的意思", "page": "basket-u04-number"},
       {"kind": "basket", "label": "U4 分类篮 化合价的正与负", "page": "basket-u04-valence"}
     ]},
-    {"id": "u04.a2", "title": "实验活动2 水的组成及变化的探究", "kind": "activity", "practiceIds": ["U4-X4-3-a"], "plays": ["U4-X4-3-a"]},
+    {"id": "u04.a2", "title": "实验活动2 水的组成及变化的探究", "kind": "activity", "points": ["u04.k030"], "practiceIds": ["U4-X4-3-a"], "plays": ["U4-X4-3-a"]},
     {"id": "u04.x3", "title": "跨学科实践活动3 水质检测及自制净水器", "kind": "practice", "practiceIds": ["X4-4"], "plays": ["X4-4"], "entries": [
       {"kind": "waterfilter", "label": "自制净水器：选层、排顺序、倒浑水试一试", "page": "water-filter-u04"}
     ]},
@@ -306,7 +306,7 @@
     {"id": "u06.l1", "title": "课题1 碳单质的多样性", "kind": "lesson", "points": ["u06.k001", "u06.k002", "u06.k003", "u06.k012", "u06.k013", "u06.k014", "u06.k015", "u06.k016", "u06.k017", "u06.k018", "u06.k019"], "practiceIds": ["fw-u06-k002", "fw-u06-k003", "fw-u06-k003-l2", "fw-u06-k001", "fw-u06-k002-l2", "fw-u06-k001-l2", "tm-u06-k001", "tm-u06-k003", "tm-u06-k002"], "plays": ["U6-X6-6-1", "U6-X6-6-2"]},
     {"id": "u06.l2", "title": "课题2 碳的氧化物", "kind": "lesson", "points": ["u06.k004", "u06.k005", "u06.k007", "u06.k009", "u06.k020", "u06.k021", "u06.k022", "u06.k023", "u06.k024", "u06.k025", "u06.k026", "u06.k027", "u06.k028"], "practiceIds": ["S6-2", "ps4-u06-k007-l3", "ps4-u06-k004-l3", "fw-u06-k005", "fw-u06-k004", "fw-u06-k007", "fw-u06-k009", "fw-u06-k010", "fw-u06-k004-l2", "fw-u06-k005-l2", "fw-u06-k007-l2", "tm-u06-k004", "tm-u06-k005", "tm-u06-k007", "tm-u06-k009", "tm-u06-k010", "tm-u06-k004-b"], "plays": ["U6-X6-1-a", "U6-X6-1-b", "U6-X6-6-4", "S6-2"]},
     {"id": "u06.l3", "title": "课题3 二氧化碳的实验室制取", "kind": "lesson", "points": ["u06.k008", "u06.k029", "u06.k030", "u06.k031", "u06.k032", "u06.k033", "u06.k034"], "practiceIds": ["S6-1", "ps4-u06-k008-l3", "fw-u06-k008", "fw-u06-k008-l2", "tm-u06-k008"], "plays": ["B6-1", "S6-1"]},
-    {"id": "u06.a3", "title": "实验活动3 二氧化碳的实验室制取与性质", "kind": "activity", "practiceIds": ["U6-X6-2-a"], "plays": ["U6-X6-2-a"]},
+    {"id": "u06.a3", "title": "实验活动3 二氧化碳的实验室制取与性质", "kind": "activity", "points": ["u06.k035"], "practiceIds": ["U6-X6-2-a"], "plays": ["U6-X6-2-a"]},
     {"id": "u06.x5", "title": "跨学科实践活动5 低碳行动方案", "kind": "practice", "points": ["u06.k006", "u06.k011"], "practiceIds": ["fw-u06-k006", "tm-u06-k006", "tm-u06-k011", "tm-u06-k006-b"], "entries": [
       {"kind": "sim", "label": "低碳行动方案：调旋钮看排放曲线", "page": "sim-lowcarbon"}
     ]},
