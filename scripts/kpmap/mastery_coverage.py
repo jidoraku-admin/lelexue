@@ -17,6 +17,11 @@ SEC_PER_Q = 25                       # 15 分钟 / 36 题 ≈ 25 秒
 KEYS = re.compile(r'^(knowledgePoints?|knowledge_points?|kpIds?|kp_ids?|kp|knowledgePointIds?)$')
 
 def load(p):
+    # 在途 PR 的同名相对路径文件优先（它是更新版）；后一个 --overlay 覆盖前一个
+    for ov in reversed(OVERLAYS):
+        q = os.path.join(ov, p) if not os.path.isabs(p) else None
+        if q and os.path.exists(q):
+            return json.load(open(q, encoding='utf-8'))
     return json.load(open(p, encoding='utf-8'))
 
 RETAGGED = {'math', 'chemistry'}   # 题库已全部按服务端码标注的科
