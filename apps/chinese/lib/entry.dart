@@ -14,8 +14,6 @@ import 'package:shared/progress/progress_store.dart';
 import 'package:shared/progress/resume_target.dart';
 import 'package:shared/widgets/widgets.dart'
     show
-        ChoiceState,
-        ChoiceTile,
         LessonPhaseNav,
         LessonScaffold,
         LxButton,
@@ -27,7 +25,8 @@ import 'package:shared/widgets/widgets.dart'
         Mascot,
         MascotPose,
         SceneAssets,
-        SubjectBanner,
+        SceneBanner,
+        TwoColumnLayout,
         UnitStatus,
         UnitTile;
 
@@ -42,6 +41,7 @@ import 'domain/chinese_growth.dart';
 import 'domain/chinese_progress.dart';
 import 'domain/unit_data.dart';
 import 'ui/lesson_lights.dart';
+import 'ui/subject_scene.dart';
 import 'ui/unit_thumb.dart';
 import 'ui/workshop_page.dart';
 import 'domain/http_minor_state_transport.dart';
@@ -530,6 +530,20 @@ class _ChineseEntryState extends State<ChineseEntry> {
         chineseCardStep,
       ),
       onClaimCard: () => _complete(_unit, chineseCardStep, lesson: lesson),
+      unitTitle: _toc == null ? null : chineseUnitLabel(_unit),
+      unitLessons: _toc == null
+          ? const []
+          : [
+              for (final tl in _toc!.lessonsOf(_unit))
+                (
+                  label: tl.label,
+                  current: tl.no == lesson,
+                  learned: lessonLearned(
+                    _done[_unit] ?? const <String>{},
+                    tl.no,
+                  ),
+                ),
+            ],
     ),
   );
 
@@ -1368,7 +1382,18 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ..showSnackBar(SnackBar(content: Text(text)));
   }
 
-  /// 学科页教材横幅（视觉 v2 §5.3 第 2 条）：当前单元、上次学到、继续学习。
+  /// 全册课数与已学课数（已学＝学习关完成，与进度环、横幅同一口径）。
+  int get _totalLessons =>
+      [for (final u in _toc!.unitNumbers) ..._toc!.lessonsOf(u)].length;
+
+  int get _learnedLessons => [
+    for (final u in _toc!.unitNumbers)
+      for (final l in _toc!.lessonsOf(u))
+        if (lessonLearned(_done[u] ?? const <String>{}, l.no)) l,
+  ].length;
+
+  /// 学科页场景横幅：语文横幅图 + 小雅；没有图时退回语文主题色 + 乐乐。
+  /// 标题压在图上时用深色字 + 白色半透明底衬（对比度 ≥ 4.5）；不显示题量。
   Widget _subjectBanner(ChineseUnitData data) {
     final lessons = _toc!.lessonsOf(data.unit);
     final done = _done[_unit] ?? const <String>{};
@@ -1382,16 +1407,106 @@ class _ChineseEntryState extends State<ChineseEntry> {
       }
     }
     final target = next ?? (lessons.isEmpty ? null : lessons.first);
-    return SubjectBanner(
+    final total = _totalLessons;
+    final learned = _learnedLessons;
+    final wide = MediaQuery.sizeOf(context).width >= 700;
+    final narrow = MediaQuery.sizeOf(context).width < 640;
+    final bg = SceneAssets.banner(
+      'chinese',
+      alignment: wide ? Alignment.centerRight : Alignment.centerLeft,
+    );
+    final ink = bg == null ? Colors.white : LxColors.text;
+    final continueLabel = next == null && last != null
+        ? '再学一遍'
+        : (learned > 0 ? '继续学习' : '开始学习');
+    return SceneBanner(
       key: const ValueKey('unit-banner'),
-      subject: 'chinese',
-      unitTitle: '${_toc!.volumeName} · ${chineseUnitLabel(data.unit)}',
-      lastLearned: last?.label,
-      continueLabel: next == null && last != null ? '再学一遍' : '继续学习',
-      mascot: const Mascot(MascotPose.cheer),
-      onContinue: () {
-        if (target != null) setState(() => _lesson = target.no);
-      },
+      minHeight: 220,
+      colors: LxColors.gradientOf('chinese'),
+      // 窄屏标题放不下「三年级上册 · 第一单元」会折成「第 / 一单元」：窄屏标题只放单元名，册名挪到副标题。
+      title: narrow
+          ? chineseUnitLabel(data.unit)
+          : '${_toc!.volumeName} · ${chineseUnitLabel(data.unit)}',
+      subtitle: total > 0
+          ? (narrow
+                ? '已学 $learned / $total 课'
+                : (last == null
+                      ? '已学 $learned / $total 课'
+                      : '已学 $learned / $total 课 · 上次学到 ${last.label}'))
+          : null,
+      background: bg,
+      textBackdrop: bg == null ? null : const Color(0xE6FFFFFF),
+      titleColor: ink,
+      subtitleColor: bg == null ? Colors.white : LxColors.text,
+      character:
+          SceneAssets.character('zh_xiaoya_happy') ??
+          const Mascot(MascotPose.cheer, size: 200),
+      characterSize: 176,
+      child: total <= 0
+          ? null
+          : ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(5),
+                    child: Stack(
+                      children: [
+                        Container(
+                          height: 10,
+                          color: bg == null
+                              ? const Color(0x4DFFFFFF)
+                              : const Color(0x33000000),
+                        ),
+                        FractionallySizedBox(
+                          widthFactor: (learned / total).clamp(0.0, 1.0),
+                          child: Container(height: 10, color: ink),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 360),
+                      child: LxButton.secondary(
+                        key: const ValueKey('chinese-continue'),
+                        label: continueLabel,
+                        onPressed: () {
+                          if (target != null) {
+                            setState(() => _lesson = target.no);
+                          }
+                        },
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+    );
+  }
+
+  /// 右栏进度卡：进度环 + 成长 + 当前单元各课对勾。
+  Widget _progressCard(ChineseUnitData data) {
+    final m = _m;
+    final done = _done[_unit] ?? const <String>{};
+    return ChineseProgressCard(
+      done: _learnedLessons,
+      total: _totalLessons,
+      unitTitle: chineseUnitLabel(data.unit),
+      lessons: [
+        for (final l in _toc!.lessonsOf(data.unit))
+          (label: '${l.no}. ${l.title}', learned: lessonLearned(done, l.no)),
+      ],
+      growth: m == null
+          ? null
+          : GrowthPanel(
+              key: const ValueKey('growth-panel'),
+              mastery: m,
+              totalXp: _growth.totalXp,
+            ),
     );
   }
 
@@ -2069,46 +2184,29 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ];
   }
 
-  Widget _unitBar() {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
+  Widget _unitBar({bool compact = false}) {
+    return ChineseUnitGrid(
+      key: const ValueKey('unit-bar'),
+      compactWideColumns: compact ? 8 : null,
+      cards: [
         for (final u in _toc!.unitNumbers)
-          SizedBox(
-            width: 132,
-            child: ChoiceTile(
-              key: ValueKey('unit-$u'),
-              subject: 'chinese',
-              label: _unlocked(u)
-                  ? (_unitComplete(u)
-                        ? '${chineseUnitLabel(u)} ✓'
-                        : chineseUnitLabel(u))
-                  : chineseUnitLabel(u),
-              image: _unlocked(u)
-                  ? (SceneAssets.unit('chinese', u) == null
-                        ? null
-                        : ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child: SizedBox(
-                              key: ValueKey('unit-scene-$u'),
-                              width: double.infinity,
-                              child: SceneAssets.unit(
-                                'chinese',
-                                u,
-                                alignment: const Alignment(0.7, 0),
-                              ),
-                            ),
-                          ))
-                  : const Icon(
-                      Icons.lock_rounded,
-                      key: ValueKey('unit-lock'),
-                      size: 32,
-                      color: LxColors.text,
-                    ),
-              state: u == _unit ? ChoiceState.selected : ChoiceState.normal,
-              onTap: _unlocked(u) ? () => _selectUnit(u) : null,
-            ),
+          ChineseUnitCard(
+            key: ValueKey('unit-$u'),
+            label: _unlocked(u) && _unitComplete(u)
+                ? '${chineseUnitLabel(u)} ✓'
+                : chineseUnitLabel(u),
+            thumb: !_unlocked(u) || SceneAssets.unit('chinese', u) == null
+                ? null
+                : SizedBox(
+                    key: ValueKey('unit-scene-$u'),
+                    width: double.infinity,
+                    height: double.infinity,
+                    child: SceneAssets.unitThumb('chinese', u),
+                  ),
+            locked: !_unlocked(u),
+            compact: compact,
+            selected: u == _unit,
+            onTap: _unlocked(u) ? () => _selectUnit(u) : null,
           ),
       ],
     );
@@ -2191,107 +2289,151 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 );
               }
               final m = _m;
+              final overview = _lesson == null;
+              final notice = <Widget>[
+                if (!_noticeDismissed &&
+                    MinorModeScope.of(context).noticeText != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: LxCard(
+                      key: const ValueKey('minor-notice-banner'),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              MinorModeScope.of(context).noticeText!,
+                              key: const ValueKey('minor-notice'),
+                              style: const TextStyle(color: LxColors.text),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          LxButton.secondary(
+                            key: const ValueKey('minor-notice-dismiss'),
+                            label: '知道了',
+                            expand: false,
+                            onPressed: _dismissNotice,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                if (_book
+                    .planToday(widget.clock())
+                    .knowledgePointIds
+                    .isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Text(
+                      '今日有 ${_book.planToday(widget.clock()).knowledgePointIds.length} 个知识点该复习了：再玩一遍对应的步骤，答满 $reviewBatch 题就算一次复习',
+                      key: const ValueKey('review-due'),
+                      style: const TextStyle(color: LxColors.text),
+                    ),
+                  ),
+              ];
+              final progressText = Text(
+                _progressText(unit),
+                key: const ValueKey('unit-progress'),
+                style: TextStyle(
+                  color: overview ? LxColors.textSecondary : LxColors.text,
+                  fontSize: overview ? 14 : null,
+                ),
+              );
+              // 总览（学科页）：横幅 + 双栏（左单元、课列表，右进度卡）；进课后仍是原来的单栏步骤页。
+              final overviewMain = <Widget>[
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    MediaQuery.sizeOf(context).width < 640
+                        ? '${_toc!.volumeName} · 单元目录'
+                        : '单元目录',
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                      color: LxColors.text,
+                    ),
+                  ),
+                ),
+                _unitBar(),
+                const SizedBox(height: 12),
+                ..._storyFilmEntry(),
+                _unitLearnedLine(data),
+                const SizedBox(height: 4),
+                progressText,
+                const SizedBox(height: 12),
+                _lessonList(data),
+                ..._unitFilmEntries(),
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    '练一练：读题做题',
+                    key: ValueKey('unit-quiz-title'),
+                    style: TextStyle(
+                      color: LxColors.text,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                ..._unitDictationEntry(),
+                ..._textbookPointEntries(),
+                ..._gardenEntry(),
+                _stepButton(
+                  'reading',
+                  '单元阅读：分析内容主要意思',
+                  () => _push(
+                    ReadingPage(
+                      data: data.reading,
+                      onAnswer: _reporter(unit, 'reading'),
+                      onComplete: () => _complete(unit, 'reading'),
+                    ),
+                  ),
+                ),
+                ..._unitPlayEntries(),
+              ];
               return Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
                   key: const ValueKey('content-width'),
-                  constraints: const BoxConstraints(maxWidth: 840),
+                  constraints: BoxConstraints(
+                    maxWidth: overview ? double.infinity : 840,
+                  ),
                   child: ListView(
+                    // 总览与课内步骤是两种页面：切换时从顶部开始，不沿用上一页滚动位置。
+                    key: ValueKey(
+                      overview ? 'chinese-overview' : 'chinese-lesson',
+                    ),
                     padding: const EdgeInsets.all(16),
                     children: [
-                      _unitBar(),
-                      const SizedBox(height: 12),
-                      ..._storyFilmEntry(),
-                      if (!_noticeDismissed &&
-                          MinorModeScope.of(context).noticeText != null)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: LxCard(
-                            key: const ValueKey('minor-notice-banner'),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    MinorModeScope.of(context).noticeText!,
-                                    key: const ValueKey('minor-notice'),
-                                    style: const TextStyle(
-                                      color: LxColors.text,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                                LxButton.secondary(
-                                  key: const ValueKey('minor-notice-dismiss'),
-                                  label: '知道了',
-                                  expand: false,
-                                  onPressed: _dismissNotice,
-                                ),
-                              ],
-                            ),
+                      if (overview) ...[
+                        ...notice,
+                        _subjectBanner(data),
+                        const SizedBox(height: 16),
+                        TwoColumnLayout(
+                          sideOnTopWhenNarrow: false,
+                          gap: 20,
+                          main: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: overviewMain,
                           ),
+                          side: _progressCard(data),
                         ),
-                      if (_book
-                          .planToday(widget.clock())
-                          .knowledgePointIds
-                          .isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: Text(
-                            '今日有 ${_book.planToday(widget.clock()).knowledgePointIds.length} 个知识点该复习了：再玩一遍对应的步骤，答满 $reviewBatch 题就算一次复习',
-                            key: const ValueKey('review-due'),
-                            style: const TextStyle(color: LxColors.text),
-                          ),
-                        ),
-                      if (_lesson == null) _subjectBanner(data),
-                      if (_lesson != null) _navDataSet(data),
-                      if (_lesson == null) _unitLearnedLine(data),
-                      const SizedBox(height: 8),
-                      Text(
-                        _progressText(unit),
-                        key: const ValueKey('unit-progress'),
-                        style: const TextStyle(color: LxColors.text),
-                      ),
-                      const SizedBox(height: 12),
-                      // 成长面板（CH-IN-1）：经验来自本入口的作答（按单元·步骤判定星级）。
-                      if (m != null)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: GrowthPanel(
-                            key: const ValueKey('growth-panel'),
-                            mastery: m,
-                            totalXp: _growth.totalXp,
-                          ),
-                        ),
-                      if (_lesson == null) ...[
-                        _lessonList(data),
-                        ..._unitFilmEntries(),
-                        const Padding(
-                          padding: EdgeInsets.only(bottom: 8),
-                          child: Text(
-                            '练一练：读题做题',
-                            key: ValueKey('unit-quiz-title'),
-                            style: TextStyle(
-                              color: LxColors.text,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                        ..._unitDictationEntry(),
-                        ..._textbookPointEntries(),
-                        ..._gardenEntry(),
-                        _stepButton(
-                          'reading',
-                          '单元阅读：分析内容主要意思',
-                          () => _push(
-                            ReadingPage(
-                              data: data.reading,
-                              onAnswer: _reporter(unit, 'reading'),
-                              onComplete: () => _complete(unit, 'reading'),
-                            ),
-                          ),
-                        ),
-                        ..._unitPlayEntries(),
                       ] else ...[
+                        _unitBar(),
+                        const SizedBox(height: 12),
+                        ...notice,
+                        _navDataSet(data),
+                        const SizedBox(height: 8),
+                        progressText,
+                        const SizedBox(height: 12),
+                        // 成长面板（CH-IN-1）：经验来自本入口的作答（按单元·步骤判定星级）。
+                        if (m != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: GrowthPanel(
+                              key: const ValueKey('growth-panel'),
+                              mastery: m,
+                              totalXp: _growth.totalXp,
+                            ),
+                          ),
                         LxButton.secondary(
                           key: const ValueKey('lesson-back'),
                           label: '‹ 回到课列表',
