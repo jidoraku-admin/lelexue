@@ -14,6 +14,9 @@ void main() {
   mathGroupSize = null;
 
   testWidgets('答错一题后退回课页：错题回收入口当场出现', (tester) async {
+    tester.view.physicalSize = const Size(420, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
         home: mathEntryForTest(
@@ -53,5 +56,10 @@ void main() {
     await goBack(tester);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('lesson-step-recycle')), findsOneWidget);
+    // 决定 0094：截图 = golden，证明答错后课页当场出现「错题回收小关」。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ma191_recycle_after_wrong.png'),
+    );
   });
 }
