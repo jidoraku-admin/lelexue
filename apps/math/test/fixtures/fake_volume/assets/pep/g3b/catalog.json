@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "subjectArt": "assets/pep/g3b/art/subject.svg",
+  "edition": "pep",
+  "volume": "g3b",
+  "subject": "math",
+  "kpPrefix": "math.g3.v2",
+  "units": [
+    {
+      "no": 1,
+      "thumb": "assets/pep/g3b/art/unit01.svg",
+      "title": "假单元",
+      "dataFile": "assets/pep/g3b/data/math-g3b-unit01-items.json",
+      "allowedGames": [
+        "apply_choice",
+        "observe_choice"
+      ],
+      "guideOpening": "视视：假册开场",
+      "entryText": "第一单元 假单元（2 个知识点，12 题）",
+      "unlockLevel": 1,
+      "correctText": "对啦！",
+      "learnFile": "assets/pep/g3b/learn/unit01.json",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "假课一",
+          "kps": [
+            "k001"
+          ],
+          "opening": "视视：假课一",
+          "code": "l01"
+        },
+        {
+          "no": 2,
+          "title": "假课二",
+          "kps": [
+            "k002"
+          ],
+          "opening": "视视：假课二",
+          "code": "l02"
+        }
+      ],
+      "applyDataFile": "assets/pep/g3b/data/math-g3b-unit01-apply-items.json",
+      "code": "u01"
+    }
+  ]
+}
