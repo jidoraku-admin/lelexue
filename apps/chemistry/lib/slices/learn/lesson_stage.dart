@@ -22,9 +22,19 @@ const Map<String, ApparatusKind> kStageApparatus = {
   'u04.a2': ApparatusKind.electrolysis,
   'u06.l3': ApparatusKind.co2Prep,
   'u06.a3': ApparatusKind.co2Prep,
+  'u04.x3': ApparatusKind.purifier,
+  'u05.x4': ApparatusKind.oxyMaker,
+  'u07.a4': ApparatusKind.burnCond,
 };
 
-enum ApparatusKind { heatSolidWaterCollect, electrolysis, co2Prep }
+enum ApparatusKind {
+  heatSolidWaterCollect,
+  electrolysis,
+  co2Prep,
+  purifier,
+  oxyMaker,
+  burnCond,
+}
 
 /// 舞台：[background] 为情景图（可空），[lessonId] 如 u02.l3。
 class ChemLessonStage extends StatelessWidget {
@@ -104,6 +114,12 @@ class _ApparatusPainter extends CustomPainter {
         _electrolysis(canvas, size);
       case ApparatusKind.co2Prep:
         _co2Prep(canvas, size);
+      case ApparatusKind.purifier:
+        _purifier(canvas, size);
+      case ApparatusKind.oxyMaker:
+        _oxyMaker(canvas, size);
+      case ApparatusKind.burnCond:
+        _burnCond(canvas, size);
     }
   }
 
@@ -478,6 +494,407 @@ class _ApparatusPainter extends CustomPainter {
     ..strokeCap = StrokeCap.round
     ..strokeJoin = StrokeJoin.round;
   Paint _fl(Color c) => Paint()..color = c;
+
+  /// 自制简易净水器（课本实践活动）：去底的塑料瓶倒置，瓶口朝下，由铁架台的铁圈托住；
+  /// 瓶内自下而上依次是蓬松棉、活性炭、石英砂、小卵石，上面倒入浑浊的水；
+  /// 瓶口滴下的清水落进下面的烧杯。
+  void _purifier(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    const edge = Color(0xFF7F9ABF);
+    const glass = Color(0x55D6EBFF);
+    const metal = Color(0xFF8E9BB0);
+    final line = _ln(h, edge);
+
+    // 铁架台：底座、立杆、水平铁圈臂
+    final poleX = 0.12 * w;
+    canvas.drawLine(
+      Offset(0.04 * w, 0.96 * h),
+      Offset(0.30 * w, 0.96 * h),
+      _ln(h, metal, 2.2),
+    );
+    canvas.drawLine(
+      Offset(poleX, 0.96 * h),
+      Offset(poleX, 0.06 * h),
+      _ln(h, metal, 1.6),
+    );
+
+    // 瓶：宽身、倒置、上口敞开，下面是收窄的瓶颈（瓶口朝下）
+    final cx = 0.52 * w;
+    final bw = 0.30 * w; // 瓶身宽
+    final top = 0.10 * h;
+    final shoulderY = 0.52 * h;
+    final neckW = 0.07 * w;
+    final neckBottom = 0.62 * h;
+    final bottle = Path()
+      ..moveTo(cx - bw / 2, top)
+      ..lineTo(cx - bw / 2, shoulderY)
+      ..lineTo(cx - neckW / 2, shoulderY + 0.09 * h)
+      ..lineTo(cx - neckW / 2, neckBottom)
+      ..lineTo(cx + neckW / 2, neckBottom)
+      ..lineTo(cx + neckW / 2, shoulderY + 0.09 * h)
+      ..lineTo(cx + bw / 2, shoulderY)
+      ..lineTo(cx + bw / 2, top);
+    // 铁圈：托在瓶肩的锥形部分，圈比此处瓶身略宽；圈臂从立杆水平伸来，接在圈的左端
+    final ringY = shoulderY + 0.06 * h;
+    final coneW = bw - (bw - neckW) * (0.06 / 0.09);
+    final ringL = cx - coneW / 2 - 0.012 * w;
+    final ringR = cx + coneW / 2 + 0.012 * w;
+    canvas.drawLine(
+      Offset(poleX, ringY),
+      Offset(ringL, ringY),
+      _ln(h, metal, 1.6),
+    );
+    canvas.drawRect(
+      Rect.fromCenter(
+        center: Offset(poleX, ringY),
+        width: 0.03 * w,
+        height: 0.035 * h,
+      ),
+      _fl(metal),
+    );
+
+    // 瓶内各层（先画填充，再画瓶壁）
+    canvas.save();
+    canvas.clipPath(bottle..close());
+    Rect band(double y0, double y1) =>
+        Rect.fromLTRB(cx - bw / 2, y0, cx + bw / 2, y1);
+    final cotton = band(0.46 * h, 0.64 * h); // 蓬松棉（含瓶肩斜面）
+    canvas.drawRect(cotton, _fl(const Color(0xFFF4F1EA)));
+    canvas.drawRect(
+      band(0.36 * h, 0.46 * h),
+      _fl(const Color(0xFF4B4F57)),
+    ); // 活性炭
+    canvas.drawRect(
+      band(0.27 * h, 0.36 * h),
+      _fl(const Color(0xFFE8D6A6)),
+    ); // 石英砂
+    canvas.drawRect(
+      band(0.19 * h, 0.27 * h),
+      _fl(const Color(0xFFC9CED6)),
+    ); // 小卵石底色
+    final stones = [
+      for (var i = 0; i < 6; i++)
+        Offset(
+          cx - bw * .42 + i * bw * .165 + (i.isOdd ? bw * .04 : 0),
+          (i.isEven ? 0.225 : 0.25) * h,
+        ),
+    ];
+    for (final c in stones) {
+      canvas.drawOval(
+        Rect.fromCenter(center: c, width: bw * .13, height: h * .05),
+        _fl(const Color(0xFF8D8578)),
+      );
+    }
+    canvas.drawRect(band(top, 0.19 * h), _fl(const Color(0xCCB08D4E))); // 浑浊的水
+    for (final y in [0.19, 0.27, 0.36, 0.46]) {
+      canvas.drawLine(
+        Offset(cx - bw / 2, y * h),
+        Offset(cx + bw / 2, y * h),
+        _ln(h, const Color(0x66FFFFFF), .5),
+      );
+    }
+    canvas.restore();
+    canvas.drawPath(bottle, _fl(glass));
+    canvas.drawPath(bottle, line);
+    // 蓬松棉的绒团
+    for (final c in [
+      Offset(cx - bw * .28, 0.52 * h),
+      Offset(cx + bw * .05, 0.50 * h),
+      Offset(cx + bw * .30, 0.53 * h),
+      Offset(cx - bw * .05, 0.57 * h),
+    ]) {
+      canvas.drawCircle(c, h * .035, _fl(const Color(0xFFFFFFFF)));
+    }
+    // 铁圈（画在瓶前面，一圈细环）
+    canvas.drawRect(
+      Rect.fromLTRB(ringL, ringY - 0.012 * h, ringR, ringY + 0.012 * h),
+      _fl(metal),
+    );
+    // 玻璃高光
+    canvas.drawLine(
+      Offset(cx - bw / 2 + 0.02 * w, top + 0.04 * h),
+      Offset(cx - bw / 2 + 0.02 * w, shoulderY - 0.04 * h),
+      _ln(h, const Color(0xCCFFFFFF), 1.8),
+    );
+
+    // 烧杯：在瓶口下方接清水
+    final beaker = Rect.fromLTRB(
+      cx - 0.12 * w,
+      0.72 * h,
+      cx + 0.12 * w,
+      0.96 * h,
+    );
+    final bk = Path()
+      ..moveTo(beaker.left, beaker.top)
+      ..lineTo(beaker.left, beaker.bottom)
+      ..lineTo(beaker.right, beaker.bottom)
+      ..lineTo(beaker.right, beaker.top);
+    canvas.drawRect(
+      Rect.fromLTRB(
+        beaker.left,
+        beaker.bottom - 0.07 * h,
+        beaker.right,
+        beaker.bottom,
+      ),
+      _fl(const Color(0xFFBFE6F7)),
+    );
+    canvas.drawPath(bk, line);
+    // 滴下的清水
+    for (var i = 0; i < 2; i++) {
+      canvas.drawCircle(
+        Offset(cx, neckBottom + 0.05 * h + i * 0.07 * h),
+        h * (0.014 - i * .002),
+        _fl(const Color(0xFF8FD0F2)),
+      );
+    }
+  }
+
+  /// 简易供氧器（课本实践活动）：左边「反应仓」瓶里装过氧化氢溶液和二氧化锰，产生氧气；
+  /// 长导管从反应仓瓶盖伸出，通到右边「加湿仓」瓶底的水里，氧气冒泡通过水；
+  /// 加湿仓瓶盖上另一根短导管把氧气导出。
+  void _oxyMaker(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    const edge = Color(0xFF7F9ABF);
+    const glass = Color(0x55D6EBFF);
+    const waterC = Color(0xFF8FD0F2);
+    final line = _ln(h, edge);
+    Offset p(double x, double y) => Offset(x * w, y * h);
+
+    // 桌面线
+    canvas.drawLine(
+      p(0.04, 0.95),
+      p(0.96, 0.95),
+      _ln(h, const Color(0xFF8E9BB0), 1.4),
+    );
+
+    Path bottle(double cx, double bw, double top, double bottom) {
+      final nw = bw * .36;
+      final sh = top + (bottom - top) * .22;
+      return Path()
+        ..moveTo(cx - nw / 2, top)
+        ..lineTo(cx - nw / 2, top + (bottom - top) * .08)
+        ..lineTo(cx - bw / 2, sh)
+        ..lineTo(cx - bw / 2, bottom)
+        ..lineTo(cx + bw / 2, bottom)
+        ..lineTo(cx + bw / 2, sh)
+        ..lineTo(cx + nw / 2, top + (bottom - top) * .08)
+        ..lineTo(cx + nw / 2, top)
+        ..close();
+    }
+
+    void drawBottle(
+      double cx,
+      double bw,
+      double top,
+      double bottom,
+      double waterTop,
+      Color liquid,
+    ) {
+      final path = bottle(cx, bw, top, bottom);
+      canvas.save();
+      canvas.clipPath(path);
+      canvas.drawRect(
+        Rect.fromLTRB(cx - bw / 2, waterTop, cx + bw / 2, bottom),
+        _fl(liquid),
+      );
+      canvas.restore();
+      canvas.drawPath(path, _fl(glass));
+      canvas.drawPath(path, line);
+      // 橡皮塞：梯形，塞进瓶颈，上端略宽出瓶口
+      final nw = bw * .36;
+      canvas.drawPath(
+        Path()
+          ..moveTo(cx - nw / 2 - 0.005 * w, top - 0.035 * h)
+          ..lineTo(cx + nw / 2 + 0.005 * w, top - 0.035 * h)
+          ..lineTo(cx + nw / 2 - 0.004 * w, top + 0.035 * h)
+          ..lineTo(cx - nw / 2 + 0.004 * w, top + 0.035 * h)
+          ..close(),
+        _fl(const Color(0xFFC98A5A)),
+      );
+      canvas.drawLine(
+        Offset(cx - bw / 2 + 0.012 * w, bottom - (bottom - top) * .1),
+        Offset(cx - bw / 2 + 0.012 * w, sh(top, bottom) + 0.03 * h),
+        _ln(h, const Color(0xCCFFFFFF), 1.6),
+      );
+    }
+
+    // 反应仓（左）：液面约半瓶；瓶底有黑色二氧化锰
+    final c1 = 0.24 * w;
+    final c2 = 0.68 * w;
+    const bw1 = 0.30;
+    const top = 0.30;
+    const bottom = 0.95;
+    drawBottle(
+      c1,
+      bw1 * w,
+      top * h,
+      bottom * h,
+      0.55 * h,
+      const Color(0xFFBFE6F7),
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(c1 - bw1 * w * .30, bottom * h)
+        ..quadraticBezierTo(
+          c1,
+          (bottom - 0.12) * h,
+          c1 + bw1 * w * .30,
+          bottom * h,
+        )
+        ..close(),
+      _fl(const Color(0xFF3B3F47)),
+    );
+    // 加湿仓（右）：水约占半瓶
+    drawBottle(c2, bw1 * w, top * h, bottom * h, 0.55 * h, waterC);
+
+    // 导管：反应仓瓶盖 → 向上、右行、下插到加湿仓水里（近瓶底）
+    final pipe = Path()
+      ..moveTo(c1 - 0.02 * w, (top - 0.02) * h)
+      ..lineTo(c1 - 0.02 * w, 0.12 * h)
+      ..lineTo(c2 - 0.02 * w, 0.12 * h)
+      ..lineTo(c2 - 0.02 * w, 0.86 * h);
+    canvas.drawPath(pipe, _ln(h, edge, 3.2));
+    canvas.drawPath(pipe, _ln(h, const Color(0xFFEAF6FF), 1.6));
+    // 出气短导管：从加湿仓瓶盖伸出，向右上
+    final out = Path()
+      ..moveTo(c2 + 0.03 * w, (top - 0.02) * h)
+      ..lineTo(c2 + 0.03 * w, 0.20 * h)
+      ..lineTo(0.96 * w, 0.20 * h);
+    canvas.drawPath(out, _ln(h, edge, 3.2));
+    canvas.drawPath(out, _ln(h, const Color(0xFFEAF6FF), 1.6));
+    // 气泡：反应仓液体里、加湿仓水里
+    for (var i = 0; i < 4; i++) {
+      canvas.drawCircle(
+        Offset(c1 + (i - 1.5) * 0.03 * w, (0.80 - i * 0.06) * h),
+        h * 0.016,
+        _fl(const Color(0xCCFFFFFF)),
+      );
+    }
+    for (var i = 0; i < 4; i++) {
+      canvas.drawCircle(
+        Offset(
+          c2 - 0.02 * w + (i.isEven ? 1 : -1) * 0.012 * w * (i / 2 + .5),
+          (0.83 - i * 0.07) * h,
+        ),
+        h * 0.015,
+        _fl(const Color(0xCCFFFFFF)),
+      );
+    }
+  }
+
+  double sh(double top, double bottom) => top + (bottom - top) * .22;
+
+  /// 燃烧条件的探究（课本实验）：烧杯里盛热水，铜片横放在水面上，铜片两端各放一块
+  /// 白磷（左）和红磷（右），水里另有一块白磷；烧杯由三脚架和石棉网托着，下面酒精灯加热。
+  void _burnCond(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    const edge = Color(0xFF7F9ABF);
+    const metal = Color(0xFF8E9BB0);
+    final line = _ln(h, edge);
+    Offset p(double x, double y) => Offset(x * w, y * h);
+
+    // 酒精灯（左下到中下）
+    final lamp = Rect.fromLTRB(0.40 * w, 0.84 * h, 0.60 * w, 0.97 * h);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(lamp, Radius.circular(h * .04)),
+      _fl(const Color(0x55D6EBFF)),
+    );
+    canvas.drawRect(
+      Rect.fromLTRB(0.40 * w, 0.92 * h, 0.60 * w, 0.97 * h),
+      _fl(const Color(0xFFE6E2C0)),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(lamp, Radius.circular(h * .04)),
+      line,
+    );
+    canvas.drawRect(
+      Rect.fromLTRB(0.485 * w, 0.80 * h, 0.515 * w, 0.84 * h),
+      _fl(metal),
+    );
+    // 火焰（外焰在上）
+    final flame = Path()
+      ..moveTo(0.50 * w, 0.64 * h)
+      ..quadraticBezierTo(0.545 * w, 0.74 * h, 0.52 * w, 0.80 * h)
+      ..lineTo(0.48 * w, 0.80 * h)
+      ..quadraticBezierTo(0.455 * w, 0.74 * h, 0.50 * w, 0.64 * h);
+    canvas.drawPath(flame, _fl(const Color(0xFFF7BE72)));
+
+    // 桌面线、三脚架 + 石棉网
+    canvas.drawLine(p(0.20, 0.97), p(0.80, 0.97), _ln(h, metal, 1.4));
+    final netY = 0.62 * h;
+    canvas.drawLine(
+      Offset(0.30 * w, netY),
+      Offset(0.70 * w, netY),
+      _ln(h, metal, 2.0),
+    );
+    for (final x in [0.32, 0.68]) {
+      canvas.drawLine(
+        Offset(x * w, netY),
+        p(x + (x < .5 ? -0.05 : 0.05), 0.97),
+        _ln(h, metal, 1.6),
+      );
+    }
+
+    // 烧杯：热水
+    final bk = Rect.fromLTRB(0.28 * w, 0.20 * h, 0.72 * w, netY);
+    final waterTop = 0.36 * h;
+    canvas.drawRect(
+      Rect.fromLTRB(bk.left, waterTop, bk.right, bk.bottom),
+      _fl(const Color(0xFF8FD0F2)),
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(bk.left, bk.top)
+        ..lineTo(bk.left, bk.bottom)
+        ..lineTo(bk.right, bk.bottom)
+        ..lineTo(bk.right, bk.top),
+      line,
+    );
+    canvas.drawLine(
+      Offset(bk.left + 0.012 * w, bk.top + 0.04 * h),
+      Offset(bk.left + 0.012 * w, bk.bottom - 0.05 * h),
+      _ln(h, const Color(0xCCFFFFFF), 1.6),
+    );
+    // 铜片：浮在水面（略高出水面），两端各一块物质
+    final cu = Rect.fromLTRB(0.31 * w, 0.335 * h, 0.69 * w, 0.365 * h);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(cu, Radius.circular(h * .01)),
+      _fl(const Color(0xFFC98A5A)),
+    );
+    // 白磷（左，淡黄白）、红磷（右，暗红）
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: p(0.39, 0.298),
+        width: 0.07 * w,
+        height: 0.05 * h,
+      ),
+      _fl(const Color(0xFFF4EBC0)),
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: p(0.61, 0.298),
+        width: 0.07 * w,
+        height: 0.05 * h,
+      ),
+      _fl(const Color(0xFFB23A3A)),
+    );
+    // 水中的白磷（沉在杯底）
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: p(0.50, 0.585),
+        width: 0.07 * w,
+        height: 0.05 * h,
+      ),
+      _fl(const Color(0xFFF4EBC0)),
+    );
+    // 热水的细气泡
+    for (final c in [p(0.36, 0.50), p(0.60, 0.46), p(0.44, 0.42)]) {
+      canvas.drawCircle(c, h * 0.014, _fl(const Color(0xCCFFFFFF)));
+    }
+  }
 
   /// 电解水（课本 P78 装置）：水槽里两支倒立的玻璃管（各套一根电极），通直流电；
   /// 与电源负极相连的一管气体约是另一管的 2 倍。电源只画结构和正负记号，不写字。
