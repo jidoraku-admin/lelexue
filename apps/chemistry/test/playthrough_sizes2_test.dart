@@ -267,8 +267,9 @@ void main() {
               await _tapKey(t, const Key('fix-start'));
             }
             for (var i = 0; i < 60 && !done; i++) {
-              if (find.byKey(const Key('fix-pour-btn')).evaluate().isEmpty)
+              if (find.byKey(const Key('fix-pour-btn')).evaluate().isEmpty) {
                 break;
+              }
               await t.ensureVisible(find.byKey(const Key('fix-pour-btn')));
               await t.tap(find.byKey(const Key('fix-pour-btn')));
               await t.pump(const Duration(milliseconds: 900));
