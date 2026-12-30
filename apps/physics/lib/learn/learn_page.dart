@@ -198,7 +198,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                   final compact = c.maxHeight < 420;
                   return Scrollbar(
                     controller: _scroll,
-                    thumbVisibility: compact,
+                    thumbVisibility: true,
                     child: SingleChildScrollView(
                       controller: _scroll,
                       child: ConstrainedBox(
