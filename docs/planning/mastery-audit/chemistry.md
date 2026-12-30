@@ -1,6 +1,6 @@
 # 化学（九上）每课掌握审计（2026-12-30）
 
-> **v2 更新（2026-12-30）**：标准已改为 v2（A/B/C 三类、作答次数口径、每课首轮 ≤36 题 / ≤15 分钟、kp-map 完整性）。**以 §1b 的 v2 重判为准**；§1 的 v1 总表保留作对照。§3 第 8 条与 W16 的建议已被 v2 采纳。WBS 行已改写进 `docs/planning/wbs-chemistry.md`（C-IN-280 起），§4 的草案仅作来源说明。
+> **v2 更新（2026-12-30）**：标准已改为 v2（A/B/C 三类、作答次数口径、每课首轮 ≤36 题 / ≤15 分钟、kp-map 完整性）。**以 §1b 的 v2 重判为准**；§1 的 v1 总表保留作对照。§3 第 8 条与 W16 的建议已被 v2 采纳。WBS 行已改写进 `docs/planning/wbs-chemistry.md`（C-IN-281 起），§4 的草案仅作来源说明。
 
 对象：`apps/chemistry/`（28 课）；标准：`docs/planning/mastery-audit/standard.md`（M1–M6、绿黄红、证据等级、化学补充）；知识点清单：`docs/data/chemistry-g9a-kp-map.json`（193 点）。只读审计，未改 `apps/`、未提交。
 
@@ -324,7 +324,7 @@
 
 ---
 
-## 4. 建议的 WBS 行草案（旧稿；已按 v2 改写为 C-IN-280 起的正式行，见 `docs/planning/wbs-chemistry.md`）
+## 4. 建议的 WBS 行草案（旧稿；已按 v2 改写为 C-IN-281 起的正式行，见 `docs/planning/wbs-chemistry.md`）
 
 依赖里写「共通 #8148」的，开工前先在 #8148 提需求并等共通回复接口与排期（CLAUDE.md 规则）。范围文件均在 `apps/chemistry/` 下，除非另写。
 
