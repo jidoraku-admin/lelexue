@@ -1,6 +1,9 @@
 // hub 调用的数学入口（#3、#191；契约见 #23 / #141 第 2 节）。
 // 进入后可选第 1 单元「观察物体」，含 k001–k006 全部关卡。
 // 独立运行的 main.dart 保留，不受影响；hub 注册表由共通负责登记。
+import 'exam/math_exam_data.dart';
+import 'exam/math_exam_flow.dart';
+import 'exam/math_exam_launch.dart';
 import 'feedback/math_feedback.dart';
 
 
@@ -9,6 +12,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' hide XpBar;
 import 'package:shared/core/core.dart';
+import 'package:shared/exam.dart' show ExamQuestion, ExamSpec;
 import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_pull.dart' show ProgressPullClient;
@@ -445,6 +449,7 @@ class _MathEntryState extends State<MathEntry> {
             wrongIds: (l) => _wrongBook[learnLessonId(l)] ?? const {},
             onRecycle: _openRecycle,
             storyFilm: spec.storyFilm,
+            openExam: widget.storage == null ? null : (l) => _openExam(spec, l),
           ),
         ),
       ),
@@ -462,6 +467,37 @@ class _MathEntryState extends State<MathEntry> {
             nav.pop();
             openUnit();
           },
+        ),
+      ),
+    );
+  }
+
+  // MA-201：单元测试。组卷评分存储在共通；这里读数学的规则与题库，并处理「回去补学」。
+  Future<void> _openExam(UnitSpec spec, MathExamLaunch launch) async {
+    final nav = Navigator.of(context);
+    final storage = widget.storage;
+    if (storage == null) return;
+    final read = widget.loadAsset ?? loadMathAsset;
+    final loaded = await Future.wait([
+      loadMathExamSpec(read),
+      loadMathExamBank([launch.unitNo], read, (n) => unitSpecFor(n)?.dataFile),
+    ]);
+    if (!mounted) return;
+    nav.push(
+      MaterialPageRoute(
+        builder: (ctx) => MathExamFlow(
+          unitNo: launch.unitNo,
+          title: '${mathUnitLabel(launch.unitNo)} 单元测试',
+          spec: loaded[0] as ExamSpec,
+          bank: loaded[1] as List<ExamQuestion>,
+          userId: widget.userId,
+          storage: storage,
+          readiness: launch.readiness,
+          onStudyLesson: (lessonId) {
+            Navigator.of(ctx).pop();
+            launch.openLesson(lessonId);
+          },
+          onExit: () => Navigator.of(ctx).pop(),
         ),
       ),
     );
