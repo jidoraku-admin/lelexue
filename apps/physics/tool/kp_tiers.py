@@ -10,6 +10,11 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[3]
 idm = {e['mapId']: e for e in json.load(open(R / 'docs/data/physics-g8a-kp-idmap.json'))['map']}
 kmap = json.load(open(R / 'docs/data/physics-g8a-lesson-kp-map.json'))
+qmap = json.load(open(R / 'docs/data/physics-g8a-kp-question-map.json'))['questions']
+byref = {}
+for q, v in qmap.items():
+    for r in (v['main'], v['second']):
+        if r: byref.setdefault(r, set()).add(q)
 pts = {p['ref']: p for ch in kmap['chapters'] for l in ch['lessons'] for p in l['points']}
 G = [
  ('单位与换算', ['1.1.1', '1.1.2', '1.1.6']), ('刻度尺的读数与使用', ['1.1.3', '1.1.4']), ('误差', ['1.1.8']),
@@ -59,21 +64,21 @@ rows = []; short = []; zero = []
 for i, (n, ms) in enumerate(G):
     qs = set(); per = {}
     for m in ms:
-        q = set(pts[m]['questions']); per[m] = len(q); qs |= q
+        q = byref.get(m, set()); per[m] = len(q); qs |= q
         if not q: zero.append(m)
     rows.append((f'g{i+1:02d}', n, ms, per, len(qs)))
-    if len(qs) < 5: short.append((f'g{i+1:02d}', n, ms, len(qs)))
+    if len(qs) < 5 or any(not byref.get(m) for m in ms): short.append((f'g{i+1:02d}', n, ms, len(qs)))
 md = ['# 物理知识点题量表（按分组，PH-IN-201 前置）', '',
       '口径（2026-12-30）：核心 = 要会用、会算、会做（idmap 类别 A，%d 点）；了解 = 史实、数据、阅读栏目、小资料（类别 B/C，%d 点，学到、问到一次即可，不计缺题）。' % (len(core), len(aware)),
       '分组 %d 组：同课内同一种「会做的事」，每组 ≤3 点，编码不动；判定同共用件 MasteryTiers：组内合计 ≥5 次作答、组内每点至少答过 1 次。' % len(G), '',
-      '**数的是什么**：每组「题」= 组内各点在 kp-map 中登记的不同题目数（同一题被组内多点引用只算一次）。**小游戏作答未计入**：小游戏题目没有逐题标 kp 字段，其过关考验题取自同一批题库（已在题数里），其他操作式游戏的作答不能折算到点，待 PH-IN-196 给每题标 kp 后重算。因此下表缺口是上限，不是最终缺口。', '',
-      '核心点 %d 个、分组 %d 组；题数 <5 的组 %d 个；组内有点完全没有题的 %d 个。' % (len(core), len(G), len(short), len(zero)), '',
+      '**数的是什么**：每组「题」= 逐题人工判定（docs/data/physics-g8a-kp-question-map.json，主点和次点各算）挂到组内各点的不同题目数（同一题挂组内多点只算一次）。**小游戏作答未计入**：小游戏题目没有逐题标 kp 字段，其过关考验题取自同一批题库（已在题数里），其他操作式游戏的作答不能折算到点，待 PH-IN-196 给每题标 kp 后重算。因此下表缺口是上限，不是最终缺口。', '',
+      '核心点 %d 个、分组 %d 组；题数 <5 或组内有点完全没有题的组 %d 个（下表）。' % (len(core), len(G), len(short)), '',
       '## 题数不足 5 的组', '', '| 组 | 名称 | 点 | 各点题数 | 组内不同题数 | 还差 |', '|---|---|---|---|---|---|']
 for g, n, ms, c in short:
     per = next(r[3] for r in rows if r[0] == g)
-    md.append(f'| {g} | {n} | {", ".join(ms)} | {"/".join(str(per[m]) for m in ms)} | {c} | {5-c} |')
+    md.append(f'| {g} | {n} | {", ".join(ms)} | {"/".join(str(per[m]) for m in ms)} | {c} | {max(0, 5-c)}{"；无题的点：" + ", ".join(m for m in ms if not byref.get(m)) if any(not byref.get(m) for m in ms) else ""} |')
 md += ['', '## 全部分组', '', '| 组 | 名称 | 点 | 组内不同题数 |', '|---|---|---|---|']
 for g, n, ms, per, c in rows: md.append(f'| {g} | {n} | {", ".join(ms)} | {c} |')
 (R / 'docs/planning/mastery-audit').mkdir(parents=True, exist_ok=True)
 (R / 'docs/planning/mastery-audit/physics-kp-coverage.md').write_text('\n'.join(md) + '\n')
-print('core', len(core), 'aware', len(aware), 'groups', len(G), 'short', len(short), 'need', sum(5 - c for *_, c in short), 'zero', zero)
+print('core', len(core), 'aware', len(aware), 'groups', len(G), 'short', len(short), 'need', sum(max(0, 5 - c) for *_, c in short), 'zero', zero)
