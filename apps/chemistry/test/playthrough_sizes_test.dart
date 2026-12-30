@@ -352,6 +352,23 @@ void main() {
             }
           }
           final fin = find.byKey(const Key('recipe-finish'));
+          if (fin.evaluate().isEmpty &&
+              find
+                  .byKey(const Key('recipe-bench'))
+                  .evaluate()
+                  .isNotEmpty) {
+            // 页头变高后按钮落在 ListView 缓存区外未构建：先滚到它出现
+            await t.scrollUntilVisible(
+              fin,
+              200,
+              scrollable: find
+                  .ancestor(
+                    of: find.byKey(const Key('recipe-bench')),
+                    matching: find.byType(Scrollable),
+                  )
+                  .first,
+            );
+          }
           if (fin.evaluate().isNotEmpty) {
             await t.ensureVisible(fin);
             await t.pump();
