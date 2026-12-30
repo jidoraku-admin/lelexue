@@ -55,7 +55,8 @@ void main() {
     expect(SceneAssets.unitThumb('math', null, fallback: const SizedBox()),
         isA<SizedBox>());
     expect(SceneAssets.lesson('math', 2, 1), isNotNull);
-    expect(SceneAssets.lesson('math', 2, 2), isNull);
+    expect(SceneAssets.lesson('math', 2, 2), isNotNull);
+    expect(SceneAssets.lesson('math', 5, 9), isNull);
     expect(SceneAssets.banner('nope'), isNull);
     for (final c in [
       'lele_wave', 'shishi_pencil', 'shishi_explain', 'zh_xiaoya_happy',

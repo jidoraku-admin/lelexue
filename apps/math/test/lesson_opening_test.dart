@@ -47,6 +47,10 @@ void main() {
     );
     await tester.pump();
     expect(find.byKey(const Key('concept-animation')), findsNothing);
+    // 作答前不剧透方法提示；答错后才出现本课开场白里的方法。
+    expect(find.text(lessonGuideOpening(2, 7)!), findsNothing);
+    await tester.tap(find.byKey(const Key('option-50')));
+    await tester.pump();
     expect(find.text(lessonGuideOpening(2, 7)!), findsOneWidget);
   });
 }

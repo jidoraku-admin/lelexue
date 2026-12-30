@@ -53,7 +53,8 @@ class PhysicsGrowthExport {
     ];
   }
 
-  /// 本机已「学」过的课（键 `章-节`）：与课页「学」灯同源（课内步骤 `:learn`）。
+  /// 本机已「完成」的课（键 `章-节`）：完成＝学完且练到 1★（五科统一口径）。
+  /// 学完＝课内步骤 `:learn`；练过＝本课有 `:learn` 以外的课内步骤（与课页「练」灯同源）；「闯」不计。
   Future<Set<String>> learnedLessonKeys(String userId) async {
     if (userId.isEmpty) return const {};
     final cat = PhysicsCatalog.current;
@@ -67,7 +68,9 @@ class PhysicsGrowthExport {
     final out = <String>{};
     for (var u = 0; u < cat.units.length; u++) {
       for (var l = 0; l < cat.units[u].lessons.length; l++) {
-        if (steps.contains('${lessonKey(u + 1, l + 1)}:learn')) {
+        final k = lessonKey(u + 1, l + 1);
+        final practiced = steps.any((x) => x.startsWith('$k:') && x != '$k:learn');
+        if (steps.contains('$k:learn') && practiced) {
           out.add(LessonRef.lessonKey(u + 1, l + 1));
         }
       }

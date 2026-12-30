@@ -5,6 +5,7 @@ import 'package:lelexue_math/units/lesson_manifest.dart';
 import 'package:lelexue_math/units/lesson_pages.dart';
 import 'package:lelexue_math/units/unit_manifest.dart';
 import 'package:material_ui/material_ui.dart';
+import 'lesson_nav.dart' show tapVisible;
 
 // MA-46-e：错题回收小关入口只在本课有错题时出现。
 void main() {
@@ -36,7 +37,7 @@ void main() {
     final opened = <String>[];
     final w = await t.runAsync(() => page({'x'}, opened));
     await t.pumpWidget(w!);
-    await t.tap(find.byKey(const Key('lesson-step-recycle')));
+    await tapVisible(t, find.byKey(const Key('lesson-step-recycle')));
     expect(opened.length, 1);
     expect(opened.first, isNotEmpty);
   });

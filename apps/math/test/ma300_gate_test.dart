@@ -128,7 +128,7 @@ void main() {
       MaterialApp(
         home: FinalMapPage(
           stages: stages,
-          stageLabels: const ['应用挑战'],
+          stageTitle: (_) => '应用挑战',
           doneText: '这一课的闯关都通过啦！',
           stageBuilder: (ctx, s, onDone) => Scaffold(
             body: TextButton(

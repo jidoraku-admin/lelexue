@@ -44,7 +44,7 @@ Future<void> _openLesson(WidgetTester t) async {
   await t.pumpAndSettle();
   await t.tap(find.byKey(const Key('math-unit01')));
   await t.pumpAndSettle();
-  await t.tap(find.byKey(const Key('math-lesson-1-1')));
+  await tapVisible(t, find.byKey(const Key('math-lesson-1-1')));
   await t.pumpAndSettle();
 }
 
@@ -55,7 +55,7 @@ void main() {
   testWidgets('课页有「闯」，只有一关时点「闯」直接开始（不再绕地图和简介）', (t) async {
     await _openLesson(t);
     await t.ensureVisible(find.byKey(const Key('lesson-step-challenge')));
-    await t.tap(find.byKey(const Key('lesson-step-challenge')));
+    await tapVisible(t, find.byKey(const Key('lesson-step-challenge')));
     await t.pumpAndSettle();
     // MA-300：本课闯＝应用挑战，只有 1 关，点一下就进题目。
     expect(find.text('第 1 课 闯一闯'), findsNothing);
@@ -95,7 +95,7 @@ void main() {
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
     await _openLesson(t);
-    await t.tap(find.byKey(const Key('lesson-step-learn')));
+    await tapVisible(t, find.byKey(const Key('lesson-step-learn')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('learn-next')));
     await t.pumpAndSettle();
