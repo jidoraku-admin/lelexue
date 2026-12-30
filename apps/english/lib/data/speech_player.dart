@@ -39,6 +39,7 @@ class SpeechPlayer {
       AudioFailureReporter.report('语音索引里没有「$text」');
       return;
     }
+
     try {
       _player ??= AudioPlayer();
       await _player!.stop();
