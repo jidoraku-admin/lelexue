@@ -122,7 +122,7 @@ let rec;                    // 当前页面的采集容器
   // 点每一个声音类按钮：核对有播放记录且成功、音频请求不是非 200；点了换页的不判（记 navigated）
   async function soundCheck(trail, bs, baseTexts) {
     const out = [];
-    const labels = [...new Set(bs.map(b => b.label))].filter(l => l && SOUND.test(l) && !SKIP.test(l)).slice(0, 12);
+    const labels = [...new Set(bs.map(b => b.label))].filter(l => l && SOUND.test(l) && l.length <= 14 && !/考场|听选|小游戏|单元总览/.test(l) && !SKIP.test(l)).slice(0, 12);
     for (const label of labels) {
       let b = (await buttons()).find(x => x.label === label);
       if (!b) { if (!(await replay(trail))) { out.push({ label, result: 'unreachable' }); continue; } b = (await buttons()).find(x => x.label === label); if (!b) { out.push({ label, result: 'unreachable' }); continue; } }
