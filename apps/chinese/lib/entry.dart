@@ -1460,7 +1460,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
   }
 
   /// CH-137：课内「练」里的文字找茬与教材点连线入口（本单元数据，换数据不增加练习总量）。
-  List<Widget> _lessonSpotAndLinkEntries() {
+  List<Widget> _lessonSpotAndLinkEntries(int lesson) {
     final spot = [
       for (final p in _spotPassages)
         if (p.unit == _unit) p,
@@ -1483,7 +1483,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
         ),
       // 字词连线（趣味 3 分、不合格）由课内「配对消除 · 字词」取代，同一批本单元字词数据。
       for (final g in pinyinGroups(_pointGroups, unit: _unit))
+        // CH-257：课页只列本课生字的连线，不再把整单元的都列在每一课。
         if (!isWordLinkGroup(g) &&
+            pointGroupLesson(g) == lesson &&
             buildTextbookPointMatchConfig(g, _reporter(_unit, 'link')) != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
@@ -1836,7 +1838,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
         ),
       ...games,
       // 文字找茬、字音连线是动手玩的游戏，和上面的玩法放在一起。
-      ..._lessonSpotAndLinkEntries(),
+      ..._lessonSpotAndLinkEntries(lesson),
       // 读题做题的几类（课后题要点、语文园地、教材点专练、单元阅读、单元听写）不算游戏，单独成栏。
       const Padding(
         padding: EdgeInsets.only(bottom: 8),

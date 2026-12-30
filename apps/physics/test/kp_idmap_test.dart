@@ -49,4 +49,31 @@ void main() {
     };
     expect(mapIds, refs);
   });
+  test('PH-IN-201～204 补齐的 14 点：服务编码按各章最大 k 号续编，类别 A/B/C 定稿', () {
+    final m = jsonDecode(rt.readAsStringSync()) as Map<String, dynamic>;
+    final byRef = {
+      for (final e in (m['map'] as List).cast<Map<String, dynamic>>())
+        e['mapId'] as String: e,
+    };
+    const want = {
+      '1.1.10': ['physics.g8.v1.u01.k037', 'C'],
+      '1.1.11': ['physics.g8.v1.u01.k038', 'A'],
+      '1.3.10': ['physics.g8.v1.u01.k039', 'B'],
+      '2.1.9': ['physics.g8.v1.u02.k047', 'A'],
+      '2.1.10': ['physics.g8.v1.u02.k048', 'C'],
+      '2.1.11': ['physics.g8.v1.u02.k049', 'C'],
+      '2.2.10': ['physics.g8.v1.u02.k050', 'C'],
+      '3.1.9': ['physics.g8.v1.u03.k051', 'C'],
+      '3.4.8': ['physics.g8.v1.u03.k052', 'C'],
+      '4.2.8': ['physics.g8.v1.u04.k042', 'A'],
+      '4.3.6': ['physics.g8.v1.u04.k043', 'A'],
+      '4.5.6': ['physics.g8.v1.u04.k044', 'C'],
+      '5.2.7': ['physics.g8.v1.u05.k040', 'C'],
+      '5.3.5': ['physics.g8.v1.u05.k041', 'A'],
+    };
+    want.forEach((ref, v) {
+      expect(byRef[ref]?['serviceId'], v[0], reason: ref);
+      expect(byRef[ref]?['class'], v[1], reason: ref);
+    });
+  });
 }

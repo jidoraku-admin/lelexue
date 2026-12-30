@@ -107,7 +107,17 @@ void main() {
     await _openUnit(tester, 2);
     await enterLessonStep(tester, 2, 3, step: 'apply'); // k003 k004，各 6 题
     var n = 0;
-    while (find.byKey(const Key('prompt')).evaluate().isNotEmpty && n < 30) {
+    while ((find.byKey(const Key('prompt')).evaluate().isNotEmpty ||
+            find.byKey(const Key('apply-next-round')).evaluate().isNotEmpty) &&
+        n < 30) {
+      // MA-302：一局≤10 题、每点≤3 题，局间点「下一局」，不算作答。
+      final nextRound = find.byKey(const Key('apply-next-round'));
+      if (nextRound.evaluate().isNotEmpty) {
+        await tester.ensureVisible(nextRound);
+        await tester.tap(nextRound);
+        await tester.pumpAndSettle();
+        continue;
+      }
       await tester.tap(
         find
             .byWidgetPredicate(

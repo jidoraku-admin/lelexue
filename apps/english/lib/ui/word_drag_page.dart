@@ -158,7 +158,7 @@ class _WordDragPageState extends State<WordDragPage> {
           step: (r.index + 1).clamp(1, r.total),
           total: r.total,
           onClose: close,
-          report: englishReportButton(gameId: 'word_drag'),
+          report: englishReportButton(gameId: 'word_drag', questionId: item.id),
           body: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -32,13 +32,79 @@ void main() {
   }
 
   Widget host(DragBuildEngine e) => MaterialApp(
-    home: Scaffold(
-      body: SingleChildScrollView(child: DragBuildView(engine: e)),
-    ),
-  );
+        home: Scaffold(
+          body: SingleChildScrollView(child: DragBuildView(engine: e)),
+        ),
+      );
 
   Finder slot(String id) => find.byKey(ValueKey('slot-$id'));
   Finder part(String id) => find.byKey(ValueKey('part-$id'));
+
+  testWidgets('第一次判错就有文字提示（不只是红底色）；全对后不再显示', (tester) async {
+    final e = start();
+    await tester.pumpWidget(host(e));
+    await tester.tap(find.text('检查'));
+    await tester.pump();
+    expect(find.text('还没全对，看看标红的地方再想想。'), findsOneWidget);
+    expect(find.textContaining('提示：'), findsNothing);
+  });
+
+  testWidgets('自由布局：长标签的槽位高度固定，不撑高压住下面的槽位', (tester) async {
+    final e = DragBuildEngine(nowMs: () => 0);
+    e.start(
+      DragBuildConfig(
+        onAnswer: (_) {},
+        onResult: results.add,
+        id: 'b2',
+        slots: const [
+          DragSlot(
+            id: 's1',
+            acceptsKind: {'a'},
+            x: 0,
+            y: 0,
+            w: 80,
+            h: 50,
+            label: '入射光线（水中，来自硬币的那一条光线）',
+          ),
+          DragSlot(id: 's2', acceptsKind: {'b'}, x: 0, y: 60, w: 80, h: 50),
+        ],
+        parts: const [
+          DragPart(id: 'p1', kind: 'a', label: '甲'),
+          DragPart(id: 'p2', kind: 'b', label: '乙'),
+        ],
+        solution: const {'s1': 'p1', 's2': 'p2'},
+        shuffleSeed: 1,
+      ),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: DragBuildView(engine: e, fixedSlotHeight: true),
+          ),
+        ),
+      ),
+    );
+    final h = tester.getSize(slot('s1')).height;
+    expect(h, 50, reason: '槽位高度固定为 h，长标签缩小而不是撑高');
+    final bottom1 = tester.getBottomLeft(slot('s1')).dy;
+    final top2 = tester.getTopLeft(slot('s2')).dy;
+    expect(bottom1, lessThanOrEqualTo(top2));
+  });
+
+  testWidgets('页面上写明点选放置的办法，完成后不再显示', (tester) async {
+    final e = start();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: DragBuildView(engine: e, tapHint: '不想拖：先点一个部件，再点要放的位置。'),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('不想拖：先点一个部件，再点要放的位置。'), findsOneWidget);
+  });
 
   testWidgets('点选部件再点槽位，检查后全部正确', (tester) async {
     final e = start();

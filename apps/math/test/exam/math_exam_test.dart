@@ -25,6 +25,13 @@ Future<(ExamSpec, List<ExamQuestion>)> _load() async {
 
 void main() {
   group('数据', () {
+    test('第 1–7 单元题库校验：每个知识点有题、无超纲、单元对得上（MA-202）', () async {
+      final spec = await loadMathExamSpec(_read);
+      final bank = await loadMathExamBank([1, 2, 3, 4, 5, 6, 7], _read, (n) => unitSpecFor(n)?.dataFile);
+      final r = validateBank(spec, bank);
+      expect(r.errors, isEmpty, reason: r.errors.join('\n'));
+    });
+
     test('规则文件解析成功：七个单元、分界在上半册、第 3 单元 13 个知识点', () async {
       final (spec, _) = await _load();
       expect(spec.units.length, 7);
@@ -235,7 +242,9 @@ void main() {
         await t.tap(find.byKey(Key('exam-study-${weak.first}')));
         expect(studied, kp.lessonId);
 
-        // 换题重考：新卷与上一卷题不同。
+        // 换题重考：新卷与上一卷题不同。重考按钮在结果页上半部，先滚回顶部。
+        await t.drag(find.byType(Scrollable).first, const Offset(0, 5000));
+        await t.pumpAndSettle();
         await t.scrollUntilVisible(find.byKey(const Key('exam-retake')), 200, scrollable: find.byType(Scrollable).first);
         await t.ensureVisible(find.byKey(const Key('exam-retake')));
         await t.pumpAndSettle();
@@ -337,10 +346,12 @@ void main() {
       expect(got!.readiness.unlockAll, isTrue);
     });
 
-    testWidgets('样板只开第 3 单元：第 1 单元没有入口', (t) async {
-      await t.pumpWidget(page(1, unlockAll: true, open: (_) {}));
-      await t.pumpAndSettle();
-      expect(find.byKey(const Key('math-unit-exam-1')), findsNothing);
+    testWidgets('第 1–7 单元都有单元测试入口（MA-202）', (t) async {
+      for (final n in [1, 2, 3, 4, 5, 6, 7]) {
+        await t.pumpWidget(page(n, unlockAll: true, open: (_) {}));
+        await t.pumpAndSettle();
+        expect(find.byKey(Key('math-unit-exam-$n')), findsOneWidget, reason: '第 $n 单元');
+      }
     });
   });
 }
