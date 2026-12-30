@@ -54,7 +54,7 @@ void main() {
     expect(find.text('本轮答对 0 / 2 题'), findsOneWidget);
     expect(find.textContaining('一次答对 0 / 2'), findsOneWidget);
     expect(find.textContaining('这一单元你学会了'), findsNothing);
-    expect(find.text('本次学会了 0 个知识点'), findsNothing);
+    expect(find.text('本次答对了 0 道题'), findsNothing);
     expect(find.textContaining('这一局学到了什么'), findsOneWidget);
     await expectLater(
       find.byType(MaterialApp),

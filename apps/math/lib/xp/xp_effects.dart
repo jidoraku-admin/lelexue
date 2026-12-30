@@ -118,7 +118,11 @@ class _XpGainEffectState extends State<XpGainEffect>
                   color: LxColors.text,
                   child: Text(
                     xpGainText(widget.gained),
+                    // 浮层在 Overlay 里，没有 Material 的默认字体：不写字体就退回 Roboto，
+                    // 「经验」二字会去 fonts.gstatic.com 现取 Noto Sans SC，还带着默认的下划线。
                     style: const TextStyle(
+                      fontFamily: LxTheme.fontFamily,
+                      decoration: TextDecoration.none,
                       color: LxColors.sun,
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
@@ -240,7 +244,12 @@ class _LevelUpPageState extends State<LevelUpPage>
         color: LxColors.text,
         child: Text(
           text,
-          style: TextStyle(color: LxColors.background, fontSize: 28),
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            decoration: TextDecoration.none,
+            color: LxColors.background,
+            fontSize: 28,
+          ),
         ),
       ),
     );

@@ -101,7 +101,10 @@ void main() {
 
   test('知识点 id 统一校验', () {
     expect(isValidKnowledgePointId('math.g3.v1.u01.k001'), isTrue);
-    expect(isValidKnowledgePointId('math.g4.v3.u12.k010'), isTrue);
+    expect(isValidKnowledgePointId('math.g4.v2.u12.k010'), isTrue);
+    // 版本码只许 v1、v2，与服务端一致（MA-204）。
+    expect(isValidKnowledgePointId('math.g4.v3.u12.k010'), isFalse);
+    expect(isValidKnowledgePointId('math.g3.v10.u01.k001'), isFalse);
     expect(isValidKnowledgePointId('math.g3.v1.u1.k001'), isFalse);
     expect(isValidKnowledgePointId('english.g3.v1.u01.k001'), isFalse);
   });

@@ -81,7 +81,7 @@
       {
         "id": "math.g3.v1.u03.k010",
         "name": "质量换算与生活中的质量单位（斤、两、公斤）",
-        "pages": "32、34、37",
+        "pages": "32、37",
         "game": "observe_choice",
         "level": 1,
         "validation": "pending"
