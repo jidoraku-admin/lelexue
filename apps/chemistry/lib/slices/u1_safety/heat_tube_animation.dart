@@ -157,8 +157,10 @@ class _HeatTubeAnimationState extends State<HeatTubeAnimation> {
             key: const Key('heat-tube-caption'),
             style: const TextStyle(color: LxColors.text, fontSize: 16),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
             children: [
               LxButton.secondary(
                 key: const Key('heat-tube-prev'),
