@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "idPrefix": "chemistry.g9.v2.",
+  "dropPoint": "u01.k001",
+  "knowledgePoints": [
+    {"id": "u01.k001", "title": "假知识点：先看有没有新物质"}
+  ],
+  "level2Entries": [],
+  "playFiles": {},
+  "animations": {},
+  "lessons": [
+    {"id": "u01.l1", "title": "假课一", "kind": "lesson", "points": ["u01.k001"], "practiceIds": []},
+    {"id": "u01.l2", "title": "假课二", "kind": "lesson", "points": ["u01.k001"], "practiceIds": []}
+  ]
+}

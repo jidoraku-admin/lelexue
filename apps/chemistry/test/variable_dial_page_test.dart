@@ -89,7 +89,7 @@ void main() {
     await t.pump();
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(find.byType(SettlementPanel), findsOneWidget);
-    expect(find.textContaining('下一步'), findsWidgets);
+    expect(find.textContaining('完成，回到课'), findsWidgets);
     // 决定 0094：结算页 golden 图，证明乐乐、星级、下一步已渲染。
     await expectLater(
       find.byType(MaterialApp),

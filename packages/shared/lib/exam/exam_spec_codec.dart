@@ -14,10 +14,20 @@ class ExamSpecFormatException implements Exception {
 
 const _top = {'editionId', 'volume', 'units', 'midtermUnitIds', 'defaults'};
 const _unitKeys = {'unitId', 'title', 'points'};
-const _pointKeys = {'kpId', 'name', 'lessonId', 'weight'};
+const _pointKeys = {'kpId', 'name', 'lessonId', 'weight', 'kpClass'};
 const _defaultKeys = {
-  'unitCount', 'midtermCount', 'finalCount', 'unitMinutes', 'midtermMinutes', 'finalMinutes',
-  'poolShare', 'poolFraction', 'excludeRecent', 'passScore', 'masterScore', 'wrongBoost',
+  'unitCount',
+  'midtermCount',
+  'finalCount',
+  'unitMinutes',
+  'midtermMinutes',
+  'finalMinutes',
+  'poolShare',
+  'poolFraction',
+  'excludeRecent',
+  'passScore',
+  'masterScore',
+  'wrongBoost',
   'finalSecondHalfShare',
 };
 
@@ -82,12 +92,35 @@ ExamSpec parseExamSpec(String json) {
           final lessonId = str(k, 'lessonId', pp);
           final w = k['weight'] ?? 1;
           if (w is! num || w <= 0) errs.add('$pp.weight 须为正数');
-          if (kpId != null && name != null && lessonId != null && w is num && w > 0) {
-            pts.add(ExamKnowledgePoint(kpId: kpId, name: name, lessonId: lessonId, weight: w.toDouble()));
+          var kpClass = ExamKpClass.a; // 旧 spec 缺省按 A 兼容
+          final rawClass = k['kpClass'];
+          if (rawClass != null) {
+            final c = rawClass is String ? examKpClassFromCode(rawClass) : null;
+            if (c == null) {
+              errs.add('$pp.kpClass 须为 A、B、C 之一');
+            } else {
+              kpClass = c;
+            }
+          }
+          if (kpId != null &&
+              name != null &&
+              lessonId != null &&
+              w is num &&
+              w > 0) {
+            pts.add(
+              ExamKnowledgePoint(
+                kpId: kpId,
+                name: name,
+                lessonId: lessonId,
+                weight: w.toDouble(),
+                kpClass: kpClass,
+              ),
+            );
           }
         }
       }
-      if (uid != null && title != null) units.add(ExamUnit(unitId: uid, title: title, points: pts));
+      if (uid != null && title != null)
+        units.add(ExamUnit(unitId: uid, title: title, points: pts));
     }
   }
 
@@ -129,21 +162,51 @@ ExamSpec parseExamSpec(String json) {
       }
 
       const d = ExamDefaults();
-      final uc = i('unitCount', d.unitCount), mc = i('midtermCount', d.midtermCount);
-      final fc = i('finalCount', d.finalCount), um = i('unitMinutes', d.unitMinutes);
-      final mm = i('midtermMinutes', d.midtermMinutes), fm = i('finalMinutes', d.finalMinutes);
-      final ps = dd('poolShare', d.poolShare, max: 1), pf = dd('poolFraction', d.poolFraction, max: 1);
+      final uc = i('unitCount', d.unitCount),
+          mc = i('midtermCount', d.midtermCount);
+      final fc = i('finalCount', d.finalCount),
+          um = i('unitMinutes', d.unitMinutes);
+      final mm = i('midtermMinutes', d.midtermMinutes),
+          fm = i('finalMinutes', d.finalMinutes);
+      final ps = dd('poolShare', d.poolShare, max: 1),
+          pf = dd('poolFraction', d.poolFraction, max: 1);
       final er = i('excludeRecent', d.excludeRecent);
-      final pass = i('passScore', d.passScore), mas = i('masterScore', d.masterScore);
-      final wb = dd('wrongBoost', d.wrongBoost), fs = dd('finalSecondHalfShare', d.finalSecondHalfShare, max: 1);
+      final pass = i('passScore', d.passScore),
+          mas = i('masterScore', d.masterScore);
+      final wb = dd('wrongBoost', d.wrongBoost),
+          fs = dd('finalSecondHalfShare', d.finalSecondHalfShare, max: 1);
       if (pass != null && mas != null && !(pass < mas && mas <= 100)) {
         errs.add(r'$.defaults 须满足 passScore < masterScore <= 100');
       }
-      if (![uc, mc, fc, um, mm, fm, ps, pf, er, pass, mas, wb, fs].contains(null)) {
+      if (![
+        uc,
+        mc,
+        fc,
+        um,
+        mm,
+        fm,
+        ps,
+        pf,
+        er,
+        pass,
+        mas,
+        wb,
+        fs,
+      ].contains(null)) {
         defaults = ExamDefaults(
-          unitCount: uc!, midtermCount: mc!, finalCount: fc!, unitMinutes: um!, midtermMinutes: mm!,
-          finalMinutes: fm!, poolShare: ps!, poolFraction: pf!, excludeRecent: er!, passScore: pass!,
-          masterScore: mas!, wrongBoost: wb!, finalSecondHalfShare: fs!,
+          unitCount: uc!,
+          midtermCount: mc!,
+          finalCount: fc!,
+          unitMinutes: um!,
+          midtermMinutes: mm!,
+          finalMinutes: fm!,
+          poolShare: ps!,
+          poolFraction: pf!,
+          excludeRecent: er!,
+          passScore: pass!,
+          masterScore: mas!,
+          wrongBoost: wb!,
+          finalSecondHalfShare: fs!,
         );
       }
     }
@@ -152,11 +215,19 @@ ExamSpec parseExamSpec(String json) {
   errs.addAll(_semantic(units, mids, defaults));
   if (errs.isNotEmpty) throw ExamSpecFormatException(errs);
   return ExamSpec(
-    editionId: editionId!, volume: volume!, units: units, midtermUnitIds: mids, defaults: defaults,
+    editionId: editionId!,
+    volume: volume!,
+    units: units,
+    midtermUnitIds: mids,
+    defaults: defaults,
   );
 }
 
-List<String> _semantic(List<ExamUnit> units, List<String> mids, ExamDefaults d) {
+List<String> _semantic(
+  List<ExamUnit> units,
+  List<String> mids,
+  ExamDefaults d,
+) {
   final e = <String>[];
   final ids = <String>{};
   final kps = <String>{};
@@ -164,9 +235,6 @@ List<String> _semantic(List<ExamUnit> units, List<String> mids, ExamDefaults d) 
     if (!ids.add(u.unitId)) e.add('单元 ${u.unitId} 重复');
     for (final p in u.points) {
       if (!kps.add(p.kpId)) e.add('知识点 ${p.kpId} 重复');
-    }
-    if (u.points.length > d.unitCount) {
-      e.add('单元 ${u.unitId} 有 ${u.points.length} 个知识点，超过单元测试题量 ${d.unitCount}');
     }
   }
   for (final m in mids) {
@@ -184,35 +252,52 @@ List<String> _semantic(List<ExamUnit> units, List<String> mids, ExamDefaults d) 
 class ExamBankReport {
   ExamBankReport(this.errors, this.gaps);
 
-  /// 必须修的问题（知识点没有任何题、题挂到范围外知识点）。
+  /// 必须修的问题（知识点没有任何题、核心点不足 2 题、题挂到范围外知识点）。
   final List<String> errors;
 
-  /// 题库缺口：知识点可用题数 < 配额×3（建议补题，不阻塞）。
+  /// 题库缺口：识记、了解点不足 2 题（建议补题，不阻塞）。
   final List<String> gaps;
 }
 
-ExamBankReport validateBank(ExamSpec spec, List<ExamQuestion> bank) {
+/// 校验口径（决定 0097）：核心点全覆盖＋题量上限，不再要求每点一题。
+/// 每个知识点至少 [minPerKp] 题以便重考换题：核心点不足为错误，识记、了解点不足为缺口。
+ExamBankReport validateBank(
+  ExamSpec spec,
+  List<ExamQuestion> bank, {
+  int minPerKp = 2,
+}) {
   final errors = <String>[];
   final gaps = <String>[];
-  final known = {for (final u in spec.units) for (final p in u.points) p.kpId: u.unitId};
+  final known = {
+    for (final u in spec.units)
+      for (final p in u.points) p.kpId: u.unitId,
+  };
   final byKp = <String, int>{};
   for (final q in bank) {
-    final unit = known[q.kpId];
-    if (unit == null) {
-      errors.add('题 ${q.id} 的知识点 ${q.kpId} 不在清单内（超纲）');
-    } else if (unit != q.unitId) {
-      errors.add('题 ${q.id} 标注单元 ${q.unitId}，但知识点属于 $unit');
+    for (final kp in q.kpIds) {
+      final unit = known[kp];
+      if (unit == null) {
+        errors.add('题 ${q.id} 的知识点 $kp 不在清单内（超纲）');
+      } else if (unit != q.unitId) {
+        errors.add('题 ${q.id} 标注单元 ${q.unitId}，但知识点 $kp 属于 $unit');
+      }
+      byKp[kp] = (byKp[kp] ?? 0) + 1;
     }
-    byKp[q.kpId] = (byKp[q.kpId] ?? 0) + 1;
   }
+  final cap = spec.defaults.unitCount;
   for (final u in spec.units) {
-    final perKp = (spec.defaults.unitCount / u.points.length).ceil();
+    final core = u.points.where((p) => p.kpClass == ExamKpClass.a).length;
+    if (core > cap * 2) {
+      errors.add('单元 ${u.unitId} 有 $core 个核心点，分两次考也放不下（每次上限 $cap 题）');
+    }
     for (final p in u.points) {
       final n = byKp[p.kpId] ?? 0;
+      final isCore = p.kpClass == ExamKpClass.a;
       if (n == 0) {
         errors.add('知识点 ${p.kpId}（${p.name}）没有任何题');
-      } else if (n < perKp * 3) {
-        gaps.add('知识点 ${p.kpId}（${p.name}）只有 $n 题，建议至少 ${perKp * 3}');
+      } else if (n < minPerKp) {
+        final msg = '知识点 ${p.kpId}（${p.name}）只有 $n 题，至少要 $minPerKp 题才能重考换题';
+        (isCore ? errors : gaps).add(msg);
       }
     }
   }

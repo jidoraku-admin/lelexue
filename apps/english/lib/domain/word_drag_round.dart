@@ -1,3 +1,4 @@
+import 'item_result.dart';
 import 'package:shared/game_kit/engines.dart' as kit;
 import 'package:shared/game_kit/game_kit.dart' as kit;
 
@@ -55,6 +56,9 @@ class WordDragRound {
   /// 一次就拼对的词数（结算页星级用）。
   int firstTryCorrect = 0;
   final List<WordDragItem> learned = [];
+
+  /// 每个词的首答结果（EN-T-802），与 [learned] 一一对应。
+  final List<ItemResult> itemResults = [];
   late kit.DragBuildEngine engine;
 
   WordDragItem get current => items[index];
@@ -182,7 +186,9 @@ class WordDragRound {
   bool noteResult(bool completed) {
     justSimplified = false;
     if (completed) {
-      if (wrongInWord == 0 && !hintedInWord) firstTryCorrect++;
+      final first = wrongInWord == 0 && !hintedInWord;
+      if (first) firstTryCorrect++;
+      itemResults.add(ItemResult(current.word, firstTry: first));
       learned.add(current);
       return true;
     }
