@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 // 学习关播放（PH-IN-15）：一屏一件事，可暂停重看；小检查答错只重放对应屏，不出失败画面。
 import '../core/catalog.dart';
 import 'learn_code_figure.dart';
@@ -397,23 +399,18 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
   /// 间距与共通 LessonStepsLayout 一致（外边距 16、两栏间距 24）。一屏内看全，不被底栏挡住。
   Widget _wideTwoColumn(LearnScreen s, LearnTexts tx, BoxConstraints c) {
     final stacked = s.scene == null && s.text.length <= 120;
-    Widget figures(double designWidth) => FittedBox(
-      fit: BoxFit.contain,
-      alignment: Alignment.topCenter,
-      child: SizedBox(
-        key: const Key('learn-wide-right'),
-        width: designWidth,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (s.figure != null) _figureWidget(s, false),
-            if (s.visual != null) ...[
-              const SizedBox(height: 16),
-              _visualWidget(s),
-            ],
+    Widget figures(double designWidth) => _WideFigurePane(
+      designWidth: designWidth,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (s.figure != null) _figureWidget(s, false),
+          if (s.visual != null) ...[
+            const SizedBox(height: 16),
+            _visualWidget(s),
           ],
-        ),
+        ],
       ),
     );
     final speaker = Align(
@@ -639,6 +636,66 @@ class _LearnStepList extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// 宽屏右栏：示意图按 [designWidth] 排好，整体放大到右栏宽（高度不够就缩，但最小 [kLearnMinFigureScale]，
+/// 再小则右栏内上下滚动），保证图里的字不会被缩到看不清。顶端对齐。
+const double kLearnMinFigureScale = 0.65;
+
+class _WideFigurePane extends StatefulWidget {
+  const _WideFigurePane({required this.designWidth, required this.child});
+  final double designWidth;
+  final Widget child;
+
+  @override
+  State<_WideFigurePane> createState() => _WideFigurePaneState();
+}
+
+class _WideFigurePaneState extends State<_WideFigurePane> {
+  final _key = GlobalKey();
+  double? _h;
+
+  void _measure() {
+    final box = _key.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize) return;
+    final h = box.size.height;
+    if (_h == null || (_h! - h).abs() > 0.5) setState(() => _h = h);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _measure();
+    });
+    return LayoutBuilder(
+      builder: (context, c) {
+        final inner = SizedBox(
+          key: const Key('learn-wide-right'),
+          width: widget.designWidth,
+          child: KeyedSubtree(key: _key, child: widget.child),
+        );
+        final byWidth = c.maxWidth / widget.designWidth;
+        final h = _h;
+        final scale = h == null
+            ? byWidth
+            : math.max(
+                math.min(byWidth, c.maxHeight / h),
+                math.min(byWidth, kLearnMinFigureScale),
+              );
+        return SingleChildScrollView(
+          child: SizedBox(
+            width: c.maxWidth,
+            height: (h ?? 0) * scale == 0 ? null : h! * scale,
+            child: FittedBox(
+              fit: BoxFit.contain,
+              alignment: Alignment.topCenter,
+              child: inner,
+            ),
+          ),
+        );
+      },
     );
   }
 }

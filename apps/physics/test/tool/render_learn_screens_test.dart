@@ -95,12 +95,14 @@ void main() {
           final btn = find.byKey(const Key('learn-prev'));
           final fig = find.byKey(const Key('learn-wide-right'));
           if (btn.evaluate().isNotEmpty && fig.evaluate().isNotEmpty) {
-            final fb = t.getRect(fig).bottom;
-            final bt = t.getRect(btn).top;
-            if (fb > bt + 1)
+            final fr = t.getRect(fig);
+            final stackedW = fr.width > 450 && fr.width < 600 ? 560.0 : 400.0;
+            final scale = fr.width / stackedW;
+            if (scale < 1.0) {
               print(
-                'CUT ${l.lessonId}#${i + 1} ${size.width.toInt()}: fig bottom $fb > buttons $bt',
+                'SMALL ${l.lessonId}#${i + 1} ${size.width.toInt()}: scale ${scale.toStringAsFixed(2)}',
               );
+            }
           }
           final ex = t.takeException();
           if (ex != null)
