@@ -16,9 +16,9 @@ CASES = {
     "光速约 3×10⁸ m/s": "光速约 三乘十的八次方 米每秒",
     "水 H₂O 的质量": "水 H 二 O 的质量",
     "v = s / t": "v 等于 s 除以 t",
-    "ρ = m / V": "肉 等于 m 除以 V",
-    "m = ρV": "m 等于 肉 V",
-    "密度（ρ）= 质量 m / 体积 V": "密度，肉，等于 质量 m 除以 体积 V",
+    "ρ = m / V": "柔 等于 m 除以 V",
+    "m = ρV": "m 等于 柔 V",
+    "密度（ρ）= 质量 m / 体积 V": "密度，柔，等于 质量 m 除以 体积 V",
     "单位是赫兹（Hz）": "单位是赫兹",
     "20～20000 Hz": "二十到两万赫兹",
     "走了 2 m，用了 2 s": "走了 两米，用了 两秒",
@@ -55,7 +55,7 @@ for src in ["v = s / t", "ρ = m / V", "m = ρV", "（m₁ − m₂）/ V", "已
         print("公式变量被读成单位：%r → %r（%s）" % (src, got, v))
 # 反例：检查本身要能抓到错误读法
 assert E.variable_unit_violations("v 等于 秒 除以 t"), "检查没抓到 s 被读成秒"
-assert E.variable_unit_violations("肉 等于 米 除以 伏"), "检查没抓到 m、V 被读成单位"
+assert E.variable_unit_violations("柔 等于 米 除以 伏"), "检查没抓到 m、V 被读成单位"
 assert not E.variable_unit_violations("v 等于 六米 除以 两秒")
 assert E.fingerprint("a") == E.fingerprint("a") and E.fingerprint("a") != E.fingerprint("b")
 sys.exit(1 if bad else 0)

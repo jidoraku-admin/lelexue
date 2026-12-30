@@ -5,6 +5,7 @@
 输出：docs/data/narration/<科目>-narration.json 与 reading-rules-<科目>.md
 指纹：fp = sha1(页面交给朗读的原文，UTF-8) 的前 16 位十六进制；文字改了指纹就变，
       对不上打包音频时页面自动退回浏览器语音，不会读旧稿。
+--lesson <科目> <课 id> <输出目录>：导出一课的配音交付包（清单、念法、清单模板）。
 --audio：对照各科 assets/narration/<科目>/manifest.json，列出缺音频、过期音频、缺文件（过期或缺文件退出码 1，缺音频只报数量）。
 --check：不写文件，只检查已提交的清单是否与现有文字一致，并列出念法没覆盖的符号（有则退出码 1）。
 """
@@ -100,8 +101,8 @@ class Reader:
             self._hit("范围 ～ → 到", "1～2")
             text = text.replace("～", "到").replace("~", "到")
         if "ρ" in text:
-            self._hit("密度符号 ρ → 肉", "ρ")
-            text = re.sub(r"ρ(?=[A-Za-z])", "肉 ", text).replace("ρ", "肉")
+            self._hit("密度符号 ρ → 柔", "ρ")
+            text = re.sub(r"ρ(?=[A-Za-z])", "柔 ", text).replace("ρ", "柔")
         text = re.sub(r"(?<=[A-Za-z])-(?=[A-Za-z])", " ", text)  # m-V 图像：不读「减」
         return text
 
@@ -116,7 +117,7 @@ class Reader:
             j += 1
         prev = text[i] if i >= 0 else ""
         nxt = text[j] if j < len(text) else ""
-        if prev in OPS or prev == "肉" or (prev.isascii() and prev.isalpha()) or nxt in OPS_AFTER or (b < len(text) and text[b] in _sub):
+        if prev in OPS or prev == "柔" or (prev.isascii() and prev.isalpha()) or nxt in OPS_AFTER or (b < len(text) and text[b] in _sub):
             return True
         before = text[max(0, a - 4):a].rstrip(" （(")
         return before.endswith(R.QUANTITY_WORDS)
@@ -264,7 +265,7 @@ def items_of(subject):
 _UNIT_WORDS_RE = "|".join(sorted(set(R.UNITS.values()), key=len, reverse=True))
 # 运算符号后面直接跟单位词（中间没有数字）：公式里的变量被读成了单位，例如「v 等于 秒 除以 t」
 _VAR_AS_UNIT = re.compile(r"(?:等于|除以|乘|加|减|括号|大于|小于)\s*(?:%s)(?![一-鿿])" % _UNIT_WORDS_RE)
-_VAR_AS_UNIT_TAIL = re.compile(r"(?:%s)\s*(?:等于|除以|乘)\s*[A-Za-z肉]" % _UNIT_WORDS_RE)
+_VAR_AS_UNIT_TAIL = re.compile(r"(?:%s)\s*(?:等于|除以|乘)\s*[A-Za-z柔]" % _UNIT_WORDS_RE)
 
 
 def variable_unit_violations(spoken: str):
@@ -332,7 +333,31 @@ def audio_report(subject, doc):
     }
 
 
+def export_lesson(subject, lesson_id, out_dir):
+    """把一课要配音的文字导成交付包：清单（指纹、原文、念法）、说明、清单模板。"""
+    doc, _ = build(subject)
+    items = [it for it in doc["items"] if any(w.startswith(lesson_id + "#") for w in it["where"])]
+    if not items:
+        sys.exit("没有找到课 %s" % lesson_id)
+    os.makedirs(out_dir, exist_ok=True)
+    rows = [{"fp": it["fp"], "file": it["fp"] + ".mp3", "kind": it["kind"], "text": it["text"],
+             "spoken": it["spoken"], "chars": len(it["spoken"])} for it in items]
+    name = "%s-%s" % (subject, lesson_id)
+    json.dump({"subject": subject, "lesson": lesson_id, "count": len(rows),
+               "chars": sum(r["chars"] for r in rows), "items": rows},
+              open(os.path.join(out_dir, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({r["fp"]: r["file"] for r in rows},
+              open(os.path.join(out_dir, name + ".manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return rows
+
+
 def main():
+    if "--lesson" in sys.argv:
+        i = sys.argv.index("--lesson")
+        subject, lesson_id, out_dir = sys.argv[i + 1], sys.argv[i + 2], sys.argv[i + 3]
+        rows = export_lesson(subject, lesson_id, out_dir)
+        print("%s %s：%d 条，%d 字" % (subject, lesson_id, len(rows), sum(r["chars"] for r in rows)))
+        return
     if "--audio" in sys.argv:
         bad = 0
         for sub in SUBJECTS:
