@@ -11,6 +11,9 @@ import 'package:shared/widgets/widgets.dart'
         LessonScaffold,
         LxColors,
         PracticeCardLayout,
+        PracticeKnowledgeBody,
+        PracticeProgressBody,
+        PracticeSideCard,
         PracticeOption,
         PracticeOptionGrid,
         PracticeOptionState,
@@ -34,7 +37,15 @@ class SentenceFillPage extends StatefulWidget {
     this.title = '句中运用 · 选词填空',
     this.onComplete,
     this.hint = _defaultHint,
+    this.unitTitle,
+    this.lessonName,
+    this.lessonGoal,
   });
+
+  /// 宽屏右栏「本题考的知识点」用：单元名、课名、本课一句话目标（没传就用页面标题）。
+  final String? unitTitle;
+  final String? lessonName;
+  final String? lessonGoal;
 
   static const _defaultHint = '读一读，选出能填进空缺处的词';
 
@@ -182,26 +193,38 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
         step: _session.solvedCount,
         total: _session.total,
         onClose: onExit,
-        body: chineseSettlement(
-          key: const ValueKey('sf-settlement'),
-          firstTryCorrect: _session.total - _missed.length,
-          total: _session.total,
-          // 只列首次答错的题和讲解；做对的不列。
-          learned: [
-            for (final q in widget.config.questions)
-              if (_missed.contains(q.sentence))
-                SettlementLearnedItem(
-                  title: '错题：${q.sentence.replaceFirst('___', q.answer.prompt)}',
-                  explanation: q.explain?.isNotEmpty == true
-                      ? q.explain!
-                      : (q.answer.hint?.isNotEmpty == true
-                            ? q.answer.hint!
-                            : '这里要填「${q.answer.prompt}」。'),
-                ),
+        body: Column(
+          children: [
+            Text(
+              _streak.summary(_session.total),
+              key: const ValueKey('session-summary'),
+              style: const TextStyle(color: LxColors.text),
+            ),
+            Expanded(
+              child: chineseSettlement(
+                key: const ValueKey('sf-settlement'),
+                firstTryCorrect: _session.total - _missed.length,
+                total: _session.total,
+                // 只列首次答错的题和讲解；做对的不列。
+                learned: [
+                  for (final q in widget.config.questions)
+                    if (_missed.contains(q.sentence))
+                      SettlementLearnedItem(
+                        title:
+                            '错题：${q.sentence.replaceFirst('___', q.answer.prompt)}',
+                        explanation: q.explain?.isNotEmpty == true
+                            ? q.explain!
+                            : (q.answer.hint?.isNotEmpty == true
+                                  ? q.answer.hint!
+                                  : '这里要填「${q.answer.prompt}」。'),
+                      ),
+                ],
+                onReplay: _restart,
+                onForward: onExit,
+                forwardLabel: '下一步',
+              ),
+            ),
           ],
-          onReplay: _restart,
-          onForward: onExit,
-          forwardLabel: '下一步',
         ),
       );
     }
@@ -217,9 +240,27 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
       step: _session.solvedCount,
       total: _session.total,
       onClose: onExit,
-      feedback: sheet,
       body: PracticeCardLayout(
+        feedback: sheet,
         tight: !wide && _wrongNow,
+        sideCards: [
+          PracticeSideCard(
+            title: '本课进度',
+            child: PracticeProgressBody(
+              subject: 'chinese',
+              done: _session.solvedCount,
+              total: _session.total,
+            ),
+          ),
+          PracticeSideCard(
+            title: '本题考的知识点',
+            child: PracticeKnowledgeBody(
+              unitTitle: widget.unitTitle ?? widget.title,
+              lessonName: widget.lessonName,
+              goal: widget.lessonGoal,
+            ),
+          ),
+        ],
         narrowInfo: Text(
           '已完成 ${_session.solvedCount} / ${_session.total}',
           key: const ValueKey('sf-progress'),

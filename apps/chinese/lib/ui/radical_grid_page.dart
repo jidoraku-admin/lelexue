@@ -120,49 +120,44 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
       step: _engine.caughtCount,
       total: widget.config.targets.length,
       onClose: widget.onExit ?? () => Navigator.of(context).maybePop(),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Text(
-              widget.question,
-              style: const TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w600,
-                color: LxColors.text,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '还可以试 ${_engine.lives} 次，已找到 ${_engine.caughtCount}/${widget.config.targets.length}',
-              key: const ValueKey('pick-status'),
-              style: const TextStyle(color: LxColors.textSecondary),
-            ),
-            Text(
-              _feedback,
-              key: const ValueKey('pick-feedback'),
-              style: const TextStyle(color: LxColors.text),
-            ),
-            if (_wrongNow && !_engine.finished)
-              const BackToLearnButton(kind: 'char'),
-            const SizedBox(height: 12),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    _grid(context),
-                    if (_engine.finished) ...[
-                      const SizedBox(height: 16),
-                      _result(),
-                    ],
-                  ],
-                ),
+      // 结算页占满本页、按钮固定在底栏；没做完是题目和格子。
+      body: _engine.finished
+          ? _result()
+          : Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  Text(
+                    widget.question,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w600,
+                      color: LxColors.text,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '还可以试 ${_engine.lives} 次，已找到 ${_engine.caughtCount}/${widget.config.targets.length}',
+                    key: const ValueKey('pick-status'),
+                    style: const TextStyle(color: LxColors.textSecondary),
+                  ),
+                  Text(
+                    _feedback,
+                    key: const ValueKey('pick-feedback'),
+                    style: const TextStyle(color: LxColors.text),
+                  ),
+                  if (_wrongNow && !_engine.finished)
+                    const BackToLearnButton(kind: 'char'),
+                  const SizedBox(height: 12),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(children: [_grid(context)]),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
-      ),
     );
   }
 
@@ -192,10 +187,8 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
 
   Widget _result() {
     return Column(
-      mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox(
-          height: 560,
+        Expanded(
           child: chineseSettlement(
             key: const ValueKey('pick-settlement'),
             firstTryCorrect: _engine.won

@@ -35,6 +35,9 @@ void main() {
     expect(answers.single.correct, isFalse);
     expect(answers.single.itemId, q.id);
 
+    // 讲解框现在在题卡下面随内容滚动：先滚到可见再点。
+    await tester.ensureVisible(find.byKey(const Key('feedback-continue')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('feedback-continue')));
     await tester.pump();
     expect(find.byKey(const Key('feedback-continue')), findsNothing);

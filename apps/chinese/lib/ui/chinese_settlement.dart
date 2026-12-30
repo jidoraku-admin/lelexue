@@ -6,6 +6,10 @@ import 'package:shared/widgets/widgets.dart'
     show
         LessonBottomBar,
         LxButton,
+        LxCard,
+        SettlementLearnedList,
+        SettlementPanel,
+        kTemplateWideBreakpoint,
         SettlementLayout,
         SettlementLearnedItem,
         settlementStars;
@@ -39,12 +43,15 @@ Widget chineseSettlement({
     key: key,
     children: [
       Expanded(
-        child: SettlementLayout(
-          firstTryCorrect: firstTryCorrect,
-          total: total,
-          rewardText: rewardText,
-          learned: learned,
-          learnedTitle: learnedTitle,
+        child: Builder(
+          builder: (context) => _body(
+            context,
+            firstTryCorrect: firstTryCorrect,
+            total: total,
+            rewardText: rewardText,
+            learned: learned,
+            learnedTitle: learnedTitle,
+          ),
         ),
       ),
       if (onReplay == null)
@@ -71,6 +78,67 @@ class _SingleBar extends StatelessWidget {
           label: forward.label,
           onPressed: forward.onTap,
         ),
+      ),
+    ),
+  );
+}
+
+/// 宽屏：左边乐乐与星级、右边错题卡，两块都垂直居中，错题卡高度随内容（共用 SettlementLayout
+/// 的右卡撑满整列，错题只有一两条时留大片空白，所以语文这里自己排）。窄屏仍用共用模板。
+Widget _body(
+  BuildContext context, {
+  required int firstTryCorrect,
+  required int total,
+  String? rewardText,
+  required List<SettlementLearnedItem> learned,
+  required String learnedTitle,
+}) {
+  final wide = MediaQuery.sizeOf(context).width >= kTemplateWideBreakpoint;
+  if (!wide || learned.isEmpty) {
+    return SettlementLayout(
+      firstTryCorrect: firstTryCorrect,
+      total: total,
+      rewardText: rewardText,
+      learned: learned,
+      learnedTitle: learnedTitle,
+    );
+  }
+  return Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 1200),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            flex: 5,
+            child: SettlementPanel(
+              firstTryCorrect: firstTryCorrect,
+              total: total,
+              rewardText: rewardText,
+              completed: true,
+            ),
+          ),
+          const SizedBox(width: 20),
+          Expanded(
+            flex: 6,
+            child: Center(
+              child: ListView(
+                shrinkWrap: true,
+                padding: const EdgeInsets.fromLTRB(0, 16, 16, 8),
+                children: [
+                  LxCard(
+                    key: const Key('settlement-learned-card'),
+                    padding: const EdgeInsets.all(20),
+                    child: SettlementLearnedList(
+                      items: learned,
+                      title: learnedTitle,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     ),
   );

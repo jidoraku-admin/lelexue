@@ -15,7 +15,6 @@ import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:lelexue_chinese/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
-import 'package:shared/widgets/widgets.dart' show UnitStatus, UnitTile;
 import 'package:shared/progress/progress_store.dart';
 
 // CH-182 ⑤：课卡进度不串课（单元级共用知识点的步骤按课过滤）。
@@ -88,10 +87,19 @@ void main() {
       );
       await t.pump(const Duration(milliseconds: 100));
     }
-    UnitStatus status(int n) =>
-        t.widget<UnitTile>(find.byKey(ValueKey('lesson-$n'))).status;
-    expect(status(1), isNot(UnitStatus.notStarted));
-    expect(status(2), UnitStatus.notStarted);
-    expect(status(3), UnitStatus.notStarted);
+    // 课卡改共用 LessonCard 后，进行中/未开始看学练闯灯：任一灯亮＝已开始。
+    bool started(int n) => find
+        .descendant(
+          of: find.byKey(ValueKey('lesson-lights-$n')),
+          matching: find.byWidgetPredicate(
+            (w) => w.key is ValueKey<String> &&
+                (w.key! as ValueKey<String>).value.endsWith('-on'),
+          ),
+        )
+        .evaluate()
+        .isNotEmpty;
+    expect(started(1), isTrue);
+    expect(started(2), isFalse);
+    expect(started(3), isFalse);
   });
 }

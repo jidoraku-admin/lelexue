@@ -64,21 +64,24 @@ void main() {
       await t.pumpAndSettle();
       expect(t.takeException(), isNull);
       expect(find.byType(SceneBanner), findsOneWidget);
-      expect(find.byType(TwoColumnLayout), findsOneWidget);
+      // 共用 UnitPageLayout：横幅 → 单元条 → 课卡；完整进度卡（含进度环）排在课卡之后。
+      expect(find.byKey(const ValueKey('chinese-overview')), findsOneWidget);
       final ring = find.byKey(const ValueKey('chinese-ring'));
-      expect(ring, findsOneWidget);
-      expect(
-        t.getTopLeft(ring).dx,
-        greaterThan(
-          t.getTopLeft(find.byKey(const ValueKey('unit-1'))).dx +
-              t.getSize(find.byKey(const ValueKey('unit-1'))).width * 2,
-        ),
-        reason: '进度卡在右栏',
+      await t.scrollUntilVisible(
+        ring,
+        300,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const ValueKey('chinese-overview')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
       );
-      // 「已学 N / 26 课」（全册课数取自目录）。
+      expect(ring, findsOneWidget);
+      // 「已完成 N / 26 课」（全册课数取自目录）。
       final total = [for (final u in _toc.unitNumbers) ..._toc.lessonsOf(u)]
           .length;
-      expect(find.text('已学 0 / $total 课'), findsWidgets);
+      expect(find.text('已完成 0 / $total 课'), findsWidgets);
       // 单元名一行：单元卡里的字高小于两行高。
       final label = find.descendant(
         of: find.byKey(const ValueKey('unit-1')),
@@ -133,8 +136,16 @@ void main() {
       greaterThanOrEqualTo(64),
     );
     expect(find.text('已完成 0 / ${_toc.lessonsOf(1).length} 课'), findsWidgets);
-    await t.ensureVisible(ring);
-    await t.pumpAndSettle();
+    await t.scrollUntilVisible(
+      ring,
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const ValueKey('chinese-overview')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(ring, findsOneWidget);
   });
 

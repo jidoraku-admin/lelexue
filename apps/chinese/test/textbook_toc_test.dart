@@ -14,6 +14,7 @@ import 'package:lelexue_chinese/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/widgets/widgets.dart' show LessonStepsLayout;
 
 // S-45-z 真人反馈（2026-12-14）：界面上的单元与课的叫法与课本目录一致；测试环境可全部解锁。
 
@@ -208,7 +209,7 @@ void main() {
     expect(find.text(_toc.storyLabel(1)), findsOneWidget);
     // 内容区随版心铺满（不再限 840 挤在中间）。
     expect(
-      t.getSize(find.byKey(const ValueKey('content-width'))).width,
+      t.getSize(find.byType(LessonStepsLayout)).width,
       greaterThanOrEqualTo(840),
     );
   });

@@ -58,10 +58,18 @@ class _Student {
       await t.scrollUntilVisible(
         find.byKey(ValueKey(k)),
         200,
-        scrollable: find.byType(Scrollable).first,
+        scrollable: has('chinese-overview')
+            ? find
+                  .descendant(
+                    of: find.byKey(const ValueKey('chinese-overview')),
+                    matching: find.byType(Scrollable),
+                  )
+                  .first
+            : find.byType(Scrollable).first,
       );
     }
     await t.ensureVisible(find.byKey(ValueKey(k)));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(ValueKey(k)));
     await t.pumpAndSettle();
   }
@@ -268,10 +276,10 @@ void main() {
 
     await s.clearUnit(1);
     debugPrint('[playtest] 第 1 单元作答 ${s.answers} 次');
-    expect(find.textContaining('单元阅读已完成'), findsOneWidget);
-    // 单元条在页面顶部：先滑回顶部（列表懒加载，滑出屏的卡不在树里）。
+    // 单元条和进度说明在页面顶部：先滑回顶部（列表懒加载，滑出屏的卡不在树里）。
     await t.drag(find.byType(ListView).first, const Offset(0, 5000));
     await t.pumpAndSettle();
+    expect(find.textContaining('单元阅读已完成'), findsOneWidget);
     expect(
       find.text('${chineseUnitLabel(_toc.unitNumbers[0])} ✓'),
       findsOneWidget,
@@ -308,6 +316,19 @@ void main() {
     await s.match(_unit(2).forLesson(4));
     debugPrint('[playtest] 第 2 单元字音配对作答 ${s.answers - before} 次');
     expect(find.byKey(const ValueKey('step-match-done')), findsOneWidget);
+    // 课页只留本课，经验在单元页的进度卡里：回单元页再滚到它。
+    await t.tap(find.byKey(const ValueKey('lesson-back')));
+    await t.pumpAndSettle();
+    await t.scrollUntilVisible(
+      find.textContaining('距下一级还差'),
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const ValueKey('chinese-overview')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     final xpNow = t.widget<Text>(find.textContaining('距下一级还差')).data!;
     debugPrint('[playtest] 第 2 单元字音配对后：$xpNow');
 

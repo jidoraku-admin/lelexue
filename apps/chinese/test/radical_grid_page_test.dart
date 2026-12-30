@@ -111,8 +111,8 @@ void main() {
     expect(find.textContaining('失败'), findsNothing);
     expect(find.textContaining('生命'), findsNothing);
     expect(find.byType(BackToLearnButton), findsOneWidget);
-    await tester.ensureVisible(find.text('再玩一组'));
-    await tester.tap(find.text('再玩一组'));
+    // 生命耗尽＝没到 1★：固定底栏的主按钮是「再练一组」。
+    await tester.tap(find.text('再练一组'));
     await tester.pump();
     expect(find.byKey(const ValueKey('pick-settlement')), findsNothing);
     expect(find.textContaining('还可以试 1 次'), findsOneWidget);

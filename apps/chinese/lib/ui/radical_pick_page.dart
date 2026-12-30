@@ -132,105 +132,121 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
       step: _session.solvedCount,
       total: _session.total,
       onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
-      feedback: _session.isComplete ? null : sheet,
-      body: ListView(
-        children: [
-          Text(
-            '已完成 ${_session.solvedCount} / ${_session.total}',
-            key: const ValueKey('progress'),
-            style: const TextStyle(color: LxColors.textSecondary),
-          ),
-          if (sheet == null) ...[
-            const SizedBox(height: 4),
-            Text(
-              _feedback,
-              key: const ValueKey('feedback'),
-              style: const TextStyle(color: LxColors.text),
-            ),
-          ],
-          if (_wrongNow) const BackToLearnButton(kind: 'char'),
-          const SizedBox(height: 16),
-          if (_explain != null)
-            LxCard(
-              key: const ValueKey('explain-card'),
-              child: Text(
-                _explainText(_explain!, _pickedWrong),
-                key: const ValueKey('explain-text'),
-                style: const TextStyle(fontSize: 20, color: LxColors.text),
-              ),
-            )
-          else if (q != null) ...[
-            LxCard(
-              child: Text(
-                q.radical,
-                key: const ValueKey('radical'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 48, color: LxColors.text),
-              ),
-            ),
-            if (q.clue != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                '提示：${q.clue}',
-                key: const ValueKey('rp-clue'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: LxColors.textSecondary),
-              ),
-            ],
-            const SizedBox(height: 16),
-            for (var i = 0; i < q.options.length; i++) ...[
-              ChoiceTile(
-                key: ValueKey('option-${q.options[i].id}'),
-                subject: 'chinese',
-                label: q.options[i].prompt,
-                // 作答前不框出答案、不提示方法。
-                state: ChoiceState.normal,
-                onTap: () => _pick(i),
-              ),
-              const SizedBox(height: 8),
-            ],
-          ],
-          if (_session.isComplete) ...[
-            Text(
-              _streak.summary(_session.total),
-              key: const ValueKey('session-summary'),
-              style: const TextStyle(color: LxColors.text),
-            ),
-            SizedBox(
-              height: 560,
-              child: chineseSettlement(
-                key: const ValueKey('rp-settlement'),
-                firstTryCorrect: (_session.total - _missed.length).clamp(
-                  0,
-                  _session.total,
+      body: _session.isComplete
+          ? _doneBody()
+          : ListView(
+              children: [
+                Text(
+                  '已完成 ${_session.solvedCount} / ${_session.total}',
+                  key: const ValueKey('progress'),
+                  style: const TextStyle(color: LxColors.textSecondary),
                 ),
-                total: _session.total,
-                // 只列首次答错的题；没答错就不列。
-                learned: [
-                  for (final q in widget.config.questions)
-                    if (_missed.contains(q.answer.id))
-                      SettlementLearnedItem(
-                        title: q.sound
-                            ? '错题：读「${q.radical}」的字是「${q.answer.prompt}」'
-                            : '错题：偏旁「${q.radical}」配「${q.answer.prompt}」',
-                        explanation: q.answer.hint?.isNotEmpty == true
-                            ? q.answer.hint!
-                            : (q.sound
-                                  ? '「${q.answer.prompt}」读作「${q.radical}」。'
-                                  : '「${q.answer.prompt}」是带「${q.radical}」偏旁的字。'),
-                      ),
+                if (sheet == null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    _feedback,
+                    key: const ValueKey('feedback'),
+                    style: const TextStyle(color: LxColors.text),
+                  ),
                 ],
-                onReplay: _restart,
-                onForward:
-                    widget.onExit ??
-                    () => Navigator.maybeOf(context)?.maybePop(),
-              ),
+                if (_wrongNow) const BackToLearnButton(kind: 'char'),
+                const SizedBox(height: 16),
+                if (_explain != null)
+                  LxCard(
+                    key: const ValueKey('explain-card'),
+                    child: Text(
+                      _explainText(_explain!, _pickedWrong),
+                      key: const ValueKey('explain-text'),
+                      style: const TextStyle(
+                        fontSize: 20,
+                        color: LxColors.text,
+                      ),
+                    ),
+                  )
+                else if (q != null) ...[
+                  LxCard(
+                    child: Text(
+                      q.radical,
+                      key: const ValueKey('radical'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 48,
+                        color: LxColors.text,
+                      ),
+                    ),
+                  ),
+                  if (q.clue != null) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      '提示：${q.clue}',
+                      key: const ValueKey('rp-clue'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: LxColors.textSecondary),
+                    ),
+                  ],
+                  const SizedBox(height: 16),
+                  for (var i = 0; i < q.options.length; i++) ...[
+                    ChoiceTile(
+                      key: ValueKey('option-${q.options[i].id}'),
+                      subject: 'chinese',
+                      label: q.options[i].prompt,
+                      // 作答前不框出答案、不提示方法。
+                      state: ChoiceState.normal,
+                      onTap: () => _pick(i),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                ],
+                // 讲解框放在题卡下面、与题卡同宽，按钮随内容滚动可见。
+                if (!_session.isComplete && sheet != null) ...[
+                  const SizedBox(height: 12),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: sheet,
+                  ),
+                ],
+              ],
             ),
-          ],
-        ],
-      ),
     );
   }
+
+  Widget _doneBody() => Column(
+    children: [
+      Text(
+        _streak.summary(_session.total),
+        key: const ValueKey('session-summary'),
+        style: const TextStyle(color: LxColors.text),
+      ),
+      Expanded(
+        child: chineseSettlement(
+          key: const ValueKey('rp-settlement'),
+          firstTryCorrect: (_session.total - _missed.length).clamp(
+            0,
+            _session.total,
+          ),
+          total: _session.total,
+          // 只列首次答错的题；没答错就不列。
+          learned: [
+            for (final q in widget.config.questions)
+              if (_missed.contains(q.answer.id))
+                SettlementLearnedItem(
+                  title: q.sound
+                      ? '错题：读「${q.radical}」的字是「${q.answer.prompt}」'
+                      : '错题：偏旁「${q.radical}」配「${q.answer.prompt}」',
+                  explanation: q.answer.hint?.isNotEmpty == true
+                      ? q.answer.hint!
+                      : (q.sound
+                            ? '「${q.answer.prompt}」读作「${q.radical}」。'
+                            : '「${q.answer.prompt}」是带「${q.radical}」偏旁的字。'),
+                ),
+          ],
+          onReplay: _restart,
+          onForward:
+              widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
+        ),
+      ),
+    ],
+  );
 }
 
 /// 答错讲解：字音题说明点的字读什么，偏旁题说明点的字偏旁是什么，并给出正确字和提示。
