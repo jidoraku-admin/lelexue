@@ -52,6 +52,8 @@ class CatalogUnit {
     required this.reviewTitle,
     required this.bossPage,
     required this.bossTitle,
+    this.reviewAsset = '',
+    this.bossAsset = '',
     this.thumb = '',
     this.storyFilm,
   });
@@ -72,6 +74,12 @@ class CatalogUnit {
   final String reviewTitle;
   final String bossPage;
   final String bossTitle;
+
+  /// 本章复习题库文件名（相对本册 `data/`）；空时按 `<单元键>-review.json` 取。
+  final String reviewAsset;
+
+  /// 归类 Boss 数据文件名（相对本册 `data/`）；空表示该章 Boss 由 [bossPage] 码指定的专写页面承担。
+  final String bossAsset;
 
   /// 单元缩略图（相对本册资源根目录，如 `art/ch01.svg`）；空表示未登记，显示学科主插画。
   final String thumb;
@@ -143,7 +151,8 @@ class PhysicsCatalog {
     final units = <CatalogUnit>[
       for (final u in (m['units'] as List).cast<Map<String, dynamic>>())
         CatalogUnit(
-          code: u['code'] as String,
+          // 契约单元码是 u01 形式（`code`）；运行时的进度键、课键沿用 `key`（如 ch01），旧数据没有 key 时用 code。
+          code: (u['key'] as String?) ?? u['code'] as String,
           title: u['title'] as String,
           chapterLabel: (u['chapterLabel'] as String?) ?? '',
           badge: (u['badge'] as String?) ?? '',
@@ -178,6 +187,8 @@ class PhysicsCatalog {
           reviewTitle: (u['review'] as Map)['title'] as String,
           bossPage: (u['boss'] as Map)['page'] as String,
           bossTitle: (u['boss'] as Map)['title'] as String,
+          reviewAsset: ((u['review'] as Map)['asset'] as String?) ?? '',
+          bossAsset: ((u['boss'] as Map)['asset'] as String?) ?? '',
           thumb: (u['thumb'] as String?) ?? '',
           storyFilm: StoryFilm.tryFromJson(u['storyFilm']),
         ),
