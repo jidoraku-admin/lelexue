@@ -8,8 +8,8 @@ import 'asset_paths.dart';
 List<String> spotAssetKeys({
   String edition = defaultChineseEdition,
   String volume = defaultChineseVolume,
-}) => chineseAssetKeys(
-  'chinese-g3a-spot-items.json',
+}) => chineseVolumeFileKeys(
+  'spot-items',
   edition: edition,
   volume: volume,
 );

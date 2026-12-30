@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "edition": "tongbian",
+  "volume": "g3a",
+  "units": [
+    {
+      "code": "u01",
+      "title": "第一单元",
+      "lessons": [
+        {
+          "code": "l01",
+          "title": "大青树下的小学"
+        },
+        {
+          "code": "l02",
+          "title": "花的学校"
+        },
+        {
+          "code": "l03",
+          "title": "不懂就要问"
+        }
+      ]
+    },
+    {
+      "code": "u02",
+      "title": "第二单元",
+      "lessons": [
+        {
+          "code": "l01",
+          "title": "古诗三首"
+        },
+        {
+          "code": "l02",
+          "title": "铺满金色巴掌的水泥道"
+        },
+        {
+          "code": "l03",
+          "title": "秋天的雨"
+        },
+        {
+          "code": "l04",
+          "title": "听听，秋的声音"
+        }
+      ]
+    },
+    {
+      "code": "u03",
+      "title": "第三单元",
+      "lessons": [
+        {
+          "code": "l01",
+          "title": "总也倒不了的老屋"
+        },
+        {
+          "code": "l02",
+          "title": "犟龟"
+        },
+        {
+          "code": "l03",
+          "title": "小狗学叫"
+        }
+      ]
+    },
+    {
+      "code": "u04",
+      "title": "第四单元",
+      "lessons": [
+        {
+          "code": "l01",
+          "title": "宝葫芦的秘密（节选）"
+        },
+        {
+          "code": "l02",
+          "title": "在牛肚子里旅行"
+        },
+        {
+          "code": "l03",
+          "title": "一块奶酪"
+        }
+      ]
+    },
+    {
+      "code": "u05",
+      "title": "第五单元",
+      "lessons": [
+        {
+          "code": "l01",
+          "title": "搭船的鸟"
+        },
+        {
+          "code": "l02",
+          "title": "金色的草地"
+        }
+      ]
+    },
+    {
+      "code": "u06",
+      "title": "第六单元",
+      "lessons": [
+        {
+          "code": "l01",
+          "title": "富饶的西沙群岛"
+        },
+        {
+          "code": "l02",
+          "title": "海滨小城"
+        },
+        {
+          "code": "l03",
+          "title": "美丽的小兴安岭"
+        },
+        {
+          "code": "l04",
+          "title": "香港，璀璨的明珠"
+        }
+      ]
+    },
+    {
+      "code": "u07",
+      "title": "第七单元",
+      "lessons": [
+        {
+          "code": "l01",
+          "title": "古诗三首"
+        },
+        {
+          "code": "l02",
+          "title": "大自然的声音"
+        },
+        {
+          "code": "l03",
+          "title": "读不完的大书"
+        }
+      ]
+    },
+    {
+      "code": "u08",
+      "title": "第八单元",
+      "lessons": [
+        {
+          "code": "l01",
+          "title": "司马光"
+        },
+        {
+          "code": "l02",
+          "title": "一定要争气"
+        },
+        {
+          "code": "l03",
+          "title": "手术台就是阵地"
+        },
+        {
+          "code": "l04",
+          "title": "一个粗瓷大碗"
+        }
+      ]
+    }
+  ],
+  "files": {
+    "knowledge": "chinese-knowledge-points.json"
+  }
+}
