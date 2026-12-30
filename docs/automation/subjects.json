@@ -8,7 +8,7 @@
       "branch_prefix": "feat/shared-",
       "enabled": true,
       "parallel": true,
-      "slots": 1,
+      "slots": 3,
       "review_slots": 1
     },
     {

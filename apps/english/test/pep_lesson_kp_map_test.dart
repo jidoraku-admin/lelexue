@@ -21,45 +21,24 @@ void main() {
   // 2026-12-30 教材复核后新增的点（字母音/拼读、开篇页与活动「了解点」、新补词句）产品暂无对应内容，
   // 如实登记为缺口；产品补齐后从这里删除（清单只减不增）。
   const knownGaps = <String>{
-    'en.g3a.u01.a.letters-read',
-    'en.g3a.u01.a.letters-sounds',
     'en.g3a.u01.a.open',
     'en.g3a.u01.a.role-play',
     'en.g3a.u01.b.activities',
-    'en.g3a.u02.a.letters-read',
-    'en.g3a.u02.a.letters-sounds',
     'en.g3a.u02.a.open',
     'en.g3a.u02.a.sing-play',
     'en.g3a.u02.b.activities',
-    'en.g3a.u03.a.letters-read',
-    'en.g3a.u03.a.letters-sounds',
-    'en.g3a.u03.a.listen-do',
     'en.g3a.u03.a.open',
     'en.g3a.u03.a.survey',
     'en.g3a.u03.b.activities',
-    'en.g3a.u03.b.word-go',
     'en.g3a.u04.a.activities',
-    'en.g3a.u04.a.letters-read',
-    'en.g3a.u04.a.letters-sounds',
     'en.g3a.u04.a.open',
     'en.g3a.u04.b.activities',
-    'en.g3a.u04.b.start-to-read',
-    'en.g3a.u04.b.word-them',
     'en.g3a.u05.a.activities',
-    'en.g3a.u05.a.letters-read',
-    'en.g3a.u05.a.letters-sounds',
     'en.g3a.u05.a.open',
     'en.g3a.u05.b.activities',
-    'en.g3a.u05.b.draw-some',
     'en.g3a.u06.a.activities',
-    'en.g3a.u06.a.letters-read',
-    'en.g3a.u06.a.letters-sounds',
     'en.g3a.u06.a.open',
     'en.g3a.u06.b.activities',
-    'en.g3a.u06.b.chant-body',
-    'en.g3a.u06.b.go-to-shop',
-    'en.g3a.u06.b.odd-even',
-    'en.g3a.u06.b.start-to-read',
   };
   // 已知超纲词（单元序号 -> 词）。EN-T-329/331 删除后从这里删除。
   const knownOutOfScope = <int, Set<String>>{};
@@ -122,7 +101,25 @@ void main() {
 
   // 字母页与 Reading time 专用数据：(词句全有学, 练习题数)。
   (bool, int) extras(int u, String kind, List<String> terms) {
-    if (kind == 'phonics') {
+    if (kind == 'phonics-sound' || kind == 'phonics-read') {
+      // 例词/小词在字母页上；练习在页内 practice（sounds 另加听首音题）。B 类 ≥2 次作答，A 类 ≥5（3 道+2 道备用）。
+      final d = readJson('assets/learn/pep/letters.json');
+      for (final pg in (d['pages'] as List).cast<Map<String, dynamic>>()) {
+        if (pg['unit'] != 'Unit $u') continue;
+        final on = <String>{
+          for (final l in (pg['letters'] as List).cast<Map>())
+            ...(l['words'] as List).cast<String>(),
+          ...(pg['readWords'] as List).cast<String>(),
+        };
+        final want = kind == 'phonics-sound' ? 'sounds' : 'read';
+        var n = (pg['practice'] as List? ?? const [])
+            .where((q) => (q as Map)['kind'] == want)
+            .length;
+        if (want == 'sounds') n += (pg['listenFirstSound'] as List).length;
+        final need = want == 'sounds' ? 2 : 5;
+        return (terms.every(on.contains), n >= need ? n : 0);
+      }
+    } else if (kind == 'phonics') {
       final d = readJson('assets/learn/pep/letters.json');
       for (final pg in (d['pages'] as List).cast<Map<String, dynamic>>()) {
         if (pg['unit'] != 'Unit $u') continue;
@@ -209,7 +206,10 @@ void main() {
           final kind = p['kind'] as String;
           final bool study;
           final bool prac;
-          if (kind == 'phonics' || kind == 'reading') {
+          if (kind == 'phonics' ||
+              kind == 'reading' ||
+              kind == 'phonics-sound' ||
+              kind == 'phonics-read') {
             final ex = extras(u, kind, terms);
             study = ex.$1;
             prac = ex.$2 >= 2;

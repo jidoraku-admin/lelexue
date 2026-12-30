@@ -1265,6 +1265,258 @@
    "knowledgePointsV1": [
     "english.g3.v1.u04.k003"
    ]
+  },
+  {
+   "id": "english.g3.pep.u04.ch037",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“give us” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "给我们"
+    },
+    {
+     "text": "帮助我们"
+    },
+    {
+     "text": "告诉我们"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "give us 是给我们。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u04.k008"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u04.ch038",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“Plants can give us many things.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "植物能给我们很多东西。"
+    },
+    {
+     "text": "植物需要水。"
+    },
+    {
+     "text": "植物喜欢太阳。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "give us many things：给我们很多东西。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u04.k008"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u04.ch039",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "填空：Apple trees give us ___."
+   },
+   "options": [
+    {
+     "text": "apples"
+    },
+    {
+     "text": "water"
+    },
+    {
+     "text": "air"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "苹果树给我们苹果。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u04.k008"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u04.ch040",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "读一读：Plants can ___ us many things."
+   },
+   "options": [
+    {
+     "text": "give"
+    },
+    {
+     "text": "run"
+    },
+    {
+     "text": "sing"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "can give：能给。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u04.k008"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u04.ch041",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "植物能给我们什么？"
+   },
+   "options": [
+    {
+     "text": "Plants can give us many things."
+    },
+    {
+     "text": "Plants can run fast."
+    },
+    {
+     "text": "Plants can swim."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Plants can give us many things."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u04.k008"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u04.ch100",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "We can help ___. （我们可以帮助它们。）空格里填："
+   },
+   "options": [
+    {
+     "text": "them"
+    },
+    {
+     "text": "us"
+    },
+    {
+     "text": "give"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "them 是“它们”，We can help them. 是“我们可以帮助它们。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u04.k015"
+   ]
   }
  ]
 }
