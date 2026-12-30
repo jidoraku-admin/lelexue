@@ -24,33 +24,36 @@ String findAngleFeedback(FindAngleItem item, Set<String> selected) {
   return '还有没找到的角，再找找看。';
 }
 
-/// 每个选项配一个生活物品小图（emoji）；没有登记的物品用 📐。
-const Map<String, String> findAngleIcons = {
-  '三角尺最大的一角': '📐',
-  '三角尺最尖的一角': '📐',
-  '三角尺的一角': '📐',
-  '三角尺上较小的一角': '📐',
-  '书本的一角': '📖',
-  '剪刀张开的口': '✂️',
-  '半开的门缝': '🚪',
-  '地砖的一角': '🟫',
-  '屋顶的尖角': '🏠',
-  '平放的折叠椅': '🪑',
-  '打开的书页': '📖',
-  '打开的折扇': '🪭',
-  '打开的笔记本电脑': '💻',
-  '梯子靠墙的角': '🪜',
-  '椅子靠背与坐垫': '🪑',
-  '窗户的一角': '🪟',
-  '红旗的尖角': '🚩',
-  '红领巾的尖角': '🧣',
-  '课桌的一角': '🏫',
-  '铅笔尖': '✏️',
-  '镜框的一角': '🖼️',
-  '黑板的一角': '🧑\u200d🏫',
+/// 每个选项配一个生活物品小图（Material 图标，随包带字体）；没有登记的物品用三角尺。
+/// 不用 emoji：emoji 不在打包字体里，浏览器会去 fonts.gstatic.com 现取彩色表情字体，
+/// 网络不通时显示成方框。
+const Map<String, IconData> findAngleIcons = {
+  '三角尺最大的一角': Icons.square_foot,
+  '三角尺最尖的一角': Icons.square_foot,
+  '三角尺的一角': Icons.square_foot,
+  '三角尺上较小的一角': Icons.square_foot,
+  '书本的一角': Icons.menu_book,
+  '剪刀张开的口': Icons.content_cut,
+  '半开的门缝': Icons.door_front_door,
+  '地砖的一角': Icons.grid_view,
+  '屋顶的尖角': Icons.home,
+  '平放的折叠椅': Icons.event_seat,
+  '打开的书页': Icons.auto_stories,
+  '打开的折扇': Icons.filter_vintage,
+  '打开的笔记本电脑': Icons.laptop_mac,
+  '梯子靠墙的角': Icons.stairs,
+  '椅子靠背与坐垫': Icons.chair,
+  '窗户的一角': Icons.window,
+  '红旗的尖角': Icons.flag,
+  '红领巾的尖角': Icons.checkroom,
+  '课桌的一角': Icons.table_restaurant,
+  '铅笔尖': Icons.edit,
+  '镜框的一角': Icons.image,
+  '黑板的一角': Icons.school,
 };
 
-String findAngleIcon(String label) => findAngleIcons[label] ?? '📐';
+IconData findAngleIcon(String label) =>
+    findAngleIcons[label] ?? Icons.square_foot;
 
 class FindAnglePracticeLoader extends StatelessWidget {
   const FindAnglePracticeLoader({
@@ -275,10 +278,11 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
             : null,
         child: Column(
           children: [
-            Text(
+            Icon(
               findAngleIcon(c.label),
               key: Key('find-angle-icon-${c.id}'),
-              style: const TextStyle(fontSize: 32),
+              size: 32,
+              color: LxColors.brandAccent,
             ),
             if (wrong)
               Text(

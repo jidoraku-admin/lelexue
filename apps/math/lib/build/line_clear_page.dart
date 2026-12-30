@@ -326,31 +326,43 @@ class _LineClearPageState extends State<LineClearPage> {
                       margin: const EdgeInsets.all(1),
                       color: const Color(0xFF81C784),
                     ),
-                  const Text('✦✧'),
+                  const Icon(
+                    Icons.auto_awesome,
+                    size: 20,
+                    color: Color(0xFF2E7D32),
+                  ),
                 ],
               ),
             ),
           ),
         for (var r = 0; r < _board.rows.length; r++)
-          GestureDetector(
-            key: Key('lc-row-$r'),
-            behavior: HitTestBehavior.opaque,
+          Semantics(
+            button: true,
+            container: true,
+            excludeSemantics: true,
+            label:
+                '第 ${r + 1} 行，已放 ${_board.rows[r].used} 格，一共 ${_board.rows[r].capacity} 格，点一下把选中的块放进这一行',
             onTap: () => _tapRow(r),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (var i = 0; i < _board.rows[r].capacity; i++)
-                    Container(
-                      width: 28,
-                      height: 28,
-                      margin: const EdgeInsets.all(1),
-                      color: i < _board.rows[r].used
-                          ? const Color(0xFF81C784)
-                          : const Color(0xFFE3F2FD),
-                    ),
-                ],
+            child: GestureDetector(
+              key: Key('lc-row-$r'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _tapRow(r),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < _board.rows[r].capacity; i++)
+                      Container(
+                        width: 28,
+                        height: 28,
+                        margin: const EdgeInsets.all(1),
+                        color: i < _board.rows[r].used
+                            ? const Color(0xFF81C784)
+                            : const Color(0xFFE3F2FD),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),

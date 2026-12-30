@@ -378,7 +378,7 @@ class _TilePracticePageState extends State<TilePracticePage> {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                TextButton(
+                OutlinedButton(
                   key: const Key('tile-reset'),
                   onPressed: () => setState(() {
                     _placed.clear();
@@ -389,7 +389,8 @@ class _TilePracticePageState extends State<TilePracticePage> {
                   }),
                   child: const Text('重新摆'),
                 ),
-                TextButton(
+                const SizedBox(width: 12),
+                FilledButton(
                   key: const Key('tile-check'),
                   onPressed: () {
                     if (_count != covered.length) {
