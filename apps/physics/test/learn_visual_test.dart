@@ -99,6 +99,7 @@ void main() {
         await t.pumpAndSettle();
       }
     }
-    expect(demos, 20); // PH-IN-195 新增 4 屏带演示；PH-IN-217 把 1.1 第 1 屏的抽象滑块换成代码画的尺（code 配图，不算 visual）
+    // 配图整改（PH-IN-218）会把部分抽象演示换成代码画的图，演示屏数只设下限，不再写死。
+    expect(demos, greaterThanOrEqualTo(10));
   });
 }
