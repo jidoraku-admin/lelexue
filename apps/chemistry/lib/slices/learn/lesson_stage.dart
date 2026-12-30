@@ -5,6 +5,9 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../content/atom_palette.dart';
+import 'micro_models.dart';
+
 /// 舞台设计宽高（像素），叠加物按它换算比例，与数学舞台同尺寸。
 const double kStageW = 960;
 const double kStageH = 400;
@@ -24,6 +27,8 @@ const Map<String, ApparatusKind> kStageApparatus = {
   'u06.a3': ApparatusKind.co2Prep,
   'u07.a4': ApparatusKind.burnBlocks,
   'u07.l1': ApparatusKind.burnCopper,
+  'u03.l1': ApparatusKind.microHcl,
+  'u03.l2': ApparatusKind.microCarbon,
 };
 
 enum ApparatusKind {
@@ -32,6 +37,8 @@ enum ApparatusKind {
   co2Prep,
   burnCopper,
   burnBlocks,
+  microHcl,
+  microCarbon,
 }
 
 /// 舞台：[background] 为情景图（可空），[lessonId] 如 u02.l3。
@@ -116,6 +123,10 @@ class _ApparatusPainter extends CustomPainter {
         _burnCopper(canvas, size);
       case ApparatusKind.burnBlocks:
         _burnBlocks(canvas, size);
+      case ApparatusKind.microHcl:
+        _microHcl(canvas, size);
+      case ApparatusKind.microCarbon:
+        _microCarbon(canvas, size);
     }
   }
 
@@ -726,6 +737,133 @@ class _ApparatusPainter extends CustomPainter {
       Offset(bk.left + 0.012 * w, bk.bottom - 0.1 * h),
       _ln(h, const Color(0xCCFFFFFF), 1.6),
     );
+  }
+
+  /// 画一个原子球：按元素取统一的颜色和半径比例，带细描边和高光。
+  void _atomBall(Canvas canvas, Offset c, String sym, double pmToPx) {
+    final r = atomRadiusOf(sym) * pmToPx;
+    canvas.drawCircle(c, r, _fl(atomColorOf(sym)));
+    canvas.drawCircle(
+      c,
+      r,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(1.2, r * .07)
+        ..color = const Color(0x66506080),
+    );
+    canvas.drawCircle(
+      c.translate(-r * .3, -r * .3),
+      r * .22,
+      _fl(const Color(0x88FFFFFF)),
+    );
+  }
+
+  /// 氢气在氯气中燃烧生成氯化氢（课本 P68）：三格从左到右——H₂ 和 Cl₂ 分子、分成原子、重新组合成两个 HCl 分子。
+  /// 原子大小按真实原子半径之比，同一元素同色；前后原子个数相等（见 micro_models.dart）。
+  void _microHcl(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final panelW = 0.28 * w;
+    final panelH = 0.80 * h;
+    final k = 0.22 * w / 320; // pm → px：Cl₂ 宽约 0.2 个舞台宽，落在一格里
+    final arrow = _ln(h, const Color(0xFF8E9BB0), 1.6);
+    for (var i = 0; i < hclReaction.length; i++) {
+      final cx = (0.16 + i * 0.34) * w;
+      final panel = Rect.fromCenter(
+        center: Offset(cx, 0.50 * h),
+        width: panelW,
+        height: panelH,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(panel, Radius.circular(h * .04)),
+        _fl(const Color(0x66FFFFFF)),
+      );
+      final mols = hclReaction[i].mols;
+      if (i == 1) {
+        // 单个原子排成 2×2：H 在上，Cl 在下
+        for (var j = 0; j < mols.length; j++) {
+          final col = j % 2;
+          final row = j ~/ 2;
+          _atomBall(
+            canvas,
+            Offset(
+              cx + (col == 0 ? -1 : 1) * 0.068 * w,
+              (0.34 + row * 0.32) * h,
+            ),
+            mols[j].atoms.first,
+            k,
+          );
+        }
+      } else {
+        for (var j = 0; j < mols.length; j++) {
+          final my = (0.34 + j * 0.32) * h;
+          final mol = mols[j];
+          for (var a = 0; a < mol.atoms.length; a++) {
+            _atomBall(
+              canvas,
+              Offset(cx + mol.centers[a].dx * k, my),
+              mol.atoms[a],
+              k,
+            );
+          }
+        }
+      }
+      if (i < hclReaction.length - 1) {
+        final ax = cx + panelW / 2 + 0.015 * w;
+        final bx = ax + 0.045 * w;
+        canvas.drawLine(Offset(ax, 0.5 * h), Offset(bx, 0.5 * h), arrow);
+        canvas.drawLine(
+          Offset(bx, 0.5 * h),
+          Offset(bx - 0.012 * w, 0.5 * h - 0.02 * h),
+          arrow,
+        );
+        canvas.drawLine(
+          Offset(bx, 0.5 * h),
+          Offset(bx - 0.012 * w, 0.5 * h + 0.02 * h),
+          arrow,
+        );
+      }
+    }
+  }
+
+  /// 碳原子的构成（课本 P72–P73）：中心是原子核（6 个质子红、6 个中子灰），
+  /// 核外 6 个电子（蓝）分两层，内层 2 个、外层 4 个。
+  void _microCarbon(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final c = Offset(0.5 * w, 0.5 * h);
+    final r1 = 0.26 * h;
+    final r2 = 0.46 * h;
+    final shell = _ln(h, const Color(0xFF9FB4D1), .8);
+    canvas.drawCircle(c, r1, shell);
+    canvas.drawCircle(c, r2, shell);
+    // 原子核：12 个核子用向日葵排布挤成一团，质子和中子交错
+    final n = kCarbonProtons + kCarbonNeutrons;
+    final rn = 0.040 * h;
+    for (var i = 0; i < n; i++) {
+      final rad = rn * 1.15 * math.sqrt(i + .5);
+      final ang = i * 2.399963;
+      final pos = c + Offset(math.cos(ang) * rad, math.sin(ang) * rad);
+      final proton = i.isEven;
+      canvas.drawCircle(
+        pos,
+        rn,
+        _fl(proton ? const Color(0xFFE5534B) : const Color(0xFFA9B2BD)),
+      );
+      canvas.drawCircle(pos, rn, _ln(h, const Color(0x66506080), .5));
+    }
+    // 电子：内层 2 个、外层 4 个，各自均匀分布
+    void electrons(double rad, int count, double phase) {
+      for (var i = 0; i < count; i++) {
+        final a = phase + i * 2 * math.pi / count;
+        final pos = c + Offset(math.cos(a) * rad, math.sin(a) * rad);
+        canvas.drawCircle(pos, 0.03 * h, _fl(const Color(0xFF2F7DD1)));
+        canvas.drawCircle(pos, 0.03 * h, _ln(h, const Color(0x66FFFFFF), .5));
+      }
+    }
+
+    electrons(r1, kCarbonShells[0], -math.pi / 4);
+    electrons(r2, kCarbonShells[1], math.pi / 6);
   }
 
   /// 电解水（课本 P78 装置）：水槽里两支倒立的玻璃管（各套一根电极），通直流电；
