@@ -54,6 +54,7 @@ s(26,1,'T','概括');s(26,2,'AN',why='查资料介绍')
 for g in (3,4,7,8): s('g%d'%g,1,'T','识字') if False else None
 
 idm={e['mapId']:e['serviceId'] for e in json.load(open('docs/data/chinese-g3a-kp-idmap.json',encoding='utf-8'))['map']}
+MERGE={'词句':'读懂课文','概括':'读懂课文','预测':'读懂课文','诗意':'读懂课文'}
 aware=set();untested={};groups={};rows=[]
 bylesson={}
 for k in sorted(L,key=lkey):
@@ -63,7 +64,7 @@ for k in sorted(L,key=lkey):
         mid='zh.g3a.u%02d.%s.ac%d'%(L[k]['unit'],tag,i); sid=idm[mid]
         if 'A' in t: aware.add(sid)
         if 'N' in t: untested[sid]=why
-        if t=='T': bylesson.setdefault((tag,sk),[]).append(sid)
+        if t=='T': bylesson.setdefault((tag,MERGE.get(sk,sk)),[]).append(sid)
         rows.append((k,i,a['textbook'],'考' if t=='T' else '不考'+('、了解' if 'A' in t else '') if 'N' in t else '考',sk,why,sid))
 for (tag,sk),mem in sorted(bylesson.items()):
     if len(mem)>=2:
@@ -78,6 +79,7 @@ for mid,sid in idm.items():
         if t=='A': aware.add(sid)
         urows.append((mid,kind,t,why,sid))
 note='语文三上分层与掌握分组（协调者 12-30 决定）：aware＝了解类；untested＝不考（朗读、背诵、开放表达、习作、口语交际，只在学/练里出现，原因见 untestedReason）；groups＝课后点按同课同技能并组，每组 ≤3 点，按组考。编码不动。由 apps/chinese/tool/gen_kp_tiers.py 生成。'
+aware|=set(untested)
 out={'idSpace':'service','note':note,'subject':'chinese','edition':'g3a','aware':sorted(aware),'untested':sorted(untested),'untestedReason':dict(sorted(untested.items())),'groups':groups}
 text=json.dumps(out,ensure_ascii=False,indent=1)+'\n'
 pathlib.Path('docs/data/chinese-g3a-kp-tiers.json').write_text(text,encoding='utf-8')

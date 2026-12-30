@@ -4,17 +4,60 @@
  "subject": "chinese",
  "edition": "g3a",
  "aware": [
+  "chinese.g3.v1.u01.k335",
+  "chinese.g3.v1.u01.k337",
+  "chinese.g3.v1.u01.k338",
+  "chinese.g3.v1.u01.k340",
+  "chinese.g3.v1.u01.k342",
   "chinese.g3.v1.u01.k343",
+  "chinese.g3.v1.u01.k346",
+  "chinese.g3.v1.u01.k347",
+  "chinese.g3.v1.u02.k217",
   "chinese.g3.v1.u02.k220",
   "chinese.g3.v1.u02.k221",
+  "chinese.g3.v1.u02.k222",
+  "chinese.g3.v1.u02.k224",
   "chinese.g3.v1.u02.k226",
+  "chinese.g3.v1.u02.k227",
+  "chinese.g3.v1.u02.k228",
+  "chinese.g3.v1.u03.k214",
+  "chinese.g3.v1.u03.k219",
+  "chinese.g3.v1.u03.k220",
+  "chinese.g3.v1.u03.k221",
+  "chinese.g3.v1.u03.k222",
+  "chinese.g3.v1.u04.k212",
+  "chinese.g3.v1.u04.k214",
   "chinese.g3.v1.u04.k215",
+  "chinese.g3.v1.u04.k216",
+  "chinese.g3.v1.u04.k218",
+  "chinese.g3.v1.u04.k220",
+  "chinese.g3.v1.u04.k221",
   "chinese.g3.v1.u04.k222",
   "chinese.g3.v1.u04.k223",
+  "chinese.g3.v1.u05.k211",
+  "chinese.g3.v1.u05.k213",
+  "chinese.g3.v1.u05.k214",
+  "chinese.g3.v1.u05.k215",
+  "chinese.g3.v1.u06.k216",
+  "chinese.g3.v1.u06.k217",
+  "chinese.g3.v1.u06.k220",
+  "chinese.g3.v1.u06.k223",
   "chinese.g3.v1.u06.k224",
+  "chinese.g3.v1.u06.k226",
+  "chinese.g3.v1.u07.k214",
   "chinese.g3.v1.u07.k217",
   "chinese.g3.v1.u07.k218",
-  "chinese.g3.v1.u08.k226"
+  "chinese.g3.v1.u07.k219",
+  "chinese.g3.v1.u07.k222",
+  "chinese.g3.v1.u07.k223",
+  "chinese.g3.v1.u07.k224",
+  "chinese.g3.v1.u08.k215",
+  "chinese.g3.v1.u08.k216",
+  "chinese.g3.v1.u08.k217",
+  "chinese.g3.v1.u08.k221",
+  "chinese.g3.v1.u08.k226",
+  "chinese.g3.v1.u08.k227",
+  "chinese.g3.v1.u08.k228"
  ],
  "untested": [
   "chinese.g3.v1.u01.k335",
@@ -125,33 +168,70 @@
   "chinese.g3.v1.u08.k228": "习作"
  },
  "groups": {
-  "zh.g3a.l04.诗意": {
+  "zh.g3a.l03.读懂课文": {
+   "members": [
+    "chinese.g3.v1.u01.k344",
+    "chinese.g3.v1.u01.k345"
+   ]
+  },
+  "zh.g3a.l04.读懂课文": {
    "members": [
     "chinese.g3.v1.u02.k215",
     "chinese.g3.v1.u02.k216"
    ]
   },
-  "zh.g3a.l08.预测": {
+  "zh.g3a.l06.读懂课文": {
+   "members": [
+    "chinese.g3.v1.u02.k223",
+    "chinese.g3.v1.u02.k225"
+   ]
+  },
+  "zh.g3a.l08.读懂课文": {
    "members": [
     "chinese.g3.v1.u03.k212",
     "chinese.g3.v1.u03.k213"
    ]
   },
-  "zh.g3a.l09.预测": {
+  "zh.g3a.l09.读懂课文": {
    "members": [
     "chinese.g3.v1.u03.k215",
     "chinese.g3.v1.u03.k216",
     "chinese.g3.v1.u03.k217"
    ]
   },
-  "zh.g3a.l17.概括": {
+  "zh.g3a.l14.读懂课文": {
+   "members": [
+    "chinese.g3.v1.u05.k209",
+    "chinese.g3.v1.u05.k210"
+   ]
+  },
+  "zh.g3a.l17.读懂课文": {
    "members": [
     "chinese.g3.v1.u06.k218",
     "chinese.g3.v1.u06.k219"
    ]
   },
-  "zh.g3a.l25.词句": {
+  "zh.g3a.l18.读懂课文": {
    "members": [
+    "chinese.g3.v1.u06.k221",
+    "chinese.g3.v1.u06.k222"
+   ]
+  },
+  "zh.g3a.l22.读懂课文": {
+   "members": [
+    "chinese.g3.v1.u07.k220",
+    "chinese.g3.v1.u07.k221"
+   ]
+  },
+  "zh.g3a.l24.读懂课文": {
+   "members": [
+    "chinese.g3.v1.u08.k219",
+    "chinese.g3.v1.u08.k220"
+   ]
+  },
+  "zh.g3a.l25.读懂课文": {
+   "members": [
+    "chinese.g3.v1.u08.k222",
     "chinese.g3.v1.u08.k223",
     "chinese.g3.v1.u08.k224"
    ]

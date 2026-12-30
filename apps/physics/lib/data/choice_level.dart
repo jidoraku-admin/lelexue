@@ -25,12 +25,16 @@ class ChoiceQuestion {
     required this.correctIndex,
     this.lesson,
     this.explain,
+    this.group,
   });
 
   final String prompt;
 
   /// 答错时针对本题的讲解（可选）；没有就用关卡统一的答错提示。
   final String? explain;
+
+  /// 同一课分多组出题时的组名（如 a、b；PH-IN-195）；未标注按 a 组。
+  final String? group;
 
   /// 所属课键（形如 `chNN-lM`，PH-IN-10 按课筛选）；未标注为空。
   final String? lesson;
@@ -68,10 +72,12 @@ class ChoiceLevel {
 
   /// 只保留属于 [lessonKey] 的题目（合并题库按课展示）；
   /// 题库尚未按课标注（没有任何题带该课键）时返回原关卡，不让入口变空。
-  ChoiceLevel forLesson(String lessonKey) {
+  ChoiceLevel forLesson(String lessonKey, {String? group}) {
     final picked = [
       for (final q in questions)
-        if (q.lesson == lessonKey) q,
+        if (q.lesson == lessonKey &&
+            (group == null || (q.group ?? 'a') == group))
+          q,
     ];
     if (picked.isEmpty) return this;
     return ChoiceLevel(
@@ -126,11 +132,13 @@ class ChoiceLevelLoader {
       if (!ids.add(id)) {
         throw LevelFormatException('levels[$i].id 重复：$id');
       }
-      entries.add(LevelIndexEntry(
-        id: id,
-        entryLabel: _string(m['entryLabel'], 'levels[$i].entryLabel'),
-        asset: _string(m['asset'], 'levels[$i].asset'),
-      ));
+      entries.add(
+        LevelIndexEntry(
+          id: id,
+          entryLabel: _string(m['entryLabel'], 'levels[$i].entryLabel'),
+          asset: _string(m['asset'], 'levels[$i].asset'),
+        ),
+      );
     }
     return entries;
   }
@@ -166,25 +174,33 @@ class ChoiceLevelLoader {
       }
       final answer = q['answer'];
       if (answer is! int || answer < 0 || answer >= options.length) {
-        throw LevelFormatException('$where.answer 须为 0 到 ${options.length - 1} 的整数');
+        throw LevelFormatException(
+          '$where.answer 须为 0 到 ${options.length - 1} 的整数',
+        );
       }
       final prompt = _string(q['prompt'], '$where.prompt');
       // PH-IN-69：按题序号轮换答案位置，使每个关卡文件占比 ≤50%。
       final sh = shuffleOptions('$id|$prompt', options, answer, slot: i);
-      questions.add(ChoiceQuestion(
-        prompt,
-        options: sh.options,
-        correctIndex: sh.answer,
-        lesson: switch (q['lesson']) {
-          null => null,
-          final String l when l.trim().isNotEmpty => l,
-          _ => throw LevelFormatException('$where.lesson 须为非空字符串'),
-        },
-        explain: switch (q['explain']) {
-          final String e when e.trim().isNotEmpty => e,
-          _ => null,
-        },
-      ));
+      questions.add(
+        ChoiceQuestion(
+          prompt,
+          options: sh.options,
+          correctIndex: sh.answer,
+          lesson: switch (q['lesson']) {
+            null => null,
+            final String l when l.trim().isNotEmpty => l,
+            _ => throw LevelFormatException('$where.lesson 须为非空字符串'),
+          },
+          explain: switch (q['explain']) {
+            final String e when e.trim().isNotEmpty => e,
+            _ => null,
+          },
+          group: switch (q['group']) {
+            final String g when g.trim().isNotEmpty => g,
+            _ => null,
+          },
+        ),
+      );
     }
     return ChoiceLevel(
       id: id,
@@ -194,10 +210,7 @@ class ChoiceLevelLoader {
       questions: questions,
       texts: {
         for (final k in choiceTextKeys)
-          k: _string(
-            _object(root['texts'], '$id.texts')[k],
-            '$id.texts.$k',
-          ),
+          k: _string(_object(root['texts'], '$id.texts')[k], '$id.texts.$k'),
         // 可选：本关灯灯答错时的追问（没有就用全局的）。
         if (_object(root['texts'], '$id.texts')['lampAsk'] case final String a
             when a.trim().isNotEmpty)
