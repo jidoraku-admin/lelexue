@@ -32,7 +32,7 @@ jobs:
         run: |
           sudo apt-get update -y
           sudo apt-get install -y ffmpeg
-          pip install piper-tts
+          pip install "piper-tts[zh]"
 
       - name: 下载声线模型（Piper 公开仓库）
         run: |
