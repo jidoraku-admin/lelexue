@@ -13,7 +13,11 @@ import 'package:shared/core/core.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_pull.dart' show ProgressPullClient;
 
+import 'package:shared/mastery_loop.dart' show LessonSummary;
+import 'package:shared/spaced_review/spaced_review.dart';
 import 'learn/practice_position.dart';
+import 'learn/review_schedule_store.dart';
+import 'growth_export.dart' show installMathReviewDueReader;
 import 'learn/wrong_book.dart';
 import 'unit01/items_loader.dart';
 import 'unit01/unit01_page.dart';
@@ -195,6 +199,8 @@ class _MathEntryState extends State<MathEntry> {
   Map<String, int> _positions = {};
   WrongBookRepository? _wrongRepo;
   Map<String, Set<String>> _wrongBook = {};
+  ReviewScheduleRepository? _reviewRepo;
+  Map<String, ReviewSchedule> _reviews = {};
   MasteryPublisher? _publisher;
   ProgressUploader? _uploader;
   ProgressPullClient? _puller;
@@ -256,6 +262,19 @@ class _MathEntryState extends State<MathEntry> {
       scope: scope,
     );
     _wrongRepo = wrongRepo;
+    final reviewRepo = ReviewScheduleRepository(
+      storage,
+      userId: widget.userId,
+      scope: scope,
+    );
+    _reviewRepo = reviewRepo;
+    reviewRepo.load().then((m) {
+      if (mounted) _reviews = {...m, ..._reviews};
+    });
+    // 今日待复习数＝已登记且到期的知识点数（成长页读取）。
+    installMathReviewDueReader(
+      (_) async => dueReviewCount(_reviews, DateTime.now()),
+    );
     wrongRepo.load().then((m) {
       if (mounted) setState(() => _wrongBook = {...m, ..._wrongBook});
     });
@@ -503,11 +522,18 @@ class _MathEntryState extends State<MathEntry> {
     bool dare = false,
   }) async {
     LearnLesson? learn;
-    if (kind == LessonStepKind.observe || kind == LessonStepKind.apply) {
-      final raw = await _readLearnSource(lesson.unitNo);
-      if (raw != null) learn = parseLearnUnit(raw)[learnLessonId(lesson)];
-    }
+    final rawLearn = await _readLearnSource(lesson.unitNo);
+    if (rawLearn != null) learn = parseLearnUnit(rawLearn)[learnLessonId(lesson)];
     if (!mounted) return;
+    // 答错回到学习（MA-204）：玩法步骤没有逐题知识点，回到本课第一个知识点讲的那一屏。
+    final LearnLesson? lessonLearn = learn;
+    final VoidCallback? backToLearn = lessonLearn == null
+        ? null
+        : () => _openLearnAt(
+            lesson,
+            lessonLearn,
+            lesson.kpIds.isEmpty ? 0 : lessonLearn.screenFor(lesson.kpIds.first),
+          );
     Future<String> src() => Future.value(source);
     final Widget body;
     switch (kind) {
@@ -531,21 +557,13 @@ class _MathEntryState extends State<MathEntry> {
           learnLesson: learn,
           onBackToLearn: learn == null
               ? null
-              : (screen) => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => LearnPage(
-                      title: '学：${lesson.name}',
-                      lesson: learn!,
-                      jumpTo: screen,
-                      goal: lessonGoal(lesson.unitNo, lesson.lessonNo),
-                      onLearned: () => _markLearned(learnLessonId(lesson)),
-                    ),
-                  ),
-                ),
+              : (screen) => _openLearnAt(lesson, learn!, screen),
+          onLessonSummary: _registerReviews,
         );
       case LessonStepKind.net:
         body = NetPracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.length:
@@ -556,16 +574,19 @@ class _MathEntryState extends State<MathEntry> {
       case LessonStepKind.ruler:
         body = RulerPracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.measure:
         body = MassPracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.expr:
         body = ExprPracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.fraction:
@@ -576,21 +597,25 @@ class _MathEntryState extends State<MathEntry> {
       case LessonStepKind.fractionOps:
         body = FractionOpsPracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.pairing:
         body = PairingPracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.findAngle:
         body = FindAnglePracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.geometry:
         body = GeometryPracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.angle:
@@ -601,6 +626,7 @@ class _MathEntryState extends State<MathEntry> {
       case LessonStepKind.placeValue:
         body = PlaceValuePracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.sumPick:
@@ -646,6 +672,30 @@ class _MathEntryState extends State<MathEntry> {
       ),
     );
   }
+
+  // 课末小结：已掌握的点登记 1/3/7/15 天后复习（MA-208）；同一点重复登记不重置进度。
+  void _registerReviews(LessonSummary summary) {
+    _reviews = summary.reviewsToRegister(
+      scheduler: DefaultSpacedReviewScheduler(),
+      existing: _reviews,
+      today: DateTime.now(),
+    );
+    _reviewRepo?.save(_reviews);
+  }
+
+  // 打开学习页并跳到指定屏（答错回讲解）。
+  void _openLearnAt(LessonSpec lesson, LearnLesson learn, int screen) =>
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => LearnPage(
+            title: '学：${lesson.name}',
+            lesson: learn,
+            jumpTo: screen,
+            goal: lessonGoal(lesson.unitNo, lesson.lessonNo),
+            onLearned: () => _markLearned(learnLessonId(lesson)),
+          ),
+        ),
+      );
 
   // 本课学习数据；没有或损坏时返回 null（练习页不显示「回到学习」）。
   Future<LearnLesson?> _readLearnLesson(LessonSpec lesson) async {

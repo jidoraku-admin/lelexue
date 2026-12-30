@@ -1,0 +1,638 @@
+{
+  "_meta": {
+    "format": "question-model v1（同 math-g3-unit04-items.json；备用题池，MA-205）",
+    "note": "备用题（variant:true）：不进首轮主序列、不占首轮题量；只在答错后补做同一知识点的另一道题时使用。原创题目，不复制教材原文（0003）；status=draft。"
+  },
+  "items": [
+    {
+      "id": "math.g3.v1.u04.v001",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "32 × 3 = ？"
+      },
+      "options": [
+        {
+          "text": "66"
+        },
+        {
+          "text": "906"
+        },
+        {
+          "text": "96"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：从个位乘起。"
+      },
+      "explanation": {
+        "text": "2 × 3 = 6，30 × 3 = 90，6 + 90 = 96，各位相乘都不满十，不用进位。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.v002",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "403 × 2 = ？"
+      },
+      "options": [
+        {
+          "text": "806"
+        },
+        {
+          "text": "86"
+        },
+        {
+          "text": "826"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：十位上是 0，积里这一位也是 0。"
+      },
+      "explanation": {
+        "text": "3 × 2 = 6，0 × 2 = 0，4 × 2 = 8，所以是 806，中间的 0 别丢。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.v003",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "18 × 4 = ？"
+      },
+      "options": [
+        {
+          "text": "62"
+        },
+        {
+          "text": "72"
+        },
+        {
+          "text": "322"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：个位满十，向十位进一。"
+      },
+      "explanation": {
+        "text": "8 × 4 = 32，写 2 进 3；1 × 4 = 4，加上进的 3 是 7，所以是 72。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.v004",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "35 × 3 = ？"
+      },
+      "options": [
+        {
+          "text": "95"
+        },
+        {
+          "text": "155"
+        },
+        {
+          "text": "105"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：别忘了加上进位的数。"
+      },
+      "explanation": {
+        "text": "5 × 3 = 15，写 5 进 1；3 × 3 = 9，加上进的 1 是 10，所以是 105。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.v005",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "256 × 3 = ？"
+      },
+      "options": [
+        {
+          "text": "768"
+        },
+        {
+          "text": "758"
+        },
+        {
+          "text": "668"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：每一位都要加上前一位进来的数。"
+      },
+      "explanation": {
+        "text": "6 × 3 = 18，写 8 进 1；5 × 3 = 15，加 1 得 16，写 6 进 1；2 × 3 = 6，加 1 得 7，所以是 768。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.v006",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "89 × 6 = ？"
+      },
+      "options": [
+        {
+          "text": "524"
+        },
+        {
+          "text": "534"
+        },
+        {
+          "text": "484"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先算个位，进位别忘加。"
+      },
+      "explanation": {
+        "text": "9 × 6 = 54，写 4 进 5；8 × 6 = 48，加 5 得 53，所以是 534。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.v007",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "12 × 0 = ？"
+      },
+      "options": [
+        {
+          "text": "12"
+        },
+        {
+          "text": "120"
+        },
+        {
+          "text": "0"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：0 乘任何数都得 0。"
+      },
+      "explanation": {
+        "text": "任何数和 0 相乘，都得 0。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.v008",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "0 × 0 = ？"
+      },
+      "options": [
+        {
+          "text": "0"
+        },
+        {
+          "text": "1"
+        },
+        {
+          "text": "10"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：0 乘任何数都得 0。"
+      },
+      "explanation": {
+        "text": "0 乘 0 还是 0。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.v009",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "估一估：198 × 5 大约是多少？"
+      },
+      "options": [
+        {
+          "text": "100"
+        },
+        {
+          "text": "1000"
+        },
+        {
+          "text": "10000"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：把 198 看成整百数。"
+      },
+      "explanation": {
+        "text": "把 198 看成 200，200 × 5 = 1000，所以大约是 1000。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.v010",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小明带 100 元，买 3 本书，每本 28 元，够不够？"
+      },
+      "options": [
+        {
+          "text": "不够"
+        },
+        {
+          "text": "无法判断"
+        },
+        {
+          "text": "够"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：看成整十数，估一估。"
+      },
+      "explanation": {
+        "text": "把 28 看成 30，30 × 3 = 90，比 100 少，所以带 100 元够。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.v011",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "每包有 24 张卡片，买 4 包，一共有多少张？"
+      },
+      "options": [
+        {
+          "text": "96 张"
+        },
+        {
+          "text": "28 张"
+        },
+        {
+          "text": "86 张"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：几个 24 相加，用乘法。"
+      },
+      "explanation": {
+        "text": "每包张数 × 包数：24 × 4 = 96（张）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.v012",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小红有 12 本书，小明的书是小红的 5 倍。小明有多少本？"
+      },
+      "options": [
+        {
+          "text": "17 本"
+        },
+        {
+          "text": "60 本"
+        },
+        {
+          "text": "7 本"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：5 倍，就是 5 个 12。"
+      },
+      "explanation": {
+        "text": "几倍就是几个：12 × 5 = 60（本）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.v013",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "公民身份号码里，哪一部分表示出生的年月日？"
+      },
+      "options": [
+        {
+          "text": "第 1 到 6 位"
+        },
+        {
+          "text": "最后一位"
+        },
+        {
+          "text": "第 7 到 14 位"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：身份号码每一段都有自己的意思。"
+      },
+      "explanation": {
+        "text": "公民身份号码中第 7 到 14 位表示出生的年月日。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.v014",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "邮政编码是用来做什么的？"
+      },
+      "options": [
+        {
+          "text": "帮助分拣、投递信件"
+        },
+        {
+          "text": "记录一个人的年龄"
+        },
+        {
+          "text": "比较两个人的高矮"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想一想信是怎么送到你家的。"
+      },
+      "explanation": {
+        "text": "邮政编码是给地区编的号码，邮局用它分拣、投递信件。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
