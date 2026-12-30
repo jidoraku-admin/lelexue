@@ -182,7 +182,7 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
       return LessonScaffold(
         subject: 'physics',
         title: '',
-        phase: 1,
+        phase: 2, // 闯关是「闯」
         onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: _error != null
@@ -196,7 +196,7 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
       title: d.text('pageTitle', {
         'unit': PhysicsCatalog.current.unit(1).title,
       }),
-      phase: 1,
+      phase: 2,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: 'p4_frame_drag',

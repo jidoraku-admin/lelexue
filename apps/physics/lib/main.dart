@@ -145,7 +145,7 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
     return LessonScaffold(
       subject: 'physics',
       title: _pageTitle(),
-      phase: 1,
+      phase: 2, // 本课闯关（slice）是「闯」
       onClose: () => Navigator.of(context).maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),

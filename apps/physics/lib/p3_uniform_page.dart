@@ -155,7 +155,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
       return LessonScaffold(
         subject: 'physics',
         title: '',
-        phase: 1,
+        phase: 2, // 闯关是「闯」
         onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: _error != null
@@ -169,7 +169,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
       title: d.text('pageTitle', {
         'unit': PhysicsCatalog.current.unit(1).title,
       }),
-      phase: 1,
+      phase: 2,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: 'p3_uniform',
