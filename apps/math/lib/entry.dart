@@ -3,6 +3,7 @@
 // 独立运行的 main.dart 保留，不受影响；hub 注册表由共通负责登记。
 import 'exam/math_exam_data.dart';
 import 'exam/math_exam_flow.dart';
+import 'exam/math_exam_gate.dart';
 import 'exam/math_exam_launch.dart';
 import 'feedback/math_feedback.dart';
 
@@ -12,7 +13,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' hide XpBar;
 import 'package:shared/core/core.dart';
-import 'package:shared/exam.dart' show ExamQuestion, ExamSpec;
+import 'package:shared/exam.dart' show ExamKind, ExamQuestion, ExamScope, ExamSpec;
 import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_pull.dart' show ProgressPullClient;
@@ -436,7 +437,7 @@ class _MathEntryState extends State<MathEntry> {
             openChallengeStep: (l, k, s, n) =>
                 _openLessonStep(l, k, s, n, dare: true),
             openChallenge: (l, k, s, finish) {
-              // 闯关里「过没过」看这一关的结算成绩：首次答对至少拿 1 星才算过。
+              // 闯关里「过没过」看这一关的结算成绩：首次答对至少拿 1 星才算过；1～2 题的小关不按比例（见 mathDarePassed）。
               var passed = false;
               _openLessonStep(
                 l,
@@ -444,7 +445,7 @@ class _MathEntryState extends State<MathEntry> {
                 s,
                 () => finish(passed),
                 dare: true,
-                onResult: (c, t) => passed = t > 0 && settlementStars(c, t) > 0,
+                onResult: (c, t) => passed = mathDarePassed(c, t),
               );
             },
             onSettled: _markSettled,
@@ -502,6 +503,56 @@ class _MathEntryState extends State<MathEntry> {
           onStudyLesson: (lessonId) {
             Navigator.of(ctx).pop();
             launch.openLesson(lessonId);
+          },
+          onExit: () => Navigator.of(ctx).pop(),
+        ),
+      ),
+    );
+  }
+
+  // 期中、期末：范围按 spec（期中 midtermUnitIds，期末全册）；就绪＝范围内各课 2★。
+  Future<void> _openMidFinal(ExamKind kind) async {
+    final nav = Navigator.of(context);
+    final storage = widget.storage;
+    if (storage == null) return;
+    final read = widget.loadAsset ?? loadMathAsset;
+    final spec = await loadMathExamSpec(read);
+    final scope = kind == ExamKind.midterm ? const ExamScope.midterm() : const ExamScope.final_();
+    final unitNos = [
+      for (final u in spec.unitsIn(scope)) int.parse(u.unitId.substring(1)),
+    ];
+    final bank = await loadMathExamBank(unitNos, read, (n) => unitSpecFor(n)?.dataFile);
+    final awarded = _ledger.awardedKeys;
+    final catalogs = {
+      for (final n in unitNos) n: await LessonCatalog.load(n, _readLessonSource),
+    };
+    final readiness = mathScopeExamReadiness(
+      unitNos,
+      (n) => (l) => lessonStars(l, awarded, kpsWithItems: catalogs[n]!.kpsWithItems),
+      unlockAll: widget.unlockAllLessons,
+      hasItemsOfUnit: (n) => (l) => catalogs[n]!.stepsOf(l).isNotEmpty,
+    );
+    if (!mounted) return;
+    nav.push(
+      MaterialPageRoute(
+        builder: (ctx) => MathExamFlow(
+          scope: scope,
+          title: kind == ExamKind.midterm ? '期中考试' : '期末考试',
+          spec: spec,
+          bank: bank,
+          userId: widget.userId,
+          storage: storage,
+          readiness: readiness,
+          onStudyLesson: (lessonId) {
+            Navigator.of(ctx).pop();
+            for (final n in unitNos) {
+              for (final l in lessonsOfUnit(n)) {
+                if (learnLessonId(l) == lessonId) {
+                  _openUnit(unitSpecFor(n)!);
+                  return;
+                }
+              }
+            }
           },
           onExit: () => Navigator.of(ctx).pop(),
         ),
@@ -693,14 +744,15 @@ class _MathEntryState extends State<MathEntry> {
     final rawLearn = await _readLearnSource(lesson.unitNo);
     if (rawLearn != null) learn = parseLearnUnit(rawLearn)[learnLessonId(lesson)];
     if (!mounted) return;
-    // 答错回到学习（MA-204）：玩法步骤没有逐题知识点，回到本课第一个知识点讲的那一屏。
+    // 答错回到学习（MA-204 / MA-303）：回到讲这种玩法的「动一动」屏；没有就回本课知识点的方法屏。
     final LearnLesson? lessonLearn = learn;
     final VoidCallback? backToLearn = lessonLearn == null
         ? null
         : () => _openLearnAt(
             lesson,
             lessonLearn,
-            lesson.kpIds.isEmpty ? 0 : lessonLearn.screenFor(lesson.kpIds.first),
+            lessonLearn.screenForGame(kind.name, lesson.kpIds),
+            phase: dare ? 2 : 1,
           );
     Future<String> src() => Future.value(source);
     final Widget body;
@@ -730,7 +782,8 @@ class _MathEntryState extends State<MathEntry> {
           learnLesson: learn,
           onBackToLearn: learn == null
               ? null
-              : (screen) => _openLearnAt(lesson, learn!, screen),
+              : (screen) =>
+                    _openLearnAt(lesson, learn!, screen, phase: dare ? 2 : 1),
           onLessonSummary: _registerReviews,
         );
       case LessonStepKind.net:
@@ -742,6 +795,7 @@ class _MathEntryState extends State<MathEntry> {
       case LessonStepKind.length:
         body = LengthPracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.ruler:
@@ -765,6 +819,7 @@ class _MathEntryState extends State<MathEntry> {
       case LessonStepKind.fraction:
         body = FractionPracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.fractionOps:
@@ -794,6 +849,7 @@ class _MathEntryState extends State<MathEntry> {
       case LessonStepKind.angle:
         body = AnglePracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.placeValue:
@@ -805,16 +861,19 @@ class _MathEntryState extends State<MathEntry> {
       case LessonStepKind.sumPick:
         body = SumPickPracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.tilePlace:
         body = TilePracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.lineClear:
         body = LineClearPracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
     }
@@ -859,18 +918,27 @@ class _MathEntryState extends State<MathEntry> {
   }
 
   // 打开学习页并跳到指定屏（答错回讲解）。
-  void _openLearnAt(LessonSpec lesson, LearnLesson learn, int screen) =>
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => LearnPage(
-            title: '学：${lesson.name}',
-            lesson: learn,
-            jumpTo: screen,
-            goal: lessonGoal(lesson.unitNo, lesson.lessonNo),
-            onLearned: () => _markLearned(learnLessonId(lesson)),
-          ),
-        ),
-      );
+  // [phase] 来自练习（1）或闯（2）时，学页多一个「回到刚才那题」，步骤条保持原状态。
+  void _openLearnAt(
+    LessonSpec lesson,
+    LearnLesson learn,
+    int screen, {
+    int? phase,
+  }) => Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (ctx) => LearnPage(
+        title: '学：${lesson.name}',
+        lesson: learn,
+        jumpTo: screen,
+        phase: phase ?? 0,
+        onBackToQuestion: phase == null
+            ? null
+            : () => Navigator.of(ctx).maybePop(),
+        goal: lessonGoal(lesson.unitNo, lesson.lessonNo),
+        onLearned: () => _markLearned(learnLessonId(lesson)),
+      ),
+    ),
+  );
 
   // 本课学习数据；没有或损坏时返回 null（练习页不显示「回到学习」）。
   Future<LearnLesson?> _readLearnLesson(LessonSpec lesson) async {
@@ -1306,6 +1374,23 @@ class _MathEntryState extends State<MathEntry> {
                   main: _unitCatalog(),
                   side: _progressCard(),
                 ),
+                if (mathMidFinalEnabled && widget.storage != null) ...[
+                  const SizedBox(height: 12),
+                  MathEntryCard(
+                    key: const Key('math-midterm-exam'),
+                    leading: Icons.edit_note,
+                    title: '期中考试',
+                    subtitle: '前半册学完后来考一考',
+                    onTap: () => _openMidFinal(ExamKind.midterm),
+                  ),
+                  MathEntryCard(
+                    key: const Key('math-final-exam'),
+                    leading: Icons.emoji_events,
+                    title: '期末考试',
+                    subtitle: '整册学完后来考一考',
+                    onTap: () => _openMidFinal(ExamKind.final_),
+                  ),
+                ],
               ],
             ),
           ),

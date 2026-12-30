@@ -62,4 +62,58 @@ void main() {
       matchesGoldenFile('goldens/ma191_recycle_after_wrong.png'),
     );
   });
+  testWidgets('答错后「刷新」（重建入口、同一份存储）：错题回收入口仍在', (tester) async {
+    tester.view.physicalSize = const Size(420, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final storage = InMemoryProgressStorage();
+    Future<void> mount() async {
+      await tester.pumpWidget(
+        MaterialApp(
+          key: UniqueKey(),
+          home: mathEntryForTest(
+            userId: UserId('ma191'),
+            playIsland1Intro: false,
+            storage: storage,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('math-unit01')),
+        100,
+      );
+      await tester.tap(find.byKey(const Key('math-unit01')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('math-lesson-1-1')));
+      await tester.pumpAndSettle();
+    }
+
+    await mount();
+    await tester.tap(find.byKey(const Key('lesson-step-observe')));
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 5 && find.text('我知道了').evaluate().isEmpty; i++) {
+      await tester.tap(
+        find
+            .byWidgetPredicate(
+              (w) => w is ChoiceTile && w.key.toString().contains('option-'),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
+      if (find.text('我知道了').evaluate().isEmpty) {
+        await tapNext(tester);
+        await tester.pumpAndSettle();
+      }
+    }
+    expect(find.text('我知道了'), findsWidgets);
+    await goBack(tester);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('lesson-step-recycle')), findsOneWidget);
+
+    // 刷新：整棵树换掉重建，只留存储。
+    await tester.pumpWidget(const SizedBox());
+    await mount();
+    expect(find.byKey(const Key('lesson-step-recycle')), findsOneWidget);
+  });
 }
