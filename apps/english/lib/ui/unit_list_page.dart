@@ -3,6 +3,7 @@ import 'dart:async';
 import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/analytics_recorder.dart';
@@ -224,6 +225,7 @@ class _UnitListPageState extends State<UnitListPage> {
   }
 
   void _openUnit(UnitIndexEntry entry, bool locked) {
+    LearningLocation.enterUnit('english', entry.code);
     Navigator.of(context)
         .push(
           MaterialPageRoute<void>(
@@ -246,6 +248,8 @@ class _UnitListPageState extends State<UnitListPage> {
   @override
   void initState() {
     super.initState();
+    // 单元列表还没进具体单元：清掉上一次的单元和课。
+    LearningLocation.enterSubject('english');
     // 埋点：每次进入应用记录一次登录。
     unawaited(AnalyticsRecorder.instance.track(AnalyticsEventType.login));
     // 测试环境全部解锁时不强制新手流程，直接进单元目录；开场可从右上角「开场」按钮进入。

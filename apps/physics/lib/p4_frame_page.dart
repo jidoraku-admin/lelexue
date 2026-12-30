@@ -140,7 +140,7 @@ class _P4FramePageState extends State<P4FramePage> {
       return LessonScaffold(
         subject: 'physics',
         title: '',
-        phase: 1,
+        phase: 2,
         onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: _error != null
@@ -154,7 +154,7 @@ class _P4FramePageState extends State<P4FramePage> {
       title: d.text('pageTitle', {
         'unit': PhysicsCatalog.current.unit(1).title,
       }),
-      phase: 1,
+      phase: 2,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: 'p4_frame',

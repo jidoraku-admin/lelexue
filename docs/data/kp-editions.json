@@ -1,0 +1,10 @@
+{
+  "note": "知识点编码 <科>.g<年级>.v<册>.uNN.kNNN 的册号登记表（总监 2026-12-30）。一个「科目+年级+册号」只登记一次；已有编码不改。v 在共通 1.5 节里是册次（1 上册、2 下册），服务端 KnowledgePointId 只接受 v1/v2；出版社不在编码里，见 docs/architecture/shared/kp-editions.md。",
+  "editions": [
+    {"subject": "english", "grade": 3, "volume": 1, "publisher": "人教版 PEP", "book": "三年级上册", "status": "使用中"},
+    {"subject": "math", "grade": 3, "volume": 1, "publisher": "人教版", "book": "三年级上册", "status": "使用中"},
+    {"subject": "chinese", "grade": 3, "volume": 1, "publisher": "统编版", "book": "三年级上册", "status": "使用中"},
+    {"subject": "physics", "grade": 8, "volume": 1, "publisher": "人教版", "book": "八年级上册", "status": "使用中"},
+    {"subject": "chemistry", "grade": 9, "volume": 1, "publisher": "人教版", "book": "九年级上册", "status": "使用中"}
+  ]
+}
