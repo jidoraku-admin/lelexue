@@ -277,6 +277,7 @@ ChemistryCatalog parseChemistryCatalog(
 
 /// 从资源包加载目录与单元清单，并装入 [chemistryCatalog]。
 Future<ChemistryCatalog> loadChemistryCatalog(AssetBundle bundle) async {
+  await ensureChemistryEdition(bundle);
   final manifest = await loadUnitManifest(bundle);
   final raw = await bundle.loadString(chemistryCatalogAssetPath);
   final sources = <String, String>{};
