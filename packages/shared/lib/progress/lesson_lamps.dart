@@ -24,6 +24,9 @@ class LessonLampFacts {
   final bool hasDare;
 }
 
+/// 三盏灯的位置。
+enum LessonLampSlot { learn, practice, dare }
+
 /// 课状态：与 UnitTile 的 UnitStatus 一一对应，由调用方映射。
 enum LessonLampStatus { notStarted, inProgress, done }
 
@@ -45,6 +48,9 @@ class LessonLampState {
 
   /// 存在的灯是否全亮。没有任何灯的课不算完成。
   bool get allDone => applicableCount > 0 && _isLit(0) && _isLit(1) && _isLit(2);
+
+  /// 这一盏灯在本课是否存在。
+  bool applicableFor(LessonLampSlot slot) => _applicable[slot.index];
 
   bool _isLit(int i) => !_applicable[i] || lights[i];
 
@@ -77,3 +83,33 @@ final RegExp serverKnowledgePointIdPattern = RegExp(
 /// 上传前自检：不合格的 id 服务端必回 400，重试无意义，应丢弃并记本地日志而不是留在队列里重发。
 bool isServerAcceptableKnowledgePointId(String id) =>
     serverKnowledgePointIdPattern.hasMatch(id);
+
+/// 「练」是否解锁：学过即开（未学的课练习关着）。[unlockAll] 为家长/调试全开。
+bool practiceUnlocked(LessonLampState s, {bool unlockAll = false}) =>
+    unlockAll || s.learn || !s.applicableFor(LessonLampSlot.learn);
+
+/// 「闯」是否解锁：练已亮（或本课没有练）。[unlockAll] 同上。
+bool dareUnlocked(LessonLampState s, {bool unlockAll = false}) =>
+    unlockAll || s.practice || !s.applicableFor(LessonLampSlot.practice);
+
+/// 点了未解锁的「练/闯」时的提示，说明还差什么；已解锁返回 null。
+/// 例：「先学一学这一课，练习就开了」「再把练习拿到 1 星，闯关就开了」。
+String? lampLockHint(
+  LessonLampState s, {
+  required LessonLampSlot tapping,
+  bool unlockAll = false,
+}) {
+  switch (tapping) {
+    case LessonLampSlot.learn:
+      return null;
+    case LessonLampSlot.practice:
+      return practiceUnlocked(s, unlockAll: unlockAll)
+          ? null
+          : '先学一学这一课，练习就开了';
+    case LessonLampSlot.dare:
+      if (dareUnlocked(s, unlockAll: unlockAll)) return null;
+      return practiceUnlocked(s)
+          ? '再把练习拿到 1 星，闯关就开了'
+          : '先学一学，再练习，闯关就开了';
+  }
+}
