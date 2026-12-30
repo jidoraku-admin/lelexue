@@ -128,16 +128,25 @@ let rec;                    // 当前页面的采集容器
       if (!b) { if (!(await replay(trail))) { out.push({ label, result: 'unreachable' }); continue; } b = (await buttons()).find(x => x.label === label); if (!b) { out.push({ label, result: 'unreachable' }); continue; } }
       await page.evaluate(() => window.__audio.splice(0));
       const failedBefore = rec.failed.length;
+      // 按钮在屏外（长页面的朗读喇叭常在折叠线下）：滚进视口再点，否则点到的是别处
+      for (let i = 0; i < 10 && (b.y + b.h / 2 > VH - 60 || b.y + b.h / 2 < 60); i++) {
+        await page.mouse.move(VW / 2, VH / 2);
+        await page.mouse.wheel(0, b.y > VH / 2 ? 300 : -300);
+        await page.waitForTimeout(350);
+        b = (await buttons()).find(x => x.label === label) || b;
+      }
       await page.mouse.click(b.x + b.w / 2, b.y + b.h / 2);
       await page.waitForTimeout(2000);
       const audio = await page.evaluate(() => window.__audio.splice(0));
       const newFailed = rec.failed.slice(failedBefore).filter(f => /\.(mp3|wav|ogg|m4a|aac)|audio|voice/i.test(f));
       const now = (await texts()).join('|');
       let result;
-      if (now !== baseTexts) { result = 'navigated'; await replay(trail); }
-      else if (newFailed.length || audio.some(a => a.ok === false)) result = 'fail';
+      // 先看有没有声音：朗读时页面文字常会变（高亮、提示），但只要播放记录成功就算有声
+      if (newFailed.length || audio.some(a => a.ok === false)) result = 'fail';
       else if (audio.some(a => a.ok === true)) result = 'ok';
+      else if (now !== baseTexts) result = 'navigated';
       else result = 'silent';
+      if (now !== baseTexts) await replay(trail);
       out.push({ label, result, audio: audio.map(a => `${a.ok ? '✓' : '✗'} ${String(a.src).split('/').pop()}${a.err ? ' ' + a.err : ''}`), failedRequests: newFailed });
     }
     return out;
@@ -170,39 +179,44 @@ let rec;                    // 当前页面的采集容器
     }
   }
   await load();
-  await dfs([], 0);
-  await browser.close(); srv.close();
-  const allLabels = [...new Set(states.flatMap(s => s.buttons))].filter(Boolean);
-  const notClicked = allLabels.filter(l => !clicked.has(l));
-  // 无效判定：页面没打开 / 一个按钮都没点到，不能当「没问题」
-  const invalid = [];
-  if (!states.length || !states[0].buttons.length) invalid.push('首页没有任何可点按钮（页面没打开或没渲染）');
-  if (clicked.size === 0) invalid.push('一个按钮都没点到');
-  if (ONLY && ONLY !== 'home' && states.length < 3) invalid.push(`只扫到 ${states.length} 个页面，没进到「${ONLY}」里面`);
-  if (invalid.length) console.error('扫描无效：' + invalid.join('；'));
-  const bad = states.filter(s => s.failed.length || s.external.length || s.pageErrors.length || s.layout.length || s.audio.some(a => a.ok === false));
-  fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify({ viewport: `${VW}x${VH}`, pages: states.length, invalid, clicked: clicked.size, mockApiCalls: [...new Set(mockLog)], states }, null, 1));
-  let md = `# 全站扫描 ${VW}×${VH}\n\n页面（去重后）${states.length} 个，有问题 ${bad.length} 个。截图在同目录 sNNN.png。\n\n`;
-  if (invalid.length) md += `**⚠ 本块扫描无效（不能算通过）：${invalid.join('；')}**\n\n`;
-  md += `## 自动发现的问题\n\n`;
-  for (const s of bad) {
-    md += `### s${String(s.id).padStart(3, '0')} ${s.trail.join(' › ') || '首页'}\n`;
-    for (const f of s.failed) md += `- 资源非 200：${f}\n`;
-    for (const f of s.external) md += `- 外部请求：${f}\n`;
-    for (const f of s.pageErrors) md += `- 页面异常：${f}\n`;
-    for (const f of s.layout) md += `- 版面：${f}\n`;
-    for (const a of s.audio.filter(a => a.ok === false)) md += `- 声音播放失败：${a.src} ${a.err || ''}\n`;
-    md += '\n';
+  function writeReport(final) {
+    const allLabels = [...new Set(states.flatMap(s => s.buttons))].filter(Boolean);
+    const notClicked = allLabels.filter(l => !clicked.has(l));
+    // 无效判定：页面没打开 / 一个按钮都没点到，不能当「没问题」
+    const invalid = [];
+    if (!states.length || !states[0].buttons.length) invalid.push('首页没有任何可点按钮（页面没打开或没渲染）');
+    if (clicked.size === 0) invalid.push('一个按钮都没点到');
+    if (ONLY && ONLY !== 'home' && states.length < 3) invalid.push(`只扫到 ${states.length} 个页面，没进到「${ONLY}」里面`);
+    if (final && invalid.length) console.error('扫描无效：' + invalid.join('；'));
+    const bad = states.filter(s => s.failed.length || s.external.length || s.pageErrors.length || s.layout.length || s.audio.some(a => a.ok === false));
+    fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify({ viewport: `${VW}x${VH}`, pages: states.length, invalid, clicked: clicked.size, mockApiCalls: [...new Set(mockLog)], states }, null, 1));
+    let md = `# 全站扫描 ${VW}×${VH}\n\n页面（去重后）${states.length} 个，有问题 ${bad.length} 个。截图在同目录 sNNN.png。\n\n`;
+    if (invalid.length) md += `**⚠ 本块扫描无效（不能算通过）：${invalid.join('；')}**\n\n`;
+    md += `## 自动发现的问题\n\n`;
+    for (const s of bad) {
+      md += `### s${String(s.id).padStart(3, '0')} ${s.trail.join(' › ') || '首页'}\n`;
+      for (const f of s.failed) md += `- 资源非 200：${f}\n`;
+      for (const f of s.external) md += `- 外部请求：${f}\n`;
+      for (const f of s.pageErrors) md += `- 页面异常：${f}\n`;
+      for (const f of s.layout) md += `- 版面：${f}\n`;
+      for (const a of s.audio.filter(a => a.ok === false)) md += `- 声音播放失败：${a.src} ${a.err || ''}\n`;
+      md += '\n';
+    }
+    md += `## 声音（有播放记录的页面）\n\n`;
+    for (const s of states.filter(s => s.audio.length)) md += `- s${String(s.id).padStart(3, '0')} ${s.trail.join(' › ')}：${s.audio.map(a => `${a.ok ? '✓' : '✗'} ${String(a.src).split('/').pop()}`).join('，')}\n`;
+    md += `\n## 声音按钮点测（朗读/慢读/听一听/听单词等）\n\n`;
+    const snd = states.flatMap(s => (s.sound || []).map(x => ({ page: `s${String(s.id).padStart(3, '0')} ${s.trail.join(' › ') || '首页'}`, ...x })));
+    const cnt = r => snd.filter(x => x.result === r).length;
+    md += `共点 ${snd.length} 个：有声 ${cnt('ok')}，没响（silent）${cnt('silent')}，播放失败 ${cnt('fail')}，点了换页未判 ${cnt('navigated')}，没点到 ${cnt('unreachable')}。\n\n`;
+    for (const x of snd.filter(x => x.result === 'silent' || x.result === 'fail' || x.result === 'unreachable')) md += `- ✗ [${x.result}] ${x.page} › 「${x.label}」${(x.audio || []).join('，')}${(x.failedRequests || []).length ? ' 请求失败：' + x.failedRequests.join('，') : ''}\n`;
+    md += `\n## 需要人看的\n\n- 逐页看截图：版面是否整齐、提示是否自相矛盾、文字是否被裁切（脚本只能查横向溢出与点按目标大小）。\n- 游戏玩一整局、单元测试答完评分：见 docs/planning/final-recheck/checklist.md 中标「手动/通关脚本」的项。\n- 按钮标签出现 ${allLabels.length} 个，已点 ${clicked.size} 个；没点到的（深度/预算外或在跳过名单）：${notClicked.length} 个，需要补点或人工：\n${notClicked.map(l => '  - ' + l).join('\n')}\n`;
+    fs.writeFileSync(path.join(outDir, 'report.md'), md);
+    if (final && invalid.length) process.exitCode = 2;
+    console.log(`页面 ${states.length}，有问题 ${bad.length}，报告 ${path.join(outDir, 'report.md')}`);
   }
-  md += `## 声音（有播放记录的页面）\n\n`;
-  for (const s of states.filter(s => s.audio.length)) md += `- s${String(s.id).padStart(3, '0')} ${s.trail.join(' › ')}：${s.audio.map(a => `${a.ok ? '✓' : '✗'} ${String(a.src).split('/').pop()}`).join('，')}\n`;
-  md += `\n## 声音按钮点测（朗读/慢读/听一听/听单词等）\n\n`;
-  const snd = states.flatMap(s => (s.sound || []).map(x => ({ page: `s${String(s.id).padStart(3, '0')} ${s.trail.join(' › ') || '首页'}`, ...x })));
-  const cnt = r => snd.filter(x => x.result === r).length;
-  md += `共点 ${snd.length} 个：有声 ${cnt('ok')}，没响（silent）${cnt('silent')}，播放失败 ${cnt('fail')}，点了换页未判 ${cnt('navigated')}，没点到 ${cnt('unreachable')}。\n\n`;
-  for (const x of snd.filter(x => x.result === 'silent' || x.result === 'fail' || x.result === 'unreachable')) md += `- ✗ [${x.result}] ${x.page} › 「${x.label}」${(x.audio || []).join('，')}${(x.failedRequests || []).length ? ' 请求失败：' + x.failedRequests.join('，') : ''}\n`;
-  md += `\n## 需要人看的\n\n- 逐页看截图：版面是否整齐、提示是否自相矛盾、文字是否被裁切（脚本只能查横向溢出与点按目标大小）。\n- 游戏玩一整局、单元测试答完评分：见 docs/planning/final-recheck/checklist.md 中标「手动/通关脚本」的项。\n- 按钮标签出现 ${allLabels.length} 个，已点 ${clicked.size} 个；没点到的（深度/预算外或在跳过名单）：${notClicked.length} 个，需要补点或人工：\n${notClicked.map(l => '  - ' + l).join('\n')}\n`;
-  fs.writeFileSync(path.join(outDir, 'report.md'), md);
-  if (invalid.length) process.exitCode = 2;
-  console.log(`页面 ${states.length}，有问题 ${bad.length}，报告 ${path.join(outDir, 'report.md')}`);
+  const _tm = setInterval(() => { try { writeReport(false); } catch (e) {} }, 30000);
+  await dfs([], 0);
+  clearInterval(_tm);
+  await browser.close(); srv.close();
+  writeReport(true);
 })();
