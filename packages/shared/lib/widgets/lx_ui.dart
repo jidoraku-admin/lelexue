@@ -999,7 +999,15 @@ class UnitTile extends StatelessWidget {
     this.stars,
     this.current = false,
     this.lights,
+    this.detail,
+    this.fullWidth = false,
   });
+
+  /// true：不按 [maxRowWidth] 封顶，铺满所在列（放在双栏的左栏里时用，避免卡右边留一大块空）。
+  final bool fullWidth;
+
+  /// 副行文字（如「已学 2 / 3 课」）；不为空时代替默认的「N 课 · 状态」。
+  final String? detail;
 
   final String subject;
   final String title;
@@ -1063,10 +1071,11 @@ class UnitTile extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  [
-                    if (lessonCount != null) '$lessonCount 课',
-                    _statusText,
-                  ].join(' · '),
+                  detail ??
+                      [
+                        if (lessonCount != null) '$lessonCount 课',
+                        _statusText,
+                      ].join(' · '),
                   style: const TextStyle(
                     fontSize: 14,
                     color: LxColors.textSecondary,
@@ -1106,7 +1115,7 @@ class UnitTile extends StatelessWidget {
     final row = locked ? Opacity(opacity: 0.55, child: card) : card;
     // 宽屏行宽 ≤560，状态标签紧随标题，文字与标签间距不超过 48。
     return LayoutBuilder(
-      builder: (context, c) => c.maxWidth <= maxRowWidth
+      builder: (context, c) => (fullWidth || c.maxWidth <= maxRowWidth)
           ? row
           : Align(
               alignment: Alignment.centerLeft,

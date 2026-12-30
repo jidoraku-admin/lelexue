@@ -211,6 +211,18 @@ class _UnitListPageState extends State<UnitListPage> {
   // 「继续学习」目标单元缓存；进度变化时与锁定缓存一起清掉。
   Future<int?>? _continueIndex;
 
+  // 各单元进度汇总缓存（横幅、进度卡、单元卡共用，只读一次）。
+  final Map<String, Future<UnitSummary?>> _sums = {};
+
+  Future<UnitSummary?> _sum(UnitIndexEntry e) =>
+      _sums.putIfAbsent(e.code, () => _UnitTile._summary(e));
+
+  void _clearProgress() {
+    _locks.clear();
+    _continueIndex = null;
+    _sums.clear();
+  }
+
   /// 第一个未锁定且未完成的单元下标；全部完成则回到第一个单元。
   Future<int?> _findContinue(List<UnitIndexEntry> units) async {
     for (var i = 0; i < units.length; i++) {
@@ -219,7 +231,7 @@ class _UnitListPageState extends State<UnitListPage> {
         final prev = await ProgressStore(unitCode: units[i - 1].code).load();
         if (!prev.acceptancePassed) continue;
       }
-      final s = await _UnitTile._summary(units[i]);
+      final s = await _sum(units[i]);
       if (s == null || !s.complete) return i;
     }
     return units.isEmpty ? null : 0;
@@ -238,10 +250,7 @@ class _UnitListPageState extends State<UnitListPage> {
         )
         .then((_) {
           if (mounted) {
-            setState(() {
-              _locks.clear();
-              _continueIndex = null;
-            });
+            setState(_clearProgress);
           }
         });
   }
@@ -342,13 +351,65 @@ class _UnitListPageState extends State<UnitListPage> {
     );
   }
 
+  /// 窄屏（<600）顶栏：七个图标挤得标题都看不见，收进一个「更多」菜单（点击区 44×44）。
+  List<Widget> _narrowActions(BuildContext context) => [
+    PopupMenuButton<String>(
+      key: const Key('openMoreMenu'),
+      tooltip: '更多',
+      icon: const Icon(Icons.more_horiz_rounded, semanticLabel: '更多'),
+      constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+      onSelected: (v) {
+        switch (v) {
+          case 'first':
+            _maybeFirstExperience(force: true);
+          case 'parent':
+            openParentLogin(context);
+          case 'student':
+            openStudentLogin(context);
+          case 'admin':
+            openStudentAdmin(context);
+          case 'overview':
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const ParentOverviewPage(),
+              ),
+            );
+          default:
+            openLegal(context, v);
+        }
+      },
+      itemBuilder: (_) => [
+        if (englishUnlockAll)
+          const PopupMenuItem(value: 'first', height: 48, child: Text('开场')),
+        const PopupMenuItem(value: 'parent', height: 48, child: Text('家长登录')),
+        const PopupMenuItem(value: 'student', height: 48, child: Text('学生登录')),
+        const PopupMenuItem(value: 'admin', height: 48, child: Text('账号管理')),
+        const PopupMenuItem(value: 'overview', height: 48, child: Text('学习情况')),
+        const PopupMenuItem(
+          value: legalPrivacyAsset,
+          height: 48,
+          child: Text('隐私政策'),
+        ),
+        const PopupMenuItem(
+          value: legalAgreementAsset,
+          height: 48,
+          child: Text('用户协议'),
+        ),
+      ],
+    ),
+    if (EnglishSession.identityOf(context).userId != null)
+      const Padding(
+        padding: EdgeInsets.only(right: 12),
+        child: Icon(Icons.verified_user, semanticLabel: '已登录'),
+      ),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final generation = ProgressRefresh.generationOf(context);
     if (generation != _pullGeneration) {
       _pullGeneration = generation;
-      _locks.clear();
-      _continueIndex = null;
+      _clearProgress();
     }
     return Scaffold(
       appBar: AppBar(
@@ -356,82 +417,94 @@ class _UnitListPageState extends State<UnitListPage> {
           future: _edition,
           builder: (context, snap) {
             final edition = snap.data ?? '';
-            return Text(edition.isEmpty ? '乐乐学 · 英语' : '乐乐学 · 英语（$edition）');
+            // 窄屏标题放不下册别，只写「乐乐学 · 英语」（册别在横幅上方的目录里已有单元名）。
+            final narrow = MediaQuery.sizeOf(context).width < 600;
+            return Text(
+              edition.isEmpty || narrow ? '乐乐学 · 英语' : '乐乐学 · 英语（$edition）',
+            );
           },
         ),
-        actions: [
-          if (englishUnlockAll)
-            _labeled(
-              context,
-              '开场',
-              LxIconButton(
-                key: const Key('openFirstExperience'),
-                tooltip: '开场',
-                icon: Icons.movie,
-                onPressed: () => _maybeFirstExperience(force: true),
-              ),
-            ),
-          _labeled(
-            context,
-            '家长登录',
-            LxIconButton(
-              key: const Key('openParentLogin'),
-              tooltip: '家长登录',
-              icon: Icons.family_restroom,
-              onPressed: () => openParentLogin(context),
-            ),
-          ),
-          _labeled(
-            context,
-            '学生登录',
-            LxIconButton(
-              key: const Key('openStudentLogin'),
-              tooltip: '学生登录',
-              icon: Icons.school,
-              onPressed: () => openStudentLogin(context),
-            ),
-          ),
-          _labeled(
-            context,
-            '账号管理',
-            LxIconButton(
-              key: const Key('openStudentAdmin'),
-              tooltip: '学生账号管理（家长）',
-              icon: Icons.manage_accounts,
-              onPressed: () => openStudentAdmin(context),
-            ),
-          ),
-          _labeled(
-            context,
-            '学习情况',
-            LxIconButton(
-              key: const Key('openParentOverview'),
-              tooltip: '孩子的学习情况',
-              icon: Icons.insights,
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const ParentOverviewPage(),
+        actions: MediaQuery.sizeOf(context).width < 600
+            ? _narrowActions(context)
+            : [
+                if (englishUnlockAll)
+                  _labeled(
+                    context,
+                    '开场',
+                    LxIconButton(
+                      key: const Key('openFirstExperience'),
+                      tooltip: '开场',
+                      icon: Icons.movie,
+                      onPressed: () => _maybeFirstExperience(force: true),
+                    ),
+                  ),
+                _labeled(
+                  context,
+                  '家长登录',
+                  LxIconButton(
+                    key: const Key('openParentLogin'),
+                    tooltip: '家长登录',
+                    icon: Icons.family_restroom,
+                    onPressed: () => openParentLogin(context),
+                  ),
                 ),
-              ),
-            ),
-          ),
-          PopupMenuButton<String>(
-            key: const Key('openLegalMenu'),
-            tooltip: '隐私与协议',
-            icon: _labeled(context, '隐私协议', const Icon(Icons.policy)),
-            onSelected: (asset) => openLegal(context, asset),
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: legalPrivacyAsset, child: Text('隐私政策')),
-              PopupMenuItem(value: legalAgreementAsset, child: Text('用户协议')),
-            ],
-          ),
-          // 页面读取 hub 传入的身份（WBS 17.6）：只显示是否已登录，不展示 UserId。
-          if (EnglishSession.identityOf(context).userId != null)
-            const Padding(
-              padding: EdgeInsets.only(right: 12),
-              child: Icon(Icons.verified_user, semanticLabel: '已登录'),
-            ),
-        ],
+                _labeled(
+                  context,
+                  '学生登录',
+                  LxIconButton(
+                    key: const Key('openStudentLogin'),
+                    tooltip: '学生登录',
+                    icon: Icons.school,
+                    onPressed: () => openStudentLogin(context),
+                  ),
+                ),
+                _labeled(
+                  context,
+                  '账号管理',
+                  LxIconButton(
+                    key: const Key('openStudentAdmin'),
+                    tooltip: '学生账号管理（家长）',
+                    icon: Icons.manage_accounts,
+                    onPressed: () => openStudentAdmin(context),
+                  ),
+                ),
+                _labeled(
+                  context,
+                  '学习情况',
+                  LxIconButton(
+                    key: const Key('openParentOverview'),
+                    tooltip: '孩子的学习情况',
+                    icon: Icons.insights,
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const ParentOverviewPage(),
+                      ),
+                    ),
+                  ),
+                ),
+                PopupMenuButton<String>(
+                  key: const Key('openLegalMenu'),
+                  tooltip: '隐私与协议',
+                  icon: _labeled(context, '隐私协议', const Icon(Icons.policy)),
+                  onSelected: (asset) => openLegal(context, asset),
+                  itemBuilder: (_) => const [
+                    PopupMenuItem(
+                      value: legalPrivacyAsset,
+                      child: Text('隐私政策'),
+                    ),
+                    PopupMenuItem(
+                      value: legalAgreementAsset,
+                      child: Text('用户协议'),
+                    ),
+                  ],
+                ),
+                // 页面读取 hub 传入的身份（WBS 17.6）：只显示是否已登录，不展示 UserId。
+                if (EnglishSession.identityOf(context).userId != null)
+                  const Padding(
+                    padding: EdgeInsets.only(right: 12),
+                    child: Icon(Icons.verified_user, semanticLabel: '已登录'),
+                  ),
+              ],
       ),
       body: FutureBuilder<List<UnitIndexEntry>>(
         future: _units,
@@ -446,61 +519,277 @@ class _UnitListPageState extends State<UnitListPage> {
           return Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 840),
-              child: ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  if (units.isNotEmpty)
-                    FutureBuilder<int?>(
-                      future: _continueIndex ??= _findContinue(units),
-                      builder: (context, snap) {
-                        final i = snap.data;
-                        if (i == null) return const SizedBox.shrink();
-                        final e = units[i];
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 16),
-                          child: FutureBuilder<String>(
-                            future: _edition,
-                            builder: (context, ed) => SubjectBanner(
-                              subject: 'english',
-                              unitTitle: e.title,
-                              textbookLabel: (ed.data ?? '').isEmpty
-                                  ? null
-                                  : ed.data,
-                              onContinue: () => _openUnit(e, false),
+              // 版心分档：1000–1599 为 1200，≥1600 为 1580 且文字 ×1.15（LxTheme）。
+              constraints: BoxConstraints(
+                maxWidth: LxTheme.contentWidthFor(
+                  MediaQuery.sizeOf(context).width,
+                  narrow: double.infinity,
+                ).clamp(0, 1580).toDouble(),
+              ),
+              child: LxTheme.ultraScaled(
+                context,
+                ListView(
+                  padding: const EdgeInsets.all(16),
+                  children: [
+                    if (units.isNotEmpty) _banner(units),
+                    const SizedBox(height: 16),
+                    // 宽屏：左单元目录、右进度；窄屏：目录在上，进度卡排在目录后面。
+                    TwoColumnLayout(
+                      sideOnTopWhenNarrow: false,
+                      gap: 20,
+                      main: _catalog(units),
+                      side: _progressCard(units),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  /// 总课数、已学课数（各单元课进度之和）；读不到的单元不计。
+  (int, int) _totals(List<UnitSummary?> sums) {
+    var done = 0;
+    var total = 0;
+    for (final s in sums) {
+      if (s == null) continue;
+      done += s.lessonsLearned;
+      total += s.lessonsTotal;
+    }
+    return (done, total);
+  }
+
+  /// 英语横幅上的深色字（在浅紫蓝底与白色底衬上 ≥ 4.5:1，实测约 12:1）。
+  static const Color _bannerInk = Color(0xFF1B2160);
+
+  Future<List<UnitSummary?>> _allSums(List<UnitIndexEntry> units) =>
+      Future.wait([for (final u in units) _sum(u)]);
+
+  Widget _banner(List<UnitIndexEntry> units) {
+    return FutureBuilder<int?>(
+      future: _continueIndex ??= _findContinue(units),
+      builder: (context, snap) {
+        final i = snap.data;
+        if (i == null) return const SizedBox(height: 220);
+        final e = units[i];
+        return FutureBuilder<List<UnitSummary?>>(
+          future: _allSums(units),
+          builder: (context, ss) {
+            final (done, total) = _totals(ss.data ?? const []);
+            final wide = MediaQuery.sizeOf(context).width >= 700;
+            final bg = SceneAssets.banner(
+              'english',
+              alignment: wide ? Alignment.centerRight : Alignment.centerLeft,
+            );
+            final ink = bg == null ? Colors.white : _bannerInk;
+            return SceneBanner(
+              key: const Key('english-banner'),
+              minHeight: 220,
+              colors: LxColors.gradientOf('english'),
+              title: e.title,
+              subtitle: total > 0 ? '${e.code} · 已学 $done / $total 课' : e.code,
+              background: bg,
+              textBackdrop: bg == null ? null : const Color(0xCCFFFFFF),
+              titleColor: ink,
+              subtitleColor: ink,
+              character:
+                  SceneAssets.character('en_frog_happy') ??
+                  const Mascot(MascotPose.cheer, size: 200),
+              characterSize: 176,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 520),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (total > 0) ...[
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(5),
+                        child: Stack(
+                          children: [
+                            Container(
+                              height: 10,
+                              color: bg == null
+                                  ? const Color(0x4DFFFFFF)
+                                  : const Color(0x331B2160),
                             ),
-                          ),
-                        );
-                      },
-                    ),
-                  for (var i = 0; i < units.length; i++)
-                    _UnitTile(
-                      entry: units[i],
-                      // 进度读取完成前，非首单元按锁定处理，避免误入。
-                      locked: _firstLevelLocked(units, i),
-                      // 从单元地图返回时重读锁定状态：刚通过验收，下一单元当场解锁。
-                      onReturn: () {
-                        if (mounted) setState(_locks.clear);
-                      },
-                    ),
-                  // 全书统一的复习与附录（Revision、歌曲、歌谣、表达法、字母表）放在册首页，
-                  // 不再挂在每个单元下（避免 U4 里出现 U1 的 Revision）。
-                  const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: LxButton.secondary(
-                      key: const ValueKey<String>('open-pep-appendix'),
-                      label: '全书复习与附录',
-                      expand: false,
-                      onPressed: () => Navigator.of(context).push<void>(
-                        MaterialPageRoute(
-                          builder: (_) => const PepAppendixPage(),
+                            FractionallySizedBox(
+                              widthFactor: (done / total).clamp(0.0, 1.0),
+                              child: Container(height: 10, color: ink),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                    ],
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 360),
+                        child: LxButton.secondary(
+                          key: const Key('english-continue'),
+                          label: done > 0 ? '继续学习' : '开始学习',
+                          onPressed: () => _openUnit(e, false),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _catalog(List<UnitIndexEntry> units) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const Padding(
+        padding: EdgeInsets.only(bottom: 10),
+        child: Text(
+          '单元目录',
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            fontSize: 22,
+            fontWeight: FontWeight.w800,
+            color: LxColors.text,
+          ),
+        ),
+      ),
+      for (var i = 0; i < units.length; i++)
+        _UnitTile(
+          entry: units[i],
+          summary: _sum(units[i]),
+          // 进度读取完成前，非首单元按锁定处理，避免误入。
+          locked: _firstLevelLocked(units, i),
+          // 从单元地图返回时重读锁定状态：刚通过验收，下一单元当场解锁。
+          onReturn: () {
+            if (mounted) setState(_clearProgress);
+          },
+        ),
+      // 全书统一的复习与附录（Revision、歌曲、歌谣、表达法、字母表）放在册首页，
+      // 不再挂在每个单元下（避免 U4 里出现 U1 的 Revision）。
+      const SizedBox(height: 4),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: LxButton.secondary(
+          key: const ValueKey<String>('open-pep-appendix'),
+          label: '全书复习与附录',
+          expand: false,
+          onPressed: () => Navigator.of(context).push<void>(
+            MaterialPageRoute(builder: (_) => const PepAppendixPage()),
+          ),
+        ),
+      ),
+    ],
+  );
+
+  /// 右侧进度卡：进度环（已学 N / 总课）+ 当前单元各课（对勾＝已学）。
+  Widget _progressCard(List<UnitIndexEntry> units) {
+    final color = LxColors.subjectColor('english');
+    return FutureBuilder<int?>(
+      future: _continueIndex ??= _findContinue(units),
+      builder: (context, cs) => FutureBuilder<List<UnitSummary?>>(
+        future: _allSums(units),
+        builder: (context, ss) {
+          final sums = ss.data ?? const <UnitSummary?>[];
+          final (done, total) = _totals(sums);
+          final ci = cs.data;
+          final cur = (ci != null && ci < sums.length) ? sums[ci] : null;
+          final flags = cur?.lessonLearnedFlags ?? const <bool>[];
+          return LxCard(
+            key: const Key('english-progress-card'),
+            large: true,
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    ProgressRing(
+                      done: done,
+                      total: total,
+                      size: 88,
+                      color: color,
+                      trackColor: LxColors.subjectTint('english'),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '已学 $done / $total 课',
+                            style: const TextStyle(
+                              fontFamily: LxTheme.fontFamily,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                              color: LxColors.text,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(5),
+                            child: LinearProgressIndicator(
+                              value: total <= 0
+                                  ? 0
+                                  : (done / total).clamp(0.0, 1.0),
+                              minHeight: 10,
+                              color: color,
+                              backgroundColor: LxColors.subjectTint('english'),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                if (ci != null && flags.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    '${units[ci].code} · ${flags.length} 课',
+                    style: const TextStyle(
+                      fontFamily: LxTheme.fontFamily,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                      color: LxColors.text,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  for (var n = 0; n < flags.length; n++)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Row(
+                        key: Key('english-lesson-check-${n + 1}'),
+                        children: [
+                          Icon(
+                            flags[n]
+                                ? Icons.check_circle_rounded
+                                : Icons.radio_button_unchecked_rounded,
+                            size: 20,
+                            color: flags[n] ? color : LxColors.textSecondary,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'Lesson ${n + 1}',
+                              style: const TextStyle(
+                                fontFamily: LxTheme.fontFamily,
+                                fontSize: 15,
+                                color: LxColors.text,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ],
             ),
           );
         },
@@ -578,11 +867,13 @@ int unitStarsOf(UnitSummary s) {
 class _UnitTile extends StatelessWidget {
   const _UnitTile({
     required this.entry,
+    required this.summary,
     required this.locked,
     required this.onReturn,
   });
 
   final UnitIndexEntry entry;
+  final Future<UnitSummary?> summary;
   final Future<bool> locked;
   final VoidCallback onReturn;
 
@@ -593,13 +884,14 @@ class _UnitTile extends StatelessWidget {
       builder: (context, snapshot) {
         final firstLevelLocked = snapshot.data ?? false;
         return FutureBuilder<UnitSummary?>(
-          future: firstLevelLocked ? null : _summary(entry),
+          future: firstLevelLocked ? null : summary,
           builder: (context, snap) {
             final s = snap.data;
             return Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: UnitTile(
                 subject: 'english',
+                fullWidth: true,
                 title: '${entry.code} ${entry.title}',
                 thumbnail: SceneAssets.unitThumb(
                   'english',
@@ -608,6 +900,9 @@ class _UnitTile extends StatelessWidget {
                 ),
                 status: firstLevelLocked ? UnitStatus.locked : unitStatusOf(s),
                 stars: s == null ? null : unitStarsOf(s),
+                detail: (s == null || s.lessonsTotal <= 0)
+                    ? null
+                    : '已学 ${s.lessonsLearned} / ${s.lessonsTotal} 课',
                 onTap: () => Navigator.of(context)
                     .push(
                       MaterialPageRoute(

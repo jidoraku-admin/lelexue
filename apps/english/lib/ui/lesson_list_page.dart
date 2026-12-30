@@ -296,6 +296,18 @@ class _LessonListPageState extends State<LessonListPage> {
                 script: script,
                 onComplete: done,
                 initialScreen: _screenIndexOf(script, startAt),
+                title: '${d.unit.code} · ${lesson.title}',
+                unitLessons: [
+                  for (final l in lessonsOf(d.unit, banks: d.banks))
+                    LearnSideLesson(
+                      l.title,
+                      lessonLearned(d.progress, l, unit: d.unit),
+                    ),
+                ],
+                currentLesson: lessonsOf(
+                  d.unit,
+                  banks: d.banks,
+                ).indexWhere((l) => l.number == lesson.number),
               )
             : LearnCardsPage(content: content, onComplete: done),
       ),
