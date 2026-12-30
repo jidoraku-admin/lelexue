@@ -1080,17 +1080,26 @@ class UnitTile extends StatelessWidget {
                     color: LxColors.text,
                   ),
                 ),
-                Text(
-                  detail ??
-                      [
-                        if (lessonCount != null) '$lessonCount 课',
-                        _statusText,
-                      ].join(' · '),
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: LxColors.textSecondary,
+                // 状态只写一处：有右侧状态标签时副行不再重复；锁定时右侧是锁图标，副行写「未开放」。
+                if ((detail ??
+                        (lessonCount != null || locked
+                            ? [
+                                if (lessonCount != null) '$lessonCount 课',
+                                if (locked) _statusText,
+                              ].join(' · ')
+                            : null)) !=
+                    null)
+                  Text(
+                    detail ??
+                        [
+                          if (lessonCount != null) '$lessonCount 课',
+                          if (locked) _statusText,
+                        ].join(' · '),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: LxColors.textSecondary,
+                    ),
                   ),
-                ),
                 if (stars != null) LxStars(count: stars!),
                 if (lights != null)
                   _Lights(
@@ -1534,7 +1543,7 @@ class LessonScaffold extends StatelessWidget {
                   children: [
                     LxIconButton(
                       key: const Key('lesson-close'),
-                      icon: Icons.close_rounded,
+                      icon: Icons.arrow_back_rounded,
                       tooltip: '退出',
                       onPressed: onClose,
                     ),

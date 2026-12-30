@@ -332,32 +332,13 @@ class _UnitListPageState extends State<UnitListPage> {
   // 服务端进度取回合并后（EN-T-257）清掉锁定缓存，让单元列表重新读取本地进度。
   int _pullGeneration = 0;
 
-  /// 宽屏（≥900）图标下加文字说明；窄屏只留图标（tooltip 与语义标签已有）。EN-T-326。
-  Widget _labeled(BuildContext context, String label, Widget icon) {
-    if (MediaQuery.sizeOf(context).width < 900) return icon;
-    // 文字放在图标右边：标题栏高度只有 56，放在图标下面会被裁掉（全站重查发现）。
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        icon,
-        Padding(
-          padding: const EdgeInsets.only(right: 8),
-          child: Text(
-            label,
-            style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 13),
-          ),
-        ),
-      ],
-    );
-  }
-
-  /// 窄屏（<600）顶栏：七个图标挤得标题都看不见，收进一个「更多」菜单（点击区 44×44）。
-  List<Widget> _narrowActions(BuildContext context) => [
+  /// 页头右侧只留一个「我」（与 hub 顶栏同款）：家长登录、学生登录、账号管理、学习情况、隐私政策、用户协议都收在菜单里，
+  /// 宽屏窄屏一致；原有 key 保留在菜单项上。
+  List<Widget> _meActions(BuildContext context) => [
     PopupMenuButton<String>(
-      key: const Key('openMoreMenu'),
-      tooltip: '更多',
-      icon: const Icon(Icons.more_horiz_rounded, semanticLabel: '更多'),
-      constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+      key: const Key('me-menu'),
+      tooltip: '我',
+      icon: const Icon(Icons.person_outline, semanticLabel: '我'),
       onSelected: (v) {
         switch (v) {
           case 'first':
@@ -380,17 +361,44 @@ class _UnitListPageState extends State<UnitListPage> {
       },
       itemBuilder: (_) => [
         if (englishUnlockAll)
-          const PopupMenuItem(value: 'first', height: 48, child: Text('开场')),
-        const PopupMenuItem(value: 'parent', height: 48, child: Text('家长登录')),
-        const PopupMenuItem(value: 'student', height: 48, child: Text('学生登录')),
-        const PopupMenuItem(value: 'admin', height: 48, child: Text('账号管理')),
-        const PopupMenuItem(value: 'overview', height: 48, child: Text('学习情况')),
-        const PopupMenuItem(
+          PopupMenuItem(
+            key: const Key('openFirstExperience'),
+            value: 'first',
+            height: 48,
+            child: Text('开场'),
+          ),
+        PopupMenuItem(
+          key: const Key('openParentLogin'),
+          value: 'parent',
+          height: 48,
+          child: Text('家长登录'),
+        ),
+        PopupMenuItem(
+          key: const Key('openStudentLogin'),
+          value: 'student',
+          height: 48,
+          child: Text('学生登录'),
+        ),
+        PopupMenuItem(
+          key: const Key('openStudentAdmin'),
+          value: 'admin',
+          height: 48,
+          child: Text('账号管理'),
+        ),
+        PopupMenuItem(
+          key: const Key('openParentOverview'),
+          value: 'overview',
+          height: 48,
+          child: Text('学习情况'),
+        ),
+        PopupMenuItem(
+          key: Key('openLegalPrivacy'),
           value: legalPrivacyAsset,
           height: 48,
           child: Text('隐私政策'),
         ),
-        const PopupMenuItem(
+        PopupMenuItem(
+          key: Key('openLegalAgreement'),
           value: legalAgreementAsset,
           height: 48,
           child: Text('用户协议'),
@@ -424,87 +432,7 @@ class _UnitListPageState extends State<UnitListPage> {
             );
           },
         ),
-        actions: MediaQuery.sizeOf(context).width < 600
-            ? _narrowActions(context)
-            : [
-                if (englishUnlockAll)
-                  _labeled(
-                    context,
-                    '开场',
-                    LxIconButton(
-                      key: const Key('openFirstExperience'),
-                      tooltip: '开场',
-                      icon: Icons.movie,
-                      onPressed: () => _maybeFirstExperience(force: true),
-                    ),
-                  ),
-                _labeled(
-                  context,
-                  '家长登录',
-                  LxIconButton(
-                    key: const Key('openParentLogin'),
-                    tooltip: '家长登录',
-                    icon: Icons.family_restroom,
-                    onPressed: () => openParentLogin(context),
-                  ),
-                ),
-                _labeled(
-                  context,
-                  '学生登录',
-                  LxIconButton(
-                    key: const Key('openStudentLogin'),
-                    tooltip: '学生登录',
-                    icon: Icons.school,
-                    onPressed: () => openStudentLogin(context),
-                  ),
-                ),
-                _labeled(
-                  context,
-                  '账号管理',
-                  LxIconButton(
-                    key: const Key('openStudentAdmin'),
-                    tooltip: '学生账号管理（家长）',
-                    icon: Icons.manage_accounts,
-                    onPressed: () => openStudentAdmin(context),
-                  ),
-                ),
-                _labeled(
-                  context,
-                  '学习情况',
-                  LxIconButton(
-                    key: const Key('openParentOverview'),
-                    tooltip: '孩子的学习情况',
-                    icon: Icons.insights,
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const ParentOverviewPage(),
-                      ),
-                    ),
-                  ),
-                ),
-                PopupMenuButton<String>(
-                  key: const Key('openLegalMenu'),
-                  tooltip: '隐私与协议',
-                  icon: _labeled(context, '隐私协议', const Icon(Icons.policy)),
-                  onSelected: (asset) => openLegal(context, asset),
-                  itemBuilder: (_) => const [
-                    PopupMenuItem(
-                      value: legalPrivacyAsset,
-                      child: Text('隐私政策'),
-                    ),
-                    PopupMenuItem(
-                      value: legalAgreementAsset,
-                      child: Text('用户协议'),
-                    ),
-                  ],
-                ),
-                // 页面读取 hub 传入的身份（WBS 17.6）：只显示是否已登录，不展示 UserId。
-                if (EnglishSession.identityOf(context).userId != null)
-                  const Padding(
-                    padding: EdgeInsets.only(right: 12),
-                    child: Icon(Icons.verified_user, semanticLabel: '已登录'),
-                  ),
-              ],
+        actions: _meActions(context),
       ),
       body: FutureBuilder<List<UnitIndexEntry>>(
         future: _units,
