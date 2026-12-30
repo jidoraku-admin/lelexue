@@ -345,12 +345,30 @@ def audio_report(subject, doc):
     if not os.path.exists(path):
         return {"has_manifest": False, "missing": list(fps), "stale": [], "nofile": []}
     man = json.load(open(path, encoding="utf-8"))
+    named = set(man.values())
+    files = [n for n in os.listdir(base) if n not in ("manifest.json", "spoken.json")]
     return {
         "has_manifest": True,
         "missing": [f for f in fps if f not in man],
         "stale": [f for f in man if f not in fps],
         "nofile": [f for f, n in man.items() if not os.path.exists(os.path.join(base, n))],
+        "extra": sorted(n for n in files if n not in named),  # 没登记的多余文件
+        "big": sorted(n for n in files if os.path.getsize(os.path.join(base, n)) > MAX_CLIP_BYTES),
     }
+
+
+MAX_CLIP_BYTES = 300 * 1024  # 单条上限，超了拆屏
+
+
+def write_spoken(subject, doc):
+    """念法随包：{指纹: 念法}，没有配音时浏览器语音也读念法。只写和原文不同的。"""
+    base = os.path.join(ROOT, "apps", subject, "assets", "narration", subject)
+    os.makedirs(base, exist_ok=True)
+    m = {it["fp"]: it["spoken"] for it in doc["items"] if it["spoken"] != it["text"]}
+    with open(os.path.join(base, "spoken.json"), "w", encoding="utf-8") as f:
+        json.dump(m, f, ensure_ascii=False, indent=0, sort_keys=True)
+        f.write("\n")
+    return len(m)
 
 
 def export_lesson(subject, lesson_id, out_dir):
@@ -378,7 +396,14 @@ def main():
         rows = export_lesson(subject, lesson_id, out_dir)
         print("%s %s：%d 条，%d 字" % (subject, lesson_id, len(rows), sum(r["chars"] for r in rows)))
         return
+    if "--write-spoken" in sys.argv:
+        for sub in SUBJECTS:
+            doc, _ = build(sub)
+            print("%s：念法 %d 条 → apps/%s/assets/narration/%s/spoken.json" % (sub, write_spoken(sub, doc), sub, sub))
+        return
     if "--audio" in sys.argv:
+        # --complete：每条都必须有音频（批量配完后用）；默认只查错（过期、无文件、多余、超 300 KB）
+        complete = "--complete" in sys.argv
         bad = 0
         for sub in SUBJECTS:
             doc, _ = build(sub)
@@ -386,13 +411,19 @@ def main():
             total = doc["count"]
             if not r["has_manifest"]:
                 print("%s：还没有配音清单，%d 条全部缺音频（朗读时退回浏览器语音）" % (sub, total))
+                bad += total if complete else 0
                 continue
             print("%s：共 %d 条，已配音 %d，缺音频 %d，文字改了音频没更新 %d，清单指到不存在的文件 %d" % (
                 sub, total, total - len(r["missing"]), len(r["missing"]), len(r["stale"]), len(r["nofile"])))
             for k in ("stale", "nofile"):
                 for f in r[k]:
                     print("  [%s] %s" % ({"stale": "过期", "nofile": "无文件"}[k], f))
-            bad += len(r["stale"]) + len(r["nofile"])
+            for k, name in (("extra", "多余文件"), ("big", "超 300 KB 请拆屏")):
+                for f in r[k]:
+                    print("  [%s] %s" % (name, f))
+            bad += len(r["stale"]) + len(r["nofile"]) + len(r["extra"]) + len(r["big"])
+            if complete:
+                bad += len(r["missing"])
         sys.exit(1 if bad else 0)
     check = "--check" in sys.argv
     bad = 0
