@@ -70,6 +70,7 @@ class LessonPracticePage extends StatefulWidget {
     required this.lesson,
     required this.stages,
     required this.onStage,
+    this.summarize,
     this.startAt = 0,
     this.builders,
   });
@@ -89,6 +90,12 @@ class LessonPracticePage extends StatefulWidget {
   /// 每关结束时回调（回写该步骤星级）。
   final Future<void> Function(PracticeStage stage, GameOutcome outcome) onStage;
 
+  /// 课末按知识点小结（EN-T-802）：给出各词句首答，返回「学会了/还要再练」条目；不给就不显示。
+  final Future<List<SettlementLearnedItem>> Function(
+    List<GameOutcome> outcomes,
+  )?
+  summarize;
+
   @override
   State<LessonPracticePage> createState() => _LessonPracticePageState();
 }
@@ -97,6 +104,7 @@ class _LessonPracticePageState extends State<LessonPracticePage> {
   late int _index = widget.startAt.clamp(0, widget.stages.length - 1);
   final List<GameOutcome> _outcomes = [];
   int _round = 0;
+  List<SettlementLearnedItem> _points = const [];
 
   /// 刚玩完、还没进下一关的这一关的成绩：先给一页本关结算（星级），再走下一关。
   GameOutcome? _stageResult;
@@ -115,6 +123,17 @@ class _LessonPracticePageState extends State<LessonPracticePage> {
     });
   }
 
+  bool _pointsLoading = false;
+
+  void _loadPoints() {
+    final f = widget.summarize;
+    if (f == null || _pointsLoading || _points.isNotEmpty) return;
+    _pointsLoading = true;
+    f(List.of(_outcomes)).then((v) {
+      if (mounted) setState(() => _points = v);
+    });
+  }
+
   void _nextStage() => setState(() {
     _stageResult = null;
     _index++;
@@ -128,6 +147,8 @@ class _LessonPracticePageState extends State<LessonPracticePage> {
 
   void _again() => setState(() {
     _outcomes.clear();
+    _points = const [];
+    _pointsLoading = false;
     _stageResult = null;
     _index = 0;
     _round++;
@@ -160,6 +181,7 @@ class _LessonPracticePageState extends State<LessonPracticePage> {
     var total = 0;
     final learned = <SettlementLearnedItem>[];
     final seen = <String>{};
+    _loadPoints();
     for (final o in _outcomes) {
       first += o.firstTryCorrect;
       total += o.total;
@@ -171,7 +193,7 @@ class _LessonPracticePageState extends State<LessonPracticePage> {
       key: const ValueKey<String>('practice-result'),
       firstTryCorrect: first,
       total: total,
-      learned: learned,
+      learned: [...learned, ..._points],
       replayLabel: '再练一次',
       onReplay: _again,
       onBack: () => Navigator.of(context).maybePop(),
