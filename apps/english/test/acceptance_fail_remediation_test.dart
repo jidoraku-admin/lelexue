@@ -39,7 +39,9 @@ void main() {
         .isNotEmpty) {
       // 故意全选最后一个选项（与正确答案不同的概率高）；答对的题不影响本测试：
       // 只要总分 < 90% 即未通过。
-      await tester.tap(find.byKey(const ValueKey<String>('acceptance-option-0')));
+      await tester.tap(
+        find.byKey(const ValueKey<String>('acceptance-option-0')),
+      );
       await tester.pump();
       final last = find.text('提交验收').evaluate().isNotEmpty;
       await tester.tap(find.byKey(const ValueKey<String>('acceptance-next')));
@@ -58,6 +60,16 @@ void main() {
     await failAcceptance(tester, unit, progress, file);
 
     expect(find.text('未通过，需要补救'), findsOneWidget);
+    // 未通过不给星，只写还差几题就通过。
+    expect(
+      find.byKey(const ValueKey<String>('acceptance-stars')),
+      findsNothing,
+    );
+    expect(
+      find.byKey(const ValueKey<String>('acceptance-need-more')),
+      findsOneWidget,
+    );
+    expect(find.textContaining('题就通过'), findsOneWidget);
     expect(progress.remediationPending, isTrue);
     expect(find.text('补救已完成。两次验收之间需要间隔 2 小时，稍后再来挑战。'), findsNothing);
     final remedy = find.byKey(const ValueKey<String>('acceptance-remediation'));
@@ -70,8 +82,13 @@ void main() {
     // 桌面宽度下内容列不超过 900。
     expect(tester.getSize(next).width, lessThanOrEqualTo(900));
 
-    while (find.byKey(const ValueKey<String>('remediation-next')).evaluate().isNotEmpty) {
-      await tester.tap(find.byKey(const ValueKey<String>('remediation-option-0')));
+    while (find
+        .byKey(const ValueKey<String>('remediation-next'))
+        .evaluate()
+        .isNotEmpty) {
+      await tester.tap(
+        find.byKey(const ValueKey<String>('remediation-option-0')),
+      );
       await tester.pump();
       final last = find.text('完成补救').evaluate().isNotEmpty;
       await tester.tap(find.byKey(const ValueKey<String>('remediation-next')));
@@ -79,6 +96,19 @@ void main() {
       if (last) break;
     }
     expect(progress.remediationPending, isFalse);
+    // 补救完成后回到验收页：显示「补救已完成」和「再考一次」，不再说没有补救题。
+    await tester.pumpAndSettle();
+    final back = find.text('返回验收');
+    await tester.ensureVisible(back);
+    await tester.tap(back);
+    await tester.pumpAndSettle();
+    // 回到验收页：先说「补救已完成」，再说还要等多久，不再说没有补救题。
+    expect(find.text('补救已完成！'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('acceptance-no-remediation')),
+      findsNothing,
+    );
+    expect(find.textContaining('间隔'), findsOneWidget);
   });
 
   testWidgets('验收页桌面宽度下「下一题」不超过 900', (tester) async {
