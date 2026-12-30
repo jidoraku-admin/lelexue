@@ -212,7 +212,7 @@ void main() {
     final want = learnScreenIndexFor(_learn().forLesson(1)!, 'char');
     final count = _learn().forLesson(1)!.screens.length + 1;
     expect(find.byType(LearnPage), findsOneWidget);
-    expect(find.text('${want + 1} / $count'), findsOneWidget);
+    expect(find.text('第 ${want + 1} / $count 题'), findsOneWidget);
 
     await t.tap(find.byKey(const Key('lesson-close')));
     await t.pumpAndSettle();

@@ -60,7 +60,8 @@ List<WordDragItem> wordDragItemsFromUnit(
     picked = items.take(count).toList();
   } else {
     // 同一个词算在离本课最近的那一课；本课词在前。
-    picked = scopeByLesson<WordDragItem>(
+    // 第 2、3 课只取本课新词，前面课的词最多补 3 个复习（EN-T-806，首轮减量）。
+    picked = scopeByLessonCapped<WordDragItem>(
       items,
       lesson,
       (i) => lessonOf[i.id],
