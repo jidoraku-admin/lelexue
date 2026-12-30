@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'user_scope.dart';
+
 import '../domain/progress.dart';
 
 /// 进度的本地存储（Web 使用 localStorage，移动端使用系统存储）。
@@ -40,7 +42,13 @@ class ProgressStore {
   Future<void> save(Progress progress) => saveMerged(progress);
 
   /// 保存；[pendingSync] 为 false 时清除待同步标记（服务端取回合并后与服务端一致，EN-T-257）。
-  Future<void> saveMerged(Progress progress, {bool pendingSync = true}) async {
+  Future<void> saveMerged(Progress progress, {bool pendingSync = true}) {
+    // 这个标签页的学生已被别处换掉：不再保存；换学生前会等在路上的保存写完。
+    if (englishWritesBlocked) return Future<void>.value();
+    return trackEnglishWrite(_saveMerged(progress, pendingSync));
+  }
+
+  Future<void> _saveMerged(Progress progress, bool pendingSync) async {
     final prefs = await SharedPreferences.getInstance();
     final current = prefs.getString(key);
     if (current != null && _parse(current) != null) {
