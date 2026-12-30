@@ -14,13 +14,13 @@ final u1DropQuestions = loadU1DropFixture();
 
 void main() {
   setUpAll(installGuideFixture);
-  test('下落选择题目结构合法：两个固定选项，知识点 k001，1★', () {
+  test('下落选择题目结构合法：两个固定选项，知识点 k008，1★', () {
     expect(
       u1DropQuestions.length,
       greaterThanOrEqualTo(ChemistryScoring.minAttempts),
     );
     for (final q in u1DropQuestions) {
-      expect(q.knowledgePointId, 'chemistry.g9.v1.u01.k001');
+      expect(q.knowledgePointId, 'chemistry.g9.v1.u01.k008');
       expect(q.level, 1);
       expect(q.options, u1DropOptions);
       expect(
@@ -36,7 +36,7 @@ void main() {
   test('下落选择 1★ 数据文件解析拒绝非法答案字段', () {
     expect(
       () => parseU1DropQuestions(
-        '{"knowledgePointId":"chemistry.g9.v1.u01.k001","level":1,'
+        '{"knowledgePointId":"chemistry.g9.v1.u01.k008","level":1,'
         '"questions":[{"id":"x","prompt":"p","answer":"maybe","explanation":"e"}]}',
       ),
       throwsFormatException,

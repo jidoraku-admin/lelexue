@@ -3,7 +3,7 @@
   "questions": [
     {
       "id": "bench-u01-heat-liquid",
-      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "knowledgePointId": "chemistry.g9.v1.u01.k025",
       "level": 1,
       "title": "实验台：给试管里的液体加热",
       "groupSize": 5,

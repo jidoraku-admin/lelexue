@@ -1,0 +1,160 @@
+{
+ "idSpace": "service",
+ "note": "语文三上分层与掌握分组（协调者 12-30 决定）：aware＝了解类；untested＝不考（朗读、背诵、开放表达、习作、口语交际，只在学/练里出现，原因见 untestedReason）；groups＝课后点按同课同技能并组，每组 ≤3 点，按组考。编码不动。由 apps/chinese/tool/gen_kp_tiers.py 生成。",
+ "subject": "chinese",
+ "edition": "g3a",
+ "aware": [
+  "chinese.g3.v1.u01.k343",
+  "chinese.g3.v1.u02.k220",
+  "chinese.g3.v1.u02.k221",
+  "chinese.g3.v1.u02.k226",
+  "chinese.g3.v1.u04.k215",
+  "chinese.g3.v1.u04.k222",
+  "chinese.g3.v1.u04.k223",
+  "chinese.g3.v1.u06.k224",
+  "chinese.g3.v1.u07.k217",
+  "chinese.g3.v1.u07.k218",
+  "chinese.g3.v1.u08.k226"
+ ],
+ "untested": [
+  "chinese.g3.v1.u01.k335",
+  "chinese.g3.v1.u01.k337",
+  "chinese.g3.v1.u01.k338",
+  "chinese.g3.v1.u01.k340",
+  "chinese.g3.v1.u01.k342",
+  "chinese.g3.v1.u01.k343",
+  "chinese.g3.v1.u01.k346",
+  "chinese.g3.v1.u01.k347",
+  "chinese.g3.v1.u02.k217",
+  "chinese.g3.v1.u02.k220",
+  "chinese.g3.v1.u02.k221",
+  "chinese.g3.v1.u02.k222",
+  "chinese.g3.v1.u02.k224",
+  "chinese.g3.v1.u02.k226",
+  "chinese.g3.v1.u02.k227",
+  "chinese.g3.v1.u02.k228",
+  "chinese.g3.v1.u03.k214",
+  "chinese.g3.v1.u03.k219",
+  "chinese.g3.v1.u03.k220",
+  "chinese.g3.v1.u03.k221",
+  "chinese.g3.v1.u03.k222",
+  "chinese.g3.v1.u04.k212",
+  "chinese.g3.v1.u04.k214",
+  "chinese.g3.v1.u04.k215",
+  "chinese.g3.v1.u04.k216",
+  "chinese.g3.v1.u04.k218",
+  "chinese.g3.v1.u04.k220",
+  "chinese.g3.v1.u04.k221",
+  "chinese.g3.v1.u05.k211",
+  "chinese.g3.v1.u05.k213",
+  "chinese.g3.v1.u05.k214",
+  "chinese.g3.v1.u05.k215",
+  "chinese.g3.v1.u06.k216",
+  "chinese.g3.v1.u06.k217",
+  "chinese.g3.v1.u06.k220",
+  "chinese.g3.v1.u06.k223",
+  "chinese.g3.v1.u06.k224",
+  "chinese.g3.v1.u06.k226",
+  "chinese.g3.v1.u07.k214",
+  "chinese.g3.v1.u07.k217",
+  "chinese.g3.v1.u07.k218",
+  "chinese.g3.v1.u07.k219",
+  "chinese.g3.v1.u07.k222",
+  "chinese.g3.v1.u07.k223",
+  "chinese.g3.v1.u07.k224",
+  "chinese.g3.v1.u08.k215",
+  "chinese.g3.v1.u08.k216",
+  "chinese.g3.v1.u08.k217",
+  "chinese.g3.v1.u08.k221",
+  "chinese.g3.v1.u08.k226",
+  "chinese.g3.v1.u08.k227",
+  "chinese.g3.v1.u08.k228"
+ ],
+ "untestedReason": {
+  "chinese.g3.v1.u01.k335": "朗读",
+  "chinese.g3.v1.u01.k337": "开放表达",
+  "chinese.g3.v1.u01.k338": "开放表达",
+  "chinese.g3.v1.u01.k340": "朗读",
+  "chinese.g3.v1.u01.k342": "仿写",
+  "chinese.g3.v1.u01.k343": "资料袋",
+  "chinese.g3.v1.u01.k346": "口语交际",
+  "chinese.g3.v1.u01.k347": "习作",
+  "chinese.g3.v1.u02.k217": "朗读抄写",
+  "chinese.g3.v1.u02.k220": "选做写话",
+  "chinese.g3.v1.u02.k221": "阅读链接",
+  "chinese.g3.v1.u02.k222": "朗读背诵",
+  "chinese.g3.v1.u02.k224": "仿写",
+  "chinese.g3.v1.u02.k226": "阅读链接（产品暂无要点卡）",
+  "chinese.g3.v1.u02.k227": "朗读+开放交流",
+  "chinese.g3.v1.u02.k228": "习作",
+  "chinese.g3.v1.u03.k214": "开放表达",
+  "chinese.g3.v1.u03.k219": "开放表达",
+  "chinese.g3.v1.u03.k220": "开放表达（读给同学听）",
+  "chinese.g3.v1.u03.k221": "口语交际",
+  "chinese.g3.v1.u03.k222": "习作",
+  "chinese.g3.v1.u04.k212": "朗读",
+  "chinese.g3.v1.u04.k214": "开放表达",
+  "chinese.g3.v1.u04.k215": "选做读整本书",
+  "chinese.g3.v1.u04.k216": "朗读",
+  "chinese.g3.v1.u04.k218": "开放表达（画图讲故事）",
+  "chinese.g3.v1.u04.k220": "开放表达",
+  "chinese.g3.v1.u04.k221": "习作",
+  "chinese.g3.v1.u05.k211": "朗读+想象",
+  "chinese.g3.v1.u05.k213": "开放表达",
+  "chinese.g3.v1.u05.k214": "习作",
+  "chinese.g3.v1.u05.k215": "例文任务（开放交流）",
+  "chinese.g3.v1.u06.k216": "开放表达",
+  "chinese.g3.v1.u06.k217": "习作（小练笔）",
+  "chinese.g3.v1.u06.k220": "抄写+交流",
+  "chinese.g3.v1.u06.k223": "开放表达",
+  "chinese.g3.v1.u06.k224": "选做",
+  "chinese.g3.v1.u06.k226": "习作",
+  "chinese.g3.v1.u07.k214": "朗读背诵",
+  "chinese.g3.v1.u07.k217": "阅读链接",
+  "chinese.g3.v1.u07.k218": "选做写话",
+  "chinese.g3.v1.u07.k219": "朗读",
+  "chinese.g3.v1.u07.k222": "开放表达",
+  "chinese.g3.v1.u07.k223": "口语交际",
+  "chinese.g3.v1.u07.k224": "习作",
+  "chinese.g3.v1.u08.k215": "朗读（读准停顿）",
+  "chinese.g3.v1.u08.k216": "背诵",
+  "chinese.g3.v1.u08.k217": "开放表达（讲故事）",
+  "chinese.g3.v1.u08.k221": "开放表达",
+  "chinese.g3.v1.u08.k226": "查资料介绍",
+  "chinese.g3.v1.u08.k227": "口语交际",
+  "chinese.g3.v1.u08.k228": "习作"
+ },
+ "groups": {
+  "zh.g3a.l04.诗意": {
+   "members": [
+    "chinese.g3.v1.u02.k215",
+    "chinese.g3.v1.u02.k216"
+   ]
+  },
+  "zh.g3a.l08.预测": {
+   "members": [
+    "chinese.g3.v1.u03.k212",
+    "chinese.g3.v1.u03.k213"
+   ]
+  },
+  "zh.g3a.l09.预测": {
+   "members": [
+    "chinese.g3.v1.u03.k215",
+    "chinese.g3.v1.u03.k216",
+    "chinese.g3.v1.u03.k217"
+   ]
+  },
+  "zh.g3a.l17.概括": {
+   "members": [
+    "chinese.g3.v1.u06.k218",
+    "chinese.g3.v1.u06.k219"
+   ]
+  },
+  "zh.g3a.l25.词句": {
+   "members": [
+    "chinese.g3.v1.u08.k223",
+    "chinese.g3.v1.u08.k224"
+   ]
+  }
+ }
+}

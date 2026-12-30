@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "english",
   "unit": "Unit 4 Plants around us",
-  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；共 36 题"
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；；盲核后 36 题；盲核后 36 题"
  },
  "items": [
   {
@@ -1581,6 +1581,138 @@
    },
    "explanation": {
     "text": "文中说 Trees give us apples.。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e031",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“Plants can give us many things.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "植物想和我们做朋友。"
+    },
+    {
+     "text": "植物需要我们的帮助。"
+    },
+    {
+     "text": "植物能给我们很多东西。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "give us 是“给我们”，many things 是很多东西。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e032",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“give us” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "帮助我们"
+    },
+    {
+     "text": "给我们"
+    },
+    {
+     "text": "告诉我们"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "give 是给，us 是我们。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e033",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "填空：Apple trees give us ___."
+   },
+   "options": [
+    {
+     "text": "apples"
+    },
+    {
+     "text": "dogs"
+    },
+    {
+     "text": "arms"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "苹果树给我们苹果（apples）。"
    },
    "source": {
     "origin": "original",

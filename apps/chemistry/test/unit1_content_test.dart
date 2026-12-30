@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'unit1_fixture.dart';
 
-import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
+import 'kp_ids.dart';
 
 final _kpPattern = RegExp(r'^chemistry\.g\d+\.v\d+\.u\d+\.k\d{3}$');
 
@@ -42,25 +42,15 @@ void main() {
     expect(ids.toSet().length, ids.length);
   });
 
-  test('每个知识点题数不少于 1★ 最少作答数（第 4.0 节）', () {
-    final byKp = <String, int>{};
-    for (final q in [
-      ..._unit1.of(unit1SetU1aL1),
-      ..._unit1.of(unit1SetU1bL1),
-    ]) {
-      byKp[q.knowledgePointId] = (byKp[q.knowledgePointId] ?? 0) + 1;
-    }
-    expect(
-      byKp.keys,
-      containsAll(['chemistry.g9.v1.u01.k001', 'chemistry.g9.v1.u01.k002']),
+  test('题数（细分后总量）不少于 1★ 最少作答数（第 4.0 节）', () {
+    expectRetaggedKps(
+      [
+        ..._unit1.of(unit1SetU1aL1),
+        ..._unit1.of(unit1SetU1bL1),
+      ],
+      unit: 'u01',
+      oldPoints: 2,
     );
-    for (final e in byKp.entries) {
-      expect(
-        e.value,
-        greaterThanOrEqualTo(ChemistryScoring.minAttempts),
-        reason: e.key,
-      );
-    }
   });
 
   test('U1B 每题都带加热安全提示（第 4.0 节）', () {

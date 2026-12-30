@@ -9,7 +9,7 @@
       "questions": [
         {
           "id": "u3a-q1",
-          "knowledgePointId": "chemistry.g9.v1.u03.k001",
+          "knowledgePointId": "chemistry.g9.v1.u03.k012",
           "level": 1,
           "prompt": "闻到远处的花香，说明分子具有什么性质？",
           "options": [
@@ -22,7 +22,7 @@
         },
         {
           "id": "u3a-q2",
-          "knowledgePointId": "chemistry.g9.v1.u03.k001",
+          "knowledgePointId": "chemistry.g9.v1.u03.k011",
           "level": 1,
           "prompt": "湿衣服在太阳下比在阴凉处干得快，主要是因为？",
           "options": [
@@ -35,7 +35,7 @@
         },
         {
           "id": "u3a-q3",
-          "knowledgePointId": "chemistry.g9.v1.u03.k002",
+          "knowledgePointId": "chemistry.g9.v1.u03.k013",
           "level": 1,
           "prompt": "气体容易被压缩，说明？",
           "options": [
@@ -48,7 +48,7 @@
         },
         {
           "id": "u3a-q4",
-          "knowledgePointId": "chemistry.g9.v1.u03.k003",
+          "knowledgePointId": "chemistry.g9.v1.u03.k015",
           "level": 1,
           "prompt": "在化学变化中，分子与原子的变化是？",
           "options": [
@@ -61,7 +61,7 @@
         },
         {
           "id": "u3a-q5",
-          "knowledgePointId": "chemistry.g9.v1.u03.k003",
+          "knowledgePointId": "chemistry.g9.v1.u03.k015",
           "level": 1,
           "prompt": "下列粒子中，是化学变化中的最小粒子的是？",
           "options": [
@@ -74,7 +74,7 @@
         },
         {
           "id": "u3a-q6",
-          "knowledgePointId": "chemistry.g9.v1.u03.k002",
+          "knowledgePointId": "chemistry.g9.v1.u03.k003",
           "level": 1,
           "prompt": "水蒸发变成水蒸气时，发生改变的是？",
           "options": [
@@ -118,7 +118,7 @@
         },
         {
           "id": "u3b-q3",
-          "knowledgePointId": "chemistry.g9.v1.u03.k004",
+          "knowledgePointId": "chemistry.g9.v1.u03.k019",
           "level": 1,
           "prompt": "原子整体不显电性，是因为？",
           "options": [
@@ -175,7 +175,7 @@
       "questions": [
         {
           "id": "u3c-q1",
-          "knowledgePointId": "chemistry.g9.v1.u03.k007",
+          "knowledgePointId": "chemistry.g9.v1.u03.k025",
           "level": 1,
           "prompt": "元素是具有相同什么的一类原子的总称？",
           "options": [
@@ -214,7 +214,7 @@
         },
         {
           "id": "u3c-q4",
-          "knowledgePointId": "chemistry.g9.v1.u03.k008",
+          "knowledgePointId": "chemistry.g9.v1.u03.k029",
           "level": 1,
           "prompt": "相对原子质量是以什么原子质量的 1/12 为标准？",
           "options": [
@@ -227,7 +227,7 @@
         },
         {
           "id": "u3c-q5",
-          "knowledgePointId": "chemistry.g9.v1.u03.k008",
+          "knowledgePointId": "chemistry.g9.v1.u03.k029",
           "level": 1,
           "prompt": "相对原子质量的单位通常是？",
           "options": [

@@ -99,7 +99,8 @@ class _GatePageState extends State<GatePage>
     final r = _round!;
     final v = r.pick(key);
     if (v == JudgeVerdict.invalid) return;
-    _speech.speak(key);
+    // 选错的钥匙可能是故意放的错句（如 It's a elephant.），不配音，免得孩子听多了记成错的说法；选对后才读正确的句子。
+    if (v != JudgeVerdict.wrong) _speech.speak(key);
     if (v == JudgeVerdict.wrong) _shake.forward(from: 0);
     setState(() {
       _verdict = v;

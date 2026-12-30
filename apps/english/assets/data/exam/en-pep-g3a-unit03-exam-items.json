@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "english",
   "unit": "Unit 3 Our animal friends",
-  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；共 47 题"
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；；盲核后 47 题；盲核后 47 题"
  },
  "items": [
   {
@@ -2050,10 +2050,54 @@
      "text": "Yes, I am."
     },
     {
-     "text": "No, I can."
+     "text": "Yes, I do."
     },
     {
-     "text": "Yes, I do. I have a ball."
+     "text": "Yes, I can."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Do you have...? 用 Yes, I do. 回答。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e015",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "老师说：“Sing!”你应该做什么？"
+   },
+   "options": [
+    {
+     "text": "游泳"
+    },
+    {
+     "text": "睡觉"
+    },
+    {
+     "text": "唱歌"
     }
    ],
    "answer": {
@@ -2064,11 +2108,187 @@
     "examPool": true
    },
    "explanation": {
-    "text": "Do you have...? 用 Yes, I do. 回答，再说 I have ..."
+    "text": "Sing! 的意思是“唱歌”。"
    },
    "source": {
     "origin": "original",
-    "reference": "人教版三年级上册 Unit 3（概括，不入库原文）",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e016",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“睡觉”？"
+   },
+   "options": [
+    {
+     "text": "sleep"
+    },
+    {
+     "text": "sing"
+    },
+    {
+     "text": "swim"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "sleep 是睡觉，swim 是游泳，sing 是唱歌。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e017",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "填空：A fish can ___."
+   },
+   "options": [
+    {
+     "text": "sing"
+    },
+    {
+     "text": "swim"
+    },
+    {
+     "text": "run"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "鱼会游泳（swim），不会跑也不会唱歌。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e018",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“Hop!” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "跳"
+    },
+    {
+     "text": "游泳"
+    },
+    {
+     "text": "跑"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "hop 是跳（像小兔子那样跳）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e019",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "老师说：“Run!”你应该做什么？"
+   },
+   "options": [
+    {
+     "text": "唱歌"
+    },
+    {
+     "text": "跑"
+    },
+    {
+     "text": "睡觉"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "run 是跑。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
     "generator": "manual"
    },
    "version": 1,
