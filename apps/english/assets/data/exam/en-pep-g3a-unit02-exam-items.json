@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "english",
   "unit": "Unit 2 Different families",
-  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；共 45 题"
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；；盲核后 45 题；盲核后 45 题"
  },
  "items": [
   {
@@ -67,18 +67,18 @@
    },
    "options": [
     {
-     "text": "这是我的爷爷（外公）。"
+     "text": "这是我的奶奶。"
     },
     {
-     "text": "你有一个爷爷。"
+     "text": "这是我的爷爷。"
     },
     {
-     "text": "那是你的奶奶。"
+     "text": "这是我的爸爸。"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 1
    },
    "params": {
     "examPool": true
@@ -1387,13 +1387,13 @@
    },
    "options": [
     {
-     "text": "他们都很高。"
-    },
-    {
      "text": "他们互相道别。"
     },
     {
-     "text": "他们互相关爱（互相喜爱）。"
+     "text": "他们互相问好。"
+    },
+    {
+     "text": "他们互相关爱。"
     }
    ],
    "answer": {
