@@ -756,15 +756,42 @@ class PracticeLearnShell extends StatelessWidget {
     return Stack(
       children: [
         PracticeLearnScope(onLearnKind: onLearnKind, child: child),
+        // 放进标题栏右侧 48 px 的空位，宽屏跟着 1040 版心：原来是 96 px 宽的大按钮贴在整个窗口右上角，
+        // 手机上盖住「报告问题」旗标和标题，宽屏上离内容栏很远。
         Positioned(
           top: MediaQuery.of(context).padding.top,
-          right: 4,
+          left: 0,
+          right: 0,
           height: kToolbarHeight,
           child: Center(
-            child: GameSubmitButton(
-              key: const ValueKey('practice-go-learn'),
-              label: '先去学',
-              onPressed: onLearn,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1040),
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: SizedBox(
+                    width: 48,
+                    height: 36,
+                    child: FilledButton(
+                      key: const ValueKey('practice-go-learn'),
+                      onPressed: onLearn,
+                      style: FilledButton.styleFrom(
+                        backgroundColor: GameSubmitButton.background,
+                        foregroundColor: GameSubmitButton.foreground,
+                        minimumSize: const Size(48, 36),
+                        padding: EdgeInsets.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        textStyle: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      child: const Text('先去学'),
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
         ),

@@ -39,7 +39,7 @@
     },
     {
       "id": "particle-u05-mg",
-      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "title": "配平台：镁与氧气生成氧化镁",
       "groupSize": 1,
       "explain": "化学反应前后原子的种类和个数不变：镁、氧原子数两边都要相等。",
@@ -85,7 +85,7 @@
     },
     {
       "id": "particle-u05-water",
-      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "title": "配平台：氢气与氧气生成水",
       "groupSize": 1,
       "explain": "化学反应前后原子的种类和个数不变：左右两边的氢、氧原子数都要相等。",
@@ -131,7 +131,7 @@
     },
     {
       "id": "particle-u05-electrolysis",
-      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "title": "配平台：水通电分解为氢气和氧气",
       "groupSize": 1,
       "explain": "化学反应前后原子的种类和个数不变：氢、氧原子数两边都要相等。",
@@ -177,7 +177,7 @@
     },
     {
       "id": "particle-u05-fe",
-      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "title": "配平台：铁丝在氧气中燃烧生成四氧化三铁",
       "groupSize": 1,
       "explain": "化学反应前后原子的种类和个数不变：铁、氧原子数两边都要相等。",
@@ -223,7 +223,7 @@
     },
     {
       "id": "particle-u05-p",
-      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "title": "配平台：红磷与氧气生成五氧化二磷",
       "groupSize": 1,
       "explain": "化学反应前后原子的种类和个数不变：磷、氧原子数两边都要相等。",
@@ -310,7 +310,7 @@
     },
     {
       "id": "atom-u03-na",
-      "knowledgePointId": "chemistry.g9.v1.u03.k004",
+      "knowledgePointId": "chemistry.g9.v1.u03.k019",
       "title": "搭原子：钠原子（核电荷数 11）",
       "groupSize": 1,
       "mode": "atom",
@@ -351,7 +351,7 @@
     },
     {
       "id": "atom-u03-na-ion",
-      "knowledgePointId": "chemistry.g9.v1.u03.k006",
+      "knowledgePointId": "chemistry.g9.v1.u03.k019",
       "title": "搭离子：钠原子失去 1 个电子变成钠离子 Na⁺",
       "groupSize": 1,
       "mode": "atom",
@@ -392,7 +392,7 @@
     },
     {
       "id": "atom-u03-cl-ion",
-      "knowledgePointId": "chemistry.g9.v1.u03.k006",
+      "knowledgePointId": "chemistry.g9.v1.u03.k019",
       "title": "搭离子：氯原子（核电荷数 17）得到 1 个电子变成氯离子 Cl⁻",
       "groupSize": 1,
       "mode": "atom",
@@ -433,7 +433,7 @@
     },
     {
       "id": "atom-u03-o",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "knowledgePointId": "chemistry.g9.v1.u03.k025",
       "title": "搭原子：氧元素的原子（核电荷数 8）",
       "groupSize": 1,
       "mode": "atom",
@@ -474,7 +474,7 @@
     },
     {
       "id": "atom-u03-o-shell",
-      "knowledgePointId": "chemistry.g9.v1.u03.k005",
+      "knowledgePointId": "chemistry.g9.v1.u03.k019",
       "title": "搭原子：氧原子（核电荷数 8），看电子层",
       "groupSize": 1,
       "mode": "atom",
@@ -551,7 +551,7 @@
     },
     {
       "id": "atom-u03-h",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "knowledgePointId": "chemistry.g9.v1.u03.k026",
       "title": "搭原子：氢元素的原子（核电荷数 1）",
       "groupSize": 1,
       "mode": "atom",
@@ -592,7 +592,7 @@
     },
     {
       "id": "atom-u03-c-same",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "knowledgePointId": "chemistry.g9.v1.u03.k025",
       "title": "同种元素：质子数是 6，中子数不限，仍是碳元素",
       "groupSize": 1,
       "mode": "atom",

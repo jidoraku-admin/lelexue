@@ -9,7 +9,7 @@
       "questions": [
         {
           "id": "e4-q1",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k029",
           "level": 1,
           "prompt": "预测：把红热的木炭伸入盛有氧气的集气瓶中，会看到什么现象？",
           "options": [
@@ -22,7 +22,7 @@
         },
         {
           "id": "e4-q2",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k029",
           "level": 1,
           "prompt": "预测：细铁丝在氧气中剧烈燃烧，火星四射，生成的是什么颜色的固体？",
           "options": [
@@ -35,7 +35,7 @@
         },
         {
           "id": "e4-q3",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 1,
           "prompt": "预测：做铁丝在氧气中燃烧的实验时，集气瓶底为什么要放少量水或细沙？",
           "options": [
@@ -48,7 +48,7 @@
         },
         {
           "id": "e4-q4",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k029",
           "level": 1,
           "prompt": "预测：把细铁丝放在空气中加热，会出现什么现象？",
           "options": [
@@ -61,7 +61,7 @@
         },
         {
           "id": "e4-q5",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 1,
           "prompt": "预测：木炭在氧气中燃烧后，向集气瓶中加入澄清石灰水并振荡，会看到什么现象？",
           "options": [
@@ -74,7 +74,7 @@
         },
         {
           "id": "e4-q6",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 1,
           "prompt": "预测：木炭在氧气中燃烧与在空气中燃烧相比，现象有什么不同？",
           "options": [

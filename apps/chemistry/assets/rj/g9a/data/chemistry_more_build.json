@@ -4,7 +4,7 @@
     {
       "id": "chemistry.g9.v1.u06.build.001",
       "unit": 6,
-      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "knowledgePointId": "chemistry.g9.v1.u06.k031",
       "itemType": "build",
       "level": 2,
       "title": "B6-1 实验室制取二氧化碳的装置",
@@ -125,7 +125,7 @@
     {
       "id": "chemistry.g9.v1.u02.build.003",
       "unit": 2,
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k027",
       "itemType": "build",
       "level": 2,
       "title": "B2-3 空气成分占比配对",
