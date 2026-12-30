@@ -3,7 +3,7 @@
   "format": "question-model v1（章测试专用题）",
   "subject": "physics",
   "unit": "第 4 章 光现象",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 96 题"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 96 题；盲核后 94 题"
  },
  "items": [
   {
@@ -569,50 +569,6 @@
    },
    "explanation": {
     "text": "光被不透明物体挡住，后面形成暗区即影子。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "physics.g8.v1.ch04.e014",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "ch04",
-   "knowledgePoints": [
-    "physics.g8.v1.u04.k014"
-   ],
-   "itemType": "physics.exam_choice",
-   "difficulty": 2,
-   "stem": {
-    "text": "下列现象中，由光的直线传播形成的是？"
-   },
-   "options": [
-    {
-     "text": "镜子里的像"
-    },
-    {
-     "text": "阳光下人的影子"
-    },
-    {
-     "text": "水中的筷子“折断”"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "影子由光的直线传播形成。"
    },
    "source": {
     "origin": "original",
@@ -2109,50 +2065,6 @@
    },
    "explanation": {
     "text": "移动后面未点燃的蜡烛，直到看上去像被点燃一样。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第 4 章 光现象（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "physics.g8.v1.ch04.e049",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "ch04",
-   "knowledgePoints": [
-    "physics.g8.v1.u04.k026"
-   ],
-   "itemType": "physics.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "平面镜所成的像是？"
-   },
-   "options": [
-    {
-     "text": "正立、等大的虚像"
-    },
-    {
-     "text": "倒立、缩小的实像"
-    },
-    {
-     "text": "正立、放大的实像"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "平面镜成正立、等大的虚像。"
    },
    "source": {
     "origin": "original",

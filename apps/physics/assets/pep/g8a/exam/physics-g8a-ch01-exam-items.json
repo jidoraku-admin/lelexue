@@ -3,7 +3,7 @@
   "format": "question-model v1（章测试专用题）",
   "subject": "physics",
   "unit": "第 1 章 机械运动",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 65 题"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 65 题；盲核后 64 题"
  },
  "items": [
   {
@@ -349,50 +349,6 @@
    },
    "explanation": {
     "text": "5.30 cm-2.00 cm=3.30 cm，要估读到分度值的下一位，所以写 3.30 cm。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "physics.g8.v1.ch01.e009",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "ch01",
-   "knowledgePoints": [
-    "physics.g8.v1.u01.k013"
-   ],
-   "itemType": "physics.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "用刻度尺读数时，视线应该怎样？"
-   },
-   "options": [
-    {
-     "text": "斜向左边看"
-    },
-    {
-     "text": "斜向右边看"
-    },
-    {
-     "text": "正对所读刻线（与尺面垂直）"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "视线斜看会产生读数错误，应正对刻线。"
    },
    "source": {
     "origin": "original",

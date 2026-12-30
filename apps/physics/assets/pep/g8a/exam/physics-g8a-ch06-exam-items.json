@@ -3,7 +3,7 @@
   "format": "question-model v1（章测试专用题）",
   "subject": "physics",
   "unit": "第 6 章 质量与密度",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 75 题"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 75 题；盲核后 74 题"
  },
  "items": [
   {
@@ -1757,50 +1757,6 @@
    },
    "explanation": {
     "text": "密度是物质特性，与质量体积无关。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "physics.g8.v1.ch06.e041",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "ch06",
-   "knowledgePoints": [
-    "physics.g8.v1.u06.k023"
-   ],
-   "itemType": "physics.exam_choice",
-   "difficulty": 2,
-   "stem": {
-    "text": "关于密度，下列说法正确的是？"
-   },
-   "options": [
-    {
-     "text": "质量越大密度越大"
-    },
-    {
-     "text": "同种物质密度一定，与质量、体积无关"
-    },
-    {
-     "text": "体积越大密度越小"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "密度由物质种类决定。"
    },
    "source": {
     "origin": "original",
