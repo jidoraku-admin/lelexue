@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart' show CachingAssetBundle, rootBundle;
+import 'package:lelexue_english/ui/en_sentence_build_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/ui/shop_stall_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show DragBuildView;
 
 /// EN-T-500：摆摊找零 U6 听第二遍后出文字提示（顾客说的话），开局不直接露答案。
 void main() {
@@ -15,7 +15,7 @@ void main() {
         home: ShopStallPage(assetPath: 'assets/data/pep/unit6.json'),
       ),
     );
-    final view = find.byType(DragBuildView);
+    final view = find.byType(EnSentenceBuildView);
     for (var i = 0; i < 40 && view.evaluate().isEmpty; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 200)),
