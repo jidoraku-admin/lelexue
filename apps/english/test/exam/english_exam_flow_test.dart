@@ -24,16 +24,18 @@ void main() {
       expect(englishExamLessonOf('math.g3'), isNull);
     });
 
-    test('坏题与听音题跳过，不抛异常', () {
+    test('坏题跳过、听音题保留录音标签，不抛异常', () {
       const json = '{"items":['
           '{"id":"a","unit":"u01","knowledgePoints":["k1","k2"],"stem":{"text":"x"},"options":[{"text":"1"},{"text":"2"}],"answer":{"kind":"choice","index":1}},'
           '{"id":"b","unit":"u01","knowledgePoints":["k1"],"stem":{"text":"x"},"options":[{"text":"1"},{"text":"2"}],"answer":{"kind":"choice","index":5}},'
           '{"id":"c","unit":"u01","itemType":"english.exam_listen_choice","knowledgePoints":["k1"],"stem":{"text":"x"},"options":[{"text":"1"},{"text":"2"}],"answer":{"kind":"choice","index":0},"params":{"audio":"audio/a.wav"}},'
+          '{"id":"e","unit":"u01","itemType":"english.exam_listen_choice","knowledgePoints":["k1"],"stem":{"text":"x"},"options":[{"text":"1"},{"text":"2"}],"answer":{"kind":"choice","index":0},"params":{"audio":"audio/a.wav","audioLabel":"nice"}},'
           '{"id":"d","unit":"u01","knowledgePoints":["k1"],"stem":{"text":"x"},"answer":{"kind":"fill","values":["1"]}}]}';
       final qs = parseEnglishExamItems(json);
-      expect(qs.map((q) => q.id), ['a']);
-      expect(qs.single.answers, ['2']);
-      expect(qs.single.kpIds, ['k1', 'k2']);
+      expect(qs.map((q) => q.id), ['a', 'e']); // 听音题缺 audioLabel（c）跳过；有的（e）带 params 保留
+      expect(qs.last.params['audioLabel'], 'nice');
+      expect(qs.first.answers, ['2']);
+      expect(qs.first.kpIds, ['k1', 'k2']);
       expect(parseEnglishExamItems('不是 JSON'), isEmpty);
     });
 

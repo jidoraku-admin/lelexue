@@ -17,9 +17,11 @@ class SumPickPracticeLoader extends StatelessWidget {
     super.key,
     required this.loadSource,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
   final Future<String> Function() loadSource;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+  final VoidCallback? onBackToLearn;
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +49,7 @@ class SumPickPracticeLoader extends StatelessWidget {
           items: parseSumPickItems(snap.data!),
           groupSize: parseSumPickGroupSize(snap.data!),
           onMasteryDrafts: onMasteryDrafts,
+          onBackToLearn: onBackToLearn,
         );
       },
     );
@@ -61,7 +64,9 @@ class SumPickPracticePage extends StatefulWidget {
     this.tracker,
     this.onMasteryDrafts,
     this.playSound = true,
+    this.onBackToLearn,
   });
+  final VoidCallback? onBackToLearn;
   final List<SumPickItem> items;
   final int groupSize;
   final MasteryTracker? tracker;
@@ -236,8 +241,13 @@ class _SumPickPageState extends State<SumPickPracticePage> {
                   )
                 : Text(_feedback!, key: const Key('sum-pick-feedback')),
           ),
-          if (!_passed && _missed && item.hint != null)
-            Text('视视提示：${item.hint}', key: const Key('sum-pick-hint')),
+          if (!_passed && _missed)
+            MathWrongHelp(
+              hint: item.hint,
+              hintKey: const Key('sum-pick-hint'),
+              onBackToLearn: widget.onBackToLearn,
+              backKey: const Key('sum-pick-learn'),
+            ),
         ],
       ],
     );

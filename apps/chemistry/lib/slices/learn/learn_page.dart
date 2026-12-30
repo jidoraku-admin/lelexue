@@ -248,6 +248,34 @@ class _LearnPageState extends State<LearnPage> {
   double _labHeight(BuildContext context) =>
       MediaQuery.sizeOf(context).width < 420 ? 560 : 450;
 
+  /// 本屏该放的舞台模式；不放舞台返回 null。
+  StageMode? _stageMode() {
+    final id = widget.lesson.shortId;
+    if (widget.explain != null) return null;
+    if (kStageDiagramScreen.contains(id)) {
+      // 只用不带动画的屏（动画屏已经很满）：第一个放情景图，第二个放示意图；只有一个就放示意图
+      final plain = [
+        for (var i = 0; i < _screens.length; i++)
+          if (!(_screens[i].type == LearnScreenType.phenomenon &&
+              chemistryCatalog.animationByKey(_screens[i].animKey) != null))
+            i,
+      ];
+      if (plain.length >= 2) {
+        if (_index == plain[0]) return StageMode.scene;
+        if (_index == plain[1]) return StageMode.diagram;
+      } else if (plain.length == 1 && _index == plain[0]) {
+        return StageMode.diagram;
+      }
+      return null;
+    }
+    if (_index == 0 &&
+        learnVisualOf(_screen) == LearnVisual.illustration &&
+        (kStageApparatus.containsKey(id) || kStageScene.containsKey(id))) {
+      return StageMode.full;
+    }
+    return null;
+  }
+
   List<Widget> _body() {
     final s = _screen;
     final spec = chemistryCatalog.animationByKey(s.animKey);
@@ -268,15 +296,17 @@ class _LearnPageState extends State<LearnPage> {
           ),
         ),
       // 没有动画的讲解屏补一张本课配图，下半屏不留空白（缺图回退学科主插画）。
-      if (learnVisualOf(s) == LearnVisual.illustration &&
-          _index == 0 &&
-          widget.explain == null &&
-          kStageApparatus.containsKey(widget.lesson.shortId))
+      // 示意图单独占一屏的课：第一屏只放情景图，第二屏在渐变底上放示意图。
+      if (_stageMode() case final mode?)
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
-          child: ChemLessonStage(
-            key: const Key('learn-stage'),
-            lessonId: widget.lesson.shortId,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 340),
+            child: ChemLessonStage(
+              key: const Key('learn-stage'),
+              lessonId: widget.lesson.shortId,
+              mode: mode,
+            ),
           ),
         )
       else if (learnVisualOf(s) == LearnVisual.illustration &&

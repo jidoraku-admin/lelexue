@@ -50,6 +50,41 @@ void main() {
     expect(bank.length, 1);
   });
 
+  testWidgets('入口页拿到本场范围内的题型分布（只算范围内的单元）', (t) async {
+    t.view.physicalSize = const Size(390, 1200);
+    t.view.devicePixelRatio = 1.0;
+    addTearDown(t.view.reset);
+    final bank = [
+      ..._bank(),
+      const ExamQuestion(
+        id: 'x.0', kpId: 'k1', unitId: 'u99', kind: 'fill', prompt: '范围外',
+        options: [], answers: ['1'], explanation: '',
+      ),
+      const ExamQuestion(
+        id: 'k1.fill', kpId: 'k1', unitId: 'u01', kind: 'fill', prompt: '填空',
+        options: [], answers: ['1'], explanation: '',
+      ),
+    ];
+    await t.pumpWidget(MaterialApp(
+      theme: UiTokens.theme(),
+      home: ExamFlow(
+        subject: SubjectCode.physics,
+        scope: ExamScope.unit('u01'),
+        title: '第一单元',
+        spec: _spec,
+        bank: bank,
+        userId: UserId('u1'),
+        storage: InMemoryProgressStorage(),
+        readiness: const ExamReadiness(ready: true, remainingLessons: 0),
+        onStudyLesson: (_) {},
+        onExit: () {},
+      ),
+    ));
+    await t.pumpAndSettle();
+    final intro = t.widget<ExamIntroPage>(find.byType(ExamIntroPage));
+    expect(intro.kindCounts, {'choice': 12, 'fill': 1});
+  });
+
   testWidgets('整场：入口 → 作答 → 交卷 → 结果；错的点登记「还需再练」，成绩按册存', (t) async {
     t.view.physicalSize = const Size(390, 1200);
     t.view.devicePixelRatio = 1.0;
