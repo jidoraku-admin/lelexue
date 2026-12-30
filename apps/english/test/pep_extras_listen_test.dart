@@ -23,8 +23,9 @@ void main() {
         () => Future<void>.delayed(const Duration(milliseconds: 200)),
       );
       await tester.pump(const Duration(milliseconds: 100));
-      if (find.byKey(const Key('letter-q0-listen')).evaluate().isNotEmpty)
+      if (find.byKey(const Key('letter-q0-listen')).evaluate().isNotEmpty) {
         break;
+      }
     }
     expect(find.byKey(const Key('letter-q0-listen')), findsOneWidget);
     await tester.tap(find.byKey(const Key('letter-q0-listen')));
