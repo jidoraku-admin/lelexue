@@ -620,7 +620,7 @@
 | C-IN-336 | 重查修补 | 补查「没查到」：从课入口点「闯」玩到结算、E1～E4 页、换关流程手机屏 | 新增 entry_challenge_test（两种屏幕逐单元从入口点「闯」走到结算）、playthrough_e_pages_test（E1～E4 答错→解析→一次答对）、game_twin_test 加手机屏；只加测试，不改产品代码 | C-IN-332 | 化学-867 | 12/30 | 12/30 | 进行中（PR #8930） | 无 | 并行 | 化学 | 待估 |
 | C-IN-338 | 重查修补 | 课页情境舞台：电解水（u04.l2、u04.a2）、实验室制二氧化碳（u06.l3、u06.a3）装置由代码画；u02.a1 沿用制氧装置 | lesson_stage.dart 加 electrolysis、co2Prep 两个 painter 与课登记；lesson_stage_test 两种屏幕各出图并核对；装置按课本画，不看代码只看图盲核过一次 | C-IN-337 | 化学-869 | 12/30 | 12/30 | 进行中（PR #8945） | 无 | 并行 | 化学 | 待估 |
 | C-IN-339 | 重查修补 | 课页情境舞台手机版：窄屏卡片加高，装置占满卡片宽度，场景图作淡背景 | lesson_stage.dart 窄屏分支；lesson_stage_test 手机尺寸改 360×320 并重出图 | C-IN-338 | 化学-870 | 12/30 | 12/30 | 进行中（PR #8948） | 无 | 并行 | 化学 | 待估 |
-| C-IN-340 | 重查修补 | 课页情境舞台装置：自制净水器（u04.x3）、简易供氧器（u05.x4）、探究燃烧条件演示（u07.l1，铜片白磷红磷）、实验活动4（u07.a4，小木块小煤块与蜡烛烧杯） | lesson_stage.dart 加 purifier、oxyMaker、burnCopper、burnBlocks 四个 painter；docs/product/chemistry-stage-apparatus.md 写明各装置课本依据 与课登记；lesson_stage_test 两种屏幕各出图；装置按课本画，不看代码只看图盲核过 | C-IN-339 | 化学-871 | 12/30 | 12/30 | 进行中（PR #8953） | 无 | 并行 | 化学 | 待估 |
+| C-IN-340 | 重查修补 | 课页情境舞台装置：探究燃烧条件演示（u07.l1，铜片白磷红磷）、实验活动4（u07.a4，小木块小煤块与蜡烛烧杯）；净水器、供氧器待核课本插图，另放草稿 PR | lesson_stage.dart 加 burnCopper、burnBlocks 两个 painter；docs/product/chemistry-stage-apparatus.md 写明各装置课本依据 与课登记；lesson_stage_test 两种屏幕各出图；装置按课本画，不看代码只看图盲核过 | C-IN-339 | 化学-871 | 12/30 | 12/30 | 进行中（PR #8953） | 无 | 并行 | 化学 | 待估 |
 | C-RV-310 | 审核与合并 | 审核 | C-IN-310 产出审核（决定 0094：对照本行要求逐条核对，须有修前修后与测试输出） | 化学-841 | 12/31 | 1/2 | 未开始 | C-IN-310 | 与其他审核泳道并行 | 总监（审核） | 待估 |
 
 ## 待裁定事项（化学本地编号）
