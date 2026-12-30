@@ -19,7 +19,7 @@ const CFG = {
   const labels = async re => { const c = await require('./chinese_lib').collect(s, 14); return [...new Set(c.map(n => n.t).filter(t => re.test(t)))]; };
   const open = async () => { await s.page.goto(BASE + '/'); await w(6500); await s.page.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click()); await w(1000); await s.click(subj); await s.click('知道了'); await w(700); };
   const exactNode = async re => s.page.evaluate(src => { const r = new RegExp(src); const e = [...document.querySelectorAll('flt-semantics')].find(e => { const t = (e.getAttribute('aria-label') || e.innerText || '').trim(); return r.test(t) && !t.includes('\n') && e.getBoundingClientRect().width > 0; }); if (!e) return null; const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; }, re.source);
-  const counter = async () => s.page.evaluate(() => { const t = [...document.querySelectorAll('flt-semantics')].map(e => (e.getAttribute('aria-label') || e.innerText || '').trim()).find(t => /第 \d+ \/ \d+ 屏/.test(t)); const m = t && t.match(/第 \d+ \/ \d+ 屏/); return m ? m[0] : ''; });
+  const counter = async () => s.page.evaluate(() => { const t = [...document.querySelectorAll('flt-semantics')].map(e => (e.getAttribute('aria-label') || e.innerText || '').trim()).find(t => /第 \d+ \/ \d+ [屏题]/.test(t)); const m = t && t.match(/第 \d+ \/ \d+ [屏题]/); return m ? m[0] : ''; });
   const NAV = /^(退出|返回|报告问题|重试|上一屏|下一屏|上一步|下一步|跳过|关闭|第 \d+ 步|学$|练$|闯$|知识卡册|看故事)/;
   const screens = async rec => {
     const soundDone = new Set(); const tried = {};
@@ -63,21 +63,41 @@ const CFG = {
       const last = /^(收入知识卡册|完成|去练习|学完了)/.test(await s.page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? (e.getAttribute('aria-label') || e.innerText || '') : ''; }, nx));
       const c0 = await counter();
       await s.page.mouse.click(nx[0], nx[1]); await w(1300);
-      if ((await counter()) === c0 && !last) { await s.page.mouse.click(nx[0], nx[1] + 1); await w(1300); }
+      if ((await counter()) === c0 && !last && c0) {
+        // 下一屏点了没动（灰着的互动屏）：当作要先作答，轮流试本屏选项
+        const ns2 = await s.nodes();
+        const opts2 = ns2.filter(n => n.click && n.t && !n.t.includes('\n') && !NAV.test(n.t) && !SOUND.test(n.t) && !/回看/.test(n.t) && n.y > 150 && n.y < +H - 60).slice(0, 5);
+        const k2 = c0; tried[k2] = (tried[k2] || 0);
+        if (!opts2.length || tried[k2] >= opts2.length * 2) { rec.note.push('第 ' + (i + 1) + ' 屏下一屏点不动且选项试遍仍过不去（' + c0 + '）'); break; }
+        const o2 = opts2[tried[k2]++ % opts2.length];
+        const oq2 = await s.page.evaluate(t => { const e = [...document.querySelectorAll('flt-semantics')].find(e => (e.getAttribute('aria-label') || e.innerText || '').trim() === t && e.getBoundingClientRect().width > 0); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, o2.t);
+        if (oq2) { await s.page.mouse.click(oq2[0], oq2[1]); await w(1200); }
+        continue;
+      }
       if (process.env.DBG) console.log('  click next', nx, c0, '->', await counter());
       if (last) break;
     }
   };
-  // 滚动列表，按创建顺序收集「学 · 先看本课」（文字严格等于、不含换行）节点；want 为需要的个数，找到第 want 个就停并返回其中心坐标
-  const collectOrdinal = async want => {
-    const ids = []; let pos = null;
-    for (let i = 0; i < 80; i++) {
-      const r = await s.page.evaluate(() => [...document.querySelectorAll('flt-semantics')].filter(e => (e.getAttribute('aria-label') || e.innerText || '').trim() === '学 · 先看本课').map(e => { const b = e.getBoundingClientRect(); return [e.id, b.x + b.width / 2, b.y + b.height / 2]; }));
-      for (const [id, x, y] of r) if (!ids.includes(id)) { ids.push(id); if (ids.length === want + 1 && y > 110 && y < +H - 60) pos = [x, y]; }
-      if (pos) return pos;
-      await s.page.mouse.move(+W / 2, +H / 2); await s.page.mouse.wheel(0, 450); await w(350);
+  // 化学：每课一张卡、学入口文字都叫「学 · 先看本课」。按「滚动步数×450＋节点 y」的绝对位置编号（同样的滚动方式，位置可复现）。
+  // 入口节点可能与卡内其它行合并成一个多行节点（第一行是学入口）：这种取节点顶部 +14px。
+  const STEP = 450;
+  const learnNodes = async () => s.page.evaluate(() => [...document.querySelectorAll('flt-semantics')].map(e => { const t = (e.getAttribute('aria-label') || e.innerText || '').trim(); const b = e.getBoundingClientRect(); return { t, x: b.x + b.width / 2, y: b.y, h: b.height, w: b.width }; }).filter(n => n.w > 0 && /^学 · /.test(n.t)).map(n => ({ x: n.x, y: n.t.includes('\n') ? n.y + 14 : n.y + n.h / 2 })));
+  const collectOffsets = async () => {
+    const offs = [];
+    for (let i = 0; i < 90; i++) {
+      for (const n of await learnNodes()) { const o = i * STEP + n.y; if (!offs.some(v => Math.abs(v - o) < 60)) offs.push(o); }
+      await s.page.mouse.move(+W / 2, +H / 2); await s.page.mouse.wheel(0, STEP); await w(350);
     }
-    return want >= 1e9 ? ids : null;
+    return offs.sort((p, q) => p - q);
+  };
+  const openOffset = async off => {
+    const n = Math.max(0, Math.floor((off - 300) / STEP));
+    for (let i = 0; i < n; i++) { await s.page.mouse.move(+W / 2, +H / 2); await s.page.mouse.wheel(0, STEP); await w(350); }
+    await w(500);
+    const want = off - n * STEP;
+    const c = (await learnNodes()).filter(x => x.y > 110 && x.y < +H - 50).sort((p, q) => Math.abs(p.y - want) - Math.abs(q.y - want))[0];
+    if (!c || Math.abs(c.y - want) > 120) return false;
+    await s.page.mouse.click(c.x, c.y); return true;
   };
   await open();
   let plan = [];
@@ -90,9 +110,29 @@ const CFG = {
     }
   } else if (cfg.ordinal) {
     // 化学：每课一张卡、学入口文字都叫「学 · 先看本课」，按出现顺序编号（滚动方式固定，节点编号顺序稳定）
-    const ids = await collectOrdinal(1e9);
-    plan = ids.map((_, i) => ({ lesson: '学 · 先看本课 #' + (i + 1), ord: i }));
+    const offs = await collectOffsets();
+    plan = offs.map((o, i) => ({ lesson: '学入口 #' + (i + 1), ord: o }));
   } else plan = (await labels(cfg.lesson)).map(l => ({ lesson: l }));
+  if (cfg.ordinal) {
+    // 化学：不重新加载，顺着列表往下走。点一课的学入口→逐屏点朗读→「退出」回列表（滚动位置保留）→取下一个比上次点击位置更靠下的学入口
+    let lastY = 0, idle = 0, n = 0;
+    while (n < (+process.env.CHEM_MAX || 60) && idle < 10) {
+      const cand = (await learnNodes()).filter(x => x.y > 110 && x.y < +H - 50 && x.y > lastY + 40).sort((p, q) => p.y - q.y)[0];
+      if (!cand) { await s.page.mouse.move(+W / 2, +H / 2); await s.page.mouse.wheel(0, 400); await w(500); lastY -= 400; idle++; continue; }
+      idle = 0; n++; lastY = cand.y;
+      const rec = { unit: '', lesson: '化学第 ' + n + ' 个学入口', screens: 0, sound: [], bad: [], note: [] };
+      try {
+        await s.page.mouse.click(cand.x, cand.y); await w(1800);
+        const title = (await s.texts()).find(t => /^学：|^课题/.test(t)) || '';
+        rec.lesson += ' ' + title.slice(0, 20);
+        await screens(rec);
+        await s.shot(`${subj}_${n}_last`);
+        const back = await exactNode(/^退出/); if (back) { await s.page.mouse.click(back[0], back[1]); await w(1800); } else { rec.note.push('找不到退出，改为重新进入'); await open(); lastY = 0; }
+      } catch (e) { rec.note.push('异常:' + String(e).slice(0, 60)); }
+      report.lessons.push(rec); save();
+    }
+    report.planned = report.lessons.length; save(); await s.b.close(); return;
+  }
   report.planned = plan.length; save();
   if (process.env.LESSON_ONLY) plan = plan.filter((_, i) => String(process.env.LESSON_ONLY).split(',').includes(String(i)));
   for (const p of plan) {
@@ -101,9 +141,7 @@ const CFG = {
       await open();
       if (p.unit) { await s.click(p.unit); await w(900); }
       if (p.ord !== undefined) {
-        const q = await collectOrdinal(p.ord);
-        if (!q) { rec.note.push('找不到第 ' + (p.ord + 1) + ' 个学入口'); report.lessons.push(rec); save(); continue; }
-        await s.page.mouse.click(q[0], q[1]);
+        if (!await openOffset(p.ord)) { rec.note.push('找不到 ' + p.lesson + '（位置 ' + Math.round(p.ord) + '）'); report.lessons.push(rec); save(); continue; }
       } else if (!await s.click(p.lesson)) { rec.note.push('找不到课行'); report.lessons.push(rec); save(); continue; }
       await w(1500);
       if (cfg.learn) { const q = await exactNode(cfg.learn); if (q) { await s.page.mouse.click(q[0], q[1]); await w(1800); } else rec.note.push('找不到学入口'); }
