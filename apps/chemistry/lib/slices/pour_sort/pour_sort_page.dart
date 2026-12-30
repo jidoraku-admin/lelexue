@@ -5,6 +5,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/pour_sort_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../back_to_learn.dart';
 import '../chem_settlement.dart';
 import '../lab_art/lab_art.dart';
 import '../report_entry.dart';
@@ -13,10 +14,18 @@ import '../report_entry.dart';
 /// 不限时、不会输；倒错时该瓶变浑并说明原因，物品留在原处，不扣分；
 /// 一瓶倒满开一朵花。每个物品首次倒对或首次倒错各计一次作答。
 class PourSortPage extends StatefulWidget {
-  const PourSortPage({super.key, required this.scoring, required this.level});
+  const PourSortPage({
+    super.key,
+    required this.scoring,
+    required this.level,
+    this.onBackToLearn,
+  });
 
   final ChemistryScoring scoring;
   final PourLevel level;
+
+  /// 连续答错 2 次后「回到学习」的入口（C-IN-284）；不是从课内进来时为空。
+  final VoidCallback? onBackToLearn;
 
   @override
   State<PourSortPage> createState() => _PourSortPageState();
@@ -101,6 +110,7 @@ class _PourSortPageState extends State<PourSortPage>
   String? _selected;
   String? _cloudy;
   String? _note;
+  final _wrongRun = WrongRun();
   String? _reason;
 
   Iterable<PourItem> get _left =>
@@ -127,6 +137,7 @@ class _PourSortPageState extends State<PourSortPage>
         );
       }
       _selected = null;
+      _wrongRun.record(r.ok);
       if (r.ok) {
         (_in[b.id] ??= []).add(item);
         if (item.fx.isNotEmpty) {
@@ -209,6 +220,10 @@ class _PourSortPageState extends State<PourSortPage>
                                   style: const TextStyle(color: LxColors.text),
                                 ),
                               ),
+                            BackToLearnPrompt(
+                              run: _wrongRun,
+                              onTap: widget.onBackToLearn,
+                            ),
                             if (_reason != null)
                               Padding(
                                 padding: const EdgeInsets.only(top: 8),

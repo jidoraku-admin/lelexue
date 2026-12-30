@@ -543,6 +543,96 @@
       },
       "version": 1,
       "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.v013",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "1 米平均分成 10 段，取其中 7 段，是几分之几米？"
+      },
+      "options": [
+        {
+          "text": "7/10 米"
+        },
+        {
+          "text": "1/7 米"
+        },
+        {
+          "text": "10/7 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分母是平均分成的段数。"
+      },
+      "explanation": {
+        "text": "平均分成 10 段，取 7 段，是 7/10 米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.v014",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "1 小时平均分成 12 份，每份是几分之几小时？"
+      },
+      "options": [
+        {
+          "text": "1/12 小时"
+        },
+        {
+          "text": "12/1 小时"
+        },
+        {
+          "text": "1/60 小时"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分成 12 份，每份就是十二分之一。"
+      },
+      "explanation": {
+        "text": "1 小时平均分成 12 份，每份是 1/12 小时，也就是 5 分钟。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
     }
   ]
 }

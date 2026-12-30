@@ -168,8 +168,8 @@ void main() {
       }
     }
     // MA-216 复核后基线：原 28 条过时 gaps 已并入 points[].covers 挂注；
-    // 现存 gaps 为教材有而产品没有知识点编码的新增点（11 项），补齐后应逐项移入 points/covers。
-    expect(gaps, 11);
+    // 现存 gaps 为教材有而产品没有知识点编码的新增点（11 项），补齐后应逐项移入 points/covers（MA-220 已补 3.15～3.17，MA-221、MA-222 补齐，C 类 3.15、4.13、5.12 只带到并入 covers，剩 0 项）。
+    expect(gaps, 0);
     expect(oos, 0);
   });
 

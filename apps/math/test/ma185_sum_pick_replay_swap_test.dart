@@ -36,7 +36,7 @@ void main() {
     await t.pump();
     await t.tap(find.byKey(const Key('sum-pick-next')));
     await t.pump();
-    await t.tap(find.text('再玩一组'));
+    await t.tap(find.text('再来一次'));
     await t.pump();
     expect(find.text('3'), findsOneWidget);
     expect(find.text('4'), findsNothing);
