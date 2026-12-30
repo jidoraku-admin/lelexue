@@ -26,7 +26,15 @@ Map<String, String> _answers(String file) {
 
 Future<void> _playAll(WidgetTester tester, Map<String, String> answers) async {
   var n = 0;
-  while (find.byKey(const Key('prompt')).evaluate().isNotEmpty && n < 80) {
+  while (n < 80) {
+    // MA-302：应用挑战分局，局间点「下一局」继续。
+    final next = find.byKey(const Key('apply-next-round'));
+    if (next.evaluate().isNotEmpty) {
+      await tester.tap(next);
+      await tester.pumpAndSettle();
+      continue;
+    }
+    if (find.byKey(const Key('prompt')).evaluate().isEmpty) break;
     final p = tester.widget<Text>(find.byKey(const Key('prompt'))).data!;
     await tester.tap(find.byKey(Key('option-${answers[p]}')));
     await tester.pumpAndSettle();
