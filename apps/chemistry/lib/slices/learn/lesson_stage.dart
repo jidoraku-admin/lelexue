@@ -24,7 +24,8 @@ const Map<String, ApparatusKind> kStageApparatus = {
   'u06.a3': ApparatusKind.co2Prep,
   'u04.x3': ApparatusKind.purifier,
   'u05.x4': ApparatusKind.oxyMaker,
-  'u07.a4': ApparatusKind.burnCond,
+  'u07.a4': ApparatusKind.burnBlocks,
+  'u07.l1': ApparatusKind.burnCopper,
 };
 
 enum ApparatusKind {
@@ -33,7 +34,8 @@ enum ApparatusKind {
   co2Prep,
   purifier,
   oxyMaker,
-  burnCond,
+  burnCopper,
+  burnBlocks,
 }
 
 /// 舞台：[background] 为情景图（可空），[lessonId] 如 u02.l3。
@@ -118,8 +120,10 @@ class _ApparatusPainter extends CustomPainter {
         _purifier(canvas, size);
       case ApparatusKind.oxyMaker:
         _oxyMaker(canvas, size);
-      case ApparatusKind.burnCond:
-        _burnCond(canvas, size);
+      case ApparatusKind.burnCopper:
+        _burnCopper(canvas, size);
+      case ApparatusKind.burnBlocks:
+        _burnBlocks(canvas, size);
     }
   }
 
@@ -536,8 +540,8 @@ class _ApparatusPainter extends CustomPainter {
       ..lineTo(cx + bw / 2, shoulderY)
       ..lineTo(cx + bw / 2, top);
     // 铁圈：托在瓶肩的锥形部分，圈比此处瓶身略宽；圈臂从立杆水平伸来，接在圈的左端
-    final ringY = shoulderY + 0.06 * h;
-    final coneW = bw - (bw - neckW) * (0.06 / 0.09);
+    final ringY = shoulderY + 0.025 * h;
+    final coneW = bw - (bw - neckW) * (0.025 / 0.09);
     final ringL = cx - coneW / 2 - 0.012 * w;
     final ringR = cx + coneW / 2 + 0.012 * w;
     canvas.drawLine(
@@ -607,9 +611,9 @@ class _ApparatusPainter extends CustomPainter {
       canvas.drawCircle(c, h * .035, _fl(const Color(0xFFFFFFFF)));
     }
     // 铁圈（画在瓶前面，一圈细环）
-    canvas.drawRect(
-      Rect.fromLTRB(ringL, ringY - 0.012 * h, ringR, ringY + 0.012 * h),
-      _fl(metal),
+    canvas.drawOval(
+      Rect.fromLTRB(ringL, ringY - 0.022 * h, ringR, ringY + 0.022 * h),
+      _ln(h, metal, 1.6),
     );
     // 玻璃高光
     canvas.drawLine(
@@ -621,7 +625,7 @@ class _ApparatusPainter extends CustomPainter {
     // 烧杯：在瓶口下方接清水
     final beaker = Rect.fromLTRB(
       cx - 0.12 * w,
-      0.72 * h,
+      0.78 * h,
       cx + 0.12 * w,
       0.96 * h,
     );
@@ -640,10 +644,30 @@ class _ApparatusPainter extends CustomPainter {
       _fl(const Color(0xFFBFE6F7)),
     );
     canvas.drawPath(bk, line);
-    // 滴下的清水
+    // 瓶口的橡皮塞和一根短导管，清水从导管口滴下
+    canvas.drawPath(
+      Path()
+        ..moveTo(cx - neckW / 2 - 0.004 * w, neckBottom - 0.03 * h)
+        ..lineTo(cx + neckW / 2 + 0.004 * w, neckBottom - 0.03 * h)
+        ..lineTo(cx + neckW / 2 - 0.003 * w, neckBottom + 0.012 * h)
+        ..lineTo(cx - neckW / 2 + 0.003 * w, neckBottom + 0.012 * h)
+        ..close(),
+      _fl(const Color(0xFFC98A5A)),
+    );
+    final tubeEnd = neckBottom + 0.07 * h;
+    canvas.drawLine(
+      Offset(cx, neckBottom - 0.01 * h),
+      Offset(cx, tubeEnd),
+      _ln(h, edge, 3.0),
+    );
+    canvas.drawLine(
+      Offset(cx, neckBottom + 0.012 * h),
+      Offset(cx, tubeEnd),
+      _ln(h, const Color(0xFFEAF6FF), 1.4),
+    );
     for (var i = 0; i < 2; i++) {
       canvas.drawCircle(
-        Offset(cx, neckBottom + 0.05 * h + i * 0.07 * h),
+        Offset(cx, tubeEnd + 0.035 * h + i * 0.06 * h),
         h * (0.014 - i * .002),
         _fl(const Color(0xFF8FD0F2)),
       );
@@ -786,9 +810,10 @@ class _ApparatusPainter extends CustomPainter {
 
   double sh(double top, double bottom) => top + (bottom - top) * .22;
 
-  /// 燃烧条件的探究（课本实验）：烧杯里盛热水，铜片横放在水面上，铜片两端各放一块
-  /// 白磷（左）和红磷（右），水里另有一块白磷；烧杯由三脚架和石棉网托着，下面酒精灯加热。
-  void _burnCond(Canvas canvas, Size size) {
+  /// 探究燃烧条件（课本 P159 书页 / P166 正文演示实验，课题 1）：烧杯里盛热水，铜片盖在烧杯口上，
+  /// 铜片两端各贴着放一块白磷（左）和红磷（右），热水里另有一块白磷；烧杯由石棉网和三脚架托着，
+  /// 下面用酒精灯加热。（学生不动手，是老师演示。）
+  void _burnCopper(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
     const edge = Color(0xFF7F9ABF);
@@ -796,39 +821,14 @@ class _ApparatusPainter extends CustomPainter {
     final line = _ln(h, edge);
     Offset p(double x, double y) => Offset(x * w, y * h);
 
-    // 酒精灯（左下到中下）
-    final lamp = Rect.fromLTRB(0.40 * w, 0.84 * h, 0.60 * w, 0.97 * h);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(lamp, Radius.circular(h * .04)),
-      _fl(const Color(0x55D6EBFF)),
-    );
-    canvas.drawRect(
-      Rect.fromLTRB(0.40 * w, 0.92 * h, 0.60 * w, 0.97 * h),
-      _fl(const Color(0xFFE6E2C0)),
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(lamp, Radius.circular(h * .04)),
-      line,
-    );
-    canvas.drawRect(
-      Rect.fromLTRB(0.485 * w, 0.80 * h, 0.515 * w, 0.84 * h),
-      _fl(metal),
-    );
-    // 火焰（外焰在上）
-    final flame = Path()
-      ..moveTo(0.50 * w, 0.64 * h)
-      ..quadraticBezierTo(0.545 * w, 0.74 * h, 0.52 * w, 0.80 * h)
-      ..lineTo(0.48 * w, 0.80 * h)
-      ..quadraticBezierTo(0.455 * w, 0.74 * h, 0.50 * w, 0.64 * h);
-    canvas.drawPath(flame, _fl(const Color(0xFFF7BE72)));
-
-    // 桌面线、三脚架 + 石棉网
     canvas.drawLine(p(0.20, 0.97), p(0.80, 0.97), _ln(h, metal, 1.4));
+    _lamp(canvas, w, h, 0.50, 0.84, 0.97, line);
+
     final netY = 0.62 * h;
     canvas.drawLine(
-      Offset(0.30 * w, netY),
-      Offset(0.70 * w, netY),
-      _ln(h, metal, 2.0),
+      Offset(0.25 * w, netY + 0.01 * h),
+      Offset(0.75 * w, netY + 0.01 * h),
+      _ln(h, const Color(0xFFB8BFCB), 3.0),
     );
     for (final x in [0.32, 0.68]) {
       canvas.drawLine(
@@ -838,11 +838,10 @@ class _ApparatusPainter extends CustomPainter {
       );
     }
 
-    // 烧杯：热水
-    final bk = Rect.fromLTRB(0.28 * w, 0.20 * h, 0.72 * w, netY);
-    final waterTop = 0.36 * h;
+    // 烧杯：热水（水面在杯口下方）
+    final bk = Rect.fromLTRB(0.28 * w, 0.30 * h, 0.72 * w, netY);
     canvas.drawRect(
-      Rect.fromLTRB(bk.left, waterTop, bk.right, bk.bottom),
+      Rect.fromLTRB(bk.left, 0.40 * h, bk.right, bk.bottom),
       _fl(const Color(0xFF8FD0F2)),
     );
     canvas.drawPath(
@@ -858,26 +857,26 @@ class _ApparatusPainter extends CustomPainter {
       Offset(bk.left + 0.012 * w, bk.bottom - 0.05 * h),
       _ln(h, const Color(0xCCFFFFFF), 1.6),
     );
-    // 铜片：浮在水面（略高出水面），两端各一块物质
-    final cu = Rect.fromLTRB(0.31 * w, 0.335 * h, 0.69 * w, 0.365 * h);
+    // 铜片：横盖在杯口上，两端伸出杯外
+    final cu = Rect.fromLTRB(0.25 * w, 0.27 * h, 0.75 * w, 0.30 * h);
     canvas.drawRRect(
       RRect.fromRectAndRadius(cu, Radius.circular(h * .01)),
       _fl(const Color(0xFFC98A5A)),
     );
-    // 白磷（左，淡黄白）、红磷（右，暗红）
+    // 白磷（左）、红磷（右）贴着铜片放
     canvas.drawOval(
       Rect.fromCenter(
-        center: p(0.39, 0.298),
+        center: p(0.39, 0.255),
         width: 0.07 * w,
-        height: 0.05 * h,
+        height: 0.04 * h,
       ),
       _fl(const Color(0xFFF4EBC0)),
     );
     canvas.drawOval(
       Rect.fromCenter(
-        center: p(0.61, 0.298),
+        center: p(0.61, 0.255),
         width: 0.07 * w,
-        height: 0.05 * h,
+        height: 0.04 * h,
       ),
       _fl(const Color(0xFFB23A3A)),
     );
@@ -890,10 +889,162 @@ class _ApparatusPainter extends CustomPainter {
       ),
       _fl(const Color(0xFFF4EBC0)),
     );
-    // 热水的细气泡
-    for (final c in [p(0.36, 0.50), p(0.60, 0.46), p(0.44, 0.42)]) {
+    for (final c in [p(0.36, 0.52), p(0.62, 0.48), p(0.44, 0.45)]) {
       canvas.drawCircle(c, h * 0.014, _fl(const Color(0xCCFFFFFF)));
     }
+  }
+
+  /// 酒精灯：灯体、灯芯、火焰（[cx] 中心横坐标比例，[top]/[bottom] 灯体纵向范围比例）。
+  void _lamp(
+    Canvas canvas,
+    double w,
+    double h,
+    double cx,
+    double top,
+    double bottom,
+    Paint line,
+  ) {
+    final lamp = Rect.fromLTRB(
+      (cx - 0.10) * w,
+      top * h,
+      (cx + 0.10) * w,
+      bottom * h,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(lamp, Radius.circular(h * .04)),
+      _fl(const Color(0x55D6EBFF)),
+    );
+    canvas.drawRect(
+      Rect.fromLTRB(
+        (cx - 0.10) * w,
+        (bottom - 0.05) * h,
+        (cx + 0.10) * w,
+        bottom * h,
+      ),
+      _fl(const Color(0xFFE6E2C0)),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(lamp, Radius.circular(h * .04)),
+      line,
+    );
+    canvas.drawRect(
+      Rect.fromLTRB(
+        (cx - 0.015) * w,
+        (top - 0.04) * h,
+        (cx + 0.015) * w,
+        top * h,
+      ),
+      _fl(const Color(0xFF8E9BB0)),
+    );
+    final flame = Path()
+      ..moveTo(cx * w, (top - 0.20) * h)
+      ..quadraticBezierTo(
+        (cx + 0.045) * w,
+        (top - 0.10) * h,
+        (cx + 0.02) * w,
+        (top - 0.04) * h,
+      )
+      ..lineTo((cx - 0.02) * w, (top - 0.04) * h)
+      ..quadraticBezierTo(
+        (cx - 0.045) * w,
+        (top - 0.10) * h,
+        cx * w,
+        (top - 0.20) * h,
+      );
+    canvas.drawPath(flame, _fl(const Color(0xFFF7BE72)));
+  }
+
+  /// 实验活动 4 燃烧条件的探究（课本 P188 书页 181）：取大小相同的小木块和小煤块，分别用坩埚钳夹住，
+  /// 同时放到酒精灯火焰上加热；另用蜡烛和烧杯：点燃的蜡烛罩上烧杯，说明燃烧需要氧气。
+  void _burnBlocks(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    const edge = Color(0xFF7F9ABF);
+    const metal = Color(0xFF8E9BB0);
+    final line = _ln(h, edge);
+    Offset p(double x, double y) => Offset(x * w, y * h);
+
+    canvas.drawLine(p(0.04, 0.95), p(0.96, 0.95), _ln(h, metal, 1.4));
+    // 左：酒精灯 + 两把坩埚钳各夹一块（小木块、小煤块）停在火焰上方
+    _lamp(canvas, w, h, 0.26, 0.78, 0.95, line);
+    final blockY = 0.57 * h;
+    final wood = Rect.fromCenter(
+      center: Offset(0.215 * w, blockY),
+      width: 0.07 * w,
+      height: 0.07 * h,
+    );
+    final coal = Rect.fromCenter(
+      center: Offset(0.305 * w, blockY),
+      width: 0.07 * w,
+      height: 0.07 * h,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(wood, Radius.circular(h * .008)),
+      _fl(const Color(0xFFD9B27A)),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(coal, Radius.circular(h * .012)),
+      _fl(const Color(0xFF3A3D44)),
+    );
+    final tongs = _ln(h, metal, 1.6);
+    canvas.drawLine(
+      Offset(0.20 * w, blockY - 0.035 * h),
+      Offset(0.15 * w, 0.30 * h),
+      tongs,
+    );
+    canvas.drawLine(
+      Offset(0.23 * w, blockY - 0.035 * h),
+      Offset(0.185 * w, 0.30 * h),
+      tongs,
+    );
+    canvas.drawLine(
+      Offset(0.29 * w, blockY - 0.035 * h),
+      Offset(0.335 * w, 0.30 * h),
+      tongs,
+    );
+    canvas.drawLine(
+      Offset(0.32 * w, blockY - 0.035 * h),
+      Offset(0.37 * w, 0.30 * h),
+      tongs,
+    );
+
+    // 右：蜡烛（点燃）和罩在上面的烧杯
+    final cx = 0.72 * w;
+    canvas.drawRect(
+      Rect.fromLTRB(cx - 0.03 * w, 0.76 * h, cx + 0.03 * w, 0.95 * h),
+      _fl(const Color(0xFFF6F1E4)),
+    );
+    canvas.drawRect(
+      Rect.fromLTRB(cx - 0.03 * w, 0.76 * h, cx + 0.03 * w, 0.95 * h),
+      _ln(h, const Color(0xFFD8D1BE), .7)..style = PaintingStyle.stroke,
+    );
+    canvas.drawLine(
+      Offset(cx, 0.76 * h),
+      Offset(cx, 0.72 * h),
+      _ln(h, const Color(0xFF55627A), .7),
+    );
+    final fl = Path()
+      ..moveTo(cx, 0.60 * h)
+      ..quadraticBezierTo(cx + 0.03 * w, 0.67 * h, cx + 0.012 * w, 0.72 * h)
+      ..lineTo(cx - 0.012 * w, 0.72 * h)
+      ..quadraticBezierTo(cx - 0.03 * w, 0.67 * h, cx, 0.60 * h);
+    canvas.drawPath(fl, _fl(const Color(0xFFF7BE72)));
+    // 倒扣的烧杯：杯口朝下，罩住蜡烛，杯口落在桌面上
+    final bk = Rect.fromLTRB(cx - 0.11 * w, 0.40 * h, cx + 0.11 * w, 0.95 * h);
+    canvas.drawRect(bk, _fl(const Color(0x33D6EBFF)));
+    canvas.drawPath(
+      Path()
+        ..moveTo(bk.left, bk.bottom)
+        ..lineTo(bk.left, bk.top)
+        ..lineTo(bk.right, bk.top)
+        ..lineTo(bk.right, bk.bottom),
+      line,
+    );
+    canvas.drawLine(
+      Offset(bk.left + 0.012 * w, bk.top + 0.05 * h),
+      Offset(bk.left + 0.012 * w, bk.bottom - 0.1 * h),
+      _ln(h, const Color(0xCCFFFFFF), 1.6),
+    );
   }
 
   /// 电解水（课本 P78 装置）：水槽里两支倒立的玻璃管（各套一根电极），通直流电；

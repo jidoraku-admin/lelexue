@@ -8,7 +8,8 @@ const _cases = {
   'u06l3': ('u06.l3', 'co2Prep'),
   'u04x3': ('u04.x3', 'purifier'),
   'u05x4': ('u05.x4', 'oxyMaker'),
-  'u07a4': ('u07.a4', 'burnCond'),
+  'u07a4': ('u07.a4', 'burnBlocks'),
+  'u07l1': ('u07.l1', 'burnCopper'),
 };
 
 void main() {
