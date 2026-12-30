@@ -10,8 +10,8 @@ import 'asset_paths.dart';
 List<String> textbookPointAssetKeys({
   String edition = defaultChineseEdition,
   String volume = defaultChineseVolume,
-}) => chineseAssetKeys(
-  'chinese-g3a-textbook-point-items.json',
+}) => chineseVolumeFileKeys(
+  'textbook-point-items',
   edition: edition,
   volume: volume,
 );
@@ -113,14 +113,16 @@ List<String> gardenAssetKeys(
   volume: volume,
 );
 
-/// 读取第 1–8 单元园地类题组；缺文件或坏文件跳过，不抛错。
+/// 读取各单元的园地类题组（[units] 取自目录，缺省 1–8 只为兼容旧调用）；
+/// 缺文件或坏文件跳过，不抛错。
 Future<List<TextbookPointGroup>> loadGardenItems(
   AssetBundle bundle, {
   String edition = defaultChineseEdition,
   String volume = defaultChineseVolume,
+  Iterable<int> units = const [1, 2, 3, 4, 5, 6, 7, 8],
 }) async {
   final out = <TextbookPointGroup>[];
-  for (var u = 1; u <= 8; u++) {
+  for (final u in units) {
     for (final key in gardenAssetKeys(u, edition: edition, volume: volume)) {
       try {
         final text = await bundle.loadString(key);

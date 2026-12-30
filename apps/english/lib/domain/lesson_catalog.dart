@@ -82,13 +82,14 @@ String? lessonBankType(LessonStepKind k) => switch (k) {
   }
 }
 
-/// 题型题库的作答结果换星级：正确率 ≥60% 1★、≥80% 2★、全对 3★。
+/// 作答结果换星级（EN-T-804，掌握审计 v2）：首答正确率 ≥80% 1★、≥90% 2★、全对 3★；
+/// 不到 80% 不给星（但不扣血不惩罚，课卡标「还需再练」，已有的星只升不降）。
 int bankStepStars(int score, int total) {
   if (total <= 0) return 0;
   final r = score / total;
   if (r >= 1) return 3;
-  if (r >= 0.8) return 2;
-  return r >= 0.6 ? 1 : 0;
+  if (r >= 0.9) return 2;
+  return r >= 0.8 ? 1 : 0;
 }
 
 /// 听选、补全对话一组至少的题数（EN-T-490④）：本课不够时用前面课的题补。

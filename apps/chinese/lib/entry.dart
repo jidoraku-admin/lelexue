@@ -54,6 +54,7 @@ import 'domain/mastery_publisher.dart';
 import 'domain/minor_mode.dart';
 import 'domain/radical_pick_adapter.dart';
 import 'domain/review_book.dart';
+import 'data/chinese_editions.dart';
 import 'domain/textbook_toc.dart';
 import 'domain/textbook_point_adapter.dart';
 import 'data/textbook_point_items.dart';
@@ -175,9 +176,100 @@ Widget buildSubjectEntry({
   ChineseProgressSync? progressSync,
   Future<List<ConceptAnimation>> Function()? animationLoader,
   Future<UnitLearn?> Function(int unit)? unitLearnLoader,
+  Future<ChineseEditions> Function()? editionsLoader,
 }) {
-  final ed = edition ?? defaultChineseEdition;
-  final vol = volume ?? defaultChineseVolume;
+  Widget build(String ed, String vol) => _buildChineseEntry(
+    ed: ed,
+    vol: vol,
+    userId: userId,
+    onExit: onExit,
+    tocLoader: tocLoader,
+    loader: loader,
+    onAnswer: onAnswer,
+    storyLoader: storyLoader,
+    wordChainLoader: wordChainLoader,
+    masteryLoader: masteryLoader,
+    storage: storage,
+    masterySender: masterySender,
+    knowledgeMapLoader: knowledgeMapLoader,
+    minorStateTransport: minorStateTransport,
+    clock: clock,
+    sessionToken: sessionToken,
+    renewToken: renewToken,
+    progressSync: progressSync,
+    animationLoader: animationLoader,
+    unitLearnLoader: unitLearnLoader,
+  );
+  // 没指定版本、册：沿用缺省册，不经异步（与单册时代行为一致）。
+  if (edition == null && volume == null) {
+    return build(defaultChineseEdition, defaultChineseVolume);
+  }
+  // hub 选了册：按 editions.json 校验，未发布或未知回落默认册。
+  return _ResolvedVolume(
+    edition: edition,
+    volume: volume,
+    editionsLoader: editionsLoader ?? ChineseEditions.load,
+    builder: build,
+  );
+}
+
+/// 把 hub 传来的版本、册按 editions.json 解析后再建入口。
+class _ResolvedVolume extends StatefulWidget {
+  const _ResolvedVolume({
+    required this.edition,
+    required this.volume,
+    required this.editionsLoader,
+    required this.builder,
+  });
+  final String? edition;
+  final String? volume;
+  final Future<ChineseEditions> Function() editionsLoader;
+  final Widget Function(String edition, String volume) builder;
+
+  @override
+  State<_ResolvedVolume> createState() => _ResolvedVolumeState();
+}
+
+class _ResolvedVolumeState extends State<_ResolvedVolume> {
+  late final Future<ChineseEditions> _editions = widget.editionsLoader();
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<ChineseEditions>(
+    future: _editions,
+    builder: (context, snap) {
+      final eds = snap.data;
+      if (eds == null) return const Center(child: CircularProgressIndicator());
+      final (ed, vol) = eds.resolve(widget.edition, widget.volume);
+      return KeyedSubtree(
+        key: ValueKey('chinese-volume-$ed-$vol'),
+        child: widget.builder(ed, vol),
+      );
+    },
+  );
+}
+
+Widget _buildChineseEntry({
+  required String ed,
+  required String vol,
+  required UserId userId,
+  required VoidCallback onExit,
+  Future<TextbookToc> Function()? tocLoader,
+  Future<ChineseUnitData> Function()? loader,
+  AnswerReporter? onAnswer,
+  Future<StoryChapter> Function(int chapter)? storyLoader,
+  Future<List<WordChainRound>> Function()? wordChainLoader,
+  Future<ChineseMastery> Function()? masteryLoader,
+  ProgressStorage? storage,
+  ChineseMasterySender? masterySender,
+  Future<ChineseKnowledgeMap> Function()? knowledgeMapLoader,
+  MinorStateTransport? minorStateTransport,
+  DateTime Function()? clock,
+  String? Function()? sessionToken,
+  Future<String?> Function(String? failed)? renewToken,
+  ChineseProgressSync? progressSync,
+  Future<List<ConceptAnimation>> Function()? animationLoader,
+  Future<UnitLearn?> Function(int unit)? unitLearnLoader,
+}) {
   return ChineseEntry(
     unitLearnLoader: unitLearnLoader,
     animationLoader: animationLoader,
@@ -186,7 +278,7 @@ Widget buildSubjectEntry({
     userId: userId,
     onExit: onExit,
     tocLoader:
-        tocLoader ?? () => loadTextbookToc(edition: edition, volume: volume),
+        tocLoader ?? () => loadTextbookToc(edition: ed, volume: vol),
     loader: loader,
     unitLoader: (unit) => loadUnitData(unit, null, ed, vol),
     unitWordChainLoader: (unit) => loadWordChainRounds(unit, null, ed, vol),
@@ -541,15 +633,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ).then((g) {
       if (mounted) setState(() => _spotPassages = g);
     }, onError: (_) {});
-    loadGardenItems(
-      rootBundle,
-      edition: widget.edition,
-      volume: widget.volume,
-    ).then((g) {
-      if (mounted && g.isNotEmpty) {
-        setState(() => _pointGroups = [..._pointGroups, ...g]);
-      }
-    }, onError: (_) {});
     loadAfterClassItems(
       rootBundle,
       edition: widget.edition,
@@ -577,6 +660,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
       _unit = toc.firstUnit;
       _data = _loadUnit(_unit);
     });
+    // 园地类题组按目录的单元数读取（不再固定 1–8）。
+    loadGardenItems(
+      rootBundle,
+      edition: widget.edition,
+      volume: widget.volume,
+      units: toc.unitNumbers,
+    ).then((g) {
+      if (mounted && g.isNotEmpty) {
+        setState(() => _pointGroups = [..._pointGroups, ...g]);
+      }
+    }, onError: (_) {});
     // 失败由 FutureBuilder 显示；先挂空处理，避免首帧前出现未处理异常。
     _data!.then((_) {}, onError: (_) {});
     _loadRounds(_unit);
