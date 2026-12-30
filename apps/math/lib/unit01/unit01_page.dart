@@ -37,6 +37,7 @@ class Unit01Page extends StatefulWidget {
     this.initialIndex = 0,
     this.onPositionChanged,
     this.onItemResult,
+    this.onItemAnswered,
     this.onSettled,
   });
 
@@ -52,6 +53,9 @@ class Unit01Page extends StatefulWidget {
 
   /// 每道题首次作答后回调（题号，是否答对），上层据此维护错题本（MA-46-e）。
   final void Function(String itemId, bool correct)? onItemResult;
+
+  /// 同 [onItemResult]，但给整题（含 itemId 与 kpId）。
+  final void Function(Unit01Item item, bool correct)? onItemAnswered;
 
   /// 进入结算页（一组做完）时回调，每个阶段只一次；参数＝是否应用挑战阶段（MA-187：课页灯据此点亮）。
   final void Function(bool applyPhase)? onSettled;
@@ -111,7 +115,7 @@ class _Unit01PageState extends State<Unit01Page> {
   /// 连续答错题数（只数首次作答；答对归零）。达 2 提示「先看一遍学习」。
   int _wrongRun = 0;
 
-  /// 本组已答对的题号（「本次学会了」小结用）。
+  /// 本组已答对的题号 itemId（小结「本次答对了 N 道题」和「学到了什么」列表用，MA-203）。
   final Set<String> _learned = {};
 
   /// 本轮（本组）首次作答的成绩；「再玩一组」「再来一组」时清零，结算页只用它（MA-184）。
@@ -344,7 +348,7 @@ class _Unit01PageState extends State<Unit01Page> {
         !isRetry &&
         widget.learnLesson != null &&
         widget.onBackToLearn != null &&
-        _requeued.add(item.id)) {
+        _requeued.add(item.itemId)) {
       _retry.add(item);
     }
     if (!_recorded && !isRetry) {
@@ -357,12 +361,13 @@ class _Unit01PageState extends State<Unit01Page> {
       }
       final tracker = _applyPhase ? _applyTracker : _tracker;
       tracker.record(item.id, correct);
-      widget.onItemResult?.call(item.id, correct);
+      widget.onItemResult?.call(item.itemId, correct);
+      widget.onItemAnswered?.call(item, correct);
       final drafts = tracker.takeNewDrafts();
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
     if (correct) {
-      (_applyPhase ? _applyLearned : _learned).add(item.id);
+      (_applyPhase ? _applyLearned : _learned).add(item.itemId);
       final delay = widget.autoAdvanceDelay;
       if (delay != null) {
         final at = _index;
@@ -447,7 +452,7 @@ class _Unit01PageState extends State<Unit01Page> {
           // 在步骤流里「完成，回到课」就是回课，不再另放一个「回到课」。
           learned: mathLearnedItems([
             for (final it in widget.applyItems)
-              if (_applyLearned.contains(it.id))
+              if (_applyLearned.contains(it.itemId))
                 (title: it.prompt, hint: it.hint),
           ]),
           onReplay: _replayApply,
@@ -501,7 +506,7 @@ class _Unit01PageState extends State<Unit01Page> {
         learned: mathLearnedItems([
           // 0 分时也列出本组题目的讲解，不让「学到了什么」整块消失。
           for (final it in _base)
-            if (_roundCorrect == 0 || _learned.contains(it.id))
+            if (_roundCorrect == 0 || _learned.contains(it.itemId))
               (title: it.prompt, hint: it.hint),
         ]),
         onReplay: _restartGroup,
@@ -517,7 +522,7 @@ class _Unit01PageState extends State<Unit01Page> {
         Text(
           _learned.isEmpty
               ? '这一轮还没有一次答对的题，看看上面的讲解'
-              : '本次学会了 ${_learned.length} 个知识点',
+              : '本次答对了 ${_learned.length} 道题',
           key: const Key('learned-summary'),
         ),
         if (_remaining > 0) ...[

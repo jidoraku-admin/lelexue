@@ -49,7 +49,7 @@ void main() {
     expect(find.byKey(const Key('streak')), findsNothing);
     await answer('对');
     await next();
-    expect(find.text('本次学会了 3 个知识点'), findsOneWidget);
+    expect(find.text('本次答对了 3 道题'), findsOneWidget);
   });
 
   // MA-46-b：随时可停不丢进度。
@@ -75,7 +75,7 @@ void main() {
     await tester.tap(find.byKey(const Key('practice-pause')));
     await tester.pump();
     expect(find.text('本轮答对 1 / 1 题'), findsOneWidget);
-    expect(find.text('本次学会了 1 个知识点'), findsOneWidget);
+    expect(find.text('本次答对了 1 道题'), findsOneWidget);
   });
 
   // MA-106 C6：一题没答点「先到这里」不出 0 题结算，回到上一页。
@@ -137,7 +137,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
     expect(find.byKey(const Key('summary')), findsOneWidget);
-    expect(find.text('本次学会了 2 个知识点'), findsOneWidget);
+    expect(find.text('本次答对了 2 道题'), findsOneWidget);
   });
 
   // MA-46-b：连续答错 2 题提示先看一遍学习。

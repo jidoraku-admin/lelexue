@@ -386,12 +386,18 @@ class _MathEntryState extends State<MathEntry> {
   }
 
   // 错题本：每题首次作答后记录，答对移出（MA-46-e）。
-  void _onItemResult(LessonSpec lesson, String itemId, bool correct) {
+  void _onItemResult(
+    LessonSpec lesson,
+    String itemId,
+    bool correct, [
+    String? kpId,
+  ]) {
     _wrongBook = recordWrongBook(
       _wrongBook,
       learnLessonId(lesson),
       itemId,
       correct,
+      legacyKpId: kpId,
     );
     _wrongRepo?.save(_wrongBook);
   }
@@ -403,7 +409,8 @@ class _MathEntryState extends State<MathEntry> {
     final items = recycleItems(
       parseUnit01Items(observeSource, allowedGames: spec?.allowedGames),
       wrong,
-      (i) => i.id,
+      (i) => i.itemId,
+      legacyIdOf: (i) => i.kpId,
     );
     if (items.isEmpty) return;
     Navigator.of(context).push(
@@ -422,7 +429,8 @@ class _MathEntryState extends State<MathEntry> {
           body: Unit01Page(
             items: items,
             spec: spec,
-            onItemResult: (id, ok) => _onItemResult(lesson, id, ok),
+            onItemAnswered: (item, ok) =>
+                _onItemResult(lesson, item.itemId, ok, item.kpId),
           ),
         ),
       ),
@@ -528,7 +536,8 @@ class _MathEntryState extends State<MathEntry> {
           loadAsset: (f) async =>
               filterItemsByKnowledgePoints(await read(f), lesson.kpIds),
           onMasteryDrafts: _onMasteryDrafts,
-          onItemResult: (id, ok) => _onItemResult(lesson, id, ok),
+          onItemAnswered: (item, ok) =>
+              _onItemResult(lesson, item.itemId, ok, item.kpId),
           onSettled: (apply) => _markSettled(lesson, dare: apply),
           initialIndex: _positions[_posKey(lesson, kind)] ?? 0,
           onPositionChanged: (i) => _savePosition(_posKey(lesson, kind), i),
