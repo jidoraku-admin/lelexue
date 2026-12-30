@@ -274,6 +274,13 @@ class _AcceptancePageState extends State<AcceptancePage> {
                   label: '开始补一补',
                   onPressed: _openRemediation,
                 ),
+              ] else ...[
+                const SizedBox(height: 24),
+                LxButton.primary(
+                  key: const ValueKey<String>('acceptance-blocked-back'),
+                  label: '返回地图',
+                  onPressed: () => Navigator.of(context).pop(_saved),
+                ),
               ],
             ],
           ),
