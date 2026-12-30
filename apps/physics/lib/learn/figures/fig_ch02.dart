@@ -222,20 +222,28 @@ class SoundPainter extends FigurePainter {
   void _bat(Canvas canvas) {
     canvas.drawRect(const Rect.fromLTWH(262, 30, 16, 120), fill(FigColors.wall));
     canvas.drawRect(const Rect.fromLTWH(262, 30, 16, 120), stroke(FigColors.ink, 1.4));
-    // 蝙蝠
-    final b = Path()
-      ..moveTo(40, 90)
-      ..quadraticBezierTo(52, 70, 70, 80)
-      ..quadraticBezierTo(60, 90, 70, 100)
-      ..quadraticBezierTo(52, 108, 40, 90);
-    canvas.drawPath(b, fill(FigColors.ink));
-    canvas.drawCircle(const Offset(80, 90), 8, fill(FigColors.ink));
+    // 蝙蝠（侧面）：身体、头与尖耳、向上展开的翅膀（下缘是几段弧）、尾
+    final wing = Path()
+      ..moveTo(68, 88)
+      ..lineTo(30, 56)
+      ..quadraticBezierTo(38, 74, 48, 72)
+      ..quadraticBezierTo(52, 84, 60, 82)
+      ..quadraticBezierTo(60, 90, 68, 92)
+      ..close();
+    canvas.drawPath(wing, fill(FigColors.ink));
+    canvas.drawOval(Rect.fromCenter(center: const Offset(74, 94), width: 30, height: 16), fill(FigColors.ink));
+    canvas.drawCircle(const Offset(92, 90), 8, fill(FigColors.ink));
+    canvas.drawPath(Path()..addPolygon(const [Offset(87, 84), Offset(88, 72), Offset(94, 83)], true), fill(FigColors.ink));
+    canvas.drawPath(Path()..addPolygon(const [Offset(93, 83), Offset(98, 72), Offset(99, 85)], true), fill(FigColors.ink));
+    canvas.drawCircle(const Offset(95, 90), 1.4, fill(Colors.white));
+    canvas.drawLine(const Offset(60, 98), const Offset(44, 108), stroke(FigColors.ink, 3));
     for (var i = 0; i < 3; i++) {
-      drawArc(canvas, const Offset(88, 90), 20.0 + i * 18, -0.5, 0.5, color: FigColors.sound.withAlpha(255 - i * 70), width: 2);
+      drawArc(canvas, const Offset(100, 90), 20.0 + i * 18, -0.5, 0.5, color: FigColors.sound.withAlpha(255 - i * 70), width: 2);
     }
-    drawArrow(canvas, const Offset(150, 124), const Offset(100, 124), color: FigColors.rayEdge, width: 2);
-    drawText(canvas, '回声', const Offset(125, 140), bold: true, color: FigColors.rayEdge);
-    drawText(canvas, '发出超声', const Offset(150, 52), bold: true, color: FigColors.sound);
+    // 回声：从墙面出发，回到蝙蝠
+    drawArrow(canvas, const Offset(258, 116), const Offset(104, 100), color: FigColors.rayEdge, width: 2);
+    drawText(canvas, '回声', const Offset(170, 126), bold: true, color: FigColors.rayEdge);
+    drawText(canvas, '发出超声', const Offset(150, 54), bold: true, color: FigColors.sound);
     drawText(canvas, '墙', const Offset(270, 162), bold: true);
     drawText(canvas, '靠回声的方向和时间判断位置', const Offset(160, 14), bold: true);
   }

@@ -45,13 +45,14 @@ class StraightLightPainter extends FigurePainter {
 
   // 阳光穿过树叶缝隙：三束笔直的光，地上三个光斑（光斑位置 = 太阳—缝隙连线延长到地面）。
   void _beam(Canvas canvas) {
-    const sun = Offset(40, 28);
-    canvas.drawCircle(sun, 15, fill(const Color(0xFFFFD54F)));
-    const leafY = 78.0, groundY = 150.0;
-    const gapCenters = [90.0, 112.0, 134.0];
+    // 太阳很远，到达地面的光近似平行：所有光线同一方向（与竖直夹角 a），穿过缝隙落到地面。
+    const sun = Offset(34, 22);
+    canvas.drawCircle(sun, 14, fill(const Color(0xFFFFD54F)));
+    const leafY = 78.0, groundY = 150.0, topY = 6.0;
+    final tanA = math.tan(rad(20));
+    const gapCenters = [100.0, 122.0, 144.0];
     const gapHalf = 6.0;
-    // 树叶层：缝隙之间的绿块
-    final edges = <double>[58, for (final g in gapCenters) ...[g - gapHalf, g + gapHalf], 196];
+    final edges = <double>[66, for (final g in gapCenters) ...[g - gapHalf, g + gapHalf], 206];
     for (var i = 0; i < edges.length; i += 2) {
       canvas.drawRRect(
         RRect.fromRectAndRadius(
@@ -65,29 +66,27 @@ class StraightLightPainter extends FigurePainter {
       const Rect.fromLTWH(0, groundY, kFigW, kFigH - groundY),
       fill(const Color(0xFFD7CCC8)),
     );
-    Offset onGround(double gapX) {
-      final t = (groundY - sun.dy) / (leafY - sun.dy);
-      return Offset(sun.dx + (gapX - sun.dx) * t, groundY);
-    }
-
+    double xAt(double gapX, double y) => gapX + (y - leafY) * tanA;
     for (final g in gapCenters) {
-      final end = onGround(g);
-      // 光束：太阳到缝隙两边延长到地面的楔形
+      final end = Offset(xAt(g, groundY), groundY);
       final wedge = Path()
-        ..moveTo(sun.dx, sun.dy)
-        ..lineTo(onGround(g - gapHalf).dx, groundY)
-        ..lineTo(onGround(g + gapHalf).dx, groundY)
+        ..moveTo(xAt(g - gapHalf, topY), topY)
+        ..lineTo(xAt(g + gapHalf, topY), topY)
+        ..lineTo(xAt(g + gapHalf, groundY), groundY)
+        ..lineTo(xAt(g - gapHalf, groundY), groundY)
         ..close();
       canvas.drawPath(wedge, fill(FigColors.ray.withAlpha(70)));
-      canvas.drawLine(sun, end, stroke(FigColors.rayEdge, 1.4));
-      drawMidArrow(canvas, Offset(g, leafY), end, t: 0.5);
+      final top = Offset(xAt(g, topY), topY);
+      canvas.drawLine(top, end, stroke(FigColors.rayEdge, 1.4));
+      drawMidArrow(canvas, top, end, t: 0.45);
       canvas.drawOval(
         Rect.fromCenter(center: Offset(end.dx, groundY + 8), width: 26, height: 8),
         fill(const Color(0xFFFFE082)),
       );
     }
-    drawText(canvas, '太阳', const Offset(40, 50), anchor: const Offset(0.5, 0));
-    drawText(canvas, '树叶缝隙', const Offset(228, 76), anchor: const Offset(0, 0.5));
+    drawText(canvas, '太阳', const Offset(34, 46), size: 12);
+    drawText(canvas, '太阳离得很远，光近似平行', const Offset(8, 168), anchor: const Offset(0, 0.5), size: 12);
+    drawText(canvas, '树叶缝隙', const Offset(214, 76), anchor: const Offset(0, 0.5));
     drawText(canvas, '光斑', const Offset(292, 166), color: FigColors.rayEdge, bold: true);
   }
 
@@ -687,8 +686,7 @@ class DispersionPainter extends FigurePainter {
         stroke(kRainbowColors[i], 8),
       );
     }
-    canvas.drawCircle(const Offset(20, 24), 12, fill(const Color(0xFFFFD54F)));
-    drawText(canvas, '太阳', const Offset(20, 46), anchor: const Offset(0.5, 0.5));
+    drawText(canvas, '背对太阳，面对雨幕', const Offset(110, 16), size: 12, bold: true);
     drawText(canvas, '彩虹', const Offset(110, 128), bold: true);
     // 电视屏幕：放大看是红绿蓝三色小点
     canvas.drawRRect(

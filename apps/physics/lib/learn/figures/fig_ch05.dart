@@ -86,7 +86,7 @@ import 'fig_geom.dart';
     if (showImage) {
       drawArrow(canvas, p(img.x, 0), imgPt, color: FigColors.image, width: 3, head: 7);
       if (showLabels) {
-        drawText(canvas, '像', imgPt + const Offset(15, 0), bold: true, color: FigColors.image);
+        drawText(canvas, '像', p(img.x, 0) + const Offset(15, -12), bold: true, color: FigColors.image);
       }
     }
   } else {
@@ -167,7 +167,7 @@ class LensConceptPainter extends FigurePainter {
       }
       final focus = Offset(lx + (k == 0 ? fPx : -fPx), cy);
       canvas.drawCircle(focus, 3, fill(FigColors.hi));
-      drawText(canvas, k == 0 ? '焦点 F' : '虚焦点 F', focus + Offset(0, k == 0 ? 16 : 30), bold: true, color: FigColors.hi);
+      drawText(canvas, k == 0 ? '焦点 F' : '虚焦点 F', focus + Offset(0, k == 0 ? 16 : 46), bold: true, color: FigColors.hi);
       drawText(canvas, k == 0 ? '凸透镜：会聚' : '凹透镜：发散', Offset(lx, 16), bold: true);
     }
   }
@@ -195,7 +195,7 @@ class LensConceptPainter extends FigurePainter {
     drawText(canvas, '球心', c1 + const Offset(0, 14), bold: true);
     drawText(canvas, '球心', c2 + const Offset(0, 14), bold: true);
     canvas.drawCircle(const Offset(cx, cy), 4, fill(FigColors.hi));
-    drawText(canvas, '光心 O', const Offset(cx, cy - 34), bold: true, color: FigColors.hi);
+    drawText(canvas, '光心 O', const Offset(cx, cy - 52), bold: true, color: FigColors.hi);
     drawText(canvas, '主光轴', const Offset(40, cy - 12), bold: true);
     // 过光心的光线：直线通过
     const a = Offset(60, 44), b = Offset(260, 140);
@@ -477,7 +477,7 @@ class EyePainter extends FigurePainter {
       }
     }
     if (s >= 1) {
-      drawText(canvas, '晶状体', w(_lensX, -44), size: 12);
+      drawText(canvas, '晶状体', w(_lensX + 14, -42), size: 12);
       drawText(canvas, '视网膜', w(246, -30), size: 12, bold: true, color: FigColors.image, anchor: const Offset(0, 0.5));
       if (withGlass) drawText(canvas, '眼镜', w(_glassX, -48), size: 12);
       drawText(canvas, '远处来的平行光', w(-14, 62), size: 12, anchor: const Offset(0, 0.5));
@@ -492,20 +492,21 @@ class EyePainter extends FigurePainter {
       const s = 0.5;
       Offset w(double x, double y) => Offset(ox, 100) + Offset(x * s, -y * s);
       _eyeball(canvas, w, s);
-      final f = near ? eyeFocalForObject(180, _retina) : _retina;
-      _lens(canvas, w(_lensX, 0), 30 * s, (300 / f + 2) * s);
+      final f = near ? eyeFocalForObject(110, _retina) : _retina;
+      _lens(canvas, w(_lensX, 0), 30 * s, (1200 / f - 4) * s);
       canvas.drawLine(w(-20, 0), w(240, 0), stroke(FigColors.normal, 0.8));
       for (final y in [-18.0, 18.0]) {
         // 近处物点在晶状体前 180 处，光线发散；远处物点光线平行
-        final r0 = near ? RayState(_lensX - 180, 0, y / 180) : RayState(-20, y, 0);
+        final r0 = near ? RayState(_lensX - 110, 0, y / 110) : RayState(-20, y, 0);
         final r = r0.advance(_lensX).throughLens(_lensX, f);
-        final start = near ? w(-20, (y / 180) * 160) : w(-20, y);
+        final start = near ? w(0, 0) : w(-20, y);
         final mid = w(_lensX, r0.advance(_lensX).y);
         final end = w(240, r.advance(240).y);
         canvas.drawLine(start, mid, stroke(FigColors.rayEdge, 1.3));
         canvas.drawLine(mid, end, stroke(FigColors.rayEdge, 1.3));
       }
       canvas.drawCircle(w(240, 0), 3, fill(FigColors.hi));
+      if (near) canvas.drawCircle(w(0, 0), 3, fill(FigColors.obj));
       drawText(canvas, near ? '看近处：晶状体变厚' : '看远处：晶状体变薄', Offset(ox + 78, 24), bold: true);
       drawText(canvas, near ? '近处物点发出的光发散' : '远处来的光近似平行', Offset(ox + 78, 150), size: 12);
     }
