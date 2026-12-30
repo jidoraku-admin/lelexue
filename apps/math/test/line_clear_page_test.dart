@@ -92,15 +92,15 @@ void main() {
 
     // 先把 2 和 3 放进同一行：剩下 7、8 再也凑不满 5 格和 10 格。
     await put(3, 0);
-    expect(find.textContaining('凑不满剩下的行'), findsNothing);
+    expect(find.textContaining('凑不满行'), findsNothing);
     await put(0, 0);
-    expect(find.textContaining('凑不满剩下的行'), findsOneWidget);
+    expect(find.textContaining('凑不满行'), findsOneWidget);
     expect(miss, 0); // 走进死局只提示，不判错
 
     // 撤一步：3 回到手上，棋盘回到只放了 2 的样子，再往下摆能摆完。
     await tester.tap(find.byKey(const Key('lc-undo')));
     await tester.pump();
-    expect(find.textContaining('凑不满剩下的行'), findsNothing);
+    expect(find.textContaining('凑不满行'), findsNothing);
     expect(find.byKey(const Key('lc-piece-3')), findsNothing); // 手上 3 块：3、7、8
     expect(find.byKey(const Key('lc-piece-2')), findsOneWidget);
 

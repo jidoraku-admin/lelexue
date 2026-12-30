@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import '../unit01/unit01_loader.dart' show loadMathAsset;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/audio/audio_failure.dart';
 import 'package:shared/explain/explain_all.dart';
 
 import '../catalog/math_catalog.dart';
@@ -118,6 +119,7 @@ class _LearnPageState extends State<LearnPage> {
 
   void _readAloud() {
     if (!_speaker.supported) {
+      AudioFailureReporter.report('朗读本屏', '本机没有朗读能力');
       setState(() => _speakerHint = true);
       return;
     }

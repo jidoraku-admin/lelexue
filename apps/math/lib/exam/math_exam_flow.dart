@@ -9,8 +9,7 @@ import 'package:shared/progress/progress_store.dart';
 class MathExamFlow extends StatefulWidget {
   const MathExamFlow({
     super.key,
-    this.unitNo,
-    this.scope,
+    required this.unitNo,
     required this.title,
     required this.spec,
     required this.bank,
@@ -23,9 +22,7 @@ class MathExamFlow extends StatefulWidget {
     this.nowIso = _nowIso,
   });
 
-  /// 单元测试给 [unitNo]；期中、期末给 [scope]（二选一）。
-  final int? unitNo;
-  final ExamScope? scope;
+  final int unitNo;
   final String title;
   final ExamSpec spec;
   final List<ExamQuestion> bank;
@@ -51,8 +48,7 @@ class MathExamFlow extends StatefulWidget {
 enum _Stage { loading, intro, paper, result }
 
 class _MathExamFlowState extends State<MathExamFlow> {
-  late final ExamScope _scope =
-      widget.scope ?? ExamScope.unit('u${widget.unitNo!.toString().padLeft(2, '0')}');
+  late final ExamScope _scope = ExamScope.unit('u${widget.unitNo.toString().padLeft(2, '0')}');
   late final ExamHistoryStore _store = ExamHistoryStore(
     storage: widget.storage,
     subject: SubjectCode.math,
@@ -86,7 +82,6 @@ class _MathExamFlowState extends State<MathExamFlow> {
       history: ExamComposeHistory(
         recentQuestionIds: _history.recentQuestionIds(widget.spec.defaults.excludeRecent),
         wrongKpIds: wrong,
-        seenKpIds: await _store.seenKpIds([_scope]),
       ),
       onlyKpIds: only,
     );

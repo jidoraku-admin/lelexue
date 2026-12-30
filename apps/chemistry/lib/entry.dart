@@ -1431,6 +1431,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             onBackToLearn: learnLesson == null
                 ? null
                 : (q) => _backToLearn(learnLesson, learnTitle, q),
+            twinPool: lessonPool,
           ),
           key: Key('chem-lesson-${lesson.id}-extra-$level'),
         ),
