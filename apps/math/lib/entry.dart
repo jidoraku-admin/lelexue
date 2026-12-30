@@ -368,7 +368,7 @@ class _MathEntryState extends State<MathEntry> {
       MaterialPageRoute(
         builder: (ctx) => MathExamFlow(
           unitNo: launch.unitNo,
-          title: '${mathUnitLabel(launch.unitNo)} ${spec.title} 单元测试',
+          title: '${mathUnitLabel(launch.unitNo)} 单元测试',
           spec: loaded[0] as ExamSpec,
           bank: loaded[1] as List<ExamQuestion>,
           userId: widget.userId,
