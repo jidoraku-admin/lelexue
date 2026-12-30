@@ -14,6 +14,7 @@ import 'learned_knowledge.dart';
 import 'math_settlement.dart';
 import 'angle_judge.dart' show AngleTarget;
 import 'find_angle_judge.dart';
+import 'math_verdict.dart';
 
 String findAngleFeedback(FindAngleItem item, Set<String> selected) {
   final r = judgeFindAngle(item, selected);
@@ -243,15 +244,25 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
           if (_feedback != null) ...[
             const SizedBox(height: 8),
             MathEnsureVisible(
-              child: Text(_feedback!, key: const Key('find-angle-feedback')),
+              child: (_solved || _checked)
+                  ? MathVerdict(
+                      ok: _solved,
+                      child: Text(
+                        _feedback!,
+                        key: const Key('find-angle-feedback'),
+                      ),
+                    )
+                  : Text(_feedback!, key: const Key('find-angle-feedback')),
             ),
             if (!_solved && _checked && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('find-angle-hint')),
             if (!_solved && _checked && widget.onBackToLearn != null)
-              LxButton.secondary(
-                key: const Key('find-angle-learn'),
-                label: '回去看讲解',
-                onPressed: widget.onBackToLearn,
+              MathEnsureVisible(
+                child: LxButton.secondary(
+                  key: const Key('find-angle-learn'),
+                  label: '回去看讲解',
+                  onPressed: widget.onBackToLearn,
+                ),
               ),
           ],
         ],

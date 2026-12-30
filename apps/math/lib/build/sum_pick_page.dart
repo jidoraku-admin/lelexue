@@ -10,6 +10,7 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'math_settlement.dart';
 import 'sum_pick_judge.dart';
+import 'math_verdict.dart';
 
 class SumPickPracticeLoader extends StatelessWidget {
   const SumPickPracticeLoader({
@@ -224,7 +225,17 @@ class _SumPickPageState extends State<SumPickPracticePage> {
           ),
         if (_feedback != null) ...[
           const SizedBox(height: 8),
-          Text(_feedback!, key: const Key('sum-pick-feedback')),
+          MathEnsureVisible(
+            child: (_passed || _missed)
+                ? MathVerdict(
+                    ok: _passed && !_missed,
+                    child: Text(
+                      _feedback!,
+                      key: const Key('sum-pick-feedback'),
+                    ),
+                  )
+                : Text(_feedback!, key: const Key('sum-pick-feedback')),
+          ),
           if (!_passed && _missed && item.hint != null)
             Text('视视提示：${item.hint}', key: const Key('sum-pick-hint')),
         ],

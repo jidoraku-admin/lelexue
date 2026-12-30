@@ -399,7 +399,10 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
       outlineColor: candidate.isNotEmpty ? LxColors.brandAccent : null,
       child: const SizedBox(
         width: double.infinity,
-        child: Text('合成区：满十块后，把「拿十块去换」往上拖到这里（也可以直接点它），换成高一位的一块', textAlign: TextAlign.center),
+        child: Text(
+          '合成区：满十块后，把「拿十块去换」往上拖到这里（也可以直接点它），换成高一位的一块',
+          textAlign: TextAlign.center,
+        ),
       ),
     ),
   );
