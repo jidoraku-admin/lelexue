@@ -9,6 +9,7 @@ import 'data/analytics_startup.dart';
 import 'data/english_assets.dart';
 import 'data/mastery_sender.dart';
 import 'data/progress_pull.dart';
+import 'data/feedback_backfill.dart';
 import 'data/progress_pull_scope.dart';
 import 'data/progress_sync_scope.dart';
 import 'domain/identity_service_config.dart';
@@ -57,7 +58,8 @@ Widget buildSubjectEntry({
               renewToken: renewToken,
             ),
             userId: () => userId.value,
-            child: ProgressSyncScope(
+            child: FeedbackBackfillScope(
+             child: ProgressSyncScope(
               uploader: createProgressUploader(
                 userId: () => userId.value,
                 sessionToken: sessionToken,
@@ -71,6 +73,7 @@ Widget buildSubjectEntry({
                     playtimeConfigSource ??
                     createPlaytimeConfigSource(sessionToken: sessionToken),
               ),
+            ),
             ),
           ),
         ),
