@@ -197,7 +197,7 @@ class _FormulaStepState extends State<_FormulaStep> {
                 LxButton.primary(
                   key: const Key('formula-next'),
                   onPressed: () => widget.onDone(_firstTry),
-                  label: widget.isLast ? '看本局结算' : '下一关',
+                  label: widget.isLast ? UxLabels.viewResult : '下一关',
                 ),
               ] else ...[
                 for (final r in o.reasons)
