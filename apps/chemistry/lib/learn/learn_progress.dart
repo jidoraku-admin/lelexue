@@ -1,6 +1,9 @@
 import 'dart:convert';
 
 import 'package:shared/core/core.dart';
+
+import '../content/chemistry_edition.dart';
+
 import 'package:shared/progress/progress_store.dart';
 
 /// 学习关进度（C-IN-12）：学完的课（即知识卡册里的要点卡）与上次看到的屏，随时可停不丢进度。
@@ -16,7 +19,7 @@ class LearnProgress {
   ProgressKey get _key => ProgressKey(
     subject: SubjectCode.chemistry,
     userId: userId,
-    scope: 'learn',
+    scope: chemistryProgressScope('learn'),
   );
 
   Set<String> get learnedLessons => Set.unmodifiable(_learned);

@@ -70,6 +70,7 @@ class Progress {
     List<String>? lastReviewIds,
     List<int>? learned,
     List<int>? challenged,
+    List<String>? tried,
     this.acceptancePassed = false,
     int? xp,
     this.bossAttempts = 0,
@@ -88,7 +89,20 @@ class Progress {
        reviews = reviews ?? [],
        lastReviewIds = lastReviewIds ?? [],
        learned = learned ?? [],
-       challenged = challenged ?? [];
+       challenged = challenged ?? [],
+       tried = tried ?? [];
+
+  /// 玩过但首答正确率不到 80% 的步骤关卡 id（EN-T-804：不给星，课卡标「还需再练」；
+  /// 之后拿到星就不再算）。只在本地，不含个人信息。
+  final List<String> tried;
+
+  void markTried(String levelId) {
+    if (!tried.contains(levelId)) tried.add(levelId);
+  }
+
+  /// 还需再练：玩过、但至今没拿到星的步骤。
+  bool needsRetry(String levelId) =>
+      tried.contains(levelId) && (stars[levelId] ?? 0) == 0;
 
   /// 已完成「学习关」的课号（EN-T-244，只记课号，不记个人信息）。
   final List<int> learned;
@@ -427,6 +441,7 @@ class Progress {
     'lastReviewIds': lastReviewIds,
     if (learned.isNotEmpty) 'learned': learned,
     if (challenged.isNotEmpty) 'challenged': challenged,
+    if (tried.isNotEmpty) 'tried': tried,
   };
 
   factory Progress.fromJson(Map<String, dynamic> json) => Progress(
@@ -463,5 +478,6 @@ class Progress {
     lastReviewIds: (json['lastReviewIds'] as List?)?.cast<String>(),
     learned: (json['learned'] as List?)?.cast<int>(),
     challenged: (json['challenged'] as List?)?.cast<int>(),
+    tried: (json['tried'] as List?)?.cast<String>(),
   );
 }
