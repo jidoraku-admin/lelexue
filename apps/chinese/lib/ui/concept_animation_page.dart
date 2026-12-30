@@ -129,11 +129,20 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
       step: _shot + 1,
       total: _shots.length,
       onClose: () => Navigator.of(context).maybePop(),
-      trailing: LxButton.secondary(
+      // 标题栏右侧只有 48 px 宽：整只按钮放不下，会挤成一个看不见字的白圆；改成紧凑文字按钮。
+      trailing: TextButton(
         key: const ValueKey('anim-skip'),
-        label: '跳过',
-        expand: false,
+        style: TextButton.styleFrom(
+          padding: EdgeInsets.zero,
+          minimumSize: const Size(44, 44),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          foregroundColor: LxColors.text,
+        ),
         onPressed: last ? null : () => _jump(_shots.length - 1),
+        child: const Text(
+          '跳过',
+          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),

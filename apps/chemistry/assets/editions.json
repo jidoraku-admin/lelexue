@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "subject": "chemistry",
+  "defaultEdition": "rj",
+  "defaultVolume": "g9a",
+  "editions": [
+    {
+      "code": "rj",
+      "name": "人教版",
+      "grades": [
+        {
+          "grade": 9,
+          "name": "九年级",
+          "stage": "junior",
+          "volumes": [
+            {
+              "code": "g9a",
+              "name": "上册",
+              "catalog": "rj/g9a/catalog.json",
+              "idPrefix": "chemistry.g9.v1.",
+              "status": "published"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
