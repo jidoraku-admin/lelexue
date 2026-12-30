@@ -40,6 +40,13 @@ class ProgressPullScope extends StatefulWidget {
     return w?.ok ?? Future<bool>.value(true);
   }
 
+  /// 重试取回（先前失败后，回到前台或一局结算时用）。成功返回 true，并已合并服务端进度；
+  /// 没有该作用域或没配置取回为 true。同时多次调用共用一次请求。
+  static Future<bool> retryOf(BuildContext context) {
+    final w = context.getInheritedWidgetOfExactType<_PullGate>();
+    return w?.retry() ?? Future<bool>.value(true);
+  }
+
   @override
   State<ProgressPullScope> createState() => _ProgressPullScopeState();
 }
@@ -60,6 +67,12 @@ class _ProgressPullScopeState extends State<ProgressPullScope> {
     _generation.dispose();
     super.dispose();
   }
+
+  Future<bool>? _retrying;
+
+  Future<bool> _retry() => _retrying ??= _pull().whenComplete(
+    () => _retrying = null,
+  );
 
   Future<bool> _pull() async {
     final client = widget.client;
@@ -87,16 +100,23 @@ class _ProgressPullScopeState extends State<ProgressPullScope> {
     return _PullGate(
       done: _done,
       ok: _ok,
+      retry: _retry,
       child: ProgressRefresh(notifier: _generation, child: widget.child),
     );
   }
 }
 
 class _PullGate extends InheritedWidget {
-  const _PullGate({required this.done, required this.ok, required super.child});
+  const _PullGate({
+    required this.done,
+    required this.ok,
+    required this.retry,
+    required super.child,
+  });
 
   final Future<void> done;
   final Future<bool> ok;
+  final Future<bool> Function() retry;
 
   @override
   bool updateShouldNotify(_PullGate old) => false;

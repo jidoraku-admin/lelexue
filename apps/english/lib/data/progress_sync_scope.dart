@@ -116,7 +116,13 @@ class _ProgressSyncScopeState extends State<ProgressSyncScope>
   Future<void> _flush({Future<bool>? before}) async {
     // 启动补传要等取回；取回失败后本次运行都不上传。
     if (before != null) _pullOk = await before;
-    if (!_pullOk) return; // 取回没成功过：不上传，免得本机旧数据整份替换服务端的（下次启动再取回）
+    if (!_pullOk) {
+      // 取回没成功过：先重试取回（回到前台、一局结算时）；成功并合并后才上传，
+      // 免得本机旧数据整份替换服务端另一台设备的进度。网络恢复后进度即补传。
+      if (!mounted) return;
+      _pullOk = await ProgressPullScope.retryOf(context);
+      if (!_pullOk) return;
+    }
     final sync = _sync;
     if (sync == null || widget.userId() == null) return;
     try {
