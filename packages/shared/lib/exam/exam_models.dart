@@ -165,6 +165,10 @@ class ExamSpec {
   final List<String> midtermUnitIds;
   final ExamDefaults defaults;
 
+  /// 册标识（版本＋册），用于成绩存储隔离；如 pep-g3a。
+  String get bookId => '${editionId.toLowerCase()}-${volume.toLowerCase()}'
+      .replaceAll(RegExp(r'[^a-z0-9._-]'), '-');
+
   ExamUnit? unit(String id) {
     for (final u in units) {
       if (u.unitId == id) return u;

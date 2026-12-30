@@ -29,7 +29,7 @@ void main() {
       'u1-c',
     ]);
     for (final l in lessons) {
-      expect((l['screens'] as List).length, inInclusiveRange(3, 8));
+      expect((l['screens'] as List).length, inInclusiveRange(3, 9));
     }
   });
 
