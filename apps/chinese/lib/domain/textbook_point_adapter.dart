@@ -151,6 +151,12 @@ MatchConfig? buildTextbookPointMatchConfig(
   return MatchConfig(pairs: pairs, onAnswer: onAnswer);
 }
 
+/// 字与拼音连线组属于哪一课：组 id 形如 char-link-u2-l5a；认不出（整单元的组）返回 null。
+int? pointGroupLesson(TextbookPointGroup g) {
+  final m = RegExp(r'-l(\d+)[a-z]?$').firstMatch(g.id);
+  return m == null ? null : int.parse(m.group(1)!);
+}
+
 /// 连线组的类型：右列带空缺标记「（ ）」的是字与词语连线，否则是字与拼音。
 bool isWordLinkGroup(TextbookPointGroup g) => g.items.any(
   (i) => i.pairs.any((p) => RegExp(r'[（(]\s*[）)]').hasMatch(p.$2)),

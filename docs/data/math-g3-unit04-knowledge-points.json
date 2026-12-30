@@ -101,6 +101,14 @@
         "game": "observe_choice",
         "level": 1,
         "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u04.k013",
+        "name": "用估算检验笔算结果是否合理",
+        "pages": "45",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
       }
     ]
   }

@@ -3,7 +3,7 @@ import 'package:shared/explain/explain_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:flutter_tts/flutter_tts.dart';
+import 'package:shared/narration/narration_speaker.dart';
 
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
@@ -114,15 +114,12 @@ String explainDemoHint(String demoText) => '动手试一试：${demoText.trim()}
 typedef ExplainSpeak = Future<void> Function(String text);
 
 /// 设备朗读兜底（不上传、不依赖私有库）：本屏没有配音的英文词句时，用设备中文朗读本屏文字。
+/// 由共通 NarrationSpeaker 朗读：没有语音或 4 秒没出声会提示，不再静默。
+final NarrationSpeaker _deviceZh = NarrationSpeaker();
+
 Future<void> deviceSpeakZh(String text) async {
   if (!SpeechPlayer.enabled) return;
-  try {
-    final tts = FlutterTts();
-    await tts.setLanguage('zh-CN');
-    await tts.speak(text);
-  } catch (_) {
-    // 设备没有朗读引擎时静默跳过。
-  }
+  _deviceZh.speak(text);
 }
 
 class EnglishExplainScreens extends StatelessWidget {
@@ -208,6 +205,8 @@ class _ScreenCardState extends State<_ScreenCard> {
       await f(t);
     } else {
       _player ??= SpeechPlayer();
+      // 没有录音的词（图标上的半截词）点了不出声也不弹错误提示
+      if (!await _player!.hasAudio(t)) return;
       await _player!.speak(t);
     }
   }
@@ -218,7 +217,21 @@ class _ScreenCardState extends State<_ScreenCard> {
       await (widget.deviceSpeak ?? deviceSpeakZh)(widget.text);
       return;
     }
-    for (final t in widget.speakTexts) {
+    var texts = widget.speakTexts;
+    if (f == null) {
+      // 真播放：没有录音的片段（How old、years old 这类半句）跳过；一句都没有就用设备朗读中文
+      _player ??= SpeechPlayer();
+      final ok = <String>[];
+      for (final t in texts) {
+        if (await _player!.hasAudio(t)) ok.add(t);
+      }
+      texts = ok;
+      if (texts.isEmpty) {
+        await (widget.deviceSpeak ?? deviceSpeakZh)(widget.text);
+        return;
+      }
+    }
+    for (final t in texts) {
       if (f != null) {
         await f(t);
       } else {

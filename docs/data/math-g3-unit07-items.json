@@ -3,7 +3,7 @@
     "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
     "subject": "math",
     "unit": "第 7 单元 复习与关联（人教版三年级上册，书页 92–103）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；13 个知识点，每点 6 题（k011 另含「用三个不同数字组两位数」1 题（MA-83）；k010 另含「观察物体与展开图」复习 4 题），共 91 题（MA-78 补 8 题：k013 线段图、综合题、估一估连一连 6 题，k010 圆规作线段与画角 2 题），不依赖图片"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；13 个知识点，每点 6 题（k011 另含「用三个不同数字组两位数」1 题（MA-83）；k010 另含「观察物体与展开图」复习 4 题），共 91 题（MA-78 补 8 题：k013 线段图、综合题、估一估连一连 6 题，k010 圆规作线段与画角 2 题），不依赖图片；MA-222 补 k014「用 2、5、7 组两位数」「k015 搭配两种方式对比」各 3 题（共 97 题）"
   },
   "items": [
     {
@@ -3056,7 +3056,7 @@
         "hint": "视视：A 与 B、A 与 C、B 与 C。"
       },
       "explanation": {
-        "text": "逐一数：AB、AC、BC，共 3 场。"
+        "text": "一个一个数：AB、AC、BC，共 3 场。"
       },
       "source": {
         "origin": "original",
@@ -3548,10 +3548,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：正对着一个面看，别的面被挡住了。"
+        "hint": "视视：正对着一个面看，别的面被盖住了。"
       },
       "explanation": {
-        "text": "正对着一个面看，只能看到正对你的 1 个面，别的面被挡住了。"
+        "text": "正对着一个面看，只能看到正对你的 1 个面，别的面被盖住了。"
       },
       "source": {
         "origin": "original",
@@ -3585,7 +3585,7 @@
           "text": "侧面图"
         },
         {
-          "text": "俯视图"
+          "text": "前面图"
         }
       ],
       "answer": {
@@ -3845,7 +3845,7 @@
       "itemType": "math.observe_choice",
       "difficulty": 3,
       "stem": {
-        "text": "一架客机能坐 180 人，现有 4 架这样的客机，每架已订出 150 个座位。一共还剩多少个座位没订？合适的列式是："
+        "text": "一架客机坐 180 人，4 架这样的客机，每架已订出 150 个座位。一共还剩多少个座位没订？列式是："
       },
       "options": [
         {
@@ -4025,7 +4025,7 @@
       "itemType": "math.observe_choice",
       "difficulty": 2,
       "stem": {
-        "text": "画角时，先画一条射线，把三角尺的直角顶点对准射线的端点、一条直角边靠着射线，再沿另一条直角边画射线，得到的是什么角？"
+        "text": "画角：先画一条射线，三角尺的直角顶点对准端点，一条直角边靠着射线，再沿另一条直角边画射线。得到什么角？"
       },
       "options": [
         {
@@ -4091,7 +4091,277 @@
         "hint": "视视：十位放最大的数字，个位放剩下里最大的。"
       },
       "explanation": {
-        "text": "十位放 8，个位放 6，得 86。3、6、8 共能组成 6 个不同的两位数，要一个一个排，不重复不遗漏。"
+        "text": "十位放 8，个位放 6，得 86。3、6、8 共能组成 6 个不同的两位数，要一个一个排，不重复不漏掉。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i092",
+      "legacyId": "math.g3.v1.u07.k014",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k014"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "用 2、5、7 三个数字组成两位数，十位和个位数字不能一样，最大的是几？"
+      },
+      "options": [
+        {
+          "text": "75"
+        },
+        {
+          "text": "77"
+        },
+        {
+          "text": "57"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：十位放最大的 7，个位放剩下里最大的。"
+      },
+      "explanation": {
+        "text": "十位放 7，个位放 5，得 75。77 的数字重复，不可以。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i093",
+      "legacyId": "math.g3.v1.u07.k014",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k014"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用 2、5、7 组两位数（数字不重复），十位是 5 的有哪两个？"
+      },
+      "options": [
+        {
+          "text": "25、75"
+        },
+        {
+          "text": "52、57"
+        },
+        {
+          "text": "55、57"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：十位固定放 5，个位从 2 和 7 里选。"
+      },
+      "explanation": {
+        "text": "十位是 5，个位可以是 2 或 7，所以有 52 和 57。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i094",
+      "legacyId": "math.g3.v1.u07.k014",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k014"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用 2、5、7 组成没有重复数字的两位数，一共能组成几个？"
+      },
+      "options": [
+        {
+          "text": "3 个"
+        },
+        {
+          "text": "9 个"
+        },
+        {
+          "text": "6 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：十位有 3 种放法，个位还剩 2 种。"
+      },
+      "explanation": {
+        "text": "十位 3 种选法，个位剩 2 种，3 × 2 = 6，一共 6 个：25、27、52、57、72、75。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i095",
+      "legacyId": "math.g3.v1.u07.k015",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k015"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "去图书馆可以走 4 条小路中的 1 条，也可以骑 2 辆不同共享单车中的 1 辆。只选一种方式去，有几种去法？"
+      },
+      "options": [
+        {
+          "text": "6 种"
+        },
+        {
+          "text": "8 种"
+        },
+        {
+          "text": "2 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：走路和骑车只选一种，能去的办法放在一起数。"
+      },
+      "explanation": {
+        "text": "只选一种方式，用加法：4 + 2 = 6，有 6 种。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i096",
+      "legacyId": "math.g3.v1.u07.k015",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k015"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "先在 3 种面包里选 1 种，再在 2 种饮料里选 1 种，各选一种，有几种选法？"
+      },
+      "options": [
+        {
+          "text": "5 种"
+        },
+        {
+          "text": "1 种"
+        },
+        {
+          "text": "6 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：面包和饮料都要选，分两步。"
+      },
+      "explanation": {
+        "text": "分两步，每步都要选，用乘法：3 × 2 = 6，有 6 种。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i097",
+      "legacyId": "math.g3.v1.u07.k015",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k015"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "书架上层有 4 本故事书，下层有 5 本科学书，只拿 1 本，有几种拿法？"
+      },
+      "options": [
+        {
+          "text": "9 种"
+        },
+        {
+          "text": "20 种"
+        },
+        {
+          "text": "1 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：只拿一本，选哪一本都行。"
+      },
+      "explanation": {
+        "text": "只拿一本，上层和下层的办法合起来，用加法：4 + 5 = 9，有 9 种。"
       },
       "source": {
         "origin": "original",

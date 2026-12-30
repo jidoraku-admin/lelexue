@@ -14,13 +14,35 @@ class MathStepFlow extends InheritedWidget {
     required this.isLast,
     required super.child,
     this.onSettled,
+    this.onResult,
+    this.nextName,
   });
 
   final VoidCallback onNext;
   final bool isLast;
 
+  /// 本课下一个活动的名字（如「应用挑战」）；有则主按钮写「下一步：应用挑战」，没有写「下一步」。
+  final String? nextName;
+
+  /// 结算主按钮文案：最后一步「完成，回到课」；有下一活动写「下一步：名字」（共通叫法表）。
+  String get nextLabel => isLast
+      ? UxLabels.finishBackToLesson
+      : (nextName == null ? UxLabels.next : UxLabels.nextActivity(nextName!));
+
   /// 本步结算页出现时调用（MA-191）：上层据此记「这一步做完了」，课页行上打 ✓，刷新后仍在。
   final VoidCallback? onSettled;
+
+  /// 结算页出现时报告本局成绩（首次答对数、总题数）：闯关地图据此判「这一关过没过」，不再只要走到结算就算过。
+  final void Function(int firstTryCorrect, int total)? onResult;
+
+  /// 结算页出现后上报成绩（下一帧，避免在 build 里改状态）。
+  void reportResult(int firstTryCorrect, int total) {
+    final f = onResult;
+    if (f == null) return;
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => f(firstTryCorrect, total),
+    );
+  }
 
   static MathStepFlow? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<MathStepFlow>();
@@ -29,7 +51,9 @@ class MathStepFlow extends InheritedWidget {
   bool updateShouldNotify(MathStepFlow old) =>
       old.onNext != onNext ||
       old.isLast != isLast ||
-      old.onSettled != onSettled;
+      old.nextName != nextName ||
+      old.onSettled != onSettled ||
+      old.onResult != onResult;
 }
 
 /// 过关页。保持各玩法原有的 `<prefix>-rest` / `<prefix>-summary` Key；
@@ -52,6 +76,10 @@ Widget mathSettlement({
         // 结算页一出现就记事实；上层按「已记过」去重，重复重建不会重复写。
         WidgetsBinding.instance.addPostFrameCallback((_) => settled());
       }
+      flow?.reportResult(
+        firstTryCorrect ?? tracker.totalCorrect,
+        total ?? tracker.totalAttempts,
+      );
       return _settlement(
         prefix: prefix,
         tracker: tracker,
@@ -61,7 +89,7 @@ Widget mathSettlement({
         firstTryCorrect: firstTryCorrect,
         total: total,
         onNext: flow?.onNext,
-        nextLabel: (flow?.isLast ?? false) ? '完成，回到课' : '下一步',
+        nextLabel: flow?.nextLabel ?? UxLabels.next,
         isLast: flow?.isLast ?? false,
       );
     },
@@ -77,6 +105,7 @@ Widget mathSettlementBody({
   List<SettlementLearnedItem> learned = const [],
   VoidCallback? onReplay,
   VoidCallback? onBackToLesson,
+  bool pinActions = true,
 }) {
   if (total <= 0) {
     return Center(
@@ -105,7 +134,7 @@ Widget mathSettlementBody({
             ),
             if (onBackToLesson != null) ...[
               const SizedBox(height: 24),
-              LxButton.secondary(label: '回到课', onPressed: onBackToLesson),
+              LxButton.secondary(label: UxLabels.backToLesson, onPressed: onBackToLesson),
             ],
           ],
         ),
@@ -120,7 +149,70 @@ Widget mathSettlementBody({
     onReplay: onReplay,
     onBackToLesson: onBackToLesson,
     completed: true, // 进入结算＝做完了一组
-    pinActions: true,
+    pinActions: pinActions,
+    // 统一操作体验：主按钮（下一步）固定在底部，「再来一次」次按钮，「回到课」小字链接。
+    backAsLink: true,
+    replayLabel: UxLabels.replay,
+    backLabel: UxLabels.backToLesson,
+  );
+}
+
+/// 手机竖屏且矮（如 360×640）：结算页内容、再玩一组、小结、应用挑战放进同一个滚动区，
+/// 只把「下一步」固定在底部，免得固定区把滚动区挤成一小条、「学到了什么」和「再玩一组」看不到。
+bool mathCompactSettlement(BuildContext context) {
+  final s = MediaQuery.sizeOf(context);
+  return s.width < 500 && s.height < 700;
+}
+
+class MathCompactSettlement extends StatefulWidget {
+  const MathCompactSettlement({
+    super.key,
+    required this.body,
+    required this.extras,
+    required this.pinned,
+  });
+
+  /// 结算主体（不固定按钮的那种，自己会随外层滚动）。
+  final Widget body;
+  final List<Widget> extras;
+  final Widget pinned;
+
+  @override
+  State<MathCompactSettlement> createState() => _MathCompactSettlementState();
+}
+
+class _MathCompactSettlementState extends State<MathCompactSettlement> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    key: const Key('math-compact-settlement'),
+    children: [
+      Expanded(
+        child: Scrollbar(
+          controller: _scroll,
+          thumbVisibility: true,
+          child: SingleChildScrollView(
+            controller: _scroll,
+            child: Column(
+              children: [
+                widget.body,
+                ...widget.extras,
+                const SizedBox(height: 12),
+              ],
+            ),
+          ),
+        ),
+      ),
+      widget.pinned,
+      const SizedBox(height: 8),
+    ],
   );
 }
 
@@ -131,7 +223,7 @@ Widget mathSettlementNextButton(MathStepFlow? flow) {
     padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
     child: LxButton.primary(
       key: const Key('math-settlement-next'),
-      label: flow!.isLast ? '完成，回到课' : '下一步',
+      label: flow!.nextLabel,
       onPressed: flow.onNext,
     ),
   );
@@ -165,6 +257,9 @@ Widget _settlement({
               onBackToLesson: (isLast && onNext != null) ? null : onBack,
               completed: true, // 进入结算＝做完了一组
               pinActions: true,
+              backAsLink: true,
+              replayLabel: UxLabels.replay,
+              backLabel: UxLabels.backToLesson,
             ),
           ),
           // MA-108：休息提示放在「下一步」上方，「下一步」固定在底部，不随内容滚走、不被遮。

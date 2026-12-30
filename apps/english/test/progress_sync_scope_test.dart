@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:lelexue_english/data/progress_pull.dart';
+import 'package:lelexue_english/data/progress_pull_scope.dart';
 import 'package:lelexue_english/data/progress_store.dart';
 import 'package:lelexue_english/data/progress_sync_scope.dart';
 import 'package:lelexue_english/domain/progress.dart';
@@ -100,5 +102,37 @@ void main() {
       () => ProgressStore(unitCode: 'Unit 1').hasPendingSync(),
     );
     expect(dirty, isTrue);
+  });
+
+
+  testWidgets('启动取回失败：不补传，免得本机旧数据整份替换服务端的', (tester) async {
+    await tester.runAsync(() async {
+      await ProgressStore(unitCode: 'Unit 1').save(Progress(xp: 5));
+    });
+    final sent = <String>[];
+    final client = createProgressPullClient(
+      sessionToken: () => 'tok',
+      baseUrl: 'https://x.test',
+      client: MockClient((_) async => http.Response('boom', 500)),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ProgressPullScope(
+          client: client,
+          userId: () => 'u1',
+          unitCodes: () async => ['Unit 1'],
+          child: ProgressSyncScope(
+            uploader: (c, j) async => sent.add(c),
+            userId: () => 'u1',
+            child: const SizedBox(),
+          ),
+        ),
+      ),
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    expect(sent, isEmpty);
+    await tester.pumpWidget(const SizedBox());
   });
 }

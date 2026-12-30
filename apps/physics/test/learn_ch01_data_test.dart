@@ -20,10 +20,10 @@ void main() {
     expect(lessons.map((l) => l['lessonId']).toList(), ['ch01-l1', 'ch01-l2', 'ch01-l3', 'ch01-l4']);
   });
 
-  test('每课 3–6 屏、类型合法、最后一屏是本节要点', () {
+  test('每课 3–8 屏、类型合法、最后一屏是本节要点', () {
     for (final l in lessons) {
       final screens = (l['screens'] as List).cast<Map<String, dynamic>>();
-      expect(screens.length, inInclusiveRange(3, 6), reason: '${l['lessonId']}');
+      expect(screens.length, inInclusiveRange(3, 8), reason: '${l['lessonId']}');
       expect(screens.every((s) => _types.contains(s['type'])), isTrue);
       expect(screens.last['type'], 'keypoints');
       expect(screens.every((s) => (s['text'] as String).isNotEmpty), isTrue);

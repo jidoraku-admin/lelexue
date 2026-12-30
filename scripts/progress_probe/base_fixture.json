@@ -1,0 +1,18 @@
+{
+ "progress": {
+  "chemistry.s-hub-play.progress": "{\"version\": 1, \"tallies\": [{\"kp\": \"chemistry.g9.v1.u01.k001\", \"level\": 1, \"attempts\": 2, \"correct\": 1}], \"mastered\": [], \"twoStarAt\": {}, \"reviewPassed\": [], \"level2QuestionIds\": {}}",
+  "chinese.s-hub-play.minor-notice-dismissed": "1",
+  "chinese.s-hub-play.growth": "{\"version\": 2, \"xp\": 0, \"states\": {\"chinese.g3.v1.u01.k200\": {\"stars\": 0, \"reviews\": [], \"answers\": [[false, true], [true, true]]}}}",
+  "chinese.s-hub-play.review-book": "[]",
+  "math.s-hub-play.learned.pep.g3a": "{\"version\": 1, \"lessons\": [\"math.g3.v1.u01.l01\"]}",
+  "math.s-hub-play.wrong-book.pep.g3a": "{\"version\": 1, \"book\": {\"math.g3.v1.u01.l01\": [\"math.g3.v1.u01.k001\"]}}",
+  "math.s-hub-play.practice-pos.pep.g3a": "{\"version\": 1, \"pos\": {\"math.g3.v1.u01.l01|observe\": 1}}",
+  "physics.s-hub-play.chapters.pep.g8a": "{\"version\": 1, \"slices\": [], \"bosses\": [], \"lessonSteps\": [\"ch01-l1:learn\", \"ch01-l1:t3_gauge\"]}",
+  "physics.s-hub-play.growth.pep.g8a": "{\"version\": 1, \"xp\": 0, \"granted\": [\"physics.g8.v1.u01.k220#1\"]}"
+ },
+ "prefs": {
+  "english.firstExperience.done.v1": true,
+  "english.unit1.progress": "{\"stars\": {}, \"remediation\": [], \"missed\": [], \"attempts\": [], \"mastered\": [], \"acceptanceAttempts\": [], \"acceptancePassed\": false, \"xp\": 0, \"bossAttempts\": 0, \"bossPassAttempts\": 0, \"remediationCleared\": false, \"remedialComeback\": false, \"pendingAchievements\": [], \"reviews\": [], \"lastReviewIds\": [], \"learned\": [1]}",
+  "english.unit1.progress.dirty": true
+ }
+}

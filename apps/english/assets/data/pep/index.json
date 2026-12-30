@@ -6,7 +6,9 @@
       "code": "Unit 1",
       "title": "Making friends",
       "validation": "passed",
-      "thumb": "assets/art/pep/units/unit1.svg"
+      "thumb": "assets/art/pep/units/unit1.svg",
+      "concepts": true,
+      "bossDecorations": ["deco.u1.lantern", "deco.u1.flowerbed", "deco.u1.cabin"]
     },
     {
       "file": "unit2.json",

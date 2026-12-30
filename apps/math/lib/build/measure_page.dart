@@ -160,7 +160,10 @@ class _MassPracticePageState extends State<MassPracticePage> {
           for (var i = 0; i < _count; i++)
             (title: widget.items[i].prompt, hint: widget.items[i].hint),
         ]),
-        onBack: widget.onBackToLearn,
+        // MA-301：结算页「回到课」是回课页（退出本页），不是再开一层「学」页叠在结算上。
+        onBack: widget.onBackToLearn == null
+            ? null
+            : () => Navigator.of(context).maybePop(),
       );
     }
     final item = _item;
@@ -172,13 +175,13 @@ class _MassPracticePageState extends State<MassPracticePage> {
             '第 ${_index + 1} / $_count 题',
             key: const Key('measure-progress'),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: _compact ? 4 : 8),
           Text(
             item.prompt,
             key: const Key('measure-prompt'),
-            style: const TextStyle(fontSize: 20),
+            style: TextStyle(fontSize: _compact ? 18 : 20),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: _compact ? 6 : 12),
           _balance(
             item,
             tilt,
@@ -189,7 +192,7 @@ class _MassPracticePageState extends State<MassPracticePage> {
               '平衡了：${item.objectName} = ${massLabel(item.objectG)}',
               key: const Key('measure-balanced-mass'),
             ),
-          const SizedBox(height: 12),
+          SizedBox(height: _compact ? 6 : 12),
           const Text('砝码：拖进右盘，或点一下放进去'),
           const SizedBox(height: 6),
           Wrap(
@@ -205,7 +208,7 @@ class _MassPracticePageState extends State<MassPracticePage> {
           // 提示区固定高度：出现提示时下面的按钮不动（MA-111）。
           SizedBox(
             key: const Key('measure-feedback-area'),
-            height: 150,
+            height: _compact ? 76 : 150,
             child: Column(
               children: [
                 if (_feedback != null) ...[
@@ -435,9 +438,11 @@ class _MassPracticePageState extends State<MassPracticePage> {
     return out;
   }
 
-  static const double _maxDrop = 36;
-  static const double _panH = 150;
-  static const double _beamAreaH = _maxDrop * 2 + _panH + 48 + _hang;
+  double get _maxDrop => _compact ? 26 : 36;
+  // MA-300：矮屏（360×640）上天平和提示区收矮，砝码行不再被底部按钮盖住。
+  bool get _compact => MediaQuery.sizeOf(context).height < 700;
+  double get _panH => _compact ? 84 : 150;
+  double get _beamAreaH => _maxDrop * 2 + _panH + 48 + _hang;
   // 横梁端点与盘子之间留出吊线，盘子不再盖住横梁。
   static const double _hang = 16;
 

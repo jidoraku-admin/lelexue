@@ -433,12 +433,14 @@ class _ExamPaperPageState extends State<ExamPaperPage> {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                 child: Row(
                   children: [
-                    Text(
-                      '第 ${c.index + 1}/${c.total} 题',
-                      key: const Key('exam-progress'),
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                    Expanded(
+                      child: Text(
+                        '第 ${c.index + 1}/${c.total} 题',
+                        key: const Key('exam-progress'),
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                      ),
                     ),
-                    const Spacer(),
                     Text(
                       '已答 ${c.answeredCount}/${c.total}',
                       key: const Key('exam-answered'),

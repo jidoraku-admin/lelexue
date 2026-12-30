@@ -23,6 +23,11 @@ Future<void> _open(WidgetTester t, Key key) async {
     ),
   );
   await t.pumpAndSettle();
+  // 入口先异步取回进度、读目录，等单元页出来（有可滚动的列表）再找按钮。
+  for (var i = 0; i < 200 && find.byType(Scrollable).evaluate().isEmpty; i++) {
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+    await t.pump(const Duration(milliseconds: 50));
+  }
   await t.scrollUntilVisible(find.byKey(key), 400);
   await t.ensureVisible(find.byKey(key));
   await t.pumpAndSettle();
