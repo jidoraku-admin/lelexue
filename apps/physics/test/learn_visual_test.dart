@@ -80,6 +80,7 @@ void main() {
             reason: tag,
           );
         }
+        await t.ensureVisible(find.byKey(const Key('learn-speaker')));
         await t.tap(find.byKey(const Key('learn-speaker')));
         await t.pump();
         // 测试机无朗读能力：提示出现，不假装在读。
