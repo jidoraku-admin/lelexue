@@ -7,6 +7,9 @@ import 'package:shared/exam.dart';
 /// 开放单元测试的单元（MA-202：第 1–7 单元）。
 const Set<int> mathExamUnits = {1, 2, 3, 4, 5, 6, 7};
 
+/// 期中、期末样板（本册考试数据齐全的单元都参加；spec 的 midtermUnitIds 决定期中范围）。
+const bool mathMidFinalEnabled = true;
+
 const String mathExamSpecPath = 'assets/pep/g3a/data/exam/math-g3a-exam-spec.json';
 
 /// 单元考试专用题文件（可没有）。
