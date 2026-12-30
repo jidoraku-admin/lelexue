@@ -5,8 +5,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// 缺口上限：已补齐，固定为 0。
-const int _gapCeiling = 0;
+/// 缺口上限：原 193 点已补齐；2026-12-30 教材复核新增 11 点（KP-194~204）
+/// 产品暂无对应内容，标 gap:true 如实记缺，上限固定为 11，只许减少。
+const int _gapCeiling = 11;
 
 /// content_ids 缺口上限（每点应≥1学＋≥2题）：已补齐（C-IN-63），固定为 0。
 const int _contentGapCeiling = 0;
@@ -49,12 +50,18 @@ void main() {
     expect(kp['kp_count'], kps.length);
   });
 
-  test('每个知识点 product.learn 与 product.quiz 均为 true', () {
-    final gaps = kps.where((k) {
+  test('product.learn 与 product.quiz 非 true 的点，必须且仅限标 gap:true 的点', () {
+    final gapIds = <String>[];
+    for (final k in kps) {
       final p = k['product'] as Map<String, dynamic>;
-      return !(p['learn'] == true && p['quiz'] == true);
-    }).length;
-    expect(gaps, equals(_gapCeiling));
+      final ok = p['learn'] == true && p['quiz'] == true;
+      expect(ok || k['gap'] == true, isTrue, reason: '${k['id']} 缺口未标 gap');
+      if (k['gap'] == true) {
+        expect(ok, isFalse, reason: '${k['id']} 标了 gap 但已有内容，请去掉 gap');
+        gapIds.add(k['id'] as String);
+      }
+    }
+    expect(gapIds.length, lessThanOrEqualTo(_gapCeiling));
   });
 
   test('content_ids 引用的学页与题真实存在；缺口不超过上限', () {
@@ -112,6 +119,7 @@ void main() {
     }
     var gaps = 0;
     for (final k in kps) {
+      if (k['gap'] == true) continue; // 新增缺口点：产品无内容，见上一条测试
       final ids = (k['content_ids'] as List).cast<String>();
       var learn = 0, quiz = 0, learnHit = 0, quizHit = 0;
       final kw = (k['kw'] as List? ?? const []).cast<String>();
