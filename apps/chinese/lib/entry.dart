@@ -12,6 +12,7 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/progress/resume_target.dart';
 import 'package:shared/widgets/widgets.dart'
     show
         ChoiceState,
@@ -26,6 +27,7 @@ import 'package:shared/widgets/widgets.dart'
         LxTheme,
         Mascot,
         MascotPose,
+        SceneAssets,
         SubjectBanner,
         UnitStatus,
         UnitTile;
@@ -771,8 +773,24 @@ class _ChineseEntryState extends State<ChineseEntry> {
         }
         if (_growth.totalXp == 0 && _growth.states.isEmpty) _growth = g;
       });
+      _applyResume(toc);
       await _pullMerge();
     }();
+  }
+
+  /// 首页「继续学」直达：切到目标单元，有课号时直接选中这一课；目录里没有或单元未开放就留在起始单元。
+  void _applyResume(TextbookToc toc) {
+    final t = ResumeRequest.take('chinese');
+    if (t == null || !mounted) return;
+    if (!toc.unitNumbers.contains(t.unitNo)) return;
+    if (t.unitNo != _unit) {
+      if (!_unlocked(t.unitNo)) return;
+      _selectUnit(t.unitNo);
+    }
+    final n = t.lessonNo;
+    if (n != null && toc.lessonsOf(t.unitNo).any((l) => l.no == n)) {
+      setState(() => _lesson = n);
+    }
   }
 
   /// 单元完成：旧口径（七步全通）或按课口径（每课至少一步 + 单元阅读）；两者取并，已完成的用户不回退。
@@ -1400,10 +1418,14 @@ class _ChineseEntryState extends State<ChineseEntry> {
       key: ValueKey('lesson-${l.no}'),
       subject: 'chinese',
       title: l.label,
-      thumbnail: UnitThumb(
-        unit: _toc!.unit(data.unit),
-        edition: widget.edition,
-        volume: widget.volume,
+      thumbnail: SceneAssets.unitThumb(
+        'chinese',
+        data.unit,
+        fallback: UnitThumb(
+          unit: _toc!.unit(data.unit),
+          edition: widget.edition,
+          volume: widget.volume,
+        ),
       ),
       status: _lessonFinished(data, l.no)
           ? UnitStatus.done
@@ -2196,7 +2218,20 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         : chineseUnitLabel(u))
                   : chineseUnitLabel(u),
               image: _unlocked(u)
-                  ? null
+                  ? (SceneAssets.unit('chinese', u) == null
+                        ? null
+                        : ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: SizedBox(
+                              key: ValueKey('unit-scene-$u'),
+                              width: double.infinity,
+                              child: SceneAssets.unit(
+                                'chinese',
+                                u,
+                                alignment: const Alignment(0.7, 0),
+                              ),
+                            ),
+                          ))
                   : const Icon(
                       Icons.lock_rounded,
                       key: ValueKey('unit-lock'),
