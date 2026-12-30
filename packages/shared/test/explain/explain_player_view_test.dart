@@ -143,7 +143,8 @@ void main() {
         _wrap(ExplainPlayer(lesson: _lesson(), backendFactory: () => b)));
     await t.pump();
     final clip = _lesson().playableClip!;
-    expect(clip.coverPath, clip.videoPath.replaceAll(RegExp(r'\.mp4$'), '.jpg'));
+    expect(
+        clip.coverPath, clip.videoPath.replaceAll(RegExp(r'\.mp4$'), '.jpg'));
     expect(find.byKey(const Key('explainVideoCoverImage')), findsOneWidget);
     // 点击后封面（含图）一起撤掉
     await t.tap(find.byKey(const Key('explainVideoCover')));
@@ -162,6 +163,25 @@ void main() {
     await t.pump();
     expect(b.playing, isTrue);
     expect(find.byKey(const Key('explainVideoCover')), findsNothing);
+  });
+
+  testWidgets('封面提示在画面底部居中、深色底衬，不压画面中央', (t) async {
+    final b = _ViewFake();
+    await t.pumpWidget(
+        _wrap(ExplainPlayer(lesson: _lesson(), backendFactory: () => b)));
+    await t.pump();
+    final cover = t.getRect(find.byKey(const Key('explainVideoCover')));
+    final hint = t.getRect(find.byKey(const Key('explainVideoCoverHint')));
+    expect(hint.center.dx, closeTo(cover.center.dx, 1));
+    expect(hint.top, greaterThan(cover.center.dy)); // 全在画面下半部分
+    expect(hint.bottom, lessThanOrEqualTo(cover.bottom));
+    final box =
+        t.widget<Container>(find.byKey(const Key('explainVideoCoverHint')));
+    final deco = box.decoration! as BoxDecoration;
+    expect(deco.color!.a, inInclusiveRange(0.5, 0.9)); // 半透明深色
+    expect(deco.borderRadius, isNotNull);
+    final text = t.widget<Text>(find.text('点这里开始看'));
+    expect(text.style!.color, Colors.white);
   });
 
   testWidgets('加载中有提示；打开失败有提示，点「重试」重新打开', (t) async {
@@ -186,8 +206,8 @@ void main() {
   });
 
   testWidgets('后端没有画面能力：保持原样，不出画面', (t) async {
-    await t.pumpWidget(_wrap(ExplainPlayer(
-        lesson: _lesson(), backendFactory: () => _Plain())));
+    await t.pumpWidget(_wrap(
+        ExplainPlayer(lesson: _lesson(), backendFactory: () => _Plain())));
     await t.pump();
     expect(find.byKey(const Key('explainVideoView')), findsNothing);
     expect(find.byKey(const Key('explainSeek')), findsOneWidget);
