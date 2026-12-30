@@ -6,6 +6,7 @@ import 'learn/learn_sim_registry.dart';
 
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/widgets/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -287,6 +288,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   @override
   void initState() {
     super.initState();
+    LearningLocation.enterSubject('physics');
     PhysicsCatalog.ensureLoaded(edition: widget.edition, volume: widget.volume)
         .then((_) {
           _initRepos();
@@ -564,6 +566,11 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   }
 
   Future<void> _openLearn(int ch, int lesson, {int screen = 0}) {
+    LearningLocation.enterLesson(
+      'physics',
+      PhysicsCatalog.current.unit(ch).code,
+      '$lesson',
+    );
     final k = lessonKey(ch, lesson);
     final data = _learn[k];
     if (data == null) return Future.value();
@@ -595,6 +602,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   Future<void> _openStoryFilm(int ch) async {
     final film = PhysicsCatalog.current.unit(ch).storyFilm;
     if (film == null) return;
+    LearningLocation.enterUnit('physics', PhysicsCatalog.current.unit(ch).code);
     final goLesson = await Navigator.of(context)
         .push<bool>(physicsRoute(PhysicsStoryFilmPage(film: film)));
     if (goLesson == true && mounted && _learn.containsKey(lessonKey(ch, 1))) {
@@ -644,7 +652,30 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   }
 
   // 各单元的入口步骤按目录 steps 顺序生成（PH-IN-21）；复习与 Boss 的 lesson 为 0，放章尾。
+  // 每个入口点开前先写好当前学习位置（章＝单元、课），反馈入口据此补单元、课。
   List<_Item> _itemsOf(int ch, List<LevelIndexEntry> data) {
+    final code = PhysicsCatalog.current.unit(ch).code;
+    return [
+      for (final it in _rawItemsOf(ch, data))
+        (
+          key: it.key,
+          label: it.label,
+          lesson: it.lesson,
+          onTap: it.onTap == null
+              ? null
+              : () {
+                  if (it.lesson > 0) {
+                    LearningLocation.enterLesson('physics', code, '${it.lesson}');
+                  } else {
+                    LearningLocation.enterUnit('physics', code);
+                  }
+                  it.onTap!();
+                },
+        ),
+    ];
+  }
+
+  List<_Item> _rawItemsOf(int ch, List<LevelIndexEntry> data) {
     final unit = PhysicsCatalog.current.unit(ch);
     final byId = {for (final e in data) e.id: e};
     final chapterData = [
