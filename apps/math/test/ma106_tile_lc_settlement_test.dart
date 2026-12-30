@@ -30,7 +30,7 @@ void main() {
       expect(find.byKey(Key('$prefix-summary')), findsOneWidget);
       expect(find.byType(Mascot), findsOneWidget);
       expect(find.byType(LxStars), findsOneWidget);
-      expect(find.text('再玩一组'), findsNothing);
+      expect(find.text('再来一次'), findsNothing);
     });
   });
 
