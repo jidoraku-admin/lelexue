@@ -8,98 +8,98 @@
  },
  "knowledgePoints": [
   {
-   "id": "zh.g3a.u06.l01.pinyin",
+   "id": "chinese.g3.v1.u06.k201",
    "name": "第16课 富饶的西沙群岛·字音",
    "lesson": "16",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u06.l01.word",
+   "id": "chinese.g3.v1.u06.k202",
    "name": "第16课 富饶的西沙群岛·词语",
    "lesson": "16",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u06.l01.sentence",
+   "id": "chinese.g3.v1.u06.k203",
    "name": "第16课 富饶的西沙群岛·句子",
    "lesson": "16",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u06.l02.pinyin",
+   "id": "chinese.g3.v1.u06.k204",
    "name": "第17课 海滨小城·字音",
    "lesson": "17",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u06.l02.word",
+   "id": "chinese.g3.v1.u06.k205",
    "name": "第17课 海滨小城·词语",
    "lesson": "17",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u06.l02.sentence",
+   "id": "chinese.g3.v1.u06.k206",
    "name": "第17课 海滨小城·句子",
    "lesson": "17",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u06.l03.pinyin",
+   "id": "chinese.g3.v1.u06.k207",
    "name": "第18课 美丽的小兴安岭·字音",
    "lesson": "18",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u06.l03.word",
+   "id": "chinese.g3.v1.u06.k208",
    "name": "第18课 美丽的小兴安岭·词语",
    "lesson": "18",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u06.l03.sentence",
+   "id": "chinese.g3.v1.u06.k209",
    "name": "第18课 美丽的小兴安岭·句子",
    "lesson": "18",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u06.l04.pinyin",
+   "id": "chinese.g3.v1.u06.k210",
    "name": "第19课 香港，璀璨的明珠·字音",
    "lesson": "19",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u06.l04.word",
+   "id": "chinese.g3.v1.u06.k211",
    "name": "第19课 香港，璀璨的明珠·词语",
    "lesson": "19",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u06.l04.sentence",
+   "id": "chinese.g3.v1.u06.k212",
    "name": "第19课 香港，璀璨的明珠·句子",
    "lesson": "19",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u06.l05.extend",
+   "id": "chinese.g3.v1.u06.k213",
    "name": "语文园地六·积累运用",
    "lesson": "园地六",
    "type": "extend",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u06.l05.element",
+   "id": "chinese.g3.v1.u06.k214",
    "name": "语文园地六·语文要素（借助关键语句理解一段话）",
    "lesson": "园地六",
    "type": "element",

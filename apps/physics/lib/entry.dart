@@ -991,16 +991,17 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       _locate(ch, 0, _button(i)),
   ];
 
-  /// 手指按下时先记下当前学习位置（章=单元、课），之后任何页面里的「报告问题」据此补单元、课。
+  /// 手指按下时先记下当前学习位置（章=单元、课；章末项记为「<单元>-end」），之后任何页面里的「报告问题」据此补单元、课。
   Widget _locate(int ch, int l, Widget child) => Listener(
     behavior: HitTestBehavior.translucent,
     onPointerDown: (_) {
       final unit = 'ch${ch.toString().padLeft(2, '0')}';
-      if (l == 0) {
-        LearningLocation.enterUnit('physics', unit);
-      } else {
-        LearningLocation.enterLesson('physics', unit, '$unit-l$l');
-      }
+      // 章末的复习、Boss 等不属于某一课：课记为「<单元>-end」，反馈里不留空。
+      LearningLocation.enterLesson(
+        'physics',
+        unit,
+        l == 0 ? '$unit-end' : '$unit-l$l',
+      );
     },
     child: child,
   );
@@ -1243,7 +1244,18 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       lastLearned: _progress.bosses.isEmpty
           ? null
           : _chapterName(_progress.bosses.last),
-      onContinue: target?.onTap ?? () {},
+      onContinue: () {
+        // 直达的步骤也要记位置，之后页面里的「报告问题」才带单元和课。
+        final t = target;
+        if (t == null) return;
+        final unit = 'ch${ch.toString().padLeft(2, '0')}';
+        LearningLocation.enterLesson(
+          'physics',
+          unit,
+          t.lesson == 0 ? '$unit-end' : '$unit-l${t.lesson}',
+        );
+        t.onTap?.call();
+      },
     );
   }
 

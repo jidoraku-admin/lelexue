@@ -8,6 +8,8 @@
   "physics.g8.v1.u01.k018",
   "physics.g8.v1.u01.k031",
   "physics.g8.v1.u01.k036",
+  "physics.g8.v1.u01.k037",
+  "physics.g8.v1.u01.k039",
   "physics.g8.v1.u02.k011",
   "physics.g8.v1.u02.k017",
   "physics.g8.v1.u02.k021",
@@ -16,6 +18,9 @@
   "physics.g8.v1.u02.k031",
   "physics.g8.v1.u02.k035",
   "physics.g8.v1.u02.k037",
+  "physics.g8.v1.u02.k048",
+  "physics.g8.v1.u02.k049",
+  "physics.g8.v1.u02.k050",
   "physics.g8.v1.u03.k015",
   "physics.g8.v1.u03.k016",
   "physics.g8.v1.u03.k017",
@@ -27,6 +32,8 @@
   "physics.g8.v1.u03.k032",
   "physics.g8.v1.u03.k039",
   "physics.g8.v1.u03.k046",
+  "physics.g8.v1.u03.k051",
+  "physics.g8.v1.u03.k052",
   "physics.g8.v1.u04.k010",
   "physics.g8.v1.u04.k013",
   "physics.g8.v1.u04.k016",
@@ -37,6 +44,7 @@
   "physics.g8.v1.u04.k036",
   "physics.g8.v1.u04.k040",
   "physics.g8.v1.u04.k041",
+  "physics.g8.v1.u04.k044",
   "physics.g8.v1.u05.k011",
   "physics.g8.v1.u05.k013",
   "physics.g8.v1.u05.k015",
@@ -46,6 +54,7 @@
   "physics.g8.v1.u05.k032",
   "physics.g8.v1.u05.k033",
   "physics.g8.v1.u05.k039",
+  "physics.g8.v1.u05.k040",
   "physics.g8.v1.u06.k012",
   "physics.g8.v1.u06.k013",
   "physics.g8.v1.u06.k017",
@@ -66,7 +75,8 @@
    "name": "刻度尺的读数与使用",
    "members": [
     "physics.g8.v1.u01.k012",
-    "physics.g8.v1.u01.k013"
+    "physics.g8.v1.u01.k013",
+    "physics.g8.v1.u01.k038"
    ]
   },
   "g03": {
@@ -144,7 +154,8 @@
    "name": "声速与回声",
    "members": [
     "physics.g8.v1.u02.k015",
-    "physics.g8.v1.u02.k016"
+    "physics.g8.v1.u02.k016",
+    "physics.g8.v1.u02.k047"
    ]
   },
   "g14": {
@@ -405,7 +416,8 @@
    "name": "成像规律与物距像距",
    "members": [
     "physics.g8.v1.u05.k025",
-    "physics.g8.v1.u05.k026"
+    "physics.g8.v1.u05.k026",
+    "physics.g8.v1.u05.k041"
    ]
   },
   "g49": {
@@ -500,6 +512,18 @@
    "members": [
     "physics.g8.v1.u06.k032",
     "physics.g8.v1.u06.k033"
+   ]
+  },
+  "g62": {
+   "name": "反射作图与改善反光",
+   "members": [
+    "physics.g8.v1.u04.k042"
+   ]
+  },
+  "g63": {
+   "name": "制作潜望镜并画光路",
+   "members": [
+    "physics.g8.v1.u04.k043"
    ]
   }
  }

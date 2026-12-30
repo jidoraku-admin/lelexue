@@ -7,6 +7,7 @@ import 'package:shared/progress/progress_store.dart';
 
 import 'catalog/math_catalog.dart';
 import 'learn/learn_state.dart';
+import 'progress/math_progress.dart';
 import 'progress/progress_scope.dart';
 
 /// ① 知识点名称表：完整知识点编号 → 名称。
@@ -42,6 +43,34 @@ void installMathReviewDueReader(MathReviewDueReader reader) =>
 
 /// 仅供测试：恢复默认读取器。
 void resetMathReviewDueReader() => _dueReader = (_) async => 0;
+
+/// ④ 本机已开始学的知识点数（MA-191，同英语 S-81-m）：本机已发放 `知识点|级别` 的知识点去重数。
+/// hub 数学卡只看服务端掌握记录时，做完练习仍显示「还没开始」；hub 用本数补上（取较大值）。
+/// 只读，读不到按 0。
+Future<int> mathStartedCount(
+  String userId, {
+  MathCatalog? catalog,
+  ProgressStorage? storage,
+  MathProgressScope scope = const MathProgressScope.legacy(),
+}) async {
+  try {
+    final names = mathKnowledgePointNames(catalog);
+    final progress = await MathProgressRepository(
+      storage ?? ProgressStorageHolder.current,
+      userId: UserId(userId),
+      scope: scope,
+    ).load();
+    final started = <String>{};
+    for (final key in progress.awarded) {
+      final i = key.lastIndexOf('|');
+      final id = i < 0 ? key : key.substring(0, i);
+      if (names.containsKey(id)) started.add(id);
+    }
+    return started.length;
+  } catch (_) {
+    return 0;
+  }
+}
 
 /// ③ 今日待复习数；读取失败按 0 处理（页面不显示待复习提示）。
 Future<int> dueCount(String userId) async {

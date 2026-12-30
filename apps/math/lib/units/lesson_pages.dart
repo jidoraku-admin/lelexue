@@ -790,7 +790,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
     final choice = steps.contains(LessonStepKind.apply)
         ? [LessonStepKind.apply]
         : steps;
-    final kinds = (ops.isEmpty ? choice : ops).take(4).toList();
+    final kinds = (ops.isEmpty ? choice : ops).take(6).toList();
     final stages = [
       for (final k in kinds)
         MapStage(
