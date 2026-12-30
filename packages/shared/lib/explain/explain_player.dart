@@ -274,6 +274,7 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
       ),
       Row(children: [
         Expanded(
+          flex: 4,
           child: LxButton.primary(
               label: b.isPlaying ? '暂停' : (pos > _start ? '继续' : '播放'),
               onPressed: () {
@@ -288,18 +289,23 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
         ),
         const SizedBox(width: 8),
         Expanded(
+          flex: 4,
           child: LxButton.secondary(
               label: '重看', onPressed: () => _playFromStart(b)),
         ),
+        // 三个按钮同排：手机 360×640 下少占一行，「看整部」不再被底部「下一屏」遮住。
+        if (clip.hasRange) ...[
+          const SizedBox(width: 8),
+          Expanded(
+            flex: 5,
+            child: LxButton.secondary(
+              key: Key(_whole ? 'explainLessonPart' : 'explainWholeFilm'),
+              label: _whole ? '只看本课' : '看整部',
+              onPressed: () => _setWhole(b, !_whole),
+            ),
+          ),
+        ],
       ]),
-      if (clip.hasRange) ...[
-        const SizedBox(height: 8),
-        LxButton.secondary(
-          key: Key(_whole ? 'explainLessonPart' : 'explainWholeFilm'),
-          label: _whole ? '只看本课' : '看整部',
-          onPressed: () => _setWhole(b, !_whole),
-        ),
-      ],
     ]);
   }
 

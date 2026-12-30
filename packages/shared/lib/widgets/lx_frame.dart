@@ -6,8 +6,13 @@ class LxContentFrame extends StatelessWidget {
   const LxContentFrame({
     super.key,
     required this.child,
-    this.maxWidth = defaultMaxWidth,
+    this.maxWidth,
   });
+
+  /// ≥此宽度用 1200 版心（宽屏标准）。
+  static const double desktopBreakpoint = 1000;
+  static const double desktopMaxWidth = 1200;
+
 
   /// 大于此宽度才启用版心。
   static const double wideBreakpoint = 800;
@@ -17,7 +22,12 @@ class LxContentFrame extends StatelessWidget {
   static const double wideScale = 1.25;
 
   final Widget child;
-  final double maxWidth;
+  /// 显式指定则优先；缺省：800–999 为 [defaultMaxWidth]，≥1000 为 [desktopMaxWidth]。
+  final double? maxWidth;
+
+  /// 当前宽度下的版心最大宽。
+  static double maxWidthFor(double width) =>
+      width >= desktopBreakpoint ? desktopMaxWidth : defaultMaxWidth;
 
   /// 当前宽度下的放大倍数：宽屏为 [wideScale]，否则 1。
   static double scaleOf(BuildContext context) =>
@@ -31,10 +41,10 @@ class LxContentFrame extends StatelessWidget {
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         key: const Key('lx-content-frame'),
-        constraints: BoxConstraints(maxWidth: maxWidth),
+        constraints: BoxConstraints(maxWidth: maxWidth ?? maxWidthFor(mq.size.width)),
         child: MediaQuery(
           data: mq.copyWith(
-            textScaler: TextScaler.linear(mq.textScaler.scale(1) * wideScale),
+            textScaler: TextScaler.linear(mq.textScaler.scale(1) * scaleOf(context)),
           ),
           child: child,
         ),

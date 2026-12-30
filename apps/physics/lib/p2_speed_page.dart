@@ -157,7 +157,7 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     return LessonScaffold(
       subject: 'physics',
       title: _t('title', {'unit': PhysicsCatalog.current.unit(1).title}),
-      phase: 1,
+      phase: 2,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: 'p2_speed',

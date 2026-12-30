@@ -3,7 +3,7 @@
   "levels": [
     {
       "id": "ps4-u04-k001-l3",
-      "knowledgePointId": "chemistry.g9.v1.u04.k001",
+      "knowledgePointId": "chemistry.g9.v1.u04.k010",
       "level": 3,
       "title": "倒水分类：爱护水资源（迁移关）",
       "explain": "保护水资源要节约用水，也要防治水体污染。",
@@ -62,7 +62,7 @@
     },
     {
       "id": "ps4-u04-k002-l2",
-      "knowledgePointId": "chemistry.g9.v1.u04.k002",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
       "level": 2,
       "title": "倒水分类：过滤的一贴二低三靠（应用关）",
       "explain": "过滤时操作不规范，会让滤液浑浊、过滤变慢或液体溅出。",
@@ -121,7 +121,7 @@
     },
     {
       "id": "ps4-u04-k002-l3",
-      "knowledgePointId": "chemistry.g9.v1.u04.k002",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
       "level": 3,
       "title": "倒水分类：过滤的一贴二低三靠（迁移关）",
       "explain": "把过滤规则用到新情境：判断做法属于一贴、二低还是三靠。",
@@ -180,7 +180,7 @@
     },
     {
       "id": "ps4-u04-k004-l3",
-      "knowledgePointId": "chemistry.g9.v1.u04.k004",
+      "knowledgePointId": "chemistry.g9.v1.u04.k014",
       "level": 3,
       "title": "倒水分类：硬水、软水与降低硬度（迁移关）",
       "explain": "硬水含较多可溶性钙、镁化合物，加热易结水垢、洗衣浪费肥皂；软水含较少或不含这些化合物。生活中常用煮沸、实验室用蒸馏降低水的硬度。",
@@ -357,7 +357,7 @@
     },
     {
       "id": "ps4-u04-k008-l3",
-      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "knowledgePointId": "chemistry.g9.v1.u04.k026",
       "level": 3,
       "title": "倒水分类：算一算元素的质量分数（迁移关）",
       "explain": "元素的质量分数 = 该元素原子的总质量 ÷ 相对分子质量 × 100%。相对原子质量：H 为 1，C 为 12，O 为 16，Mg 为 24，S 为 32。",
@@ -475,7 +475,7 @@
     },
     {
       "id": "ps4-u05-k002-l3",
-      "knowledgePointId": "chemistry.g9.v1.u05.k002",
+      "knowledgePointId": "chemistry.g9.v1.u05.k003",
       "level": 3,
       "title": "倒水分类：电解水前后，哪些一定不变、一定改变、可能改变（迁移关）",
       "explain": "化学反应前后：原子的种类、数目、质量，元素的种类和物质总质量一定不变；分子的种类和物质的种类一定改变；分子的数目、元素的化合价可能改变。",
@@ -593,7 +593,7 @@
     },
     {
       "id": "ps4-u05-k004-l3",
-      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "knowledgePointId": "chemistry.g9.v1.u05.k007",
       "level": 3,
       "title": "倒水分类：读镁燃烧的方程式，读对还是读错（迁移关）",
       "explain": "2Mg + O₂ 点燃 2MgO：质量比 Mg : O₂ : MgO = 48 : 32 : 80，粒子个数比 2 : 1 : 2；方程式不表示反应现象和剧烈程度。",
@@ -711,7 +711,7 @@
     },
     {
       "id": "ps4-u05-k006-l3",
-      "knowledgePointId": "chemistry.g9.v1.u05.k006",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "level": 3,
       "title": "倒水分类：配平后氧气前面的系数（迁移关）",
       "explain": "配平化学方程式只能调整化学式前面的系数，使两边各种原子的数目相等，不能改动化学式。",
@@ -770,7 +770,7 @@
     },
     {
       "id": "ps4-u05-k007-l3",
-      "knowledgePointId": "chemistry.g9.v1.u05.k007",
+      "knowledgePointId": "chemistry.g9.v1.u05.k014",
       "level": 3,
       "title": "倒水分类：电解 36 g 水，哪一步写对了（迁移关）",
       "explain": "按「设、写、找、列、解、答」计算：设未知量不带单位；相对分子质量总和要乘系数；比例式里各量对应起来。",
@@ -825,7 +825,7 @@
     },
     {
       "id": "ps4-u05-k008-l2",
-      "knowledgePointId": "chemistry.g9.v1.u05.k008",
+      "knowledgePointId": "chemistry.g9.v1.u05.k006",
       "level": 2,
       "title": "倒水分类：核对电解水的质量比（应用关）",
       "explain": "由化学方程式 2H₂O 通电 2H₂↑ + O₂↑ 得到质量比：H₂O : H₂ : O₂ = 36 : 4 : 32，计算时要乘化学计量数，相对分子质量也要算对。",
@@ -884,7 +884,7 @@
     },
     {
       "id": "ps4-u05-k008-l3",
-      "knowledgePointId": "chemistry.g9.v1.u05.k008",
+      "knowledgePointId": "chemistry.g9.v1.u05.k006",
       "level": 3,
       "title": "倒水分类：电解水的质量比（迁移关）",
       "explain": "电解水：2H₂O 通电 2H₂↑ + O₂↑，各物质质量比为 H₂O : H₂ : O₂ = 36 : 4 : 32 = 9 : 1 : 8，恰好反应时质量按此比例。",
@@ -943,7 +943,7 @@
     },
     {
       "id": "ps4-u05-k009-l2",
-      "knowledgePointId": "chemistry.g9.v1.u05.k009",
+      "knowledgePointId": "chemistry.g9.v1.u05.k006",
       "level": 2,
       "title": "倒水分类：反应物里有没有气体（应用关）",
       "explain": "书写方程式时，反应物中没有气体而生成物中有气体，在气体化学式右边标“↑”；反应物中有气体时，生成的气体不标；只有溶液里的反应、反应物中没有固体而生成物中有固体时，才在固体右边标“↓”；其他情况生成的固体不标。",
@@ -998,7 +998,7 @@
     },
     {
       "id": "ps4-u05-k009-l3",
-      "knowledgePointId": "chemistry.g9.v1.u05.k009",
+      "knowledgePointId": "chemistry.g9.v1.u05.k006",
       "level": 3,
       "title": "倒水分类：生活里的状态符号（迁移关）",
       "explain": "书写方程式时，反应物中没有气体而生成物中有气体，在气体化学式右边标“↑”；反应物中有气体时，生成的气体不标；只有溶液里的反应、反应物中没有固体而生成物中有固体时，才在固体右边标“↓”；其他情况生成的固体不标。",
@@ -1124,7 +1124,7 @@
     },
     {
       "id": "ps4-u06-k002-l3",
-      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "knowledgePointId": "chemistry.g9.v1.u06.k001",
       "level": 3,
       "title": "倒水分类：碳单质的性质决定用途（迁移关）",
       "explain": "金刚石最硬，石墨软且能导电、有滑腻感，活性炭疏松多孔、吸附性强，性质不同用途也不同。",
@@ -1183,7 +1183,7 @@
     },
     {
       "id": "ps4-u06-k003-l3",
-      "knowledgePointId": "chemistry.g9.v1.u06.k003",
+      "knowledgePointId": "chemistry.g9.v1.u06.k015",
       "level": 3,
       "title": "倒水分类：碳的化学性质（迁移关）",
       "explain": "常温下碳的化学性质不活泼；碳能燃烧；高温下碳能夺取金属氧化物中的氧，表现还原性。",
@@ -1242,7 +1242,7 @@
     },
     {
       "id": "ps4-u06-k004-l3",
-      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "knowledgePointId": "chemistry.g9.v1.u06.k020",
       "level": 3,
       "title": "倒水分类：二氧化碳的实验现象说明什么（迁移关）",
       "explain": "二氧化碳能溶于水，也能与水反应生成碳酸使石蕊变红；它的密度比空气大。",
@@ -1301,7 +1301,7 @@
     },
     {
       "id": "ps4-u06-k005-l3",
-      "knowledgePointId": "chemistry.g9.v1.u06.k005",
+      "knowledgePointId": "chemistry.g9.v1.u06.k020",
       "level": 3,
       "title": "倒水分类：一氧化碳与二氧化碳（迁移关）",
       "explain": "一氧化碳有毒、能燃烧、难溶于水；二氧化碳不燃烧、能溶于水；两者都是含碳的化合物。",
@@ -1360,7 +1360,7 @@
     },
     {
       "id": "ps4-u06-k007-l3",
-      "knowledgePointId": "chemistry.g9.v1.u06.k007",
+      "knowledgePointId": "chemistry.g9.v1.u06.k028",
       "level": 3,
       "title": "倒水分类：一氧化碳的现象说明什么性质（迁移关）",
       "explain": "一氧化碳有可燃性（点燃时火焰呈蓝色）、还原性（能还原氧化铜）和毒性（使人中毒）。",
@@ -1419,7 +1419,7 @@
     },
     {
       "id": "ps4-u06-k008-l3",
-      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "knowledgePointId": "chemistry.g9.v1.u06.k030",
       "level": 3,
       "title": "倒水分类：实验室制二氧化碳的药品、装置各看什么（迁移关）",
       "explain": "选药品看反应速率是否适中，选发生装置看反应物状态与条件，选收集和验满看气体的密度和溶解性。",
@@ -1533,7 +1533,7 @@
     },
     {
       "id": "ps4-u06-k010-l2",
-      "knowledgePointId": "chemistry.g9.v1.u06.k010",
+      "knowledgePointId": "chemistry.g9.v1.u06.k028",
       "level": 2,
       "title": "倒水分类：碳达峰与碳中和（应用关）",
       "explain": "碳达峰指排放量到顶后不再增长并回落；碳中和指排放量与吸收量相抵消；二者都不是“完全不排放”。",
@@ -1592,7 +1592,7 @@
     },
     {
       "id": "ps4-u07-k001-l3",
-      "knowledgePointId": "chemistry.g9.v1.u07.k001",
+      "knowledgePointId": "chemistry.g9.v1.u07.k010",
       "level": 3,
       "title": "倒水分类：灭火方法对应的原理（迁移关）",
       "explain": "灭火就是破坏燃烧的条件：隔离可燃物、隔绝氧气、降温到着火点以下。",
@@ -1710,7 +1710,7 @@
     },
     {
       "id": "ps4-u07-k002-l3",
-      "knowledgePointId": "chemistry.g9.v1.u07.k002",
+      "knowledgePointId": "chemistry.g9.v1.u07.k003",
       "level": 3,
       "title": "倒水分类：燃烧的条件（迁移关）",
       "explain": "物质不燃烧，要找缺了哪个条件：可燃物、氧气或足够高的温度。",
@@ -1769,7 +1769,7 @@
     },
     {
       "id": "ps4-u07-k003-l2",
-      "knowledgePointId": "chemistry.g9.v1.u07.k003",
+      "knowledgePointId": "chemistry.g9.v1.u07.k012",
       "level": 2,
       "title": "倒水分类：燃气泄漏与易燃易爆场所（应用关）",
       "explain": "易燃易爆场所要严禁烟火；燃气泄漏时先通风、避开火源和电火花。",
@@ -1828,7 +1828,7 @@
     },
     {
       "id": "ps4-u07-k003-l3",
-      "knowledgePointId": "chemistry.g9.v1.u07.k003",
+      "knowledgePointId": "chemistry.g9.v1.u07.k012",
       "level": 3,
       "title": "倒水分类：燃气泄漏与易燃易爆场所（迁移关）",
       "explain": "易燃易爆物的储存和使用要远离火源，用明火检漏、在燃气旁吸烟都很危险。",
@@ -1887,7 +1887,7 @@
     },
     {
       "id": "ps4-u07-k004-l3",
-      "knowledgePointId": "chemistry.g9.v1.u07.k004",
+      "knowledgePointId": "chemistry.g9.v1.u07.k005",
       "level": 3,
       "title": "倒水分类：燃烧是否充分（迁移关）",
       "explain": "氧气充足、接触面大，燃料才能充分燃烧；氧气不足会冒黑烟并生成一氧化碳。",
@@ -1946,7 +1946,7 @@
     },
     {
       "id": "ps4-u07-k005-l3",
-      "knowledgePointId": "chemistry.g9.v1.u07.k005",
+      "knowledgePointId": "chemistry.g9.v1.u07.k013",
       "level": 3,
       "title": "倒水分类：化学反应中的能量变化（迁移关）",
       "explain": "化学反应常伴随能量变化：有的放热，有的吸热，有的把化学能转变为电能。",
@@ -2005,7 +2005,7 @@
     },
     {
       "id": "ps4-u07-k006-l2",
-      "knowledgePointId": "chemistry.g9.v1.u07.k006",
+      "knowledgePointId": "chemistry.g9.v1.u07.k021",
       "level": 2,
       "title": "倒水分类：化石燃料还是新能源（应用关）",
       "explain": "煤、石油、天然气属于化石燃料；氢能、太阳能、风能、地热能、潮汐能、核能等是正在开发利用的新能源。",
@@ -2060,7 +2060,7 @@
     },
     {
       "id": "ps4-u07-k006-l3",
-      "knowledgePointId": "chemistry.g9.v1.u07.k006",
+      "knowledgePointId": "chemistry.g9.v1.u07.k021",
       "level": 3,
       "title": "倒水分类：这种能量是不是靠燃烧得到的（迁移关）",
       "explain": "化石燃料靠燃烧放出热；太阳能、风能、潮汐能不靠燃烧；氢气燃烧产物只有水。",
@@ -2119,7 +2119,7 @@
     },
     {
       "id": "ps4-u07-k007-l2",
-      "knowledgePointId": "chemistry.g9.v1.u07.k007",
+      "knowledgePointId": "chemistry.g9.v1.u07.k021",
       "level": 2,
       "title": "倒水分类：哪些是燃烧排出的有害物，哪些能源更清洁（应用关）",
       "explain": "化石燃料燃烧会排出一氧化碳、二氧化硫、烟尘等有害物；风能、太阳能、氢能使用时不产生这类污染。",
@@ -2178,7 +2178,7 @@
     },
     {
       "id": "ps4-u07-k007-l3",
-      "knowledgePointId": "chemistry.g9.v1.u07.k007",
+      "knowledgePointId": "chemistry.g9.v1.u07.k020",
       "level": 3,
       "title": "倒水分类：能源与燃烧的污染（迁移关）",
       "explain": "含硫煤和汽车尾气会造成酸雨，二氧化碳增多使温室效应增强，可用脱硫、净化等措施减少污染。",
@@ -2237,7 +2237,7 @@
     },
     {
       "id": "ps4-u07-k008-l2",
-      "knowledgePointId": "chemistry.g9.v1.u07.k008",
+      "knowledgePointId": "chemistry.g9.v1.u07.k021",
       "level": 2,
       "title": "倒水分类：新能源与天然气燃烧（应用关）",
       "explain": "天然气、石油是化石燃料；氢能是新能源，太阳能、核能是开发利用的其他能源；甲烷燃烧生成水和二氧化碳。",
@@ -2296,7 +2296,7 @@
     },
     {
       "id": "ps4-u07-k008-l3",
-      "knowledgePointId": "chemistry.g9.v1.u07.k008",
+      "knowledgePointId": "chemistry.g9.v1.u07.k018",
       "level": 3,
       "title": "倒水分类：新能源与天然气燃烧（迁移关）",
       "explain": "沼气、可燃冰、天然气的主要成分是甲烷；氢气燃烧只生成水；太阳能、地热能等也是开发利用的能源。",
@@ -2414,7 +2414,7 @@
     },
     {
       "id": "ps4-u05-k006-l2",
-      "knowledgePointId": "chemistry.g9.v1.u05.k006",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "level": 2,
       "mode": "balance",
       "title": "配平台：调系数，让天平放平（再来一关）",
@@ -2604,7 +2604,7 @@
     },
     {
       "id": "ps4-u06-k007-l2",
-      "knowledgePointId": "chemistry.g9.v1.u06.k007",
+      "knowledgePointId": "chemistry.g9.v1.u06.k028",
       "level": 2,
       "title": "倒水分类：一氧化碳的三种化学性质（再来一关）",
       "explain": "一氧化碳的化学性质有三方面：可燃性（燃烧生成二氧化碳）、还原性（夺走金属氧化物中的氧）和毒性（与血红蛋白结合）。",
@@ -2663,7 +2663,7 @@
     },
     {
       "id": "ps4-u04-k007-l2",
-      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "knowledgePointId": "chemistry.g9.v1.u04.k024",
       "level": 2,
       "title": "倒水分类：元素化合价是几（再来一关）",
       "explain": "化合物中正负化合价的代数和为 0。氧通常显 −2 价，由此可以推出另一种元素的化合价。",
@@ -2722,7 +2722,7 @@
     },
     {
       "id": "ps4-u04-k008-l2",
-      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "knowledgePointId": "chemistry.g9.v1.u04.k026",
       "level": 2,
       "title": "倒水分类：相对分子质量比二氧化碳大还是小（再来一关）",
       "explain": "相对分子质量等于化学式中各原子相对原子质量的总和。二氧化碳 CO₂ 是 44（C 为 12，O 为 16）。",
@@ -2772,6 +2772,182 @@
           "label": "Fe₂O₃",
           "bottle": "b",
           "why": "56×2+16×3=160，比 44 大。"
+        }
+      ]
+    },
+    {
+      "id": "ps4-u05-k001-l3-tw",
+      "knowledgePointId": "chemistry.g9.v1.u05.k001",
+      "level": 3,
+      "title": "倒水分类：气体有没有进出，称得质量变不变（迁移关·换一关）",
+      "explain": "称质量时要看有没有气体进出：没有气体进出，总质量不变；气体跑出去，质量变小；有气体参加反应结合进来，质量变大。",
+      "twinOnly": true,
+      "bottles": [
+        {
+          "id": "same",
+          "name": "没有气体进出：质量不变"
+        },
+        {
+          "id": "less",
+          "name": "气体跑出去：质量变小"
+        },
+        {
+          "id": "more",
+          "name": "气体加进来：质量变大"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "label": "密闭锥形瓶中红磷燃烧，连瓶一起称",
+          "bottle": "same",
+          "why": "密闭容器没有气体进出，总质量不变。"
+        },
+        {
+          "id": "i2",
+          "label": "烧杯中铁钉放入硫酸铜溶液，称整个烧杯反应前后的质量",
+          "bottle": "same",
+          "why": "没有气体参加或生成，质量不变。"
+        },
+        {
+          "id": "i3",
+          "label": "敞口烧杯中大理石与稀盐酸反应冒气泡，称烧杯和内容物",
+          "bottle": "less",
+          "why": "生成的二氧化碳跑到空气中，称得质量变小。"
+        },
+        {
+          "id": "i4",
+          "label": "敞口加热氯酸钾和二氧化锰的混合物，剩余固体与加热前的固体总质量相比",
+          "bottle": "less",
+          "why": "生成的氧气逸出，剩余固体质量变小。"
+        },
+        {
+          "id": "i5",
+          "label": "在空气中点燃镁条，生成的氧化镁与反应前的镁条质量相比",
+          "bottle": "more",
+          "why": "空气中的氧气结合进来，生成物质量比镁条大。"
+        },
+        {
+          "id": "i6",
+          "label": "铁丝在氧气中燃烧，生成的黑色固体与反应前的铁丝质量相比",
+          "bottle": "more",
+          "why": "氧气参加反应结合进来，黑色固体比铁丝质量大。"
+        }
+      ]
+    },
+    {
+      "id": "ps4-u05-k007-l3-tw",
+      "knowledgePointId": "chemistry.g9.v1.u05.k007",
+      "level": 3,
+      "title": "倒水分类：读碳燃烧的方程式，读对还是读错（迁移关·换一关）",
+      "explain": "C + O₂ 点燃 CO₂：质量比 C : O₂ : CO₂ = 12 : 32 : 44，粒子个数比 1 : 1 : 1；方程式不表示反应现象和放热多少。",
+      "twinOnly": true,
+      "bottles": [
+        {
+          "id": "right",
+          "name": "读对了"
+        },
+        {
+          "id": "wrong",
+          "name": "读错了"
+        },
+        {
+          "id": "none",
+          "name": "方程式里读不出来"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "label": "碳、氧气、二氧化碳的质量比为 12 : 32 : 44",
+          "bottle": "right",
+          "why": "按相对分子质量乘系数算：12 : 16×2 : 12+16×2。"
+        },
+        {
+          "id": "i2",
+          "label": "碳原子、氧分子、二氧化碳分子的个数比为 1 : 1 : 1",
+          "bottle": "right",
+          "why": "系数就是粒子个数比。"
+        },
+        {
+          "id": "i3",
+          "label": "碳、氧气、二氧化碳的质量比为 1 : 1 : 1",
+          "bottle": "wrong",
+          "why": "1 : 1 : 1 是粒子个数比，不是质量比。"
+        },
+        {
+          "id": "i4",
+          "label": "3 g 碳恰好与 4 g 氧气完全反应",
+          "bottle": "wrong",
+          "why": "碳与氧气的质量比是 12 : 32 = 3 : 8，3 g 碳需要 8 g 氧气。"
+        },
+        {
+          "id": "i5",
+          "label": "碳燃烧时发出白光",
+          "bottle": "none",
+          "why": "化学方程式不表示反应现象。"
+        },
+        {
+          "id": "i6",
+          "label": "碳燃烧放出多少热量",
+          "bottle": "none",
+          "why": "化学方程式不表示反应放出热量的多少。"
+        }
+      ]
+    },
+    {
+      "id": "ps4-u05-k014-l3-tw",
+      "knowledgePointId": "chemistry.g9.v1.u05.k014",
+      "level": 3,
+      "title": "倒水分类：加热分解 6 g 高锰酸钾，哪一步写对了（迁移关·换一关）",
+      "explain": "按「设、写、找、列、解、答」计算：设未知量不带单位；相对分子质量总和要乘系数；比例式里已知量和未知量要对应在同一位置。",
+      "twinOnly": true,
+      "bottles": [
+        {
+          "id": "ok",
+          "name": "这一步写对了"
+        },
+        {
+          "id": "no",
+          "name": "这一步写错了"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "label": "设：设可以得到氧气的质量为 x",
+          "bottle": "ok",
+          "why": "设未知量不带单位。"
+        },
+        {
+          "id": "i2",
+          "label": "找：2KMnO₄ 的相对分子质量总和为 2×158=316，O₂ 为 32",
+          "bottle": "ok",
+          "why": "每个物质的相对分子质量要乘系数。"
+        },
+        {
+          "id": "i3",
+          "label": "列：316 / 32 = 6 g / x",
+          "bottle": "ok",
+          "why": "高锰酸钾对 316，已知 6 g；氧气对 32，未知 x，位置对应。"
+        },
+        {
+          "id": "i4",
+          "label": "设：设可以得到氧气的质量为 x g",
+          "bottle": "no",
+          "why": "未知量 x 本身不带单位。"
+        },
+        {
+          "id": "i5",
+          "label": "找：2KMnO₄ 的相对分子质量总和写成 158",
+          "bottle": "no",
+          "why": "漏乘了系数 2，应为 2×158=316。"
+        },
+        {
+          "id": "i6",
+          "label": "列：316 / 32 = x / 6 g",
+          "bottle": "no",
+          "why": "已知量 6 g 应与 316 对应，x 应与 32 对应，这里位置颠倒了。"
         }
       ]
     }

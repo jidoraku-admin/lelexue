@@ -3,10 +3,13 @@ import 'package:shared/widgets/widgets.dart';
 
 import 'data/analytics_startup.dart';
 import 'data/caption_store.dart';
+import 'data/english_editions.dart';
 import 'data/progress_sync_scope.dart';
 import 'ui/unit_list_page.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await ensureEnglishVolume();
   loadEnglishCaptions();
   runApp(const LelexueEnglishApp());
 }

@@ -14,7 +14,8 @@ void main() {
         home: MathEntry(userId: UserId('dev-test'), onExit: () {}),
       ),
     );
-    expect(find.text('第二单元 混合运算（升到 2 级开放）'), findsOneWidget);
+    expect(find.text('第二单元 混合运算'), findsOneWidget);
+    expect(find.text('升到 2 级开放'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('math-island-2')));
     await tester.pumpAndSettle();

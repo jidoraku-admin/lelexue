@@ -56,11 +56,8 @@ void main() {
       ),
     );
     await _waitLoaded(tester);
-    // C-IN-109：第 2 单元应用、迁移选择题已换成倒水分类，不再单列选择题入口。
-    for (final name in ['氧气的收集', '过氧化氢制氧', '氧气的检验', '木炭、铁丝在氧气中燃烧']) {
-      expect(find.text('应用 2★ · $name'), findsNothing, reason: name);
-      expect(find.text('迁移 3★ · $name'), findsNothing, reason: name);
-    }
+    // C-IN-281：玩法累计计分作答不足 5 次的点，三选一入口恢复；
+    // C-IN-316 细分后氧气的收集 2★ 的各细点都已由玩法覆盖，这里不再单列。
     await findInEntry(tester, find.textContaining('倒水分类：排水法收集氧气，哪里出了问题（迁移关）'));
     await tester.tap(find.textContaining('倒水分类：排水法收集氧气，哪里出了问题（迁移关）'));
     await tester.pumpAndSettle();

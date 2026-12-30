@@ -216,6 +216,8 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
                 ),
             ],
             onReplay: () => setState(_begin),
+            // 小屏不并排两个次按钮（「再玩一组」会被截断），改全宽按钮＋小字返回链接。
+            backAsLink: MediaQuery.sizeOf(context).width < 600,
             onNext:
                 widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
             onBackToLesson:

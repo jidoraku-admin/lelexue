@@ -12,247 +12,370 @@
         "id": "jue",
         "char": "掘",
         "pinyin": "jué",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "shou",
         "char": "瘦",
         "pinyin": "shòu",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "cz11-普",
         "char": "普",
         "pinyin": "pǔ",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "cz11-矩",
         "char": "矩",
         "pinyin": "jǔ",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "cz11-丫",
         "char": "丫",
         "pinyin": "yā",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "cz11-宫",
         "char": "宫",
         "pinyin": "gōng",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "cz11-希",
         "char": "希",
         "pinyin": "xī",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "cz11-联",
         "char": "联",
         "pinyin": "lián",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "cz11-葵",
         "char": "葵",
         "pinyin": "kuí",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "cz11-罢",
         "char": "罢",
         "pinyin": "bà",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "gu",
         "char": "骨",
         "pinyin": "gū",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "tun",
         "char": "吞",
         "pinyin": "tūn",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "wei",
         "char": "胃",
         "pinyin": "wèi",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "cz12-及",
         "char": "及",
         "pinyin": "jí",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "cz12-碌",
         "char": "碌",
         "pinyin": "lù",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "cz12-齿",
         "char": "齿",
         "pinyin": "chǐ",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "cz12-嚼",
         "char": "嚼",
         "pinyin": "jiáo",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "cz12-咽",
         "char": "咽",
         "pinyin": "yàn",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "xuan",
         "char": "宣",
         "pinyin": "xuān",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       },
       {
         "id": "kong",
         "char": "恐",
         "pinyin": "kǒng",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       },
       {
         "id": "zha",
         "char": "渣",
         "pinyin": "zhā",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       },
       {
         "id": "cz13-诱",
         "char": "诱",
         "pinyin": "yòu",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       },
       {
         "id": "cz13-毅",
         "char": "毅",
         "pinyin": "yì",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       },
       {
         "id": "cz13-纪",
         "char": "纪",
         "pinyin": "jì",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       },
       {
         "id": "cz13-性",
         "char": "性",
         "pinyin": "xìng",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       },
       {
         "id": "cz13-犯",
         "char": "犯",
         "pinyin": "fàn",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       },
       {
         "id": "cz13-禁",
         "char": "禁",
         "pinyin": "jìn",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       },
       {
         "id": "cz13-旧",
         "char": "旧",
         "pinyin": "jiù",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       },
       {
         "id": "cz13-聚",
         "char": "聚",
         "pinyin": "jù",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       },
       {
         "id": "cz11-冲",
         "char": "冲",
         "pinyin": "chòng",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "cz11-系",
         "char": "系",
         "pinyin": "xì",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "cz11-芦",
         "char": "芦",
         "pinyin": "lú",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "cz11-葫",
         "char": "葫",
         "pinyin": "hú",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "cz13-强",
         "char": "强",
         "pinyin": "qiáng",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       },
       {
         "id": "cz13-申",
         "char": "申",
         "pinyin": "shēn",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "cz13-介",
         "char": "介",
         "pinyin": "jiè",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "cz13-绍",
         "char": "绍",
         "pinyin": "shào",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "cz13-宗",
         "char": "宗",
         "pinyin": "zōng",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "cz13-旨",
         "char": "旨",
         "pinyin": "zhǐ",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "cz13-占",
         "char": "占",
         "pinyin": "zhàn",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "cz13-乏",
         "char": "乏",
         "pinyin": "fá",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       }
     ]
   },
@@ -262,7 +385,10 @@
       "char": "普",
       "pinyin": "pǔ",
       "radical": "生字",
-      "lesson": 11
+      "lesson": 11,
+      "knowledgePoints": [
+        "chinese.g3.v1.u04.k201"
+      ]
     },
     "hand": [
       {
@@ -270,98 +396,140 @@
         "char": "矩",
         "pinyin": "jǔ",
         "radical": "生字",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "c-u4-4e2b",
         "char": "丫",
         "pinyin": "yā",
         "radical": "生字",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "c-u4-5bab",
         "char": "宫",
         "pinyin": "gōng",
         "radical": "生字",
-        "lesson": 11
+        "lesson": 11,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k201"
+        ]
       },
       {
         "id": "c-u4-54bd",
         "char": "咽",
         "pinyin": "yàn",
         "radical": "口",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "c-u4-56bc",
         "char": "嚼",
         "pinyin": "jiáo",
         "radical": "口",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "c-u4-54ac",
         "char": "咬",
         "pinyin": "yǎo",
         "radical": "口",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "c-u4-541e",
         "char": "吞",
         "pinyin": "tūn",
         "radical": "口",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "c-u4-53fc",
         "char": "叼",
         "pinyin": "diāo",
         "radical": "口",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "c-u4-5543",
         "char": "啃",
         "pinyin": "kěn",
         "radical": "口",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "c-u4-542b",
         "char": "含",
         "pinyin": "hán",
         "radical": "口",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "c-u4-5ba3",
         "char": "宣",
         "pinyin": "xuān",
         "radical": "生字",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       },
       {
         "id": "c-u4-6050",
         "char": "恐",
         "pinyin": "kǒng",
         "radical": "生字",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       },
       {
         "id": "c-u4-8bf1",
         "char": "诱",
         "pinyin": "yòu",
         "radical": "生字",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       },
       {
         "id": "c-u4-6bc5",
         "char": "毅",
         "pinyin": "yì",
         "radical": "生字",
-        "lesson": 13
+        "lesson": 13,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k207"
+        ]
       }
     ]
   },
@@ -371,19 +539,28 @@
         "id": "t-ge",
         "char": "嚼",
         "radical": "口",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "t-yan",
         "char": "咽",
         "radical": "口",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       },
       {
         "id": "t-yao",
         "char": "咬",
         "radical": "口",
-        "lesson": 12
+        "lesson": 12,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k204"
+        ]
       }
     ],
     "distractors": [
@@ -540,7 +717,10 @@
           "神仙",
           "指甲"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sf2",
@@ -551,7 +731,10 @@
           "指甲",
           "条件"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sf3",
@@ -562,7 +745,10 @@
           "做梦",
           "当然"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sf4",
@@ -573,7 +759,10 @@
           "救命",
           "牙齿"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sf5",
@@ -584,7 +773,10 @@
           "旅行",
           "答应"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sf6",
@@ -595,7 +787,10 @@
           "尾巴",
           "答应"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sf7",
@@ -606,7 +801,10 @@
           "尾巴",
           "牙齿"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sf8",
@@ -617,7 +815,10 @@
           "尾巴",
           "牙齿"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sf10",
@@ -628,7 +829,10 @@
           "葫芦",
           "条件"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfx1",
@@ -639,7 +843,10 @@
           "崛",
           "倔"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfx2",
@@ -650,7 +857,10 @@
           "瘦",
           "搜"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfx3",
@@ -661,7 +871,10 @@
           "普",
           "谱"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfx4",
@@ -672,7 +885,10 @@
           "柜",
           "短"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfx5",
@@ -683,7 +899,10 @@
           "芽",
           "丫"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfx6",
@@ -694,7 +913,10 @@
           "宫",
           "管"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfx7",
@@ -705,7 +927,10 @@
           "晞",
           "希"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfx8",
@@ -716,7 +941,10 @@
           "联",
           "眼"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfx9",
@@ -727,7 +955,10 @@
           "葵",
           "揆"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfx10",
@@ -738,7 +969,10 @@
           "罴",
           "霸"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfx11",
@@ -749,7 +983,10 @@
           "骨",
           "猾"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx12",
@@ -760,7 +997,10 @@
           "吞",
           "吨"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx13",
@@ -771,7 +1011,10 @@
           "谓",
           "渭"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx14",
@@ -782,7 +1025,10 @@
           "级",
           "及"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx15",
@@ -793,7 +1039,10 @@
           "禄",
           "碌"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx16",
@@ -804,7 +1053,10 @@
           "齿",
           "龈"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx17",
@@ -815,7 +1067,10 @@
           "爵",
           "侥"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx18",
@@ -826,7 +1081,10 @@
           "咽",
           "姻"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx19",
@@ -837,7 +1095,10 @@
           "宣",
           "宵"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k208"
+        ]
       },
       {
         "id": "sfx20",
@@ -848,7 +1109,10 @@
           "恐",
           "汞"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k208"
+        ]
       },
       {
         "id": "sfx21",
@@ -859,7 +1123,10 @@
           "渣",
           "楂"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k208"
+        ]
       },
       {
         "id": "sfx22",
@@ -870,7 +1137,10 @@
           "秀",
           "透"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k208"
+        ]
       },
       {
         "id": "sfx23",
@@ -881,7 +1151,10 @@
           "毅",
           "殴"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k208"
+        ]
       },
       {
         "id": "sfx24",
@@ -892,7 +1165,10 @@
           "记",
           "妃"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k208"
+        ]
       },
       {
         "id": "sfx25",
@@ -903,7 +1179,10 @@
           "性",
           "怕"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k208"
+        ]
       },
       {
         "id": "sfx26",
@@ -914,7 +1193,10 @@
           "犯",
           "氾"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k208"
+        ]
       },
       {
         "id": "sfx27",
@@ -925,7 +1207,10 @@
           "禁",
           "林"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k208"
+        ]
       },
       {
         "id": "sfx28",
@@ -936,7 +1221,10 @@
           "田",
           "归"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k208"
+        ]
       },
       {
         "id": "sfx29",
@@ -947,7 +1235,10 @@
           "取",
           "聚"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k208"
+        ]
       },
       {
         "id": "sfx31",
@@ -958,7 +1249,10 @@
           "少",
           "妙"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfx32",
@@ -969,7 +1263,10 @@
           "钟",
           "冲"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfx33",
@@ -980,7 +1277,10 @@
           "素",
           "紧"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfx34",
@@ -991,7 +1291,10 @@
           "答",
           "苔"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx35",
@@ -1002,7 +1305,10 @@
           "苔",
           "答"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx36",
@@ -1013,7 +1319,10 @@
           "座",
           "庆"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx37",
@@ -1024,7 +1333,10 @@
           "应",
           "庆"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx38",
@@ -1035,7 +1347,10 @@
           "眷",
           "卷"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx39",
@@ -1046,7 +1361,10 @@
           "券",
           "眷"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx40",
@@ -1057,7 +1375,10 @@
           "处",
           "久"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k208"
+        ]
       },
       {
         "id": "sfx41",
@@ -1068,7 +1389,10 @@
           "久",
           "处"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k208"
+        ]
       },
       {
         "id": "sfx42",
@@ -1079,7 +1403,10 @@
           "张",
           "弓"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k208"
+        ]
       },
       {
         "id": "sfx43",
@@ -1090,7 +1417,10 @@
           "申",
           "电"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx44",
@@ -1101,7 +1431,10 @@
           "今",
           "介"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx46",
@@ -1112,7 +1445,10 @@
           "宗",
           "踪"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx47",
@@ -1123,7 +1459,10 @@
           "旨",
           "脂"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx48",
@@ -1134,7 +1473,10 @@
           "占",
           "粘"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx49",
@@ -1145,7 +1487,10 @@
           "之",
           "乏"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw1",
@@ -1156,7 +1501,10 @@
           "衣服",
           "条件"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw2",
@@ -1167,7 +1515,10 @@
           "衣服",
           "科学"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw3",
@@ -1178,7 +1529,10 @@
           "得到",
           "衣服"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw4",
@@ -1189,7 +1543,10 @@
           "葫芦",
           "最好"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw5",
@@ -1200,7 +1557,10 @@
           "声明",
           "让步"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw6",
@@ -1211,7 +1571,10 @@
           "要是",
           "神仙"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw7",
@@ -1222,7 +1585,10 @@
           "条件",
           "所以"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw8",
@@ -1233,7 +1599,10 @@
           "让步",
           "声明"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw9",
@@ -1244,7 +1613,10 @@
           "衣服",
           "让步"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw10",
@@ -1255,7 +1627,10 @@
           "指甲",
           "神仙"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw11",
@@ -1266,7 +1641,10 @@
           "条件",
           "最好"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw12",
@@ -1277,7 +1655,10 @@
           "条件",
           "指甲"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw13",
@@ -1288,7 +1669,10 @@
           "科学",
           "所以"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw14",
@@ -1299,7 +1683,10 @@
           "得到",
           "普通"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw15",
@@ -1310,7 +1697,10 @@
           "要是",
           "得到"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw16",
@@ -1321,7 +1711,10 @@
           "科学",
           "可怜"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw17",
@@ -1332,7 +1725,10 @@
           "所以",
           "最好"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw18",
@@ -1343,7 +1739,10 @@
           "葫芦",
           "要是"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw19",
@@ -1354,7 +1753,10 @@
           "条件",
           "得到"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw20",
@@ -1365,7 +1767,10 @@
           "最好",
           "指甲"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw21",
@@ -1376,7 +1781,10 @@
           "衣服",
           "最好"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw22",
@@ -1387,7 +1795,10 @@
           "科学",
           "神仙"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw24",
@@ -1398,7 +1809,10 @@
           "葫芦",
           "科学"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw25",
@@ -1409,7 +1823,10 @@
           "让步",
           "所以"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfw26",
@@ -1420,7 +1837,10 @@
           "食物",
           "光亮"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw27",
@@ -1431,7 +1851,10 @@
           "当然",
           "知觉"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw29",
@@ -1442,7 +1865,10 @@
           "做梦",
           "救命"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw30",
@@ -1453,7 +1879,10 @@
           "做梦",
           "光亮"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw31",
@@ -1464,7 +1893,10 @@
           "知觉",
           "来得及"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw32",
@@ -1475,7 +1907,10 @@
           "食物",
           "当然"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw33",
@@ -1486,7 +1921,10 @@
           "旅行",
           "救命"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw34",
@@ -1497,7 +1935,10 @@
           "大吃一惊",
           "消化"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw35",
@@ -1508,7 +1949,10 @@
           "大吃一惊",
           "食物"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw36",
@@ -1519,7 +1963,10 @@
           "旅行",
           "尾巴"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw37",
@@ -1530,7 +1977,10 @@
           "光亮",
           "肚皮"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw38",
@@ -1541,7 +1991,10 @@
           "来得及",
           "肚皮"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw39",
@@ -1552,7 +2005,10 @@
           "做梦",
           "肚皮"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw40",
@@ -1563,7 +2019,10 @@
           "救命",
           "食物"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw41",
@@ -1574,7 +2033,10 @@
           "大吃一惊",
           "食物"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw42",
@@ -1585,7 +2047,10 @@
           "牙齿",
           "消化"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw43",
@@ -1596,7 +2061,10 @@
           "要好",
           "消化"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw44",
@@ -1607,7 +2075,10 @@
           "肚皮",
           "当然"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw45",
@@ -1618,7 +2089,10 @@
           "答应",
           "食物"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw46",
@@ -1629,7 +2103,10 @@
           "尾巴",
           "知觉"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw47",
@@ -1640,7 +2117,10 @@
           "救命",
           "知觉"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw48",
@@ -1651,7 +2131,10 @@
           "消化",
           "做梦"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw49",
@@ -1662,7 +2145,10 @@
           "来得及",
           "光亮"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw50",
@@ -1673,7 +2159,10 @@
           "旅行",
           "要好"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw51",
@@ -1684,7 +2173,10 @@
           "当然",
           "刚才"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw61",
@@ -1695,7 +2187,10 @@
           "申请",
           "乏力"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw63",
@@ -1706,7 +2201,10 @@
           "主旨",
           "乏力"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw65",
@@ -1717,7 +2215,10 @@
           "乏力",
           "主旨"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfw66",
@@ -1728,7 +2229,10 @@
           "申请",
           "主旨"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k205"
+        ]
       },
       {
         "id": "sfx50",
@@ -1739,7 +2243,10 @@
           "糊",
           "葫"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       },
       {
         "id": "sfx51",
@@ -1750,7 +2257,10 @@
           "芦",
           "卢"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k202"
+        ]
       }
     ]
   },
@@ -1766,7 +2276,10 @@
           "吞",
           "吹"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k206"
+        ]
       },
       {
         "id": "tr4",
@@ -1777,7 +2290,10 @@
           "癸",
           "葵"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k203"
+        ]
       },
       {
         "id": "tr6",
@@ -1788,7 +2304,10 @@
           "罢",
           "罗"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k203"
+        ]
       },
       {
         "id": "tr8",
@@ -1799,7 +2318,10 @@
           "错",
           "借"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k203"
+        ]
       },
       {
         "id": "tr9",
@@ -1810,7 +2332,10 @@
           "着",
           "普"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k203"
+        ]
       },
       {
         "id": "tr10",
@@ -1821,7 +2346,10 @@
           "官",
           "管"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k203"
+        ]
       },
       {
         "id": "tr11",
@@ -1832,7 +2360,10 @@
           "肯",
           "垦"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k203"
+        ]
       },
       {
         "id": "tr12",
@@ -1843,7 +2374,10 @@
           "胃",
           "冒"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k203"
+        ]
       },
       {
         "id": "tr13",
@@ -1854,7 +2388,10 @@
           "试",
           "拭"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k203"
+        ]
       },
       {
         "id": "tr14",
@@ -1865,7 +2402,10 @@
           "怜",
           "伶"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k203"
+        ]
       },
       {
         "id": "tr15",
@@ -1876,7 +2416,10 @@
           "施",
           "旅"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k206"
+        ]
       },
       {
         "id": "tr16",
@@ -1887,7 +2430,10 @@
           "令",
           "零"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k206"
+        ]
       },
       {
         "id": "tr17",
@@ -1898,7 +2444,10 @@
           "睛",
           "清"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k206"
+        ]
       },
       {
         "id": "tr18",
@@ -1909,7 +2458,10 @@
           "级",
           "及"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k206"
+        ]
       },
       {
         "id": "tr20",
@@ -1920,7 +2472,10 @@
           "救",
           "球"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k206"
+        ]
       },
       {
         "id": "tr21",
@@ -1931,7 +2486,10 @@
           "今",
           "命"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k206"
+        ]
       },
       {
         "id": "tr22",
@@ -1942,7 +2500,10 @@
           "屋",
           "居"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k206"
+        ]
       },
       {
         "id": "tr24",
@@ -1953,7 +2514,10 @@
           "官",
           "管"
         ],
-        "answerIndex": 2
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k206"
+        ]
       },
       {
         "id": "tr25",
@@ -1964,7 +2528,10 @@
           "纲",
           "岗"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k206"
+        ]
       },
       {
         "id": "tr26",
@@ -1975,7 +2542,10 @@
           "咬",
           "校"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k206"
+        ]
       },
       {
         "id": "tr36",
@@ -1986,7 +2556,10 @@
           "棕",
           "综"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k206"
+        ]
       },
       {
         "id": "tr38",
@@ -1997,7 +2570,10 @@
           "泛",
           "之"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k206"
+        ]
       },
       {
         "id": "tr41",
@@ -2008,7 +2584,10 @@
           "旧书",
           "渣子"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k209"
+        ]
       },
       {
         "id": "tr42",
@@ -2019,7 +2598,10 @@
           "聚会",
           "强壮"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k209"
+        ]
       },
       {
         "id": "tr43",
@@ -2030,7 +2612,10 @@
           "犯错",
           "渣子"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k209"
+        ]
       },
       {
         "id": "tr44",
@@ -2041,7 +2626,10 @@
           "毅力",
           "聚会"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k209"
+        ]
       },
       {
         "id": "tr45",
@@ -2052,7 +2640,10 @@
           "旧书",
           "渣子"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k209"
+        ]
       }
     ]
   },
@@ -2068,7 +2659,11 @@
           "小青蛙在池塘里",
           "池塘有对岸"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "why": "荷叶会说话，现实里不会发生，只有童话里才有这样的情节。",
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k211"
+        ]
       },
       {
         "id": "r2",
@@ -2078,7 +2673,11 @@
           "要靠自己努力才能做成事",
           "荷叶一定会送它过去"
         ],
-        "answerIndex": 1
+        "answerIndex": 1,
+        "why": "荷叶说“不能只靠我，你得自己用力划水”，意思是要靠自己努力才能做成事。",
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k211"
+        ]
       },
       {
         "id": "r3",
@@ -2088,7 +2687,39 @@
           "有人把它抱过去",
           "风把它吹过去"
         ],
-        "answerIndex": 0
+        "answerIndex": 0,
+        "why": "短文最后说小青蛙试着划了几下，“一点点靠了岸”，是自己划水靠岸的。",
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k211"
+        ]
+      },
+      {
+        "id": "r4",
+        "question": "荷叶说的话，让我们明白了什么道理？",
+        "options": [
+          "想做成一件事，要自己努力",
+          "遇到困难，只要坐着等别人帮忙",
+          "池塘的对岸一定比这里更漂亮"
+        ],
+        "answerIndex": 0,
+        "why": "荷叶说“想去池塘对岸，不能只靠我，你得自己用力划水”，告诉我们想做成一件事，要自己努力。",
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k211"
+        ]
+      },
+      {
+        "id": "r5",
+        "question": "小青蛙起初的表现是什么样的？",
+        "options": [
+          "起初很着急，一直大声喊叫",
+          "起初不肯动，后来试着划水",
+          "起初很高兴，马上就划起水来"
+        ],
+        "answerIndex": 1,
+        "why": "短文说小青蛙“起初不肯动，后来试着划了几下”，所以起初不肯动、后来才划水。",
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k211"
+        ]
       }
     ]
   }

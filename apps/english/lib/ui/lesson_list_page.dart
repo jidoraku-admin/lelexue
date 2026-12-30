@@ -1,6 +1,11 @@
+import '../domain/lesson_point_summary.dart';
+import 'english_settlement.dart' show GameOutcome;
+import '../domain/kp_codes.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -10,7 +15,15 @@ import '../data/question_type_bank.dart';
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
 import '../data/english_assets.dart';
+import '../data/english_edition.dart';
 import '../domain/learn_content.dart';
+import '../domain/unlock_all.dart';
+import '../exam/english_exam_data.dart';
+import '../exam/english_exam_flow.dart';
+import 'english_session.dart';
+import 'package:shared/core/core.dart' show UserId;
+import 'package:shared/exam.dart';
+import 'package:shared/progress/persistent_progress_storage.dart' show ProgressStorageHolder;
 import '../domain/learn_script.dart';
 import '../domain/lesson_catalog.dart';
 import '../domain/lesson_play.dart';
@@ -91,8 +104,13 @@ class _LessonListPageState extends State<LessonListPage> {
   /// 展开了「更多玩法」的课号（EN-T-455）。
   final Set<int> _moreOpen = {};
 
+  /// 本册考试规则（EN-T-760）；读不到时不显示单元测试入口。
+  ExamSpec? _examSpec;
+
   Future<_Loaded> _load() async {
     final unit = await const UnitRepository().load(widget.assetPath);
+    // 当前学习位置（反馈入口据此补单元、课）。
+    LearningLocation.enterUnit('english', unit.code);
     final store = ProgressStore(unitCode: unit.code);
     await loadLearnContent(unit.code);
     final banks = await const QuestionTypeBankRepository().load(
@@ -112,7 +130,11 @@ class _LessonListPageState extends State<LessonListPage> {
     final activities = <String>{};
     try {
       final src = await englishBundle.loadString(
-        'assets/data/lesson_play.json',
+        englishVolumeFile(
+          'assets/data/lesson_play.json',
+          'data',
+          'lesson_play.json',
+        ),
       );
       play = parseLessonPlay(src);
       // 只在本单元出现的活动（EN-T-511）：并进本课的玩法清单。
@@ -133,6 +155,11 @@ class _LessonListPageState extends State<LessonListPage> {
       byLesson = parseLessonStepGamesByLesson(src);
       maxGames = parseLessonMaxGames(src);
     } catch (_) {}
+    try {
+      _examSpec = await loadEnglishExamSpec(englishBundle.loadString);
+    } catch (_) {
+      _examSpec = null;
+    }
     final unavailable = await unavailableLessonGames(widget.assetPath, [
       for (final ids in play.values) ...ids,
       ...stepGames.values,
@@ -152,6 +179,9 @@ class _LessonListPageState extends State<LessonListPage> {
       activities,
     );
   }
+
+  void _enterLesson(_Loaded d, Lesson lesson) =>
+      LearningLocation.enterLesson('english', d.unit.code, '${lesson.number}');
 
   void _reload() {
     final next = _load();
@@ -173,6 +203,7 @@ class _LessonListPageState extends State<LessonListPage> {
     Lesson lesson, {
     LearnScreenType? startAt,
   }) async {
+    _enterLesson(d, lesson);
     final content = learnContentForUnit(d.unit.code);
     if (content == null) return;
     Future<void> done() async {
@@ -283,6 +314,7 @@ class _LessonListPageState extends State<LessonListPage> {
     Lesson lesson, {
     bool resume = true,
   }) async {
+    _enterLesson(d, lesson);
     if (lessonNeedsLearnFirst(
       d.progress,
       lesson,
@@ -306,6 +338,15 @@ class _LessonListPageState extends State<LessonListPage> {
           lesson: lesson.number,
           stages: stages,
           startAt: start,
+          summarize: (outcomes) async {
+            final codes = await (_kpCodes ??= KpCodes.load(englishBundle));
+            final digits = RegExp(r'\d+').firstMatch(d.unit.code)?.group(0);
+            return lessonPointSummary(
+              [for (final o in outcomes) o.items],
+              codes,
+              unitNo: 'u${(digits ?? '1').padLeft(2, '0')}',
+            );
+          },
           onStage: (stage, o) async {
             // 首答正确率 ≥80% 才给 1★（EN-T-804，不再「玩完即 1★」）；不到的标「还需再练」，不卡死。
             final stars = bankStepStars(o.firstTryCorrect, o.total);
@@ -321,7 +362,9 @@ class _LessonListPageState extends State<LessonListPage> {
                 changed = true;
               }
             }
-            if (changed) await d.store.save(d.progress);
+            // 每个词/句的首答按知识点记下，达到 2★ 的点登记间隔复习（EN-T-802）。
+            final recorded = await _recordItems(d, stage, o);
+            if (changed || recorded) await d.store.save(d.progress);
           },
         ),
       ),
@@ -329,7 +372,29 @@ class _LessonListPageState extends State<LessonListPage> {
     if (mounted) _reload();
   }
 
+  static Future<KpCodes>? _kpCodes;
+
+  Future<bool> _recordItems(
+    _Loaded d,
+    PracticeStage stage,
+    GameOutcome o,
+  ) async {
+    if (o.items.isEmpty) return false;
+    final codes = await (_kpCodes ??= KpCodes.load(englishBundle));
+    final digits = RegExp(r'\d+').firstMatch(d.unit.code)?.group(0);
+    if (digits == null) return false;
+    return d.progress.recordGameItems(
+          o.items,
+          codes,
+          unitNo: 'u${digits.padLeft(2, '0')}',
+          levelId: stage.step.level.id,
+          now: DateTime.now(),
+        ) >
+        0;
+  }
+
   Future<void> _openStep(_Loaded d, Lesson lesson, LessonStep step) async {
+    _enterLesson(d, lesson);
     if (lessonNeedsLearnFirst(
       d.progress,
       lesson,
@@ -548,17 +613,103 @@ class _LessonListPageState extends State<LessonListPage> {
                 expand: false,
                 onPressed: () => Navigator.of(context).push<void>(
                   MaterialPageRoute(
-                    builder: (_) => PepExtrasPage(unitCode: d.unit.code),
+                    builder: (_) => PepExtrasPage(
+                      unitCode: d.unit.code,
+                      progress: d.progress,
+                      onProgress: () => d.store.save(d.progress),
+                    ),
                   ),
                 ),
               ),
             ),
             const SizedBox(height: 8),
             for (var i = 0; i < lessons.length; i++) _lessonCard(d, lessons, i),
+            ..._examEntry(d, lessons),
           ],
         ),
       ),
     );
+  }
+
+  /// EN-T-760：单元测试入口。没学完也可以进（先试试），提示还差几课。
+  List<Widget> _examEntry(_Loaded d, List<Lesson> lessons) {
+    final spec = _examSpec;
+    final unitId = englishExamUnitId(d.unit.code);
+    if (spec == null || unitId == null || !spec.units.any((u) => u.unitId == unitId)) {
+      return const [];
+    }
+    final scope = ExamScope.unit(unitId);
+    final readiness = LessonStarsGate(
+      spec: spec,
+      unlockAll: englishUnlockAll,
+      // 本单元里没有题的课不挡开考。
+      starsOf: (id) {
+        final l = englishExamLessonOf(id);
+        final lesson = l == null ? null : lessons.where((x) => x.number == l.lesson).firstOrNull;
+        return lesson == null || lesson.steps.isEmpty ? 2 : lessonStars(d.progress, lesson, unit: d.unit);
+      },
+    ).readiness(scope);
+    return [
+      LxCard(
+        key: ValueKey<String>('english-unit-exam-$unitId'),
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('单元测试', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 18)),
+            const SizedBox(height: 4),
+            Text(
+              readiness.ready
+                  ? '这个单元都学会啦，来考一考，看看得多少分'
+                  : '还有 ${readiness.remainingLessons} 课没到 2★，先学更稳；也可以先试试',
+            ),
+            const SizedBox(height: 8),
+            LxButton.secondary(
+              key: ValueKey<String>('english-unit-exam-open-$unitId'),
+              label: '去测试',
+              expand: false,
+              onPressed: () => _openExam(d, lessons, spec, scope, readiness),
+            ),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  Future<void> _openExam(
+    _Loaded d,
+    List<Lesson> lessons,
+    ExamSpec spec,
+    ExamScope scope,
+    ExamReadiness readiness,
+  ) async {
+    final unitNo = int.tryParse(scope.unitId!.substring(1));
+    if (unitNo == null) return;
+    final bank = await loadEnglishExamBank([unitNo], englishBundle.loadString);
+    if (!mounted) return;
+    final userId = EnglishSession.identityOf(context).userId;
+    final nav = Navigator.of(context);
+    await nav.push<void>(
+      MaterialPageRoute(
+        builder: (ctx) => EnglishExamFlow(
+          scope: scope,
+          title: '单元测试',
+          spec: spec,
+          bank: bank,
+          userId: UserId(userId ?? 'local'),
+          storage: ProgressStorageHolder.current,
+          readiness: readiness,
+          onExit: () => Navigator.of(ctx).pop(),
+          onStudyLesson: (lessonId) {
+            Navigator.of(ctx).pop();
+            final n = englishExamLessonOf(lessonId)?.lesson;
+            final lesson = lessons.where((x) => x.number == n).firstOrNull;
+            if (lesson != null) _openLearn(d, lesson);
+          },
+        ),
+      ),
+    );
+    if (mounted) _reload();
   }
 
   final Map<int, GlobalKey> _lessonKeys = {};
@@ -694,10 +845,15 @@ class _LessonListPageState extends State<LessonListPage> {
                     runSpacing: 8,
                     children: [
                       for (var j = 0; j < lesson.steps.length; j++)
-                        if (!_practiceStages(
-                          d,
-                          lesson,
-                        ).any((p) => p.step.kind == lesson.steps[j].kind))
+                        // 和练一练里同一玩法合并的步骤（第 1 课认读与听选共用词卡拖拼）
+                        // 不再单列：否则「听选」进去其实是词卡拖拼，名称与内容对不上。
+                        if (!_practiceStages(d, lesson).any(
+                          (p) =>
+                              p.step.kind == lesson.steps[j].kind ||
+                              p.allSteps.any(
+                                (st) => st.kind == lesson.steps[j].kind,
+                              ),
+                        ))
                           _stepButton(d, lessons, i, j),
                     ],
                   ),
@@ -848,12 +1004,19 @@ class _LessonListPageState extends State<LessonListPage> {
               key: ValueKey<String>('play-${lesson.number}-${g.key}'),
               label: '玩 · ${g.value.title}',
               expand: false,
-              onPressed: () => Navigator.of(context).push<void>(
-                MaterialPageRoute(
-                  builder: (_) =>
-                      g.value.build(widget.assetPath, lesson.number),
-                ),
-              ),
+              onPressed: () {
+                LearningLocation.enterLesson(
+                  'english',
+                  d.unit.code,
+                  '${lesson.number}',
+                );
+                Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        g.value.build(widget.assetPath, lesson.number),
+                  ),
+                );
+              },
             ),
         ],
       ),

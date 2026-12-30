@@ -58,10 +58,14 @@ class ExamQuestion {
     this.explanation = '',
     this.examPool,
     this.extraKpIds = const [],
+    this.params = const {},
   });
 
   final String id;
   final String kpId;
+
+  /// 题库里的 params（听力录音 audio、配图标识等），渲染时由学科的 figureBuilder 读取。
+  final Map<String, Object?> params;
 
   /// 同时考到的其他知识点（决定 0097：一题可记两三个相关点，每个点各记一次结果）。
   final List<String> extraKpIds;
@@ -164,6 +168,10 @@ class ExamSpec {
   final List<ExamUnit> units;
   final List<String> midtermUnitIds;
   final ExamDefaults defaults;
+
+  /// 册标识（版本＋册），用于成绩存储隔离；如 pep-g3a。
+  String get bookId => '${editionId.toLowerCase()}-${volume.toLowerCase()}'
+      .replaceAll(RegExp(r'[^a-z0-9._-]'), '-');
 
   ExamUnit? unit(String id) {
     for (final u in units) {

@@ -77,7 +77,7 @@ void main() {
     ];
     expect(fills, ['math.g3.v1.u04.a075', 'math.g3.v1.u04.a077']);
     final parsed = parseUnit01Items(asset, allowedGames: spec.allowedGames);
-    expect(parsed, hasLength(78));
+    expect(parsed, hasLength(81));
     expect(parsed.where((i) => i.isFill).map((i) => i.blanks), [
       ['1', '1', '2'],
       ['3', '3'],

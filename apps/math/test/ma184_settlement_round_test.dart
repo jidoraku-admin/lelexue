@@ -21,7 +21,11 @@ Future<void> _play(WidgetTester t, String choice) async {
   for (var i = 0; i < 2; i++) {
     await t.tap(find.byKey(Key('option-$choice')));
     await t.pump();
-    await t.tap(find.text('下一题').evaluate().isNotEmpty ? find.text('下一题') : find.text('我知道了'));
+    await t.tap(
+      find.text('下一题').evaluate().isNotEmpty
+          ? find.text('下一题')
+          : find.text('我知道了'),
+    );
     await t.pumpAndSettle();
   }
 }
@@ -44,13 +48,13 @@ void main() {
     );
     await _play(t, '对');
     expect(find.text('本轮答对 2 / 2 题'), findsOneWidget);
-    await t.tap(find.text('再玩一组'));
+    await t.tap(find.text('再来一次'));
     await t.pumpAndSettle();
     await _play(t, '错');
     expect(find.text('本轮答对 0 / 2 题'), findsOneWidget);
     expect(find.textContaining('一次答对 0 / 2'), findsOneWidget);
     expect(find.textContaining('这一单元你学会了'), findsNothing);
-    expect(find.text('本次学会了 0 个知识点'), findsNothing);
+    expect(find.text('本次答对了 0 道题'), findsNothing);
     expect(find.textContaining('这一局学到了什么'), findsOneWidget);
     await expectLater(
       find.byType(MaterialApp),
@@ -59,28 +63,34 @@ void main() {
   });
 
   for (final size in const [Size(390, 844), Size(360, 640)]) {
-    testWidgets('网页窄屏 ${size.width.toInt()}×${size.height.toInt()}：第 2 轮 0/2 结算页无溢出', (t) async {
-      t.view.physicalSize = size;
-      t.view.devicePixelRatio = 1;
-      addTearDown(t.view.reset);
-      await t.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: MathStepFlow(
-              isLast: false,
-              onNext: () {},
-              child: Unit01Page(items: _items, showConcepts: false),
+    testWidgets(
+      '网页窄屏 ${size.width.toInt()}×${size.height.toInt()}：第 2 轮 0/2 结算页无溢出',
+      (t) async {
+        t.view.physicalSize = size;
+        t.view.devicePixelRatio = 1;
+        addTearDown(t.view.reset);
+        await t.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: MathStepFlow(
+                isLast: false,
+                onNext: () {},
+                child: Unit01Page(items: _items, showConcepts: false),
+              ),
             ),
           ),
-        ),
-      );
-      await _play(t, '对');
-      await t.tap(find.text('再玩一组'));
-      await t.pumpAndSettle();
-      await _play(t, '错');
-      expect(find.text('本轮答对 0 / 2 题'), findsOneWidget);
-      expect(find.textContaining('这一局学到了什么'), findsOneWidget);
-      expect(t.takeException(), isNull);
-    });
+        );
+        await _play(t, '对');
+        // 手机矮屏：「再玩一组」和结算内容同在一个滚动区里（MA-300），先滚到可见再点。
+        await t.ensureVisible(find.text('再来一次'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('再来一次'));
+        await t.pumpAndSettle();
+        await _play(t, '错');
+        expect(find.text('本轮答对 0 / 2 题'), findsOneWidget);
+        expect(find.textContaining('这一局学到了什么'), findsOneWidget);
+        expect(t.takeException(), isNull);
+      },
+    );
   }
 }

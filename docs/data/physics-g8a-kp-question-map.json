@@ -1,0 +1,4459 @@
+{
+ "_说明": "逐题人工判定（子任务逐题读题干、选项、解析）后的题→知识点挂接，取代关键词匹配。键=题号（file#序号 或 题 id），main=主点教材号，second=次点，conf=把握，why=理由。主点算 1 次作答，次点也算 1 次。教学点号对应服务编码见 physics-g8a-kp-idmap.json。2026-12-30 生成，题是 origin/main 当时内容；PH-IN-201～204 补缺题（“new”: true）已于 2026-12-30 并入，主点按题上 kp 字段，conf 记 high。 blind=checked：中、低把握的 142 题（含最初 40 题抽检）已由另外的子任务不看原挂点独立判一遍；独立判的主点不在原主次点里的 19 题，把独立判的主点记入 also（也算一次作答）。",
+ "questions": {
+  "physics.g8.v1.u01.i501": {
+   "main": "1.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "考刻度尺使用前先观察零刻线、量程、分度值"
+  },
+  "physics.g8.v1.u01.i502": {
+   "main": "1.3.2",
+   "second": null,
+   "conf": "mid",
+   "why": "2 m÷5 s 直接套 v=s/t 求速度（题干称平均速度，但无分段）",
+   "blind": "checked",
+   "also": [
+    "1.3.8"
+   ]
+  },
+  "physics.g8.v1.u01.i503": {
+   "main": "1.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "由“相等时间内路程相等”判断匀速直线运动"
+  },
+  "physics.g8.v1.u01.i504": {
+   "main": "1.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "以公交车为参照物判断乘客静止，属参照物判断运动/静止"
+  },
+  "physics.g8.v1.u01.i505": {
+   "main": "1.1.4",
+   "second": null,
+   "conf": "high",
+   "why": "读数时视线正对刻线"
+  },
+  "physics.g8.v1.u01.i506": {
+   "main": "1.3.2",
+   "second": null,
+   "conf": "mid",
+   "why": "1.5 m÷20 s 套公式求速度",
+   "blind": "checked",
+   "also": [
+    "1.3.7"
+   ]
+  },
+  "physics.g8.v1.u01.i507": {
+   "main": "1.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "由逐秒路程 1、2、3、4 m 判断变速运动"
+  },
+  "physics.g8.v1.u01.i508": {
+   "main": "1.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "并排同速两车，以甲为参照乙静止＝相对静止"
+  },
+  "physics.g8.v1.u01.i601": {
+   "main": "1.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "考分度值概念"
+  },
+  "physics.g8.v1.u01.i602": {
+   "main": "1.3.1",
+   "second": "1.3.2",
+   "conf": "mid",
+   "why": "同路程比时间——比较快慢方法；解析借 v=s/t，故次点 1.3.2（原挂 1.3.7 不对）",
+   "blind": "checked",
+   "also": [
+    "1.3.7"
+   ]
+  },
+  "physics.g8.v1.u01.i603": {
+   "main": "1.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "由等时间间隔路程均为 3 m 判断匀速直线运动"
+  },
+  "physics.g8.v1.u01.i604": {
+   "main": "1.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "以树为参照物判断汽车运动（原挂 1.2.1/1.2.3 偏）"
+  },
+  "physics.g8.v1.u01.i701": {
+   "main": "1.1.4",
+   "second": null,
+   "conf": "high",
+   "why": "刻度尺放置：放正、刻线紧靠被测物体"
+  },
+  "physics.g8.v1.u01.i702": {
+   "main": "1.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "被测长度超出量程，需换量程合适的尺"
+  },
+  "physics.g8.v1.u01.i703": {
+   "main": "1.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "10 m÷4 s 求速度"
+  },
+  "physics.g8.v1.u01.i704": {
+   "main": "1.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "10 m/s→36 km/h 单位换算"
+  },
+  "physics.g8.v1.u01.i705": {
+   "main": "1.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "匀速直线运动的特点"
+  },
+  "physics.g8.v1.u01.i706": {
+   "main": "1.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "相同时间路程 3、5、7 m 不等，判断变速直线运动"
+  },
+  "physics.g8.v1.u01.i707": {
+   "main": "1.2.2",
+   "second": null,
+   "conf": "mid",
+   "why": "「山走来」问以谁为参照物，是识别参照物（原挂 1.2.1 偏）",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u01.i708": {
+   "main": "1.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "并排同速，以一车为参照另一车静止＝相对静止"
+  },
+  "physics.g8.v1.u01.i895": {
+   "main": "1.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "用身体部位（一拃）估测课桌长度"
+  },
+  "physics.g8.v1.u01.i896": {
+   "main": "1.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "一步 0.5 m×8 步估距离"
+  },
+  "physics.g8.v1.u01.i897": {
+   "main": "1.1.9",
+   "second": "1.1.2",
+   "conf": "low",
+   "why": "问国际单位制中长度基本单位；考 SI 概念（1.1.9），也可算 1.1.2 单位知识，归属有争议",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u01.i898": {
+   "main": "1.1.9",
+   "second": "1.1.6",
+   "conf": "low",
+   "why": "问国际单位制中时间基本单位；与 i897 同理，原挂 1.1.6，主点取 SI 但有争议",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u01.i899": {
+   "main": "1.3.4",
+   "second": null,
+   "conf": "high",
+   "why": "按轨迹区分曲线运动"
+  },
+  "physics.g8.v1.u01.i900": {
+   "main": "1.3.4",
+   "second": null,
+   "conf": "high",
+   "why": "按轨迹判断直线运动"
+  },
+  "physics.g8.v1.u01.i901": {
+   "main": "1.3.9",
+   "second": null,
+   "conf": "high",
+   "why": "辨析“车程1小时”不等于速度恒定"
+  },
+  "physics.g8.v1.u01.i902": {
+   "main": "1.3.9",
+   "second": "1.3.7",
+   "conf": "mid",
+   "why": "60 km÷1 h 求全程平均速度，情境为车程辨析",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u01.i903": {
+   "main": "1.4.2",
+   "second": null,
+   "conf": "high",
+   "why": "区间测速原理"
+  },
+  "physics.g8.v1.u01.i904": {
+   "main": "1.4.2",
+   "second": null,
+   "conf": "high",
+   "why": "区间测速：30 km÷0.2 h 求平均速度判超速"
+  },
+  "physics.g8.v1.u01.i905": {
+   "main": "1.4.5",
+   "second": null,
+   "conf": "high",
+   "why": "超声波测距需测往返时间"
+  },
+  "physics.g8.v1.u01.i906": {
+   "main": "1.4.5",
+   "second": "1.4.1",
+   "conf": "mid",
+   "why": "传感器测速与刻度尺秒表原理相同（路程和时间）",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u01.i301": {
+   "main": "1.3.5",
+   "second": null,
+   "conf": "mid",
+   "why": "据累计路程判断匀速/变速，答案为匀速；该题同时区分两类",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u01.i302": {
+   "main": "1.3.6",
+   "second": null,
+   "conf": "mid",
+   "why": "据累计路程判断匀速/变速，答案为变速",
+   "blind": "checked",
+   "also": [
+    "1.3.5"
+   ]
+  },
+  "physics.g8.v1.u01.i303": {
+   "main": "1.3.5",
+   "second": null,
+   "conf": "mid",
+   "why": "据累计路程判断，答案匀速（kp-map 未引用）",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u01.i304": {
+   "main": "1.3.6",
+   "second": null,
+   "conf": "mid",
+   "why": "据累计路程判断，答案变速（kp-map 未引用）",
+   "blind": "checked",
+   "also": [
+    "1.3.5"
+   ]
+  },
+  "physics.g8.v1.u01.i305": {
+   "main": "1.3.6",
+   "second": null,
+   "conf": "mid",
+   "why": "据累计路程判断，答案变速（kp-map 未引用）",
+   "blind": "checked",
+   "also": [
+    "1.3.5"
+   ]
+  },
+  "physics.g8.v1.u01.i401": {
+   "main": "1.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "以车厢为参照物乘客静止"
+  },
+  "physics.g8.v1.u01.i402": {
+   "main": "1.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "以站台为参照物列车运动"
+  },
+  "physics.g8.v1.u01.i403": {
+   "main": "1.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "并排同速，以乙为参照甲静止＝相对静止"
+  },
+  "physics.g8.v1.u01.i404": {
+   "main": "1.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "由“树后退”识别所选参照物为火车"
+  },
+  "physics.g8.v1.u01.i405": {
+   "main": "1.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "空中加油相对静止，四个选项逐一以不同参照物判断"
+  },
+  "ch01-application#1": {
+   "main": "1.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "18 cm→m 换算"
+  },
+  "ch01-application#2": {
+   "main": "1.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "40 min→s 换算"
+  },
+  "ch01-application#3": {
+   "main": "1.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "mm→μm 换算"
+  },
+  "ch01-application#4": {
+   "main": "1.1.8",
+   "second": null,
+   "conf": "high",
+   "why": "误差性质与减小方法"
+  },
+  "ch01-application#5": {
+   "main": "1.1.8",
+   "second": "1.1.4",
+   "conf": "high",
+   "why": "视线斜看读错是错误不是误差；同时涉及读数视线规则"
+  },
+  "ch01-application#6": {
+   "main": "1.1.3",
+   "second": null,
+   "conf": "mid",
+   "why": "零刻线磨损，改用清晰整刻线并减起点；属先看零刻线的处理，亦近 1.1.4",
+   "blind": "checked"
+  },
+  "ch01-application#7": {
+   "main": "1.1.4",
+   "second": null,
+   "conf": "high",
+   "why": "刻度尺使用规则辨析"
+  },
+  "ch01-application#8": {
+   "main": "1.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "由“站台人后退”识别参照物为列车"
+  },
+  "ch01-application#9": {
+   "main": "1.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "同向同速两车，相对静止"
+  },
+  "ch01-application#10": {
+   "main": "1.3.2",
+   "second": null,
+   "conf": "mid",
+   "why": "1800 m÷300 s 套公式（原另挂 1.3.8，题并未考书写格式）",
+   "blind": "checked",
+   "also": [
+    "1.3.8"
+   ]
+  },
+  "ch01-application#11": {
+   "main": "1.3.1",
+   "second": null,
+   "conf": "high",
+   "why": "同时间比路程的比较快慢方法"
+  },
+  "ch01-application#12": {
+   "main": "1.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "由累计路程 4、8、12、16 m 判断匀速直线运动"
+  },
+  "ch01-application#13": {
+   "main": "1.4.1",
+   "second": "1.4.3",
+   "conf": "mid",
+   "why": "测平均速度需测路程用刻度尺、时间用秒表；情境为斜面实验",
+   "blind": "checked"
+  },
+  "ch01-application#14": {
+   "main": "1.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "由“路灯后退”识别参照物为公交车"
+  },
+  "ch01-application#15": {
+   "main": "1.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "同向同速飞机与战机，相对静止"
+  },
+  "ch01-application#16": {
+   "main": "1.2.3",
+   "second": "1.2.4",
+   "conf": "mid",
+   "why": "选项考参照物可任选、不同参照物结论不同；题干称“相对性”（kp-map 未引用）",
+   "blind": "checked"
+  },
+  "ch01-application#17": {
+   "main": "1.3.2",
+   "second": null,
+   "conf": "mid",
+   "why": "120 km÷2 h 求速度（原另挂 1.3.8，未考格式）",
+   "blind": "checked",
+   "also": [
+    "1.3.8"
+   ]
+  },
+  "ch01-application#18": {
+   "main": "1.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "36 km/h→m/s"
+  },
+  "ch01-application#19": {
+   "main": "1.4.1",
+   "second": null,
+   "conf": "mid",
+   "why": "测平均速度原理公式 v=s/t",
+   "blind": "checked"
+  },
+  "ch01-application#20": {
+   "main": "1.4.3",
+   "second": null,
+   "conf": "mid",
+   "why": "斜面小车全程 1.2 m、3 s 算平均速度",
+   "blind": "checked",
+   "also": [
+    "1.3.7"
+   ]
+  },
+  "ch01-application#21": {
+   "main": "1.4.3",
+   "second": null,
+   "conf": "high",
+   "why": "斜面坡度宜小，便于计时"
+  },
+  "ch01-application#22": {
+   "main": "1.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "下半程时间＝全程时间−上半程时间"
+  },
+  "ch01-application#23": {
+   "main": "1.3.7",
+   "second": null,
+   "conf": "high",
+   "why": "总路程÷总时间求平均速度，不是速度平均"
+  },
+  "ch01-application#24": {
+   "main": "1.3.8",
+   "second": null,
+   "conf": "high",
+   "why": "速度计算书写格式"
+  },
+  "ch01-application#25": {
+   "main": "1.4.2",
+   "second": null,
+   "conf": "high",
+   "why": "区间测速 15 km、10 min 算 km/h"
+  },
+  "ch01-application#26": {
+   "main": "1.4.2",
+   "second": null,
+   "conf": "high",
+   "why": "区间测速原理"
+  },
+  "ch01-application#27": {
+   "main": "1.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "测量即与标准量比较"
+  },
+  "ch01-application#28": {
+   "main": "1.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "数值与单位（标准量）"
+  },
+  "ch01-application#29": {
+   "main": "1.3.1",
+   "second": null,
+   "conf": "high",
+   "why": "路程相同比时间"
+  },
+  "ch01-application#30": {
+   "main": "1.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "72 km/h→m/s"
+  },
+  "ch01-application#31": {
+   "main": "1.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "秒表首次使用先练习"
+  },
+  "ch01-application#32": {
+   "main": "1.1.8",
+   "second": null,
+   "conf": "high",
+   "why": "多次测量取平均值"
+  },
+  "ch01-application#33": {
+   "main": "1.1.8",
+   "second": null,
+   "conf": "high",
+   "why": "减小误差的方法"
+  },
+  "ch01-application#34": {
+   "main": "1.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "mm→μm"
+  },
+  "ch01-application#35": {
+   "main": "1.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "km→m"
+  },
+  "ch01-application#36": {
+   "main": "1.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "辨析物理量"
+  },
+  "ch01-application#37": {
+   "main": "1.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "计时工具古今变化"
+  },
+  "ch01-application#38": {
+   "main": "1.1.8",
+   "second": null,
+   "conf": "mid",
+   "why": "多人计时取平均以减小误差；情境为秒表但考点是误差（原另挂 1.1.7）",
+   "blind": "checked"
+  },
+  "ch01-application#39": {
+   "main": "1.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "μm→nm"
+  },
+  "ch01-application#40": {
+   "main": "1.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "m→dm"
+  },
+  "ch01-application#41": {
+   "main": "1.1.8",
+   "second": null,
+   "conf": "high",
+   "why": "误差概念，不能完全避免"
+  },
+  "ch01-application#42": {
+   "main": "1.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "测量前先观察零刻线、量程、分度值"
+  },
+  "ch01-application#43": {
+   "main": "1.1.4",
+   "second": null,
+   "conf": "high",
+   "why": "刻线紧贴被测物且平行"
+  },
+  "ch01-application#44": {
+   "main": "1.1.4",
+   "second": "1.1.3",
+   "conf": "mid",
+   "why": "读数做法：先看分度值、读到整格、带单位",
+   "blind": "checked"
+  },
+  "ch01-application#45": {
+   "main": "1.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "1 h→min"
+  },
+  "ch02-sound-concept#1": {
+   "main": "2.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "拨橡皮筋看振动，直接考发声=振动"
+  },
+  "ch02-sound-concept#2": {
+   "main": "2.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "抽气罩铃声变小，考传声需介质"
+  },
+  "ch02-sound-concept#3": {
+   "main": "2.1.4",
+   "second": null,
+   "conf": "high",
+   "why": "鱼感受脚步声，考液体能传声"
+  },
+  "ch02-sound-concept#4": {
+   "main": "2.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "太空真空不能传声"
+  },
+  "ch02-sound-concept#5": {
+   "main": "2.1.1",
+   "second": "2.1.3",
+   "conf": "high",
+   "why": "四选项分别考发声靠振动与真空不能传声，正解是振动产生"
+  },
+  "ch02-sound-application#1": {
+   "main": "2.3.4",
+   "second": "2.3.1",
+   "conf": "high",
+   "why": "听诊器听心跳判断病情，考声传递信息"
+  },
+  "ch02-sound-application#2": {
+   "main": "2.3.7",
+   "second": "2.3.6",
+   "conf": "high",
+   "why": "超声碎石，传递能量的实例"
+  },
+  "ch02-sound-application#3": {
+   "main": "2.3.3",
+   "second": "2.3.1",
+   "conf": "mid",
+   "why": "声呐探鱼群，利用回声传递信息",
+   "blind": "checked"
+  },
+  "ch02-sound-application#4": {
+   "main": "2.3.8",
+   "second": "2.3.3",
+   "conf": "high",
+   "why": "声呐测深度，回声往返时间要除以2"
+  },
+  "ch02-sound-application#5": {
+   "main": "2.3.7",
+   "second": "2.3.6",
+   "conf": "high",
+   "why": "超声清洗，传递能量的实例"
+  },
+  "ch02-sound-application#6": {
+   "main": "2.4.7",
+   "second": "2.4.6",
+   "conf": "high",
+   "why": "给出具体做法判断属于哪类控制途径（禁鸣=防止产生）"
+  },
+  "ch02-sound-application#7": {
+   "main": "2.4.7",
+   "second": "2.4.6",
+   "conf": "high",
+   "why": "耳塞属防止进入耳朵，实例归类"
+  },
+  "ch02-sound-application#8": {
+   "main": "2.4.7",
+   "second": "2.4.6",
+   "conf": "high",
+   "why": "隔音板属阻断传播，实例归类"
+  },
+  "ch02-sound-application#9": {
+   "main": "2.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "考环保角度噪声定义，与响度、音乐无关"
+  },
+  "ch02-sound-application#10": {
+   "main": "2.4.7",
+   "second": "2.4.6",
+   "conf": "high",
+   "why": "广场舞调小音量属防止产生，实例归类"
+  },
+  "ch02-sound-application#11": {
+   "main": "2.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "回声与原声区分的时间间隔 0.1 s"
+  },
+  "ch02-sound-application#12": {
+   "main": "2.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "小房间回声与原声混在一起"
+  },
+  "ch02-sound-application#13": {
+   "main": "2.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "频率定义与单位 Hz"
+  },
+  "ch02-sound-application#14": {
+   "main": "2.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "由1 s 内振动次数得频率"
+  },
+  "ch02-sound-application#15": {
+   "main": "2.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "人耳听觉范围 20–20000 Hz"
+  },
+  "ch02-sound-application#16": {
+   "main": "2.2.8",
+   "second": null,
+   "conf": "high",
+   "why": "钢琴小提琴不同在音色"
+  },
+  "ch02-sound-application#17": {
+   "main": "2.2.8",
+   "second": null,
+   "conf": "high",
+   "why": "凭声音辨人靠音色"
+  },
+  "ch02-sound-application#18": {
+   "main": "2.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "物理角度噪声=无规则振动"
+  },
+  "ch02-sound-application#19": {
+   "main": "2.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "水波类比，声以声波形式传播"
+  },
+  "ch02-sound-application#20": {
+   "main": "2.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "15℃空气中声速 340 m/s"
+  },
+  "ch02-sound-application#21": {
+   "main": "2.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "声速与介质种类和温度有关"
+  },
+  "ch02-sound-application#22": {
+   "main": "2.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "空气、水、钢铁声速顺序（声速表）"
+  },
+  "ch02-sound-application#23": {
+   "main": "2.2.7",
+   "second": null,
+   "conf": "high",
+   "why": "响度与距离远近有关"
+  },
+  "ch02-sound-application#24": {
+   "main": "2.2.7",
+   "second": null,
+   "conf": "high",
+   "why": "靠近声源改变听到的响度"
+  },
+  "ch02-sound-application#25": {
+   "main": "2.2.4",
+   "second": "2.3.1",
+   "conf": "mid",
+   "why": "次声的定义与人耳能否听到为主，地震伴随次声为情境",
+   "blind": "checked"
+  },
+  "ch02-sound-application#26": {
+   "main": "2.4.4",
+   "second": "2.4.3",
+   "conf": "high",
+   "why": "保护听力 90 dB 上限"
+  },
+  "ch02-sound-application#27": {
+   "main": "2.4.4",
+   "second": "2.4.3",
+   "conf": "high",
+   "why": "睡眠 50 dB 上限"
+  },
+  "ch02-sound-application#28": {
+   "main": "2.4.5",
+   "second": null,
+   "conf": "high",
+   "why": "长期噪声环境的危害"
+  },
+  "ch02-sound-application#29": {
+   "main": "2.5.3",
+   "second": null,
+   "conf": "high",
+   "why": "隔音测试：前后测量比较"
+  },
+  "ch02-sound-application#30": {
+   "main": "2.5.4",
+   "second": null,
+   "conf": "high",
+   "why": "展示评价维度"
+  },
+  "ch02-sound-application#31": {
+   "main": "2.5.3",
+   "second": null,
+   "conf": "high",
+   "why": "控制测量条件一致以公平比较"
+  },
+  "ch02-sound-application#32": {
+   "main": "2.5.4",
+   "second": "2.5.3",
+   "conf": "mid",
+   "why": "测试不理想后找漏声处改进，偏评价改进",
+   "blind": "checked"
+  },
+  "ch02-sound-application#33": {
+   "main": "2.5.1",
+   "second": null,
+   "conf": "high",
+   "why": "选松软多孔的隔音材料"
+  },
+  "ch02-sound-application#34": {
+   "main": "2.5.2",
+   "second": null,
+   "conf": "high",
+   "why": "门缝漏声，声音如何传进传出房间"
+  },
+  "ch02-sound-application#35": {
+   "main": "2.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "声波传开的是振动而非介质本身"
+  },
+  "ch02-sound-application#36": {
+   "main": "2.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "声速与温度有关"
+  },
+  "boss-recap-ch02#1": {
+   "main": "2.3.8",
+   "second": "2.3.3",
+   "conf": "high",
+   "why": "声呐回声测深，s=vt/2"
+  },
+  "boss-recap-ch02#2": {
+   "main": "2.3.8",
+   "second": null,
+   "conf": "high",
+   "why": "喊话回声测距离"
+  },
+  "boss-recap-ch02#3": {
+   "main": "2.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "空气、水、钢铁声速大小顺序"
+  },
+  "boss-recap-ch02#4": {
+   "main": "2.1.6",
+   "second": "2.1.4",
+   "conf": "mid",
+   "why": "比较各介质声速，选最快的",
+   "blind": "checked"
+  },
+  "boss-recap-ch02#5": {
+   "main": "2.2.1",
+   "second": "2.2.9",
+   "conf": "mid",
+   "why": "弦拧紧音调变高，考频率决定音调，借弦乐器情境",
+   "blind": "checked"
+  },
+  "boss-recap-ch02#6": {
+   "main": "2.4.7",
+   "second": "2.4.6",
+   "conf": "high",
+   "why": "消声器属防止产生，实例归类"
+  },
+  "boss-recap-ch02#7": {
+   "main": "2.4.7",
+   "second": "2.4.6",
+   "conf": "high",
+   "why": "隔音门属阻断传播，实例归类"
+  },
+  "boss-recap-ch02#8": {
+   "main": "2.4.3",
+   "second": null,
+   "conf": "high",
+   "why": "比较分贝读数判断强弱"
+  },
+  "physics.g8.v1.u02.i701": {
+   "main": "2.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "音叉触手感到振动"
+  },
+  "physics.g8.v1.u02.i702": {
+   "main": "2.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "喉咙振动说明发声体振动"
+  },
+  "physics.g8.v1.u02.i703": {
+   "main": "2.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "纸屑跳动说明鼓面振动"
+  },
+  "physics.g8.v1.u02.i704": {
+   "main": "2.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "抽出空气声音变小，真空不能传声"
+  },
+  "physics.g8.v1.u02.i705": {
+   "main": "2.1.4",
+   "second": null,
+   "conf": "high",
+   "why": "隔墙听到说话，固体能传声"
+  },
+  "physics.g8.v1.u02.i706": {
+   "main": "2.1.6",
+   "second": "2.1.4",
+   "conf": "mid",
+   "why": "各介质中声速最快者",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u02.i707": {
+   "main": "2.2.1",
+   "second": "2.2.9",
+   "conf": "mid",
+   "why": "弦越短越紧音调越高，频率决定音调，弦为情境",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u02.i708": {
+   "main": "2.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "音调由频率决定"
+  },
+  "physics.g8.v1.u02.i709": {
+   "main": "2.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "尺伸出越长音调越低，教材音调实验"
+  },
+  "physics.g8.v1.u02.i710": {
+   "main": "2.3.4",
+   "second": "2.2.4",
+   "conf": "mid",
+   "why": "B 超利用超声检查身体，同时辨认超声概念",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u02.i711": {
+   "main": "2.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "低于 20 Hz 叫次声，人耳听觉范围与次声超声定义"
+  },
+  "physics.g8.v1.u02.i712": {
+   "main": "2.3.6",
+   "second": "2.3.7",
+   "conf": "high",
+   "why": "区分利用超声传递能量的实例"
+  },
+  "physics.g8.v1.u02.i713": {
+   "main": "2.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "蝙蝠回声定位"
+  },
+  "physics.g8.v1.u02.i714": {
+   "main": "2.3.8",
+   "second": null,
+   "conf": "high",
+   "why": "喊话回声测山谷距离，往返除以2"
+  },
+  "physics.g8.v1.u02.i715": {
+   "main": "2.3.3",
+   "second": "2.3.2",
+   "conf": "mid",
+   "why": "潜艇声呐利用回声定位",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u02.i716": {
+   "main": "2.4.3",
+   "second": null,
+   "conf": "high",
+   "why": "声音强弱等级单位分贝"
+  },
+  "physics.g8.v1.u02.i717": {
+   "main": "2.4.7",
+   "second": "2.4.6",
+   "conf": "high",
+   "why": "隔音门属阻断传播，实例归类"
+  },
+  "physics.g8.v1.u02.i718": {
+   "main": "2.4.7",
+   "second": "2.4.6",
+   "conf": "high",
+   "why": "禁鸣属防止产生，实例归类"
+  },
+  "physics.g8.v1.u02.i719": {
+   "main": "2.5.1",
+   "second": null,
+   "conf": "high",
+   "why": "隔音模型选松软多孔材料"
+  },
+  "physics.g8.v1.u02.i720": {
+   "main": "2.5.3",
+   "second": null,
+   "conf": "high",
+   "why": "测试时控制变量比较隔音前后"
+  },
+  "physics.g8.v1.u02.i721": {
+   "main": "2.5.1",
+   "second": "2.5.3",
+   "conf": "mid",
+   "why": "墙更厚更松软听到声音更弱，材料与测试结果",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u02.i805": {
+   "main": "2.2.5",
+   "second": "2.2.4",
+   "conf": "high",
+   "why": "狗听觉上限比人高"
+  },
+  "physics.g8.v1.u02.i806": {
+   "main": "2.2.4",
+   "second": "2.2.5",
+   "conf": "mid",
+   "why": "30000 Hz 超过人耳上限，人耳听不到而高上限动物可听到",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u02.i807": {
+   "main": "2.2.9",
+   "second": "2.2.1",
+   "conf": "mid",
+   "why": "吹笛按孔改变空气柱长度调音调，管乐器方法",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u02.i808": {
+   "main": "2.2.9",
+   "second": "2.2.1",
+   "conf": "mid",
+   "why": "吉他改变音调的方法（拧紧弦），并区分用力只改响度",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u02.i809": {
+   "main": "2.4.4",
+   "second": "2.4.3",
+   "conf": "high",
+   "why": "保护听力 90 dB 上限"
+  },
+  "physics.g8.v1.u02.i810": {
+   "main": "2.4.4",
+   "second": "2.4.3",
+   "conf": "high",
+   "why": "睡眠 50 dB 上限"
+  },
+  "physics.g8.v1.u02.i811": {
+   "main": "2.4.5",
+   "second": null,
+   "conf": "high",
+   "why": "长期噪声的影响"
+  },
+  "physics.g8.v1.u02.i812": {
+   "main": "2.3.1",
+   "second": "2.2.4",
+   "conf": "mid",
+   "why": "地震火山产生次声，声与信息的自然实例",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u02.i813": {
+   "main": "2.2.7",
+   "second": null,
+   "conf": "high",
+   "why": "离声源越远响度越小"
+  },
+  "physics.g8.v1.u02.i872": {
+   "main": "2.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "回声晚于原声 0.1 s 才能区分"
+  },
+  "physics.g8.v1.u02.i873": {
+   "main": "2.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "小房间回声不足 0.1 s 混在一起"
+  },
+  "physics.g8.v1.u02.i885": {
+   "main": "2.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "录音存储再还原的基本做法"
+  },
+  "physics.g8.v1.u02.i886": {
+   "main": "2.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "录音后反复播放属声音记录重现"
+  },
+  "physics.g8.v1.u02.i887": {
+   "main": "2.1.8",
+   "second": "2.1.4",
+   "conf": "high",
+   "why": "骨传导耳机，声音经头骨传导"
+  },
+  "physics.g8.v1.u02.i888": {
+   "main": "2.1.4",
+   "second": null,
+   "conf": "high",
+   "why": "耳贴桌面听敲击声，固体传声"
+  },
+  "physics.g8.v1.u02.i889": {
+   "main": "2.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "超声检测锅炉裂纹"
+  },
+  "physics.g8.v1.u02.i890": {
+   "main": "2.3.5",
+   "second": "2.3.1",
+   "conf": "mid",
+   "why": "超声检测属传递信息，辨析说法",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u02.i891": {
+   "main": "2.3.9",
+   "second": null,
+   "conf": "high",
+   "why": "天坛回音壁利用声的反射"
+  },
+  "physics.g8.v1.u02.i892": {
+   "main": "2.3.9",
+   "second": null,
+   "conf": "high",
+   "why": "参照天坛建筑声学控制反射"
+  },
+  "physics.g8.v1.u02.i893": {
+   "main": "2.4.2",
+   "second": null,
+   "conf": "high",
+   "why": "噪声波形杂乱无规律"
+  },
+  "physics.g8.v1.u02.i894": {
+   "main": "2.4.2",
+   "second": "2.2.3",
+   "conf": "high",
+   "why": "音叉波形有规律，噪声波形无规律"
+  },
+  "physics.g8.v1.u02.i907": {
+   "main": "2.4.6",
+   "second": null,
+   "conf": "high",
+   "why": "控制噪声三条途径"
+  },
+  "physics.g8.v1.u02.i908": {
+   "main": "2.4.7",
+   "second": "2.4.6",
+   "conf": "mid",
+   "why": "工地隔音墙、消声器分别归类，实例归类",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u02.i909": {
+   "main": "2.5.4",
+   "second": null,
+   "conf": "high",
+   "why": "隔音模型评价维度"
+  },
+  "physics.g8.v1.u02.i910": {
+   "main": "2.5.4",
+   "second": null,
+   "conf": "high",
+   "why": "评价隔音模型的合理做法"
+  },
+  "physics.g8.v1.u02.i911": {
+   "main": "2.2.6",
+   "second": null,
+   "conf": "high",
+   "why": "振幅越大响度越大"
+  },
+  "physics.g8.v1.u02.i912": {
+   "main": "2.2.3",
+   "second": "2.2.6",
+   "conf": "mid",
+   "why": "读波形图：波峰高则振幅大响度大",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u02.i913": {
+   "main": "2.2.3",
+   "second": "2.2.1",
+   "conf": "high",
+   "why": "波形更密，频率高音调高"
+  },
+  "physics.g8.v1.u02.i914": {
+   "main": "2.2.8",
+   "second": null,
+   "conf": "high",
+   "why": "钢琴小提琴分辨靠音色"
+  },
+  "physics.g8.v1.u02.i915": {
+   "main": "2.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "倒车雷达利用回声定位"
+  },
+  "physics.g8.v1.u02.i916": {
+   "main": "2.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "声波传开的是振动"
+  },
+  "physics.g8.v1.u02.i917": {
+   "main": "2.4.5",
+   "second": null,
+   "conf": "high",
+   "why": "噪声对人的危害实例"
+  },
+  "physics.g8.v1.u02.i918": {
+   "main": "2.2.6",
+   "second": null,
+   "conf": "high",
+   "why": "调小音量减小响度，区分音调音色"
+  },
+  "physics.g8.v1.u02.b701": {
+   "main": "2.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "抽气罩铃声变小，真空不能传声"
+  },
+  "physics.g8.v1.u02.b702": {
+   "main": "2.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "按住鼓面声音停止，振动停则发声停"
+  },
+  "physics.g8.v1.u02.b703": {
+   "main": "2.2.3",
+   "second": "2.2.1",
+   "conf": "high",
+   "why": "波形更密则音调更高"
+  },
+  "physics.g8.v1.u02.b704": {
+   "main": "2.2.3",
+   "second": "2.2.6",
+   "conf": "mid",
+   "why": "波形疏密同、波峰更高则响度大",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u02.b705": {
+   "main": "2.3.8",
+   "second": "2.3.3",
+   "conf": "high",
+   "why": "声呐回声测深"
+  },
+  "physics.g8.v1.u02.b706": {
+   "main": "2.3.8",
+   "second": null,
+   "conf": "high",
+   "why": "喊话山崖回声测距"
+  },
+  "physics.g8.v1.u02.b707": {
+   "main": "2.4.7",
+   "second": "2.4.6",
+   "conf": "high",
+   "why": "消声器属防止产生，实例归类"
+  },
+  "physics.g8.v1.u02.b708": {
+   "main": "2.4.3",
+   "second": null,
+   "conf": "high",
+   "why": "比较分贝读数"
+  },
+  "physics.g8.v1.u02.i801": {
+   "main": "2.1.6",
+   "second": "2.1.4",
+   "conf": "mid",
+   "why": "比较各介质声速，选最快的",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u02.i802": {
+   "main": "2.2.1",
+   "second": "2.2.9",
+   "conf": "mid",
+   "why": "弦越短越紧音调越高，频率决定音调，弦为情境",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u02.i803": {
+   "main": "2.3.8",
+   "second": null,
+   "conf": "high",
+   "why": "喊话回声测障碍物距离"
+  },
+  "physics.g8.v1.u02.i804": {
+   "main": "2.4.7",
+   "second": "2.4.6",
+   "conf": "high",
+   "why": "隔音门属阻断传播，实例归类"
+  },
+  "ch02-workshop-soundproof#summary": {
+   "main": "2.4.7",
+   "second": "2.4.6",
+   "conf": "mid",
+   "why": "窗外种树属阻断传播，实例归类（位于2.5工坊，内容属2.4）",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u03.i801": {
+   "main": "3.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "液体温度计原理=热胀冷缩"
+  },
+  "physics.g8.v1.u03.i802": {
+   "main": "3.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "摄氏温度规定：冰水混合物0℃"
+  },
+  "physics.g8.v1.u03.i803": {
+   "main": "3.1.3",
+   "second": "3.3.4",
+   "conf": "mid",
+   "why": "解析写“摄氏温度规定”，考标准点100℃；也是水的沸点",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u03.i804": {
+   "main": "3.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "晶体有固定熔点；考晶体特征而非凝固点"
+  },
+  "physics.g8.v1.u03.i805": {
+   "main": "3.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "由温度平台读熔点"
+  },
+  "physics.g8.v1.u03.i806": {
+   "main": "3.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "石蜡是非晶体（晶体/非晶体分类）"
+  },
+  "physics.g8.v1.u03.i807": {
+   "main": "3.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "水沸腾继续加热温度不变"
+  },
+  "physics.g8.v1.u03.i808": {
+   "main": "3.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "持续沸腾须持续吸热；与3.5.2无关"
+  },
+  "physics.g8.v1.u03.i809": {
+   "main": "3.3.4",
+   "second": null,
+   "conf": "high",
+   "why": "沸腾时保持不变的温度叫沸点（定义）"
+  },
+  "physics.g8.v1.u03.i810": {
+   "main": "3.4.3",
+   "second": null,
+   "conf": "high",
+   "why": "冰花=凝华实例"
+  },
+  "physics.g8.v1.u03.i811": {
+   "main": "3.4.2",
+   "second": null,
+   "conf": "high",
+   "why": "樟脑球变小=升华实例"
+  },
+  "physics.g8.v1.u03.i812": {
+   "main": "3.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "六种物态变化吸放热归类（升华吸热凝华放热）"
+  },
+  "physics.g8.v1.u03.i813": {
+   "main": "3.3.8",
+   "second": null,
+   "conf": "high",
+   "why": "蒸发特点：任何温度、只在表面"
+  },
+  "physics.g8.v1.u03.i814": {
+   "main": "3.3.8",
+   "second": null,
+   "conf": "high",
+   "why": "加快蒸发的方法"
+  },
+  "physics.g8.v1.u03.i815": {
+   "main": "3.3.9",
+   "second": null,
+   "conf": "high",
+   "why": "酒精擦手背凉：蒸发吸热"
+  },
+  "physics.g8.v1.u03.i816": {
+   "main": "3.3.10",
+   "second": null,
+   "conf": "high",
+   "why": "蒸发与沸腾都是汽化、都吸热（共同点）"
+  },
+  "physics.g8.v1.u03.i817": {
+   "main": "3.3.13",
+   "second": null,
+   "conf": "high",
+   "why": "水蒸气烫伤更重：液化放热"
+  },
+  "physics.g8.v1.u03.i843": {
+   "main": "3.3.9",
+   "second": null,
+   "conf": "high",
+   "why": "狗伸舌头：蒸发吸热致冷"
+  },
+  "physics.g8.v1.u03.i844": {
+   "main": "3.3.10",
+   "second": null,
+   "conf": "high",
+   "why": "辨析蒸发与沸腾的区别"
+  },
+  "physics.g8.v1.u03.i818": {
+   "main": "3.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "体温计量程35–42℃"
+  },
+  "physics.g8.v1.u03.i819": {
+   "main": "3.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "体温计狭道、需甩"
+  },
+  "physics.g8.v1.u03.i820": {
+   "main": "3.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "测温枪非接触"
+  },
+  "physics.g8.v1.u03.i821": {
+   "main": "3.2.6",
+   "second": null,
+   "conf": "high",
+   "why": "据凝固点选低温地区测温液体"
+  },
+  "physics.g8.v1.u03.i822": {
+   "main": "3.2.8",
+   "second": "3.2.7",
+   "conf": "high",
+   "why": "菜窖放水保鲜：凝固放热的应用"
+  },
+  "physics.g8.v1.u03.i823": {
+   "main": "3.3.9",
+   "second": "3.3.8",
+   "conf": "mid",
+   "why": "出汗吹风凉：蒸发吸热；吹风加快蒸发是次要考点",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u03.i825": {
+   "main": "3.3.12",
+   "second": null,
+   "conf": "high",
+   "why": "液化两种方法"
+  },
+  "physics.g8.v1.u03.i826": {
+   "main": "3.3.12",
+   "second": null,
+   "conf": "high",
+   "why": "液化石油气靠压缩体积"
+  },
+  "physics.g8.v1.u03.i827": {
+   "main": "3.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "手摸判断冷热不可靠"
+  },
+  "physics.g8.v1.u03.i828": {
+   "main": "3.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "温度=冷热程度"
+  },
+  "physics.g8.v1.u03.i829": {
+   "main": "3.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "沸腾定义：内部表面同时的剧烈汽化"
+  },
+  "physics.g8.v1.u03.i830": {
+   "main": "3.4.6",
+   "second": null,
+   "conf": "high",
+   "why": "云的形成=水循环"
+  },
+  "physics.g8.v1.u03.i831": {
+   "main": "3.4.6",
+   "second": null,
+   "conf": "high",
+   "why": "雨雪冰雹的形成=水循环"
+  },
+  "physics.g8.v1.u03.i832": {
+   "main": "3.5.3",
+   "second": "3.3.13",
+   "conf": "high",
+   "why": "厨房揭锅盖避让水蒸气；原理为液化放热"
+  },
+  "physics.g8.v1.u03.i833": {
+   "main": "3.3.11",
+   "second": "3.5.1",
+   "conf": "mid",
+   "why": "锅盖水珠=液化现象；厨房情境下归类现象",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u03.i834": {
+   "main": "3.5.2",
+   "second": "3.3.3",
+   "conf": "mid",
+   "why": "水开后加大火温度不变→改小火；考点沿用沸腾温度不变",
+   "blind": "checked",
+   "also": [
+    "3.3.6"
+   ]
+  },
+  "physics.g8.v1.u03.i835": {
+   "main": "3.4.3",
+   "second": null,
+   "conf": "high",
+   "why": "冻肉白霜=凝华实例"
+  },
+  "physics.g8.v1.u03.i836": {
+   "main": "3.2.2",
+   "second": null,
+   "conf": "mid",
+   "why": "手上水遇冷凝固（凝固的识别）；非菜窖类应用",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u03.i838": {
+   "main": "3.3.9",
+   "second": "3.3.8",
+   "conf": "mid",
+   "why": "游泳后风吹更冷：蒸发吸热，风使蒸发加快",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u03.i841": {
+   "main": "3.3.8",
+   "second": null,
+   "conf": "high",
+   "why": "控制变量探究表面积对蒸发的影响"
+  },
+  "physics.g8.v1.u03.i842": {
+   "main": "3.3.11",
+   "second": null,
+   "conf": "high",
+   "why": "壶嘴白气=液化现象"
+  },
+  "physics.g8.v1.u03.i849": {
+   "main": "3.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "不同液体沸点不同（酒精沸点低于水）"
+  },
+  "physics.g8.v1.u03.i850": {
+   "main": "3.3.5",
+   "second": null,
+   "conf": "mid",
+   "why": "据沸点表选测温液体",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u03.i851": {
+   "main": "3.3.7",
+   "second": null,
+   "conf": "high",
+   "why": "纸锅烧水：水温不超过纸着火点"
+  },
+  "physics.g8.v1.u03.i852": {
+   "main": "3.3.7",
+   "second": null,
+   "conf": "high",
+   "why": "水烧干纸锅升温到着火点"
+  },
+  "physics.g8.v1.u03.i853": {
+   "main": "3.3.14",
+   "second": null,
+   "conf": "high",
+   "why": "电冰箱制冷：汽化吸热"
+  },
+  "physics.g8.v1.u03.i854": {
+   "main": "3.3.14",
+   "second": null,
+   "conf": "high",
+   "why": "热棒：汽化液化循环"
+  },
+  "physics.g8.v1.u03.i855": {
+   "main": "3.2.6",
+   "second": null,
+   "conf": "high",
+   "why": "据熔点表（凝固点）选温度计"
+  },
+  "physics.g8.v1.u03.i856": {
+   "main": "3.2.6",
+   "second": null,
+   "conf": "high",
+   "why": "据熔点表选灯丝材料"
+  },
+  "physics.g8.v1.u03.i857": {
+   "main": "3.2.8",
+   "second": "3.2.7",
+   "conf": "high",
+   "why": "冰块降温：熔化吸热的应用"
+  },
+  "physics.g8.v1.u03.i858": {
+   "main": "3.3.9",
+   "second": "3.2.8",
+   "conf": "mid",
+   "why": "判断哪个不是蒸发致冷；干扰项为熔化吸热降温",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u03.i860": {
+   "main": "3.3.11",
+   "second": null,
+   "conf": "high",
+   "why": "冷饮杯出汗=液化"
+  },
+  "physics.g8.v1.u03.i869": {
+   "main": "3.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "电子体温计用传感器"
+  },
+  "physics.g8.v1.u03.i870": {
+   "main": "3.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "热电偶测高温"
+  },
+  "physics.g8.v1.u03.i871": {
+   "main": "3.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "体温计可离体读数、先甩"
+  },
+  "physics.g8.v1.u03.i872": {
+   "main": "3.4.6",
+   "second": null,
+   "conf": "high",
+   "why": "水循环中液化/凝华成云雨雪"
+  },
+  "physics.g8.v1.u03.i873": {
+   "main": "3.4.7",
+   "second": null,
+   "conf": "high",
+   "why": "节水"
+  },
+  "physics.g8.v1.u03.i875": {
+   "main": "3.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "气泡升起说明沸腾在内部与表面同时汽化"
+  },
+  "physics.g8.v1.u03.i876": {
+   "main": "3.3.12",
+   "second": null,
+   "conf": "high",
+   "why": "降低温度使水蒸气液化"
+  },
+  "physics.g8.v1.u03.i878": {
+   "main": "3.3.13",
+   "second": null,
+   "conf": "high",
+   "why": "水蒸气遇冷包子液化放热"
+  },
+  "physics.g8.v1.u03.i910": {
+   "main": "3.5.2",
+   "second": null,
+   "conf": "high",
+   "why": "水开后改小火保持微沸：沸腾温度不变（厨房应用）"
+  },
+  "physics.g8.v1.u03.i911": {
+   "main": "3.5.4",
+   "second": null,
+   "conf": "high",
+   "why": "改进建议后要实施检验"
+  },
+  "physics.g8.v1.u03.i920": {
+   "main": "3.3.8",
+   "second": null,
+   "conf": "high",
+   "why": "影响蒸发快慢因素综合"
+  },
+  "physics.g8.v1.u03.i921": {
+   "main": "3.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "冷热手实验说明感觉不可靠"
+  },
+  "physics.g8.v1.u03.i922": {
+   "main": "3.5.4",
+   "second": null,
+   "conf": "high",
+   "why": "改进方案展示交流"
+  },
+  "physics.g8.v1.u03.i923": {
+   "main": "3.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "液柱上升说明液体受热膨胀"
+  },
+  "physics.g8.v1.u03.i924": {
+   "main": "3.4.2",
+   "second": null,
+   "conf": "high",
+   "why": "结冰衣服变干=升华"
+  },
+  "physics.g8.v1.u03.i925": {
+   "main": "3.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "判断哪个过程吸热（升华吸热，其余放热）"
+  },
+  "physics.g8.v1.u03.i926": {
+   "main": "3.1.8",
+   "second": "3.1.4",
+   "conf": "mid",
+   "why": "冷冻室测温选量程合适的温度计；量程概念同3.1.4",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u03.i927": {
+   "main": "3.1.8",
+   "second": null,
+   "conf": "high",
+   "why": "冷藏室不同位置温度不同，食物分区放"
+  },
+  "physics.g8.v1.u03.i701": {
+   "main": "3.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "液体温度计原理"
+  },
+  "physics.g8.v1.u03.i702": {
+   "main": "3.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "冰水混合物0℃"
+  },
+  "physics.g8.v1.u03.i703": {
+   "main": "3.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "晶体有固定熔点"
+  },
+  "physics.g8.v1.u03.i704": {
+   "main": "3.2.3",
+   "second": "3.2.4",
+   "conf": "mid",
+   "why": "读多段温度记录找熔点（实验数据识读）",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u03.i705": {
+   "main": "3.3.4",
+   "second": "3.3.3",
+   "conf": "mid",
+   "why": "由沸腾记录读出沸点98℃（不一定是100）",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u03.i706": {
+   "main": "3.3.3",
+   "second": "3.3.6",
+   "conf": "mid",
+   "why": "沸腾时温度不变且仍需吸热",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u03.i707": {
+   "main": "3.4.3",
+   "second": null,
+   "conf": "high",
+   "why": "窗玻璃冰花=凝华"
+  },
+  "physics.g8.v1.u03.i708": {
+   "main": "3.4.4",
+   "second": "3.4.5",
+   "conf": "mid",
+   "why": "三态图中水蒸气→冰晶放热；核心是凝华放热",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u03.i709": {
+   "main": "3.1.3",
+   "second": "3.3.4",
+   "conf": "mid",
+   "why": "标准大气压沸水100℃；解析写摄氏温度规定",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u03.i710": {
+   "main": "3.2.7",
+   "second": "3.2.5",
+   "conf": "mid",
+   "why": "晶体凝固温度不变、放热",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u03.i711": {
+   "main": "3.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "撤去热源沸腾停止"
+  },
+  "physics.g8.v1.u03.i712": {
+   "main": "3.4.2",
+   "second": null,
+   "conf": "high",
+   "why": "樟脑球变小=升华"
+  },
+  "ch03-temperature-concept#1": {
+   "main": "3.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "液体温度计原理"
+  },
+  "ch03-temperature-concept#2": {
+   "main": "3.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "冰水混合物0℃"
+  },
+  "ch03-temperature-concept#3": {
+   "main": "3.1.3",
+   "second": "3.3.4",
+   "conf": "mid",
+   "why": "标准大气压沸水100℃，属摄氏温度规定",
+   "blind": "checked"
+  },
+  "ch03-temperature-concept#4": {
+   "main": "3.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "温度计使用：全浸不碰壁"
+  },
+  "ch03-temperature-concept#5": {
+   "main": "3.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "零下温度的读写与比较"
+  },
+  "ch03-thermometer-reading#1": {
+   "main": "3.1.4",
+   "second": null,
+   "conf": "high",
+   "why": "按分度值读数"
+  },
+  "ch03-thermometer-reading#2": {
+   "main": "3.1.4",
+   "second": null,
+   "conf": "high",
+   "why": "按分度值（2℃）读数"
+  },
+  "ch03-thermometer-reading#3": {
+   "main": "3.1.4",
+   "second": null,
+   "conf": "high",
+   "why": "求分度值"
+  },
+  "ch03-thermometer-reading#4": {
+   "main": "3.1.4",
+   "second": "3.1.3",
+   "conf": "mid",
+   "why": "读零下示数",
+   "blind": "checked"
+  },
+  "ch03-thermometer-reading#5": {
+   "main": "3.1.4",
+   "second": "3.1.6",
+   "conf": "mid",
+   "why": "体温计按0.1℃分度读数；考读数而非体温计结构",
+   "blind": "checked"
+  },
+  "ch03-thermometer-reading#6": {
+   "main": "3.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "读数视线与液面相平"
+  },
+  "ch03-thermometer-reading#7": {
+   "main": "3.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "稍等示数稳定后在液体中读"
+  },
+  "ch03-melting-observation#1": {
+   "main": "3.2.3",
+   "second": "3.2.4",
+   "conf": "mid",
+   "why": "从熔化曲线读海波熔点",
+   "blind": "checked"
+  },
+  "ch03-melting-observation#2": {
+   "main": "3.2.4",
+   "second": "3.2.3",
+   "conf": "mid",
+   "why": "由曲线判断石蜡是非晶体",
+   "blind": "checked"
+  },
+  "ch03-melting-observation#3": {
+   "main": "3.2.5",
+   "second": null,
+   "conf": "high",
+   "why": "从凝固曲线读凝固点"
+  },
+  "ch03-boiling-observation#1": {
+   "main": "3.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "沸腾前后气泡变化"
+  },
+  "ch03-boiling-observation#2": {
+   "main": "3.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "沸腾需持续吸热"
+  },
+  "ch03-boiling-observation#3": {
+   "main": "3.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "撤热源沸腾停止"
+  },
+  "ch03-heat-check#1": {
+   "main": "3.2.7",
+   "second": null,
+   "conf": "high",
+   "why": "晶体熔化吸热温度不变"
+  },
+  "ch03-heat-check#2": {
+   "main": "3.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "辨认非晶体（无熔点）"
+  },
+  "ch03-heat-check#3": {
+   "main": "3.2.7",
+   "second": "3.2.5",
+   "conf": "mid",
+   "why": "晶体凝固温度不变、放热",
+   "blind": "checked"
+  },
+  "ch03-heat-check#4": {
+   "main": "3.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "沸腾继续加热温度不变"
+  },
+  "ch03-heat-check#5": {
+   "main": "3.3.4",
+   "second": null,
+   "conf": "high",
+   "why": "水沸点100℃"
+  },
+  "ch03-heat-check#6": {
+   "main": "3.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "保持沸腾需持续加热"
+  },
+  "ch03-heat-check#7": {
+   "main": "3.2.3",
+   "second": "3.2.4",
+   "conf": "mid",
+   "why": "熔化图像上的水平段（图像识读）",
+   "blind": "checked",
+   "also": [
+    "3.2.7"
+   ]
+  },
+  "ch03-heat-check#8": {
+   "main": "3.2.4",
+   "second": "3.2.3",
+   "conf": "mid",
+   "why": "晶体与非晶体曲线区别",
+   "blind": "checked"
+  },
+  "ch03-heat-check#9": {
+   "main": "3.2.5",
+   "second": null,
+   "conf": "high",
+   "why": "海波凝固温度变化，凝固点"
+  },
+  "boss-recap-ch03#1": {
+   "main": "3.2.3",
+   "second": "3.2.4",
+   "conf": "mid",
+   "why": "读多段温度记录找熔点",
+   "blind": "checked"
+  },
+  "boss-recap-ch03#2": {
+   "main": "3.2.7",
+   "second": "3.2.5",
+   "conf": "mid",
+   "why": "晶体凝固温度不变、放热",
+   "blind": "checked"
+  },
+  "boss-recap-ch03#3": {
+   "main": "3.3.11",
+   "second": null,
+   "conf": "high",
+   "why": "壶嘴白气=液化"
+  },
+  "boss-recap-ch03#4": {
+   "main": "3.3.1",
+   "second": "3.3.8",
+   "conf": "mid",
+   "why": "衣服变干辨认汽化（蒸发）",
+   "blind": "checked"
+  },
+  "boss-recap-ch03#5": {
+   "main": "3.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "水蒸气→冰晶（凝华）放热"
+  },
+  "boss-recap-ch03#6": {
+   "main": "3.4.2",
+   "second": null,
+   "conf": "high",
+   "why": "樟脑球=升华"
+  },
+  "boss-recap-ch03#7": {
+   "main": "3.4.3",
+   "second": null,
+   "conf": "high",
+   "why": "霜=凝华"
+  },
+  "boss-recap-ch03#8": {
+   "main": "3.2.7",
+   "second": null,
+   "conf": "high",
+   "why": "冰熔化温度不变、吸热"
+  },
+  "ch03-sublimation-concept#1": {
+   "main": "3.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "哪个过程放热：凝华"
+  },
+  "ch04-application#1": {
+   "main": "4.3.4",
+   "second": null,
+   "conf": "mid",
+   "why": "潜望镜（两块平面镜）判断利用的是光的反射，属平面镜应用",
+   "blind": "checked"
+  },
+  "ch04-application#2": {
+   "main": "4.2.4",
+   "second": "4.2.3",
+   "conf": "mid",
+   "why": "入射角40°求反射角，用反射角=入射角；入射角/反射角概念为辅",
+   "blind": "checked"
+  },
+  "ch04-application#3": {
+   "main": "4.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "像距=物距，人与像距离=2×物距"
+  },
+  "ch04-application#4": {
+   "main": "4.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "够不着的像是虚像，镜后无实物"
+  },
+  "ch04-application#5": {
+   "main": "4.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "筷子在水面处变弯是折射现象，选项只要求辨认折射"
+  },
+  "ch04-application#6": {
+   "main": "4.2.4",
+   "second": "4.2.3",
+   "conf": "high",
+   "why": "垂直射到镜面，入射角0°，反射角=入射角=0°"
+  },
+  "ch04-application#7": {
+   "main": "4.2.4",
+   "second": null,
+   "conf": "mid",
+   "why": "入射角变化时反射角随之等量变化，考反射角=入射角（非概念定义）",
+   "blind": "checked"
+  },
+  "ch04-application#8": {
+   "main": "4.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "像距=物距"
+  },
+  "ch04-application#9": {
+   "main": "4.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "像与物等大，不随远近变化"
+  },
+  "ch04-application#10": {
+   "main": "4.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "后退后物距4 m，像距=物距"
+  },
+  "ch04-application#11": {
+   "main": "4.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "表示光路径和方向的带箭头直线叫光线"
+  },
+  "ch04-application#12": {
+   "main": "4.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "光线是理想模型，并不真实存在"
+  },
+  "ch04-application#13": {
+   "main": "4.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "小孔成像：倒立实像，由直线传播形成"
+  },
+  "ch04-application#14": {
+   "main": "4.2.5",
+   "second": null,
+   "conf": "high",
+   "why": "光沿反射光线反向入射，反射光沿原入射光线射出：反射光路可逆"
+  },
+  "ch04-application#15": {
+   "main": "4.2.5",
+   "second": null,
+   "conf": "high",
+   "why": "互相能看到眼睛说明反射光路可逆"
+  },
+  "ch04-application#16": {
+   "main": "4.2.6",
+   "second": null,
+   "conf": "high",
+   "why": "黑板漫反射使各方向都能看清"
+  },
+  "ch04-application#17": {
+   "main": "4.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "垂直入射传播方向不变"
+  },
+  "ch04-application#18": {
+   "main": "4.4.5",
+   "second": null,
+   "conf": "high",
+   "why": "题干已给折射角<入射角，实际问反向入射的光路，考折射光路可逆"
+  },
+  "ch04-application#19": {
+   "main": "4.4.5",
+   "second": null,
+   "conf": "high",
+   "why": "互相看到对方说明折射光路可逆"
+  },
+  "ch04-application#20": {
+   "main": "4.4.6",
+   "second": null,
+   "conf": "high",
+   "why": "叉鱼瞄准看到鱼的下方（鱼的像偏高）"
+  },
+  "ch04-observation-reflection#1": {
+   "main": "4.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "入射角30°→反射角30°"
+  },
+  "ch04-observation-reflection#2": {
+   "main": "4.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "反射角等于入射角"
+  },
+  "ch04-observation-reflection#3": {
+   "main": "4.2.4",
+   "second": "4.2.3",
+   "conf": "mid",
+   "why": "入射光线靠近法线，入射角变小，反射角随之变小；考反射角=入射角的动态应用",
+   "blind": "checked"
+  },
+  "ch04-observation-reflection#4": {
+   "main": "4.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "三线共面"
+  },
+  "ch04-observation-reflection#5": {
+   "main": "4.2.3",
+   "second": null,
+   "conf": "high",
+   "why": "法线的定义"
+  },
+  "ch04-observation-mirror-image#1": {
+   "main": "4.3.2",
+   "second": null,
+   "conf": "mid",
+   "why": "物距25 cm求像距，考像距=物距的结论（情境来自实验，但问的是结论而非实验方法）",
+   "blind": "checked"
+  },
+  "ch04-observation-mirror-image#2": {
+   "main": "4.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "像与物等大"
+  },
+  "ch04-observation-mirror-image#3": {
+   "main": "4.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "光屏接不到，虚像"
+  },
+  "ch04-observation-mirror-image#4": {
+   "main": "4.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "物远离镜面像距同样变大，像距=物距"
+  },
+  "ch04-observation-mirror-image#5": {
+   "main": "4.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "像与物连线垂直于镜面（对称），是像的特点"
+  },
+  "ch04-dispersion-concept#1": {
+   "main": "4.5.1",
+   "second": null,
+   "conf": "high",
+   "why": "辨认色散现象"
+  },
+  "ch04-dispersion-concept#2": {
+   "main": "4.5.1",
+   "second": null,
+   "conf": "high",
+   "why": "色散得到的七色光"
+  },
+  "ch04-dispersion-concept#3": {
+   "main": "4.5.2",
+   "second": null,
+   "conf": "high",
+   "why": "彩色光带说明白光由多种色光混合"
+  },
+  "ch04-dispersion-concept#4": {
+   "main": "4.5.3",
+   "second": null,
+   "conf": "high",
+   "why": "色光三原色"
+  },
+  "ch04-dispersion-concept#5": {
+   "main": "4.5.3",
+   "second": null,
+   "conf": "high",
+   "why": "三原色光混合得白光"
+  },
+  "physics.g8.v1.u04.i701": {
+   "main": "4.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "同种均匀介质中沿直线传播"
+  },
+  "physics.g8.v1.u04.i702": {
+   "main": "4.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "由影子的形成推断光直线传播"
+  },
+  "physics.g8.v1.u04.i703": {
+   "main": "4.1.4",
+   "second": null,
+   "conf": "mid",
+   "why": "三孔一线检验，直线传播的应用（三点一线）；也可视作4.1.2的直接应用",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u04.i704": {
+   "main": "4.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "反射角=入射角"
+  },
+  "physics.g8.v1.u04.i705": {
+   "main": "4.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "三线共面、两侧"
+  },
+  "physics.g8.v1.u04.i706": {
+   "main": "4.2.4",
+   "second": "4.2.3",
+   "conf": "high",
+   "why": "垂直入射，入射角0°，反射角0°"
+  },
+  "physics.g8.v1.u04.i707": {
+   "main": "4.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "像距=物距"
+  },
+  "physics.g8.v1.u04.i708": {
+   "main": "4.3.2",
+   "second": "4.3.3",
+   "conf": "mid",
+   "why": "问平面镜像的性质（正立等大虚），综合考等大与虚像",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u04.i709": {
+   "main": "4.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "人远离像大小不变"
+  },
+  "physics.g8.v1.u04.i710": {
+   "main": "4.4.3",
+   "second": null,
+   "conf": "high",
+   "why": "空气斜射入水向法线偏折"
+  },
+  "physics.g8.v1.u04.i711": {
+   "main": "4.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "筷子变弯是折射现象"
+  },
+  "physics.g8.v1.u04.i712": {
+   "main": "4.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "垂直入射方向不变"
+  },
+  "physics.g8.v1.u04.i713": {
+   "main": "4.5.1",
+   "second": null,
+   "conf": "high",
+   "why": "色散现象"
+  },
+  "physics.g8.v1.u04.i714": {
+   "main": "4.5.3",
+   "second": null,
+   "conf": "high",
+   "why": "三原色"
+  },
+  "physics.g8.v1.u04.i715": {
+   "main": "4.5.2",
+   "second": null,
+   "conf": "high",
+   "why": "彩虹成因：色散"
+  },
+  "physics.g8.v1.u04.i806": {
+   "main": "4.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "人造光源"
+  },
+  "physics.g8.v1.u04.i807": {
+   "main": "4.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "光源判断，月亮不是"
+  },
+  "physics.g8.v1.u04.i808": {
+   "main": "4.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "光速数值"
+  },
+  "physics.g8.v1.u04.i809": {
+   "main": "4.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "光速大于声速"
+  },
+  "physics.g8.v1.u04.i810": {
+   "main": "4.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "真空中光速最大"
+  },
+  "physics.g8.v1.u04.i811": {
+   "main": "4.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "看见不发光物体靠反射光入眼"
+  },
+  "physics.g8.v1.u04.i812": {
+   "main": "4.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "暗室看不见苹果：无反射光入眼"
+  },
+  "physics.g8.v1.u04.i813": {
+   "main": "4.5.4",
+   "second": null,
+   "conf": "high",
+   "why": "红外线应用：遥控"
+  },
+  "physics.g8.v1.u04.i814": {
+   "main": "4.5.4",
+   "second": null,
+   "conf": "high",
+   "why": "红外线热效应"
+  },
+  "physics.g8.v1.u04.i815": {
+   "main": "4.5.5",
+   "second": null,
+   "conf": "high",
+   "why": "紫外线荧光防伪"
+  },
+  "physics.g8.v1.u04.i816": {
+   "main": "4.5.5",
+   "second": null,
+   "conf": "high",
+   "why": "过量紫外线有害"
+  },
+  "physics.g8.v1.u04.i817": {
+   "main": "4.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "凸面镜视野大"
+  },
+  "physics.g8.v1.u04.i818": {
+   "main": "4.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "凹面镜会聚/平行光"
+  },
+  "physics.g8.v1.u04.i819": {
+   "main": "4.3.3",
+   "second": "4.3.4",
+   "conf": "mid",
+   "why": "情境是潜望镜，但问的是平面镜成像性质（正立虚像），知识在4.3.3/4.3.2",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u04.i820": {
+   "main": "4.3.4",
+   "second": null,
+   "conf": "high",
+   "why": "口镜：平面镜改变光传播方向"
+  },
+  "physics.g8.v1.u04.i821": {
+   "main": "4.2.7",
+   "second": "4.2.6",
+   "conf": "mid",
+   "why": "玻璃幕墙光污染，原因是镜面反射",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u04.i822": {
+   "main": "4.2.7",
+   "second": "4.2.6",
+   "conf": "mid",
+   "why": "减少光污染：改用粗糙材料使漫反射",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u04.i823": {
+   "main": "4.4.7",
+   "second": null,
+   "conf": "high",
+   "why": "海市蜃楼属折射"
+  },
+  "physics.g8.v1.u04.i824": {
+   "main": "4.4.7",
+   "second": null,
+   "conf": "high",
+   "why": "海市蜃楼说明不均匀空气中光方向改变"
+  },
+  "physics.g8.v1.u04.i883": {
+   "main": "4.1.8",
+   "second": null,
+   "conf": "high",
+   "why": "光年是长度单位"
+  },
+  "physics.g8.v1.u04.i884": {
+   "main": "4.1.8",
+   "second": null,
+   "conf": "high",
+   "why": "光年用于表示恒星间距离"
+  },
+  "physics.g8.v1.u04.i912": {
+   "main": "4.1.4",
+   "second": null,
+   "conf": "high",
+   "why": "激光掘进导向，直线传播应用"
+  },
+  "physics.g8.v1.u04.i913": {
+   "main": "4.2.2",
+   "second": "4.2.4",
+   "conf": "high",
+   "why": "折转纸板实验操作与现象，结论为三线共面"
+  },
+  "physics.g8.v1.u04.i915": {
+   "main": "4.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "形成影子的条件"
+  },
+  "physics.g8.v1.u04.i916": {
+   "main": "4.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "铅笔影子说明直线传播"
+  },
+  "physics.g8.v1.u04.i917": {
+   "main": "4.2.5",
+   "second": null,
+   "conf": "high",
+   "why": "反射光路可逆"
+  },
+  "physics.g8.v1.u04.i918": {
+   "main": "4.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "探究实验多次测量的目的"
+  },
+  "physics.g8.v1.u04.i919": {
+   "main": "4.2.5",
+   "second": null,
+   "conf": "high",
+   "why": "由互相看到眼睛判断光路可逆"
+  },
+  "physics.g8.v1.u04.i920": {
+   "main": "4.4.5",
+   "second": null,
+   "conf": "high",
+   "why": "折射光路可逆"
+  },
+  "physics.g8.v1.u04.i921": {
+   "main": "4.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "光线是理想模型"
+  },
+  "physics.g8.v1.u04.i922": {
+   "main": "4.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "小孔成像像大小随屏距变化"
+  },
+  "physics.g8.v1.u04.i923": {
+   "main": "4.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "看见物体需有反射光入眼"
+  },
+  "physics.g8.v1.u04.i924": {
+   "main": "4.4.4",
+   "second": "4.4.2",
+   "conf": "mid",
+   "why": "垂直入射，折射角0°：方向不变，也涉及折射角量法",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u04.i925": {
+   "main": "4.5.4",
+   "second": null,
+   "conf": "high",
+   "why": "夜视仪利用红外线"
+  },
+  "physics.g8.v1.u04.i926": {
+   "main": "4.5.5",
+   "second": null,
+   "conf": "high",
+   "why": "紫外线杀菌"
+  },
+  "physics.g8.v1.u04.i927": {
+   "main": "4.4.2",
+   "second": "4.4.4",
+   "conf": "mid",
+   "why": "垂直入射时入射角为0°，核心是入射角从法线量起的定义",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u04.b701": {
+   "main": "4.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "同种均匀介质中沿直线传播"
+  },
+  "physics.g8.v1.u04.b702": {
+   "main": "4.1.6",
+   "second": "4.1.2",
+   "conf": "mid",
+   "why": "选直线传播形成的现象，答案小孔成像；干扰项涉及反射/折射/色散的归类",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u04.b703": {
+   "main": "4.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "反射角=入射角"
+  },
+  "physics.g8.v1.u04.b704": {
+   "main": "4.2.4",
+   "second": "4.2.3",
+   "conf": "high",
+   "why": "垂直入射反射角0°"
+  },
+  "physics.g8.v1.u04.b705": {
+   "main": "4.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "像距=物距"
+  },
+  "physics.g8.v1.u04.b706": {
+   "main": "4.3.2",
+   "second": "4.3.3",
+   "conf": "mid",
+   "why": "平面镜像的性质，综合等大与虚像",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u04.b707": {
+   "main": "4.4.3",
+   "second": null,
+   "conf": "high",
+   "why": "空气入水向法线偏折"
+  },
+  "physics.g8.v1.u04.b708": {
+   "main": "4.4.3",
+   "second": null,
+   "conf": "high",
+   "why": "折射角<入射角"
+  },
+  "physics.g8.v1.u04.b709": {
+   "main": "4.5.1",
+   "second": null,
+   "conf": "high",
+   "why": "色散"
+  },
+  "physics.g8.v1.u04.i801": {
+   "main": "4.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "影子说明直线传播"
+  },
+  "physics.g8.v1.u04.i802": {
+   "main": "4.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "三线共面、两侧是反射定律内容（非实验操作）"
+  },
+  "physics.g8.v1.u04.i803": {
+   "main": "4.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "物距变大像大小不变"
+  },
+  "physics.g8.v1.u04.i804": {
+   "main": "4.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "筷子弯折是折射"
+  },
+  "physics.g8.v1.u04.i805": {
+   "main": "4.5.3",
+   "second": null,
+   "conf": "high",
+   "why": "色光三原色"
+  },
+  "physics.g8.v1.u05.i701": {
+   "main": "5.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "平行光过凸透镜会聚，考会聚作用"
+  },
+  "physics.g8.v1.u05.i702": {
+   "main": "5.1.1",
+   "second": "5.2.3",
+   "conf": "mid",
+   "why": "由露珠放大叶脉判断是中间厚的凸透镜，考透镜类型与形状；情景与放大镜（露珠当透镜）相关",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u05.i703": {
+   "main": "5.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "考焦点定义"
+  },
+  "physics.g8.v1.u05.i704": {
+   "main": "5.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "平行光过凹透镜发散，考发散作用"
+  },
+  "physics.g8.v1.u05.i705": {
+   "main": "5.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "按形状（中间薄边缘厚）认凹透镜"
+  },
+  "physics.g8.v1.u05.i707": {
+   "main": "5.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "照相机物距与焦距关系，属照相机应用"
+  },
+  "physics.g8.v1.u05.i708": {
+   "main": "5.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "投影仪片子位置（一倍到二倍焦距）"
+  },
+  "physics.g8.v1.u05.i709": {
+   "main": "5.2.3",
+   "second": null,
+   "conf": "high",
+   "why": "放大镜物体位置（一倍焦距内）"
+  },
+  "physics.g8.v1.u05.i710": {
+   "main": "5.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "u<f 成像性质，直接考成像规律（不是实/虚像的区分）"
+  },
+  "physics.g8.v1.u05.i711": {
+   "main": "5.3.1",
+   "second": null,
+   "conf": "mid",
+   "why": "物靠近透镜像变大：像的大小随物距变化；不考照相机/投影仪的物像距范围",
+   "blind": "checked",
+   "also": [
+    "5.3.3"
+   ]
+  },
+  "physics.g8.v1.u05.i712": {
+   "main": "5.2.4",
+   "second": null,
+   "conf": "high",
+   "why": "实像与虚像能否在光屏呈现"
+  },
+  "physics.g8.v1.u05.i713": {
+   "main": "5.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "近视戴凹透镜"
+  },
+  "physics.g8.v1.u05.i714": {
+   "main": "5.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "近视眼像成在视网膜前"
+  },
+  "physics.g8.v1.u05.i715": {
+   "main": "5.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "凹透镜矫正近视利用发散作用"
+  },
+  "physics.g8.v1.u05.i716": {
+   "main": "5.4.5",
+   "second": null,
+   "conf": "high",
+   "why": "由症状判断远视及凸透镜矫正"
+  },
+  "physics.g8.v1.u05.i717": {
+   "main": "5.4.5",
+   "second": null,
+   "conf": "high",
+   "why": "远视眼像成在视网膜后"
+  },
+  "physics.g8.v1.u05.i718": {
+   "main": "5.4.5",
+   "second": null,
+   "conf": "high",
+   "why": "老花镜是凸透镜"
+  },
+  "physics.g8.v1.u05.i719": {
+   "main": "5.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "主光轴定义"
+  },
+  "physics.g8.v1.u05.i720": {
+   "main": "5.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "光心特点"
+  },
+  "physics.g8.v1.u05.i721": {
+   "main": "5.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "焦距越小会聚越强"
+  },
+  "physics.g8.v1.u05.i722": {
+   "main": "5.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "焦距定义"
+  },
+  "physics.g8.v1.u05.i723": {
+   "main": "5.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "阳光测焦距：最小最亮光斑到光心距离=焦距"
+  },
+  "physics.g8.v1.u05.i724": {
+   "main": "5.4.2",
+   "second": null,
+   "conf": "high",
+   "why": "睫状体调节晶状体厚薄"
+  },
+  "physics.g8.v1.u05.i725": {
+   "main": "5.4.2",
+   "second": null,
+   "conf": "high",
+   "why": "看近处晶状体变厚"
+  },
+  "physics.g8.v1.u05.i726": {
+   "main": "5.4.3",
+   "second": "5.4.4",
+   "conf": "mid",
+   "why": "考近视眼远点比正常更近；远点概念为主，联系近视成因",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u05.i727": {
+   "main": "5.4.3",
+   "second": "5.4.5",
+   "conf": "mid",
+   "why": "考远视眼近点变远；近点概念为主，联系远视",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u05.i728": {
+   "main": "5.5.3",
+   "second": null,
+   "conf": "high",
+   "why": "放大倍率公式"
+  },
+  "physics.g8.v1.u05.i729": {
+   "main": "5.5.2",
+   "second": null,
+   "conf": "high",
+   "why": "视角变大使像看得更清楚"
+  },
+  "physics.g8.v1.u05.i730": {
+   "main": "5.5.2",
+   "second": null,
+   "conf": "high",
+   "why": "物体越远视角越小"
+  },
+  "physics.g8.v1.u05.i731": {
+   "main": "5.5.3",
+   "second": null,
+   "conf": "high",
+   "why": "按焦距比计算倍率"
+  },
+  "physics.g8.v1.u05.i732": {
+   "main": "5.5.3",
+   "second": null,
+   "conf": "high",
+   "why": "倍率与目镜焦距关系"
+  },
+  "physics.g8.v1.u05.i733": {
+   "main": "5.5.1",
+   "second": null,
+   "conf": "high",
+   "why": "物镜成缩小的实像（原理）"
+  },
+  "physics.g8.v1.u05.i735": {
+   "main": "5.5.4",
+   "second": "5.5.3",
+   "conf": "mid",
+   "why": "制作时选物镜长焦、目镜短焦，选镜；理由用倍率",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u05.i736": {
+   "main": "5.5.1",
+   "second": null,
+   "conf": "high",
+   "why": "目镜相当于放大镜"
+  },
+  "physics.g8.v1.u05.i863": {
+   "main": "5.4.3",
+   "second": null,
+   "conf": "high",
+   "why": "明视距离约25cm"
+  },
+  "physics.g8.v1.u05.i864": {
+   "main": "5.4.3",
+   "second": null,
+   "conf": "high",
+   "why": "近点概念"
+  },
+  "physics.g8.v1.u05.i865": {
+   "main": "5.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "近视戴凹透镜；未涉及焦度/度数（原挂5.4.6不对）"
+  },
+  "physics.g8.v1.u05.i866": {
+   "main": "5.4.5",
+   "second": null,
+   "conf": "high",
+   "why": "远视眼凸透镜起会聚作用；未涉及焦距比较与度数（原挂5.1.5、5.4.6不对）"
+  },
+  "physics.g8.v1.u05.i867": {
+   "main": "5.4.7",
+   "second": null,
+   "conf": "high",
+   "why": "预防近视习惯"
+  },
+  "physics.g8.v1.u05.i868": {
+   "main": "5.4.7",
+   "second": null,
+   "conf": "high",
+   "why": "爱眼护眼习惯"
+  },
+  "physics.g8.v1.u05.i869": {
+   "main": "5.1.4",
+   "second": null,
+   "conf": "high",
+   "why": "发散透镜=凹透镜别名"
+  },
+  "physics.g8.v1.u05.i870": {
+   "main": "5.1.4",
+   "second": null,
+   "conf": "high",
+   "why": "会聚透镜=凸透镜别名"
+  },
+  "physics.g8.v1.u05.i872": {
+   "main": "5.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "测焦距时最小最亮光斑在焦点"
+  },
+  "physics.g8.v1.u05.i873": {
+   "main": "5.1.7",
+   "second": "5.1.1",
+   "conf": "mid",
+   "why": "冰透镜取火：形状中间厚（凸透镜），同时涉及形状",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u05.i874": {
+   "main": "5.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "装水圆瓶会聚阳光引火"
+  },
+  "physics.g8.v1.u05.i879": {
+   "main": "5.2.5",
+   "second": null,
+   "conf": "high",
+   "why": "电荷耦合器件"
+  },
+  "physics.g8.v1.u05.i880": {
+   "main": "5.2.5",
+   "second": null,
+   "conf": "high",
+   "why": "感光元件位置在像处"
+  },
+  "physics.g8.v1.u05.i881": {
+   "main": "5.2.6",
+   "second": null,
+   "conf": "high",
+   "why": "自制模型光屏材料"
+  },
+  "physics.g8.v1.u05.i882": {
+   "main": "5.2.6",
+   "second": "5.2.1",
+   "conf": "mid",
+   "why": "自制模型相机像的性质，同照相机成像",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u05.i883": {
+   "main": "5.5.6",
+   "second": null,
+   "conf": "high",
+   "why": "望远镜与天文观测"
+  },
+  "physics.g8.v1.u05.i884": {
+   "main": "5.5.6",
+   "second": null,
+   "conf": "high",
+   "why": "太空望远镜优点"
+  },
+  "physics.g8.v1.u05.i920": {
+   "main": "5.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "哪种器件对光有发散作用，考会聚/发散作用（原挂5.1.1、5.1.4不准）"
+  },
+  "physics.g8.v1.u05.i921": {
+   "main": "5.5.1",
+   "second": null,
+   "conf": "high",
+   "why": "物镜成实像、目镜再放大成虚像，考望远镜原理"
+  },
+  "physics.g8.v1.u05.i501": {
+   "main": "5.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "平行光过凸透镜会聚；未涉及主光轴定义"
+  },
+  "physics.g8.v1.u05.i502": {
+   "main": "5.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "凹透镜对光发散"
+  },
+  "physics.g8.v1.u05.i503": {
+   "main": "5.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "照相机物距"
+  },
+  "physics.g8.v1.u05.i504": {
+   "main": "5.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "投影仪物距"
+  },
+  "physics.g8.v1.u05.i505": {
+   "main": "5.2.3",
+   "second": null,
+   "conf": "high",
+   "why": "放大镜物距"
+  },
+  "physics.g8.v1.u05.i506": {
+   "main": "5.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "u=2f 成倒立等大实像，成像规律"
+  },
+  "physics.g8.v1.u05.i507": {
+   "main": "5.3.1",
+   "second": null,
+   "conf": "mid",
+   "why": "物靠近焦点像变大，像随物距变化",
+   "blind": "checked",
+   "also": [
+    "5.3.3"
+   ]
+  },
+  "physics.g8.v1.u05.i508": {
+   "main": "5.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "近视戴凹透镜"
+  },
+  "physics.g8.v1.u05.i509": {
+   "main": "5.4.5",
+   "second": null,
+   "conf": "high",
+   "why": "远视戴凸透镜"
+  },
+  "physics.g8.v1.u05.i601": {
+   "main": "5.1.1",
+   "second": "5.1.3",
+   "conf": "mid",
+   "why": "由会聚作用判断形状中间厚；形状为主",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u05.i602": {
+   "main": "5.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "缩小实像对应照相机"
+  },
+  "physics.g8.v1.u05.i603": {
+   "main": "5.2.4",
+   "second": "5.3.3",
+   "conf": "mid",
+   "why": "u<f 光屏接不到像：虚像不能被光屏承接",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u05.i604": {
+   "main": "5.4.4",
+   "second": "5.4.5",
+   "conf": "mid",
+   "why": "近视凹、远视凸对比",
+   "blind": "checked"
+  },
+  "ch05-lens-concept#1": {
+   "main": "5.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "平行光过凸透镜会聚"
+  },
+  "ch05-lens-concept#2": {
+   "main": "5.1.3",
+   "second": null,
+   "conf": "mid",
+   "why": "选器件使平行光汇聚，考会聚作用",
+   "blind": "checked"
+  },
+  "ch05-lens-concept#3": {
+   "main": "5.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "阳光光斑说明会聚"
+  },
+  "ch05-lens-concept#4": {
+   "main": "5.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "平行光过凹透镜发散"
+  },
+  "ch05-lens-concept#5": {
+   "main": "5.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "凸凹透镜作用比较"
+  },
+  "ch05-lens-application#1": {
+   "main": "5.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "照相机物体位置"
+  },
+  "ch05-lens-application#2": {
+   "main": "5.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "照相机像的性质"
+  },
+  "ch05-lens-application#3": {
+   "main": "5.2.3",
+   "second": null,
+   "conf": "high",
+   "why": "放大镜物体位置"
+  },
+  "ch05-lens-application#4": {
+   "main": "5.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "眼睛晶状体相当于凸透镜、视网膜相当于底片"
+  },
+  "ch05-lens-application#5": {
+   "main": "5.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "像成在视网膜前，戴凹透镜"
+  },
+  "ch05-lens-application#6": {
+   "main": "5.4.5",
+   "second": null,
+   "conf": "high",
+   "why": "远视戴凸透镜"
+  },
+  "ch05-lens-application#7": {
+   "main": "5.2.2",
+   "second": "5.3.1",
+   "conf": "mid",
+   "why": "调节投影仪使像更大：投影仪应用，涉及物距变化→像大小",
+   "blind": "checked",
+   "also": [
+    "5.3.3"
+   ]
+  },
+  "ch05-lens-application#8": {
+   "main": "5.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "投影仪片子位置"
+  },
+  "ch05-lens-application#9": {
+   "main": "5.2.3",
+   "second": null,
+   "conf": "mid",
+   "why": "放大镜使虚像更大：物距靠近焦点，仍属放大镜应用",
+   "blind": "checked"
+  },
+  "ch05-lens-application#10": {
+   "main": "5.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "由症状判断近视并戴凹透镜"
+  },
+  "ch05-lens-application#11": {
+   "main": "5.4.5",
+   "second": null,
+   "conf": "high",
+   "why": "远视像成在视网膜后"
+  },
+  "ch05-lens-application#12": {
+   "main": "5.4.2",
+   "second": "5.4.1",
+   "conf": "mid",
+   "why": "晶状体越凸折光越强（厚薄调节）；选项也考晶状体=凸透镜、视网膜=底片",
+   "blind": "checked"
+  },
+  "ch05-observation-lens-image#1": {
+   "main": "5.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "u>2f 成像性质"
+  },
+  "ch05-observation-lens-image#2": {
+   "main": "5.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "u=2f 等大"
+  },
+  "ch05-observation-lens-image#3": {
+   "main": "5.3.4",
+   "second": "5.3.3",
+   "conf": "high",
+   "why": "f=10,u=30 像在一倍到二倍焦距之间，物距像距范围"
+  },
+  "ch05-observation-lens-image#4": {
+   "main": "5.2.1",
+   "second": null,
+   "conf": "mid",
+   "why": "照相机物位；与5.3.4 的物距范围重叠，按应用挂照相机",
+   "blind": "checked",
+   "also": [
+    "5.3.3"
+   ]
+  },
+  "ch05-observation-lens-image#5": {
+   "main": "5.3.4",
+   "second": "5.3.3",
+   "conf": "mid",
+   "why": "u=2f 像距=物距，物距像距大小关系",
+   "blind": "checked"
+  },
+  "ch05-observation-lens-image#6": {
+   "main": "5.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "f<u<2f 成像性质"
+  },
+  "ch05-observation-lens-image#7": {
+   "main": "5.3.3",
+   "second": null,
+   "conf": "mid",
+   "why": "u=f 不成像；5.3.3 条目未单列此情形，暂挂此点",
+   "blind": "checked"
+  },
+  "ch05-observation-lens-image#8": {
+   "main": "5.2.4",
+   "second": "5.3.3",
+   "conf": "mid",
+   "why": "u<f 光屏接不到、成虚像：实虚像区别为主",
+   "blind": "checked"
+  },
+  "ch05-observation-lens-image#9": {
+   "main": "5.3.1",
+   "second": null,
+   "conf": "high",
+   "why": "物近焦点时像与像距变大"
+  },
+  "ch05-observation-lens-image#10": {
+   "main": "5.2.3",
+   "second": null,
+   "conf": "high",
+   "why": "放大镜物体位置"
+  },
+  "ch05-camera-check#1": {
+   "main": "5.3.3",
+   "second": "5.2.1",
+   "conf": "mid",
+   "why": "u>2f 成像性质，用照相机情景",
+   "blind": "checked"
+  },
+  "ch05-camera-check#2": {
+   "main": "5.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "照相机物距与焦距关系"
+  },
+  "ch05-camera-check#3": {
+   "main": "5.2.1",
+   "second": "5.3.1",
+   "conf": "mid",
+   "why": "拍照人离镜头远像变小：照相机应用，物距变像变化",
+   "blind": "checked"
+  },
+  "ch05-camera-check#4": {
+   "main": "5.3.3",
+   "second": "5.2.2",
+   "conf": "mid",
+   "why": "f<u<2f 成像性质",
+   "blind": "checked"
+  },
+  "ch05-camera-check#5": {
+   "main": "5.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "投影仪物距与焦距关系"
+  },
+  "ch05-camera-check#6": {
+   "main": "5.2.2",
+   "second": "5.3.1",
+   "conf": "mid",
+   "why": "调投影仪使像变大",
+   "blind": "checked",
+   "also": [
+    "5.3.4"
+   ]
+  },
+  "ch05-camera-check#7": {
+   "main": "5.3.3",
+   "second": "5.2.3",
+   "conf": "mid",
+   "why": "u<f 透镜看到的像性质",
+   "blind": "checked"
+  },
+  "ch05-camera-check#8": {
+   "main": "5.2.3",
+   "second": null,
+   "conf": "high",
+   "why": "放大镜物距"
+  },
+  "ch05-camera-check#9": {
+   "main": "5.2.4",
+   "second": "5.3.3",
+   "conf": "high",
+   "why": "u<f 光屏接不到像"
+  },
+  "lensbench-ch05#1": {
+   "main": "5.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "（光路实验台选镜题）想把平行光会聚到白纸上的一个点，应该选哪块？"
+  },
+  "lensbench-ch05#2": {
+   "main": "5.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "（光路实验台选镜题）想让平行光散开，不再会聚，应该选哪块？"
+  },
+  "lensbench-ch05#3": {
+   "main": "5.1.3",
+   "second": null,
+   "conf": "mid",
+   "why": "（光路实验台选镜题）用阳光把纸点着，要先把阳光聚成一个很小很亮的光斑，应该选哪块？",
+   "blind": "checked",
+   "also": [
+    "5.1.7"
+   ]
+  },
+  "lensbench-ch05#4": {
+   "main": "5.4.4",
+   "second": "5.1.3",
+   "conf": "mid",
+   "why": "（光路实验台选镜题）近视眼镜要让进入眼睛的光线先发散一些，镜片应该选哪块？",
+   "blind": "checked"
+  },
+  "lensbench-ch05#5": {
+   "main": "5.1.3",
+   "second": null,
+   "conf": "low",
+   "why": "（光路实验台选镜题）只想让光线照常前进，不会聚也不发散，应该选哪块？",
+   "blind": "checked"
+  },
+  "lensbench-ch05#6": {
+   "main": "5.4.5",
+   "second": "5.1.3",
+   "conf": "mid",
+   "why": "（光路实验台选镜题）老花镜（远视镜）要把光线适当会聚，镜片应该选哪块？",
+   "blind": "checked"
+  },
+  "camera_studio#c1": {
+   "main": "5.3.3",
+   "second": "5.2.1",
+   "conf": "mid",
+   "why": "（光具座互动题，判倒立/大小/虚实）物距大于二倍焦距，像比物小，光屏上能接到，是照相机的原理。",
+   "blind": "checked"
+  },
+  "camera_studio#c2": {
+   "main": "5.3.3",
+   "second": "5.2.1",
+   "conf": "mid",
+   "why": "（光具座互动题，判倒立/大小/虚实）焦距 5 cm 时，物距超过 10 cm 就在二倍焦距之外，成缩小的实像。",
+   "blind": "checked"
+  },
+  "camera_studio#p1": {
+   "main": "5.3.3",
+   "second": "5.2.2",
+   "conf": "mid",
+   "why": "（光具座互动题，判倒立/大小/虚实）物距在一倍到二倍焦距之间，像比物大，光屏要放得更远，是投影仪的原理。",
+   "blind": "checked"
+  },
+  "camera_studio#p2": {
+   "main": "5.3.3",
+   "second": "5.2.2",
+   "conf": "mid",
+   "why": "（光具座互动题，判倒立/大小/虚实）焦距 15 cm，物距 24～29 cm 都成放大的实像，像距很远。",
+   "blind": "checked"
+  },
+  "camera_studio#m1": {
+   "main": "5.3.3",
+   "second": "5.2.3",
+   "conf": "mid",
+   "why": "（光具座互动题，判倒立/大小/虚实）物距小于焦距，光屏上接不到像，透过透镜看到正立放大的虚像，是放大镜。",
+   "blind": "checked"
+  },
+  "camera_studio#m2": {
+   "main": "5.3.3",
+   "second": "5.2.3",
+   "conf": "mid",
+   "why": "（光具座互动题，判倒立/大小/虚实）放大镜要把物放在焦距以内，离焦点越近，虚像越大。",
+   "blind": "checked"
+  },
+  "camera_studio#c3": {
+   "main": "5.3.3",
+   "second": "5.2.1",
+   "conf": "mid",
+   "why": "（光具座互动题，判倒立/大小/虚实）焦距 12 cm 时，物距超过 24 cm 就在二倍焦距之外，成缩小的实像，是照",
+   "blind": "checked"
+  },
+  "camera_studio#p3": {
+   "main": "5.3.3",
+   "second": "5.2.2",
+   "conf": "mid",
+   "why": "（光具座互动题，判倒立/大小/虚实）焦距 6 cm，物距 7～11 cm 在一倍到二倍焦距之间，成放大的实像，是投影",
+   "blind": "checked"
+  },
+  "camera_studio#m3": {
+   "main": "5.3.3",
+   "second": "5.2.3",
+   "conf": "mid",
+   "why": "（光具座互动题，判倒立/大小/虚实）焦距 12 cm，物距小于 12 cm 时只能透过透镜看到正立放大的虚像，是放大",
+   "blind": "checked"
+  },
+  "ch06-balance-reading#1": {
+   "main": "6.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "天平读数：砝码+游码"
+  },
+  "ch06-mass-density#1": {
+   "main": "6.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "kg→g 单位换算；数量级只是情境"
+  },
+  "ch06-mass-density#2": {
+   "main": "6.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "t→kg 单位换算"
+  },
+  "physics.g8.v1.u06.i855": {
+   "main": "6.1.7",
+   "second": null,
+   "conf": "mid",
+   "why": "总质量减空杯得液体质量（称液体的差值法）",
+   "blind": "checked",
+   "also": [
+    "6.1.1"
+   ]
+  },
+  "ch06-mass-density#4": {
+   "main": "6.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "质量不随位置变"
+  },
+  "ch06-density-calculation#4": {
+   "main": "6.2.6",
+   "second": "6.1.2",
+   "conf": "mid",
+   "why": "切半后质量变小、密度不变，考点是密度与质量/体积无关；质量变小并非6.1.2内容",
+   "blind": "checked"
+  },
+  "ch06-density-application#4": {
+   "main": "6.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "不能直接称大物体时，测体积×密度求质量的方法"
+  },
+  "physics.g8.v1.u06.i859": {
+   "main": "6.1.3",
+   "second": null,
+   "conf": "high",
+   "why": "估计鸡蛋质量数量级"
+  },
+  "physics.g8.v1.u06.i860": {
+   "main": "6.1.4",
+   "second": null,
+   "conf": "high",
+   "why": "称20kg大米选台秤"
+  },
+  "physics.g8.v1.u06.i701": {
+   "main": "6.1.6",
+   "second": null,
+   "conf": "mid",
+   "why": "调平衡螺母使横梁平衡（步骤）",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u06.i702": {
+   "main": "6.1.6",
+   "second": null,
+   "conf": "mid",
+   "why": "称量中指针偏右的处理（操作步骤）",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u06.i704": {
+   "main": "6.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "砝码用镊子夹"
+  },
+  "physics.g8.v1.u06.i705": {
+   "main": "6.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "不超过最大称量"
+  },
+  "physics.g8.v1.u06.i601": {
+   "main": "6.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "称量前先游码归零再调平衡螺母（步骤）"
+  },
+  "ch06-balance-reading#7": {
+   "main": "6.1.6",
+   "second": null,
+   "conf": "mid",
+   "why": "称量中指针偏右：减码/游码左移（操作步骤），非注意事项",
+   "blind": "checked"
+  },
+  "ch06-balance-reading#4": {
+   "main": "6.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "认游码标尺分度值读游码示数"
+  },
+  "ch06-balance-reading#5": {
+   "main": "6.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "调平前游码归零（步骤）"
+  },
+  "ch06-balance-reading#6": {
+   "main": "6.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "指针偏左时平衡螺母的调节方向（步骤）"
+  },
+  "physics.g8.v1.u06.i854": {
+   "main": "6.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "称液体：先称空杯再称总质量相减"
+  },
+  "physics.g8.v1.u06.i856": {
+   "main": "6.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "电子天平称粉末清零/去皮"
+  },
+  "physics.g8.v1.u06.i861": {
+   "main": "6.1.8",
+   "second": null,
+   "conf": "high",
+   "why": "千克的由来"
+  },
+  "physics.g8.v1.u06.i606": {
+   "main": "6.2.1",
+   "second": "6.2.2",
+   "conf": "mid",
+   "why": "m-V 直线图像上一点求密度",
+   "blind": "checked"
+  },
+  "ch06-density-calculation#5": {
+   "main": "6.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "m-V 过原点直线→成正比、密度不变"
+  },
+  "ch06-density-calculation#7": {
+   "main": "6.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "比较 m-V 图像斜率判断密度大小"
+  },
+  "ch06-density-calculation#6": {
+   "main": "6.2.1",
+   "second": "6.2.2",
+   "conf": "mid",
+   "why": "读 m-V 图像上一点求密度",
+   "blind": "checked",
+   "also": [
+    "6.2.5"
+   ]
+  },
+  "physics.g8.v1.u06.i604": {
+   "main": "6.2.5",
+   "second": null,
+   "conf": "mid",
+   "why": "由 m、V 算密度",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u06.i608": {
+   "main": "6.4.2",
+   "second": null,
+   "conf": "mid",
+   "why": "由 V=m/ρ 求酒精体积",
+   "blind": "checked"
+  },
+  "ch06-mass-density#5": {
+   "main": "6.2.5",
+   "second": null,
+   "conf": "mid",
+   "why": "由 m、V 直接算密度（计算题）",
+   "blind": "checked"
+  },
+  "ch06-density-calculation#1": {
+   "main": "6.2.5",
+   "second": null,
+   "conf": "mid",
+   "why": "由 m、V 直接算密度",
+   "blind": "checked"
+  },
+  "ch06-density-calculation#8": {
+   "main": "6.2.3",
+   "second": null,
+   "conf": "high",
+   "why": "1 g/cm³ = 10³ kg/m³"
+  },
+  "ch06-mass-density#7": {
+   "main": "6.2.3",
+   "second": null,
+   "conf": "high",
+   "why": "1 g/cm³ 换算成 kg/m³"
+  },
+  "physics.g8.v1.u06.i607": {
+   "main": "6.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "m=ρV 求铜块质量"
+  },
+  "physics.g8.v1.u06.i614": {
+   "main": "6.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "m=ρV 求木块质量"
+  },
+  "ch06-density-application#1": {
+   "main": "6.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "m=ρV 求碑石质量（单位已统一）"
+  },
+  "physics.g8.v1.u06.i852": {
+   "main": "6.4.1",
+   "second": "6.2.4",
+   "conf": "mid",
+   "why": "m=ρV 求铝块质量（密度已给出，查表只是情境）",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u06.i853": {
+   "main": "6.2.4",
+   "second": null,
+   "conf": "low",
+   "why": "给出水/冰密度，同体积比较质量；也可算6.2.6/6.4.3，主点不明确",
+   "blind": "checked"
+  },
+  "ch06-density-application#3": {
+   "main": "6.4.2",
+   "second": null,
+   "conf": "high",
+   "why": "V=m/ρ 求油体积"
+  },
+  "ch06-density-calculation#3": {
+   "main": "6.4.2",
+   "second": null,
+   "conf": "high",
+   "why": "由 V=m/ρ 求铁块体积"
+  },
+  "physics.g8.v1.u06.i603": {
+   "main": "6.2.6",
+   "second": null,
+   "conf": "high",
+   "why": "铁块切半密度不变"
+  },
+  "physics.g8.v1.u06.i612": {
+   "main": "6.2.6",
+   "second": null,
+   "conf": "high",
+   "why": "密度概念辨析：与m、V无关"
+  },
+  "physics.g8.v1.u06.i722": {
+   "main": "6.2.6",
+   "second": null,
+   "conf": "high",
+   "why": "水倒掉一半密度不变"
+  },
+  "physics.g8.v1.u06.i723": {
+   "main": "6.2.6",
+   "second": "6.2.1",
+   "conf": "mid",
+   "why": "同种物质 m 之比=V 之比（密度一定）",
+   "blind": "checked"
+  },
+  "ch06-density-application#5": {
+   "main": "6.2.6",
+   "second": null,
+   "conf": "high",
+   "why": "同种金属大小物体密度相同"
+  },
+  "ch06-density-application#7": {
+   "main": "6.4.3",
+   "second": null,
+   "conf": "high",
+   "why": "不同物质密度可能相同，鉴别需多种方法"
+  },
+  "physics.g8.v1.u06.i858": {
+   "main": "6.2.7",
+   "second": null,
+   "conf": "high",
+   "why": "水结冰体积变大、水管冻裂"
+  },
+  "physics.g8.v1.u06.i613": {
+   "main": "6.3.1",
+   "second": null,
+   "conf": "high",
+   "why": "量筒读数视线与液面相平"
+  },
+  "physics.g8.v1.u06.i742": {
+   "main": "6.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "水面差值法求金属块体积"
+  },
+  "physics.g8.v1.u06.i743": {
+   "main": "6.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "固体须完全浸没"
+  },
+  "physics.g8.v1.u06.i605": {
+   "main": "6.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "水面差值法求小石块体积"
+  },
+  "physics.g8.v1.u06.i741": {
+   "main": "6.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "固体体积=放入后读数−放入前读数"
+  },
+  "physics.g8.v1.u06.i914": {
+   "main": "6.3.4",
+   "second": null,
+   "conf": "high",
+   "why": "测石块密度先测质量再测体积"
+  },
+  "physics.g8.v1.u06.i866": {
+   "main": "6.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "瑞利发现氩：密度细微差别"
+  },
+  "ch06-density-application#2": {
+   "main": "6.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "m=ρV 求游泳池水质量"
+  },
+  "ch06-density-calculation#2": {
+   "main": "6.4.1",
+   "second": null,
+   "conf": "mid",
+   "why": "由 m=ρV 求水的质量（含 mL=cm³）",
+   "blind": "checked"
+  },
+  "ch06-density-application#6": {
+   "main": "6.4.3",
+   "second": null,
+   "conf": "mid",
+   "why": "用密度判断奖杯是否实心（鉴别）",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u06.i754": {
+   "main": "6.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "泡沫道具利用密度小"
+  },
+  "physics.g8.v1.u06.i755": {
+   "main": "6.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "风机叶片选材：密度小强度大"
+  },
+  "physics.g8.v1.u06.i756": {
+   "main": "6.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "飞机零件选密度小的材料"
+  },
+  "physics.g8.v1.u06.i869": {
+   "main": "6.4.4",
+   "second": "6.4.5",
+   "conf": "mid",
+   "why": "航空航天选密度小强度高的材料；带新材料情境",
+   "blind": "checked"
+  },
+  "physics.g8.v1.u06.i868": {
+   "main": "6.4.5",
+   "second": null,
+   "conf": "high",
+   "why": "新材料出现的推动力（STSE）"
+  },
+  "ch06-balance-reading#2": {
+   "main": "6.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "天平读数：砝码+游码"
+  },
+  "ch06-balance-reading#3": {
+   "main": "6.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "天平读数：砝码+游码"
+  },
+  "ch06-mass-density#3": {
+   "main": "6.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "左物右码"
+  },
+  "ch06-mass-density#6": {
+   "main": "6.2.6",
+   "second": "6.2.1",
+   "conf": "mid",
+   "why": "同种材料体积2倍→质量2倍（密度一定）",
+   "blind": "checked"
+  },
+  "ch06-review#3": {
+   "main": "6.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "天平读数：砝码+游码"
+  },
+  "ch06-review#6": {
+   "main": "6.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "粉末不直接放盘（注意事项）"
+  },
+  "ch06-review#7": {
+   "main": "6.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "潮湿物直接放盘会损坏（注意事项）"
+  },
+  "ch06-review#8": {
+   "main": "6.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "t→kg 换算"
+  },
+  "ch06-review#9": {
+   "main": "6.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "g→kg 换算"
+  },
+  "ch06-review#10": {
+   "main": "6.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "kg→g 换算"
+  },
+  "ch06-review#11": {
+   "main": "6.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "密度的定义"
+  },
+  "ch06-review#14": {
+   "main": "6.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "由 ρ=m/V 变形求 m 的公式"
+  },
+  "ch06-review#15": {
+   "main": "6.2.2",
+   "second": null,
+   "conf": "high",
+   "why": "由 ρ=m/V 变形求 V 的公式"
+  },
+  "ch06-review#16": {
+   "main": "6.2.5",
+   "second": null,
+   "conf": "mid",
+   "why": "由 m、V 算密度",
+   "blind": "checked"
+  },
+  "ch06-review#20": {
+   "main": "6.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "m=ρV 求水的质量"
+  },
+  "ch06-review#21": {
+   "main": "6.4.2",
+   "second": null,
+   "conf": "high",
+   "why": "V=m/ρ 求铁体积"
+  },
+  "ch06-review#22": {
+   "main": "6.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "m=ρV 求冰的质量"
+  },
+  "ch06-review#26": {
+   "main": "6.4.4",
+   "second": null,
+   "conf": "mid",
+   "why": "同体积比质量并据此选材",
+   "blind": "checked"
+  },
+  "ch06-review#27": {
+   "main": "6.1.2",
+   "second": null,
+   "conf": "high",
+   "why": "质量不随状态、位置变"
+  },
+  "ch06-review#33": {
+   "main": "6.2.7",
+   "second": null,
+   "conf": "high",
+   "why": "受热体积变大密度变小（密度与温度）"
+  },
+  "ch06-review#38": {
+   "main": "6.1.5",
+   "second": null,
+   "conf": "high",
+   "why": "潮湿物/药品不直接放盘"
+  },
+  "ch06-review#40": {
+   "main": "6.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "瑞利与氩的启示"
+  },
+  "densitylab-ch06#1": {
+   "main": "6.3.3",
+   "second": null,
+   "conf": "high",
+   "why": "水面差值法求小石块体积"
+  },
+  "densitylab-ch06#2": {
+   "main": "6.3.4",
+   "second": "6.2.5",
+   "conf": "mid",
+   "why": "测小石块密度：算 ρ=m/V",
+   "blind": "checked"
+  },
+  "densitylab-ch06#3": {
+   "main": "6.4.3",
+   "second": "6.2.4",
+   "conf": "mid",
+   "why": "对照密度表鉴别石块",
+   "blind": "checked"
+  },
+  "densitylab-ch06#4": {
+   "main": "6.3.4",
+   "second": null,
+   "conf": "high",
+   "why": "测石块密度先称水后误差分析"
+  },
+  "ch06-boss#2": {
+   "main": "6.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "天平读数：砝码+游码"
+  },
+  "ch06-boss#9": {
+   "main": "6.1.1",
+   "second": null,
+   "conf": "high",
+   "why": "kg→g 换算"
+  },
+  "ch01-application#46": {
+   "main": "1.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.6",
+   "new": true
+  },
+  "ch01-application#47": {
+   "main": "1.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.6",
+   "new": true
+  },
+  "ch01-application#48": {
+   "main": "1.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.7",
+   "new": true
+  },
+  "ch01-application#49": {
+   "main": "1.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.7",
+   "new": true
+  },
+  "ch01-application#50": {
+   "main": "1.3.1",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.3.1",
+   "new": true
+  },
+  "ch01-application#51": {
+   "main": "1.3.1",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.3.1",
+   "new": true
+  },
+  "ch01-application#52": {
+   "main": "1.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "求斜面下半段平均速度",
+   "new": true
+  },
+  "ch01-application#53": {
+   "main": "1.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "求斜面下半段平均速度",
+   "new": true
+  },
+  "ch01-application#54": {
+   "main": "1.3.4",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.3.4",
+   "new": true
+  },
+  "ch01-application#55": {
+   "main": "1.1.10",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.10",
+   "new": true
+  },
+  "ch01-application#56": {
+   "main": "1.1.11",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.11",
+   "new": true
+  },
+  "ch01-application#57": {
+   "main": "1.1.11",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.11",
+   "new": true
+  },
+  "ch01-application#58": {
+   "main": "1.1.11",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.11",
+   "new": true
+  },
+  "ch01-application#59": {
+   "main": "1.1.11",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.11",
+   "new": true
+  },
+  "ch01-application#60": {
+   "main": "1.1.11",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.11",
+   "new": true
+  },
+  "ch01-application#61": {
+   "main": "1.3.10",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.3.10",
+   "new": true
+  },
+  "ch01-application#62": {
+   "main": "1.3.10",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.3.10",
+   "new": true
+  },
+  "ch01-application#63": {
+   "main": "1.3.10",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.3.10",
+   "new": true
+  },
+  "ch01-application#64": {
+   "main": "1.3.10",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.3.10",
+   "new": true
+  },
+  "ch01-application#65": {
+   "main": "1.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "判断什么是机械运动（位置随时间变化）",
+   "new": true
+  },
+  "ch01-application#66": {
+   "main": "1.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "判断什么是机械运动（位置随时间变化）",
+   "new": true
+  },
+  "ch01-application#67": {
+   "main": "1.3.7",
+   "second": "1.3.8",
+   "conf": "high",
+   "why": "总路程÷总时间求平均速度",
+   "new": true
+  },
+  "ch01-application#68": {
+   "main": "1.3.8",
+   "second": null,
+   "conf": "high",
+   "why": "代入公式、换算单位的速度计算",
+   "new": true
+  },
+  "ch01-application#69": {
+   "main": "1.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "求斜面下半段平均速度",
+   "new": true
+  },
+  "ch02-sound-application#37": {
+   "main": "2.1.9",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.1.9",
+   "new": true
+  },
+  "ch02-sound-application#38": {
+   "main": "2.1.9",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.1.9",
+   "new": true
+  },
+  "ch02-sound-application#39": {
+   "main": "2.1.9",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.1.9",
+   "new": true
+  },
+  "ch02-sound-application#40": {
+   "main": "2.1.9",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.1.9",
+   "new": true
+  },
+  "ch02-sound-application#41": {
+   "main": "2.1.9",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.1.9",
+   "new": true
+  },
+  "ch02-sound-application#42": {
+   "main": "2.1.10",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.1.10",
+   "new": true
+  },
+  "ch02-sound-application#43": {
+   "main": "2.1.11",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.1.11",
+   "new": true
+  },
+  "ch02-sound-application#44": {
+   "main": "2.2.10",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.2.10",
+   "new": true
+  },
+  "ch02-sound-application#45": {
+   "main": "2.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "声音传递能量的现象",
+   "new": true
+  },
+  "ch02-sound-application#46": {
+   "main": "2.3.7",
+   "second": null,
+   "conf": "high",
+   "why": "超声碎石等声传能量的应用",
+   "new": true
+  },
+  "ch02-sound-application#47": {
+   "main": "2.5.2",
+   "second": null,
+   "conf": "high",
+   "why": "隔音房间的声音传出途径（缝隙）",
+   "new": true
+  },
+  "physics.g8.v1.u03.i928": {
+   "main": "3.1.9",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 3.1.9",
+   "new": true
+  },
+  "physics.g8.v1.u03.i929": {
+   "main": "3.4.8",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 3.4.8",
+   "new": true
+  },
+  "physics.g8.v1.u03.i930": {
+   "main": "3.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "物态变化与固液气三态",
+   "new": true
+  },
+  "physics.g8.v1.u03.i931": {
+   "main": "3.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "物态变化与固液气三态",
+   "new": true
+  },
+  "physics.g8.v1.u03.i932": {
+   "main": "3.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "碘的升华凝华实验现象与操作要点",
+   "new": true
+  },
+  "physics.g8.v1.u03.i933": {
+   "main": "3.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "碘的升华凝华实验现象与操作要点",
+   "new": true
+  },
+  "physics.g8.v1.u03.i934": {
+   "main": "3.5.1",
+   "second": null,
+   "conf": "high",
+   "why": "厨房现象归入液化",
+   "new": true
+  },
+  "physics.g8.v1.u03.i935": {
+   "main": "3.5.2",
+   "second": null,
+   "conf": "high",
+   "why": "沸腾后温度不变，改小火",
+   "new": true
+  },
+  "physics.g8.v1.u03.i936": {
+   "main": "3.5.3",
+   "second": null,
+   "conf": "high",
+   "why": "蒸汽烫伤更重的原因",
+   "new": true
+  },
+  "physics.g8.v1.u03.i937": {
+   "main": "3.5.4",
+   "second": null,
+   "conf": "high",
+   "why": "设计对比检验方案",
+   "new": true
+  },
+  "ch04-application#21": {
+   "main": "4.2.8",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.2.8",
+   "new": true
+  },
+  "ch04-application#22": {
+   "main": "4.2.8",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.2.8",
+   "new": true
+  },
+  "ch04-application#23": {
+   "main": "4.2.8",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.2.8",
+   "new": true
+  },
+  "ch04-application#24": {
+   "main": "4.2.8",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.2.8",
+   "new": true
+  },
+  "ch04-application#25": {
+   "main": "4.2.8",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.2.8",
+   "new": true
+  },
+  "ch04-application#26": {
+   "main": "4.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.3.6",
+   "new": true
+  },
+  "ch04-application#27": {
+   "main": "4.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.3.6",
+   "new": true
+  },
+  "ch04-application#28": {
+   "main": "4.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.3.6",
+   "new": true
+  },
+  "ch04-application#29": {
+   "main": "4.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.3.6",
+   "new": true
+  },
+  "ch04-application#30": {
+   "main": "4.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.3.6",
+   "new": true
+  },
+  "ch04-application#31": {
+   "main": "4.5.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.5.6",
+   "new": true
+  },
+  "ch04-application#32": {
+   "main": "4.3.1",
+   "second": null,
+   "conf": "high",
+   "why": "探究平面镜成像：玻璃板、等效替代",
+   "new": true
+  },
+  "ch04-application#33": {
+   "main": "4.3.1",
+   "second": null,
+   "conf": "high",
+   "why": "探究平面镜成像：玻璃板、等效替代",
+   "new": true
+  },
+  "ch04-application#34": {
+   "main": "4.5.3",
+   "second": null,
+   "conf": "high",
+   "why": "色光三原色混合",
+   "new": true
+  },
+  "ch05-lens-application#13": {
+   "main": "5.2.7",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 5.2.7",
+   "new": true
+  },
+  "ch05-lens-application#14": {
+   "main": "5.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 5.3.5",
+   "new": true
+  },
+  "ch05-lens-application#15": {
+   "main": "5.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 5.3.5",
+   "new": true
+  },
+  "ch05-lens-application#16": {
+   "main": "5.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 5.3.5",
+   "new": true
+  },
+  "ch05-lens-application#17": {
+   "main": "5.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 5.3.5",
+   "new": true
+  },
+  "ch05-lens-application#18": {
+   "main": "5.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 5.3.5",
+   "new": true
+  },
+  "ch05-lens-application#19": {
+   "main": "5.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "光具座上调等高、测物距像距",
+   "new": true
+  },
+  "ch05-lens-application#20": {
+   "main": "5.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "光具座上调等高、测物距像距",
+   "new": true
+  },
+  "ch05-lens-application#21": {
+   "main": "5.5.5",
+   "second": null,
+   "conf": "high",
+   "why": "制作、调试望远镜",
+   "new": true
+  },
+  "ch05-lens-application#22": {
+   "main": "5.5.5",
+   "second": null,
+   "conf": "high",
+   "why": "制作、调试望远镜",
+   "new": true
+  },
+  "physics.g8.v1.u06.i930": {
+   "main": "6.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "测盐水密度：m1、m2、V 与误差",
+   "new": true
+  },
+  "physics.g8.v1.u06.i931": {
+   "main": "6.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "测盐水密度：m1、m2、V 与误差",
+   "new": true
+  }
+ },
+ "unmapped_core_points": {
+  "ch1": [],
+  "ch2": [],
+  "ch3": [],
+  "ch4": [],
+  "ch5": [],
+  "ch6": []
+ }
+}

@@ -72,6 +72,48 @@ class LearnLesson {
     for (final s in screens)
       if (s.type == LearnScreenType.keypoints) ...s.keyPoints,
   ];
+
+  /// 答错「回到学习」的落点（C-IN-284）：在讲解屏（现象、卡片）里找与 [text]
+  /// （题干、解释、正确选项）共用汉字对最多的一屏，返回屏号（0 起）；
+  /// 一对也对不上时返回 null，由调用方退回第一个小检查所指的屏。
+  int? screenFor(String text) {
+    final want = _bigrams(text);
+    if (want.isEmpty) return null;
+    int? best;
+    var bestScore = 0;
+    for (var i = 0; i < screens.length; i++) {
+      final s = screens[i];
+      if (s.type != LearnScreenType.card &&
+          s.type != LearnScreenType.phenomenon) {
+        continue;
+      }
+      final have = _bigrams(s.text);
+      var score = 0;
+      want.forEach((k, n) {
+        final m = have[k];
+        if (m != null) score += n < m ? n : m;
+      });
+      if (score > bestScore) {
+        bestScore = score;
+        best = i;
+      }
+    }
+    return best;
+  }
+}
+
+/// 只留汉字，相邻两字成对计数（标点、字母、数字不参与）。
+Map<String, int> _bigrams(String text) {
+  final chars = [
+    for (final r in text.runes)
+      if (r >= 0x4e00 && r <= 0x9fff) String.fromCharCode(r),
+  ];
+  final out = <String, int>{};
+  for (var i = 0; i + 1 < chars.length; i++) {
+    final k = chars[i] + chars[i + 1];
+    out[k] = (out[k] ?? 0) + 1;
+  }
+  return out;
 }
 
 /// 缺图回退：学科主插画（相对本册 assets 根）。
@@ -157,15 +199,18 @@ LearnLibrary parseLearnUnit(String raw) {
   return out;
 }
 
-const learnUnitCount = 7;
-
 String learnAssetPath(int unit) =>
     chemistryAssetPath('learn/unit${unit.toString().padLeft(2, '0')}.json');
 
 /// 读取全部单元的学习数据；某单元文件缺失或损坏时只少该单元（不影响练习入口）。
 Future<LearnLibrary> loadLearnLibrary(AssetBundle bundle) async {
   final out = <String, LearnLesson>{};
-  for (var n = 1; n <= learnUnitCount; n++) {
+  // 单元数取自目录（单元清单），不写死。
+  final count = chemistryCatalog.unitTitles.keys.fold<int>(
+    0,
+    (m, k) => k > m ? k : m,
+  );
+  for (var n = 1; n <= count; n++) {
     try {
       out.addAll(parseLearnUnit(await bundle.loadString(learnAssetPath(n))));
     } catch (_) {

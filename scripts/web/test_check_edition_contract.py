@@ -91,6 +91,23 @@ class EditionContractTest(unittest.TestCase):
             hits = c.check_code(root, "math")
             self.assertEqual([h[2] for h in hits], ["H1", "H2", "H3", "H4", "H5"])
 
+    def test_two_letter_edition_code_ok_and_legacy_marker(self):
+        # 契约 1.1 的例子 rj 是两位；兼容旧进度的固定常量行内写标记可放行，不带标记仍报 H2。
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            good_tree(root)
+            ed = root / "apps/english/assets/editions.json"
+            ed.write_text(ed.read_text(encoding="utf-8").replace('"pep"', '"rj"'), encoding="utf-8")
+            errors, _, _ = self.run_check(root)
+            self.assertFalse(any("版本码" in e for e in errors), errors)
+            lib = root / "apps/english/lib/a.dart"
+            write(lib, "const e = 'pep';\n")
+            _, hits, _ = self.run_check(root)
+            self.assertTrue(any(h[2] == "H2" for h in hits))
+            write(lib, "const e = 'pep'; // edition-contract: legacy 旧键\n")
+            _, hits, _ = self.run_check(root)
+            self.assertEqual(hits, [])
+
     def test_strict_exit_code(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(c.main(["x", d]), 0)

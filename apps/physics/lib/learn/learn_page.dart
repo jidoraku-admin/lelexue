@@ -1,5 +1,6 @@
 // 学习关播放（PH-IN-15）：一屏一件事，可暂停重看；小检查答错只重放对应屏，不出失败画面。
 import '../core/catalog.dart';
+import 'learn_code_figure.dart';
 import '../core/physics_assets.dart';
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -164,7 +165,10 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       report: physicsReportButton(
         targetId: widget.lesson.lessonId,
         kind: FeedbackTargetKind.video,
-        sceneId: () => '${widget.lesson.lessonId}#${_i + 1}',
+        unit: widget.lesson.lessonId.split('-').first,
+        lesson: widget.lesson.lessonId,
+        // 第几屏：服务端标识只收字母数字和 _.:-，不能带 #。
+        sceneId: () => '${widget.lesson.lessonId}:s${_i + 1}',
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -198,7 +202,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                   final compact = c.maxHeight < 420;
                   return Scrollbar(
                     controller: _scroll,
-                    thumbVisibility: compact,
+                    thumbVisibility: true,
                     child: SingleChildScrollView(
                       controller: _scroll,
                       child: ConstrainedBox(
@@ -214,6 +218,12 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                             if (s.figure != null &&
                                 !(compact &&
                                     s.type == LearnScreenType.check)) ...[
+                              if (isCodeFigure(s.figure))
+                                KeyedSubtree(
+                                  key: ValueKey('learn-figure-$_i'),
+                                  child: learnCodeFigure(s.figure!),
+                                )
+                              else
                               SizedBox(
                                 height: compact ? 104 : 140,
                                 child: SvgPicture.asset(
@@ -316,22 +326,24 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
 
   /// 学完：先给完成反馈（要点卡已收入），确认后再回列表（PH-IN-120 ⑦）。
   Future<void> _finish(LearnTexts tx) async {
-    await showDialog<void>(
+    // 学完弹窗只有一个主按钮「去练习」，点了直接进练习；点弹窗外面则回到课程。
+    final go = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         key: const Key('learn-done-dialog'),
         title: Text(tx['doneTitle']),
         content: Text(tx['doneBody']),
         actions: [
-          TextButton(
-            key: const Key('learn-done-back'),
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(tx['doneBack']),
+          LxButton.primary(
+            key: const Key('learn-done-practice'),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            label: tx['donePractice'],
+            expand: false,
           ),
         ],
       ),
     );
-    if (mounted) Navigator.of(context).maybePop();
+    if (mounted) Navigator.of(context).pop(go == true);
   }
 
   bool _centered(LearnScreen s) =>

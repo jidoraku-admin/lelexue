@@ -10,6 +10,7 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'math_settlement.dart';
 import 'geometry_judge.dart';
+import 'math_verdict.dart';
 
 String geometryFeedback(
   GeometryItem item, {
@@ -260,7 +261,10 @@ class _GeometryPracticePageState extends State<GeometryPracticePage> {
           for (var i = 0; i < _count; i++)
             (title: widget.items[i].prompt, hint: widget.items[i].hint),
         ]),
-        onBack: widget.onBackToLearn,
+        // MA-301：结算页「回到课」是回课页（退出本页），不是再开一层「学」页叠在结算上。
+        onBack: widget.onBackToLearn == null
+            ? null
+            : () => Navigator.of(context).maybePop(),
       );
     }
     final item = _item;
@@ -331,14 +335,26 @@ class _GeometryPracticePageState extends State<GeometryPracticePage> {
           ),
           if (_feedback != null) ...[
             const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('geometry-feedback')),
+            MathEnsureVisible(
+              child: (_solved || _checked)
+                  ? MathVerdict(
+                      ok: _solved,
+                      child: Text(
+                        _feedback!,
+                        key: const Key('geometry-feedback'),
+                      ),
+                    )
+                  : Text(_feedback!, key: const Key('geometry-feedback')),
+            ),
             if (!_solved && _checked && _wrong >= 3 && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('geometry-hint')),
             if (!_solved && _checked && widget.onBackToLearn != null)
-              LxButton.secondary(
-                key: const Key('geometry-learn'),
-                label: '回去看讲解',
-                onPressed: widget.onBackToLearn,
+              MathEnsureVisible(
+                child: LxButton.secondary(
+                  key: const Key('geometry-learn'),
+                  label: '回去看讲解',
+                  onPressed: widget.onBackToLearn,
+                ),
               ),
           ],
         ],

@@ -42,7 +42,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k001"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch002",
@@ -81,7 +84,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k001"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch003",
@@ -120,7 +126,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k001"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch004",
@@ -159,7 +168,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k004"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch005",
@@ -198,7 +210,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k002"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch006",
@@ -237,7 +252,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k002"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch007",
@@ -276,7 +294,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k002"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch008",
@@ -315,7 +336,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k003"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch009",
@@ -354,7 +378,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k007"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch010",
@@ -393,7 +420,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k001"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch011",
@@ -432,7 +462,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k002"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch012",
@@ -471,7 +504,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k002"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch013",
@@ -510,7 +546,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k001"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch014",
@@ -549,7 +588,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k005"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch015",
@@ -588,7 +630,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k007"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch016",
@@ -627,7 +672,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k009"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch017",
@@ -666,7 +714,11 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k008",
+    "english.g3.v1.u02.k012"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch018",
@@ -705,7 +757,11 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k008",
+    "english.g3.v1.u02.k012"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch019",
@@ -744,7 +800,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k008"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch020",
@@ -783,7 +842,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k008"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch021",
@@ -822,7 +884,556 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k004"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u02.ch201",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "朋友问你 How are you?，你可以回答："
+   },
+   "options": [
+    {
+     "text": "I'm OK, thank you."
+    },
+    {
+     "text": "I have a sister."
+    },
+    {
+     "text": "It's a pen."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "How are you? 是你好吗？，常回答 I'm OK, thank you."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k005"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u02.ch202",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "How are you? 是在问："
+   },
+   "options": [
+    {
+     "text": "你好吗？"
+    },
+    {
+     "text": "你叫什么名字？"
+    },
+    {
+     "text": "你几岁？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "How are you? 是问对方好不好。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k005"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u02.ch203",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "How do you do? 和 How are you? 都是："
+   },
+   "options": [
+    {
+     "text": "打招呼用语"
+    },
+    {
+     "text": "数数用语"
+    },
+    {
+     "text": "告别用语"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "它们都是见面时问候用的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k005"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u02.ch204",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "第一次见面，客气地问候可以说："
+   },
+   "options": [
+    {
+     "text": "How do you do?"
+    },
+    {
+     "text": "Bye-bye!"
+    },
+    {
+     "text": "Is this your uncle?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "第一次见面客气地问候用 How do you do?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k005"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u02.ch205",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Look! This is my family. 的意思是："
+   },
+   "options": [
+    {
+     "text": "看！这是我的家人。"
+    },
+    {
+     "text": "你的家人在哪里？"
+    },
+    {
+     "text": "我没有家人。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "This is my family. 是这是我的家人。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k012"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u02.ch206",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "给朋友看全家福，可以说："
+   },
+   "options": [
+    {
+     "text": "Look! This is my family."
+    },
+    {
+     "text": "Bye, Mike!"
+    },
+    {
+     "text": "I like pandas."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "介绍家人用 This is my family."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k012"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u02.ch207",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你想说「我有一个阿姨」，应该说："
+   },
+   "options": [
+    {
+     "text": "I have an aunt."
+    },
+    {
+     "text": "Is this your aunt?"
+    },
+    {
+     "text": "No, it's my aunt."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "说自己有什么亲人用 I have a/an ___.，aunt 前用 an。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k003"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u02.ch208",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "家庭树可以用来："
+   },
+   "options": [
+    {
+     "text": "介绍家里有哪些人"
+    },
+    {
+     "text": "比谁个子高"
+    },
+    {
+     "text": "算数学题"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "家庭树把家里的人画出来，方便介绍家人。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k009"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u02.ch209",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "看着家庭树介绍叔叔，可以说："
+   },
+   "options": [
+    {
+     "text": "I have an uncle."
+    },
+    {
+     "text": "Is this your uncle?"
+    },
+    {
+     "text": "Nice to meet you, Mike."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "介绍自己有叔叔：I have an uncle."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k009"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u02.ch210",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "家庭树上写 mum 和 dad，意思是："
+   },
+   "options": [
+    {
+     "text": "妈妈和爸爸"
+    },
+    {
+     "text": "姐姐和哥哥"
+    },
+    {
+     "text": "叔叔和阿姨"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "mum 是妈妈，dad 是爸爸。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k009"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u02.ch211",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "做完家庭树的 Self-check，还有一条没学会，应该："
+   },
+   "options": [
+    {
+     "text": "再看一看这条，请别人帮忙"
+    },
+    {
+     "text": "不管它"
+    },
+    {
+     "text": "把它删掉"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "没学会的条目再练一练，可以请老师同学帮忙。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k009"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u02.ch301",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "I have a big family. 的意思是："
+   },
+   "options": [
+    {
+     "text": "我有一个大家庭。"
+    },
+    {
+     "text": "我有一个小家庭。"
+    },
+    {
+     "text": "我是一个大家庭。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "have 是有，big 是大的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k016"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u02.ch302",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "big 的意思是："
+   },
+   "options": [
+    {
+     "text": "大的"
+    },
+    {
+     "text": "小的"
+    },
+    {
+     "text": "新的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "big 是大的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k016"
+   ]
   }
  ]
 }

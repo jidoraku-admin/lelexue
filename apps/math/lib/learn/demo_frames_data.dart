@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' show LxColors;
 
 import 'demo_frames.dart';
+import 'demo_frames_fraction.dart';
 
 const _hi = LxColors.brandStart;
 const _ok = LxColors.correct;
@@ -531,6 +532,7 @@ final Map<String, List<DemoFrame>> demoFramesByLesson = {
         ],
       ),
   ],
+  ...fractionAngleFrames,
 };
 
 List<DemoFrame>? demoFramesFor(String lessonId) => demoFramesByLesson[lessonId];

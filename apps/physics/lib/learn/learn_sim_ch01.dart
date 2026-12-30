@@ -98,13 +98,21 @@ class _RulerPainter extends CustomPainter {
       ..strokeWidth = 1;
     for (var mm = 0; mm <= 100; mm++) {
       final len = mm % 10 == 0 ? 18.0 : (mm % 5 == 0 ? 13.0 : 8.0);
-      canvas.drawLine(Offset(x(mm / 10), 40), Offset(x(mm / 10), 40 + len), tick);
+      canvas.drawLine(
+        Offset(x(mm / 10), 40),
+        Offset(x(mm / 10), 40 + len),
+        tick,
+      );
     }
     for (var cm = 0; cm <= 10; cm++) {
       final tp = TextPainter(
         text: TextSpan(
           text: '$cm',
-          style: TextStyle(fontFamily: LxTheme.fontFamily, color: Color(0xFF263238), fontSize: 12),
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            color: Color(0xFF263238),
+            fontSize: 12,
+          ),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
@@ -125,6 +133,57 @@ class _RulerPainter extends CustomPainter {
   @override
   bool shouldRepaint(_RulerPainter old) =>
       old.lengthMm != lengthMm || old.startCm != startCm;
+}
+
+/// 1.1 第一屏：木块右端对着哪条刻线（左端对零刻线）。用代码画带零刻线、毫米格的尺和木块，
+/// 拖滑块时木块右端跟着移动，读数与刻线严格对应（共用 [_RulerPainter]）。
+String rulerReadLine(int mm) {
+  final cm = (mm / 10).toStringAsFixed(1);
+  return '木块右端对着 $cm cm 的刻线，读数是 $cm cm（左端对零刻线），也就是 $mm mm。';
+}
+
+class LearnRulerReadSim extends StatefulWidget {
+  const LearnRulerReadSim({super.key, this.hint = ''});
+  final String hint;
+
+  @override
+  State<LearnRulerReadSim> createState() => _LearnRulerReadSimState();
+}
+
+class _LearnRulerReadSimState extends State<LearnRulerReadSim> {
+  double _mm = 52;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (widget.hint.isNotEmpty) ...[
+          Text(widget.hint),
+          const SizedBox(height: 8),
+        ],
+        SizedBox(
+          key: const Key('ruler-read-canvas'),
+          height: 96,
+          child: CustomPaint(
+            painter: _RulerPainter(lengthMm: _mm.round(), startCm: 0),
+          ),
+        ),
+        Slider(
+          key: const Key('ruler-read-slider'),
+          min: 0,
+          max: 100,
+          divisions: 100,
+          value: _mm,
+          label: '${(_mm / 10).toStringAsFixed(1)} cm',
+          onChanged: (v) => setState(() => _mm = v),
+        ),
+        Text(rulerReadLine(_mm.round()), key: const Key('ruler-read-readout')),
+        const Text('这把尺的零刻线在最左端，分度值是 1 mm（0.1 cm），量程 0～10 cm。'),
+      ],
+    );
+  }
 }
 
 /// 1.2：你坐在向前行驶的列车里，选不同的参照物，看你是运动还是静止。
@@ -252,8 +311,7 @@ class _LearnSpeedCompareSimState extends State<LearnSpeedCompareSim> {
             child: const Text('看结果'),
           ),
         ),
-        if (_shown)
-          Text(speedCaseVerdict(_i), key: const Key('speed-readout')),
+        if (_shown) Text(speedCaseVerdict(_i), key: const Key('speed-readout')),
       ],
     );
   }

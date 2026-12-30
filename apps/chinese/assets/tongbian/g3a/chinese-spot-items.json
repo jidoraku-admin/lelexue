@@ -1,0 +1,825 @@
+{
+ "note": "CH-137 文字找茬：原创短文，错字为形近字/同音字；不含课文原文。",
+ "units": [
+  {
+   "unit": 1,
+   "items": [
+    {
+     "id": "spot-u1-1",
+     "text": "冬天，大地盖上了一层结白的雪，真好看。",
+     "errors": [
+      {
+       "at": 10,
+       "wrong": "结",
+       "right": "洁",
+       "options": [
+        "杰",
+        "洁",
+        "节"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u01.k333"
+     ]
+    },
+    {
+     "id": "spot-u1-2",
+     "text": "操场上，同学们正在踢足求。",
+     "errors": [
+      {
+       "at": 11,
+       "wrong": "求",
+       "right": "球",
+       "options": [
+        "秋",
+        "球",
+        "玉"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u01.k333"
+     ]
+    },
+    {
+     "id": "spot-u1-3",
+     "text": "见到老师，我主动上前昭呼。",
+     "errors": [
+      {
+       "at": 10,
+       "wrong": "昭",
+       "right": "招",
+       "options": [
+        "照",
+        "招",
+        "找"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u01.k333"
+     ]
+    },
+    {
+     "id": "spot-u1-4",
+     "text": "操场边的大树长得又高又租壮，同学们都爱在树下玩。",
+     "errors": [
+      {
+       "at": 11,
+       "wrong": "租",
+       "right": "粗",
+       "options": [
+        "祖",
+        "粗",
+        "组"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u01.k333"
+     ]
+    },
+    {
+     "id": "spot-u1-5",
+     "text": "天快下雨了，大家及忙往家里跑。",
+     "errors": [
+      {
+       "at": 8,
+       "wrong": "及",
+       "right": "急",
+       "options": [
+        "吉",
+        "急",
+        "忌"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u01.k333"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 2,
+   "items": [
+    {
+     "id": "spot-u2-1",
+     "text": "秋天，山上的疯树红了，真漂亮。",
+     "errors": [
+      {
+       "at": 6,
+       "wrong": "疯",
+       "right": "枫",
+       "options": [
+        "风",
+        "枫",
+        "峰"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u02.k212"
+     ]
+    },
+    {
+     "id": "spot-u2-2",
+     "text": "秋天到了，树叶一片一片洛下来。",
+     "errors": [
+      {
+       "at": 11,
+       "wrong": "洛",
+       "right": "落",
+       "options": [
+        "络",
+        "落",
+        "答"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u02.k212"
+     ]
+    },
+    {
+     "id": "spot-u2-3",
+     "text": "我把信投进了路边的由筒。",
+     "errors": [
+      {
+       "at": 9,
+       "wrong": "由",
+       "right": "邮",
+       "options": [
+        "油",
+        "邮",
+        "抽"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u02.k212"
+     ]
+    },
+    {
+     "id": "spot-u2-4",
+     "text": "清晨，草地上挂满了露株，亮晶晶的。",
+     "errors": [
+      {
+       "at": 10,
+       "wrong": "株",
+       "right": "珠",
+       "options": [
+        "朱",
+        "珠",
+        "诛"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u02.k212"
+     ]
+    },
+    {
+     "id": "spot-u2-5",
+     "text": "秋风吹来，带来阵阵京爽。",
+     "errors": [
+      {
+       "at": 9,
+       "wrong": "京",
+       "right": "凉",
+       "options": [
+        "谅",
+        "凉",
+        "凌"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u02.k212"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 3,
+   "items": [
+    {
+     "id": "spot-u3-1",
+     "text": "她穿着一条飘亮的裙子，像个小公主。",
+     "errors": [
+      {
+       "at": 5,
+       "wrong": "飘",
+       "right": "漂",
+       "options": [
+        "票",
+        "漂",
+        "标"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u03.k210"
+     ]
+    },
+    {
+     "id": "spot-u3-2",
+     "text": "他把课本放进书包里，淮备上学。",
+     "errors": [
+      {
+       "at": 10,
+       "wrong": "淮",
+       "right": "准",
+       "options": [
+        "谁",
+        "准",
+        "难"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u03.k210"
+     ]
+    },
+    {
+     "id": "spot-u3-3",
+     "text": "冬天，大家都喜欢在院子里洒太阳。",
+     "errors": [
+      {
+       "at": 12,
+       "wrong": "洒",
+       "right": "晒",
+       "options": [
+        "酒",
+        "晒",
+        "西"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u03.k210"
+     ]
+    },
+    {
+     "id": "spot-u3-4",
+     "text": "天空乌云密布，一场爆风雨就要来了。",
+     "errors": [
+      {
+       "at": 9,
+       "wrong": "爆",
+       "right": "暴",
+       "options": [
+        "曝",
+        "暴",
+        "瀑"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u03.k210"
+     ]
+    },
+    {
+     "id": "spot-u3-5",
+     "text": "周末，我和爸爸一起去爪山。",
+     "errors": [
+      {
+       "at": 10,
+       "wrong": "爪",
+       "right": "爬",
+       "options": [
+        "爷",
+        "爬",
+        "爸"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u03.k210"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 4,
+   "items": [
+    {
+     "id": "spot-u4-1",
+     "text": "有人落水了，大家快去求命！",
+     "errors": [
+      {
+       "at": 10,
+       "wrong": "求",
+       "right": "救",
+       "options": [
+        "球",
+        "救",
+        "教"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u04.k210"
+     ]
+    },
+    {
+     "id": "spot-u4-2",
+     "text": "那只小猫真可伶，缩在墙角一动不动。",
+     "errors": [
+      {
+       "at": 6,
+       "wrong": "伶",
+       "right": "怜",
+       "options": [
+        "令",
+        "邻",
+        "怜"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u04.k210"
+     ]
+    },
+    {
+     "id": "spot-u4-3",
+     "text": "水官里流出了清清的水。",
+     "errors": [
+      {
+       "at": 1,
+       "wrong": "官",
+       "right": "管",
+       "options": [
+        "馆",
+        "管",
+        "宫"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u04.k210"
+     ]
+    },
+    {
+     "id": "spot-u4-4",
+     "text": "我钢才还在这里，怎么就不见了？",
+     "errors": [
+      {
+       "at": 1,
+       "wrong": "钢",
+       "right": "刚",
+       "options": [
+        "纲",
+        "刚",
+        "岗"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u04.k210"
+     ]
+    },
+    {
+     "id": "spot-u4-5",
+     "text": "他今天没有谓口，只吃了一点点。",
+     "errors": [
+      {
+       "at": 5,
+       "wrong": "谓",
+       "right": "胃",
+       "options": [
+        "渭",
+        "胃",
+        "为"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u04.k210"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 5,
+   "items": [
+    {
+     "id": "spot-u5-1",
+     "text": "老师在黑版上写下今天的题目。",
+     "errors": [
+      {
+       "at": 4,
+       "wrong": "版",
+       "right": "板",
+       "options": [
+        "板",
+        "饭",
+        "反"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u05.k208"
+     ]
+    },
+    {
+     "id": "spot-u5-2",
+     "text": "春天到了，蒲公英的花成开了，真漂亮。",
+     "errors": [
+      {
+       "at": 10,
+       "wrong": "成",
+       "right": "盛",
+       "options": [
+        "盛",
+        "胜",
+        "城"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u05.k208"
+     ]
+    },
+    {
+     "id": "spot-u5-3",
+     "text": "小红做事很认真，梅次作业都按时完成。",
+     "errors": [
+      {
+       "at": 8,
+       "wrong": "梅",
+       "right": "每",
+       "options": [
+        "每",
+        "海",
+        "悔"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u05.k208"
+     ]
+    },
+    {
+     "id": "spot-u5-4",
+     "text": "花瓣在傍晚合笼起来，像小伞一样。",
+     "errors": [
+      {
+       "at": 6,
+       "wrong": "笼",
+       "right": "拢",
+       "options": [
+        "拢",
+        "龙",
+        "聋"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u05.k208"
+     ]
+    },
+    {
+     "id": "spot-u5-5",
+     "text": "我们塔上了去外婆家的小船。",
+     "errors": [
+      {
+       "at": 2,
+       "wrong": "塔",
+       "right": "搭",
+       "options": [
+        "搭",
+        "答",
+        "达"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u05.k208"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 6,
+   "items": [
+    {
+     "id": "spot-u6-1",
+     "text": "我们要遵守交通规则，红灯停，缘灯行，过马路要看请车辆。",
+     "errors": [
+      {
+       "at": 14,
+       "wrong": "缘",
+       "right": "绿",
+       "options": [
+        "绿",
+        "录",
+        "碌"
+       ]
+      },
+      {
+       "at": 23,
+       "wrong": "请",
+       "right": "清",
+       "options": [
+        "清",
+        "晴",
+        "情"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u06.k213"
+     ]
+    },
+    {
+     "id": "spot-u6-2",
+     "text": "公园里的花开得五颜六色，真飘亮。",
+     "errors": [
+      {
+       "at": 13,
+       "wrong": "飘",
+       "right": "漂",
+       "options": [
+        "漂",
+        "票",
+        "标"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u06.k213"
+     ]
+    },
+    {
+     "id": "spot-u6-3",
+     "text": "公园的湖面上，一只小船慢慢地化过去。",
+     "errors": [
+      {
+       "at": 14,
+       "wrong": "化",
+       "right": "划",
+       "options": [
+        "划",
+        "华",
+        "画"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u06.k213"
+     ]
+    },
+    {
+     "id": "spot-u6-4",
+     "text": "傍晚，夕阳把天空染成了锡红色。",
+     "errors": [
+      {
+       "at": 11,
+       "wrong": "锡",
+       "right": "橘",
+       "options": [
+        "橘",
+        "桔",
+        "锅"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u06.k213"
+     ]
+    },
+    {
+     "id": "spot-u6-5",
+     "text": "路口的红绿灯问烁着，行人都停下来等一等。",
+     "errors": [
+      {
+       "at": 6,
+       "wrong": "问",
+       "right": "闪",
+       "options": [
+        "闪",
+        "闷",
+        "门"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u06.k213"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 7,
+   "items": [
+    {
+     "id": "spot-u7-1",
+     "text": "他用放大镜仔细观祭小虫子。",
+     "errors": [
+      {
+       "at": 8,
+       "wrong": "祭",
+       "right": "察",
+       "options": [
+        "察",
+        "寨",
+        "蔡"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u07.k210"
+     ]
+    },
+    {
+     "id": "spot-u7-2",
+     "text": "海边的沙滩上有许多漂亮的见壳。",
+     "errors": [
+      {
+       "at": 12,
+       "wrong": "见",
+       "right": "贝",
+       "options": [
+        "贝",
+        "员",
+        "页"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u07.k210"
+     ]
+    },
+    {
+     "id": "spot-u7-3",
+     "text": "科学课上，同学们用湿微镜观察叶子。",
+     "errors": [
+      {
+       "at": 9,
+       "wrong": "湿",
+       "right": "显",
+       "options": [
+        "显",
+        "虽",
+        "须"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u07.k210"
+     ]
+    },
+    {
+     "id": "spot-u7-4",
+     "text": "小溪里的水青得能看见水底的石头。",
+     "errors": [
+      {
+       "at": 5,
+       "wrong": "青",
+       "right": "清",
+       "options": [
+        "清",
+        "请",
+        "晴"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u07.k210"
+     ]
+    },
+    {
+     "id": "spot-u7-5",
+     "text": "他把捡到的钱包较给了警察叔叔。",
+     "errors": [
+      {
+       "at": 7,
+       "wrong": "较",
+       "right": "交",
+       "options": [
+        "交",
+        "校",
+        "效"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u07.k210"
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 8,
+   "items": [
+    {
+     "id": "spot-u8-1",
+     "text": "我们应该诊惜时间，认真学习，不狼费每一天。",
+     "errors": [
+      {
+       "at": 4,
+       "wrong": "诊",
+       "right": "珍",
+       "options": [
+        "珍",
+        "彩",
+        "贞"
+       ]
+      },
+      {
+       "at": 15,
+       "wrong": "狼",
+       "right": "浪",
+       "options": [
+        "浪",
+        "娘",
+        "朗"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u08.k213"
+     ]
+    },
+    {
+     "id": "spot-u8-2",
+     "text": "月亮升起来了，招亮了回家的路。",
+     "errors": [
+      {
+       "at": 7,
+       "wrong": "招",
+       "right": "照",
+       "options": [
+        "照",
+        "昭",
+        "召"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u08.k213"
+     ]
+    },
+    {
+     "id": "spot-u8-3",
+     "text": "大家要受护公共设施，不乱涂乱画。",
+     "errors": [
+      {
+       "at": 3,
+       "wrong": "受",
+       "right": "爱",
+       "options": [
+        "爱",
+        "授",
+        "妥"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u08.k213"
+     ]
+    },
+    {
+     "id": "spot-u8-4",
+     "text": "山顶的风景真姜丽，我们拍了很多照片。",
+     "errors": [
+      {
+       "at": 6,
+       "wrong": "姜",
+       "right": "美",
+       "options": [
+        "美",
+        "羊",
+        "着"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u08.k213"
+     ]
+    },
+    {
+     "id": "spot-u8-5",
+     "text": "老师讲的故事很友趣，教室里不时传出笑声。",
+     "errors": [
+      {
+       "at": 7,
+       "wrong": "友",
+       "right": "有",
+       "options": [
+        "有",
+        "又",
+        "右"
+       ]
+      }
+     ],
+     "knowledgePoints": [
+      "chinese.g3.v1.u08.k213"
+     ]
+    }
+   ]
+  }
+ ]
+}

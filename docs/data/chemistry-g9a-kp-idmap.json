@@ -1,0 +1,1021 @@
+{
+ "subject": "chemistry",
+ "edition": "rj-g9a",
+ "map": [
+  {
+   "mapId": "KP-001",
+   "serviceId": "chemistry.g9.v1.u01.k001",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-002",
+   "serviceId": "chemistry.g9.v1.u01.k003",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-003",
+   "serviceId": "chemistry.g9.v1.u01.k004",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-004",
+   "serviceId": "chemistry.g9.v1.u01.k005",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-005",
+   "serviceId": "chemistry.g9.v1.u01.k006",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-006",
+   "serviceId": "chemistry.g9.v1.u01.k007",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-007",
+   "serviceId": "chemistry.g9.v1.u01.k008",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-008",
+   "serviceId": "chemistry.g9.v1.u01.k009",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-009",
+   "serviceId": "chemistry.g9.v1.u01.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-010",
+   "serviceId": "chemistry.g9.v1.u01.k011",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-011",
+   "serviceId": "chemistry.g9.v1.u01.k012",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-012",
+   "serviceId": "chemistry.g9.v1.u01.k013",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-013",
+   "serviceId": "chemistry.g9.v1.u01.k014",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-201",
+   "serviceId": "chemistry.g9.v1.u01.k015",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-014",
+   "serviceId": "chemistry.g9.v1.u01.k002",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-015",
+   "serviceId": "chemistry.g9.v1.u01.k016",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-016",
+   "serviceId": "chemistry.g9.v1.u01.k017",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-017",
+   "serviceId": "chemistry.g9.v1.u01.k018",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-018",
+   "serviceId": "chemistry.g9.v1.u01.k019",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-019",
+   "serviceId": "chemistry.g9.v1.u01.k020",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-020",
+   "serviceId": "chemistry.g9.v1.u01.k021",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-021",
+   "serviceId": "chemistry.g9.v1.u01.k022",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-022",
+   "serviceId": "chemistry.g9.v1.u01.k023",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-023",
+   "serviceId": "chemistry.g9.v1.u01.k024",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-024",
+   "serviceId": "chemistry.g9.v1.u01.k025",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-025",
+   "serviceId": "chemistry.g9.v1.u01.k026",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-026",
+   "serviceId": "chemistry.g9.v1.u01.k027",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-027",
+   "serviceId": "chemistry.g9.v1.u01.k028",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-028",
+   "serviceId": "chemistry.g9.v1.u01.k029",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-029",
+   "serviceId": "chemistry.g9.v1.u01.k030",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-030",
+   "serviceId": "chemistry.g9.v1.u01.k031",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-031",
+   "serviceId": "chemistry.g9.v1.u01.k032",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-032",
+   "serviceId": "chemistry.g9.v1.u02.k013",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-033",
+   "serviceId": "chemistry.g9.v1.u02.k014",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-034",
+   "serviceId": "chemistry.g9.v1.u02.k019",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-035",
+   "serviceId": "chemistry.g9.v1.u02.k015",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-036",
+   "serviceId": "chemistry.g9.v1.u02.k020",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-037",
+   "serviceId": "chemistry.g9.v1.u02.k021",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-038",
+   "serviceId": "chemistry.g9.v1.u02.k005",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-039",
+   "serviceId": "chemistry.g9.v1.u02.k022",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-040",
+   "serviceId": "chemistry.g9.v1.u02.k023",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-041",
+   "serviceId": "chemistry.g9.v1.u02.k024",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-042",
+   "serviceId": "chemistry.g9.v1.u02.k006",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-203",
+   "serviceId": "chemistry.g9.v1.u02.k025",
+   "class": "C"
+  },
+  {
+   "mapId": "KP-043",
+   "serviceId": "chemistry.g9.v1.u02.k007",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-044",
+   "serviceId": "chemistry.g9.v1.u02.k003",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-045",
+   "serviceId": "chemistry.g9.v1.u02.k026",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-046",
+   "serviceId": "chemistry.g9.v1.u02.k027",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-047",
+   "serviceId": "chemistry.g9.v1.u02.k028",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-048",
+   "serviceId": "chemistry.g9.v1.u02.k029",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-049",
+   "serviceId": "chemistry.g9.v1.u02.k011",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-050",
+   "serviceId": "chemistry.g9.v1.u02.k030",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-196",
+   "serviceId": "chemistry.g9.v1.u02.k031",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-051",
+   "serviceId": "chemistry.g9.v1.u02.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-052",
+   "serviceId": "chemistry.g9.v1.u02.k032",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-053",
+   "serviceId": "chemistry.g9.v1.u02.k016",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-054",
+   "serviceId": "chemistry.g9.v1.u02.k033",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-055",
+   "serviceId": "chemistry.g9.v1.u02.k009",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-056",
+   "serviceId": "chemistry.g9.v1.u02.k008",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-057",
+   "serviceId": "chemistry.g9.v1.u02.k034",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-058",
+   "serviceId": "chemistry.g9.v1.u02.k018",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-059",
+   "serviceId": "chemistry.g9.v1.u02.k017",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-197",
+   "serviceId": "chemistry.g9.v1.u02.k035",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-060",
+   "serviceId": "chemistry.g9.v1.u02.k036",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-061",
+   "serviceId": "chemistry.g9.v1.u02.k001",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-062",
+   "serviceId": "chemistry.g9.v1.u02.k004",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-063",
+   "serviceId": "chemistry.g9.v1.u02.k037",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-064",
+   "serviceId": "chemistry.g9.v1.u02.k038",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-065",
+   "serviceId": "chemistry.g9.v1.u03.k001",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-066",
+   "serviceId": "chemistry.g9.v1.u03.k002",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-067",
+   "serviceId": "chemistry.g9.v1.u03.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-068",
+   "serviceId": "chemistry.g9.v1.u03.k011",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-069",
+   "serviceId": "chemistry.g9.v1.u03.k012",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-070",
+   "serviceId": "chemistry.g9.v1.u03.k013",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-071",
+   "serviceId": "chemistry.g9.v1.u03.k003",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-072",
+   "serviceId": "chemistry.g9.v1.u03.k014",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-073",
+   "serviceId": "chemistry.g9.v1.u03.k015",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-074",
+   "serviceId": "chemistry.g9.v1.u03.k016",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-075",
+   "serviceId": "chemistry.g9.v1.u03.k017",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-192",
+   "serviceId": "chemistry.g9.v1.u03.k018",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-076",
+   "serviceId": "chemistry.g9.v1.u03.k004",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-077",
+   "serviceId": "chemistry.g9.v1.u03.k019",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-078",
+   "serviceId": "chemistry.g9.v1.u03.k020",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-079",
+   "serviceId": "chemistry.g9.v1.u03.k021",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-080",
+   "serviceId": "chemistry.g9.v1.u03.k005",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-081",
+   "serviceId": "chemistry.g9.v1.u03.k006",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-082",
+   "serviceId": "chemistry.g9.v1.u03.k022",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-083",
+   "serviceId": "chemistry.g9.v1.u03.k023",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-202",
+   "serviceId": "chemistry.g9.v1.u03.k024",
+   "class": "C"
+  },
+  {
+   "mapId": "KP-084",
+   "serviceId": "chemistry.g9.v1.u03.k025",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-085",
+   "serviceId": "chemistry.g9.v1.u03.k007",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-086",
+   "serviceId": "chemistry.g9.v1.u03.k026",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-087",
+   "serviceId": "chemistry.g9.v1.u03.k027",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-088",
+   "serviceId": "chemistry.g9.v1.u03.k008",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-089",
+   "serviceId": "chemistry.g9.v1.u03.k009",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-090",
+   "serviceId": "chemistry.g9.v1.u03.k028",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-198",
+   "serviceId": "chemistry.g9.v1.u03.k029",
+   "class": "B"
+  },
+  {
+   "mapId": "KP-091",
+   "serviceId": "chemistry.g9.v1.u04.k001",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-092",
+   "serviceId": "chemistry.g9.v1.u04.k009",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-093",
+   "serviceId": "chemistry.g9.v1.u04.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-094",
+   "serviceId": "chemistry.g9.v1.u04.k011",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-095",
+   "serviceId": "chemistry.g9.v1.u04.k002",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-096",
+   "serviceId": "chemistry.g9.v1.u04.k012",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-097",
+   "serviceId": "chemistry.g9.v1.u04.k003",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-098",
+   "serviceId": "chemistry.g9.v1.u04.k013",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-099",
+   "serviceId": "chemistry.g9.v1.u04.k014",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-100",
+   "serviceId": "chemistry.g9.v1.u04.k004",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-101",
+   "serviceId": "chemistry.g9.v1.u04.k015",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-102",
+   "serviceId": "chemistry.g9.v1.u04.k016",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-103",
+   "serviceId": "chemistry.g9.v1.u04.k017",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-104",
+   "serviceId": "chemistry.g9.v1.u04.k005",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-105",
+   "serviceId": "chemistry.g9.v1.u04.k018",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-106",
+   "serviceId": "chemistry.g9.v1.u04.k019",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-107",
+   "serviceId": "chemistry.g9.v1.u04.k020",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-108",
+   "serviceId": "chemistry.g9.v1.u04.k021",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-109",
+   "serviceId": "chemistry.g9.v1.u04.k006",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-110",
+   "serviceId": "chemistry.g9.v1.u04.k022",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-111",
+   "serviceId": "chemistry.g9.v1.u04.k023",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-112",
+   "serviceId": "chemistry.g9.v1.u04.k007",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-113",
+   "serviceId": "chemistry.g9.v1.u04.k024",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-114",
+   "serviceId": "chemistry.g9.v1.u04.k008",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-115",
+   "serviceId": "chemistry.g9.v1.u04.k025",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-116",
+   "serviceId": "chemistry.g9.v1.u04.k026",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-117",
+   "serviceId": "chemistry.g9.v1.u04.k027",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-118",
+   "serviceId": "chemistry.g9.v1.u04.k028",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-193",
+   "serviceId": "chemistry.g9.v1.u04.k029",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-119",
+   "serviceId": "chemistry.g9.v1.u04.k030",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-120",
+   "serviceId": "chemistry.g9.v1.u04.k031",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-199",
+   "serviceId": "chemistry.g9.v1.u04.k032",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-121",
+   "serviceId": "chemistry.g9.v1.u05.k001",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-122",
+   "serviceId": "chemistry.g9.v1.u05.k002",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-123",
+   "serviceId": "chemistry.g9.v1.u05.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-124",
+   "serviceId": "chemistry.g9.v1.u05.k011",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-125",
+   "serviceId": "chemistry.g9.v1.u05.k012",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-126",
+   "serviceId": "chemistry.g9.v1.u05.k003",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-127",
+   "serviceId": "chemistry.g9.v1.u05.k013",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-128",
+   "serviceId": "chemistry.g9.v1.u05.k007",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-129",
+   "serviceId": "chemistry.g9.v1.u05.k008",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-130",
+   "serviceId": "chemistry.g9.v1.u05.k009",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-131",
+   "serviceId": "chemistry.g9.v1.u05.k005",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-132",
+   "serviceId": "chemistry.g9.v1.u05.k006",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-133",
+   "serviceId": "chemistry.g9.v1.u05.k014",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-135",
+   "serviceId": "chemistry.g9.v1.u05.k015",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-200",
+   "serviceId": "chemistry.g9.v1.u05.k016",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-136",
+   "serviceId": "chemistry.g9.v1.u06.k001",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-137",
+   "serviceId": "chemistry.g9.v1.u06.k012",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-138",
+   "serviceId": "chemistry.g9.v1.u06.k002",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-139",
+   "serviceId": "chemistry.g9.v1.u06.k013",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-140",
+   "serviceId": "chemistry.g9.v1.u06.k014",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-141",
+   "serviceId": "chemistry.g9.v1.u06.k003",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-142",
+   "serviceId": "chemistry.g9.v1.u06.k015",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-143",
+   "serviceId": "chemistry.g9.v1.u06.k016",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-144",
+   "serviceId": "chemistry.g9.v1.u06.k017",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-194",
+   "serviceId": "chemistry.g9.v1.u06.k018",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-195",
+   "serviceId": "chemistry.g9.v1.u06.k019",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-145",
+   "serviceId": "chemistry.g9.v1.u06.k004",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-146",
+   "serviceId": "chemistry.g9.v1.u06.k020",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-147",
+   "serviceId": "chemistry.g9.v1.u06.k021",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-148",
+   "serviceId": "chemistry.g9.v1.u06.k007",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-149",
+   "serviceId": "chemistry.g9.v1.u06.k022",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-150",
+   "serviceId": "chemistry.g9.v1.u06.k023",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-151",
+   "serviceId": "chemistry.g9.v1.u06.k024",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-152",
+   "serviceId": "chemistry.g9.v1.u06.k025",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-153",
+   "serviceId": "chemistry.g9.v1.u06.k026",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-154",
+   "serviceId": "chemistry.g9.v1.u06.k009",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-155",
+   "serviceId": "chemistry.g9.v1.u06.k006",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-156",
+   "serviceId": "chemistry.g9.v1.u06.k027",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-157",
+   "serviceId": "chemistry.g9.v1.u06.k005",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-158",
+   "serviceId": "chemistry.g9.v1.u06.k028",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-159",
+   "serviceId": "chemistry.g9.v1.u06.k029",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-160",
+   "serviceId": "chemistry.g9.v1.u06.k030",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-161",
+   "serviceId": "chemistry.g9.v1.u06.k031",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-162",
+   "serviceId": "chemistry.g9.v1.u06.k032",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-163",
+   "serviceId": "chemistry.g9.v1.u06.k033",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-164",
+   "serviceId": "chemistry.g9.v1.u06.k034",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-165",
+   "serviceId": "chemistry.g9.v1.u06.k008",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-166",
+   "serviceId": "chemistry.g9.v1.u06.k035",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-167",
+   "serviceId": "chemistry.g9.v1.u06.k036",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-168",
+   "serviceId": "chemistry.g9.v1.u06.k011",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-169",
+   "serviceId": "chemistry.g9.v1.u07.k001",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-170",
+   "serviceId": "chemistry.g9.v1.u07.k003",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-171",
+   "serviceId": "chemistry.g9.v1.u07.k009",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-172",
+   "serviceId": "chemistry.g9.v1.u07.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-173",
+   "serviceId": "chemistry.g9.v1.u07.k002",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-174",
+   "serviceId": "chemistry.g9.v1.u07.k004",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-175",
+   "serviceId": "chemistry.g9.v1.u07.k011",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-176",
+   "serviceId": "chemistry.g9.v1.u07.k012",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-177",
+   "serviceId": "chemistry.g9.v1.u07.k005",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-178",
+   "serviceId": "chemistry.g9.v1.u07.k013",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-179",
+   "serviceId": "chemistry.g9.v1.u07.k014",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-180",
+   "serviceId": "chemistry.g9.v1.u07.k006",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-181",
+   "serviceId": "chemistry.g9.v1.u07.k007",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-182",
+   "serviceId": "chemistry.g9.v1.u07.k015",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-183",
+   "serviceId": "chemistry.g9.v1.u07.k016",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-184",
+   "serviceId": "chemistry.g9.v1.u07.k017",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-185",
+   "serviceId": "chemistry.g9.v1.u07.k018",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-186",
+   "serviceId": "chemistry.g9.v1.u07.k019",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-187",
+   "serviceId": "chemistry.g9.v1.u07.k020",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-188",
+   "serviceId": "chemistry.g9.v1.u07.k008",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-189",
+   "serviceId": "chemistry.g9.v1.u07.k021",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-190",
+   "serviceId": "chemistry.g9.v1.u07.k022",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-191",
+   "serviceId": "chemistry.g9.v1.u07.k023",
+   "class": "A"
+  },
+  {
+   "mapId": "KP-204",
+   "serviceId": "chemistry.g9.v1.u07.k024",
+   "class": "C"
+  }
+ ]
+}

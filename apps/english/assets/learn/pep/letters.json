@@ -60,7 +60,7 @@
      "answer": 0
     },
     {
-     "word": "bag",
+     "word": "bed",
      "options": [
       "a",
       "b",
@@ -100,7 +100,171 @@
     "Bb",
     "Cc",
     "Dd"
-   ]
+   ],
+   "practice": [
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「apple」以哪个字母开头？",
+     "options": [
+      "a",
+      "b",
+      "c"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「Bob」以哪个字母开头？",
+     "options": [
+      "c",
+      "b",
+      "d"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「can」以哪个字母开头？",
+     "options": [
+      "d",
+      "m",
+      "c"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「sad」以哪个字母开头？",
+     "options": [
+      "d",
+      "m",
+      "s"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "read",
+     "prompt": "把 b - a - d 拼起来，是哪个词？",
+     "options": [
+      "bad",
+      "cab",
+      "dad"
+     ],
+     "answer": 0,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「cab」的第一个字母是？",
+     "options": [
+      "b",
+      "c",
+      "d"
+     ],
+     "answer": 1,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「dad」中间的字母是？",
+     "options": [
+      "d",
+      "t",
+      "a"
+     ],
+     "answer": 2,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「bad」最后一个字母是？",
+     "options": [
+      "d",
+      "t",
+      "p"
+     ],
+     "answer": 0,
+     "backup": true
+    },
+    {
+     "kind": "read",
+     "prompt": "把 d - a - d 拼起来，是哪个词？",
+     "options": [
+      "bad",
+      "dad",
+      "cab"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 A 的小写是哪个？",
+     "options": [
+      "a",
+      "b",
+      "c"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 B 的小写是哪个？",
+     "options": [
+      "c",
+      "b",
+      "a"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 C 的小写是哪个？",
+     "options": [
+      "a",
+      "b",
+      "c"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 D 的小写是哪个？",
+     "options": [
+      "d",
+      "a",
+      "b"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 a 的大写是哪个？",
+     "options": [
+      "C",
+      "A",
+      "B"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 b 的大写是哪个？",
+     "options": [
+      "A",
+      "C",
+      "B"
+     ],
+     "answer": 2,
+     "backup": true
+    }
+   ],
+   "kp": {
+    "sounds": "english.g3.v1.u01.k017",
+    "read": "english.g3.v1.u01.k018",
+    "names": "english.g3.v1.u01.k007"
+   }
   },
   {
    "pageId": "u2-letters",
@@ -198,7 +362,171 @@
     "Ff",
     "Gg",
     "Hh"
-   ]
+   ],
+   "practice": [
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「nest」以哪个字母开头？",
+     "options": [
+      "e",
+      "f",
+      "g"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「beef」以哪个字母开头？",
+     "options": [
+      "g",
+      "f",
+      "h"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「pig」以哪个字母开头？",
+     "options": [
+      "h",
+      "m",
+      "g"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「hot」以哪个字母开头？",
+     "options": [
+      "h",
+      "m",
+      "s"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "read",
+     "prompt": "把 f - e - d 拼起来，是哪个词？",
+     "options": [
+      "fed",
+      "gab",
+      "had"
+     ],
+     "answer": 0,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「gab」的第一个字母是？",
+     "options": [
+      "b",
+      "g",
+      "d"
+     ],
+     "answer": 1,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「had」中间的字母是？",
+     "options": [
+      "e",
+      "f",
+      "a"
+     ],
+     "answer": 2,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「fed」最后一个字母是？",
+     "options": [
+      "d",
+      "f",
+      "g"
+     ],
+     "answer": 0,
+     "backup": true
+    },
+    {
+     "kind": "read",
+     "prompt": "把 h - a - d 拼起来，是哪个词？",
+     "options": [
+      "fed",
+      "had",
+      "gab"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 E 的小写是哪个？",
+     "options": [
+      "e",
+      "f",
+      "g"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 F 的小写是哪个？",
+     "options": [
+      "g",
+      "f",
+      "e"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 G 的小写是哪个？",
+     "options": [
+      "e",
+      "f",
+      "g"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 H 的小写是哪个？",
+     "options": [
+      "h",
+      "e",
+      "f"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 e 的大写是哪个？",
+     "options": [
+      "G",
+      "E",
+      "F"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 f 的大写是哪个？",
+     "options": [
+      "E",
+      "G",
+      "F"
+     ],
+     "answer": 2,
+     "backup": true
+    }
+   ],
+   "kp": {
+    "sounds": "english.g3.v1.u02.k014",
+    "read": "english.g3.v1.u02.k015",
+    "names": "english.g3.v1.u02.k006"
+   }
   },
   {
    "pageId": "u3-letters",
@@ -231,7 +559,8 @@
      "sound": "/k/",
      "words": [
       "kite",
-      "kid"
+      "kid",
+      "Kim"
      ]
     },
     {
@@ -297,7 +626,171 @@
     "Jj",
     "Kk",
     "Ll"
-   ]
+   ],
+   "practice": [
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「ill」以哪个字母开头？",
+     "options": [
+      "i",
+      "j",
+      "k"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「job」以哪个字母开头？",
+     "options": [
+      "k",
+      "j",
+      "l"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「Kim」以哪个字母开头？",
+     "options": [
+      "l",
+      "m",
+      "k"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「lion」以哪个字母开头？",
+     "options": [
+      "l",
+      "m",
+      "s"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "read",
+     "prompt": "把 d - i - g 拼起来，是哪个词？",
+     "options": [
+      "dig",
+      "Jim",
+      "lab"
+     ],
+     "answer": 0,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「Jim」的第一个字母是？",
+     "options": [
+      "b",
+      "j",
+      "d"
+     ],
+     "answer": 1,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「lab」中间的字母是？",
+     "options": [
+      "e",
+      "g",
+      "a"
+     ],
+     "answer": 2,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「dig」最后一个字母是？",
+     "options": [
+      "g",
+      "e",
+      "i"
+     ],
+     "answer": 0,
+     "backup": true
+    },
+    {
+     "kind": "read",
+     "prompt": "把 l - e - d 拼起来，是哪个词？",
+     "options": [
+      "Jim",
+      "led",
+      "lab"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 I 的小写是哪个？",
+     "options": [
+      "i",
+      "j",
+      "k"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 J 的小写是哪个？",
+     "options": [
+      "k",
+      "j",
+      "i"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 K 的小写是哪个？",
+     "options": [
+      "i",
+      "j",
+      "k"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 L 的小写是哪个？",
+     "options": [
+      "l",
+      "i",
+      "j"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 i 的大写是哪个？",
+     "options": [
+      "K",
+      "I",
+      "J"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 j 的大写是哪个？",
+     "options": [
+      "I",
+      "K",
+      "J"
+     ],
+     "answer": 2,
+     "backup": true
+    }
+   ],
+   "kp": {
+    "sounds": "english.g3.v1.u03.k015",
+    "read": "english.g3.v1.u03.k016",
+    "names": "english.g3.v1.u03.k006"
+   }
   },
   {
    "pageId": "u4-letters",
@@ -396,7 +889,171 @@
     "Nn",
     "Oo",
     "Pp"
-   ]
+   ],
+   "practice": [
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「mum」以哪个字母开头？",
+     "options": [
+      "m",
+      "n",
+      "o"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「fan」以哪个字母开头？",
+     "options": [
+      "o",
+      "n",
+      "p"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「fox」以哪个字母开头？",
+     "options": [
+      "p",
+      "s",
+      "o"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「cup」以哪个字母开头？",
+     "options": [
+      "p",
+      "s",
+      "t"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "read",
+     "prompt": "把 h - o - p 拼起来，是哪个词？",
+     "options": [
+      "hop",
+      "men",
+      "nap"
+     ],
+     "answer": 0,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「men」的第一个字母是？",
+     "options": [
+      "e",
+      "m",
+      "g"
+     ],
+     "answer": 1,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「nap」中间的字母是？",
+     "options": [
+      "h",
+      "i",
+      "a"
+     ],
+     "answer": 2,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「hop」最后一个字母是？",
+     "options": [
+      "p",
+      "h",
+      "i"
+     ],
+     "answer": 0,
+     "backup": true
+    },
+    {
+     "kind": "read",
+     "prompt": "把 p - i - g 拼起来，是哪个词？",
+     "options": [
+      "men",
+      "pig",
+      "nap"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 M 的小写是哪个？",
+     "options": [
+      "m",
+      "n",
+      "o"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 N 的小写是哪个？",
+     "options": [
+      "o",
+      "n",
+      "m"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 O 的小写是哪个？",
+     "options": [
+      "m",
+      "n",
+      "o"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 P 的小写是哪个？",
+     "options": [
+      "p",
+      "m",
+      "n"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 m 的大写是哪个？",
+     "options": [
+      "O",
+      "M",
+      "N"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 n 的大写是哪个？",
+     "options": [
+      "M",
+      "O",
+      "N"
+     ],
+     "answer": 2,
+     "backup": true
+    }
+   ],
+   "kp": {
+    "sounds": "english.g3.v1.u04.k013",
+    "read": "english.g3.v1.u04.k014",
+    "names": "english.g3.v1.u04.k006"
+   }
   },
   {
    "pageId": "u5-letters",
@@ -420,7 +1077,8 @@
      "sound": "/r/",
      "words": [
       "red",
-      "run"
+      "run",
+      "ruler"
      ]
     },
     {
@@ -521,7 +1179,191 @@
     "Ss",
     "Tt",
     "Uu"
-   ]
+   ],
+   "practice": [
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「quiet」以哪个字母开头？",
+     "options": [
+      "q",
+      "r",
+      "s"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「ruler」以哪个字母开头？",
+     "options": [
+      "s",
+      "r",
+      "t"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「sit」以哪个字母开头？",
+     "options": [
+      "t",
+      "u",
+      "s"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「Ted」以哪个字母开头？",
+     "options": [
+      "t",
+      "u",
+      "m"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「bus」以哪个字母开头？",
+     "options": [
+      "m",
+      "u",
+      "q"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "read",
+     "prompt": "把 q - u - i - t 拼起来，是哪个词？",
+     "options": [
+      "quit",
+      "rot",
+      "set"
+     ],
+     "answer": 0,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「rot」的第一个字母是？",
+     "options": [
+      "b",
+      "r",
+      "e"
+     ],
+     "answer": 1,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「set」中间的字母是？",
+     "options": [
+      "i",
+      "o",
+      "e"
+     ],
+     "answer": 2,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「quit」最后一个字母是？",
+     "options": [
+      "t",
+      "i",
+      "o"
+     ],
+     "answer": 0,
+     "backup": true
+    },
+    {
+     "kind": "read",
+     "prompt": "把 t - u - b 拼起来，是哪个词？",
+     "options": [
+      "quit",
+      "tub",
+      "rot"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 Q 的小写是哪个？",
+     "options": [
+      "q",
+      "r",
+      "s"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 R 的小写是哪个？",
+     "options": [
+      "s",
+      "r",
+      "q"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 S 的小写是哪个？",
+     "options": [
+      "q",
+      "r",
+      "s"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 T 的小写是哪个？",
+     "options": [
+      "t",
+      "q",
+      "r"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 U 的小写是哪个？",
+     "options": [
+      "r",
+      "u",
+      "q"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 q 的大写是哪个？",
+     "options": [
+      "S",
+      "Q",
+      "R"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 r 的大写是哪个？",
+     "options": [
+      "Q",
+      "S",
+      "R"
+     ],
+     "answer": 2,
+     "backup": true
+    }
+   ],
+   "kp": {
+    "sounds": "english.g3.v1.u05.k013",
+    "read": "english.g3.v1.u05.k014",
+    "names": "english.g3.v1.u05.k005"
+   }
   },
   {
    "pageId": "u6-letters",
@@ -623,11 +1465,11 @@
     }
    ],
    "readWords": [
-    "van",
-    "win",
-    "box",
+    "vat",
+    "won",
     "yes",
-    "zip"
+    "yum",
+    "zig"
    ],
    "writing": [
     "Vv",
@@ -635,7 +1477,191 @@
     "Xx",
     "Yy",
     "Zz"
-   ]
+   ],
+   "practice": [
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「vet」以哪个字母开头？",
+     "options": [
+      "v",
+      "w",
+      "x"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「we」以哪个字母开头？",
+     "options": [
+      "x",
+      "w",
+      "y"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「six」以哪个字母开头？",
+     "options": [
+      "y",
+      "z",
+      "x"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「yellow」以哪个字母开头？",
+     "options": [
+      "y",
+      "z",
+      "m"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sounds",
+     "prompt": "看一看，「quiz」以哪个字母开头？",
+     "options": [
+      "m",
+      "z",
+      "s"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "read",
+     "prompt": "把 v - a - t 拼起来，是哪个词？",
+     "options": [
+      "vat",
+      "won",
+      "yes"
+     ],
+     "answer": 0,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「won」的第一个字母是？",
+     "options": [
+      "e",
+      "w",
+      "g"
+     ],
+     "answer": 1,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「yes」中间的字母是？",
+     "options": [
+      "i",
+      "m",
+      "e"
+     ],
+     "answer": 2,
+     "backup": false
+    },
+    {
+     "kind": "read",
+     "prompt": "「vat」最后一个字母是？",
+     "options": [
+      "t",
+      "i",
+      "m"
+     ],
+     "answer": 0,
+     "backup": true
+    },
+    {
+     "kind": "read",
+     "prompt": "把 z - i - g 拼起来，是哪个词？",
+     "options": [
+      "vat",
+      "zig",
+      "won"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 V 的小写是哪个？",
+     "options": [
+      "v",
+      "w",
+      "x"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 W 的小写是哪个？",
+     "options": [
+      "x",
+      "w",
+      "v"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 X 的小写是哪个？",
+     "options": [
+      "v",
+      "w",
+      "x"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 Y 的小写是哪个？",
+     "options": [
+      "y",
+      "v",
+      "w"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 Z 的小写是哪个？",
+     "options": [
+      "w",
+      "z",
+      "v"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 v 的大写是哪个？",
+     "options": [
+      "X",
+      "V",
+      "W"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 w 的大写是哪个？",
+     "options": [
+      "V",
+      "X",
+      "W"
+     ],
+     "answer": 2,
+     "backup": true
+    }
+   ],
+   "kp": {
+    "sounds": "english.g3.v1.u06.k017",
+    "read": "english.g3.v1.u06.k018",
+    "names": "english.g3.v1.u06.k008"
+   }
   }
  ]
 }

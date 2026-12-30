@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../../content/atom_palette.dart';
 import '../../content/pour_sort_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../back_to_learn.dart';
 import '../chem_settlement.dart';
 import '../report_entry.dart';
 
@@ -19,20 +21,18 @@ class InvariantLevelPage extends StatefulWidget {
     super.key,
     required this.scoring,
     required this.level,
+    this.onBackToLearn,
   });
 
   final ChemistryScoring scoring;
   final PourLevel level;
 
+  /// 连续答错 2 次后「回到学习」的入口（C-IN-284）；不是从课内进来时为空。
+  final VoidCallback? onBackToLearn;
+
   @override
   State<InvariantLevelPage> createState() => _InvariantLevelPageState();
 }
-
-const _atomColor = {
-  'H': Color(0xFF64B5F6),
-  'O': Color(0xFFE57373),
-  'Cl': Color(0xFF81C784),
-};
 
 /// 读数的行：键、行名。顺序即显示顺序。
 const _rows = [
@@ -69,6 +69,7 @@ class _InvariantLevelPageState extends State<InvariantLevelPage> {
   String? _selected;
   String? _hintRow;
   String? _note;
+  final _wrongRun = WrongRun();
   String? _reason;
 
   List<InvReaction> get _rx => widget.level.reactions;
@@ -167,6 +168,7 @@ class _InvariantLevelPageState extends State<InvariantLevelPage> {
         );
       }
       _selected = null;
+      _wrongRun.record(r.ok);
       if (r.ok) {
         (_in[b.id] ??= []).add(item);
         _note = null;
@@ -251,7 +253,7 @@ class _InvariantLevelPageState extends State<InvariantLevelPage> {
       return LessonScaffold(
         subject: 'chemistry',
         title: lv.title,
-        report: ChemReportButton(targetId: lv.title),
+        report: ChemReportButton(targetId: lv.title, questionId: lv.id),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
@@ -268,7 +270,7 @@ class _InvariantLevelPageState extends State<InvariantLevelPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: lv.title,
-      report: ChemReportButton(targetId: lv.title),
+      report: ChemReportButton(targetId: lv.title, questionId: lv.id),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
@@ -332,8 +334,9 @@ class _InvariantLevelPageState extends State<InvariantLevelPage> {
     height: size,
     alignment: Alignment.center,
     decoration: BoxDecoration(
-      color: _atomColor[sym] ?? const Color(0xFF90A4AE),
+      color: atomColorOf(sym),
       shape: BoxShape.circle,
+      border: Border.all(color: const Color(0x66506080)),
     ),
     child: Text(
       sym,
@@ -539,6 +542,7 @@ class _InvariantLevelPageState extends State<InvariantLevelPage> {
             style: const TextStyle(color: LxColors.text),
           ),
         ),
+      BackToLearnPrompt(run: _wrongRun, onTap: widget.onBackToLearn),
       if (_reason != null)
         Padding(
           padding: const EdgeInsets.only(top: 6),

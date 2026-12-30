@@ -62,6 +62,8 @@ class _PracticeShellState extends State<PracticeShell> {
           title: '学一学',
           lesson: _lesson!,
           onLearned: widget.onLearned,
+          phase: widget.phase,
+          onBackToQuestion: () => Navigator.of(context).maybePop(),
         ),
       ),
     );

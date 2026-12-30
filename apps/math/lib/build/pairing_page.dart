@@ -10,6 +10,7 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'math_settlement.dart';
 import 'pairing_judge.dart';
+import 'math_verdict.dart';
 
 String pairingFeedback(PairingItem item, Set<(int, int)> chosen, {int? total}) {
   final r = judgePairing(item, chosen);
@@ -204,15 +205,18 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
           for (var i = 0; i < _count; i++)
             (title: widget.items[i].prompt, hint: widget.items[i].hint),
         ]),
-        onBack: widget.onBackToLearn,
+        // MA-301：结算页「回到课」是回课页（退出本页），不是再开一层「学」页叠在结算上。
+        onBack: widget.onBackToLearn == null
+            ? null
+            : () => Navigator.of(context).maybePop(),
       );
     }
     final item = _item;
     // MA-141：换题时滚动位置复位（key 随题号变），语义树与画面不错位。
-    return SingleChildScrollView(
+    // 题号与题干固定在上，「摆好了/下一题」固定在下：手机矮屏上数完数不用滚动就能点到。
+    return MathPinnedActions(
       key: ValueKey('pairing-scroll-$_index'),
-      padding: const EdgeInsets.all(24),
-      child: Column(
+      header: Column(
         children: [
           Text(
             '第 ${_index + 1} / $_count 题',
@@ -224,45 +228,63 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
             key: const Key('pairing-prompt'),
             style: const TextStyle(fontSize: 20),
           ),
-          const SizedBox(height: 16),
-          if (item.mode == PairingMode.product)
-            ..._productBody(item)
-          else ...[
+          // MA-303：说明行和场数跟题干一起固定在上面；答错后反馈滚入可见时，
+          // 它们不再被滚到题干下面只露半截（360×640）。
+          if (item.mode != PairingMode.product) ...[
+            const SizedBox(height: 4),
             Text(
               _pickA == null ? '点一队，再点另一队，连一条线＝比一场。' : '再点另一队，和它连线。',
               key: const Key('pairing-guide'),
             ),
             Text('已连出 ${_chosen.length} 场', key: const Key('pairing-count')),
+          ],
+        ],
+      ),
+      content: Column(
+        children: [
+          if (item.mode == PairingMode.product)
+            ..._productBody(item)
+          else ...[
             const SizedBox(height: 8),
             _teamGraph(item),
           ],
           if (_feedback != null) ...[
             const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('pairing-feedback')),
+            MathEnsureVisible(
+              child: (_solved || _checked)
+                  ? MathVerdict(
+                      ok: _solved,
+                      child: Text(
+                        _feedback!,
+                        key: const Key('pairing-feedback'),
+                      ),
+                    )
+                  : Text(_feedback!, key: const Key('pairing-feedback')),
+            ),
             if (!_solved && _checked && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('pairing-hint')),
             if (!_solved && _checked && widget.onBackToLearn != null)
-              LxButton.secondary(
-                key: const Key('pairing-learn'),
-                label: '回去看讲解',
-                onPressed: widget.onBackToLearn,
+              MathEnsureVisible(
+                child: LxButton.secondary(
+                  key: const Key('pairing-learn'),
+                  label: '回去看讲解',
+                  onPressed: widget.onBackToLearn,
+                ),
               ),
           ],
-          const SizedBox(height: 12),
-          if (_solved)
-            LxButton.primary(
+        ],
+      ),
+      actions: _solved
+          ? LxButton.primary(
               key: const Key('pairing-next'),
               onPressed: _next,
               label: _index + 1 < _count ? '下一题' : '完成',
             )
-          else
-            LxButton.primary(
+          : LxButton.primary(
               key: const Key('pairing-check'),
               label: '摆好了',
               onPressed: _check,
             ),
-        ],
-      ),
     );
   }
 
@@ -322,9 +344,21 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
                     ),
                   ),
                   child: Center(
+                    // MA-302：字色随底色深浅取黑或白，红/蓝底上也看得清。
                     child: Text(
                       item.groupA[i],
-                      style: const TextStyle(fontSize: 13),
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color:
+                            _garmentColor(
+                                  item.groupA[i],
+                                  i,
+                                ).computeLuminance() <
+                                0.45
+                            ? const Color(0xFFFFFFFF)
+                            : const Color(0xDD000000),
+                      ),
                     ),
                   ),
                 ),
@@ -404,7 +438,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
       Column(
         key: const Key('pairing-tree'),
         children: [
-          const Text('🌳', style: TextStyle(fontSize: 32)),
+          const Icon(Icons.park, size: 36, color: Color(0xFF2E7D32)),
           for (var i = 0; i < item.groupA.length; i++)
             _treeRow(item, i, grown, missing),
         ],
@@ -497,7 +531,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('├─'),
+          const ExcludeSemantics(child: Text('├─')),
           CustomPaint(
             size: const Size(28, 28),
             painter: _GarmentPainter(
@@ -507,7 +541,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
               color: _garmentColor(item.groupA[i], i),
             ),
           ),
-          const Text('─┬'),
+          const ExcludeSemantics(child: Text('─┬')),
           Expanded(
             child: Wrap(
               spacing: 6,
@@ -544,7 +578,9 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(grown ? '🌿' : '？'),
+          grown
+              ? const Icon(Icons.eco, size: 20, color: Color(0xFF2E7D32))
+              : const Text('？'),
           CustomPaint(
             size: const Size(24, 24),
             painter: _GarmentPainter(

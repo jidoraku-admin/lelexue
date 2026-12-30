@@ -1,0 +1,966 @@
+{
+ "subject": "chinese",
+ "edition": "tongbian-g3a",
+ "map": [
+  {
+   "mapId": "zh.g3a.u01.l01.pinyin",
+   "serviceId": "chinese.g3.v1.u01.k324",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u01.l01.word",
+   "serviceId": "chinese.g3.v1.u01.k325",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u01.l01.sentence",
+   "serviceId": "chinese.g3.v1.u01.k326",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.l02.pinyin",
+   "serviceId": "chinese.g3.v1.u01.k327",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u01.l02.word",
+   "serviceId": "chinese.g3.v1.u01.k328",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u01.l02.sentence",
+   "serviceId": "chinese.g3.v1.u01.k329",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.l03.pinyin",
+   "serviceId": "chinese.g3.v1.u01.k330",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u01.l03.word",
+   "serviceId": "chinese.g3.v1.u01.k331",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u01.l03.sentence",
+   "serviceId": "chinese.g3.v1.u01.k332",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.l04.extend",
+   "serviceId": "chinese.g3.v1.u01.k333",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u01.l04.element",
+   "serviceId": "chinese.g3.v1.u01.k334",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l01.pinyin",
+   "serviceId": "chinese.g3.v1.u02.k201",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u02.l01.word",
+   "serviceId": "chinese.g3.v1.u02.k202",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u02.l01.sentence",
+   "serviceId": "chinese.g3.v1.u02.k203",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l02.pinyin",
+   "serviceId": "chinese.g3.v1.u02.k204",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u02.l02.word",
+   "serviceId": "chinese.g3.v1.u02.k205",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u02.l02.sentence",
+   "serviceId": "chinese.g3.v1.u02.k206",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l03.pinyin",
+   "serviceId": "chinese.g3.v1.u02.k207",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u02.l03.word",
+   "serviceId": "chinese.g3.v1.u02.k208",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u02.l03.sentence",
+   "serviceId": "chinese.g3.v1.u02.k209",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l04.pinyin",
+   "serviceId": "chinese.g3.v1.u02.k210",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u02.l04.word",
+   "serviceId": "chinese.g3.v1.u02.k211",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u02.l05.extend",
+   "serviceId": "chinese.g3.v1.u02.k212",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u02.l05.element",
+   "serviceId": "chinese.g3.v1.u02.k213",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u03.l01.pinyin",
+   "serviceId": "chinese.g3.v1.u03.k201",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u03.l01.word",
+   "serviceId": "chinese.g3.v1.u03.k202",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u03.l01.sentence",
+   "serviceId": "chinese.g3.v1.u03.k203",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u03.l02.pinyin",
+   "serviceId": "chinese.g3.v1.u03.k204",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u03.l02.word",
+   "serviceId": "chinese.g3.v1.u03.k205",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u03.l02.sentence",
+   "serviceId": "chinese.g3.v1.u03.k206",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u03.l03.pinyin",
+   "serviceId": "chinese.g3.v1.u03.k207",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u03.l03.word",
+   "serviceId": "chinese.g3.v1.u03.k208",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u03.l03.sentence",
+   "serviceId": "chinese.g3.v1.u03.k209",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u03.l04.extend",
+   "serviceId": "chinese.g3.v1.u03.k210",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u03.l04.element",
+   "serviceId": "chinese.g3.v1.u03.k211",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u04.l01.pinyin",
+   "serviceId": "chinese.g3.v1.u04.k201",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u04.l01.word",
+   "serviceId": "chinese.g3.v1.u04.k202",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u04.l01.sentence",
+   "serviceId": "chinese.g3.v1.u04.k203",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u04.l02.pinyin",
+   "serviceId": "chinese.g3.v1.u04.k204",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u04.l02.word",
+   "serviceId": "chinese.g3.v1.u04.k205",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u04.l02.sentence",
+   "serviceId": "chinese.g3.v1.u04.k206",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u04.l03.pinyin",
+   "serviceId": "chinese.g3.v1.u04.k207",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u04.l03.word",
+   "serviceId": "chinese.g3.v1.u04.k208",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u04.l03.sentence",
+   "serviceId": "chinese.g3.v1.u04.k209",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u04.l04.extend",
+   "serviceId": "chinese.g3.v1.u04.k210",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u04.l04.element",
+   "serviceId": "chinese.g3.v1.u04.k211",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u05.l01.pinyin",
+   "serviceId": "chinese.g3.v1.u05.k201",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u05.l01.word",
+   "serviceId": "chinese.g3.v1.u05.k202",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u05.l01.sentence",
+   "serviceId": "chinese.g3.v1.u05.k203",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u05.l02.pinyin",
+   "serviceId": "chinese.g3.v1.u05.k204",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u05.l02.word",
+   "serviceId": "chinese.g3.v1.u05.k205",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u05.l02.sentence",
+   "serviceId": "chinese.g3.v1.u05.k206",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u05.l03.element",
+   "serviceId": "chinese.g3.v1.u05.k207",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u05.l03.extend",
+   "serviceId": "chinese.g3.v1.u05.k208",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u06.l01.pinyin",
+   "serviceId": "chinese.g3.v1.u06.k201",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u06.l01.word",
+   "serviceId": "chinese.g3.v1.u06.k202",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u06.l01.sentence",
+   "serviceId": "chinese.g3.v1.u06.k203",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u06.l02.pinyin",
+   "serviceId": "chinese.g3.v1.u06.k204",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u06.l02.word",
+   "serviceId": "chinese.g3.v1.u06.k205",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u06.l02.sentence",
+   "serviceId": "chinese.g3.v1.u06.k206",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u06.l03.pinyin",
+   "serviceId": "chinese.g3.v1.u06.k207",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u06.l03.word",
+   "serviceId": "chinese.g3.v1.u06.k208",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u06.l03.sentence",
+   "serviceId": "chinese.g3.v1.u06.k209",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u06.l04.pinyin",
+   "serviceId": "chinese.g3.v1.u06.k210",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u06.l04.word",
+   "serviceId": "chinese.g3.v1.u06.k211",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u06.l04.sentence",
+   "serviceId": "chinese.g3.v1.u06.k212",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u06.l05.extend",
+   "serviceId": "chinese.g3.v1.u06.k213",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u06.l05.element",
+   "serviceId": "chinese.g3.v1.u06.k214",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.l01.pinyin",
+   "serviceId": "chinese.g3.v1.u07.k201",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u07.l01.word",
+   "serviceId": "chinese.g3.v1.u07.k202",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u07.l01.sentence",
+   "serviceId": "chinese.g3.v1.u07.k203",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.l02.pinyin",
+   "serviceId": "chinese.g3.v1.u07.k204",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u07.l02.word",
+   "serviceId": "chinese.g3.v1.u07.k205",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u07.l02.sentence",
+   "serviceId": "chinese.g3.v1.u07.k206",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.l03.pinyin",
+   "serviceId": "chinese.g3.v1.u07.k207",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u07.l03.word",
+   "serviceId": "chinese.g3.v1.u07.k208",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u07.l03.sentence",
+   "serviceId": "chinese.g3.v1.u07.k209",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.l04.extend",
+   "serviceId": "chinese.g3.v1.u07.k210",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u07.l04.element",
+   "serviceId": "chinese.g3.v1.u07.k211",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l01.pinyin",
+   "serviceId": "chinese.g3.v1.u08.k201",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u08.l01.word",
+   "serviceId": "chinese.g3.v1.u08.k202",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u08.l01.sentence",
+   "serviceId": "chinese.g3.v1.u08.k203",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l02.pinyin",
+   "serviceId": "chinese.g3.v1.u08.k204",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u08.l02.word",
+   "serviceId": "chinese.g3.v1.u08.k205",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u08.l02.sentence",
+   "serviceId": "chinese.g3.v1.u08.k206",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l03.pinyin",
+   "serviceId": "chinese.g3.v1.u08.k207",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u08.l03.word",
+   "serviceId": "chinese.g3.v1.u08.k208",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u08.l03.sentence",
+   "serviceId": "chinese.g3.v1.u08.k209",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l04.pinyin",
+   "serviceId": "chinese.g3.v1.u08.k210",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u08.l04.word",
+   "serviceId": "chinese.g3.v1.u08.k211",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u08.l04.sentence",
+   "serviceId": "chinese.g3.v1.u08.k212",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l05.extend",
+   "serviceId": "chinese.g3.v1.u08.k213",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u08.l05.element",
+   "serviceId": "chinese.g3.v1.u08.k214",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.l01.ac1",
+   "serviceId": "chinese.g3.v1.u01.k335",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.l01.ac2",
+   "serviceId": "chinese.g3.v1.u01.k336",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.l01.ac3",
+   "serviceId": "chinese.g3.v1.u01.k337",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.l01.ac4",
+   "serviceId": "chinese.g3.v1.u01.k338",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.l01.ac5",
+   "serviceId": "chinese.g3.v1.u01.k339",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.l02.ac1",
+   "serviceId": "chinese.g3.v1.u01.k340",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.l02.ac2",
+   "serviceId": "chinese.g3.v1.u01.k341",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.l02.ac3",
+   "serviceId": "chinese.g3.v1.u01.k342",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.l02.ac4",
+   "serviceId": "chinese.g3.v1.u01.k343",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.l03.ac1",
+   "serviceId": "chinese.g3.v1.u01.k344",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.l03.ac2",
+   "serviceId": "chinese.g3.v1.u01.k345",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l04.ac1",
+   "serviceId": "chinese.g3.v1.u02.k214",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l04.ac2",
+   "serviceId": "chinese.g3.v1.u02.k215",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l04.ac3",
+   "serviceId": "chinese.g3.v1.u02.k216",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l05.ac1",
+   "serviceId": "chinese.g3.v1.u02.k217",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l05.ac2",
+   "serviceId": "chinese.g3.v1.u02.k218",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l05.ac3",
+   "serviceId": "chinese.g3.v1.u02.k219",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l05.ac4",
+   "serviceId": "chinese.g3.v1.u02.k220",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l05.ac5",
+   "serviceId": "chinese.g3.v1.u02.k221",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l06.ac1",
+   "serviceId": "chinese.g3.v1.u02.k222",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l06.ac2",
+   "serviceId": "chinese.g3.v1.u02.k223",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l06.ac3",
+   "serviceId": "chinese.g3.v1.u02.k224",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l06.ac4",
+   "serviceId": "chinese.g3.v1.u02.k225",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l06.ac5",
+   "serviceId": "chinese.g3.v1.u02.k226",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.l07.ac1",
+   "serviceId": "chinese.g3.v1.u02.k227",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u03.l08.ac1",
+   "serviceId": "chinese.g3.v1.u03.k212",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u03.l08.ac2",
+   "serviceId": "chinese.g3.v1.u03.k213",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u03.l08.ac3",
+   "serviceId": "chinese.g3.v1.u03.k214",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u03.l09.ac1",
+   "serviceId": "chinese.g3.v1.u03.k215",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u03.l09.ac2",
+   "serviceId": "chinese.g3.v1.u03.k216",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u03.l09.ac3",
+   "serviceId": "chinese.g3.v1.u03.k217",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u03.l10.ac1",
+   "serviceId": "chinese.g3.v1.u03.k218",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u03.l10.ac2",
+   "serviceId": "chinese.g3.v1.u03.k219",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u03.l10.ac3",
+   "serviceId": "chinese.g3.v1.u03.k220",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u04.l11.ac1",
+   "serviceId": "chinese.g3.v1.u04.k212",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u04.l11.ac2",
+   "serviceId": "chinese.g3.v1.u04.k213",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u04.l11.ac3",
+   "serviceId": "chinese.g3.v1.u04.k214",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u04.l11.ac4",
+   "serviceId": "chinese.g3.v1.u04.k215",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u04.l12.ac1",
+   "serviceId": "chinese.g3.v1.u04.k216",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u04.l12.ac2",
+   "serviceId": "chinese.g3.v1.u04.k217",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u04.l12.ac3",
+   "serviceId": "chinese.g3.v1.u04.k218",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u04.l13.ac1",
+   "serviceId": "chinese.g3.v1.u04.k219",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u04.l13.ac2",
+   "serviceId": "chinese.g3.v1.u04.k220",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u05.l14.ac1",
+   "serviceId": "chinese.g3.v1.u05.k209",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u05.l14.ac2",
+   "serviceId": "chinese.g3.v1.u05.k210",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u05.l15.ac1",
+   "serviceId": "chinese.g3.v1.u05.k211",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u05.l15.ac2",
+   "serviceId": "chinese.g3.v1.u05.k212",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u05.l15.ac3",
+   "serviceId": "chinese.g3.v1.u05.k213",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u06.l16.ac1",
+   "serviceId": "chinese.g3.v1.u06.k215",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u06.l16.ac2",
+   "serviceId": "chinese.g3.v1.u06.k216",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u06.l16.ac3",
+   "serviceId": "chinese.g3.v1.u06.k217",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u06.l17.ac1",
+   "serviceId": "chinese.g3.v1.u06.k218",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u06.l17.ac2",
+   "serviceId": "chinese.g3.v1.u06.k219",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u06.l17.ac3",
+   "serviceId": "chinese.g3.v1.u06.k220",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u06.l18.ac1",
+   "serviceId": "chinese.g3.v1.u06.k221",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u06.l18.ac2",
+   "serviceId": "chinese.g3.v1.u06.k222",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u06.l18.ac3",
+   "serviceId": "chinese.g3.v1.u06.k223",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u06.l18.ac4",
+   "serviceId": "chinese.g3.v1.u06.k224",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u06.l19.ac1",
+   "serviceId": "chinese.g3.v1.u06.k225",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.l20.ac1",
+   "serviceId": "chinese.g3.v1.u07.k212",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.l20.ac2",
+   "serviceId": "chinese.g3.v1.u07.k213",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.l21.ac1",
+   "serviceId": "chinese.g3.v1.u07.k214",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.l21.ac2",
+   "serviceId": "chinese.g3.v1.u07.k215",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.l21.ac3",
+   "serviceId": "chinese.g3.v1.u07.k216",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.l21.ac4",
+   "serviceId": "chinese.g3.v1.u07.k217",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.l21.ac5",
+   "serviceId": "chinese.g3.v1.u07.k218",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.l22.ac1",
+   "serviceId": "chinese.g3.v1.u07.k219",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.l22.ac2",
+   "serviceId": "chinese.g3.v1.u07.k220",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.l22.ac3",
+   "serviceId": "chinese.g3.v1.u07.k221",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.l22.ac4",
+   "serviceId": "chinese.g3.v1.u07.k222",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l23.ac1",
+   "serviceId": "chinese.g3.v1.u08.k215",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l23.ac2",
+   "serviceId": "chinese.g3.v1.u08.k216",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l23.ac3",
+   "serviceId": "chinese.g3.v1.u08.k217",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l23.ac4",
+   "serviceId": "chinese.g3.v1.u08.k218",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l24.ac1",
+   "serviceId": "chinese.g3.v1.u08.k219",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l24.ac2",
+   "serviceId": "chinese.g3.v1.u08.k220",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l24.ac3",
+   "serviceId": "chinese.g3.v1.u08.k221",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l25.ac1",
+   "serviceId": "chinese.g3.v1.u08.k222",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l25.ac2",
+   "serviceId": "chinese.g3.v1.u08.k223",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l25.ac3",
+   "serviceId": "chinese.g3.v1.u08.k224",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l26.ac1",
+   "serviceId": "chinese.g3.v1.u08.k225",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.l26.ac2",
+   "serviceId": "chinese.g3.v1.u08.k226",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.unit.speak",
+   "serviceId": "chinese.g3.v1.u01.k346",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u01.unit.composition",
+   "serviceId": "chinese.g3.v1.u01.k347",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.unit.composition",
+   "serviceId": "chinese.g3.v1.u02.k228",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u02.unit.poem",
+   "serviceId": "chinese.g3.v1.u02.k229",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u03.unit.speak",
+   "serviceId": "chinese.g3.v1.u03.k221",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u03.unit.composition",
+   "serviceId": "chinese.g3.v1.u03.k222",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u04.unit.composition",
+   "serviceId": "chinese.g3.v1.u04.k221",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u04.unit.reading",
+   "serviceId": "chinese.g3.v1.u04.k222",
+   "class": "C"
+  },
+  {
+   "mapId": "zh.g3a.u04.unit.booklist",
+   "serviceId": "chinese.g3.v1.u04.k223",
+   "class": "C"
+  },
+  {
+   "mapId": "zh.g3a.u05.unit.composition",
+   "serviceId": "chinese.g3.v1.u05.k214",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u05.unit.sample",
+   "serviceId": "chinese.g3.v1.u05.k215",
+   "class": "B"
+  },
+  {
+   "mapId": "zh.g3a.u06.unit.composition",
+   "serviceId": "chinese.g3.v1.u06.k226",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.unit.speak",
+   "serviceId": "chinese.g3.v1.u07.k223",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.unit.composition",
+   "serviceId": "chinese.g3.v1.u07.k224",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u07.unit.poem",
+   "serviceId": "chinese.g3.v1.u07.k225",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.unit.speak",
+   "serviceId": "chinese.g3.v1.u08.k227",
+   "class": "A"
+  },
+  {
+   "mapId": "zh.g3a.u08.unit.composition",
+   "serviceId": "chinese.g3.v1.u08.k228",
+   "class": "A"
+  }
+ ]
+}

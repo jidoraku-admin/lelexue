@@ -4,6 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:shared/audio/audio_failure.dart';
 
 import 'english_assets.dart';
+import 'english_edition.dart';
 
 /// 播放英语语音。语音由 Piper TTS 预先生成，索引见 assets/audio/audio_index.json。
 class SpeechPlayer {
@@ -18,9 +19,24 @@ class SpeechPlayer {
 
   Future<Map<String, String>> _load() async {
     if (_index != null) return _index!;
-    final raw = await englishBundle.loadString('assets/audio/audio_index.json');
+    final raw = await englishBundle.loadString(englishAudioIndexPath());
     _index = (jsonDecode(raw) as Map<String, dynamic>).cast<String, String>();
     return _index!;
+  }
+
+  /// 索引里有这段文本的语音吗（没有时页面不显示可点的喇叭，等音频进索引后自动出现）。
+  Future<bool> hasAudio(String text) async {
+    final index = await _load();
+    return index.containsKey(text) ||
+        _ci(index).containsKey(text.toLowerCase());
+  }
+
+  // 句首大写的词（Nice、This）和小写词是同一个读音：索引里没有大写键时按小写找。
+  Map<String, String>? _lower;
+  Map<String, String> _ci(Map<String, String> index) {
+    return _lower ??= {
+      for (final e in index.entries) e.key.toLowerCase(): e.value,
+    };
   }
 
   /// 文本没有对应语音、或播放失败时：写 [audio-fail] 日志并提示（AudioFailureReporter），不再静默。
@@ -33,7 +49,10 @@ class SpeechPlayer {
     if (!enabled) return;
     final index = await _load();
     // 先按原文找；句型模板（「Hello! / Hi!」「I'm ___.」）按 [speakableText] 的读法再找一次。
-    final file = index[text] ?? index[_speakableKey(text)];
+    final file =
+        index[text] ??
+        index[_speakableKey(text)] ??
+        _ci(index)[text.toLowerCase()];
     if (file == null) {
       // 没有这条音频：不再静默，写日志并提示（测试能抓到）
       AudioFailureReporter.report('语音索引里没有「$text」');
@@ -51,7 +70,7 @@ class SpeechPlayer {
           .timeout(const Duration(seconds: 4));
       // play 自己抛错时这个 future 不会被 await，超时异常要吞掉免得变成未处理错误。
       started.ignore();
-      await playEnglishAsset(_player!, 'audio/$file');
+      await playEnglishAsset(_player!, englishAudioAssetPath(file));
       await started;
     } catch (e) {
       AudioFailureReporter.report('播放失败「$text」（$file）', e);

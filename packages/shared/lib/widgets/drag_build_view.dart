@@ -14,6 +14,9 @@ class DragBuildView extends StatefulWidget {
     this.submitLabel = '检查',
     this.undoLabel = '撤回',
     this.clearLabel = '清空',
+    this.wrongNotice = '还没全对，看看标红的地方再想想。',
+    this.tapHint,
+    this.fixedSlotHeight = false,
     this.onSubmitted,
   });
 
@@ -22,6 +25,15 @@ class DragBuildView extends StatefulWidget {
   final String submitLabel;
   final String undoLabel;
   final String clearLabel;
+
+  /// 判错后的文字提示（只靠红底色，色觉障碍与读屏用户收不到）；具体提示仍是连错 3 次后才出。
+  final String wrongNotice;
+
+  /// 点选放置的说明：手机上部件托盘与槽位可能隔着一屏，拖动要边拖边滚；写明点选办法（默认不显示，学科按需传入）。
+  final String? tapHint;
+
+  /// 自由布局下槽位高度固定为 h：标签放不下就整体缩小，不撑高压住下面的槽位（默认 false：高度随文字增高）。
+  final bool fixedSlotHeight;
 
   /// 每次提交后回调（引擎本身也会上报）。
   final ValueChanged<BuildResult>? onSubmitted;
@@ -88,7 +100,21 @@ class _DragBuildViewState extends State<DragBuildView> {
           runSpacing: 8,
           children: [for (final id in trayIds) _trayPart(id, done)],
         ),
+        if (!done && widget.tapHint != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              widget.tapHint!,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 12, color: Color(0xFF757575)),
+            ),
+          ),
         if (done) const Text('搭建完成！', textAlign: TextAlign.center),
+        if (_last != null && !done && hints.isEmpty)
+          Semantics(
+            liveRegion: true,
+            child: Text(widget.wrongNotice, textAlign: TextAlign.center),
+          ),
         for (final h in hints) Text('提示：$h'),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -97,18 +123,18 @@ class _DragBuildViewState extends State<DragBuildView> {
               onPressed: done || !_e.canUndo
                   ? null
                   : () => setState(() {
-                      _e.undo();
-                      _last = null;
-                    }),
+                        _e.undo();
+                        _last = null;
+                      }),
               child: Text(widget.undoLabel),
             ),
             TextButton(
               onPressed: done
                   ? null
                   : () => setState(() {
-                      _e.clear();
-                      _last = null;
-                    }),
+                        _e.clear();
+                        _last = null;
+                      }),
               child: Text(widget.clearLabel),
             ),
             const SizedBox(width: 12),
@@ -167,7 +193,8 @@ class _DragBuildViewState extends State<DragBuildView> {
                 Positioned(
                   left: s.x,
                   top: s.y,
-                  child: _slot(s, s.w ?? 80, s.h ?? 56),
+                  child: _slot(s, s.w ?? 80, s.h ?? 56,
+                      fixed: widget.fixedSlotHeight),
                 ),
             ],
           ),
@@ -176,7 +203,9 @@ class _DragBuildViewState extends State<DragBuildView> {
     );
   }
 
-  Widget _slot(DragSlot slot, double w, double h) {
+  /// [fixed]：自由布局里槽位按坐标摆，高度不能随文字增高，否则压住下面的槽位；
+  /// 文字放不下时整体缩小（FittedBox）而不是撑高。
+  Widget _slot(DragSlot slot, double w, double h, {bool fixed = false}) {
     final partId = _e.placements[slot.id];
     final ok = _last?.perSlot?[slot.id];
     final locked = _e.isLocked(slot.id);
@@ -185,6 +214,23 @@ class _DragBuildViewState extends State<DragBuildView> {
     if (ok == false) color = const Color(0xFFFFE3E0);
     // 槽全对（搭建完成）时一律取绿，不再残留红色。
     if (_e.completed && partId != null) color = const Color(0xFFDFF5E1);
+    final Widget? content = partId == null
+        ? (slot.label == null
+            ? null
+            : Text(
+                slot.label!,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Color(0xFF9E9E9E)),
+              ))
+        : Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (locked) const Icon(Icons.lock, size: 14),
+              Flexible(
+                child: Text(_labelOf(partId), textAlign: TextAlign.center),
+              ),
+            ],
+          );
     return DragTarget<String>(
       key: ValueKey('slot-${slot.id}'),
       onWillAcceptWithDetails: (d) =>
@@ -202,7 +248,11 @@ class _DragBuildViewState extends State<DragBuildView> {
           onTap: () => _tapSlot(slot),
           child: Container(
             width: w,
-            height: h,
+            // 网格布局：高度按内容增高（h 只是最小高度），长标签换行而不是被截断。
+            // 自由布局（fixed）：高度固定为 h，内容放不下时整体缩小，不压住下面的槽位。
+            height: fixed ? h : null,
+            constraints: fixed ? null : BoxConstraints(minHeight: h),
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: color,
@@ -214,20 +264,15 @@ class _DragBuildViewState extends State<DragBuildView> {
                     : const Color(0xFFBDBDBD),
               ),
             ),
-            child: partId == null
-                ? (slot.label == null
-                      ? null
-                      : Text(
-                          slot.label!,
-                          style: const TextStyle(color: Color(0xFF9E9E9E)),
-                        ))
-                : Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (locked) const Icon(Icons.lock, size: 14),
-                      Flexible(child: Text(_labelOf(partId))),
-                    ],
-                  ),
+            child: fixed
+                ? FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: w - 12),
+                      child: content,
+                    ),
+                  )
+                : content,
           ),
         ),
       ),

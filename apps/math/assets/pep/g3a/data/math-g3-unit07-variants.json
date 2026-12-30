@@ -1,0 +1,503 @@
+{
+  "_meta": {
+    "format": "question-model v1（同 math-g3-unit07-items.json；备用题池，MA-205）",
+    "note": "备用题（variant:true）：不进首轮主序列、不占首轮题量；只在答错后补做同一知识点的另一道题时使用。原创题目，不复制教材原文（0003）；status=draft。"
+  },
+  "items": [
+    {
+      "id": "math.g3.v1.u07.v001",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "23 × 4 = ？"
+      },
+      "options": [
+        {
+          "text": "82"
+        },
+        {
+          "text": "812"
+        },
+        {
+          "text": "92"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：个位满十要进位。"
+      },
+      "explanation": {
+        "text": "3 × 4 = 12，写 2 进 1；2 × 4 = 8，加 1 得 9，所以是 92。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.v002",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "每个书架放 105 本书，8 个书架一共放多少本？"
+      },
+      "options": [
+        {
+          "text": "840 本"
+        },
+        {
+          "text": "113 本"
+        },
+        {
+          "text": "808 本"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：几个 105，用乘法。"
+      },
+      "explanation": {
+        "text": "105 × 8 = 840（本）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.v003",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "把一张纸平均分成 8 份，取其中 5 份，用分数表示是？"
+      },
+      "options": [
+        {
+          "text": "8/5"
+        },
+        {
+          "text": "5/8"
+        },
+        {
+          "text": "3/8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：分母是份数，分子是取的份数。"
+      },
+      "explanation": {
+        "text": "平均分成 8 份，取 5 份，是 5/8。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.v004",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "下面哪个分数最小？"
+      },
+      "options": [
+        {
+          "text": "3/8"
+        },
+        {
+          "text": "5/8"
+        },
+        {
+          "text": "1/8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：分母一样，比分子。"
+      },
+      "explanation": {
+        "text": "分母相同，分子越小分数越小，1/8 最小。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.v005",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "5 米 = （ ）厘米"
+      },
+      "options": [
+        {
+          "text": "500"
+        },
+        {
+          "text": "50"
+        },
+        {
+          "text": "5000"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：1 米是 100 厘米。"
+      },
+      "explanation": {
+        "text": "1 米 = 100 厘米，5 × 100 = 500。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.v006",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "8 分米 = （ ）厘米"
+      },
+      "options": [
+        {
+          "text": "8"
+        },
+        {
+          "text": "80"
+        },
+        {
+          "text": "800"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：1 分米是 10 厘米。"
+      },
+      "explanation": {
+        "text": "1 分米 = 10 厘米，8 × 10 = 80。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.v007",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "3 种饮料、2 种点心，每次各选 1 种，有几种搭配？"
+      },
+      "options": [
+        {
+          "text": "5"
+        },
+        {
+          "text": "1"
+        },
+        {
+          "text": "6"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：分步选，用乘法。"
+      },
+      "explanation": {
+        "text": "每种饮料配 2 种点心，3 × 2 = 6（种）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.v008",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k014"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "用 2、5、7 三张卡片中的两张摆两位数，数字不能重复。十位是 5 的两位数有哪些？"
+      },
+      "options": [
+        {
+          "text": "52 和 57"
+        },
+        {
+          "text": "55 和 57"
+        },
+        {
+          "text": "25 和 75"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：十位定了 5，个位从剩下的里选。"
+      },
+      "explanation": {
+        "text": "十位是 5，个位只能是 2 或 7，所以是 52 和 57。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.v009",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k014"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "用 2、5、7 三张卡片摆两位数，数字不能重复，一共能摆几个？"
+      },
+      "options": [
+        {
+          "text": "6 个"
+        },
+        {
+          "text": "3 个"
+        },
+        {
+          "text": "9 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：十位有 3 种选法，个位有 2 种。"
+      },
+      "explanation": {
+        "text": "3 × 2 = 6，一共 6 个：25、27、52、57、72、75。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.v010",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k015"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "去学校，走路有 2 条路，坐车有 3 路。只选一种方式去，一共有几种选法？"
+      },
+      "options": [
+        {
+          "text": "5 种"
+        },
+        {
+          "text": "6 种"
+        },
+        {
+          "text": "1 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：只选一种方式，用加法。"
+      },
+      "explanation": {
+        "text": "只选一种方式，2 + 3 = 5（种）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.v011",
+      "variant": true,
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k015"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "先走路到车站（2 条路），再坐车（3 路）去学校，分两步，一共有几种走法？"
+      },
+      "options": [
+        {
+          "text": "6 种"
+        },
+        {
+          "text": "5 种"
+        },
+        {
+          "text": "2 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分两步搭配，用乘法。"
+      },
+      "explanation": {
+        "text": "分两步搭配，2 × 3 = 6（种）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元（概括，原创，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
