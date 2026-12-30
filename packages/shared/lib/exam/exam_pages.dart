@@ -65,7 +65,7 @@ class ExamIntroPage extends StatelessWidget {
       backgroundColor: LxColors.background,
       appBar: AppBar(title: Text(title), leading: onBack == null ? null : BackButton(onPressed: onBack)),
       body: SafeArea(
-        child: ListView(padding: const EdgeInsets.all(UiTokens.pagePadding), children: [
+        child: _Narrow(child: ListView(padding: const EdgeInsets.all(UiTokens.pagePadding), children: [
           Text(examKindLabel(scope.kind), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
           Text('约 $count 题，满分 100 分。建议 $minutes 分钟，不倒计时，慢慢来。',
@@ -103,10 +103,21 @@ class ExamIntroPage extends StatelessWidget {
               onPressed: onStart,
               child: Text(readiness.ready ? '开始考试' : '先试试'),
             ),
-        ]),
+        ])),
       ),
     );
   }
+}
+
+/// 宽屏时把内容收窄到便于阅读的宽度并居中（手机不受影响）。
+class _Narrow extends StatelessWidget {
+  const _Narrow({required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: child),
+      );
 }
 
 final ButtonStyle _bigButton = ButtonStyle(minimumSize: WidgetStateProperty.all(const Size.fromHeight(UiTokens.primaryButtonHeight)));
@@ -170,7 +181,7 @@ class _ExamPaperPageState extends State<ExamPaperPage> {
       backgroundColor: LxColors.background,
       appBar: AppBar(title: Text(widget.title), leading: widget.onBack == null ? null : BackButton(onPressed: widget.onBack)),
       body: SafeArea(
-        child: Column(children: [
+        child: _Narrow(child: Column(children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
             child: Row(children: [
@@ -208,7 +219,7 @@ class _ExamPaperPageState extends State<ExamPaperPage> {
               ],
             ]),
           ),
-        ]),
+        ])),
       ),
     );
   }
@@ -325,7 +336,7 @@ class ExamResultPage extends StatelessWidget {
       backgroundColor: LxColors.background,
       appBar: AppBar(title: Text(title), automaticallyImplyLeading: false),
       body: SafeArea(
-        child: ListView(padding: const EdgeInsets.all(UiTokens.pagePadding), children: [
+        child: _Narrow(child: ListView(padding: const EdgeInsets.all(UiTokens.pagePadding), children: [
           Center(child: Text('${result.score} 分', key: const Key('exam-score'), style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w800))),
           Center(child: Text(examLevelLabel(result.level), key: const Key('exam-level'), style: const TextStyle(fontSize: 20))),
           const SizedBox(height: 4),
@@ -350,7 +361,7 @@ class ExamResultPage extends StatelessWidget {
           FilledButton(key: const Key('exam-retake'), style: _bigButton, onPressed: onRetake, child: const Text('换一套题再考')),
           const SizedBox(height: 12),
           OutlinedButton(key: const Key('exam-exit'), style: _bigButton, onPressed: onExit, child: const Text('回去')),
-        ]),
+        ])),
       ),
     );
   }
