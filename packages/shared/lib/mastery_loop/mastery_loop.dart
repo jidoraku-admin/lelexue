@@ -55,11 +55,14 @@ enum PointStatus {
 }
 
 class MasteryParams {
-  const MasteryParams({this.minAnswers = 3, this.passRate = 0.8});
+  const MasteryParams({this.minAnswers = 3, this.passRate = 0.8, this.groupMinAnswers = 5});
 
   /// 判断前至少要有的作答次数（标准 v2：A 类点首轮至少 3 道不同题）。
   final int minAnswers;
   final double passRate;
+
+  /// 并组的点：组内合计作答至少这么多次才判断（标准 v2 补充：5 次，分布在首轮、闯关和复习里）。
+  final int groupMinAnswers;
 }
 
 class PointResult {
@@ -68,8 +71,18 @@ class PointResult {
     required this.answers,
     required this.correct,
     required this.status,
+    this.memberIds = const [],
   });
+
+  /// 单点时是知识点编码；并组时是组号（[memberIds] 非空）。
   final String knowledgePointId;
+
+  /// 并组时组内各点的服务端编码（编码不变，只加分组）；单点为空。
+  final List<String> memberIds;
+
+  /// 登记复习、再来一组要用的服务端编码：单点是自己，并组是组内全部。
+  List<String> get serviceIds => memberIds.isEmpty ? [knowledgePointId] : memberIds;
+
   final int answers;
   final int correct;
   final PointStatus status;
@@ -81,13 +94,13 @@ class LessonSummary {
 
   List<String> get masteredIds => [
         for (final p in points)
-          if (p.status == PointStatus.mastered) p.knowledgePointId
+          if (p.status == PointStatus.mastered) ...p.serviceIds
       ];
 
   /// 还需再练（含作答次数不够的），课末「再来一组」只出这些点。
   List<String> get needPracticeIds => [
         for (final p in points)
-          if (p.status != PointStatus.mastered) p.knowledgePointId
+          if (p.status != PointStatus.mastered) ...p.serviceIds
       ];
 
   bool get allMastered => points.isNotEmpty && needPracticeIds.isEmpty;
@@ -109,7 +122,7 @@ class LessonSummary {
     return out;
   }
 
-  /// 转成结算页「本局学到」的条目；[nameOf] 由各科给知识点名称。
+  /// 转成结算页「本局学到」的条目；[nameOf] 由各科给知识点名称（并组时传入的是组号，给组名）。
   /// 文案不含内部编号，没掌握的写「还需再练」，不责备。
   List<SettlementLearnedItem> toLearnedItems(String Function(String id) nameOf) => [
         for (final p in points)
@@ -124,12 +137,60 @@ class LessonSummary {
       ];
 }
 
+/// 分层分组数据（各科每册一份 `docs/data/<科>-<册>-kp-tiers.json`，运行时副本放各科 assets）。
+/// 格式：`{"subject":"chemistry","edition":"g9a","aware":["<了解类服务端码>"…],
+/// "groups":{"g01":{"name":"组名","members":["<服务端码>"…]}}}`。编码一律是服务端码，不改。
+class MasteryTiers {
+  const MasteryTiers({this.aware = const {}, this.groups = const {}, this.groupNames = const {}});
+
+  final Set<String> aware;
+  final Map<String, List<String>> groups;
+  final Map<String, String> groupNames;
+
+  factory MasteryTiers.fromJson(Map<String, dynamic> j) {
+    final g = (j['groups'] as Map<String, dynamic>? ?? {});
+    return MasteryTiers(
+      aware: {for (final x in (j['aware'] as List? ?? const [])) x as String},
+      groups: {
+        for (final e in g.entries)
+          e.key: [for (final m in ((e.value as Map)['members'] as List)) m as String]
+      },
+      groupNames: {for (final e in g.entries) e.key: ((e.value as Map)['name'] ?? e.key) as String},
+    );
+  }
+
+  /// 结算页用：组号给组名，其余用 [pointName]。
+  String Function(String id) nameOf(String Function(String id) pointName) =>
+      (id) => groupNames[id] ?? pointName(id);
+}
+
 /// 一课一局的追踪。
 class MasteryRun {
-  MasteryRun({this.params = const MasteryParams()});
+  /// [groups]：并组（组号 → 组内各点编码）。总是一起考的细点可并成一组，组内合计作答够
+  /// [MasteryParams.groupMinAnswers] 次、首答正确率达 [MasteryParams.passRate]，整组算掌握。
+  /// [awareness]：了解类的点（史实、数据、阅读栏目）：学到并问到一次即算。
+  /// [history]：之前几轮（首轮、闯关、复习）的作答，由各科从自己的存储带进来；组的 5 次可以分布在它们里。
+  MasteryRun({
+    this.params = const MasteryParams(),
+    this.groups = const {},
+    this.awareness = const {},
+    Iterable<PointAnswer> history = const [],
+  }) {
+    _answers.addAll(history);
+  }
 
   final MasteryParams params;
+  final Map<String, List<String>> groups;
+  final Set<String> awareness;
   final List<PointAnswer> _answers = [];
+
+  /// 按分层分组数据建一局。
+  factory MasteryRun.withTiers(
+    MasteryTiers t, {
+    MasteryParams params = const MasteryParams(),
+    Iterable<PointAnswer> history = const [],
+  }) =>
+      MasteryRun(params: params, groups: t.groups, awareness: t.aware, history: history);
 
   List<PointAnswer> get answers => List.unmodifiable(_answers);
 
@@ -169,14 +230,47 @@ class MasteryRun {
     return null;
   }
 
+  /// 并组的结果：组内合计作答次数 [MasteryParams.groupMinAnswers]，按「每道题第一次作答」算正确率。
+  PointResult resultOfGroup(String groupId) {
+    final members = groups[groupId]!;
+    final mine = [
+      for (final a in _answers)
+        if (members.contains(a.knowledgePointId)) a
+    ];
+    final first = <String, bool>{};
+    for (final a in mine) {
+      first.putIfAbsent('${a.knowledgePointId}|${a.questionId}', () => a.correct);
+    }
+    final firstCorrect = first.values.where((c) => c).length;
+    final PointStatus status;
+    // 合计够次数，且组内每个点至少作答过 1 次，才判断整组。
+    final allTouched = members.every((m) => mine.any((a) => a.knowledgePointId == m));
+    if (mine.length < params.groupMinAnswers || !allTouched) {
+      status = PointStatus.notEnough;
+    } else if (firstCorrect / first.length >= params.passRate) {
+      status = PointStatus.mastered;
+    } else {
+      status = PointStatus.needsPractice;
+    }
+    return PointResult(
+        knowledgePointId: groupId,
+        memberIds: members,
+        answers: mine.length,
+        correct: mine.where((a) => a.correct).length,
+        status: status);
+  }
+
   PointResult resultOf(String knowledgePointId) {
+    if (groups.containsKey(knowledgePointId)) return resultOfGroup(knowledgePointId);
     final mine = [
       for (final a in _answers)
         if (a.knowledgePointId == knowledgePointId) a
     ];
     final correct = mine.where((a) => a.correct).length;
     final PointStatus status;
-    if (mine.length < params.minAnswers) {
+    if (awareness.contains(knowledgePointId)) {
+      status = mine.isEmpty ? PointStatus.notEnough : PointStatus.mastered;
+    } else if (mine.length < params.minAnswers) {
       status = PointStatus.notEnough;
     } else if (correct / mine.length >= params.passRate) {
       status = PointStatus.mastered;
@@ -191,8 +285,22 @@ class MasteryRun {
   }
 
   /// 课末小结；[lessonPoints] 给出本课全部知识点（没做过的点也列出，状态为 notEnough）。
-  LessonSummary summary(Iterable<String> lessonPoints) =>
-      LessonSummary(points: [for (final kp in lessonPoints) resultOf(kp)]);
+  /// 属于某个组的点合并成一条（只出一次）；[lessonPoints] 里也可直接写组号。
+  LessonSummary summary(Iterable<String> lessonPoints) {
+    final out = <PointResult>[];
+    final done = <String>{};
+    for (final kp in lessonPoints) {
+      final g = groups.containsKey(kp)
+          ? kp
+          : groups.entries.where((e) => e.value.contains(kp)).map((e) => e.key).firstOrNull;
+      if (g != null) {
+        if (done.add(g)) out.add(resultOfGroup(g));
+      } else {
+        out.add(resultOf(kp));
+      }
+    }
+    return LessonSummary(points: out);
+  }
 
   /// 课末「再来一组」：只给还需再练的点，每点取同点没做过的题，至多 [perPoint] 道。
   Map<String, List<String>> nextGroup({
