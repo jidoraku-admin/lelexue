@@ -204,17 +204,25 @@ class _WordShadowViewState extends State<WordShadowView> {
   @override
   Widget build(BuildContext context) {
     final item = _r.current;
+    // 矮屏（高度不足 700，如 360×560/640）：配图缩小、提示区变矮，
+    // 长词字母牌换到第二行时也在屏幕内，不用往下滑（重玩复验）。
+    final short = (MediaQuery.maybeOf(context)?.size.height ?? 800) < 700;
+    final pic = short ? 56.0 : 96.0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Center(
           child: SizedBox(
             key: const ValueKey('word-drag-icon'),
-            width: 96,
-            height: 96,
+            width: pic,
+            height: pic,
             child: _listenOnly
-                ? const Icon(Icons.hearing, size: 72, color: Color(0xFF1E88E5))
-                : _picture(item),
+                ? Icon(
+                    Icons.hearing,
+                    size: pic * 0.75,
+                    color: const Color(0xFF1E88E5),
+                  )
+                : _picture(item, pic),
           ),
         ),
         const SizedBox(height: 8),
@@ -247,7 +255,7 @@ class _WordShadowViewState extends State<WordShadowView> {
           height: 2 * (_slotH + 8),
           child: _revealing ? _reveal(item) : _slots(),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: short ? 8 : 12),
         // 托盘区固定最少两行高，拖走块时不让下面的内容跳。
         ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 112),
@@ -270,7 +278,7 @@ class _WordShadowViewState extends State<WordShadowView> {
           ),
         ),
         SizedBox(
-          height: 52,
+          height: short ? 36 : 52,
           child: Center(
             child: Text(
               _solved ? '' : (_message ?? ''),
@@ -300,18 +308,18 @@ class _WordShadowViewState extends State<WordShadowView> {
   /// 听音阶段：拼完之前不给图、不给中文，只靠听。
   bool get _listenOnly => _stage == 2 && !_solved;
 
-  Widget _picture(WordDragItem item) {
+  Widget _picture(WordDragItem item, double size) {
     final asset = widget.card?.imageAsset ?? '';
     if (asset.isNotEmpty) {
       return SvgPicture.asset(
         asset,
         bundle: englishBundle,
-        width: 96,
-        height: 96,
-        errorBuilder: (_, _, _) => wordPicture(item.iconId, size: 96),
+        width: size,
+        height: size,
+        errorBuilder: (_, _, _) => wordPicture(item.iconId, size: size),
       );
     }
-    return wordPicture(item.iconId, size: 96);
+    return wordPicture(item.iconId, size: size);
   }
 
   Widget _reveal(WordDragItem item) {

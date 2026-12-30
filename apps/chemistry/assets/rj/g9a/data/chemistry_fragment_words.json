@@ -2,7 +2,7 @@
   "levels": [
     {
       "id": "fw-u02-k002",
-      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k009",
       "level": 1,
       "title": "碎片拼词：过氧化氢制氧（化学式与物质名）",
       "explain": "过氧化氢在二氧化锰催化下分解，生成水和氧气。",
@@ -41,7 +41,7 @@
     },
     {
       "id": "fw-u02-k004",
-      "knowledgePointId": "chemistry.g9.v1.u02.k004",
+      "knowledgePointId": "chemistry.g9.v1.u02.k026",
       "level": 1,
       "title": "碎片拼词：木炭与铁丝燃烧（化学式与物质名）",
       "explain": "木炭在氧气中燃烧生成二氧化碳，铁丝在氧气中燃烧生成四氧化三铁。",
@@ -137,7 +137,7 @@
     },
     {
       "id": "fw-u04-k006",
-      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "knowledgePointId": "chemistry.g9.v1.u04.k023",
       "level": 1,
       "title": "碎片拼词：化学式的书写（化学式与物质名）",
       "explain": "化学式用元素符号和数字表示物质组成；氧化物一般把氧元素写在右边，原子个数用右下角数字表示，个数为 1 时省略。",
@@ -187,7 +187,7 @@
     },
     {
       "id": "fw-u06-k008",
-      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "knowledgePointId": "chemistry.g9.v1.u06.k029",
       "level": 1,
       "title": "碎片拼词：实验室制二氧化碳（化学式与物质名）",
       "explain": "实验室用石灰石（主要成分碳酸钙）与稀盐酸反应制取二氧化碳。",
@@ -273,7 +273,7 @@
     },
     {
       "id": "fw-u05-k008",
-      "knowledgePointId": "chemistry.g9.v1.u05.k008",
+      "knowledgePointId": "chemistry.g9.v1.u05.k009",
       "level": 1,
       "title": "碎片拼词：碳酸钙高温分解（化学式与物质名）",
       "explain": "高温煅烧碳酸钙，生成氧化钙和二氧化碳；据质量守恒，100 份碳酸钙生成 56 份氧化钙时，同时生成 44 份二氧化碳。",
@@ -316,7 +316,7 @@
     },
     {
       "id": "fw-u03-k007",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "knowledgePointId": "chemistry.g9.v1.u03.k027",
       "level": 1,
       "title": "碎片拼词：元素符号（化学式与物质名）",
       "explain": "元素用符号表示；有的元素符号由两个字母组成，第一个字母大写，第二个字母小写。",
@@ -360,7 +360,7 @@
     },
     {
       "id": "fw-u06-k005",
-      "knowledgePointId": "chemistry.g9.v1.u06.k005",
+      "knowledgePointId": "chemistry.g9.v1.u06.k024",
       "level": 1,
       "title": "碎片拼词：碳的氧化物（化学式与物质名）",
       "explain": "碳的氧化物有二氧化碳和一氧化碳；一氧化碳有毒，能与血红蛋白结合，使人缺氧。",
@@ -397,7 +397,7 @@
     },
     {
       "id": "fw-u05-k003",
-      "knowledgePointId": "chemistry.g9.v1.u05.k003",
+      "knowledgePointId": "chemistry.g9.v1.u05.k011",
       "level": 1,
       "title": "碎片拼词：碳酸钙与稀盐酸反应（化学式与物质名）",
       "explain": "碳酸钙与稀盐酸反应生成氯化钙、水和二氧化碳；二氧化碳逸出，敞口容器里天平读数会变小。",
@@ -449,7 +449,7 @@
     },
     {
       "id": "fw-u02-k001",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
       "level": 1,
       "title": "碎片拼词：加热高锰酸钾制氧（化学式与物质名）",
       "explain": "加热高锰酸钾，生成锰酸钾、二氧化锰和氧气，氧气可用排水法收集。",
@@ -486,7 +486,7 @@
     },
     {
       "id": "fw-u07-k005",
-      "knowledgePointId": "chemistry.g9.v1.u07.k005",
+      "knowledgePointId": "chemistry.g9.v1.u07.k014",
       "level": 1,
       "title": "碎片拼词：生石灰与水反应（化学式与物质名）",
       "explain": "生石灰（氧化钙）与水反应生成氢氧化钙，同时放出热量。",
@@ -528,7 +528,7 @@
     },
     {
       "id": "fw-u06-k004",
-      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "knowledgePointId": "chemistry.g9.v1.u06.k023",
       "level": 1,
       "title": "碎片拼词：二氧化碳的性质（化学式与物质名）",
       "explain": "二氧化碳能溶于水，与水反应生成碳酸；通入澄清石灰水会生成碳酸钙，使石灰水变浑浊。",
@@ -571,7 +571,7 @@
     },
     {
       "id": "fw-u02-k005",
-      "knowledgePointId": "chemistry.g9.v1.u02.k005",
+      "knowledgePointId": "chemistry.g9.v1.u02.k015",
       "level": 1,
       "title": "碎片拼词：红磷测空气中氧气含量（化学式与物质名）",
       "explain": "红磷在空气中燃烧，消耗瓶内的氧气，生成白色固体五氧化二磷；瓶内气压减小，进入集气瓶的水约占空气体积的五分之一。",
@@ -621,7 +621,7 @@
     },
     {
       "id": "fw-u07-k007",
-      "knowledgePointId": "chemistry.g9.v1.u07.k007",
+      "knowledgePointId": "chemistry.g9.v1.u07.k023",
       "level": 1,
       "title": "碎片拼词：化石燃料燃烧与环境（化学式与物质名）",
       "explain": "煤燃烧产生的二氧化硫等溶于雨水，可能形成酸雨；大量燃烧化石燃料释放二氧化碳，会使温室效应增强。",
@@ -657,7 +657,7 @@
     },
     {
       "id": "fw-u03-k003",
-      "knowledgePointId": "chemistry.g9.v1.u03.k003",
+      "knowledgePointId": "chemistry.g9.v1.u03.k002",
       "level": 1,
       "title": "碎片拼词：钠与氯气反应生成氯化钠（化学式与物质名）",
       "explain": "钠原子失去一个电子成为钠离子，氯原子得到一个电子成为氯离子，钠离子和氯离子结合形成氯化钠。",
@@ -697,7 +697,7 @@
     },
     {
       "id": "fw-u04-k007",
-      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "knowledgePointId": "chemistry.g9.v1.u04.k024",
       "level": 1,
       "title": "碎片拼词：化合价与化学式（化学式与物质名）",
       "explain": "化合物中正负化合价的代数和为零，据此可写出化学式：Al 为 +3 价、O 为 −2 价时，2×(+3)+3×(−2)=0，所以是 Al₂O₃；Mg 为 +2 价、Cl 为 −1 价时，(+2)+2×(−1)=0，所以是 MgCl₂。",
@@ -734,7 +734,7 @@
     },
     {
       "id": "fw-u06-k002",
-      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "knowledgePointId": "chemistry.g9.v1.u06.k015",
       "level": 1,
       "title": "碎片拼词：木炭还原氧化铜（化学式与物质名）",
       "explain": "木炭粉与氧化铜混合加强热，生成铜和二氧化碳，说明碳具有还原性（实验 6-2，P140）。",
@@ -832,7 +832,7 @@
     },
     {
       "id": "fw-u04-k007-l2",
-      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "knowledgePointId": "chemistry.g9.v1.u04.k024",
       "level": 2,
       "title": "碎片拼词：化合价与化学式（再来一关）",
       "explain": "书写化合物的化学式时，正价元素在前、负价元素在后，并使正负化合价的代数和为零。",
@@ -885,7 +885,7 @@
     },
     {
       "id": "fw-u02-k003",
-      "knowledgePointId": "chemistry.g9.v1.u02.k003",
+      "knowledgePointId": "chemistry.g9.v1.u02.k034",
       "level": 1,
       "title": "碎片拼词：氧气的检验（化学式与物质名）",
       "explain": "检验氧气：把带火星的木条伸入集气瓶，木条复燃，说明瓶中是氧气。",
@@ -924,7 +924,7 @@
     },
     {
       "id": "fw-u06-k007",
-      "knowledgePointId": "chemistry.g9.v1.u06.k007",
+      "knowledgePointId": "chemistry.g9.v1.u06.k024",
       "level": 1,
       "title": "碎片拼词：干冰与碳酸（化学式与物质名）",
       "explain": "固体二氧化碳叫干冰，升华时吸收大量热，可用于人工降雨；二氧化碳溶于水生成碳酸，能使紫色石蕊溶液变红。",
@@ -967,7 +967,7 @@
     },
     {
       "id": "fw-u07-k005-l2",
-      "knowledgePointId": "chemistry.g9.v1.u07.k005",
+      "knowledgePointId": "chemistry.g9.v1.u07.k014",
       "level": 2,
       "title": "碎片拼词：生石灰与水反应（再来一关）",
       "explain": "生石灰（氧化钙）与水反应生成氢氧化钙，同时放出大量的热；氧化钙俗称生石灰。",
@@ -1024,7 +1024,7 @@
     },
     {
       "id": "fw-u04-k008",
-      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "knowledgePointId": "chemistry.g9.v1.u04.k024",
       "level": 1,
       "title": "碎片拼词：化合物的化学式（化学式与物质名）",
       "explain": "化合物的化学式要让正负化合价代数和为 0；氧通常显 -2 价，氢通常显 +1 价。",
@@ -1139,7 +1139,7 @@
     },
     {
       "id": "fw-u05-k002",
-      "knowledgePointId": "chemistry.g9.v1.u05.k002",
+      "knowledgePointId": "chemistry.g9.v1.u05.k011",
       "level": 1,
       "title": "碎片拼词：质量守恒定律（化学式与物质名）",
       "explain": "参加化学反应的各物质的质量总和，等于反应后生成的各物质的质量总和，这个规律叫作质量守恒定律；原子的种类、数目与质量在反应前后都没有改变。",
@@ -1153,7 +1153,7 @@
     },
     {
       "id": "fw-u05-k004",
-      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "knowledgePointId": "chemistry.g9.v1.u05.k007",
       "level": 1,
       "title": "碎片拼词：化学方程式（物质名与符号）",
       "explain": "用化学式表示化学反应的式子叫化学方程式；它表明反应物、生成物和反应条件，以及各物质之间的质量关系。",
@@ -1167,7 +1167,7 @@
     },
     {
       "id": "fw-u05-k001",
-      "knowledgePointId": "chemistry.g9.v1.u05.k001",
+      "knowledgePointId": "chemistry.g9.v1.u05.k010",
       "level": 1,
       "title": "碎片拼词：质量守恒定律（物质名与化学式）",
       "explain": "参加化学反应的各物质的质量总和，等于反应后生成的各物质的质量总和，这叫质量守恒定律。",
@@ -1181,7 +1181,7 @@
     },
     {
       "id": "fw-u05-k001-l2",
-      "knowledgePointId": "chemistry.g9.v1.u05.k001",
+      "knowledgePointId": "chemistry.g9.v1.u05.k002",
       "level": 2,
       "title": "碎片拼词：质量守恒定律（再来一关）",
       "explain": "化学反应前后，原子的种类、数目和质量都不变，所以反应前后物质的总质量不变。",
@@ -1194,7 +1194,7 @@
     },
     {
       "id": "fw-u05-k006",
-      "knowledgePointId": "chemistry.g9.v1.u05.k006",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "level": 1,
       "title": "碎片拼词：配平方程式（词语与化学式）",
       "explain": "配平化学方程式时，只能在化学式前面调整系数，不能改化学式右下角的数字；让等号两边每种原子的数目相等。",
@@ -1208,7 +1208,7 @@
     },
     {
       "id": "fw-u05-k007",
-      "knowledgePointId": "chemistry.g9.v1.u05.k007",
+      "knowledgePointId": "chemistry.g9.v1.u05.k014",
       "level": 1,
       "title": "碎片拼词：利用化学方程式计算（词语与化学式）",
       "explain": "利用化学方程式计算要按设、写、找、列、答的格式；先写出配平的方程式，找出相关物质的质量比；写在等号上方的是反应条件；计算完毕要写出答案并带单位。",
@@ -1248,7 +1248,7 @@
     },
     {
       "id": "fw-u04-k001",
-      "knowledgePointId": "chemistry.g9.v1.u04.k001",
+      "knowledgePointId": "chemistry.g9.v1.u04.k010",
       "level": 1,
       "title": "碎片拼词：爱护水资源（词语）",
       "explain": "爱护水资源，一方面要节约用水，另一方面要防治水体污染。",
@@ -1274,7 +1274,7 @@
     },
     {
       "id": "fw-u06-k006",
-      "knowledgePointId": "chemistry.g9.v1.u06.k006",
+      "knowledgePointId": "chemistry.g9.v1.u06.k011",
       "level": 1,
       "title": "碎片拼词：低碳行动（词语）",
       "explain": "大气中二氧化碳过多会增强温室效应；减少二氧化碳排放、增加吸收（如植树），是低碳行动的方向。",
@@ -1287,7 +1287,7 @@
     },
     {
       "id": "fw-u07-k004",
-      "knowledgePointId": "chemistry.g9.v1.u07.k004",
+      "knowledgePointId": "chemistry.g9.v1.u07.k005",
       "level": 1,
       "title": "碎片拼词：燃料充分燃烧（词语）",
       "explain": "氧气不足时燃料燃烧不充分，会产生一氧化碳等有毒气体；燃气灶出现黄色火焰、黑烟，应增大进风口。",
@@ -1300,7 +1300,7 @@
     },
     {
       "id": "fw-u01-k001",
-      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "knowledgePointId": "chemistry.g9.v1.u01.k012",
       "level": 1,
       "title": "碎片拼词：物质的变化和性质（词语）",
       "explain": "没有生成新物质的变化是物理变化；生成了新物质的变化是化学变化。物质的性质分物理性质和化学性质。",
@@ -1313,7 +1313,7 @@
     },
     {
       "id": "fw-u01-k002",
-      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "knowledgePointId": "chemistry.g9.v1.u01.k025",
       "level": 1,
       "title": "碎片拼词：化学实验的仪器名",
       "explain": "试管、烧杯、酒精灯、集气瓶是实验室常用仪器，各有用途：反应容器、加热热源、收集气体。",
@@ -1327,7 +1327,7 @@
     },
     {
       "id": "fw-u07-k001",
-      "knowledgePointId": "chemistry.g9.v1.u07.k001",
+      "knowledgePointId": "chemistry.g9.v1.u07.k003",
       "level": 1,
       "title": "碎片拼词：燃烧的条件",
       "explain": "燃烧需要同时满足三个条件：有可燃物、与氧气（或空气）接触、温度达到着火点。",
@@ -1341,7 +1341,7 @@
     },
     {
       "id": "fw-u07-k001-l2",
-      "knowledgePointId": "chemistry.g9.v1.u07.k001",
+      "knowledgePointId": "chemistry.g9.v1.u07.k003",
       "level": 2,
       "title": "碎片拼词：燃烧的条件（再来一关）",
       "explain": "燃烧需要可燃物、与氧气接触、温度达到着火点三个条件同时满足；红磷、木炭在氧气中燃烧都是可燃物与氧气的反应。",
@@ -1354,7 +1354,7 @@
     },
     {
       "id": "fw-u07-k002",
-      "knowledgePointId": "chemistry.g9.v1.u07.k002",
+      "knowledgePointId": "chemistry.g9.v1.u07.k010",
       "level": 1,
       "title": "碎片拼词：灭火的原理",
       "explain": "灭火只要破坏燃烧三个条件中的一个：清除可燃物、隔绝氧气（或空气）、使温度降到着火点以下。",
@@ -1368,7 +1368,7 @@
     },
     {
       "id": "fw-u07-k003",
-      "knowledgePointId": "chemistry.g9.v1.u07.k003",
+      "knowledgePointId": "chemistry.g9.v1.u07.k012",
       "level": 1,
       "title": "碎片拼词：爆炸与安全",
       "explain": "可燃性气体或粉尘在有限空间里遇到明火会急剧燃烧而爆炸，所以加油站、面粉厂要严禁烟火，燃气泄漏要先关阀门、开窗通风。",
@@ -1382,7 +1382,7 @@
     },
     {
       "id": "fw-u03-k001",
-      "knowledgePointId": "chemistry.g9.v1.u03.k001",
+      "knowledgePointId": "chemistry.g9.v1.u03.k014",
       "level": 1,
       "title": "碎片拼词：分子和原子",
       "explain": "物质由分子、原子等微观粒子构成。分子是保持物质化学性质的最小粒子；化学变化中，分子可以分成原子，原子再重新组合成新分子。",
@@ -1410,7 +1410,7 @@
     },
     {
       "id": "fw-u03-k002",
-      "knowledgePointId": "chemistry.g9.v1.u03.k002",
+      "knowledgePointId": "chemistry.g9.v1.u03.k011",
       "level": 1,
       "title": "碎片拼词：分子的性质",
       "explain": "分子很小，总在不停地运动，分子之间有间隔；温度越高，分子运动越快，间隔也越大。",
@@ -1424,7 +1424,7 @@
     },
     {
       "id": "fw-u03-k006",
-      "knowledgePointId": "chemistry.g9.v1.u03.k006",
+      "knowledgePointId": "chemistry.g9.v1.u03.k004",
       "level": 1,
       "title": "碎片拼词：离子的形成",
       "explain": "原子得失电子后变成离子：钠原子失去 1 个电子带正电，成为钠离子；氯原子得到 1 个电子带负电，成为氯离子。得失电子时质子数不变。",
@@ -1437,7 +1437,7 @@
     },
     {
       "id": "fw-u03-k008",
-      "knowledgePointId": "chemistry.g9.v1.u03.k008",
+      "knowledgePointId": "chemistry.g9.v1.u03.k025",
       "level": 1,
       "title": "碎片拼词：相对原子质量",
       "explain": "相对原子质量是以碳原子质量的 1/12 为标准，其他原子的质量与它相比所得的比。它约等于质子数加中子数。",
@@ -1463,7 +1463,7 @@
     },
     {
       "id": "fw-u03-k009",
-      "knowledgePointId": "chemistry.g9.v1.u03.k009",
+      "knowledgePointId": "chemistry.g9.v1.u03.k027",
       "level": 1,
       "title": "碎片拼词：元素周期表",
       "explain": "元素周期表的每个方格里有原子序数、元素符号、元素名称和相对原子质量。原子序数在数值上等于质子数；元素符号第一个字母大写、第二个字母小写。",
@@ -1489,7 +1489,7 @@
     },
     {
       "id": "fw-u06-k010",
-      "knowledgePointId": "chemistry.g9.v1.u06.k010",
+      "knowledgePointId": "chemistry.g9.v1.u06.k028",
       "level": 1,
       "title": "碎片拼词：碳达峰与碳中和",
       "explain": "碳达峰是二氧化碳排放量增长到峰值后不再增加并逐步回落；碳中和是通过节能减排、植树造林等方式，使二氧化碳的排放量与吸收量相互抵消。",
@@ -1502,7 +1502,7 @@
     },
     {
       "id": "fw-u02-k003-l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k003",
+      "knowledgePointId": "chemistry.g9.v1.u02.k009",
       "level": 2,
       "title": "碎片拼词：氧气的检验（再来一关）",
       "explain": "检验氧气时，把带火星的木条伸入集气瓶中；氧气能支持燃烧（助燃），所以木条复燃。",
@@ -1515,7 +1515,7 @@
     },
     {
       "id": "fw-u02-k001-l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
       "level": 2,
       "title": "碎片拼词：加热高锰酸钾制氧（再来一关）",
       "explain": "加热高锰酸钾制氧时，试管口要放一团棉花，防止粉末进入导管；氧气不易溶于水，可用排水法收集。",
@@ -1528,7 +1528,7 @@
     },
     {
       "id": "fw-u02-k002-l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k033",
       "level": 2,
       "title": "碎片拼词：过氧化氢制氧（再来一关）",
       "explain": "过氧化氢溶液加二氧化锰制氧，不需要加热；二氧化锰加快反应速率，反应前后质量和化学性质不变。",
@@ -1541,7 +1541,7 @@
     },
     {
       "id": "fw-u02-k005-l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k005",
+      "knowledgePointId": "chemistry.g9.v1.u02.k015",
       "level": 2,
       "title": "碎片拼词：测定空气中氧气含量（再来一关）",
       "explain": "红磷燃烧消耗瓶内氧气，冷却后打开弹簧夹，水进入集气瓶，约占瓶内空气体积的五分之一。",
@@ -1554,7 +1554,7 @@
     },
     {
       "id": "fw-u02-k004-l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k004",
+      "knowledgePointId": "chemistry.g9.v1.u02.k028",
       "level": 2,
       "title": "碎片拼词：木炭与铁丝燃烧（再来一关）",
       "explain": "木炭在氧气中燃烧发出白光，生成的二氧化碳能使澄清石灰水变浑浊；铁丝在氧气中剧烈燃烧、火星四射，瓶底要放少量水或细沙。",
@@ -1580,7 +1580,7 @@
     },
     {
       "id": "fw-u06-k004-l2",
-      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "knowledgePointId": "chemistry.g9.v1.u06.k023",
       "level": 2,
       "title": "碎片拼词：二氧化碳的性质（再来一关）",
       "explain": "二氧化碳与水反应生成碳酸；通入澄清石灰水会生成碳酸钙，使石灰水变浑浊，可用来检验二氧化碳。",
@@ -1593,7 +1593,7 @@
     },
     {
       "id": "fw-u06-k005-l2",
-      "knowledgePointId": "chemistry.g9.v1.u06.k005",
+      "knowledgePointId": "chemistry.g9.v1.u06.k028",
       "level": 2,
       "title": "碎片拼词：碳的氧化物（再来一关）",
       "explain": "一氧化碳有毒，会与血红蛋白结合使人缺氧；二氧化碳过多排放会加剧温室效应。",
@@ -1620,7 +1620,7 @@
     },
     {
       "id": "fw-u06-k002-l2",
-      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "knowledgePointId": "chemistry.g9.v1.u06.k015",
       "level": 2,
       "title": "碎片拼词：木炭还原氧化铜（再来一关）",
       "explain": "木炭粉与氧化铜混合加强热，黑色粉末变红，澄清石灰水变浑浊；氧化铜失去氧被还原，碳具有还原性。",
@@ -1634,7 +1634,7 @@
     },
     {
       "id": "fw-u06-k007-l2",
-      "knowledgePointId": "chemistry.g9.v1.u06.k007",
+      "knowledgePointId": "chemistry.g9.v1.u06.k024",
       "level": 2,
       "title": "碎片拼词：干冰与碳酸（再来一关）",
       "explain": "干冰升华吸收大量热，可用于人工降雨；二氧化碳溶于水生成碳酸，使紫色石蕊溶液变红；碳酸不稳定，受热易分解成水和二氧化碳。",
@@ -1676,7 +1676,7 @@
     },
     {
       "id": "fw-u04-k006-l2",
-      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "knowledgePointId": "chemistry.g9.v1.u04.k023",
       "level": 2,
       "title": "碎片拼词：化学式的书写（再来一关）",
       "explain": "化学式用元素符号和数字表示物质组成；氧化物一般把氧元素写在右边，原子个数用右下角数字表示，个数为 1 时省略。",
@@ -1690,7 +1690,7 @@
     },
     {
       "id": "fw-u04-k008-l2",
-      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "knowledgePointId": "chemistry.g9.v1.u04.k024",
       "level": 2,
       "title": "碎片拼词：化合物的化学式（再来一关）",
       "explain": "化合物的化学式要让正负化合价代数和为 0；先写出元素符号，再用右下角数字配平。",
@@ -1704,7 +1704,7 @@
     },
     {
       "id": "fw-u04-k004-l2",
-      "knowledgePointId": "chemistry.g9.v1.u04.k004",
+      "knowledgePointId": "chemistry.g9.v1.u04.k012",
       "level": 2,
       "title": "碎片拼词：净化水的方法（再来一关）",
       "explain": "净水的常用方法有沉降、过滤、吸附、蒸馏；其中蒸馏得到的水纯度最高。",
@@ -1717,7 +1717,7 @@
     },
     {
       "id": "fw-u05-k002-l2",
-      "knowledgePointId": "chemistry.g9.v1.u05.k002",
+      "knowledgePointId": "chemistry.g9.v1.u05.k011",
       "level": 2,
       "title": "碎片拼词：质量守恒定律（再来一关）",
       "explain": "化学反应前后，原子的种类、数目和质量都不变，所以参加反应的各物质质量总和等于生成的各物质质量总和。",
@@ -1730,7 +1730,7 @@
     },
     {
       "id": "fw-u05-k004-l2",
-      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "knowledgePointId": "chemistry.g9.v1.u05.k007",
       "level": 2,
       "title": "碎片拼词：化学方程式（再来一关）",
       "explain": "化学方程式用化学式表示化学反应，要配平使等号两边原子种类和数目相等，还能表明各物质之间的质量关系。",
@@ -1756,7 +1756,7 @@
     },
     {
       "id": "fw-u01-k001-l2",
-      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "knowledgePointId": "chemistry.g9.v1.u01.k011",
       "level": 2,
       "title": "碎片拼词：物质的变化和性质（再来一关）",
       "explain": "物质的性质分物理性质和化学性质：不需要发生化学变化就表现出来的是物理性质，需要发生化学变化才表现出来的是化学性质。",
@@ -1931,7 +1931,7 @@
     },
     {
       "id": "fw-u02-k017-l3",
-      "knowledgePointId": "chemistry.g9.v1.u02.k017",
+      "knowledgePointId": "chemistry.g9.v1.u02.k009",
       "level": 3,
       "title": "碎片拼词：催化剂的作用与应用",
       "explain": "催化剂改变其他物质的反应速率，自身的质量和化学性质在反应前后不变。",
@@ -1982,7 +1982,7 @@
     },
     {
       "id": "fw-u03-k003-l3",
-      "knowledgePointId": "chemistry.g9.v1.u03.k003",
+      "knowledgePointId": "chemistry.g9.v1.u03.k015",
       "level": 3,
       "title": "碎片拼词：化学变化中的分子和原子",
       "explain": "化学变化中，分子分成原子，原子重新组合成新分子，原子本身不变。",
@@ -2078,7 +2078,7 @@
     },
     {
       "id": "fw-u03-k005-l3",
-      "knowledgePointId": "chemistry.g9.v1.u03.k005",
+      "knowledgePointId": "chemistry.g9.v1.u03.k021",
       "level": 3,
       "title": "碎片拼词：最外层电子与化学性质",
       "explain": "最外层电子数决定原子的化学性质。",

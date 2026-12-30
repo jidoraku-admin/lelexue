@@ -203,13 +203,16 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
     }
     final item = _item;
     final trace = _executed ? traceSteps(item, _order) : null;
-    return SingleChildScrollView(
+    // MA-200：「执行/下一题」固定在底部（MathPinnedActions），360×640 下第 2 题起三张牌、
+    // 步骤结果变长时按钮也不会被推出屏外；题号固定在顶部，其余内容在中间滚动。
+    return MathPinnedActions(
       key: ValueKey('expr-scroll-$_index'),
-      padding: const EdgeInsets.all(24),
-      child: Column(
+      header: Text(
+        '第 ${_index + 1} / $_count 题',
+        key: const Key('expr-progress'),
+      ),
+      content: Column(
         children: [
-          Text('第 ${_index + 1} / $_count 题', key: const Key('expr-progress')),
-          const SizedBox(height: 8),
           Text(
             item.prompt,
             key: const Key('expr-prompt'),
@@ -264,7 +267,21 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
           ],
           if (_feedback != null) ...[
             const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('expr-feedback')),
+            MathEnsureVisible(
+              // 执行后顺序不对：红色 ✗ 标出来，对了用绿色 ✓（和选择题一致）。
+              child: Text(
+                _executed
+                    ? (_solved ? '✓ $_feedback' : '✗ $_feedback')
+                    : _feedback!,
+                key: const Key('expr-feedback'),
+                style: _executed
+                    ? TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: _solved ? LxColors.correct : LxColors.error,
+                      )
+                    : null,
+              ),
+            ),
             if (!_solved && _executed && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('expr-hint')),
             if (!_solved && _executed && widget.onBackToLearn != null)
@@ -274,15 +291,15 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
                 onPressed: widget.onBackToLearn,
               ),
           ],
-          const SizedBox(height: 12),
-          if (_solved)
-            LxButton.primary(
+        ],
+      ),
+      actions: _solved
+          ? LxButton.primary(
               key: const Key('expr-next'),
               onPressed: _next,
               label: _index + 1 < _count ? '下一题' : '完成',
             )
-          else
-            Row(
+          : Row(
               children: [
                 Expanded(
                   child: LxButton.secondary(
@@ -301,8 +318,6 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
                 ),
               ],
             ),
-        ],
-      ),
     );
   }
 

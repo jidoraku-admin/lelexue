@@ -1,12 +1,15 @@
 // 学习关播放页与知识卡册（MA-46-b，MA-RV-79 定稿第 1、3 节）。
 // 一屏一件事；无倒计时、无失败画面；答错只回到对应屏重看（0043）。
 import 'dart:convert';
+import 'dart:math' as math;
 
 import '../unit01/unit01_loader.dart' show loadMathAsset;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/audio/audio_failure.dart';
 import 'package:shared/explain/explain_all.dart';
 
+import '../catalog/math_catalog.dart';
 import '../units/film_manifest.dart';
 
 import 'package:shared/story_film/story_film_all.dart'
@@ -37,6 +40,11 @@ const _typeLabels = {
 
 const mathExplainManifestPath = 'assets/pep/g3a/learn/explain_manifest.json';
 
+/// 当前册的讲解清单路径；目录未装时用默认册（三上）的路径。
+String mathExplainManifestPathFor() => MathCatalogRegistry.isInstalled
+    ? '${MathCatalogRegistry.current.assetBase}/learn/explain_manifest.json'
+    : mathExplainManifestPath;
+
 /// 播放一课的学习屏；学完（到达并确认「本课要点」）时调用 [onLearned]。
 /// [jumpTo] 为从练习答错回链时的起始屏。
 class LearnPage extends StatefulWidget {
@@ -52,7 +60,11 @@ class LearnPage extends StatefulWidget {
     this.explain,
     this.explainBackendFactory = VideoPlayerStoryFilmBackend.new,
     this.bundle,
+    this.speaker,
   });
+
+  /// 朗读后端；为空时用本机朗读（测试可注入）。
+  final LearnSpeaker? speaker;
 
   /// 资源来源（先试 hub 包路径、再试本包路径）；测试可注入，默认 rootBundle。
   final AssetBundle? bundle;
@@ -94,21 +106,40 @@ class _LearnPageState extends State<LearnPage> {
 
   int _framesStep = 0;
   ExplainLesson? _explain;
-  final LearnSpeaker _speaker = createDeviceSpeaker();
+  late final LearnSpeaker _speaker = widget.speaker ?? createDeviceSpeaker();
+  final ScrollController _scroll = ScrollController();
   bool _speakerHint = false;
 
   @override
   void dispose() {
     _speaker.stop();
+    _scroll.dispose();
     super.dispose();
   }
 
   void _readAloud() {
     if (!_speaker.supported) {
+      AudioFailureReporter.report('朗读本屏', '本机没有朗读能力');
       setState(() => _speakerHint = true);
       return;
     }
-    _speaker.speak(_s.text);
+    _speaker.speak(_speechText);
+  }
+
+  /// 朗读内容：检查屏要把题干和选项读出来，要点屏要把每一条读出来；
+  /// 只读屏标题（「小检查」「本课要点」）等于没读。
+  String get _speechText {
+    final s = _s;
+    final parts = <String>[s.text];
+    final c = s.check;
+    if (s.type == 'check' && c != null) {
+      parts.add(c.stem);
+      for (final (i, o) in c.options.indexed) {
+        parts.add('选项 ${i + 1}：$o');
+      }
+    }
+    if (s.type == 'keypoints') parts.addAll(s.keyPoints);
+    return parts.join('。');
   }
 
   @override
@@ -121,13 +152,13 @@ class _LearnPageState extends State<LearnPage> {
   Future<void> _loadExplain() async {
     try {
       Future<String> read(String p) => loadMathAsset(p, bundle: widget.bundle);
-      final raw = await read(mathExplainManifestPath);
+      final raw = await read(mathExplainManifestPathFor());
       final m = ExplainManifest.tryFromJson(jsonDecode(raw));
       var l = m?.lesson(widget.lesson.lessonId);
       if (l != null) {
         try {
           final film = parseFilmExplainEntries(
-            jsonDecode(await read(mathFilmManifestPath)),
+            jsonDecode(await read(mathFilmManifestPathFor())),
           );
           l = applyFilmEntry(l, film[l.lessonId]);
         } catch (_) {
@@ -151,6 +182,10 @@ class _LearnPageState extends State<LearnPage> {
     _framesStep = 0;
     _speakerHint = false;
     _speaker.stop();
+    // MA-300：换屏回到顶部，不带着上一屏的滚动位置（否则新屏开头几行被顶栏盖住）。
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _scroll.hasClients) _scroll.jumpTo(0);
+    });
   });
 
   void _next() {
@@ -191,133 +226,236 @@ class _LearnPageState extends State<LearnPage> {
         children: [
           Expanded(
             child: LayoutBuilder(
-              builder: (context, box) => SingleChildScrollView(
-                key: const Key('learn-screen'),
-                padding: const EdgeInsets.all(16),
-                // MA-66：内容至少撑满可视高度并垂直居中，下半屏不整块空白。
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: box.maxHeight - 32),
-                  child: Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          '第 ${_i + 1} / $total 屏｜${_typeLabels[s.type] ?? ''}',
-                          key: const Key('learn-progress'),
-                          style: const TextStyle(fontSize: 14),
-                        ),
-                        const SizedBox(height: 12),
-                        if (_i == 0 && (widget.goal ?? '').isNotEmpty) ...[
-                          Row(
-                            key: const Key('learn-goal'),
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Padding(
-                                padding: EdgeInsets.only(top: 2, right: 6),
-                                child: Icon(
-                                  Icons.flag_rounded,
-                                  key: Key('learn-goal-icon'),
-                                  size: 20,
+              builder: (context, box) {
+                // MA-200：矮屏（360×640）上内容区只剩约 400 高：字号、配图收一点，
+                // 并常显滚动条，孩子知道往下还有内容（选项、按钮提示不再藏在底栏下面）。
+                final compact = box.maxHeight < 470;
+                return Scrollbar(
+                  controller: _scroll,
+                  thumbVisibility: true,
+                  child: SingleChildScrollView(
+                    controller: _scroll,
+                    key: const Key('learn-screen'),
+                    padding: const EdgeInsets.all(16),
+                    // MA-66：内容至少撑满可视高度并垂直居中，下半屏不整块空白。
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: box.maxHeight - 32,
+                      ),
+                      child: Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            // MA-300：喇叭放在小标签同一行右侧：长文字屏（如第 5 单元第 5 课第 4 屏
+                            // 三百多字）原来喇叭在文字最后面，在底栏下面看不到、点不到。
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    '第 ${_i + 1} / $total 屏｜${_typeLabels[s.type] ?? ''}',
+                                    key: const Key('learn-progress'),
+                                    style: const TextStyle(fontSize: 14),
+                                  ),
                                 ),
+                                _speakerButton(compact),
+                              ],
+                            ),
+                            SizedBox(height: compact ? 4 : 8),
+                            if (_i == 0 && (widget.goal ?? '').isNotEmpty) ...[
+                              Row(
+                                key: const Key('learn-goal'),
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Padding(
+                                    padding: EdgeInsets.only(top: 2, right: 6),
+                                    child: Icon(
+                                      Icons.flag_rounded,
+                                      key: Key('learn-goal-icon'),
+                                      size: 20,
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Text(
+                                      '${widget.goal}',
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        height: 1.5,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                              Expanded(
-                                child: Text(
-                                  '${widget.goal}',
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    height: 1.5,
+                              const SizedBox(height: 12),
+                            ],
+                            // MA-300：矮屏上检查屏、要点屏的大标题和上面的小标签重复，去掉它，
+                            // 把地方让给选项和要点（360×640 下选项原来只露出第 1 个）。
+                            if (!(compact &&
+                                (s.type == 'check' || s.type == 'keypoints') &&
+                                s.text == _typeLabels[s.type]))
+                              _screenText(s.text, compact),
+                            if (_speakerHint)
+                              const Text(
+                                '这台设备暂时不能朗读，请自己读一读。',
+                                key: Key('learn-speaker-hint'),
+                              ),
+                            const SizedBox(height: 8),
+                            if (learnVisualKnown(s.visual)) ...[
+                              if (compact &&
+                                  !learnDraggableIds.contains(s.visual))
+                                // 矮屏上静态配图等比收到 88 高，选项和按钮不再被推到底栏下面。
+                                SizedBox(
+                                  height: 88,
+                                  child: FittedBox(
+                                    child: SizedBox(
+                                      width: box.maxWidth - 32,
+                                      height: 140,
+                                      child: LearnVisual(id: s.visual!),
+                                    ),
+                                  ),
+                                )
+                              else
+                                // MA-300：宽屏上配图不再拉成整行的大空框，限宽居中。
+                                Center(
+                                  child: ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      maxWidth: 640,
+                                    ),
+                                    child: LearnVisual(id: s.visual!),
+                                  ),
+                                ),
+                              SizedBox(height: compact ? 8 : 16),
+                            ],
+                            if (_i == 0 && _explain != null)
+                              // MA-300：宽屏上画面不再撑满整行（原来 1905 宽时画面 510 高，
+                              // 播放/重看按钮被挤到 1100 以下），按宽度定高，画面 16:9 加控件刚好放下。
+                              Center(
+                                child: SizedBox(
+                                  key: const Key('learn-explain'),
+                                  width: math.min(box.maxWidth - 32, 480.0),
+                                  height: math.max(
+                                    420.0,
+                                    math.min(box.maxWidth - 32, 480.0) *
+                                            9 /
+                                            16 +
+                                        190,
+                                  ),
+                                  child: ExplainPlayer(
+                                    lesson: _explain!,
+                                    backendFactory:
+                                        widget.explainBackendFactory,
                                   ),
                                 ),
                               ),
-                            ],
-                          ),
-                          const SizedBox(height: 12),
-                        ],
-                        Text(
-                          s.text,
-                          style: const TextStyle(fontSize: 22, height: 1.6),
+                            if (s.type == 'demo' &&
+                                !learnDraggableIds.contains(s.visual))
+                              _demo(),
+                            if (s.type == 'check' && s.check != null)
+                              _check(s.check!),
+                            if (s.type == 'keypoints')
+                              for (final k in s.keyPoints)
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 4,
+                                  ),
+                                  child: Text(
+                                    '• $k',
+                                    style: const TextStyle(fontSize: 18),
+                                  ),
+                                ),
+                          ],
                         ),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: IconButton(
-                            key: const Key('learn-speaker'),
-                            tooltip: '朗读这一屏',
-                            icon: const Icon(Icons.volume_up),
-                            onPressed: _readAloud,
-                          ),
-                        ),
-                        if (_speakerHint)
-                          const Text(
-                            '这台设备暂时不能朗读，请自己读一读。',
-                            key: Key('learn-speaker-hint'),
-                          ),
-                        const SizedBox(height: 8),
-                        if (learnVisualKnown(s.visual)) ...[
-                          LearnVisual(id: s.visual!),
-                          const SizedBox(height: 16),
-                        ],
-                        if (_i == 0 && _explain != null)
-                          SizedBox(
-                            key: const Key('learn-explain'),
-                            height: 420,
-                            child: ExplainPlayer(
-                              lesson: _explain!,
-                              backendFactory: widget.explainBackendFactory,
-                            ),
-                          ),
-                        if (s.type == 'demo' &&
-                            !learnDraggableIds.contains(s.visual))
-                          _demo(),
-                        if (s.type == 'check' && s.check != null)
-                          _check(s.check!),
-                        if (s.type == 'keypoints')
-                          for (final k in s.keyPoints)
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 4),
-                              child: Text(
-                                '• $k',
-                                style: const TextStyle(fontSize: 18),
-                              ),
-                            ),
-                      ],
+                      ),
                     ),
                   ),
-                ),
-              ),
+                );
+              },
             ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: Row(
-              children: [
-                if (_i > 0)
-                  LxButton.secondary(
-                    key: const Key('learn-prev'),
-                    label: '上一屏',
-                    expand: false,
-                    onPressed: () => _go(_i - 1),
+            child: _last && _i > 0
+                // MA-200：末屏「学会啦，收进知识卡册」较长，和「上一屏」并排在 360 宽放不下
+                // 会被截成「学会啦，收…」：改成两行，主按钮占满一行。
+                ? Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      LxButton.primary(
+                        key: const Key('learn-next'),
+                        label: '学会啦，收进知识卡册',
+                        onPressed: _canNext ? _next : null,
+                      ),
+                      const SizedBox(height: 8),
+                      LxButton.secondary(
+                        key: const Key('learn-prev'),
+                        label: '上一屏',
+                        onPressed: () => _go(_i - 1),
+                      ),
+                    ],
+                  )
+                : Row(
+                    children: [
+                      if (_i > 0)
+                        LxButton.secondary(
+                          key: const Key('learn-prev'),
+                          label: '上一屏',
+                          expand: false,
+                          onPressed: () => _go(_i - 1),
+                        ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: LxButton.primary(
+                            key: const Key('learn-next'),
+                            label: _last ? '学会啦，收进知识卡册' : '下一屏',
+                            expand: false,
+                            onPressed: _canNext ? _next : null,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                const SizedBox(width: 8),
-                // 窄屏（360 宽）上「学会啦，收进知识卡册」较长：占满剩余宽度、靠右，不被截断。
-                Expanded(
-                  child: Align(
-                    alignment: Alignment.centerRight,
-                    child: LxButton.primary(
-                      key: const Key('learn-next'),
-                      label: _last ? '学会啦，收进知识卡册' : '下一屏',
-                      expand: false,
-                      onPressed: _canNext ? _next : null,
-                    ),
-                  ),
-                ),
-              ],
-            ),
           ),
         ],
       ),
     );
   }
+
+  /// 正文：超过 80 字的长段按句号分成几行（每句一行），三年级学生不用面对一整面字墙；
+  /// 朗读仍读原文。短文字保持一段。
+  Widget _screenText(String text, bool compact) {
+    final style = TextStyle(
+      fontSize: compact ? 19 : 22,
+      height: compact ? 1.45 : 1.6,
+    );
+    if (text.length <= 80) return Text(text, style: style);
+    final parts = RegExp(r'[^。]+。?')
+        .allMatches(text)
+        .map((m) => m.group(0)!.trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
+    if (parts.length < 3) return Text(text, style: style);
+    return Column(
+      key: const Key('learn-text-paragraphs'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final p in parts)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Text(p, style: style),
+          ),
+      ],
+    );
+  }
+
+  Widget _speakerButton(bool compact) => IconButton(
+    visualDensity: compact ? VisualDensity.compact : VisualDensity.standard,
+    key: const Key('learn-speaker'),
+    tooltip: '朗读这一屏',
+    icon: const Icon(Icons.volume_up),
+    onPressed: _readAloud,
+  );
 
   // 可操作演示：学生点「动一动」改变画面状态；按 demoKind 接入具体组件由 MA-46-e 完成。
   Widget _demo() {
@@ -331,8 +469,6 @@ class _LearnPageState extends State<LearnPage> {
         ),
         const SizedBox(height: 8),
         if (demoFramesFor(widget.lesson.lessonId) case final frames?) ...[
-          DemoFramesDemo(frames: frames, step: _framesStep),
-          const SizedBox(height: 8),
           LxButton.secondary(
             key: const Key('learn-demo-act'),
             label: '动一动',
@@ -342,6 +478,8 @@ class _LearnPageState extends State<LearnPage> {
               _demoDone = true;
             }),
           ),
+          const SizedBox(height: 8),
+          DemoFramesDemo(frames: frames, step: _framesStep),
         ] else if (_s.demoKind == 'blocks') ...[
           Center(child: BlockScene(heights: _heights, side: 36)),
           const SizedBox(height: 8),
@@ -365,8 +503,6 @@ class _LearnPageState extends State<LearnPage> {
               ],
             ),
         ] else if (_s.demoKind == 'ruler') ...[
-          RulerDemo(zoomed: _rulerZoomed),
-          const SizedBox(height: 8),
           LxButton.secondary(
             key: const Key('learn-demo-act'),
             label: '动一动',
@@ -376,9 +512,9 @@ class _LearnPageState extends State<LearnPage> {
               _demoDone = true;
             }),
           ),
-        ] else if (_s.demoKind == 'angle') ...[
-          AngleDemo(step: _angleStep),
           const SizedBox(height: 8),
+          RulerDemo(zoomed: _rulerZoomed),
+        ] else if (_s.demoKind == 'angle') ...[
           LxButton.secondary(
             key: const Key('learn-demo-act'),
             label: '动一动',
@@ -388,9 +524,9 @@ class _LearnPageState extends State<LearnPage> {
               _demoDone = true;
             }),
           ),
-        ] else if (_s.demoKind == 'scale' || _s.demoKind == 'weigh') ...[
-          ScaleDemo(step: _scaleStep, weigh: _s.demoKind == 'weigh'),
           const SizedBox(height: 8),
+          AngleDemo(step: _angleStep),
+        ] else if (_s.demoKind == 'scale' || _s.demoKind == 'weigh') ...[
           LxButton.secondary(
             key: const Key('learn-demo-act'),
             label: '动一动',
@@ -400,9 +536,9 @@ class _LearnPageState extends State<LearnPage> {
               _demoDone = true;
             }),
           ),
-        ] else if (_s.demoKind == 'fraction') ...[
-          FractionDemo(step: _fractionStep),
           const SizedBox(height: 8),
+          ScaleDemo(step: _scaleStep, weigh: _s.demoKind == 'weigh'),
+        ] else if (_s.demoKind == 'fraction') ...[
           LxButton.secondary(
             key: const Key('learn-demo-act'),
             label: '动一动',
@@ -412,9 +548,9 @@ class _LearnPageState extends State<LearnPage> {
               _demoDone = true;
             }),
           ),
-        ] else if (_s.demoKind == 'steps' && _s.demoSteps.isNotEmpty) ...[
-          StepsDemo(steps: _s.demoSteps, shown: _stepsShown),
           const SizedBox(height: 8),
+          FractionDemo(step: _fractionStep),
+        ] else if (_s.demoKind == 'steps' && _s.demoSteps.isNotEmpty) ...[
           LxButton.secondary(
             key: const Key('learn-demo-act'),
             label: '动一动',
@@ -426,6 +562,8 @@ class _LearnPageState extends State<LearnPage> {
               _demoDone = true;
             }),
           ),
+          const SizedBox(height: 8),
+          StepsDemo(steps: _s.demoSteps, shown: _stepsShown),
         ] else
           LxButton.secondary(
             key: const Key('learn-demo-act'),
@@ -461,22 +599,29 @@ class _LearnPageState extends State<LearnPage> {
         SizedBox(
           height: 96,
           child: _picked == c.answer
-              ? const Align(
-                  alignment: Alignment.topLeft,
-                  child: Text('对啦！', key: Key('learn-check-ok')),
+              ? const MathEnsureVisible(
+                  child: Align(
+                    alignment: Alignment.topLeft,
+                    child: Text('对啦！', key: Key('learn-check-ok')),
+                  ),
                 )
               : wrong
-              ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('再看一遍这一屏的讲解就清楚啦。', key: Key('learn-check-hint')),
-                    LxButton.secondary(
-                      key: const Key('learn-replay'),
-                      label: '回到学习',
-                      expand: false,
-                      onPressed: () => _go(c.replayScreen),
-                    ),
-                  ],
+              ? MathEnsureVisible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        '再看一遍这一屏的讲解就清楚啦。',
+                        key: Key('learn-check-hint'),
+                      ),
+                      LxButton.secondary(
+                        key: const Key('learn-replay'),
+                        label: '回到学习',
+                        expand: false,
+                        onPressed: () => _go(c.replayScreen),
+                      ),
+                    ],
+                  ),
                 )
               : null,
         ),

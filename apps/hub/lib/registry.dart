@@ -24,6 +24,7 @@ typedef StagedSubjectEntryBuilder = Widget Function({
   required VoidCallback onExit,
   Stage? stage,
   String? Function()? sessionToken,
+  Future<String?> Function(String? failed)? renewToken,
 });
 
 /// 带版本与册的入口签名（textbook-edition-contract 2.2）：在 [StagedSubjectEntryBuilder]
@@ -34,6 +35,7 @@ typedef VolumeSubjectEntryBuilder = Widget Function({
   required VoidCallback onExit,
   Stage? stage,
   String? Function()? sessionToken,
+  Future<String?> Function(String? failed)? renewToken,
   String? edition,
   String? volume,
 });
@@ -102,6 +104,7 @@ class SubjectModule {
     String? initialTaskKey,
     void Function(DailyTaskResult)? onTaskGroupDone,
     String? Function()? sessionToken,
+    Future<String?> Function(String? failed)? renewToken,
     String? edition,
     String? volume,
   }) {
@@ -113,6 +116,7 @@ class SubjectModule {
         onExit: onExit,
         stage: stage,
         sessionToken: sessionToken,
+        renewToken: renewToken,
         edition: edition,
         volume: volume,
       );
@@ -136,6 +140,7 @@ class SubjectModule {
         onExit: onExit,
         stage: stage,
         sessionToken: sessionToken,
+        renewToken: renewToken,
       );
     }
     final legacy = entry;
@@ -150,11 +155,14 @@ const List<SubjectModule> subjectRegistry = [
     code: SubjectCode.english,
     displayName: '英语',
     stagedEntry: english.buildSubjectEntry,
+    volumeEntry: english.buildSubjectEntry,
+    editionsAsset: 'packages/lelexue_english/assets/editions.json',
   ),
   SubjectModule(
     code: SubjectCode.math,
     displayName: '数学',
     stagedEntry: math.buildSubjectEntry,
+    volumeEntry: math.buildSubjectEntry,
     editionsAsset: 'packages/lelexue_math/assets/editions.json',
   ),
   SubjectModule(
@@ -162,6 +170,7 @@ const List<SubjectModule> subjectRegistry = [
     displayName: '语文',
     stagedEntry: chinese.buildSubjectEntry,
     volumeEntry: chinese.buildSubjectEntry,
+    editionsAsset: 'packages/lelexue_chinese/assets/editions.json',
   ),
   SubjectModule(
     code: SubjectCode.physics,
@@ -174,6 +183,8 @@ const List<SubjectModule> subjectRegistry = [
     code: SubjectCode.chemistry,
     displayName: '化学',
     stagedEntry: chemistry.buildSubjectEntry,
+    volumeEntry: chemistry.buildSubjectEntry,
+    editionsAsset: 'packages/lelexue_chemistry/assets/editions.json',
   ),
 ];
 

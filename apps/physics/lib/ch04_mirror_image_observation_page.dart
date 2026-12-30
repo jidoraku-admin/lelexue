@@ -79,7 +79,7 @@ class _Ch04MirrorImageObservationPageState
         width: double.infinity,
         child: CustomPaint(
           key: const Key('mirror-diagram'),
-          painter: _MirrorImagePainter(
+          painter: MirrorImagePainter(
             _distance == null ? first.object : d.readingFor(_distance!).object,
             _distance == null ? null : d.readingFor(_distance!).image,
             d.distances.last,
@@ -175,8 +175,8 @@ class _Ch04MirrorImageObservationPageState
   }
 }
 
-class _MirrorImagePainter extends CustomPainter {
-  _MirrorImagePainter(this.object, this.image, this.maxDist, this.color);
+class MirrorImagePainter extends CustomPainter {
+  MirrorImagePainter(this.object, this.image, this.maxDist, this.color);
 
   final int object;
   final int? image;
@@ -192,25 +192,39 @@ class _MirrorImagePainter extends CustomPainter {
       ..color = color
       ..strokeWidth = 3;
     canvas.drawLine(Offset(mid, 4), Offset(mid, size.height - 4), p);
-    canvas.drawCircle(
-      Offset(mid - object * unit, y),
-      8,
-      Paint()..color = color,
-    );
-    // 虚像：空心圆
-    if (image != null) {
-      canvas.drawCircle(
-        Offset(mid + image! * unit, y),
-        8,
-        Paint()
-          ..color = color
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2,
+    // 蜡烛（实心）与像（空心，同样大小）：一眼看出像与物等大（PH-IN-179）。
+    const bodyW = 12.0;
+    const bodyH = 26.0;
+    final fill = Paint()..color = color;
+    final hollow = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    void candle(double cx, Paint paint) {
+      canvas.drawRect(
+        Rect.fromLTWH(cx - bodyW / 2, y - bodyH / 2 + 6, bodyW, bodyH - 6),
+        paint,
       );
+      canvas.drawCircle(Offset(cx, y - bodyH / 2 + 1), 4, paint);
+    }
+
+    final ox = mid - object * unit;
+    candle(ox, fill);
+    // 虚像：空心蜡烛，与物到镜面等距，连线垂直于镜面
+    if (image != null) {
+      final ix = mid + image! * unit;
+      canvas.drawLine(
+        Offset(ox, y + bodyH / 2 + 6),
+        Offset(ix, y + bodyH / 2 + 6),
+        Paint()
+          ..color = color.withValues(alpha: 0.5)
+          ..strokeWidth = 1,
+      );
+      candle(ix, hollow);
     }
   }
 
   @override
-  bool shouldRepaint(_MirrorImagePainter old) =>
+  bool shouldRepaint(MirrorImagePainter old) =>
       old.object != object || old.image != image;
 }

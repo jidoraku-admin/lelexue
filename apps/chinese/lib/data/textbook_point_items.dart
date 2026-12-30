@@ -10,8 +10,8 @@ import 'asset_paths.dart';
 List<String> textbookPointAssetKeys({
   String edition = defaultChineseEdition,
   String volume = defaultChineseVolume,
-}) => chineseAssetKeys(
-  'chinese-g3a-textbook-point-items.json',
+}) => chineseVolumeFileKeys(
+  'textbook-point-items',
   edition: edition,
   volume: volume,
 );
@@ -24,6 +24,7 @@ class TextbookPointItem {
     this.options = const [],
     this.answer,
     this.pairs = const [],
+    this.why,
   });
 
   final String id;
@@ -31,6 +32,9 @@ class TextbookPointItem {
   final List<String> options;
   final String? answer;
   final List<(String, String)> pairs;
+
+  /// 答错时显示的一句讲解：为什么对、最容易选错的错在哪（CH-219）。
+  final String? why;
 }
 
 /// 一组同类题（对应教材某页的一个点）。
@@ -78,6 +82,9 @@ List<TextbookPointGroup> parseTextbookPointItems(Map<String, dynamic> data) {
           options: options,
           answer: answer,
           pairs: pairs,
+          why: i['why'] is String && (i['why'] as String).isNotEmpty
+              ? i['why'] as String
+              : null,
         ),
       );
     }
@@ -106,14 +113,16 @@ List<String> gardenAssetKeys(
   volume: volume,
 );
 
-/// 读取第 1–8 单元园地类题组；缺文件或坏文件跳过，不抛错。
+/// 读取各单元的园地类题组（[units] 取自目录，缺省 1–8 只为兼容旧调用）；
+/// 缺文件或坏文件跳过，不抛错。
 Future<List<TextbookPointGroup>> loadGardenItems(
   AssetBundle bundle, {
   String edition = defaultChineseEdition,
   String volume = defaultChineseVolume,
+  Iterable<int> units = const [1, 2, 3, 4, 5, 6, 7, 8],
 }) async {
   final out = <TextbookPointGroup>[];
-  for (var u = 1; u <= 8; u++) {
+  for (final u in units) {
     for (final key in gardenAssetKeys(u, edition: edition, volume: volume)) {
       try {
         final text = await bundle.loadString(key);

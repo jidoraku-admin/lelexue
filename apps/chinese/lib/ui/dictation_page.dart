@@ -19,6 +19,7 @@ import 'package:shared/widgets/widgets.dart'
 import 'package:shared/feedback/caption_settings.dart';
 
 import '../data/caption_store.dart';
+import '../data/char_voice.dart';
 import '../domain/dictation_session.dart';
 import '../feedback_entry.dart';
 import '../domain/lesson_learn.dart';
@@ -35,6 +36,7 @@ class DictationPage extends StatefulWidget {
     this.onSpeakChar,
     this.onExit,
     this.onFinished,
+    this.onCharResult,
     this.rng,
     CaptionSettings? captions,
   }) : captions = captions ?? chineseCaptions,
@@ -52,6 +54,9 @@ class DictationPage extends StatefulWidget {
 
   /// 本组结束时回调「再看看」过的字，供错字复习存布尔标记。
   final void Function(Set<String> lookAgain)? onFinished;
+
+  /// CH-209：每个字写完回调（字、是否第一次就写对），供计入成长。
+  final void Function(String char, bool correct)? onCharResult;
 
   /// 单元复习传入则随机抽 5 个；课内为空，取前 5 个。
   final Random? rng;
@@ -78,6 +83,8 @@ class _DictationPageState extends State<DictationPage> {
   String _clue(String ch) => dictationClue(ch, widget.cards[ch]!.words);
 
   void _answer(bool correct) {
+    final cur = _s.current;
+    if (cur != null) widget.onCharResult?.call(cur, correct);
     setState(() {
       _s.answer(correct: correct);
       _phase = _Phase.listen;
@@ -203,6 +210,7 @@ class _DictationPageState extends State<DictationPage> {
           icon: Icons.volume_up,
           onPressed: () {
             widget.onSpeak?.call(_clue(ch));
+            CharVoice.rememberReading(ch, widget.cards[ch]!.pinyin);
             widget.onSpeakChar?.call(ch);
             setState(() => _plays++);
           },

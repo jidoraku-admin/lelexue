@@ -138,6 +138,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('learn-keypoint-1')), findsOneWidget);
     expect(find.byKey(const Key('learn-summary')), findsOneWidget);
+    // 答错、回看后答对：算答对，并注明是回看后答对，不再写「答对 0 / 1」。
+    expect(find.textContaining('小检查答对 1 / 1（其中 1 题是回看后答对）'), findsOneWidget);
     await tester.tap(find.byKey(const Key('learn-finish')));
     await tester.pumpAndSettle();
 
@@ -241,15 +243,14 @@ void main() {
     expect(find.byKey(const Key('quiz-back-to-learn')), findsOneWidget);
     await tester.tap(find.byKey(const Key('quiz-back-to-learn')));
     expect(back, 1);
-    // C-IN-86：答错只在离开该题时加一道重做题，讲解页里进度不跳变。
+    // C-IN-86：讲解页里进度不跳变。C-IN-284：答错的题回来后出同点的另一道题（这里是还没出的
+    // 题 c 被挪到末尾），不是原题，总题数不变。
     expect(find.text('第 2 / 3 题'), findsOneWidget);
     await tester.tap(find.text('下一题'));
     await tester.pump();
-    expect(find.text('第 3 / 4 题'), findsOneWidget);
-    await tester.tap(find.text('甲'));
-    await tester.pump();
-    expect(find.text('第 4 / 4 题'), findsOneWidget);
-    expect(find.text('题b'), findsOneWidget);
+    expect(find.text('第 3 / 3 题'), findsOneWidget);
+    expect(find.text('题c'), findsOneWidget);
+    expect(find.text('题b'), findsNothing);
     await tester.tap(find.text('甲'));
     await tester.pump();
     expect(find.byKey(const Key('quiz-learned-summary')), findsOneWidget);

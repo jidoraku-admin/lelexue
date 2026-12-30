@@ -73,6 +73,7 @@
      "boil": 40
     }
    },
+   "title": "冰熔化：吸热温度不变",
    "explain": "冰是晶体，有固定的熔点 0 ℃：熔化时继续吸热，温度保持 0 ℃ 不变。"
   },
   {
@@ -93,6 +94,7 @@
    "goal": {
     "reachTemp": 90
    },
+   "title": "蜡：非晶体没有熔点",
    "explain": "蜡是非晶体，没有固定的熔点：边吸热边变软，温度一直升高，曲线没有平台。"
   },
   {
@@ -114,6 +116,7 @@
      "boil": 40
     }
    },
+   "title": "水沸腾：吸热但温度不变",
    "explain": "水沸腾时继续吸热，温度保持在沸点 100 ℃ 不变。"
   },
   {
@@ -138,6 +141,7 @@
    "goal": {
     "holdSteps": 6
    },
+   "title": "保持沸腾要一直加热",
    "explain": "要让水一直沸腾，就得一直加热；关火后沸腾立即停止。"
   },
   {
@@ -160,7 +164,121 @@
      "boil": 40
     }
    },
+   "title": "水凝固：放热温度不变",
    "explain": "水凝固成冰时继续放热，温度保持在凝固点 0 ℃ 不变：晶体的凝固点就是它的熔点。"
+  },
+  {
+   "id": "naphthalene",
+   "tier": 1,
+   "kind": "plateau",
+   "tempMin": 40,
+   "tempMax": 110,
+   "autoSteps": 26,
+   "substance": {
+    "name": "萘",
+    "meltPoint": 80,
+    "boilPoint": 218,
+    "crystalline": true,
+    "heatRate": 5,
+    "startTemp": 50,
+    "latentSteps": {
+     "melt": 12,
+     "boil": 40
+    }
+   },
+   "title": "萘：晶体有固定熔点",
+   "explain": "萘是晶体，熔点约 80 ℃：熔化时继续吸热，温度保持 80 ℃ 不变。"
+  },
+  {
+   "id": "rosin",
+   "tier": 0,
+   "kind": "noPlateau",
+   "tempMin": 20,
+   "tempMax": 100,
+   "autoSteps": 14,
+   "substance": {
+    "name": "松香",
+    "meltPoint": 60,
+    "boilPoint": 300,
+    "crystalline": false,
+    "heatRate": 3,
+    "startTemp": 30
+   },
+   "goal": {
+    "reachTemp": 90
+   },
+   "title": "松香：非晶体没有熔点",
+   "explain": "松香是非晶体，没有固定的熔点：边吸热边变软，温度一直升高，曲线没有平台。"
+  },
+  {
+   "id": "hypo",
+   "tier": 1,
+   "kind": "plateau",
+   "cooling": true,
+   "tempMin": 20,
+   "tempMax": 80,
+   "autoSteps": 26,
+   "substance": {
+    "name": "海波",
+    "meltPoint": 48,
+    "boilPoint": 100,
+    "crystalline": true,
+    "heatRate": 5,
+    "startTemp": 70,
+    "latentSteps": {
+     "melt": 12,
+     "boil": 40
+    }
+   },
+   "title": "海波凝固：放热温度不变",
+   "explain": "海波凝固时继续放热，温度保持在凝固点 48 ℃ 不变：晶体的凝固点就是它的熔点。"
+  },
+  {
+   "id": "boil-low",
+   "tier": 1,
+   "kind": "plateau",
+   "tempMin": 40,
+   "tempMax": 120,
+   "autoSteps": 24,
+   "substance": {
+    "name": "水",
+    "meltPoint": 0,
+    "boilPoint": 100,
+    "crystalline": true,
+    "heatRate": 5,
+    "startTemp": 50,
+    "latentSteps": {
+     "melt": 12,
+     "boil": 40
+    }
+   },
+   "title": "从 50 ℃ 烧开：沸点 100 ℃",
+   "explain": "水从 50 ℃ 烧到沸腾：沸腾时继续吸热，温度保持在沸点 100 ℃ 不变。"
+  },
+  {
+   "id": "soup",
+   "tier": 2,
+   "kind": "keepBoiling",
+   "tempMin": 60,
+   "tempMax": 120,
+   "autoSteps": 24,
+   "substance": {
+    "name": "水",
+    "meltPoint": 0,
+    "boilPoint": 100,
+    "crystalline": true,
+    "heatRate": 5,
+    "startTemp": 70,
+    "latentSteps": {
+     "melt": 12,
+     "boil": 40
+    }
+   },
+   "goal": {
+    "holdSteps": 8
+   },
+   "title": "煮汤：关火就停止沸腾",
+   "explain": "煮汤要让水一直沸腾，就得一直加热；关火后沸腾立即停止。"
   }
  ]
 }

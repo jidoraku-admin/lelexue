@@ -1,6 +1,9 @@
 import 'dart:convert';
 
 import 'package:shared/core/core.dart';
+
+import '../content/chemistry_edition.dart';
+
 import 'package:shared/progress/progress_store.dart';
 
 /// 学习关进度（C-IN-12）：学完的课（即知识卡册里的要点卡）与上次看到的屏，随时可停不丢进度。
@@ -16,8 +19,23 @@ class LearnProgress {
   ProgressKey get _key => ProgressKey(
     subject: SubjectCode.chemistry,
     userId: userId,
-    scope: 'learn',
+    scope: chemistryProgressScope('learn'),
   );
+
+  /// 学完的课有变化（本机学完，或合并了别的设备的）后回调，entry 用它上传。
+  void Function(Set<String> learned)? onLearnedChanged;
+
+  /// 并入别的设备上学完的课；有新增才保存并回调。
+  Future<void> mergeLearned(Set<String> remote) async {
+    final add = remote.difference(_learned);
+    if (add.isEmpty) return;
+    _learned.addAll(add);
+    for (final id in add) {
+      _position.remove(id);
+    }
+    await _save();
+    onLearnedChanged?.call(learnedLessons);
+  }
 
   Set<String> get learnedLessons => Set.unmodifiable(_learned);
   bool isLearned(String lessonShortId) => _learned.contains(lessonShortId);
@@ -52,6 +70,8 @@ class LearnProgress {
   Future<void> markLearned(String lessonShortId) {
     _learned.add(lessonShortId);
     _position.remove(lessonShortId);
-    return _save();
+    final f = _save();
+    onLearnedChanged?.call(learnedLessons);
+    return f;
   }
 }

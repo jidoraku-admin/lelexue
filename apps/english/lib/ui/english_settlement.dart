@@ -1,3 +1,4 @@
+import '../domain/item_result.dart';
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -19,10 +20,14 @@ class GameOutcome {
     required this.firstTryCorrect,
     required this.total,
     required this.learned,
+    this.items = const [],
   });
   final int firstTryCorrect;
   final int total;
   final List<SettlementLearnedItem> learned;
+
+  /// 每个词/句的首答结果（EN-T-802）；旧调用方不给就是空。
+  final List<ItemResult> items;
 }
 
 class EnglishSettlement extends StatelessWidget {
@@ -31,6 +36,7 @@ class EnglishSettlement extends StatelessWidget {
     required this.firstTryCorrect,
     required this.total,
     required this.learned,
+    this.items = const [],
     required this.onReplay,
     required this.onBack,
     this.replayLabel = '再来一组',
@@ -52,6 +58,9 @@ class EnglishSettlement extends StatelessWidget {
   final int firstTryCorrect;
   final int total;
   final List<SettlementLearnedItem> learned;
+
+  /// 每个词/句的首答结果，嵌入玩法交结果时一并交给外层。
+  final List<ItemResult> items;
   final VoidCallback onReplay;
   final VoidCallback onBack;
   final String replayLabel;
@@ -69,6 +78,7 @@ class EnglishSettlement extends StatelessWidget {
             firstTryCorrect: firstTryCorrect,
             total: total,
             learned: learned,
+            items: items,
           ),
         ),
         child: const Scaffold(body: Center(child: CircularProgressIndicator())),
@@ -77,37 +87,83 @@ class EnglishSettlement extends StatelessWidget {
     return _build();
   }
 
+  /// 矮屏（高度不足 700，如 360×640）：面板自带的按钮在内容末尾，
+  /// 和下面固定的「再练一次」挤在一起，「下一步」只露半截；
+  /// 改为三个按钮都固定在底部、内容区单独滚动，永远够得着（重玩复验，v17 走查）。
+  static const double _shortScreen = 700;
+
   Widget _build() => _ResultOnce(
     onResult: () => onResult?.call(firstTryCorrect, total),
     child: Scaffold(
-      body: Column(
-        children: [
-          Expanded(
-            child: SettlementPanel(
-              firstTryCorrect: firstTryCorrect,
-              total: total,
-              completed: completed,
-              learned: learned,
-              nextLabel: '下一步',
-              onNext: onNext ?? onBack,
-              onBackToLesson: onBack,
-            ),
-          ),
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: LxButton.secondary(
-                  key: const ValueKey('english-settlement-replay'),
-                  label: replayLabel,
-                  onPressed: onReplay,
+      body: LayoutBuilder(
+        builder: (context, box) {
+          final short = box.maxHeight.isFinite && box.maxHeight < _shortScreen;
+          return Column(
+            children: [
+              Expanded(
+                child: SettlementPanel(
+                  firstTryCorrect: firstTryCorrect,
+                  total: total,
+                  completed: completed,
+                  learned: learned,
+                  nextLabel: '下一步',
+                  onNext: short ? null : (onNext ?? onBack),
+                  onBackToLesson: short ? null : onBack,
                 ),
               ),
-            ),
-          ),
-        ],
+              SafeArea(
+                top: false,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (short) ...[
+                          LxButton.primary(
+                            key: const ValueKey('english-settlement-next'),
+                            label: '下一步',
+                            onPressed: onNext ?? onBack,
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: LxButton.secondary(
+                                  key: const ValueKey(
+                                    'english-settlement-replay',
+                                  ),
+                                  label: replayLabel,
+                                  onPressed: onReplay,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: LxButton.secondary(
+                                  key: const ValueKey(
+                                    'english-settlement-back',
+                                  ),
+                                  label: '回到课',
+                                  onPressed: onBack,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ] else
+                          LxButton.secondary(
+                            key: const ValueKey('english-settlement-replay'),
+                            label: replayLabel,
+                            onPressed: onReplay,
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     ),
   );

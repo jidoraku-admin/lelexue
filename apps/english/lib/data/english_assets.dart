@@ -16,11 +16,23 @@ class EnglishAssetBundle extends AssetBundle {
   /// 在 hub 中资源只在包路径下：首次包路径成功后记住，之后包路径优先，避免每个文件先 404 一次（S-76-e）。
   static bool _packagedFirst = false;
 
+  /// 是否已用资源清单判定过形态（只判一次，判定不发网络请求）。
+  static bool _decided = false;
+
   /// 测试用：恢复默认顺序。
-  static void resetOrder() => _packagedFirst = false;
+  static void resetOrder() {
+    _packagedFirst = false;
+    _decided = false;
+  }
 
   Future<T> _either<T>(String key, Future<T> Function(String k) read) async {
     if (key.startsWith('packages/')) return read(key);
+    // 第一次读之前先用资源清单判定是不是 hub 形态，第一个请求就用对路径
+    //（重玩复验：首页打开时 assets/assets/data/pep/index.json 先 404 一次）。
+    if (!_decided) {
+      _decided = true;
+      await englishPackagedFirst(bundle: _parent);
+    }
     if (_packagedFirst) {
       try {
         return await read(englishPackagedKey(key));
@@ -61,7 +73,12 @@ class EnglishAssetBundle extends AssetBundle {
 }
 
 /// 英语页面默认使用的资源包（代替 rootBundle）。
-final AssetBundle englishBundle = EnglishAssetBundle();
+AssetBundle englishBundle = EnglishAssetBundle();
+
+/// 测试用：换上带假册夹具的资源包（见 test/fake_volume_test.dart）；传 null 恢复默认。
+@visibleForTesting
+void debugSetEnglishBundle(AssetBundle? bundle) =>
+    englishBundle = bundle ?? EnglishAssetBundle();
 
 /// 给入口包一层资源包，使 DefaultAssetBundle、Image.asset、SvgPicture.asset 在 hub 中也能读到英语资源。
 Widget withEnglishAssets(Widget child) =>

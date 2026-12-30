@@ -95,6 +95,15 @@ class LxColors {
 
 /// 视觉 v2 主题（旧 `UiTokens.theme()` 直接返回本主题）。
 class LxTheme {
+  /// 宽屏（桌面）起点：≥1000 启用 1200 版心、主按钮限宽（版面标准 ②④）。
+  static const double desktopBreakpoint = 1000;
+
+  /// 宽屏主按钮最大宽。
+  static const double wideButtonMaxWidth = 360;
+
+  /// 宽屏版心最大宽。
+  static const double desktopMaxContentWidth = 1200;
+
   const LxTheme._();
 
   static const double cardRadius = 20;
@@ -170,7 +179,11 @@ class LxTheme {
           disabledBackgroundColor: const Color(0xFFD9DCE5),
           disabledForegroundColor: LxColors.text,
           minimumSize: const Size(48, buttonHeight),
-          textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+          textStyle: const TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+          ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(buttonRadius),
           ),
@@ -181,7 +194,11 @@ class LxTheme {
           minimumSize: const Size(48, 48),
           foregroundColor: LxColors.text,
           side: const BorderSide(color: LxColors.outline, width: 2),
-          textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+          textStyle: const TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 18,
+            fontWeight: FontWeight.w800,
+          ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(buttonRadius),
           ),
@@ -385,9 +402,21 @@ class _LxButtonState extends State<LxButton> {
       _LxButtonKind.secondary => LxColors.outline,
     };
     final depth = _down ? LxTheme.pressedDepth : LxTheme.edgeDepth;
+    final label = Text(
+      widget.label,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontSize: secondary ? 18 : 20,
+        fontWeight: FontWeight.w800,
+        color: secondary ? LxColors.text : Colors.white,
+      ),
+    );
     final face = Container(
       height: LxTheme.buttonHeight - LxTheme.edgeDepth,
-      alignment: Alignment.center,
+      // 不撑满时按文字实际宽度收缩（不用 IntrinsicWidth：宽屏下字体回退
+      // 还没算准宽度，会把「🔊 听单词」截成「🔊 听…」）。
+      alignment: widget.expand ? Alignment.center : null,
       padding: const EdgeInsets.symmetric(horizontal: 24),
       decoration: BoxDecoration(
         color: secondary ? Colors.white : null,
@@ -397,16 +426,7 @@ class _LxButtonState extends State<LxButton> {
             ? Border.all(color: LxColors.outline, width: 2)
             : null,
       ),
-      child: Text(
-        widget.label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          fontSize: secondary ? 18 : 20,
-          fontWeight: FontWeight.w800,
-          color: secondary ? LxColors.text : Colors.white,
-        ),
-      ),
+      child: widget.expand ? label : Center(widthFactor: 1, child: label),
     );
     final body = AnimatedContainer(
       duration: reduce ? Duration.zero : LxTheme.pressDuration,
@@ -418,7 +438,10 @@ class _LxButtonState extends State<LxButton> {
       ),
       child: face,
     );
-    return Semantics(
+    final screenW = MediaQuery.maybeOf(context)?.size.width ?? 0;
+    final capWide = widget.expand &&
+        screenW >= LxTheme.desktopBreakpoint;
+    final button = Semantics(
       button: true,
       enabled: enabled,
       label: widget.label,
@@ -436,10 +459,25 @@ class _LxButtonState extends State<LxButton> {
             height: LxTheme.buttonHeight,
             child: Align(
               alignment: Alignment.bottomCenter,
-              child: widget.expand ? body : IntrinsicWidth(child: body),
+              child: widget.expand
+                  ? body
+                  : Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [Flexible(child: body)],
+                    ),
             ),
           ),
         ),
+      ),
+    );
+    // 宽屏（≥1000）主/次/科目按钮宽 ≤360 居中（主次同宽）；手机与平板仍全宽。
+    if (!capWide) return button;
+    return Align(
+      heightFactor: 1,
+      child: ConstrainedBox(
+        key: const Key('lx-primary-capped'),
+        constraints: const BoxConstraints(maxWidth: LxTheme.wideButtonMaxWidth),
+        child: button,
       ),
     );
   }
@@ -841,8 +879,25 @@ class UnitTile extends StatelessWidget {
         ],
       ),
     );
-    return locked ? Opacity(opacity: 0.55, child: card) : card;
+    final row = locked ? Opacity(opacity: 0.55, child: card) : card;
+    // 宽屏行宽 ≤560，状态标签紧随标题，文字与标签间距不超过 48。
+    return LayoutBuilder(
+      builder: (context, c) => c.maxWidth <= maxRowWidth
+          ? row
+          : Align(
+              alignment: Alignment.centerLeft,
+              heightFactor: 1,
+              child: ConstrainedBox(
+                key: const Key('unit-tile-capped'),
+                constraints: const BoxConstraints(maxWidth: maxRowWidth),
+                child: row,
+              ),
+            ),
+    );
   }
+
+  /// 列表行最大宽。
+  static const double maxRowWidth = 560;
 }
 
 /// 静态三星：实心阳光黄，未得星灰（不闪）。
@@ -1513,7 +1568,11 @@ class ResultScaffold extends StatelessWidget {
     this.rewardLine,
     this.primaryLabel = '再来一组',
     this.mascot,
+    this.bottomBarHeight = 0,
   });
+
+  /// 外层固定底栏的高度；内容底部留白 = 底栏高 + 16，列表最后一行不被遮住。
+  final double bottomBarHeight;
 
   final List<String> learnedNames;
   final String? principle;
@@ -1544,9 +1603,13 @@ class ResultScaffold extends StatelessWidget {
       child: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 960),
+          constraints: BoxConstraints(
+            maxWidth: MediaQuery.sizeOf(context).width >= LxTheme.desktopBreakpoint
+                ? LxTheme.desktopMaxContentWidth
+                : 960,
+          ),
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottomBarHeight),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -1562,7 +1625,7 @@ class ResultScaffold extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const LxStars(count: 3, size: 40),
+                const Center(child: LxStars(count: 3, size: 40)),
                 const SizedBox(height: 16),
                 Wrap(
                   alignment: WrapAlignment.center,

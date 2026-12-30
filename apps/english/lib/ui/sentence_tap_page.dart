@@ -1,3 +1,4 @@
+import '../domain/item_result.dart';
 import '../feedback_entry.dart';
 
 import 'dart:convert';
@@ -8,6 +9,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/sentence_tap_round.dart';
+import 'en_one_row.dart';
 import 'en_tile.dart';
 import 'english_settlement.dart';
 import 'lx_loading_view.dart';
@@ -61,6 +63,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
   int? _glow;
   bool _finished = false;
   int _firstTry = 0;
+  final List<ItemResult> _items = [];
 
   @override
   void initState() {
@@ -89,6 +92,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
     _shake = null;
     _glow = null;
     _firstTry = 0;
+    _items.clear();
     _finished = false;
     if (_round != null) _speech.speak(_round!.current.en);
   }
@@ -121,6 +125,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
   void _next() {
     final r = _round!;
     if (r.wrongInItem == 0) _firstTry++;
+    _items.add(ItemResult(r.current.en, firstTry: r.wrongInItem == 0));
     setState(() {
       if (r.isFinished) {
         _finished = true;
@@ -160,6 +165,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
             key: const ValueKey('sentence-tap-result'),
             firstTryCorrect: _firstTry,
             total: r.items.length,
+            items: _items,
             learned: [
               for (final s in r.learned)
                 SettlementLearnedItem(title: s.en, explanation: s.zh),
@@ -234,10 +240,12 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
                     ),
                   ),
                 ),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 10,
-                  runSpacing: 10,
+                EnOneRow(
+                  labels: r.cards,
+                  style: enTileStyle(fontSize: 20),
+                  chipPadding: 36,
+                  minChipWidth: 56,
+                  gap: 10,
                   children: [
                     // 已点掉的牌原位留空（占位不显示），其余牌位置不变，点哪个就是哪个（EN-T-406）。
                     for (var i = 0; i < r.cards.length; i++)

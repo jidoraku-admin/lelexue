@@ -37,7 +37,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(home: ProgressPage(scoring: s)));
     expect(s.isMastered(_k001, 3), isFalse);
     expect(find.text('3★ 迁移：未掌握（2★ 已达成，隔一天再答对一次复习题就掌握）'), findsOneWidget);
-    expect(find.text('3★ 迁移：未掌握'), findsNWidgets(63));
+    expect(find.text('3★ 迁移：未掌握'), findsNWidgets(chemistryKnowledgePoints.length - 1));
   });
 
   final user = UserId('u-progress-1');
@@ -51,10 +51,10 @@ void main() {
     expect(s.isMastered('chemistry.g9.v1.u02.k002', 1), isFalse);
   });
 
-  test('进度页知识点覆盖第一至七单元全部 64 个知识点，ID 格式正确', () {
-    expect(chemistryKnowledgePoints.length, 64);
+  test('进度页知识点覆盖第一至七单元全部 203 个知识点，ID 格式正确', () {
+    expect(chemistryKnowledgePoints.length, 203);
     final ids = chemistryKnowledgePoints.map((k) => k.id).toSet();
-    expect(ids.length, 64);
+    expect(ids.length, 203);
     for (final id in ids) {
       expect(
         RegExp(r'^chemistry\.g9\.v1\.u0[1-7]\.k0\d\d$').hasMatch(id),
@@ -75,8 +75,8 @@ void main() {
       expect(find.textContaining(u), findsOneWidget, reason: u);
     }
     expect(find.text('1★ 识别：已掌握'), findsOneWidget);
-    expect(find.text('1★ 识别：未掌握'), findsNWidgets(63));
-    expect(find.text('3★ 迁移：未掌握'), findsNWidgets(64));
+    expect(find.text('1★ 识别：未掌握'), findsNWidgets(chemistryKnowledgePoints.length - 1));
+    expect(find.text('3★ 迁移：未掌握'), findsNWidgets(chemistryKnowledgePoints.length));
     expect(find.textContaining('不依据学习时长'), findsOneWidget);
     expect(find.text('这是虚拟实验，不替代课堂与实验室操作。'), findsOneWidget);
   });

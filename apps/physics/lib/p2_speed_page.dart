@@ -157,7 +157,7 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     return LessonScaffold(
       subject: 'physics',
       title: _t('title', {'unit': PhysicsCatalog.current.unit(1).title}),
-      phase: 1,
+      phase: 2,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: 'p2_speed',
@@ -169,37 +169,40 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                LxButton.secondary(
-                  key: const Key('concept-k2-open'),
-                  onPressed: _openConcept,
-                  label: _t('conceptK2'),
-                  expand: false,
-                ),
-                LxButton.secondary(
-                  key: const Key('concept-k4-open'),
-                  onPressed: _openSpeedConcept,
-                  label: _t('conceptK4'),
-                  expand: false,
-                ),
-                LxButton.secondary(
-                  key: const Key('concept-k6-open'),
-                  onPressed: _openInclineConcept,
-                  label: _t('conceptK6'),
-                  expand: false,
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
             Expanded(
               child: _finished ? _buildSummary() : _buildQuestion(context),
             ),
           ],
         ),
       ),
+    );
+  }
+
+  // 三个概念入口放进可滚动区，360 宽下不占固定高度、不盖住题干。
+  Widget _conceptButtons() {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        LxButton.secondary(
+          key: const Key('concept-k2-open'),
+          onPressed: _openConcept,
+          label: _t('conceptK2'),
+          expand: false,
+        ),
+        LxButton.secondary(
+          key: const Key('concept-k4-open'),
+          onPressed: _openSpeedConcept,
+          label: _t('conceptK4'),
+          expand: false,
+        ),
+        LxButton.secondary(
+          key: const Key('concept-k6-open'),
+          onPressed: _openInclineConcept,
+          label: _t('conceptK6'),
+          expand: false,
+        ),
+      ],
     );
   }
 
@@ -214,6 +217,8 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                _conceptButtons(),
+                const SizedBox(height: 12),
                 Text(
                   _t('progress', {
                     'n': _index + 1,
@@ -293,4 +298,3 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     );
   }
 }
-

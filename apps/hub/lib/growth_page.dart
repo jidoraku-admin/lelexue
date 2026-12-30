@@ -25,10 +25,18 @@ const parentViewEnabled =
 /// 知识点名称与已上线总数，来自各科内容包清单。
 /// 查不到名称的知识点不显示（growth-page.md §2）；各科名称表由学科行补齐后注入。
 class GrowthCatalog {
-  const GrowthCatalog({this.names = const {}, this.totalOnline = const {}});
+  const GrowthCatalog({
+    this.names = const {},
+    this.totalOnline = const {},
+    this.localStarted = const {},
+  });
 
   final Map<SubjectCode, Map<String, String>> names;
   final Map<SubjectCode, int> totalOnline;
+
+  /// 学科本机已开始学的知识点数（S-81-m）：服务端掌握记录要达标才有，
+  /// 首页卡取「服务端已学数」与本数的较大值，避免课程页已有进度、首页却「还没开始」。
+  final Map<SubjectCode, Future<int> Function(String userId)> localStarted;
 }
 
 /// 各科今日待复习数的来源（S-51-b 待复习接入点）。
@@ -170,6 +178,9 @@ class _GrowthPageState extends State<GrowthPage> {
   LinkedStudent? _selected;
   late Future<List<SubjectLearned>> _learned = _loadLearned();
 
+  /// 服务端的学习记录这次没取到（孩子视图仍显示本机进度，并提示可重试）。
+  bool _serverDown = false;
+
   bool get _isParent => widget.auth.session?.kind == AuthKind.parent;
 
   /// 某科读取失败或超时只让该科缺席，不影响成长页其他部分。
@@ -202,7 +213,18 @@ class _GrowthPageState extends State<GrowthPage> {
       targetId = _selected!.userId;
       _learned = _loadLearned(studentId: targetId);
     }
-    final records = await widget.source.fetch(targetId);
+    var records = const <SubjectCode, List<MasteryRecord>>{};
+    _serverDown = false;
+    try {
+      records = await widget.source.fetch(targetId);
+    } catch (e) {
+      // 家长视图没有本机进度可看、登录失效或无权限，照旧报错；
+      // 其余失败（网络、404、5xx）时孩子视图退回本机进度，并提示服务器记录暂时看不到。
+      final denied = e is GrowthAccessException &&
+          (e.statusCode == 401 || e.statusCode == 403);
+      if (_isParent || denied) rethrow;
+      _serverDown = true;
+    }
     var due = const <SubjectCode, int>{};
     try {
       due = await widget.reviewDue?.dueCounts(targetId) ?? due;
@@ -271,7 +293,14 @@ class _GrowthPageState extends State<GrowthPage> {
                       return FutureBuilder<List<SubjectLearned>>(
                         future: _learned,
                         builder: (_, l) => ChildGrowthView(
-                            summary: summary, learned: l.data ?? const []),
+                          summary: summary,
+                          learned: l.data ?? const [],
+                          serverDown: _serverDown,
+                          onRetry: () => setState(() {
+                            _future = _load();
+                            _learned = _loadLearned();
+                          }),
+                        ),
                       );
                     }
                     return Column(
@@ -326,10 +355,31 @@ String _stars(int level) => '★' * level.clamp(1, 3);
 
 /// 孩子视图：肯定话 + 五科收集册；不列未学会的，不排名，无连续天数。
 class ChildGrowthView extends StatelessWidget {
-  const ChildGrowthView(
-      {super.key, required this.summary, this.learned = const []});
+  const ChildGrowthView({
+    super.key,
+    required this.summary,
+    this.learned = const [],
+    this.serverDown = false,
+    this.onRetry,
+  });
 
   final GrowthSummary summary;
+
+  /// 服务端记录没取到：顶部加一行提示和「重试」，其余照常显示本机进度。
+  final bool serverDown;
+  final VoidCallback? onRetry;
+
+  /// 已学会总数：每科取「服务端记录」和「本机进度」中较大的一个（数学、物理、化学没有掌握度上报，只有本机进度）。
+  int get shownTotal {
+    final server = {for (final g in summary.subjects) g.subject: g.learnedCount};
+    final local = {for (final l in learned) l.subject: l.learnedCount};
+    var total = 0;
+    for (final k in {...server.keys, ...local.keys}) {
+      final a = server[k] ?? 0, b = local[k] ?? 0;
+      total += a > b ? a : b;
+    }
+    return total;
+  }
 
   /// 五科「学会了／待加强」；为空不显示。
   final List<SubjectLearned> learned;
@@ -356,7 +406,9 @@ class ChildGrowthView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('你已经学会了 ${summary.learnedTotal} 个知识点',
+                    Text(shownTotal > 0 || learned.isEmpty
+                        ? '你已经学会了 $shownTotal 个知识点'
+                        : '还没有记录，玩几课就会出现在这里',
                         style: theme.textTheme.titleLarge
                             ?.copyWith(color: LxColors.text)),
                     if (summary.weekNewTotal > 0)
@@ -373,6 +425,22 @@ class ChildGrowthView extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
+        if (serverDown)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Row(children: [
+              const Expanded(
+                child: Text('服务器上的记录暂时看不到，下面是这台设备上的进度。',
+                    key: Key('growthServerDown'),
+                    style: TextStyle(color: LxColors.textSecondary)),
+              ),
+              if (onRetry != null)
+                TextButton(
+                    key: const Key('growthRetry'),
+                    onPressed: onRetry,
+                    child: const Text('重试')),
+            ]),
+          ),
         if (learned.isNotEmpty) ...[
           LearnedOverviewCard(
             subjects: learned,

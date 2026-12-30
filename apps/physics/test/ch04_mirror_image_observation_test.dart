@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'support/mirror_try.dart';
 import 'package:lelexue_physics/ch04_mirror_image_observation.dart';
 import 'package:lelexue_physics/ch04_mirror_image_observation_page.dart';
 import 'package:lelexue_physics/ch04_mirror_image_series_page.dart';
@@ -89,6 +90,9 @@ void main() {
   });
 
   testWidgets('整关：预测对照后答 5 题全对得 2★', (tester) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     final src = File('assets/pep/g8a/data/ch04-observation-mirror-image.json')
         .readAsStringSync();
     await tester.pumpWidget(
@@ -105,9 +109,9 @@ void main() {
     await tester.tap(find.byKey(const Key('mirror-series-start')));
     await tester.pump();
     for (final q in data.questions) {
-      await tester.tap(find.byKey(Key('mirror-opt-${q.answer}')));
-      await tester.pump();
-      await tester.tap(find.byKey(const Key('mirror-series-next')));
+      await mirrorAnswer(tester, q, q.answer);
+      await tester.ensureVisible(find.byKey(const Key('mirror-series-next')));
+    await tester.tap(find.byKey(const Key('mirror-series-next')));
       await tester.pump();
     }
     expect(find.text('小题答对 5 / 5'), findsOneWidget);

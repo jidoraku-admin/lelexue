@@ -4,6 +4,7 @@
 library settlement_panel;
 
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show MaterialTapTargetSize, TextButton;
 
 import 'lx_ui.dart';
 import 'mascot.dart';
@@ -68,7 +69,15 @@ class SettlementPanel extends StatelessWidget {
     this.nextLabel = '下一步',
     this.completed = false,
     this.pinActions = false,
+    this.backAsLink = false,
+    this.replayLabel = '再玩一组',
+    this.backLabel = '回到课',
+    this.bottomBarHeight = 0,
   });
+
+  /// 外层固定底栏高度（手机上压在结算页下方的底栏）。整页可滚动，内容底部留白 = 底栏高 + 16，
+  /// 列表最后一行与按钮不被底栏遮住。默认 0，布局与现有 golden 不变。
+  final double bottomBarHeight;
 
   /// 首次作答就答对的题数。
   final int firstTryCorrect;
@@ -89,6 +98,16 @@ class SettlementPanel extends StatelessWidget {
 
   /// 按钮固定在底部、内容区单独滚动（S-76-g）。默认 false 保持各科现有布局与 golden；各科接入时传 true。
   final bool pinActions;
+
+  /// 统一操作体验：true 时主按钮=[onNext]、次按钮=[onReplay]，[onBackToLesson] 变成小字链接
+  /// （点击区≥44px）。默认 false，布局与现有 golden 完全不变。
+  final bool backAsLink;
+
+  /// 「再来一次」按钮文案，默认保持「再玩一组」。
+  final String replayLabel;
+
+  /// 「回到课」按钮/链接文案。
+  final String backLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -119,7 +138,8 @@ class SettlementPanel extends StatelessWidget {
   Widget _buildScrolling(int stars, int shown, bool compact) {
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
+        padding: EdgeInsets.fromLTRB(
+            24, 24, 24, bottomBarHeight > 0 ? bottomBarHeight + 16 : 24),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 420),
           child: Column(
@@ -187,8 +207,28 @@ class SettlementPanel extends StatelessWidget {
         ],
       ];
 
+  List<Widget> _linkActions() => [
+        if (onNext != null) LxButton.primary(label: nextLabel, onPressed: onNext),
+        if (onReplay != null) ...[
+          if (onNext != null) const SizedBox(height: 12),
+          LxButton.secondary(label: replayLabel, onPressed: onReplay),
+        ],
+        if (onBackToLesson != null) ...[
+          const SizedBox(height: 4),
+          TextButton(
+            onPressed: onBackToLesson,
+            style: TextButton.styleFrom(
+              minimumSize: const Size(44, 44),
+              tapTargetSize: MaterialTapTargetSize.padded,
+              foregroundColor: LxColors.textSecondary,
+            ),
+            child: Text(backLabel, style: const TextStyle(fontSize: 14)),
+          ),
+        ],
+      ];
+
   List<Widget> _actions({bool compact = false}) => [
-        if (compact && onReplay != null && onBackToLesson != null) ...[
+        if (backAsLink) ..._linkActions() else if (compact && onReplay != null && onBackToLesson != null) ...[
           if (onNext != null)
             LxButton.primary(label: nextLabel, onPressed: onNext),
           if (onNext != null) const SizedBox(height: 8),
@@ -197,11 +237,11 @@ class SettlementPanel extends StatelessWidget {
             children: [
               Expanded(
                   child:
-                      LxButton.secondary(label: '再玩一组', onPressed: onReplay)),
+                      LxButton.secondary(label: replayLabel, onPressed: onReplay)),
               const SizedBox(width: 8),
               Expanded(
                 child:
-                    LxButton.secondary(label: '回到课', onPressed: onBackToLesson),
+                    LxButton.secondary(label: backLabel, onPressed: onBackToLesson),
               ),
             ],
           ),
@@ -210,11 +250,11 @@ class SettlementPanel extends StatelessWidget {
             LxButton.primary(label: nextLabel, onPressed: onNext),
           if (onReplay != null) ...[
             const SizedBox(height: 12),
-            LxButton.secondary(label: '再玩一组', onPressed: onReplay),
+            LxButton.secondary(label: replayLabel, onPressed: onReplay),
           ],
           if (onBackToLesson != null) ...[
             const SizedBox(height: 12),
-            LxButton.secondary(label: '回到课', onPressed: onBackToLesson),
+            LxButton.secondary(label: backLabel, onPressed: onBackToLesson),
           ],
         ],
       ];
@@ -237,7 +277,7 @@ class SettlementPanel extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+          padding: EdgeInsets.fromLTRB(24, 0, 24, 16 + bottomBarHeight),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
             child: Column(

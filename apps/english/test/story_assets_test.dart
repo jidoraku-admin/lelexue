@@ -28,19 +28,25 @@ void main() {
         isTrue,
         reason: c.shot,
       );
-      final f = File('assets/${StoryRepository.voiceName(c.shot)}');
-      if (f.existsSync()) {
+      final v = StoryRepository.voiceName(c.shot);
+      // 有配音的镜头文件必须在（点「看故事」不发 404）；没有配音的返回 null，只出字幕。
+      if (v != null) {
+        final f = File('assets/$v');
+        expect(f.existsSync(), isTrue, reason: '${c.shot} 登记了配音但文件不在');
         expect(f.lengthSync(), greaterThan(0), reason: c.shot);
       }
     }
     // 12 条配音（见 assets/voice/u1/SOURCES.md）；第 4 段与 5-3 待新配音（EN-T-271）。
     final voiced = shots
-        .where(
-          (c) =>
-              File('assets/${StoryRepository.voiceName(c.shot)}').existsSync(),
-        )
+        .where((c) => StoryRepository.voiceName(c.shot) != null)
         .length;
     expect(voiced, 12);
+    // 目录里的配音都已登记，不会漏掉。
+    final onDisk = {
+      for (final f in Directory('assets/voice/u1').listSync().whereType<File>())
+        if (f.path.endsWith('.mp3')) f.uri.pathSegments.last.split('.').first,
+    };
+    expect(StoryRepository.u1VoicedShots, onDisk);
   });
 
   test('玩家名替换：2-5 的 ___ 换成玩家名', () {

@@ -1,0 +1,59 @@
+{
+  "共通": [
+    {
+      "title": "Roboto 字体（拉丁子集）",
+      "source": "Google 的 Roboto 字体；随各应用打包于 assets/fonts/",
+      "license": "Apache License 2.0",
+      "credit": "Copyright 2011 Google Inc. 保留所有权利。",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0"
+    },
+    {
+      "title": "Noto Sans SC 中文字体子集",
+      "source": "Google Fonts 的 Noto Sans SC v41（Regular、Bold），按需裁成子集，随应用自托管",
+      "license": "SIL Open Font License 1.1",
+      "credit": "Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'（见 packages/shared/assets/fonts/OFL.txt）",
+      "url": "https://scripts.sil.org/OFL"
+    },
+    {
+      "title": "字体补字（音标、上下标、箭头）",
+      "source": "取自 DejaVu Sans，缩放后并入上述两个中文字体子集（见 packages/shared/assets/fonts/README.md）",
+      "license": "Bitstream Vera 许可（可再分发）",
+      "credit": "DejaVu Sans / Bitstream Vera"
+    },
+    {
+      "title": "乐乐吉祥物与学科插画",
+      "source": "项目原创，由 packages/shared/tool/gen_brand_svg.py 生成，不含第三方素材",
+      "license": "项目原创（见 packages/shared/assets/brand/README.md）",
+      "credit": "乐乐学团队"
+    }
+  ],
+  "英语": [
+    {
+      "title": "英语配音（Piper 离线语音合成）",
+      "source": "用 Piper TTS 在 CI 中离线生成，声线模型 en_US-amy-medium、en_US-ryan-medium、en_US-kristin-medium（见 apps/english/assets/voice/*/SOURCES.md，决定 0068）",
+      "license": "Piper 引擎为 MIT 许可；各声线模型的许可仓库内未记录",
+      "credit": "Piper TTS（MIT）",
+      "url": "https://github.com/rhasspy/piper"
+    }
+  ],
+  "数学": [],
+  "语文": [
+    {
+      "title": "单字读音录音（audio-cmn）",
+      "source": "GitHub hugolpz/audio-cmn（带调音节录音，朗读 Chen Wang；轻声「匙」用 hsk 词语录音，朗读 Yue Tan、Nicolas Vion）。我们的处理：剪前后静音、统一音量、转 24 kHz 单声道 mp3，个别音节从词语录音切出（见 docs/data/chinese-syllable-voice/LICENSE.md，决定 0098，PR #8831）",
+      "license": "CC BY-SA 4.0（允许商用，须署名，改动后的音频须以同协议共享）",
+      "credit": "Audio-CMN (CCBYSA-4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez.\n音节录音：Audio-CMN (CCBYSA-4.0, 2015), Chen Wang, Hugo Pierre Lopez.\nhsk 单字/词语录音（轻声「匙」）：Audio-CMN (CCBYSA-4.0, 2015), Yue Tan, Nicolas Vion, Hugo Pierre Lopez.",
+      "url": "https://github.com/hugolpz/audio-cmn"
+    }
+  ],
+  "物理": [
+    {
+      "title": "物理配音（Piper 离线语音合成）",
+      "source": "用 Piper TTS 在 CI 中离线生成，声线模型 zh_CN-huayan-medium（见 apps/physics/assets/voice/ch2、ch3 的 SOURCES.md，决定 0068）",
+      "license": "Piper 引擎为 MIT 许可；声线模型的许可仓库内未记录",
+      "credit": "Piper TTS（MIT）",
+      "url": "https://github.com/rhasspy/piper"
+    }
+  ],
+  "化学": []
+}

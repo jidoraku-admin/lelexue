@@ -1,0 +1,8 @@
+{"source":"测试自编","authored_by":"human","recipes":[
+ {"lessonShortId":"u01.l1","title":"假配方：判断变化","intro":"假介绍：只在老师指导下做实验。",
+  "takeaway":["假小结：看有没有新物质。"],"benchScene":"change",
+  "benchInit":{"ice":"table","candle":"unlit","cover":"0","nail":"plain","v1":"","v2":"","v3":""},
+  "steps":[{"id":"fk-s1","prompt":"先取冰块放进烧杯，再下结论。","correct":"没有新物质","wrongs":["有新物质","不能判断"],"distractor":"颜色没变就是化学变化","hint":"看是不是还是水。","nudge":"再看看是不是同一种物质。","why":"冰和水是同一种物质。",
+   "ops":[{"card":"冰块","zone":"beaker","effect":{"ice":"melted"}},{"card":"物理变化","zone":"verdict","effect":{"v1":"物理变化"}}],
+   "decoys":[{"label":"化学变化"},{"label":"还不能判断"},{"label":"再放一块冰"}]}]}
+]}

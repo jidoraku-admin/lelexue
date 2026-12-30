@@ -33,6 +33,8 @@ flutter:
         - asset: assets/fonts/Roboto-Bold-latin.ttf
           weight: 700
   assets:
+    - assets/editions.json
+    - assets/exam/
     - mastery-rules/
     - assets/art/
     - assets/audio/
@@ -60,4 +62,4 @@ flutter:
     - assets/tongbian/g3a/voice/ch8/
     - assets/tongbian/g3a/voice/ch9/
     - assets/tongbian/g3a/voice/ch10/
-    - assets/tongbian/g3a/voice/chars/
+    - assets/tongbian/g3a/voice/syllables/

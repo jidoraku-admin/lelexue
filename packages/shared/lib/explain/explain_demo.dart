@@ -184,8 +184,15 @@ class ExplainDemoView extends StatelessWidget {
     this.fallback,
     this.onNext,
     this.onCorrect,
+    this.stepPrevLabel = '上一步',
+    this.stepNextLabel = '下一步',
   });
   final ExplainDemoSpec spec;
+
+  /// 分步演示（stepThrough）里自带的前后按钮文字。嵌在带「上一屏/下一屏」的学习页时，
+  /// 由接入方改成不同的词，避免两排按钮叠在一起点错。
+  final String stepPrevLabel;
+  final String stepNextLabel;
   final Widget? fallback;
 
   /// 可点选模板做对后出现「下一步」按钮，点了触发（S-76-p）。不传则只显示「完成」文字。
@@ -202,7 +209,8 @@ class ExplainDemoView extends StatelessWidget {
       case ExplainTemplates.dragParam:
         return _DragParamDemo(data: spec.data);
       case ExplainTemplates.stepThrough:
-        return _StepDemo(data: spec.data);
+        return _StepDemo(
+            data: spec.data, prevLabel: stepPrevLabel, nextLabel: stepNextLabel);
       case ExplainTemplates.compare:
         return _CompareDemo(data: spec.data);
       case ExplainTemplates.tapChoices:
@@ -277,8 +285,11 @@ class _DragParamDemoState extends State<_DragParamDemo> {
 }
 
 class _StepDemo extends StatefulWidget {
-  const _StepDemo({required this.data});
+  const _StepDemo(
+      {required this.data, required this.prevLabel, required this.nextLabel});
   final Map<String, dynamic> data;
+  final String prevLabel;
+  final String nextLabel;
   @override
   State<_StepDemo> createState() => _StepDemoState();
 }
@@ -305,12 +316,12 @@ class _StepDemoState extends State<_StepDemo> {
         Row(children: [
           Expanded(
               child: LxButton.secondary(
-                  label: '上一步',
+                  label: widget.prevLabel,
                   onPressed: _i == 0 ? null : () => setState(() => _i--))),
           const SizedBox(width: 8),
           Expanded(
               child: LxButton.primary(
-                  label: '下一步',
+                  label: widget.nextLabel,
                   onPressed: _i == steps.length - 1
                       ? null
                       : () => setState(() => _i++))),

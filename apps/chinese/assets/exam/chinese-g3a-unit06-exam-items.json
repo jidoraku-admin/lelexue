@@ -1,0 +1,1858 @@
+{
+  "_meta": {
+    "format": "question-model v1（单元测试专用题）",
+    "subject": "chinese",
+    "unit": "第 6 单元",
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；每个知识点 3 题，共 42 题"
+  },
+  "items": [
+    {
+      "id": "chinese.g3.v1.u06.e001",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“富饶”的“饶”读音是？"
+      },
+      "options": [
+        {
+          "text": "ráo"
+        },
+        {
+          "text": "yáo"
+        },
+        {
+          "text": "rào"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“饶”读 ráo。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e002",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“栖息”的“栖”读音是？"
+      },
+      "options": [
+        {
+          "text": "xī"
+        },
+        {
+          "text": "qī"
+        },
+        {
+          "text": "qí"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“栖”读 qī。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e003",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“鹿角”的“鹿”读音是？"
+      },
+      "options": [
+        {
+          "text": "lú"
+        },
+        {
+          "text": "lǜ"
+        },
+        {
+          "text": "lù"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“鹿”读 lù。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e004",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“富饶”的意思是？"
+      },
+      "options": [
+        {
+          "text": "风景普通"
+        },
+        {
+          "text": "物产丰富"
+        },
+        {
+          "text": "地方很小"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“富饶”指物产丰富。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e005",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“茂密”形容？"
+      },
+      "options": [
+        {
+          "text": "水流很急"
+        },
+        {
+          "text": "天空很高"
+        },
+        {
+          "text": "草木旺盛而繁密"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“茂密”指草木长得旺盛、稠密。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e006",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“成群结队”的意思是？"
+      },
+      "options": [
+        {
+          "text": "许多人或动物聚集成队伍"
+        },
+        {
+          "text": "独自一个走"
+        },
+        {
+          "text": "慢慢地走"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“成群结队”指许多人或动物聚在一起成队。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e007",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "森林里树木（  ），阳光几乎照不进来。"
+      },
+      "options": [
+        {
+          "text": "富饶"
+        },
+        {
+          "text": "优美"
+        },
+        {
+          "text": "茂密"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“茂密”指草木繁密，与“阳光照不进来”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e008",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "公园里风景（  ），游人如织。"
+      },
+      "options": [
+        {
+          "text": "优美"
+        },
+        {
+          "text": "茂密"
+        },
+        {
+          "text": "成群结队"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“优美”形容风景美好。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e009",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "放学了，孩子们（  ）地走出校门。"
+      },
+      "options": [
+        {
+          "text": "一本正经"
+        },
+        {
+          "text": "成群结队"
+        },
+        {
+          "text": "一动不动"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“成群结队”形容许多人聚在一起，与“孩子们”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e010",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“海滨”的“滨”读音是？"
+      },
+      "options": [
+        {
+          "text": "bīn"
+        },
+        {
+          "text": "bīng"
+        },
+        {
+          "text": "pīn"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“滨”读 bīn。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e011",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“理睬”的“睬”读音是？"
+      },
+      "options": [
+        {
+          "text": "cài"
+        },
+        {
+          "text": "cǎi"
+        },
+        {
+          "text": "cāi"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“睬”读 cǎi。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e012",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“相逢”的“逢”读音是？"
+      },
+      "options": [
+        {
+          "text": "páng"
+        },
+        {
+          "text": "fēng"
+        },
+        {
+          "text": "féng"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“逢”读 féng。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e013",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“海滨”的意思是？"
+      },
+      "options": [
+        {
+          "text": "海底"
+        },
+        {
+          "text": "海边"
+        },
+        {
+          "text": "海上的船"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“滨”指水边，“海滨”就是海边。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e014",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“不理睬”的意思是？"
+      },
+      "options": [
+        {
+          "text": "很热情"
+        },
+        {
+          "text": "很感谢"
+        },
+        {
+          "text": "不理会"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“理睬”指对人或事物表示态度，“不理睬”即不理会。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e015",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“来来往往”形容？"
+      },
+      "options": [
+        {
+          "text": "来去的人或车很多"
+        },
+        {
+          "text": "只有一个人走"
+        },
+        {
+          "text": "静止不动"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“来来往往”形容往来的人或车很多。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e016",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "妈妈每天都把房间（  ）得干干净净。"
+      },
+      "options": [
+        {
+          "text": "散发"
+        },
+        {
+          "text": "出海"
+        },
+        {
+          "text": "打扫"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“打扫”指清扫，与“干干净净”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e017",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "桂花（  ）着阵阵香气。"
+      },
+      "options": [
+        {
+          "text": "散发"
+        },
+        {
+          "text": "打扫"
+        },
+        {
+          "text": "出海"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "香气是“散发”出来的。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e018",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "渔民们天一亮就驾船（  ）打鱼。"
+      },
+      "options": [
+        {
+          "text": "打扫"
+        },
+        {
+          "text": "出海"
+        },
+        {
+          "text": "散发"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "渔民驾船到海上叫“出海”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e019",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“融化”的“融”读音是？"
+      },
+      "options": [
+        {
+          "text": "róng"
+        },
+        {
+          "text": "yóng"
+        },
+        {
+          "text": "róu"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“融”读 róng。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e020",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“浸泡”的“浸”读音是？"
+      },
+      "options": [
+        {
+          "text": "qìn"
+        },
+        {
+          "text": "jìn"
+        },
+        {
+          "text": "jǐn"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“浸”读 jìn。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e021",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“冬眠”的“眠”读音是？"
+      },
+      "options": [
+        {
+          "text": "mín"
+        },
+        {
+          "text": "miǎn"
+        },
+        {
+          "text": "mián"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“眠”读 mián。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e022",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "课文中说小兴安岭是“宝库”，这里的“宝库”比喻？"
+      },
+      "options": [
+        {
+          "text": "藏金银的仓库"
+        },
+        {
+          "text": "珍贵东西很多的地方"
+        },
+        {
+          "text": "一座旧房子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“宝库”这里比喻物产丰富的地方。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e023",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“严严实实”的意思是？"
+      },
+      "options": [
+        {
+          "text": "非常松散"
+        },
+        {
+          "text": "很快就消失"
+        },
+        {
+          "text": "非常严密，没有空隙"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“严严实实”形容非常严密。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e024",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“密密层层”形容？"
+      },
+      "options": [
+        {
+          "text": "又多又密，一层又一层"
+        },
+        {
+          "text": "稀稀拉拉"
+        },
+        {
+          "text": "空无一物"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“密密层层”形容又多又密、层层叠叠。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e025",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "春天到了，冰雪渐渐（  ）了。"
+      },
+      "options": [
+        {
+          "text": "冬眠"
+        },
+        {
+          "text": "药材"
+        },
+        {
+          "text": "融化"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "冰雪遇暖变成水叫“融化”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e026",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小熊睡了一整个冬天，（  ）刚醒。"
+      },
+      "options": [
+        {
+          "text": "冬眠"
+        },
+        {
+          "text": "融化"
+        },
+        {
+          "text": "浸泡"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "熊在冬天睡觉不吃不动叫“冬眠”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e027",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "阳光（  ）在树林里，亮晶晶的。"
+      },
+      "options": [
+        {
+          "text": "冬眠"
+        },
+        {
+          "text": "照射"
+        },
+        {
+          "text": "融化"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“照射”指光线射到物体上。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e028",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l04.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“贸易”的“贸”读音是？"
+      },
+      "options": [
+        {
+          "text": "mào"
+        },
+        {
+          "text": "máo"
+        },
+        {
+          "text": "mǎo"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“贸”读 mào。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e029",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l04.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“惭愧”的“愧”读音是？"
+      },
+      "options": [
+        {
+          "text": "guì"
+        },
+        {
+          "text": "kuì"
+        },
+        {
+          "text": "kuī"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“愧”读 kuì。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e030",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l04.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“赠送”的“赠”读音是？"
+      },
+      "options": [
+        {
+          "text": "zèn"
+        },
+        {
+          "text": "zēng"
+        },
+        {
+          "text": "zèng"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“赠”读 zèng。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e031",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l04.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“贸易”的意思是？"
+      },
+      "options": [
+        {
+          "text": "体育比赛"
+        },
+        {
+          "text": "商品买卖"
+        },
+        {
+          "text": "旅游参观"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“贸易”指商业活动，买卖商品。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e032",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l04.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“赠送”的近义词是？"
+      },
+      "options": [
+        {
+          "text": "索取"
+        },
+        {
+          "text": "借用"
+        },
+        {
+          "text": "送给"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“赠送”指无偿地送给别人。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e033",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l04.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“仅仅”的意思是？"
+      },
+      "options": [
+        {
+          "text": "只，不过"
+        },
+        {
+          "text": "全部"
+        },
+        {
+          "text": "非常"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“仅仅”表示范围小，相当于“只”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e034",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l04.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "他把新买的书（  ）给了好朋友。"
+      },
+      "options": [
+        {
+          "text": "扮"
+        },
+        {
+          "text": "仅"
+        },
+        {
+          "text": "赠"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“赠”指送给，与“给好朋友”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e035",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l04.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "话剧里，他（  ）演国王。"
+      },
+      "options": [
+        {
+          "text": "扮"
+        },
+        {
+          "text": "赠"
+        },
+        {
+          "text": "仅"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“扮演”指装扮成某个角色。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e036",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l04.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "这场比赛我们（  ）输了一分，真可惜。"
+      },
+      "options": [
+        {
+          "text": "赠"
+        },
+        {
+          "text": "仅"
+        },
+        {
+          "text": "扮"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“仅”表示只，与“可惜”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e037",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l05.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "他跑（  ）飞快。应该填？"
+      },
+      "options": [
+        {
+          "text": "得"
+        },
+        {
+          "text": "的"
+        },
+        {
+          "text": "地"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“跑得飞快”，“得”后面补充说明动作的情况。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e038",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l05.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪个词语是 AABB 式？"
+      },
+      "options": [
+        {
+          "text": "绿油油"
+        },
+        {
+          "text": "高高兴兴"
+        },
+        {
+          "text": "笑嘻嘻"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“高高兴兴”是 AABB 式；“绿油油”“笑嘻嘻”是 ABB 式。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e039",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l05.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "《早发白帝城》的作者是？"
+      },
+      "options": [
+        {
+          "text": "杜甫"
+        },
+        {
+          "text": "白居易"
+        },
+        {
+          "text": "李白"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "《早发白帝城》（朝辞白帝彩云间）是李白的诗。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e040",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l05.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一段话里概括这段意思的句子，叫做？"
+      },
+      "options": [
+        {
+          "text": "标题"
+        },
+        {
+          "text": "关键语句"
+        },
+        {
+          "text": "落款"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "能概括一段话意思的句子是关键语句。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e041",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l05.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“我们的校园一年四季都很美。春天，花朵盛开；夏天，绿树成荫；秋天，落叶金黄；冬天，雪花飘飘。”这段话的关键语句是哪一句？"
+      },
+      "options": [
+        {
+          "text": "春天，花朵盛开。"
+        },
+        {
+          "text": "冬天，雪花飘飘。"
+        },
+        {
+          "text": "我们的校园一年四季都很美。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "第一句概括了全段，后面是分别写四季。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e042",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "zh.g3a.u06.l05.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "找一段话的关键语句，最好先看？"
+      },
+      "options": [
+        {
+          "text": "段首和段尾"
+        },
+        {
+          "text": "只看中间一个字"
+        },
+        {
+          "text": "只看标点符号"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "关键语句常出现在一段话的开头或结尾。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}

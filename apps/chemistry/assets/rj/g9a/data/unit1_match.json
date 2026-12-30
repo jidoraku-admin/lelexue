@@ -1,7 +1,7 @@
 {
   "unit": "chemistry.g9.v1.u01",
   "game": "match",
-  "knowledgePointId": "chemistry.g9.v1.u01.k002",
+  "knowledgePointId": "chemistry.g9.v1.u01.k023",
   "level": 1,
   "source": "原创题干与解释；依据 docs/product/chemistry.md 第 2 节配对玩法；不引用教材原文",
   "reviewStatus": "pending-human-review",

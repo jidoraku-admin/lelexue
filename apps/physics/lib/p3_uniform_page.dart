@@ -87,6 +87,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
   final List<bool> _results = [];
   int _index = 0;
   MotionKind? _chosen;
+  MotionKind? _guess;
   final Set<int> _measured = {};
   P3PageData? _data;
   Object? _error;
@@ -142,6 +143,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
     setState(() {
       _index++;
       _chosen = null;
+      _guess = null;
       _measured.clear();
     });
   }
@@ -153,7 +155,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
       return LessonScaffold(
         subject: 'physics',
         title: '',
-        phase: 1,
+        phase: 2,
         onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: _error != null
@@ -167,7 +169,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
       title: d.text('pageTitle', {
         'unit': PhysicsCatalog.current.unit(1).title,
       }),
-      phase: 1,
+      phase: 2,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: 'p3_uniform',
@@ -192,6 +194,13 @@ class _P3UniformPageState extends State<P3UniformPage> {
     final e = q.explanation;
     if (e.isEmpty) return d.text(correct ? 'feedbackCorrect' : 'feedbackWrong');
     return correct ? '回答正确。灯灯：「$e」' : '灯灯：「你觉得是哪里不一样？比较相同时间内走的路程，每段是否一样。$e」';
+  }
+
+  /// 先猜后量的对照：猜对说「和你猜的一样」，猜错说「和你猜的不同，数据才是依据」。
+  String _guessNote(P3PageData d, UniformQuestion q) {
+    final g = _guess;
+    if (g == null || d.texts['guessSame'] == null) return '';
+    return ' ${d.text(q.judge(g) ? 'guessSame' : 'guessDiff')}';
   }
 
   Widget _buildQuestion(BuildContext context, P3PageData d) {
@@ -228,6 +237,37 @@ class _P3UniformPageState extends State<P3UniformPage> {
             ),
           ),
           const SizedBox(height: 12),
+          if (d.texts['guessHint'] != null) ...[
+            // 先猜后量（PH-IN-175）：猜测不计分，量完再对照，猜错也不扣。
+            Text(d.texts['guessHint']!),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final k in MotionKind.values)
+                  LxButton.secondary(
+                    key: Key('p3-guess-${k.name}'),
+                    expand: false,
+                    onPressed: _guess != null || _answered
+                        ? null
+                        : () => setState(() => _guess = k),
+                    label: d.text(
+                      k == MotionKind.uniform ? 'uniform' : 'variable',
+                    ),
+                  ),
+              ],
+            ),
+            if (_guess != null)
+              Text(
+                d.text('guessMade', {
+                  'g': d.text(
+                    _guess == MotionKind.uniform ? 'uniform' : 'variable',
+                  ),
+                }),
+                key: const Key('p3-guess-made'),
+              ),
+            const SizedBox(height: 12),
+          ],
           Text(
             d.text(_allMeasured ? 'measureDone' : 'measureHint'),
             key: const Key('p3-measure-hint'),
@@ -283,7 +323,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
           const SizedBox(height: 12),
           if (chosen != null)
             Text(
-              _feedbackText(d, q, correct),
+              _feedbackText(d, q, correct) + _guessNote(d, q),
               key: const Key('p3-feedback'),
               style: TextStyle(
                 color: correct ? LxColors.correct : LxColors.error,
@@ -294,7 +334,9 @@ class _P3UniformPageState extends State<P3UniformPage> {
             LxButton.primary(
               key: const Key('p3-next'),
               onPressed: _next,
-              label: d.text(_index + 1 >= widget.questions.length ? 'finish' : 'next'),
+              label: d.text(
+                _index + 1 >= widget.questions.length ? 'finish' : 'next',
+              ),
             ),
         ],
       ),

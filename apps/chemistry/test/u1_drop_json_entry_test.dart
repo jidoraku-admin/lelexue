@@ -29,13 +29,13 @@ void main() {
     expect(fromBundle, isNotEmpty);
   });
 
-  test('数据文件元信息：1★、k001、game=drop，每题含 id/prompt/answer/explanation', () {
+  test('数据文件元信息：1★、k008、game=drop，每题含 id/prompt/answer/explanation', () {
     final root = jsonDecode(
       File(u1DropAssetPath).readAsStringSync(),
     ) as Map<String, dynamic>;
     expect(root['game'], 'drop');
     expect(root['level'], 1);
-    expect(root['knowledgePointId'], 'chemistry.g9.v1.u01.k001');
+    expect(root['knowledgePointId'], 'chemistry.g9.v1.u01.k008');
     for (final q in (root['questions'] as List).cast<Map<String, dynamic>>()) {
       for (final k in ['id', 'prompt', 'answer', 'explanation']) {
         expect(q[k], isA<String>(), reason: '${q['id']} 缺 $k');

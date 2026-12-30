@@ -3,6 +3,7 @@ import 'dart:async';
 import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/analytics_recorder.dart';
@@ -224,6 +225,7 @@ class _UnitListPageState extends State<UnitListPage> {
   }
 
   void _openUnit(UnitIndexEntry entry, bool locked) {
+    LearningLocation.enterUnit('english', entry.code);
     Navigator.of(context)
         .push(
           MaterialPageRoute<void>(
@@ -246,6 +248,8 @@ class _UnitListPageState extends State<UnitListPage> {
   @override
   void initState() {
     super.initState();
+    // 单元列表还没进具体单元：清掉上一次的单元和课。
+    LearningLocation.enterSubject('english');
     // 埋点：每次进入应用记录一次登录。
     unawaited(AnalyticsRecorder.instance.track(AnalyticsEventType.login));
     // 测试环境全部解锁时不强制新手流程，直接进单元目录；开场可从右上角「开场」按钮进入。
@@ -306,14 +310,17 @@ class _UnitListPageState extends State<UnitListPage> {
   /// 宽屏（≥900）图标下加文字说明；窄屏只留图标（tooltip 与语义标签已有）。EN-T-326。
   Widget _labeled(BuildContext context, String label, Widget icon) {
     if (MediaQuery.sizeOf(context).width < 900) return icon;
-    return Column(
+    // 文字放在图标右边：标题栏高度只有 56，放在图标下面会被裁掉（全站重查发现）。
+    return Row(
       mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         icon,
-        Text(
-          label,
-          style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 11),
+        Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: Text(
+            label,
+            style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 13),
+          ),
         ),
       ],
     );

@@ -56,10 +56,10 @@ void main() {
         await pump(tester, [item]);
         await tester.tap(find.byKey(Key('option-$d')));
         await tester.pump();
-        expect(find.text(item.hint!), findsOneWidget, reason: d);
+        expect(find.textContaining(item.hint!), findsOneWidget, reason: d);
         await tester.tap(find.byKey(Key('option-${item.answer}')));
         await tester.pump();
-        expect(find.text(item.hint!), findsNothing, reason: d);
+        expect(find.textContaining(item.hint!), findsNothing, reason: d);
         expect(find.text(_correct), findsOneWidget);
       }
     });

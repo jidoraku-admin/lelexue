@@ -6,7 +6,6 @@ import 'package:lelexue_physics/p4_frame_page.dart';
 
 import 'support/ch01_fixture.dart';
 
-import 'package:shared/widgets/widgets.dart' show LxButton;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
@@ -24,20 +23,20 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_app());
-    final p3 = tester.widget<LxButton>(
+    final p3 = tester.widget<InkWell>(
       find.ancestor(
         of: find.textContaining('判断匀速与变速'),
-        matching: find.byType(LxButton),
+        matching: find.byType(InkWell),
       ),
     );
-    expect(p3.onPressed, isNull);
-    final p4 = tester.widget<LxButton>(
+    expect(p3.onTap, isNull);
+    final p4 = tester.widget<InkWell>(
       find.ancestor(
         of: find.textContaining('选择参照物'),
-        matching: find.byType(LxButton),
+        matching: find.byType(InkWell),
       ),
     );
-    expect(p4.onPressed, isNull);
+    expect(p4.onTap, isNull);
   });
 
   testWidgets('P3、P4 页面可单独渲染', (tester) async {
@@ -72,9 +71,11 @@ void main() {
     // 第 1 题数据每段 150 m，答案为匀速
     expect(p3UniformQuestions.first.answer, MotionKind.uniform);
     for (var i = 1; i < 4; i++) {
+      await tester.ensureVisible(find.byKey(Key('p3-seg-$i')));
       await tester.tap(find.byKey(Key('p3-seg-$i')));
       await tester.pump();
     }
+    await tester.ensureVisible(find.byKey(const Key('p3-uniform')));
     await tester.tap(find.byKey(const Key('p3-uniform')));
     await tester.pump();
     expect(find.textContaining('回答正确'), findsOneWidget);
@@ -95,9 +96,11 @@ void main() {
       ),
     );
     for (var i = 1; i < 4; i++) {
+      await tester.ensureVisible(find.byKey(Key('p3-seg-$i')));
       await tester.tap(find.byKey(Key('p3-seg-$i')));
       await tester.pump();
     }
+    await tester.ensureVisible(find.byKey(const Key('p3-variable')));
     await tester.tap(find.byKey(const Key('p3-variable')));
     await tester.pump();
     expect(find.textContaining('你觉得是哪里不一样'), findsOneWidget);

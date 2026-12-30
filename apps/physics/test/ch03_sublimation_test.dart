@@ -152,7 +152,10 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const Key('ch3s5-next')));
     await tester.pump();
-    // 6 次作答、5 对 1 错（83%）→ 2★。
+    // 每题只记第一次：5 题 4 对 1 错（80%）→ 过关；结算不再出现「4/6」（PH-IN-173）。
     expect(find.textContaining('应用关已通过'), findsOneWidget);
+    expect(find.textContaining('/ 6'), findsNothing);
+    expect(find.textContaining('/6'), findsNothing);
+    expect(find.textContaining('4 / 5'), findsWidgets);
   });
 }

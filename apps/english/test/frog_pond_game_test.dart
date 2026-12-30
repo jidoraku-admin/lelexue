@@ -53,7 +53,7 @@ List<String> padWords(Unit unit) => [
 /// 读出页面顶部的剩余命数。
 int lives() {
   final header = find.textContaining('进度 ').evaluate().first.widget as Text;
-  return '❤'.allMatches(header.data!).length;
+  return int.parse(RegExp(r'生命 (\d)/3').firstMatch(header.data!)!.group(1)!);
 }
 
 Future<void> tapWord(WidgetTester tester, String en) async {
