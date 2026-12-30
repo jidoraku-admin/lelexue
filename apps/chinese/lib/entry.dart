@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
+import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/game_kit/game_kit.dart';
@@ -2004,8 +2005,28 @@ class _ChineseEntryState extends State<ChineseEntry> {
     );
   }
 
+  /// 当前学习位置跟着本页的单元、课走（反馈入口据此补单元、课）。
+  /// 练习、学习、阅读等页都是从这里压栈，进入前最近一次构建已写好位置。
+  void _syncLocation() {
+    if (_toc == null) return;
+    final unit = '$_unit';
+    final lesson = _lesson;
+    if (lesson == null) {
+      if (LearningLocation.subject != 'chinese' ||
+          LearningLocation.unit != unit ||
+          LearningLocation.lesson != null) {
+        LearningLocation.enterUnit('chinese', unit);
+      }
+    } else if (LearningLocation.subject != 'chinese' ||
+        LearningLocation.unit != unit ||
+        LearningLocation.lesson != '$lesson') {
+      LearningLocation.enterLesson('chinese', unit, '$lesson');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    _syncLocation();
     final unit = _unit;
     if (_toc == null) {
       return LessonScaffold(

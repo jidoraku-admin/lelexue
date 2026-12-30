@@ -10,6 +10,10 @@ on:
         description: "每条尝试的语速/噪声组合数（每组再试 4 种结尾标点）"
         required: true
         default: "12"
+      mode:
+        description: "full=重生成并择优；carrier=只对上次报告里 failed 的做句内验证（不改音频，写 english-audio-carrier-report.json）"
+        required: true
+        default: full
       wbs:
         description: "WBS 行号（写入提交信息）"
         required: true
@@ -25,6 +29,9 @@ jobs:
     timeout-minutes: 120
     env:
       GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+      VARIANTS: ${{ inputs.variants }}
+      MODE: ${{ inputs.mode }}
+      WBS: ${{ inputs.wbs }}
     steps:
       - uses: actions/checkout@v4
 
@@ -52,15 +59,22 @@ jobs:
 
       - name: 重生成并择优
         run: |
-          python3 scripts/english/regen_audio.py \
-            --model voices/en_US-amy-medium.onnx --asr-dir asr \
-            --variants "${{ inputs.variants }}"
+          if [ "$MODE" = carrier ]; then
+            python3 scripts/english/regen_audio.py \
+              --model voices/en_US-amy-medium.onnx --asr-dir asr \
+              --carrier-for docs/data/english-audio-regen-report.json \
+              --report docs/data/english-audio-carrier-report.json
+          else
+            python3 scripts/english/regen_audio.py \
+              --model voices/en_US-amy-medium.onnx --asr-dir asr \
+              --variants "$VARIANTS"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
           name: english-audio-regen
           path: |
-            docs/data/english-audio-regen-report.json
+            docs/data/english-audio-*-report.json
             apps/english/assets/audio
 
       - name: 推送分支并开 PR
@@ -69,9 +83,9 @@ jobs:
           git config user.name "claude[bot]"
           git config user.email "noreply@anthropic.com"
           git checkout -b "$branch"
-          git add apps/english/assets/audio docs/data/english-audio-regen-report.json
-          git commit -m "feat(english): 配音重生成并经两模型识别择优（${{ inputs.wbs }}）"
+          git add apps/english/assets/audio docs/data/english-audio-regen-report.json docs/data/english-audio-carrier-report.json 2>/dev/null || git add -A apps/english/assets/audio docs/data
+          git commit -m "feat(english): 配音重生成并经两模型识别择优（${WBS}）"
           git push origin "$branch"
           gh pr create --base main --head "$branch" \
-            --title "feat(english): 配音重生成并经两模型识别择优（${{ inputs.wbs }}）" \
+            --title "feat(english): 配音重生成并经两模型识别择优（${WBS}）" \
             --body "由 english-audio-regen 工作流重生成：同一声线 en_US-amy-medium，每条多版本，Whisper base.en 与 Zipformer 都识别正确才采用，慢速档同步重做。未通过的见 docs/data/english-audio-regen-report.json。"
