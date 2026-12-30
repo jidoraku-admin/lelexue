@@ -7,6 +7,7 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
+import 'package:shared/exam.dart' show ExamScope;
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -34,6 +35,7 @@ import 'data/mastery_sender.dart';
 import 'data/progress_sync.dart';
 import 'data/story_loader.dart';
 import 'data/unit_loader.dart';
+import 'exam/chinese_exam.dart';
 import 'domain/chinese_growth.dart';
 import 'domain/chinese_progress.dart';
 import 'domain/unit_data.dart';
@@ -862,6 +864,82 @@ class _ChineseEntryState extends State<ChineseEntry> {
     _growthRepo?.save(_growth);
     if (widget.masterySender != null) _publisher.flush();
   }
+
+  /// 考试：本课是否「学」过且「练」过（≈2★）。
+  bool _lessonReadyForExam(int unit, int lesson) {
+    final done = _done[unit] ?? const <String>{};
+    return lessonLearned(done, lesson) && lessonPracticeDone(done, lesson);
+  }
+
+  /// 打开单元测试、期中、期末：读 spec 与题库，算还差几课，不锁死（全解锁恒开放）。
+  Future<void> _openExam(ExamScope scope, String title) async {
+    try {
+      final spec = await loadChineseExamSpec(edition: widget.edition, volume: widget.volume);
+      final unitIds = [for (final u in spec.unitsIn(scope)) u.unitId];
+      final bank = await loadChineseExamBank(unitIds, volume: widget.volume);
+      var remaining = 0;
+      for (final id in unitIds) {
+        final n = chineseExamUnitNo(id);
+        if (n == null) continue;
+        for (final l in _toc!.lessonsOf(n)) {
+          if (!_lessonReadyForExam(n, l.no)) remaining++;
+        }
+      }
+      if (!mounted) return;
+      await openChineseExam(
+        context,
+        userId: widget.userId,
+        storage: widget.storage ?? ProgressStorageHolder.current,
+        scope: scope,
+        title: title,
+        spec: spec,
+        bank: bank,
+        readiness: chineseExamReadiness(remaining, unlockAll: widget.unlockAll),
+        onStudyLesson: (id) {
+          final ref = chineseExamLessonRef(id);
+          if (ref == null || !mounted) return;
+          setState(() {
+            if (ref.unit != _unit) {
+              _unit = ref.unit;
+              _rounds = const [];
+              _data = _loadUnit(ref.unit);
+            }
+            _lesson = ref.lesson;
+          });
+          _loadRounds(ref.unit);
+        },
+      );
+    } catch (_) {
+      _lampHint('考试题暂时读不到，稍后再试');
+    }
+  }
+
+  Widget _examButton(Key key, String label, ExamScope scope, String title) => Padding(
+    padding: const EdgeInsets.only(right: 8, bottom: 8),
+    child: LxButton.secondary(
+      key: key,
+      label: label,
+      expand: false,
+      onPressed: () => _openExam(scope, title),
+    ),
+  );
+
+  /// 单元页末尾：本单元的单元测试，以及期中、期末。
+  List<Widget> _examEntries(int unit) => [
+    const SizedBox(height: 8),
+    Wrap(
+      children: [
+        _examButton(
+          const ValueKey('open-unit-exam'),
+          '单元测试',
+          ExamScope.unit('u${unit.toString().padLeft(2, '0')}'),
+          '第 $unit 单元 单元测试',
+        ),
+        _examButton(const ValueKey('open-midterm-exam'), '期中考试', const ExamScope.midterm(), '期中考试'),
+        _examButton(const ValueKey('open-final-exam'), '期末考试', const ExamScope.final_(), '期末考试'),
+      ],
+    ),
+  ];
 
   void _push(Widget page) =>
       Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
@@ -2204,6 +2282,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                           ),
                         ),
                         ..._unitPlayEntries(),
+                        ..._examEntries(unit),
                       ] else ...[
                         LxButton.secondary(
                           key: const ValueKey('lesson-back'),

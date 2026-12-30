@@ -14,7 +14,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.pinyin"
+        "chinese.g3.v1.u04.k201"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -58,7 +58,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.pinyin"
+        "chinese.g3.v1.u04.k201"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -102,7 +102,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.pinyin"
+        "chinese.g3.v1.u04.k201"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -146,7 +146,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.word"
+        "chinese.g3.v1.u04.k202"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -190,7 +190,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.word"
+        "chinese.g3.v1.u04.k202"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -234,7 +234,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.sentence"
+        "chinese.g3.v1.u04.k203"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -278,7 +278,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.sentence"
+        "chinese.g3.v1.u04.k203"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -322,7 +322,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.sentence"
+        "chinese.g3.v1.u04.k203"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -366,7 +366,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.pinyin"
+        "chinese.g3.v1.u04.k204"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -410,7 +410,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.pinyin"
+        "chinese.g3.v1.u04.k204"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -454,7 +454,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.pinyin"
+        "chinese.g3.v1.u04.k204"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -498,7 +498,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.word"
+        "chinese.g3.v1.u04.k205"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -542,7 +542,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.word"
+        "chinese.g3.v1.u04.k205"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -586,7 +586,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.word"
+        "chinese.g3.v1.u04.k205"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -630,7 +630,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.sentence"
+        "chinese.g3.v1.u04.k206"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -674,7 +674,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.sentence"
+        "chinese.g3.v1.u04.k206"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -718,7 +718,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.sentence"
+        "chinese.g3.v1.u04.k206"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -762,7 +762,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.pinyin"
+        "chinese.g3.v1.u04.k207"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -806,7 +806,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.pinyin"
+        "chinese.g3.v1.u04.k207"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -850,7 +850,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.pinyin"
+        "chinese.g3.v1.u04.k207"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -894,7 +894,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.word"
+        "chinese.g3.v1.u04.k208"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -938,7 +938,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.word"
+        "chinese.g3.v1.u04.k208"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -982,7 +982,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.word"
+        "chinese.g3.v1.u04.k208"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1026,7 +1026,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.sentence"
+        "chinese.g3.v1.u04.k209"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1070,7 +1070,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.sentence"
+        "chinese.g3.v1.u04.k209"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1114,7 +1114,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.sentence"
+        "chinese.g3.v1.u04.k209"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1158,7 +1158,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l04.extend"
+        "chinese.g3.v1.u04.k210"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1202,7 +1202,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l04.extend"
+        "chinese.g3.v1.u04.k210"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1246,7 +1246,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l04.extend"
+        "chinese.g3.v1.u04.k210"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1290,7 +1290,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l04.element"
+        "chinese.g3.v1.u04.k211"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1334,7 +1334,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l04.element"
+        "chinese.g3.v1.u04.k211"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1378,7 +1378,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l04.element"
+        "chinese.g3.v1.u04.k211"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
