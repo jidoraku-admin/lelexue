@@ -48,7 +48,10 @@ void main() {
     await tester.ensureVisible(open);
     await tester.tap(open);
     await tester.pumpAndSettle();
-    expect(find.text('共 10 条，点「慢读」听一听；___ 处换成学过的词。'), findsOneWidget);
+    expect(
+      find.text('共 10 条，点句子或「听」听正常语速，点「慢读」听慢速；___ 处换成学过的词。'),
+      findsOneWidget,
+    );
     expect(find.byKey(const ValueKey<String>('sentence-0')), findsOneWidget);
     expect(
       find.byKey(const ValueKey<String>('sentence-slow-0')),
@@ -88,6 +91,8 @@ void main() {
     await tester.tap(open);
     await tester.pumpAndSettle();
     final go = find.byKey(const ValueKey<String>('sentence-blocks-2'));
+    await tester.ensureVisible(go);
+    await tester.pumpAndSettle();
     expect(go, findsOneWidget);
     expect(
       find.byKey(const ValueKey<String>('sentence-blocks-1')),
@@ -99,5 +104,55 @@ void main() {
       find.byKey(const ValueKey<String>('sentence-blocks-listen')),
       findsOneWidget,
     );
+  });
+
+  test('Unit 1～6 每条重点句型都有正常语速和慢速音频（点「听」「慢读」真能响）', () {
+    final asset = File('assets/data/pep/unit_sentences.json')
+        .readAsStringSync();
+    final index = (jsonDecode(
+      File('assets/audio/audio_index.json').readAsStringSync(),
+    ) as Map).cast<String, String>();
+    final units = (jsonDecode(asset) as Map);
+    var n = 0;
+    for (var u = 1; u <= 6; u++) {
+      for (final t in parseUnitSentences(asset, 'Unit $u')) {
+        n++;
+        final key = speakableText(t);
+        expect(index[t] ?? index[key], isNotNull, reason: 'Unit $u 听：$t');
+        expect(
+          index['slow|$t'] ?? index['slow|$key'],
+          isNotNull,
+          reason: 'Unit $u 慢读：$t',
+        );
+        final f = index[t] ?? index[key];
+        expect(File('assets/audio/$f').existsSync(), isTrue, reason: f);
+      }
+    }
+    expect(n, greaterThan(30));
+    expect(units, isNotEmpty);
+  });
+
+  testWidgets('重点句型页：每条都有「听」按钮，点句子也会读', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    SpeechPlayer.enabled = false;
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: LessonListPage(assetPath: 'assets/data/pep/unit1.json'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final open = find.byKey(const ValueKey<String>('open-unit-sentences'));
+    await tester.ensureVisible(open);
+    await tester.tap(open);
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 10; i++) {
+      await tester.ensureVisible(find.byKey(ValueKey<String>('sentence-$i')));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(ValueKey<String>('sentence-listen-$i')),
+        findsOneWidget,
+      );
+      expect(find.byKey(ValueKey<String>('sentence-tap-$i')), findsOneWidget);
+    }
   });
 }
