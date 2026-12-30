@@ -4,7 +4,7 @@
     {
       "id": "chemistry.g9.v1.u02.build.001",
       "unit": 2,
-      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k032",
       "itemType": "build",
       "level": 2,
       "title": "B2-1 排水法收集氧气的装配",
@@ -33,7 +33,7 @@
     {
       "id": "chemistry.g9.v1.u02.build.002",
       "unit": 2,
-      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k032",
       "itemType": "build",
       "level": 2,
       "title": "B2-2 加热固体制取氧气的装配",

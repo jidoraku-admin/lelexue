@@ -4,7 +4,7 @@
     {
       "id": "chemistry.g9.v1.u04.build.001",
       "unit": 4,
-      "knowledgePointId": "chemistry.g9.v1.u04.k002",
+      "knowledgePointId": "chemistry.g9.v1.u04.k013",
       "itemType": "build",
       "level": 2,
       "title": "X4-4 自制净水器的材料层",
@@ -82,7 +82,7 @@
     {
       "id": "chemistry.g9.v1.u05.build.001",
       "unit": 5,
-      "knowledgePointId": "chemistry.g9.v1.u05.k008",
+      "knowledgePointId": "chemistry.g9.v1.u05.k006",
       "itemType": "build",
       "level": 2,
       "title": "X5-1 简易供氧器的部件",
