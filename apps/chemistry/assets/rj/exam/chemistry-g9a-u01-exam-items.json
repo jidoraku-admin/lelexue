@@ -3,7 +3,7 @@
     "format": "question-model v1（单元测试专用题）",
     "subject": "chemistry",
     "unit": "第 1 单元 走进化学世界",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题，不复制教材原文；status=draft，需独立核对后方可发布；覆盖 KP-001～KP-031 共 31 个知识点，每个知识点 2～3 题（3 题的：KP-002、KP-004、KP-007、KP-008、KP-010、KP-011、KP-013、KP-016、KP-018、KP-020、KP-021、KP-024、KP-025、KP-029；其余 2 题），共 76 题"
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题，不复制教材原文；status=draft，需独立核对后方可发布；覆盖 KP-001～KP-031 共 31 个知识点，每个知识点 2～3 题（3 题的：KP-002、KP-003、KP-004、KP-007、KP-008、KP-010、KP-011、KP-013、KP-016、KP-018、KP-020、KP-021、KP-024、KP-025、KP-029；其余 2 题），共 78 题"
   },
   "items": [
     {
@@ -3297,6 +3297,138 @@
       },
       "explanation": {
         "text": "该反应有气泡、固体减少，溶液不会变蓝。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chemistry.g9.v1.u01.e081",
+      "subject": "chemistry",
+      "stage": "junior",
+      "grade": 9,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chemistry.g9.v1.u01.KP-003"
+      ],
+      "itemType": "chemistry.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下列哪一项属于我国古代在化学工艺方面的重大成就？"
+      },
+      "options": [
+        {
+          "text": "烧制陶瓷"
+        },
+        {
+          "text": "发射人造卫星"
+        },
+        {
+          "text": "发现电子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "烧制陶瓷是我国古代重要的化学工艺成就；发射卫星和发现电子不属于古代化学工艺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chemistry.g9.v1.u01.e082",
+      "subject": "chemistry",
+      "stage": "junior",
+      "grade": 9,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chemistry.g9.v1.u01.KP-003"
+      ],
+      "itemType": "chemistry.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "我国科学家屠呦呦因发现哪种药物而获得诺贝尔奖？"
+      },
+      "options": [
+        {
+          "text": "青蒿素"
+        },
+        {
+          "text": "青霉素"
+        },
+        {
+          "text": "阿司匹林"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "屠呦呦发现青蒿素，用于治疗疟疾，并因此获得诺贝尔生理学或医学奖。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chemistry.g9.v1.u01.e083",
+      "subject": "chemistry",
+      "stage": "junior",
+      "grade": 9,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chemistry.g9.v1.u01.KP-003"
+      ],
+      "itemType": "chemistry.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下列哪一项属于我国古代四大发明中与化学密切相关的成就？"
+      },
+      "options": [
+        {
+          "text": "火药"
+        },
+        {
+          "text": "指南针"
+        },
+        {
+          "text": "地动仪"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "火药的制造涉及物质的化学变化；指南针利用磁性，地动仪是测地震的仪器，且不在四大发明之列。"
       },
       "source": {
         "origin": "original",
