@@ -1,8 +1,9 @@
 // PH-IN-45 / PH-IN-59 紧扣教材：每节教材知识点清单（docs/data/physics-g8a-lesson-kp-map.json）覆盖校验，合并门槛。
 // 口径（0085、0087）：逐点实测，不信自填字段。
-// 1) 6 章 28 节，章节号、课名与 catalog.json 一致，共 192 个知识点（主线 148、拓展 44）；
+// 1) 6 章 28 节，章节号、课名与 catalog.json 一致，共 206 个知识点（主线 153、拓展 53；2026-12-30 按教材复核改定稿：
+//    新增 13 个了解点并拆出 2.1.9，1.3.4、1.4.2、5.4.3、6.1.7 改主线），其中已覆盖 192、缺口 14；
 // 2) 已覆盖点：页码非空、PDF 页 = 书内页 + 7，学页有对应内容；主线至少 2 道题，拓展点（kind=extension）至少 1 道题，题 id 真实存在；
-// 3) 缺口与超纲项都写明对应 WBS 行；缺口数只许减少；
+// 3) 缺口与超纲项都写明对应 WBS 行；缺口数只许减少（基线 14，均为复核新增点，补行 PH-IN-200）；
 // 4) 每节至少有一个已覆盖点；
 // 5) 复习库近重复题检查：同一复习库内题干加选项、或仅题干的字符二元组 Dice 相似度 >= 0.75 视为同题多写，不许有。
 import 'dart:convert';
@@ -53,7 +54,7 @@ void main() {
   final rowRe = RegExp(r'^PH-IN-\d+$');
   final chapters = map['chapters'] as List;
 
-  test('清单覆盖 6 章 28 节，章节号与课名与 catalog 一致，共 192 点', () {
+  test('清单覆盖 6 章 28 节，章节号与课名与 catalog 一致，共 206 点（已覆盖 192、缺口 14）', () {
     final units = catalog['units'] as List;
     expect(chapters.length, units.length);
     var lessons = 0;
@@ -71,10 +72,13 @@ void main() {
       }
     }
     expect(lessons, 28);
-    expect(points, 192);
+    expect(points, 206);
     final c = map['counts'] as Map;
-    expect(c['main'], 148);
-    expect(c['ext'], 44);
+    expect(c['points'], 206);
+    expect(c['main'], 153);
+    expect(c['ext'], 53);
+    expect(c['covered'], 192);
+    expect(c['gaps'], 14);
   });
 
   test('已覆盖的主线点：页码双写，学页有内容，至少 2 道真实存在的题', () {
@@ -136,8 +140,8 @@ void main() {
     for (final o in map['outOfScope'] as List) {
       expect(rowRe.hasMatch(o['removeRow'] as String), true, reason: '${o['item']} 缺移出行');
     }
-    // 基线（PH-IN-59 实测 13 处：主线 8、拓展 5）；补齐后降到 0，只许减少、不许增加。
-    expect(gaps <= 13, true, reason: '缺口数 $gaps 超过基线 13');
+    // 基线（2026-12-30 教材复核新增 14 处：拓展 13、主线 1，补行 PH-IN-200）；补齐后降到 0，只许减少、不许增加。
+    expect(gaps <= 14, true, reason: '缺口数 $gaps 超过基线 14');
   });
 
   test('教材页码在 1–170 之内（书内页 ≤ 163）', () {
@@ -175,7 +179,7 @@ void main() {
     expect(seen.isNotEmpty, true);
   });
 
-  test('人工题表覆盖全部 192 个教材知识点，且题 id 真实存在', () {
+  test('人工题表覆盖全部 192 个已覆盖的教材知识点，且题 id 真实存在', () {
     final kp = _json('tool/kp_questions.json') as Map<String, dynamic>;
     final pts = kp['points'] as Map<String, dynamic>;
     expect(pts.length, 192);
