@@ -243,21 +243,20 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
 
   /// 每屏一排图（EN-T-702）：词图或本单元插图，没有只剩文字的屏。
   Widget _pictures(LearnScreen s) {
-    // 第 1 屏是场景屏：用本课的课图（有就不再放抽象的单元小图）。
-    if (_index == 0 &&
-        s.type == LearnScreenType.scene &&
-        lessonSceneAsset(widget.script.lessonId) != null) {
+    final assets = learnPictureAssets(s, widget.script.lessonId);
+    // 没有词图、只剩单元抽象小图的屏（第 1 屏场景屏、小活动屏）：改用本课课图。
+    final onlyUnitArt = assets.length == 1 && assets.first.contains('/units/');
+    if (onlyUnitArt && lessonSceneAsset(widget.script.lessonId) != null) {
       return Padding(
         key: const Key('learn-pictures'),
         padding: const EdgeInsets.only(bottom: 12),
         child: LessonSceneImage(
           key: const Key('learn-scene-image'),
           lessonId: widget.script.lessonId,
-          learn: true,
+          learn: _index == 0,
         ),
       );
     }
-    final assets = learnPictureAssets(s, widget.script.lessonId);
     final size = assets.length == 1 ? 160.0 : 96.0;
     return Padding(
       key: const Key('learn-pictures'),
