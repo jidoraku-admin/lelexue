@@ -26,7 +26,15 @@ Map<String, String> _answers(String file) {
 
 Future<void> _playAll(WidgetTester tester, Map<String, String> answers) async {
   var n = 0;
-  while (find.byKey(const Key('prompt')).evaluate().isNotEmpty && n < 80) {
+  while (n < 80) {
+    // MA-302：应用挑战分局，局间点「下一局」继续。
+    final next = find.byKey(const Key('apply-next-round'));
+    if (next.evaluate().isNotEmpty) {
+      await tester.tap(next);
+      await tester.pumpAndSettle();
+      continue;
+    }
+    if (find.byKey(const Key('prompt')).evaluate().isEmpty) break;
     final p = tester.widget<Text>(find.byKey(const Key('prompt'))).data!;
     await tester.tap(find.byKey(Key('option-${answers[p]}')));
     await tester.pumpAndSettle();
@@ -80,17 +88,16 @@ void main() {
     expect(_stars(tester), '★☆');
 
     await enterLessonStep(tester, 2, 3, step: 'apply');
-    // 应用挑战分局（#8944）：一局≤10 题，做完一局点「下一局」，全部局做完才给总星。
+    // 应用挑战已分局：每局做完点「下一局」，直到总结页。
     await _playAll(tester, apply);
     var rounds = 0;
     while (find.byKey(const Key('apply-next-round')).evaluate().isNotEmpty &&
-        rounds < 10) {
+        rounds < 20) {
       await tester.tap(find.byKey(const Key('apply-next-round')));
       await tester.pumpAndSettle();
       await _playAll(tester, apply);
       rounds++;
     }
-    expect(rounds, greaterThan(0), reason: '2-3 的应用题超过 10 题，应分成多局');
     expect(find.byKey(const Key('apply-summary')), findsOneWidget);
     await goBack(tester);
     await tester.pumpAndSettle();

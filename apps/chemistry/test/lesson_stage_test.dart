@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 const _cases = {
   'u04l2': ('u04.l2', 'electrolysis'),
   'u06l3': ('u06.l3', 'co2Prep'),
+  'u07a4': ('u07.a4', 'burnBlocks'),
+  'u07l1': ('u07.l1', 'burnCopper'),
 };
 
 void main() {
