@@ -5,6 +5,11 @@ name: 语文生字单字读音生成（Piper，CH-73，参照决定 0068）
 # 各单元 charCards 补齐后可再次手动派发，已存在的字会重新生成并覆盖。
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: 只补这些字（留空=全部重新生成）
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -35,7 +40,7 @@ jobs:
           python -m piper.download_voices --download-dir voices zh_CN-huayan-medium
 
       - name: 生成并校验
-        run: python3 apps/chinese/tool/gen_char_voice.py --voices-dir voices
+        run: python3 apps/chinese/tool/gen_char_voice.py --voices-dir voices ${{ inputs.only != '' && format('--only {0}', inputs.only) || '' }}
 
       - name: 在 pubspec 登记音频目录
         run: |
