@@ -206,8 +206,8 @@ class _ExamHallPageState extends State<ExamHallPage> {
     if (s is ListenPlaceStage) {
       // 不再把位置名一个个列在题面上（列出来就能对着中文答，不用听）；位置名只在场景里的格子上。
       return s.round.current.also == null
-          ? '听指令，拿一张牌（牌都一样）放到对应的位置上（只放一张）'
-          : '听两句指令，拿两张牌（牌都一样），分别放到对应的两个位置上';
+          ? '听句子，拿一张牌（牌都一样）放到对应的位置上（只放一张）'
+          : '听两句句子，拿两张牌（牌都一样），分别放到对应的两个位置上';
     }
     return '';
   }
