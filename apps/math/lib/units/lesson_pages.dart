@@ -624,6 +624,19 @@ List<LessonStepKind> orderStepsForLesson(
   ];
 }
 
+/// 「闯」地图上的关：本课全部操作玩法（最多 [kMaxChallengeStages] 关，不静默截断声明过的玩法）；
+/// 没有操作玩法时闯＝应用挑战，没有应用挑战就用全部步骤。
+const int kMaxChallengeStages = 6;
+
+List<LessonStepKind> challengeKindsOf(List<LessonStepKind> steps) {
+  final ops = steps.where((k) => !_isChoiceStep(k)).toList();
+  // 没有操作玩法时闯＝应用挑战（不再把基础练习同一套题当闯）。
+  final choice = steps.contains(LessonStepKind.apply)
+      ? [LessonStepKind.apply]
+      : steps;
+  return (ops.isEmpty ? choice : ops).take(kMaxChallengeStages).toList();
+}
+
 class _LessonStepsPageState extends State<LessonStepsPage> {
   @override
   void initState() {
@@ -718,12 +731,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
 
   // 「闯」：本课操作玩法串成一张地图（没有操作玩法时用全部步骤），做完一关回到地图。
   void _openChallenge(LessonSpec lesson, List<LessonStepKind> steps) {
-    final ops = steps.where((k) => !_isChoiceStep(k)).toList();
-    // 没有操作玩法时闯＝应用挑战（不再把基础练习同一套题当闯）。
-    final choice = steps.contains(LessonStepKind.apply)
-        ? [LessonStepKind.apply]
-        : steps;
-    final kinds = (ops.isEmpty ? choice : ops).take(6).toList();
+    final kinds = challengeKindsOf(steps);
     final stages = [
       for (final k in kinds)
         MapStage(
