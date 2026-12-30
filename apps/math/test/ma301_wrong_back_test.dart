@@ -127,6 +127,24 @@ Future<void> _check(
 }
 
 void main() {
+  test('数据：每课每个知识点都有一屏真正讲它（不只出现在小检查和要点里），回去看落在那一屏', () {
+    for (var u = 1; u <= 7; u++) {
+      final raw = File('$_g/learn/unit0$u.json').readAsStringSync();
+      for (final e in parseLearnUnit(raw).entries) {
+        final lesson = e.value;
+        for (final kp in lesson.kpNames.keys) {
+          final at = lesson.screenFor(kp);
+          final s = lesson.screens[at];
+          expect(
+            s.kps.contains(kp) && s.type != 'check' && s.type != 'keypoints',
+            isTrue,
+            reason: '${e.key} $kp 回到第 ${at + 1} 屏（${s.type}）没有讲它',
+          );
+        }
+      }
+    }
+  });
+
   for (final size in const [Size(1905, 840), Size(360, 640)]) {
     final tag = '${size.width.toInt()}×${size.height.toInt()}';
     testWidgets('基础练习 u3l2 答错 → 回到讲该点的屏 → 同点备用题 → 题号只前进一格（$tag）',
