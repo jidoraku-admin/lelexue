@@ -3407,17 +3407,17 @@
    "itemType": "physics.exam_choice",
    "difficulty": 3,
    "stem": {
-    "text": "某望远镜物镜焦距 60 cm，目镜焦距 20 cm，放大倍率是？"
+    "text": "下列关于望远镜成像的说法，正确的是？"
    },
    "options": [
     {
-     "text": "1/3 倍"
+     "text": "物镜成放大的虚像，目镜把它缩小"
     },
     {
-     "text": "3 倍"
+     "text": "物镜成缩小的实像，目镜把这个像放大"
     },
     {
-     "text": "80 倍"
+     "text": "物镜和目镜都成缩小的像"
     }
    ],
    "answer": {
@@ -3428,7 +3428,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "60÷20=3。"
+    "text": "物镜先成一个缩小的实像，目镜像放大镜一样再把它放大。"
    },
    "source": {
     "origin": "original",
@@ -3451,17 +3451,17 @@
    "itemType": "physics.exam_choice",
    "difficulty": 3,
    "stem": {
-    "text": "要使望远镜的放大倍率变大，下列做法正确的是？"
+    "text": "用望远镜看远处的物体更清楚，是因为像对眼睛的？"
    },
    "options": [
     {
-     "text": "换焦距更长的目镜"
+     "text": "距离变小"
     },
     {
-     "text": "换更小的物镜"
+     "text": "亮度变大"
     },
     {
-     "text": "换焦距更长的物镜"
+     "text": "视角变大"
     }
    ],
    "answer": {
@@ -3472,7 +3472,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "倍率=f物/f目，增大 f物或减小 f目。"
+    "text": "物镜所成的像虽小，经目镜放大后对眼睛的视角变大，所以看得更清楚。"
    },
    "source": {
     "origin": "original",
@@ -3516,7 +3516,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "物镜焦距长、直径大，收集光多、倍率大。"
+    "text": "物镜选焦距较长、直径较大的凸透镜，是望远镜的常见做法。"
    },
    "source": {
     "origin": "original",

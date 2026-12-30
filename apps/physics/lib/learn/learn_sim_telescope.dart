@@ -1,19 +1,14 @@
-// 学习屏只读望远镜演示（PH-IN-39 R0）：选物镜、目镜焦距，看镜筒长度与放大倍数。不判星、不记进度。
+// 学习屏只读望远镜演示（PH-IN-39 R0）：选物镜、目镜焦距，看镜筒长度。不判星、不记进度。
+// 不显示放大倍数：课本第 131 页只见「放大倍率」字样，公式待核（见 docs/source-texts/physics-g8a-ch03-06-page-index.md）。
 import 'package:material_ui/material_ui.dart';
-
-/// 望远镜放大倍数 ≈ 物镜焦距 / 目镜焦距。
-double telescopeMagnification(int objectiveCm, int eyepieceCm) =>
-    objectiveCm / eyepieceCm;
 
 /// 镜筒长度 ≈ 两镜焦距之和。
 int telescopeTubeCm(int objectiveCm, int eyepieceCm) =>
     objectiveCm + eyepieceCm;
 
 String telescopeReadout(int objectiveCm, int eyepieceCm) {
-  final m = telescopeMagnification(objectiveCm, eyepieceCm);
   final tube = telescopeTubeCm(objectiveCm, eyepieceCm);
-  return '镜筒约 $tube cm，放大约 ${m.toStringAsFixed(0)} 倍：'
-      '物镜焦距越长、目镜焦距越短，看得越大';
+  return '镜筒约 $tube cm：物镜先成一个缩小的实像，目镜再把它放大，视角变大';
 }
 
 class LearnTelescopeSim extends StatefulWidget {
