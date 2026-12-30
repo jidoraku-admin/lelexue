@@ -15,6 +15,7 @@ import 'package:shared/progress/persistent_progress_storage.dart'
     show ProgressStorageHolder;
 
 import 'package:shared/explain/explain.dart';
+import 'package:shared/feedback/feedback.dart' show LearningLocation;
 
 import 'learn/learn_explain.dart';
 import 'physics_toast.dart';
@@ -287,6 +288,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   @override
   void initState() {
     super.initState();
+    LearningLocation.enterSubject('physics');
     PhysicsCatalog.ensureLoaded(edition: widget.edition, volume: widget.volume)
         .then((_) {
           _initRepos();
@@ -824,21 +826,30 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   List<List<Widget>> _lessonBlocks(int ch, List<_Item> items) => [
     for (var l = 1; l <= physicsLessons[ch]!.length; l++)
       [
-        Padding(
-          padding: const EdgeInsets.only(top: 16),
-          child: _lessonTile(ch, l),
+        _locate(
+          ch,
+          l,
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: _lessonTile(ch, l),
+          ),
         ),
-        if (_learn.containsKey(lessonKey(ch, l))) _button(_learnItem(ch, l)),
+        if (_learn.containsKey(lessonKey(ch, l)))
+          _locate(ch, l, _button(_learnItem(ch, l))),
         for (final i in items.where((i) => i.lesson == l))
-          _button(
-            _practiceLocked(ch, l)
-                ? (
-                    key: i.key,
-                    label: i.label + _h('learnFirstSuffix'),
-                    onTap: null,
-                    lesson: i.lesson,
-                  )
-                : i,
+          _locate(
+            ch,
+            l,
+            _button(
+              _practiceLocked(ch, l)
+                  ? (
+                      key: i.key,
+                      label: i.label + _h('learnFirstSuffix'),
+                      onTap: null,
+                      lesson: i.lesson,
+                    )
+                  : i,
+            ),
           ),
       ],
   ];
@@ -858,11 +869,25 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           ),
         ),
       ),
-      _button(i),
+      _locate(ch, 0, _button(i)),
     ],
     for (final i in items.where((i) => i.lesson == 0 && !_isReview(i)))
-      _button(i),
+      _locate(ch, 0, _button(i)),
   ];
+
+  /// 手指按下时先记下当前学习位置（章=单元、课），之后任何页面里的「报告问题」据此补单元、课。
+  Widget _locate(int ch, int l, Widget child) => Listener(
+    behavior: HitTestBehavior.translucent,
+    onPointerDown: (_) {
+      final unit = 'ch${ch.toString().padLeft(2, '0')}';
+      if (l == 0) {
+        LearningLocation.enterUnit('physics', unit);
+      } else {
+        LearningLocation.enterLesson('physics', unit, '$unit-l$l');
+      }
+    },
+    child: child,
+  );
 
   bool _isReview(_Item i) => '${i.key}'.contains('entry-review-');
 

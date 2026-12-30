@@ -202,7 +202,8 @@ class FeedbackSubmission {
   };
 }
 
-enum FeedbackResult { ok, rateLimited, evidenceMissing, piiSuspected, failed }
+/// [queued]：这次没发出去，已存在本机，之后会自动重发。
+enum FeedbackResult { ok, rateLimited, evidenceMissing, piiSuspected, failed, queued }
 
 /// 提交接口。生产实现走 Identity 客户端（POST /feedback，身份由服务端判定）；测试用 [FakeFeedbackClient]。
 abstract class FeedbackClient {
