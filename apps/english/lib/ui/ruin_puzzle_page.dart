@@ -150,45 +150,50 @@ class _RuinPuzzlePageState extends State<RuinPuzzlePage> {
           total: r.total,
           onClose: close,
           report: englishReportButton(gameId: 'ruin_puzzle'),
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                '遗迹石板「${p.title}」碎了，把碎片拖回正确的顺序',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 18),
-              ),
-              SortOrderView(
-                key: ValueKey('ruin-puzzle-${r.index}-${r.engine.hashCode}'),
-                engine: r.engine,
-                submitLabel: '检查',
-                resetLabel: '重来',
-                onSubmitted: _afterSubmit,
-              ),
-              if (_message != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(
-                    _message!,
-                    key: const ValueKey('ruin-puzzle-notice'),
-                    textAlign: TextAlign.center,
+          body: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  '遗迹石板「${p.title}」碎了，把碎片拖回正确的顺序',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: LxTheme.fontFamily,
+                    fontSize: 18,
                   ),
                 ),
-              if (r.itemDone && p.zh.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(p.zh, textAlign: TextAlign.center),
+                SortOrderView(
+                  key: ValueKey('ruin-puzzle-${r.index}-${r.engine.hashCode}'),
+                  engine: r.engine,
+                  submitLabel: '检查',
+                  resetLabel: '重来',
+                  onSubmitted: _afterSubmit,
                 ),
-              if (r.itemDone)
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: LxButton.primary(
-                    key: const ValueKey('ruin-puzzle-next'),
-                    label: r.isFinished ? '看结果' : '下一段',
-                    onPressed: _next,
+                if (_message != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      _message!,
+                      key: const ValueKey('ruin-puzzle-notice'),
+                      textAlign: TextAlign.center,
+                    ),
                   ),
-                ),
-            ],
+                if (r.itemDone && p.zh.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(p.zh, textAlign: TextAlign.center),
+                  ),
+                if (r.itemDone)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: LxButton.primary(
+                      key: const ValueKey('ruin-puzzle-next'),
+                      label: r.isFinished ? '看结果' : '下一段',
+                      onPressed: _next,
+                    ),
+                  ),
+              ],
+            ),
           ),
         );
       },

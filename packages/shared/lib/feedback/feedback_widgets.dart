@@ -130,6 +130,9 @@ class _FeedbackSheetState extends State<FeedbackSheet> {
           _notice = '还差一点依据，请补全后再提交。';
         case FeedbackResult.piiSuspected:
           _notice = '内容里好像有电话或证件号，请去掉。';
+        case FeedbackResult.queued:
+          _done = true;
+          _notice = '没发出去，已保存，会再试。';
         case FeedbackResult.failed:
           _notice = '没发出去，请稍后再试。';
       }

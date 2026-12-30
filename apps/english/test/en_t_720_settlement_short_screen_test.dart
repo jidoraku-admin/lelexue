@@ -6,9 +6,9 @@ import 'package:shared/widgets/settlement_panel.dart';
 
 /// EN-T-720：360×640 等矮屏，结算页「下一步」「再练一次」「回到课」都在可视范围内、互不重叠、点得到。
 void main() {
-  for (final c in [(0, 640.0), (3, 560.0), (8, 640.0), (8, 480.0)]) {
-    testWidgets('360×${c.$2.toInt()}，${c.$1} 个知识点：三个按钮都够得着不叠', (tester) async {
-      tester.view.physicalSize = Size(360, c.$2);
+  for (final c in [(0, 640.0), (3, 560.0), (8, 640.0), (8, 480.0), (8, 840.0)]) {
+    testWidgets('${c.$2 == 840 ? 1905 : 360}×${c.$2.toInt()}，${c.$1} 个知识点：三个按钮都够得着不叠', (tester) async {
+      tester.view.physicalSize = Size(c.$2 == 840 ? 1905 : 360, c.$2);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       var next = 0, replay = 0, back = 0;

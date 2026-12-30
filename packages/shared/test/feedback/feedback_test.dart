@@ -150,6 +150,11 @@ void main() {
     await t.tap(find.text('提交'));
     await t.pumpAndSettle();
     expect(find.textContaining('稍后再试'), findsOneWidget);
+    c.result = FeedbackResult.queued;
+    await t.tap(find.text('提交'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('已保存，会再试'), findsOneWidget);
+    expect(find.textContaining('已收到'), findsNothing);
   });
 
   testWidgets('学生版短句有图标，老师版没有', (t) async {
