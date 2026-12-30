@@ -1,0 +1,194 @@
+{
+ "_meta": {
+  "format": "question-model v1（单元测试专用题：听音）",
+  "subject": "english",
+  "unit": "Making friends",
+  "note": "听音选词；录音只用 docs/data/english-audio-verified-2026-12-30.json 里 verified 或 regenerated_verified 的词；知识点号为服务端编码；status=draft；共 4 题"
+ },
+ "items": [
+  {
+   "id": "en.g3a.v1.u01.l001",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k015"
+   ],
+   "itemType": "english.exam_listen_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "听录音，你听到的是哪个单词？"
+   },
+   "options": [
+    {
+     "text": "name"
+    },
+    {
+     "text": "say"
+    },
+    {
+     "text": "nice"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true,
+    "audio": "audio/nice.wav",
+    "audioLabel": "nice"
+   },
+   "explanation": {
+    "text": "录音读的是 nice。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.l002",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k015"
+   ],
+   "itemType": "english.exam_listen_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "听录音，你听到的是哪个单词？"
+   },
+   "options": [
+    {
+     "text": "good"
+    },
+    {
+     "text": "name"
+    },
+    {
+     "text": "friend"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true,
+    "audio": "audio/name.wav",
+    "audioLabel": "name"
+   },
+   "explanation": {
+    "text": "录音读的是 name。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.l003",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k010"
+   ],
+   "itemType": "english.exam_listen_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "听录音，你听到的是哪个单词？"
+   },
+   "options": [
+    {
+     "text": "friend"
+    },
+    {
+     "text": "say"
+    },
+    {
+     "text": "name"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true,
+    "audio": "audio/say.wav",
+    "audioLabel": "say"
+   },
+   "explanation": {
+    "text": "录音读的是 say。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.l004",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k010"
+   ],
+   "itemType": "english.exam_listen_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "听录音，你听到的是哪个单词？"
+   },
+   "options": [
+    {
+     "text": "nice"
+    },
+    {
+     "text": "say"
+    },
+    {
+     "text": "good"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true,
+    "audio": "audio/good.wav",
+    "audioLabel": "good"
+   },
+   "explanation": {
+    "text": "录音读的是 good。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
