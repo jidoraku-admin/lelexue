@@ -2,6 +2,7 @@
 // 手机单列、宽屏两列）。360、390、1280 三种宽度自查。
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/widgets/widgets.dart' show ProgressRing;
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_math/entry.dart';
 import 'package:lelexue_math/unit01/judge.dart';
@@ -36,11 +37,11 @@ void main() {
       final size = tester.getSize(card);
       expect(size.height, greaterThanOrEqualTo(56));
       expect(size.width, lessThanOrEqualTo(840));
-      if (w > 840) {
-        // 居中：左右留白相等。
+      if (w > 1000) {
+        // 宽屏：1200 版心居中，单元目录在左栏（左缘 = 版心左缘 + 16 边距），右栏放进度卡。
         final left = tester.getTopLeft(card).dx;
-        final right = w - tester.getTopRight(card).dx;
-        expect((left - right).abs(), lessThan(1));
+        expect(left, closeTo((w - 1200) / 2 + 16, 1));
+        expect(tester.getTopLeft(find.byType(ProgressRing)).dx, greaterThan(w / 2));
       }
     });
 

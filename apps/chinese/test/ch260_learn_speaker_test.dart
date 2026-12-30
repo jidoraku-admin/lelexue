@@ -17,11 +17,15 @@ UnitLearn _unit(int u) => UnitLearn.fromJson(
 );
 
 void main() {
-  testWidgets('第 15 课第 6 屏只读「蒲」（pu2 没有录音）：喇叭置灰', (t) async {
+  UnitLearn unitOf(int lessonNo) =>
+      [for (var u = 1; u <= 8; u++) _unit(u)]
+          .firstWhere((x) => x.lessons.any((l) => l.lesson == lessonNo));
+
+  testWidgets('第 15 课第 6 屏只读「蒲」：pu2 已有录音，喇叭可点并读「蒲」', (t) async {
     final lesson = _unit(5).lessons.firstWhere((l) => l.lesson == 15);
     final i = 5;
     expect(lesson.screens[i].speak, ['蒲']);
-    expect(CharVoice.hasReading(lesson.charCards['蒲']!.pinyin), isFalse);
+    expect(CharVoice.hasReading(lesson.charCards['蒲']!.pinyin), isTrue);
     final said = <String>[];
     await t.pumpWidget(
       MaterialApp(
@@ -35,17 +39,24 @@ void main() {
     );
     await t.pump();
     final b = t.widget<IconButton>(find.byKey(const ValueKey('learn-speaker')));
-    expect(b.onPressed, isNull);
+    expect(b.onPressed, isNotNull);
+    await t.tap(find.byKey(const ValueKey('learn-speaker')));
+    await t.pump(const Duration(seconds: 5));
+    expect(said, ['蒲']);
   });
 
-  testWidgets('第 15 课第 2 屏混有「蒲」：喇叭可点，只读有录音的字', (t) async {
-    final lesson = _unit(5).lessons.firstWhere((l) => l.lesson == 15);
+  testWidgets('第 17 课第 1 屏混有被停用音节的字：喇叭可点，只读没停用的字', (t) async {
+    CharVoice.unverifiedSyllables.add('bei0');
+    addTearDown(CharVoice.unverifiedSyllables.clear);
+    final lesson = unitOf(17).lessons.firstWhere((l) => l.lesson == 17);
+    expect(lesson.screens[0].speak, contains('臂'));
+    expect(CharVoice.hasReading(lesson.charCards['臂']!.pinyin), isFalse);
     final said = <String>[];
     await t.pumpWidget(
       MaterialApp(
         home: LearnPage(
           lesson: lesson,
-          startScreen: 1,
+          startScreen: 0,
           onComplete: () {},
           onSpeak: said.add,
         ),
@@ -55,7 +66,7 @@ void main() {
     await t.tap(find.byKey(const ValueKey('learn-speaker')));
     await t.pump(const Duration(seconds: 5));
     expect(said, isNotEmpty);
-    expect(said, isNot(contains('蒲')));
+    expect(said, isNot(contains('臂')));
   });
 
   test('读音目录在 pubspec 里声明，且每个可播的读法都有文件（hub 经包路径取）', () {

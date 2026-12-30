@@ -6,6 +6,8 @@
 // 只读；不新增个人信息，不写任何存储。
 import 'dart:convert';
 
+import 'package:shared/growth/lesson_index.dart';
+
 import 'data/english_assets.dart';
 import 'data/english_edition.dart';
 import 'data/english_editions.dart';
@@ -94,3 +96,51 @@ Future<int> englishStartedCount(String userId) async {
 
 /// hub 约定名：`Future<int> dueCount(String userId)`。
 Future<int> dueCount(String userId) => englishDueCount(userId);
+
+/// 本册课表（单元 JSON 里的 lessons，与课列表「Lesson N」同口径）：
+/// 单元序号（按目录顺序）、课序号、课名、挂的知识点。读不到的单元缺席。
+Future<List<LessonRef>> englishLessonRefs() async {
+  final out = <LessonRef>[];
+  final units = await const UnitIndex().load();
+  for (var i = 0; i < units.length; i++) {
+    final raw = await englishBundle.loadString(units[i].assetPath);
+    final lessons = (jsonDecode(raw) as Map<String, dynamic>)['lessons'];
+    if (lessons is! List) continue;
+    for (var j = 0; j < lessons.length; j++) {
+      final l = lessons[j];
+      if (l is! Map) continue;
+      final title = (l['title'] as String?)?.trim() ?? '';
+      final kps = l['knowledgePoints'];
+      out.add(
+        LessonRef(
+          unitNo: i + 1,
+          lessonNo: j + 1,
+          name: title.isEmpty ? 'Lesson ${j + 1}' : title,
+          kpIds: [if (kps is List) for (final k in kps) if (k is String) k],
+        ),
+      );
+    }
+  }
+  return out;
+}
+
+/// 本机已「学」过的课（键 `单元-课`）：与课列表「学」灯同源——有学习记录，或该课步骤已拿过星。
+Future<Set<String>> englishLearnedLessonKeys(String userId) async {
+  final out = <String>{};
+  final units = await const UnitIndex().load();
+  final lessonOf = RegExp(r'^lesson-(\d+)-');
+  for (var i = 0; i < units.length; i++) {
+    final progress = await ProgressStore(unitCode: units[i].code).load();
+    final seen = <int>{};
+    for (final e in progress.stars.entries) {
+      final m = lessonOf.firstMatch(e.key);
+      if (m != null && e.value > 0) seen.add(int.parse(m.group(1)!));
+    }
+    for (var n = 1; n <= 12; n++) {
+      if (seen.contains(n) || progress.hasLearned(n)) {
+        out.add(LessonRef.lessonKey(i + 1, n));
+      }
+    }
+  }
+  return out;
+}

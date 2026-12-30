@@ -226,16 +226,33 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
                               fit: BoxFit.cover,
                               errorBuilder: (_, __, ___) =>
                                   const SizedBox.shrink()),
-                        const Center(
-                          child:
-                              Column(mainAxisSize: MainAxisSize.min, children: [
-                            Icon(Icons.play_circle_fill,
-                                size: 64, color: LxColors.brandStart),
-                            SizedBox(height: 6),
-                            Text('点这里开始看',
-                                style: TextStyle(
-                                    fontSize: 18, color: LxColors.text)),
-                          ]),
+                        // 提示放在画面底部居中、带半透明深色底，不压封面上的文字。
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: Container(
+                              key: const Key('explainVideoCoverHint'),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 8),
+                              decoration: BoxDecoration(
+                                color: const Color(0xB3000000),
+                                borderRadius: BorderRadius.circular(24),
+                              ),
+                              child: const Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(Icons.play_circle_fill,
+                                        size: 32, color: Colors.white),
+                                    SizedBox(width: 8),
+                                    Text('点这里开始看',
+                                        style: TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w700,
+                                            color: Colors.white)),
+                                  ]),
+                            ),
+                          ),
                         ),
                       ]),
                     ),

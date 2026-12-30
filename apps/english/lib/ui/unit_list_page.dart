@@ -3,6 +3,7 @@ import 'dart:async';
 import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/progress/resume_target.dart';
 import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -255,6 +256,21 @@ class _UnitListPageState extends State<UnitListPage> {
     unawaited(AnalyticsRecorder.instance.track(AnalyticsEventType.login));
     // 测试环境全部解锁时不强制新手流程，直接进单元目录；开场可从右上角「开场」按钮进入。
     if (!englishUnlockAll) unawaited(_maybeFirstExperience());
+    _applyResume();
+  }
+
+  /// 首页「继续学」直达：直接打开目标单元的课列表（单元序号按目录顺序，与首页一致）；
+  /// 取不到这一单元就留在单元列表。
+  void _applyResume() {
+    final t = ResumeRequest.take('english');
+    if (t == null) return;
+    _units.then((units) async {
+      final i = t.unitNo - 1;
+      if (!mounted || i < 0 || i >= units.length) return;
+      final locked = await _firstLevelLocked(units, i);
+      if (!mounted) return;
+      _openUnit(units[i], locked);
+    });
   }
 
   /// 首次启动：开场动画 → 首个据点（WBS 4.1→4.3）。完成后写标记，之后不再出现。
@@ -592,7 +608,11 @@ class _UnitTile extends StatelessWidget {
               child: UnitTile(
                 subject: 'english',
                 title: '${entry.code} ${entry.title}',
-                thumbnail: UnitThumb(asset: entry.thumb, size: 64),
+                thumbnail: SceneAssets.unitThumb(
+                  'english',
+                  int.tryParse(entry.code.replaceAll(RegExp(r'\D'), '')),
+                  fallback: UnitThumb(asset: entry.thumb, size: 64),
+                ),
                 status: firstLevelLocked ? UnitStatus.locked : unitStatusOf(s),
                 stars: s == null ? null : unitStarsOf(s),
                 onTap: () => Navigator.of(context)
