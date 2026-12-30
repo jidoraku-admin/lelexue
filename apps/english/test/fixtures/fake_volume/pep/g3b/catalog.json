@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "edition": "pep",
+  "volume": "g3b",
+  "units": [
+    {
+      "code": "u01",
+      "unitCode": "Unit 1",
+      "title": "Fake Zoo",
+      "file": "unit1.json"
+    }
+  ]
+}

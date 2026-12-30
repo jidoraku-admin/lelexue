@@ -286,7 +286,9 @@ class _ExamHallPageState extends State<ExamHallPage> {
     return FutureBuilder<_ExamData>(
       future: _future,
       builder: (context, snap) {
-        if (snap.hasError) return Center(child: Text('加载失败：${snap.error}'));
+        if (snap.hasError) {
+          return const LxEmptyState(message: '这个单元的考场题还在整理中');
+        }
         if (!snap.hasData) return const LxLoadingView();
         if (_data == null) {
           _data = snap.data;

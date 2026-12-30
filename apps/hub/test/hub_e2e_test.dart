@@ -1,3 +1,4 @@
+import 'package:lelexue_english/data/user_scope.dart' show markEnglishUserScopedForTest;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_chinese/entry.dart' as chinese;
@@ -45,6 +46,7 @@ void main() {
     await tester.pumpWidget(HubApp(auth: AuthController(_E2eAuthClient())));
     await loginStudent(tester);
     final uid = UserId('s-e2e');
+    markEnglishUserScopedForTest('s-e2e'); // 入口按学生换本机英语数据，测试里直接视为已切换
 
     await openAndBack(tester, '英语', find.byType(EnglishSession), () {
       final s = tester.widget<EnglishSession>(find.byType(EnglishSession));

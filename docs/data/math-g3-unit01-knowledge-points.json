@@ -9,7 +9,7 @@
       {
         "id": "math.g3.v1.u01.k001",
         "name": "从上面看正方体的形状",
-        "pages": "1、4",
+        "pages": "1、4、5",
         "game": "match_viewpoint",
         "level": 1,
         "validation": "checked"
@@ -47,7 +47,7 @@
       {
         "id": "math.g3.v1.u01.k006",
         "name": "正方体的面的形状",
-        "pages": "3、4",
+        "pages": "3、4、5",
         "game": "observe_choice",
         "level": 1,
         "validation": "checked"

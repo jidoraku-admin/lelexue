@@ -312,6 +312,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   // 倒水分类、三合一消除（C-IN-82）：后台加载，读取失败时不显示入口。
   List<PourLevel> _pours = const [];
   List<TripleLevel> _triples = const [];
+  List<BasketQuestion> _baskets = const [];
+  // 本次进入后玩过的玩法关 id：答错回到学习后换同考点另一关时，优先换没玩过的（C-IN-284）。
+  final Set<String> _gamesSeen = {};
   // 「闯」进度（C-IN-15）：实验配方通关与待回收错步。
   late final ChallengeProgress _challenge = ChallengeProgress(
     storage: widget.storage ?? ProgressStorageHolder.current,
@@ -394,6 +397,12 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               if (mounted) setState(() {});
             })
             .catchError((_) {});
+        loadBasketQuestions(widget.learnBundle ?? chemistryBundle)
+            .then((bs) {
+              _baskets = bs;
+              if (mounted) setState(() {});
+            })
+            .catchError((_) {});
         loadExplainLibrary(
           widget.learnBundle ?? chemistryBundle,
           chemistryCatalog.shortId,
@@ -465,14 +474,131 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     if (mounted) setState(() {});
   }
 
-  /// 练习答错后「回到学习」：打开该课学习关，落在第一个小检查所指的屏（无小检查则第 1 屏）。
-  Future<void> _backToLearn(LearnLesson lesson, String title) {
+  /// 练习答错后「回到学习」：打开该课学习关，落在讲这道题的那一屏（C-IN-284，按题干、
+  /// 解释、正确选项与讲解屏的相似度找）；找不到时落在第一个小检查所指的屏（无小检查则第 1 屏）。
+  Future<void> _backToLearn(LearnLesson lesson, String title, [Question? q]) =>
+      _backToLearnText(
+        lesson,
+        title,
+        q == null
+            ? null
+            : '${q.prompt}${q.explanation}${q.options[q.answerIndex]}',
+      );
+
+  /// 四种玩法页（倒水分类含读数不变与收集气体、分类篮、碎片拼词、三合一）按关列成统一引用，
+  /// 答错回到学习后按同考点、同星级换另一关用（C-IN-284）。
+  List<_GameRef> get _gameRefs => [
+    for (final f in _fragments)
+      _GameRef(
+        f.id,
+        f.knowledgePointId,
+        f.level,
+        f.title,
+        (back) =>
+            FragmentWordsPage(scoring: _scoring, level: f, onBackToLearn: back),
+      ),
+    for (final p in _pours)
+      _GameRef(
+        p.id,
+        p.knowledgePointId,
+        p.level,
+        p.title,
+        (back) => p.mode == 'balance'
+            ? BalanceLevelPage(scoring: _scoring, level: p)
+            : p.mode == 'invariant'
+            ? InvariantLevelPage(
+                scoring: _scoring,
+                level: p,
+                onBackToLearn: back,
+              )
+            : p.mode == 'collect'
+            ? CollectLevelPage(scoring: _scoring, level: p, onBackToLearn: back)
+            : PourSortPage(scoring: _scoring, level: p, onBackToLearn: back),
+      ),
+    for (final t in _triples)
+      _GameRef(
+        t.id,
+        t.knowledgePointId,
+        t.level,
+        t.title,
+        (back) =>
+            TripleMatchPage(scoring: _scoring, level: t, onBackToLearn: back),
+      ),
+    for (final b in _baskets)
+      _GameRef(
+        b.id,
+        b.knowledgePointId,
+        b.level,
+        '${b.title}${b.items.map((i) => i.label).join()}',
+        (back) =>
+            BasketPage(scoring: _scoring, question: b, onBackToLearn: back),
+      ),
+  ];
+
+  /// 同考点、同星级的另一关：优先没玩过的；没有第二关返回 null（留在原关继续）。
+  _GameRef? _twinGame(String curId, String kp, int level) {
+    final same = [
+      for (final g in _gameRefs)
+        if (g.kp == kp && g.level == level && g.id != curId) g,
+    ];
+    if (same.isEmpty) return null;
+    return same.firstWhere(
+      (g) => !_gamesSeen.contains(g.id),
+      orElse: () => same.first,
+    );
+  }
+
+  /// 玩法页「回到学习」：先落在讲这一关的那一屏；学完回来换同考点另一关，没有就留在原关。
+  VoidCallback? _gameBackFor(
+    LearnLesson? lesson,
+    String title,
+    String id,
+    String kp,
+    int level,
+    String text,
+  ) {
+    if (lesson == null) return null;
+    return () async {
+      await _backToLearnText(lesson, title, text);
+      if (!mounted) return;
+      _gamesSeen.add(id);
+      final next = _twinGame(id, kp, level);
+      if (next == null) return;
+      _gamesSeen.add(next.id);
+      await Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (_) => next.page(
+            _gameBackFor(
+              lesson,
+              title,
+              next.id,
+              next.kp,
+              next.level,
+              next.text,
+            ),
+          ),
+        ),
+      );
+    };
+  }
+
+  /// 玩法页连续答错 2 次后「回到学习」（C-IN-284）：[text] 是该玩法的题名与要点文字，
+  /// 按相似度落在讲它的那一屏；找不到时落在第一个小检查所指的屏。
+  Future<void> _backToLearnText(
+    LearnLesson lesson,
+    String title,
+    String? text,
+  ) {
     var at = 0;
     for (final s in lesson.screens) {
       if (s.check != null) {
         at = s.check!.replayScreen;
         break;
       }
+    }
+    if (text != null) {
+      final hit = lesson.screenFor(text);
+      if (hit != null) at = hit;
     }
     return Navigator.of(context).push(
       MaterialPageRoute(
@@ -488,7 +614,11 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   }
 
   /// 按 kind 派发课内专用玩法入口（H-4）；未知 kind 返回 null。
-  Widget? _entryButton(LessonEntryDef def) {
+  Widget? _entryButton(
+    LessonEntryDef def, {
+    VoidCallback? Function(String id, String kp, int level, String text)?
+    gameBack,
+  }) {
     switch (def.kind) {
       case 'drop':
         return _dropButton(
@@ -555,6 +685,12 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           child: _EntryCard(
             label: stepLabel(1, def.label),
             onTap: () async {
+              VoidCallback? basketBack(BasketQuestion q) => gameBack?.call(
+                q.id,
+                q.knowledgePointId,
+                q.level,
+                '${q.title}${q.items.map((i) => i.label).join()}',
+              );
               final qs = await loadBasketQuestions(chemistryBundle);
               final q = qs.where((x) => x.id == def.page).firstOrNull;
               if (!mounted || q == null) return;
@@ -564,12 +700,22 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                   () => IntroGate(
                     title: def.introTitle,
                     intro: const InstrumentUseAnimation(),
-                    next: BasketPage(scoring: _scoring, question: q),
+                    next: BasketPage(
+                      scoring: _scoring,
+                      question: q,
+                      onBackToLearn: basketBack(q),
+                    ),
                   ),
                 );
                 return;
               }
-              await _open(() => BasketPage(scoring: _scoring, question: q));
+              await _open(
+                () => BasketPage(
+                  scoring: _scoring,
+                  question: q,
+                  onBackToLearn: basketBack(q),
+                ),
+              );
             },
           ),
         );
@@ -1273,7 +1419,11 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final quizTail = <Widget>[];
     for (final def in lesson.entries) {
       if (def.kind == 'basket2') continue; // 2★ 入口在题组循环里按星级插入
-      final w = _entryButton(def);
+      final w = _entryButton(
+        def,
+        gameBack: (id, kp, level, text) =>
+            _gameBackFor(learnLesson, learnTitle, id, kp, level, text),
+      );
       if (w == null) continue;
       // 只考记忆的入口（分类篮、现象播放、安全讲解等）按 page（无 page 用 label）列入 practiceIds，归练一练。
       if (lesson.practiceIds.contains(
@@ -1355,7 +1505,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               ? practiceButtons
               : buttons;
           if (chemistryUnlockAll || _scoring.isMastered(_u1DropPoint, 1)) {
-            zone.add(_entryButton(def)!);
+            zone.add(
+              _entryButton(
+                def,
+                gameBack: (id, kp, level, text) =>
+                    _gameBackFor(learnLesson, learnTitle, id, kp, level, text),
+              )!,
+            );
           } else {
             zone.add(_lockedButton(label, 1, level: 2));
           }
@@ -1423,7 +1579,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             scoring: _scoring,
             onBackToLearn: learnLesson == null
                 ? null
-                : (q) => _backToLearn(learnLesson, learnTitle),
+                : (q) => _backToLearn(learnLesson, learnTitle, q),
+            twinPool: lessonPool,
           ),
           key: Key('chem-lesson-${lesson.id}-extra-$level'),
         ),
@@ -1565,6 +1722,15 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       }
     }
 
+    // 倒水分类、碎片拼词、三合一：统一从 _gameRefs 造页面，答错 2 次回到学习，回来换同考点另一关（C-IN-284）。
+    Widget gamePage(String id) {
+      final g = _gameRefs.firstWhere((g) => g.id == id);
+      _gamesSeen.add(g.id);
+      return g.page(
+        _gameBackFor(learnLesson, learnTitle, g.id, g.kp, g.level, g.text),
+      );
+    }
+
     if (!isStray) {
       for (final f in _fragments.where(
         (f) => lesson.ownsPoint(f.knowledgePointId),
@@ -1572,27 +1738,18 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         bucket(f.id).add(
           _button(
             experimentLabel(f.title),
-            () => FragmentWordsPage(scoring: _scoring, level: f),
+            () => gamePage(f.id),
             key: Key('chem-lesson-${lesson.id}-fragment-${f.id}'),
           ),
         );
       }
-    }
-
-    if (!isStray) {
       for (final p in _pours.where(
         (p) => lesson.ownsPoint(p.knowledgePointId),
       )) {
         bucket(p.id).add(
           _button(
             experimentLabel(p.title),
-            () => p.mode == 'balance'
-                ? BalanceLevelPage(scoring: _scoring, level: p)
-                : p.mode == 'invariant'
-                ? InvariantLevelPage(scoring: _scoring, level: p)
-                : p.mode == 'collect'
-                ? CollectLevelPage(scoring: _scoring, level: p)
-                : PourSortPage(scoring: _scoring, level: p),
+            () => gamePage(p.id),
             key: Key('chem-lesson-${lesson.id}-pour-${p.id}'),
           ),
         );
@@ -1603,7 +1760,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         bucket(t.id).add(
           _button(
             experimentLabel(t.title),
-            () => TripleMatchPage(scoring: _scoring, level: t),
+            () => gamePage(t.id),
             key: Key('chem-lesson-${lesson.id}-triple-${t.id}'),
           ),
         );
@@ -2047,4 +2204,17 @@ Future<_UnitsData> _loadUnits(AssetBundle bundle) async {
       unit.unit: await loadUnitQuestions(bundle, unit.unit),
   };
   return _UnitsData(manifest, questions);
+}
+
+/// 一个玩法关的统一引用（C-IN-284 换同考点另一关用）：[page] 按给定的「回到学习」回调造页面。
+class _GameRef {
+  const _GameRef(this.id, this.kp, this.level, this.text, this.page);
+
+  final String id;
+  final String kp;
+  final int level;
+
+  /// 用来在学页里找落点的文字（关名，分类篮再加物品名）。
+  final String text;
+  final Widget Function(VoidCallback? back) page;
 }

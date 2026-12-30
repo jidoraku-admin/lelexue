@@ -80,7 +80,7 @@ void main() {
   test('③点连线标题各项不同', () {
     final groups = parseTextbookPointItems(
       jsonDecode(
-        File('$testVolumeDir/chinese-g3a-textbook-point-items.json')
+        File('$testVolumeDir/chinese-textbook-point-items.json')
             .readAsStringSync(),
       ) as Map<String, dynamic>,
     );

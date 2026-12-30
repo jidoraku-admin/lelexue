@@ -3,7 +3,7 @@
     "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
     "subject": "math",
     "unit": "第 3 单元 毫米、分米和千米（人教版三年级上册，含质量内容，书页 20–38）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 82 题（MA-74 增 k008 称重动手 2 题、k010 成语质量单位 2 题；MA-43-b 增 k011 曹冲称象 6 题），不依赖图片；MA-72 k007 增估测 6 题（例3 先选标准，步长、步速）；MA-72 再增读秤（k008）、画指定长度线段（k001）各 3 题；MA-72 再增动手量（k001）3 题（量书的厚度、用毫米表示宽、起点不在 0 刻度时量边长），共 85 题"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 82 题（MA-74 增 k008 称重动手 2 题、k010 成语质量单位 2 题；MA-43-b 增 k011 曹冲称象 6 题），不依赖图片；MA-72 k007 增估测 6 题（例3 先选标准，步长、步速）；MA-72 再增读秤（k008）、画指定长度线段（k001）各 3 题；MA-72 再增动手量（k001）3 题（量书的厚度、用毫米表示宽、起点不在 0 刻度时量边长），共 85 题；MA-220 新增 k012 估计后实际测量 4 题、k013 选合适的质量单位 4 题（另各有 3 道 2★ 应用题作备用），共 93 题；k012、k013 各 4 题"
   },
   "items": [
     {
@@ -2772,7 +2772,7 @@
           "text": "把大象切成小块来称"
         },
         {
-          "text": "让船沉到同一条水线，大象的质量就等于船上石头的总质量"
+          "text": "船沉到同一条水线，大象的质量就等于石头的总质量"
         },
         {
           "text": "让大象自己游到岸上"
@@ -3593,7 +3593,7 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：掂是凭感觉，称才有准确数据。"
+        "hint": "视视：掂是靠感觉，称才有准确数据。"
       },
       "explanation": {
         "text": "掂、估能得到大概的质量，和称出的 250 克有差距很正常；要准确知道质量，就要用秤称。"
@@ -3826,6 +3826,366 @@
       "source": {
         "origin": "original",
         "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（动手量，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i086",
+      "legacyId": "math.g3.v1.u03.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k012"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "估一估：一支新铅笔大约有多长？"
+      },
+      "options": [
+        {
+          "text": "约 18 厘米"
+        },
+        {
+          "text": "约 18 分米"
+        },
+        {
+          "text": "约 18 毫米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先拿熟悉的东西比一比，铅笔和手掌差不多长。"
+      },
+      "explanation": {
+        "text": "一支铅笔和一只手掌差不多长，约 18 厘米；18 分米太长，18 毫米太短。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i087",
+      "legacyId": "math.g3.v1.u03.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k012"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "先估后量，下面哪种做法对？"
+      },
+      "options": [
+        {
+          "text": "先估一估大概多长，再用尺子量，比一比准不准"
+        },
+        {
+          "text": "不用估，直接量完就行"
+        },
+        {
+          "text": "估完就不用再量了"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：估是先猜个大概，量才知道准不准。"
+      },
+      "explanation": {
+        "text": "先估再量，最后比一比，才能知道自己估得准不准，也能越估越准。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i088",
+      "legacyId": "math.g3.v1.u03.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k012"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小明估计数学书长 2 分米，量得 26 厘米。量得的比估计的多多少？"
+      },
+      "options": [
+        {
+          "text": "6 厘米"
+        },
+        {
+          "text": "24 厘米"
+        },
+        {
+          "text": "4 厘米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先把 2 分米换成厘米，再相减。"
+      },
+      "explanation": {
+        "text": "2 分米 = 20 厘米，26 − 20 = 6（厘米），量得的比估计的多 6 厘米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i089",
+      "legacyId": "math.g3.v1.u03.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k012"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小红估计粉笔长 8 厘米，量出来是 7 厘米。她估得怎么样？"
+      },
+      "options": [
+        {
+          "text": "很接近"
+        },
+        {
+          "text": "差得很多"
+        },
+        {
+          "text": "不能比较"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：看看估的数和量的数差多少。"
+      },
+      "explanation": {
+        "text": "8 厘米和 7 厘米只差 1 厘米，估得很接近。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i090",
+      "legacyId": "math.g3.v1.u03.k013",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一个鸡蛋大约重 50 （  ）。填什么单位合适？"
+      },
+      "options": [
+        {
+          "text": "克"
+        },
+        {
+          "text": "千克"
+        },
+        {
+          "text": "吨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：鸡蛋很轻，想想天平里放一个鸡蛋。"
+      },
+      "explanation": {
+        "text": "鸡蛋很轻，用克作单位，约重 50 克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i091",
+      "legacyId": "math.g3.v1.u03.k013",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一头大象约重 5 （  ）。填什么单位合适？"
+      },
+      "options": [
+        {
+          "text": "克"
+        },
+        {
+          "text": "千克"
+        },
+        {
+          "text": "吨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：大象特别重，要用最大的质量单位。"
+      },
+      "explanation": {
+        "text": "大象很重，用吨作单位，约重 5 吨。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i092",
+      "legacyId": "math.g3.v1.u03.k013",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "三年级的小明体重约 30 （  ）。填什么单位合适？"
+      },
+      "options": [
+        {
+          "text": "克"
+        },
+        {
+          "text": "千克"
+        },
+        {
+          "text": "吨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：人比鸡蛋重得多，又比大象轻得多。"
+      },
+      "explanation": {
+        "text": "一个人的体重用千克作单位，约 30 千克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i093",
+      "legacyId": "math.g3.v1.u03.k013",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "下面哪样东西用「吨」作单位最合适？"
+      },
+      "options": [
+        {
+          "text": "一辆装满货物的大卡车"
+        },
+        {
+          "text": "一本书"
+        },
+        {
+          "text": "一个苹果"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：吨是最大的质量单位，用来称很重很重的东西。"
+      },
+      "explanation": {
+        "text": "书和苹果用克或千克就行，大卡车和货物很重，用吨作单位。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,

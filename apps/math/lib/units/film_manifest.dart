@@ -2,7 +2,14 @@
 // 换版本只改清单数据；待片或缺条目时不改动讲解数据，播放器走文字兜底。
 import 'package:shared/explain/explain_all.dart';
 
+import '../catalog/math_catalog.dart';
+
 const mathFilmManifestPath = 'assets/pep/g3a/learn/film_manifest.json';
+
+/// 当前册的成片清单路径；目录未装时用默认册（三上）。
+String mathFilmManifestPathFor() => MathCatalogRegistry.isInstalled
+    ? '${MathCatalogRegistry.current.assetBase}/learn/film_manifest.json'
+    : mathFilmManifestPath;
 
 /// 决定 0095 第 4 条：成片清单「已定稿」即放行时，审核人一栏写的固定标记（不是人名，不代填真人签名）。
 const mathSelfCheckMark = '自查定稿，未经真人签字';
