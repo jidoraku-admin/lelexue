@@ -50,7 +50,7 @@ void main() {
     }
   }
 
-  testWidgets('单元验收答错：显示「开始补救」，补救页能进，补救后解除锁定', (tester) async {
+  testWidgets('单元验收答错：显示「开始补一补」，补救页能进，补救后解除锁定', (tester) async {
     tester.view.physicalSize = const Size(1280, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -59,7 +59,7 @@ void main() {
     final progress = Progress();
     await failAcceptance(tester, unit, progress, file);
 
-    expect(find.text('未通过，需要补救'), findsOneWidget);
+    expect(find.text('未通过，需要补一补'), findsOneWidget);
     // 未通过不给星，只写还差几题就通过。
     expect(
       find.byKey(const ValueKey<String>('acceptance-stars')),
@@ -90,7 +90,7 @@ void main() {
         find.byKey(const ValueKey<String>('remediation-option-0')),
       );
       await tester.pump();
-      final last = find.text('完成补救').evaluate().isNotEmpty;
+      final last = find.text('完成补一补').evaluate().isNotEmpty;
       await tester.tap(find.byKey(const ValueKey<String>('remediation-next')));
       await tester.pumpAndSettle();
       if (last) break;
@@ -103,7 +103,7 @@ void main() {
     await tester.tap(back);
     await tester.pumpAndSettle();
     // 回到验收页：先说「补救已完成」，再说还要等多久，不再说没有补救题。
-    expect(find.text('补救已完成！'), findsOneWidget);
+    expect(find.text('补一补已完成！'), findsOneWidget);
     expect(
       find.byKey(const ValueKey<String>('acceptance-no-remediation')),
       findsNothing,

@@ -623,12 +623,86 @@ class _LevelPageState extends State<LevelPage> {
     return _wrongFlash ? ChoiceState.selected : ChoiceState.normal;
   }
 
+  /// Boss 没过关：不给星、不写「做得不错」；主按钮直接进「补一补」，返回地图用白底。
+  Widget _bossNotPassed(BuildContext context) {
+    final theme = Theme.of(context);
+    final total = widget.level.questions.length;
+    final missed = run.missed.toList();
+    void startRemediation() {
+      Navigator.of(context).pushReplacement<bool, bool>(
+        MaterialPageRoute(
+          builder: (_) => LevelPage(
+            level: Level(
+              id: Progress.remediationId,
+              stage: Stage.remediation,
+              title: '补一补',
+              questions: missed,
+              passRate: 1.0,
+            ),
+            progress: widget.progress,
+            store: widget.store,
+            characters: widget.characters,
+            knowledgePoints: widget.knowledgePoints,
+            unitAssetPath: widget.unitAssetPath,
+            autoAdvanceDelay: widget.autoAdvanceDelay,
+          ),
+        ),
+      );
+    }
+
+    return Center(
+      child: SingleChildScrollView(
+        key: const ValueKey('level-settlement'),
+        padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Center(child: Mascot(MascotPose.think, size: 96)),
+              const SizedBox(height: 8),
+              Text(
+                '这次还没过关',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.headlineSmall,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                '一次答对 ${run.firstTryCorrect} / $total 题，${_needMoreText()}',
+                key: const ValueKey('boss-need-more'),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                '有 ${missed.length} 个薄弱题要补一补，补好后再挑战 Boss。',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 20),
+              LxButton.primary(
+                key: const ValueKey('boss-start-remediation'),
+                label: '先补这 ${missed.length} 题',
+                onPressed: startRemediation,
+              ),
+              const SizedBox(height: 8),
+              LxButton.secondary(
+                key: const ValueKey('boss-back-to-map'),
+                label: '返回地图',
+                onPressed: () => Navigator.of(context).pop(true),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   /// 没过关时的提示：说清还差几题到通关线，不再写含糊的「差一点」（星级只反映首次正确率）。
   String _needMoreText() {
     final total = widget.level.questions.length;
     final need = (widget.level.passRate * total).ceil();
     final gap = (need - run.firstTryCorrect).clamp(1, total);
-    return '这次还没过关，再答对 $gap 题就能通关，再挑战一次';
+    return '再答对 $gap 题就能通关';
   }
 
   /// 统一结算页（EN-T-400）：乐乐、星级随首次正确率、返回地图、「这一局学到了什么」。
@@ -636,6 +710,9 @@ class _LevelPageState extends State<LevelPage> {
   Widget _result(BuildContext context) {
     final passed = run.passed;
     final isBoss = widget.level.isBoss;
+    if (isBoss && !passed && run.missed.isNotEmpty) {
+      return _bossNotPassed(context);
+    }
     final learnedNames = learnedPointNames(
       run.firstAnswers,
       widget.knowledgePoints,
@@ -649,7 +726,7 @@ class _LevelPageState extends State<LevelPage> {
       if (_combo.showKnowledgeUsed) '你用上了新的知识',
       if (learnedNames.isNotEmpty) '本次学会了：${learnedNames.join('、')}',
       if (passed && isBoss) '单元 Boss 通过！回到地图查看单元总结。',
-      if (!passed && isBoss) '需要补救 ${run.missed.length} 个薄弱题，补救通过后再挑战 Boss。',
+      if (!passed && isBoss) '需要补一补 ${run.missed.length} 个薄弱题，补好后再挑战 Boss。',
     ];
     return Column(
       children: [

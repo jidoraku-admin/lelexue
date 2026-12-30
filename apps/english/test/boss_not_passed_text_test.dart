@@ -58,5 +58,16 @@ void main() {
     expect(find.byKey(const ValueKey('level-settlement')), findsOneWidget);
     expect(find.textContaining('差一点'), findsNothing);
     expect(find.textContaining('题就能通关'), findsOneWidget);
+    // 没过关：不给星、不写「做得不错」；主按钮直接补一补，返回地图用白底。
+    expect(find.byIcon(Icons.star_rounded), findsNothing);
+    expect(find.textContaining('做得不错'), findsNothing);
+    expect(
+      find.byKey(const ValueKey('boss-start-remediation')),
+      findsOneWidget,
+    );
+    expect(find.textContaining('先补这'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('boss-start-remediation')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('第 1 /'), findsOneWidget);
   });
 }
