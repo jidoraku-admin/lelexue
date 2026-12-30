@@ -309,6 +309,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   List<Recipe> _recipes = const [];
   // 碎片拼词（C-IN-83）：后台加载，读取失败时不显示入口。
   List<FragmentLevel> _fragments = const [];
+  // 备用关（twinOnly）：不进课里入口，只在答错回到学习后换关时用（C-IN-284）。
+  List<FragmentLevel> _fragmentTwins = const [];
+  List<PourLevel> _pourTwins = const [];
+  List<TripleLevel> _tripleTwins = const [];
   // 倒水分类、三合一消除（C-IN-82）：后台加载，读取失败时不显示入口。
   List<PourLevel> _pours = const [];
   List<TripleLevel> _triples = const [];
@@ -381,19 +385,40 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         });
         loadFragmentLevels(widget.learnBundle ?? chemistryBundle)
             .then((fs) {
-              _fragments = fs;
+              _fragments = [
+                for (final f in fs)
+                  if (!f.twinOnly) f,
+              ];
+              _fragmentTwins = [
+                for (final f in fs)
+                  if (f.twinOnly) f,
+              ];
               if (mounted) setState(() {});
             })
             .catchError((_) {});
         loadPourLevels(widget.learnBundle ?? chemistryBundle)
             .then((ps) {
-              _pours = ps;
+              _pours = [
+                for (final p in ps)
+                  if (!p.twinOnly) p,
+              ];
+              _pourTwins = [
+                for (final p in ps)
+                  if (p.twinOnly) p,
+              ];
               if (mounted) setState(() {});
             })
             .catchError((_) {});
         loadTripleLevels(widget.learnBundle ?? chemistryBundle)
             .then((ts) {
-              _triples = ts;
+              _triples = [
+                for (final t in ts)
+                  if (!t.twinOnly) t,
+              ];
+              _tripleTwins = [
+                for (final t in ts)
+                  if (t.twinOnly) t,
+              ];
               if (mounted) setState(() {});
             })
             .catchError((_) {});
@@ -488,7 +513,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   /// 四种玩法页（倒水分类含读数不变与收集气体、分类篮、碎片拼词、三合一）按关列成统一引用，
   /// 答错回到学习后按同考点、同星级换另一关用（C-IN-284）。
   List<_GameRef> get _gameRefs => [
-    for (final f in _fragments)
+    for (final f in [..._fragments, ..._fragmentTwins])
       _GameRef(
         f.id,
         f.knowledgePointId,
@@ -497,7 +522,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         (back) =>
             FragmentWordsPage(scoring: _scoring, level: f, onBackToLearn: back),
       ),
-    for (final p in _pours)
+    for (final p in [..._pours, ..._pourTwins])
       _GameRef(
         p.id,
         p.knowledgePointId,
@@ -515,7 +540,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             ? CollectLevelPage(scoring: _scoring, level: p, onBackToLearn: back)
             : PourSortPage(scoring: _scoring, level: p, onBackToLearn: back),
       ),
-    for (final t in _triples)
+    for (final t in [..._triples, ..._tripleTwins])
       _GameRef(
         t.id,
         t.knowledgePointId,

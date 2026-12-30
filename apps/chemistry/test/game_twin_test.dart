@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/lessons.dart';
 import 'package:lelexue_chemistry/entry.dart';
@@ -17,6 +20,7 @@ import 'support/unlocked_storage.dart';
 const _kp = 'chemistry.g9.v1.u05.k010';
 
 void main() {
+  twinDataTests();
   testWidgets('碎片拼词连错两次 → 回到学习 → 回来换成同考点的另一关', (t) async {
     final lesson = chemistryLessons.firstWhere((l) => l.ownsPoint(_kp));
     t.view.physicalSize = const Size(1905, 840);
@@ -86,5 +90,47 @@ void main() {
       isTrue,
       reason: '回来后应换成同考点的另一关，而不是原来的碎片拼词',
     );
+  });
+}
+
+// 备用关（twinOnly）只给「答错回到学习后换一关」用：每个备用关都挂在某个正式关的同考点、同星级上，
+// 且课里入口里不出现（学生不会多出一个要玩的关）。
+void twinDataTests() {
+  test('备用关：同考点同星级有正式关；id 不与正式关重复', () {
+    String read(String f) => File('assets/rj/g9a/data/$f').readAsStringSync();
+    final all = <({String id, String kp, int level, bool twin})>[];
+    void add(List<dynamic> levels) {
+      for (final l in levels) {
+        all.add((
+          id: l['id'] as String,
+          kp: l['knowledgePointId'] as String,
+          level: (l['level'] as num?)?.toInt() ?? 1,
+          twin: l['twinOnly'] == true,
+        ));
+      }
+    }
+
+    for (final f in [
+      'chemistry_fragment_words.json',
+      'chemistry_triple_match.json',
+      'chemistry_pour_sort.json',
+      'chemistry_pour_sort_u1_3.json',
+      'chemistry_pour_sort_u1_3_u01.json',
+      'chemistry_pour_sort_u1_3_u02.json',
+      'chemistry_pour_sort_u1_3_u03.json',
+      'chemistry_pour_sort_u4_7.json',
+    ]) {
+      add(jsonDecode(read(f))['levels'] as List);
+    }
+    final twins = all.where((x) => x.twin).toList();
+    expect(twins, isNotEmpty);
+    for (final t in twins) {
+      expect(
+        all.any((x) => !x.twin && x.kp == t.kp && x.level == t.level),
+        isTrue,
+        reason: '${t.id} 没有同考点同星级的正式关',
+      );
+    }
+    expect(all.map((x) => x.id).toSet().length, all.length);
   });
 }
