@@ -64,7 +64,7 @@ void main() {
 
   test('查字典组：选择题转句中选词，连线题转配对；多音字组没有连线', () {
     final data = jsonDecode(
-      File('$testVolumeDir/chinese-g3a-textbook-point-items.json')
+      File('$testVolumeDir/chinese-textbook-point-items.json')
           .readAsStringSync(),
     ) as Map<String, dynamic>;
     final groups = parseTextbookPointItems(data);
@@ -87,7 +87,7 @@ void main() {
 
   test('CH-112：选项按题 id 固定洗牌，答案仍在选项中且不恒在第 1 项', () {
     final data = jsonDecode(
-      File('$testVolumeDir/chinese-g3a-textbook-point-items.json')
+      File('$testVolumeDir/chinese-textbook-point-items.json')
           .readAsStringSync(),
     ) as Map<String, dynamic>;
     final groups = parseTextbookPointItems(data);
@@ -114,7 +114,7 @@ void main() {
 
   test('CH-112：教材点选择题答案位置分布，任一位置占比不超过 50%', () {
     final data = jsonDecode(
-      File('$testVolumeDir/chinese-g3a-textbook-point-items.json')
+      File('$testVolumeDir/chinese-textbook-point-items.json')
           .readAsStringSync(),
     ) as Map<String, dynamic>;
     final counts = <int, int>{};

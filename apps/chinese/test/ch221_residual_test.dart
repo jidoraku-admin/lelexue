@@ -56,7 +56,7 @@ Map<String, List<Map<String, dynamic>>> _entries() {
   }
 
   for (final l
-      in _read('chinese-g3a-after-class-items.json')['lessons'] as List) {
+      in _read('chinese-after-class-items.json')['lessons'] as List) {
     for (final it in (l as Map)['items'] as List) {
       add('课后题${l['lesson']}', it);
     }
@@ -69,7 +69,7 @@ Map<String, List<Map<String, dynamic>>> _entries() {
     }
   }
   for (final g
-      in _read('chinese-g3a-textbook-point-items.json')['groups'] as List) {
+      in _read('chinese-textbook-point-items.json')['groups'] as List) {
     for (final it in (g as Map)['items'] as List) {
       add('专练/${g['id']}', it);
     }
@@ -133,20 +133,20 @@ void main() {
 
   test('「担架」的「担」读 dān；课后题第 16 课属第 6 单元', () {
     for (final g
-        in _read('chinese-g3a-textbook-point-items.json')['groups'] as List) {
+        in _read('chinese-textbook-point-items.json')['groups'] as List) {
       for (final it in (g as Map)['items'] as List) {
         if ((it as Map)['id'] == 'pb804') expect(it['answer'], 'dān');
       }
     }
     for (final l
-        in _read('chinese-g3a-after-class-items.json')['lessons'] as List) {
+        in _read('chinese-after-class-items.json')['lessons'] as List) {
       if ((l as Map)['lesson'] == 16) expect(l['unit'], 6);
     }
   });
 
   test('形近字、近义词填空题带讲解，答错不再「整句读成」', () {
     final groups = parseTextbookPointItems(
-      _read('chinese-g3a-textbook-point-items.json'),
+      _read('chinese-textbook-point-items.json'),
     );
     for (final id in ['similar-chars-u4', 'synonym-u8']) {
       final g = groups.firstWhere((x) => x.id == id);
