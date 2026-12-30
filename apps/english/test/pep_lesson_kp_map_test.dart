@@ -33,7 +33,6 @@ void main() {
     'en.g3a.u02.b.activities',
     'en.g3a.u03.a.letters-read',
     'en.g3a.u03.a.letters-sounds',
-    'en.g3a.u03.a.listen-do',
     'en.g3a.u03.a.open',
     'en.g3a.u03.a.survey',
     'en.g3a.u03.b.activities',
@@ -43,7 +42,6 @@ void main() {
     'en.g3a.u04.a.letters-sounds',
     'en.g3a.u04.a.open',
     'en.g3a.u04.b.activities',
-    'en.g3a.u04.b.start-to-read',
     'en.g3a.u04.b.word-them',
     'en.g3a.u05.a.activities',
     'en.g3a.u05.a.letters-read',
@@ -58,8 +56,6 @@ void main() {
     'en.g3a.u06.b.activities',
     'en.g3a.u06.b.chant-body',
     'en.g3a.u06.b.go-to-shop',
-    'en.g3a.u06.b.odd-even',
-    'en.g3a.u06.b.start-to-read',
   };
   // 已知超纲词（单元序号 -> 词）。EN-T-329/331 删除后从这里删除。
   const knownOutOfScope = <int, Set<String>>{};

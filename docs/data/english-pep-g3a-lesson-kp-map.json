@@ -1595,34 +1595,48 @@
          "u3-a",
          "cards"
         ],
+        "sleep": [
+         "u3-a"
+        ],
         "sing": [
+         "u3-a",
          "cards"
+        ],
+        "hop": [
+         "u3-a"
+        ],
+        "swim": [
+         "u3-a"
         ]
        },
        "practice": {
         "run": [
+         "english.g3.pep.u03.ch041",
          "english.g3.pep.u03.cd007",
          "english.g3.pep.u03.lc014"
         ],
         "sleep": [
-         "english.g3.pep.u03.cd007",
-         "english.g3.pep.u03.jp007",
-         "english.g3.pep.u03.lc012"
+         "english.g3.pep.u03.ch037",
+         "english.g3.pep.u03.ch041",
+         "english.g3.pep.u03.cd007"
         ],
         "sing": [
+         "english.g3.pep.u03.ch038",
+         "english.g3.pep.u03.ch041",
          "english.g3.pep.u03.cd007"
         ],
         "hop": [
          "english.g3.pep.u03.ch016",
-         "english.g3.pep.u03.jp007",
-         "english.g3.pep.u03.tr007"
+         "english.g3.pep.u03.ch038",
+         "english.g3.pep.u03.ch040"
         ],
         "swim": [
          "english.g3.pep.u03.ch015",
-         "english.g3.pep.u03.jp007"
+         "english.g3.pep.u03.ch038",
+         "english.g3.pep.u03.ch039"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "C",
        "requirement": "activity",
        "activityGame": "listen_do",
@@ -2239,6 +2253,7 @@
        "study": {
         "apple": [
          "u4-a",
+         "u4-b",
          "u4-c",
          "cards",
          "explain:u4-c"
@@ -2655,13 +2670,17 @@
        },
        "practice": {
         "give us": [
-         "english.g3.pep.u04.ch022"
+         "english.g3.pep.u04.ch022",
+         "english.g3.pep.u04.ch037",
+         "english.g3.pep.u04.ch038"
         ],
         "Plants can give": [
-         "english.g3.pep.u04.ch022"
+         "english.g3.pep.u04.ch022",
+         "english.g3.pep.u04.ch038",
+         "english.g3.pep.u04.ch041"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       },
       {
        "id": "en.g3a.u04.b.word-them",
@@ -3514,6 +3533,7 @@
        "study": {
         "one": [
          "u6-a",
+         "u6-b",
          "u6-c",
          "cards",
          "explain:u6-a",
@@ -3536,12 +3556,14 @@
         ],
         "four": [
          "u6-a",
+         "u6-b",
          "u6-c",
          "cards",
          "explain:u6-a"
         ],
         "five": [
          "u6-a",
+         "u6-b",
          "u6-c",
          "cards",
          "explain:u6-a"
@@ -3657,6 +3679,7 @@
        ],
        "study": {
         "Listen and chant": [
+         "u6-b",
          "u6-c"
         ]
        },
@@ -3890,7 +3913,23 @@
        ],
        "study": {
         "Listen and chant": [
+         "u6-b",
          "u6-c"
+        ],
+        "legs": [
+         "u6-b"
+        ],
+        "bee": [
+         "u6-b"
+        ],
+        "wings": [
+         "u6-b"
+        ],
+        "eyes": [
+         "u6-b"
+        ],
+        "toes": [
+         "u6-b"
         ]
        },
        "practice": {
@@ -3906,16 +3945,20 @@
         ],
         "bee": [
          "english.g3.pep.u06.ch039",
-         "english.g3.pep.u06.ch040"
+         "english.g3.pep.u06.ch040",
+         "english.g3.pep.u06.ch051"
         ],
         "wings": [
-         "english.g3.pep.u06.ch039"
+         "english.g3.pep.u06.ch039",
+         "english.g3.pep.u06.ch049"
         ],
         "eyes": [
-         "english.g3.pep.u06.ch041"
+         "english.g3.pep.u06.ch041",
+         "english.g3.pep.u06.ch052"
         ],
         "toes": [
-         "english.g3.pep.u06.ch042"
+         "english.g3.pep.u06.ch042",
+         "english.g3.pep.u06.ch050"
         ],
         "child": [
          "english.g3.pep.u06.ch036",
@@ -3943,7 +3986,14 @@
         "odd",
         "even"
        ],
-       "study": {},
+       "study": {
+        "odd": [
+         "u6-b"
+        ],
+        "even": [
+         "u6-b"
+        ]
+       },
        "practice": {
         "odd": [
          "english.g3.pep.u06.ch035",
@@ -3956,7 +4006,7 @@
          "english.g3.pep.u06.ch037"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "C",
        "requirement": "activity",
        "activityGame": "odd_even",
@@ -3978,6 +4028,7 @@
        "study": {
         "o'clock": [
          "u6-a",
+         "u6-b",
          "u6-c",
          "cards",
          "explain:u6-c"
@@ -3989,19 +4040,25 @@
          "explain:u6-c"
         ],
         "cut": [
+         "u6-b",
          "u6-c",
          "cards",
          "explain:u6-c"
         ],
         "eat": [
+         "u6-b",
          "u6-c",
          "cards",
          "explain:u6-c"
         ],
         "cake": [
+         "u6-b",
          "u6-c",
          "cards",
          "explain:u6-c"
+        ],
+        "Hurry": [
+         "u6-b"
         ]
        },
        "practice": {
@@ -4017,19 +4074,20 @@
         ],
         "cut": [
          "english.g3.pep.u06.ch018",
-         "english.g3.pep.u06.cd004",
-         "english.g3.pep.u06.jp005"
+         "english.g3.pep.u06.ch046",
+         "english.g3.pep.u06.cd004"
         ],
         "eat": [
-         "english.g3.pep.u06.ch019"
+         "english.g3.pep.u06.ch019",
+         "english.g3.pep.u06.ch047"
         ],
         "cake": [
          "english.g3.pep.u06.ch020",
-         "english.g3.pep.u06.cd004",
-         "english.g3.pep.u06.jp005"
+         "english.g3.pep.u06.ch045",
+         "english.g3.pep.u06.ch046"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "reviewChange": "改",
        "reviewNote": "补 It's seven o'clock、Hurry!",
        "attached": [

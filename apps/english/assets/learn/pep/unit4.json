@@ -105,6 +105,15 @@
           ]
         },
         {
+          "type": "pattern",
+          "text": "读一读（Start to read）：Plants can give us many things. 植物能给我们很多东西。give us 就是“给我们”。比如 Apple trees give us apples. 苹果树给我们苹果。",
+          "words": [
+            "plant",
+            "give",
+            "us"
+          ]
+        },
+        {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
@@ -124,7 +133,7 @@
         "We can plant new trees. 种新树",
         "We can water the flowers.",
         "植物需要 air、water 和 sun。",
-        "give us 给我们，them 它们。"
+        "Plants can give us many things"
       ]
     },
     {

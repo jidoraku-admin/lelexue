@@ -7,7 +7,7 @@ import 'package:lelexue_english/domain/content_entry.dart';
 /// EN-T-800/802：题库每道题都标了 v1 知识点（knowledgePointsV1），都在 kp-idmap 里，格式与服务端一致；
 /// 旧的 pep 号（knowledgePoints）保留作旧标识。
 void main() {
-  test('题库 387 题都有合格的 v1 知识点标注', () {
+  test('题库每题都有合格的 v1 知识点标注', () {
     final idmap = jsonDecode(
       File('assets/data/pep/kp-idmap.json').readAsStringSync(),
     ) as Map<String, dynamic>;
@@ -31,6 +31,6 @@ void main() {
         expect(q['knowledgePoints'], isNotEmpty, reason: '$id 旧号被删');
       }
     }
-    expect(n, 387);
+    expect(n, 412); // 387 + 补 5 个考试点的 25 题（EN-T-830/832/834）
   });
 }

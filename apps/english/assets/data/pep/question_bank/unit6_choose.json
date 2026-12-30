@@ -1568,6 +1568,636 @@
     "english.g3.v1.u06.k010",
     "english.g3.v1.u06.k016"
    ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch043",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“It's seven o'clock.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "现在七点钟。"
+    },
+    {
+     "text": "我七岁了。"
+    },
+    {
+     "text": "我有七块钱。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "o'clock 表示整点。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k007"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch044",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "朋友过生日，你应该说："
+   },
+   "options": [
+    {
+     "text": "Happy birthday!"
+    },
+    {
+     "text": "Nice to meet you!"
+    },
+    {
+     "text": "Hello!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "生日快乐 Happy birthday!"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k007"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch045",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "cake 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "蛋糕"
+    },
+    {
+     "text": "香蕉"
+    },
+    {
+     "text": "苹果"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "cake 是蛋糕。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k007"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch046",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“Cut the cake.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "切蛋糕。"
+    },
+    {
+     "text": "吃蛋糕。"
+    },
+    {
+     "text": "画蛋糕。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "cut 是切。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k007"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch047",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "eat 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "切"
+    },
+    {
+     "text": "吃"
+    },
+    {
+     "text": "画"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "eat 是吃。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k007"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch048",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "legs 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "腿"
+    },
+    {
+     "text": "翅膀"
+    },
+    {
+     "text": "眼睛"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "leg 是腿，legs 是复数。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k010"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch049",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "wings 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "脚趾"
+    },
+    {
+     "text": "翅膀"
+    },
+    {
+     "text": "耳朵"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "wings 是翅膀。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k010"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch050",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "toes 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "手"
+    },
+    {
+     "text": "脚趾"
+    },
+    {
+     "text": "腿"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "toe 是脚趾。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k010"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch051",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "bee 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "蜜蜂"
+    },
+    {
+     "text": "熊"
+    },
+    {
+     "text": "鸭子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "bee 是蜜蜂。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k010"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch052",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "How many eyes do you have?"
+   },
+   "options": [
+    {
+     "text": "Two."
+    },
+    {
+     "text": "Five."
+    },
+    {
+     "text": "Ten."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "人有两只眼睛：Two."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k010"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch053",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "odd 是什么数？"
+   },
+   "options": [
+    {
+     "text": "单数"
+    },
+    {
+     "text": "双数"
+    },
+    {
+     "text": "十"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "odd 是单数。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k011"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch054",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "even 是什么数？"
+   },
+   "options": [
+    {
+     "text": "单数"
+    },
+    {
+     "text": "一"
+    },
+    {
+     "text": "双数"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "even 是双数。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k011"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch055",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个是双数（even）？"
+   },
+   "options": [
+    {
+     "text": "three"
+    },
+    {
+     "text": "six"
+    },
+    {
+     "text": "seven"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "six 是 6，是双数。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k011"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch056",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个是单数（odd）？"
+   },
+   "options": [
+    {
+     "text": "four"
+    },
+    {
+     "text": "eight"
+    },
+    {
+     "text": "five"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "five 是 5，是单数。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k011"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch057",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "two、four、six 都是："
+   },
+   "options": [
+    {
+     "text": "odd"
+    },
+    {
+     "text": "even"
+    },
+    {
+     "text": "colour"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "2、4、6 是双数 even。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k011"
+   ]
   }
  ]
 }
