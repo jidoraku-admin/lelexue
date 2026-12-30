@@ -3539,17 +3539,17 @@
    "itemType": "physics.exam_choice",
    "difficulty": 2,
    "stem": {
-    "text": "望远镜观察远处物体时，物镜与目镜的间距约等于？"
+    "text": "用自制望远镜观察远处物体，像不清楚时，应该怎么办？"
    },
    "options": [
     {
-     "text": "两镜焦距之差"
+     "text": "把物镜换成平面镜"
     },
     {
-     "text": "两镜焦距之和"
+     "text": "调节两镜之间的距离，直到看清"
     },
     {
-     "text": "零"
+     "text": "不动，只换个地方看"
     }
    ],
    "answer": {
@@ -3560,7 +3560,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "观远处物体，两镜间距≈焦距之和。"
+    "text": "调节两镜之间的距离，直到像看清为止。"
    },
    "source": {
     "origin": "original",
