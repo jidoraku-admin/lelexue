@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "english",
   "unit": "Unit 5 The colourful world",
-  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；共 42 题"
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；；盲核后 42 题；盲核后 41 题"
  },
  "items": [
   {
@@ -173,50 +173,6 @@
    },
    "explanation": {
     "text": "树叶是绿色（green）的。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版三年级上册 Unit 5 The colourful world（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "en.g3a.v1.u05.e005",
-   "subject": "english",
-   "stage": "primary",
-   "grade": 3,
-   "volume": 1,
-   "unit": "u05",
-   "knowledgePoints": [
-    "english.g3.v1.u05.k003"
-   ],
-   "itemType": "english.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "Red and blue make ___."
-   },
-   "options": [
-    {
-     "text": "purple"
-    },
-    {
-     "text": "yellow"
-    },
-    {
-     "text": "green"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "红色和蓝色混合变成紫色（purple）。"
    },
    "source": {
     "origin": "original",
@@ -1519,18 +1475,18 @@
    },
    "options": [
     {
-     "text": "走！（出发！）"
+     "text": "坐下！"
     },
     {
      "text": "再见！"
     },
     {
-     "text": "坐下！"
+     "text": "出发！"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -1566,7 +1522,7 @@
      "text": "好的！"
     },
     {
-     "text": "不！（不行！）"
+     "text": "不行！"
     },
     {
      "text": "谢谢！"

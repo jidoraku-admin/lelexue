@@ -56,8 +56,8 @@ void main() {
       ),
     );
     await _waitLoaded(tester);
-    // C-IN-281：玩法累计计分作答不足 5 次的点，三选一入口恢复（氧气的收集 2★ 只有 4 次）。
-    expect(find.text('应用 2★ · 氧气的收集'), findsOneWidget);
+    // C-IN-281：玩法累计计分作答不足 5 次的点，三选一入口恢复；
+    // C-IN-316 细分后氧气的收集 2★ 的各细点都已由玩法覆盖，这里不再单列。
     await findInEntry(tester, find.textContaining('倒水分类：排水法收集氧气，哪里出了问题（迁移关）'));
     await tester.tap(find.textContaining('倒水分类：排水法收集氧气，哪里出了问题（迁移关）'));
     await tester.pumpAndSettle();
