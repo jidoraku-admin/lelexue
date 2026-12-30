@@ -5,6 +5,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:shared/widgets/lx_ui.dart';
+
 import '../../content/atom_palette.dart';
 import '../chem_svg.dart';
 import 'micro_models.dart';
@@ -22,6 +24,9 @@ const Rect kApparatusArea = Rect.fromLTRB(0.40, 0.14, 0.98, 0.97);
 /// 宽屏时图的明暗（dim<1 表示图里有人物会被叠上的示意图盖住，调淡一些）。
 /// 图里台面横贯底部；装置的底座和水槽落在台面上沿，不悬空。图到位的课在这里加一行。
 const Map<String, ({String file, double tableTop, double dim})> kStageScene = {
+  'u06.l2': (file: 'chem_u06_l2.jpg', tableTop: 0.82, dim: 1),
+  'u04.x3': (file: 'chem_u04_x3.jpg', tableTop: 0.82, dim: 1),
+  'u06.a3': (file: 'chem_u06_a3.jpg', tableTop: 0.82, dim: 1),
   'u03.l3': (file: 'chem_u03_l3.jpg', tableTop: 0.82, dim: 1),
   'u04.l2': (file: 'chem_u04_l2.jpg', tableTop: 0.64, dim: 1),
   'u06.x5': (file: 'chem_u06_x5.jpg', tableTop: 0.82, dim: 1),
@@ -78,32 +83,47 @@ enum ApparatusKind {
 
 /// 舞台：[background] 为情景图（可空），[lessonId] 如 u02.l3。
 class ChemLessonStage extends StatelessWidget {
-  const ChemLessonStage({super.key, required this.lessonId, this.background});
+  const ChemLessonStage({
+    super.key,
+    required this.lessonId,
+    this.background,
+    this.mode = StageMode.full,
+  });
 
   final String lessonId;
+  final StageMode mode;
   final Widget? background;
 
   @override
   Widget build(BuildContext context) {
-    final kind = kStageApparatus[lessonId];
+    var kind = kStageApparatus[lessonId];
+    var scene = kStageScene[lessonId];
+    if (mode == StageMode.scene) kind = null;
+    if (mode == StageMode.diagram) scene = null;
+    // 没有装置的课（只有情景图）和 scene 模式：整张图按原比例显示，不裁
+    final sceneOnly = scene != null && kind == null;
+    final diagram = mode == StageMode.diagram;
+    final cropPhone = !sceneOnly && !diagram;
     return LayoutBuilder(
       builder: (context, box) {
-        // 手机（窄屏）：卡片加高，装置占满卡片宽度，场景图只作淡背景
         final narrow = box.maxWidth < 600;
-        final ratio = narrow ? 1.25 : kStageW / kStageH;
-        final scene0 = kStageScene[lessonId];
-        // 人物在画面右六成的场景（示意图会盖在人物上），手机版不用场景图，只留渐变底。
-        final scene = (narrow && kStagePhoneNoScene.contains(lessonId))
-            ? null
-            : scene0;
+        final double ratio;
+        if (diagram) {
+          ratio = narrow ? 1.5 : 2.0;
+        } else if (sceneOnly) {
+          ratio = kStageW / kStageH;
+        } else {
+          // 手机（窄屏）：卡片加高，装置占满卡片宽度，场景图只取右六成作淡背景
+          ratio = narrow ? 1.25 : kStageW / kStageH;
+        }
         final Rect area;
-        if (narrow) {
+        if (diagram || (narrow && cropPhone)) {
           area = kApparatusAreaNarrow;
         } else if (scene != null) {
           // 装置底座落在台面上：painter 的地面线在区域高度的约 97% 处
           const top = 0.10;
           area = Rect.fromLTRB(
-            kStageWideLeft[lessonId] ?? 0.42,
+            0.42,
             top,
             0.98,
             top + (scene.tableTop - top) / 0.97,
@@ -124,10 +144,10 @@ class ChemLessonStage extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   Opacity(
-                    opacity: narrow ? 0.5 : (scene?.dim ?? 1),
+                    opacity: (narrow && cropPhone) ? 0.5 : 1,
                     child:
                         background ??
-                        _sceneImage(context, scene, narrow) ??
+                        _sceneImage(context, scene, narrow && cropPhone) ??
                         const DecoratedBox(
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
@@ -236,23 +256,18 @@ Widget _withLegend(ApparatusKind kind, Widget painter) {
 /// 手机版背景只取场景图 40% 以右的部分（人物都在左边，装置和示意图叠在右边，不会盖住人）。
 const double kPhoneSceneCropLeft = 0.40;
 
-/// 人物站在右六成、又要叠示意图的课：手机版不放场景图。
-/// 宽屏时人物站在中间偏右的课：示意图往右让开，不盖住人物。
-const Map<String, double> kStageWideLeft = {
-  'u03.l1': 0.68,
-  'u03.l2': 0.68,
-  'u03.l3': 0.70,
-  'u03.x2': 0.66,
-  'u07.l1': 0.66,
-};
-
-const Set<String> kStagePhoneNoScene = {
+/// 示意图单独占一屏的课（情景图和示意图分成先后两屏，示意图放在干净的渐变底上）：
+/// 这些课的场景图里人物站在中间偏右，叠上去会压住人。
+const Set<String> kStageDiagramScreen = {
   'u03.l1',
   'u03.l2',
   'u03.l3',
   'u03.x2',
   'u07.l1',
 };
+
+/// 舞台的三种用法：full 情景图加装置（装置落在台面上）；scene 只放情景图；diagram 渐变底上只放示意图。
+enum StageMode { full, scene, diagram }
 
 Widget? _sceneImage(
   BuildContext context,
@@ -956,7 +971,7 @@ class _ApparatusPainter extends CustomPainter {
     final h = size.height;
     final panelW = 0.28 * w;
     final panelH = 0.80 * h;
-    final k = 0.22 * w / 320; // pm → px：Cl₂ 宽约 0.2 个舞台宽，落在一格里
+    final k = 0.18 * w / 320; // pm → px：Cl₂ 宽约 0.23 个舞台宽，落在一格里
     final arrow = _ln(h, const Color(0xFF8E9BB0), 1.6);
     for (var i = 0; i < hclReaction.length; i++) {
       final cx = (0.16 + i * 0.34) * w;
@@ -978,7 +993,7 @@ class _ApparatusPainter extends CustomPainter {
           _atomBall(
             canvas,
             Offset(
-              cx + (col == 0 ? -1 : 1) * 0.068 * w,
+              cx + (col == 0 ? -1 : 1) * 0.076 * w,
               (0.34 + row * 0.32) * h,
             ),
             mols[j].atoms.first,
@@ -1093,18 +1108,36 @@ class _ApparatusPainter extends CustomPainter {
   void _microModels(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    final panelW = 0.30 * w;
-    final r = 0.24 * h;
+    final panelW = 0.28 * w;
+    final r = math.min(0.22 * h, 0.105 * w);
+    const names = ['道尔顿：实心球', '汤姆森：正电球嵌电子', '卢瑟福：核式模型'];
     for (var i = 0; i < 3; i++) {
       final cx = (0.17 + i * 0.33) * w;
-      final c = Offset(cx, 0.50 * h);
+      final c = Offset(cx, 0.55 * h);
       canvas.drawRRect(
         RRect.fromRectAndRadius(
-          Rect.fromCenter(center: c, width: panelW, height: 0.74 * h),
+          Rect.fromCenter(
+            center: Offset(cx, 0.5 * h),
+            width: panelW,
+            height: 0.84 * h,
+          ),
           Radius.circular(h * .04),
         ),
         _fl(const Color(0x66FFFFFF)),
       );
+      final tp = TextPainter(
+        text: TextSpan(
+          text: names[i],
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            fontSize: math.max(9, math.min(0.05 * h, 0.026 * w)),
+            color: const Color(0xFF3D4A5C),
+          ),
+        ),
+        textAlign: TextAlign.center,
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: panelW - 6);
+      tp.paint(canvas, Offset(cx - tp.width / 2, 0.14 * h));
       switch (i) {
         case 0: // 实心球
           canvas.drawCircle(c, r, _fl(const Color(0xFFB8C0CC)));
@@ -1122,18 +1155,18 @@ class _ApparatusPainter extends CustomPainter {
             final rad = (e.isEven ? .58 : .30) * r;
             canvas.drawCircle(
               c + Offset(math.cos(ang) * rad, math.sin(ang) * rad),
-              0.028 * h,
+              0.026 * h,
               _fl(kElectronColor),
             );
           }
         default: // 核式：中心小核 + 核外电子
-          canvas.drawCircle(c, r * 1.05, _ln(h, const Color(0xFF9FB4D1), .7));
+          canvas.drawCircle(c, r, _ln(h, const Color(0xFF9FB4D1), .7));
           canvas.drawCircle(c, 0.04 * h, _fl(kProtonColor));
           for (var e = 0; e < 4; e++) {
             final ang = e * math.pi / 2 + .5;
             canvas.drawCircle(
-              c + Offset(math.cos(ang) * r * 1.05, math.sin(ang) * r * 1.05),
-              0.028 * h,
+              c + Offset(math.cos(ang) * r, math.sin(ang) * r),
+              0.026 * h,
               _fl(kElectronColor),
             );
           }
@@ -1141,17 +1174,17 @@ class _ApparatusPainter extends CustomPainter {
     }
     final arrow = _ln(h, const Color(0xFF8E9BB0), 1.6);
     for (var i = 0; i < 2; i++) {
-      final ax = (0.17 + i * 0.33) * w + 0.15 * w + 0.01 * w;
-      final bx = ax + 0.045 * w;
-      canvas.drawLine(Offset(ax, 0.5 * h), Offset(bx, 0.5 * h), arrow);
+      final ax = (0.17 + i * 0.33) * w + 0.14 * w + 0.006 * w;
+      final bx = ax + 0.034 * w;
+      canvas.drawLine(Offset(ax, 0.55 * h), Offset(bx, 0.55 * h), arrow);
       canvas.drawLine(
-        Offset(bx, 0.5 * h),
-        Offset(bx - 0.012 * w, 0.5 * h - 0.02 * h),
+        Offset(bx, 0.55 * h),
+        Offset(bx - 0.01 * w, 0.55 * h - 0.02 * h),
         arrow,
       );
       canvas.drawLine(
-        Offset(bx, 0.5 * h),
-        Offset(bx - 0.012 * w, 0.5 * h + 0.02 * h),
+        Offset(bx, 0.55 * h),
+        Offset(bx - 0.01 * w, 0.55 * h + 0.02 * h),
         arrow,
       );
     }

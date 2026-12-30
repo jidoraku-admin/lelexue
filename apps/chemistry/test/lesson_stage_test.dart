@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 const _cases = {
   'u04l2': ('u04.l2', 'electrolysis'),
   'u06l3': ('u06.l3', 'co2Prep'),
+  'u06a3': ('u06.a3', 'co2Prep'),
   'u02a1': ('u02.a1', 'heatSolidWaterCollect'),
   'u07a4': ('u07.a4', 'burnBlocks'),
   'u07l1': ('u07.l1', 'burnCopper'),
@@ -35,7 +36,12 @@ void main() {
                 key: const Key('shot'),
                 child: Padding(
                   padding: const EdgeInsets.all(8),
-                  child: ChemLessonStage(lessonId: c.value.$1),
+                  child: ChemLessonStage(
+                    lessonId: c.value.$1,
+                    mode: kStageDiagramScreen.contains(c.value.$1)
+                        ? StageMode.diagram
+                        : StageMode.full,
+                  ),
                 ),
               ),
             ),
@@ -65,7 +71,10 @@ void main() {
             body: SizedBox(
               width: 1000,
               height: 460,
-              child: ChemLessonStage(lessonId: id),
+              child: ChemLessonStage(
+                lessonId: id,
+                mode: id == 'u02.l3' ? StageMode.full : StageMode.diagram,
+              ),
             ),
           ),
         ),
@@ -156,12 +165,36 @@ void _oldMain() {
   });
   for (final e in {'wide': (2, 1400.0), 'phone': (4, 1500.0)}.entries) {
     testWidgets('全部场景图总览 · ${e.key}（人工核对用）', (t) async {
-      final ids = kStageScene.keys.toList()..sort();
+      final narrow = e.key == 'phone';
+      // 每课一格；示意图单独占一屏的课拆成「情景」「示意图」两格
+      final cells = <(String, StageMode)>[];
+      for (final id in kStageScene.keys.toList()..sort()) {
+        if (kStageDiagramScreen.contains(id)) {
+          cells.add((id, StageMode.scene));
+          cells.add((id, StageMode.diagram));
+        } else {
+          cells.add((id, StageMode.full));
+        }
+      }
+      for (final id in kStageApparatus.keys) {
+        if (!kStageScene.containsKey(id)) cells.add((id, StageMode.full));
+      }
       final cols = e.value.$1;
       final cellW = e.value.$2 / cols - 8;
-      final cellH = e.key == 'wide' ? cellW * 0.42 + 22 : cellW / 1.25 + 22;
-      final rows = (ids.length / cols).ceil();
-      t.view.physicalSize = Size(e.value.$2, rows * (cellH + 8) + 8);
+      double ratioOf((String, StageMode) c) {
+        final hasApp =
+            kStageApparatus.containsKey(c.$1) && c.$2 != StageMode.scene;
+        if (c.$2 == StageMode.diagram) return narrow ? 1.5 : 2.0;
+        if (narrow && hasApp) return 1.25;
+        return kStageW / kStageH;
+      }
+
+      final heights = [for (final c in cells) cellW / ratioOf(c) + 22];
+      var total = 8.0;
+      for (var i = 0; i < cells.length; i += cols) {
+        total += heights.skip(i).take(cols).reduce((a, b) => a > b ? a : b) + 8;
+      }
+      t.view.physicalSize = Size(e.value.$2, total);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
       await t.pumpWidget(
@@ -173,14 +206,22 @@ void _oldMain() {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  for (final id in ids)
+                  for (var i = 0; i < cells.length; i++)
                     SizedBox(
                       width: cellW,
-                      height: cellH,
+                      height: heights[i],
                       child: Column(
                         children: [
-                          Text(id, style: const TextStyle(fontSize: 12)),
-                          Expanded(child: ChemLessonStage(lessonId: id)),
+                          Text(
+                            '${cells[i].$1} ${cells[i].$2.name}',
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                          Expanded(
+                            child: ChemLessonStage(
+                              lessonId: cells[i].$1,
+                              mode: cells[i].$2,
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -200,6 +241,54 @@ void _oldMain() {
       );
     });
   }
+  testWidgets('不叠装置的课：手机整张情景图按原比例显示，不裁', (t) async {
+    t.view.physicalSize = const Size(360, 320);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    for (final id in ['u01.l1', 'u02.l2']) {
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: ChemLessonStage(lessonId: id)),
+        ),
+      );
+      expect(find.byKey(const Key('chem-stage-scene-phone')), findsNothing);
+      final size = t.getSize(find.byKey(const Key('chem-stage-box')));
+      expect(size.width / size.height, closeTo(kStageW / kStageH, 0.01));
+    }
+  });
+  testWidgets('示意图单独一屏：渐变底不放情景图；情景屏不放示意图', (t) async {
+    for (final id in kStageDiagramScreen) {
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ChemLessonStage(lessonId: id, mode: StageMode.diagram),
+          ),
+        ),
+      );
+      expect(find.byType(Image), findsNothing, reason: id);
+      expect(
+        find.byWidgetPredicate(
+          (w) => w.key.toString().contains('chem-stage-apparatus-'),
+        ),
+        findsOneWidget,
+        reason: id,
+      );
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ChemLessonStage(lessonId: id, mode: StageMode.scene),
+          ),
+        ),
+      );
+      expect(
+        find.byWidgetPredicate(
+          (w) => w.key.toString().contains('chem-stage-apparatus-'),
+        ),
+        findsNothing,
+        reason: id,
+      );
+    }
+  });
   testWidgets('登记了场景图的课：文件都在、每张不超过 80 KB', (t) async {
     for (final e in kStageScene.entries) {
       final f = File('assets/rj/g9a/images/stage/${e.value.file}');
