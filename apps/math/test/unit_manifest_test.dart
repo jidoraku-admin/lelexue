@@ -212,7 +212,7 @@ void main() {
     );
   });
 
-  test('MA-19-6b：第 6 岛数据与 docs/data 同源，74 题、10 个知识点，k003 为 13 题、k007 为 10 题、k008 为 9 题，其余各 6 题', () {
+  test('MA-19-6b：第 6 岛数据与 docs/data 同源，77 题、11 个知识点，k003 为 13 题、k007 为 10 题、k008 为 9 题，其余各 6 题（MA-222 补 k011）', () {
     final asset = File('assets/pep/g3a/data/math-g3-unit06-items.json')
         .readAsStringSync();
     expect(
@@ -224,7 +224,7 @@ void main() {
     final spec = unitSpecFor(6)!;
     expect(
       parseUnit01Items(asset, allowedGames: spec.allowedGames),
-      hasLength(74),
+      hasLength(77),
     );
     final json = jsonDecode(asset) as Map<String, dynamic>;
     final perKp = <String, int>{};
@@ -232,21 +232,23 @@ void main() {
       final kp = (i['knowledgePoints'] as List).single as String;
       perKp[kp] = (perKp[kp] ?? 0) + 1;
     }
-    expect(perKp.length, 10);
+    expect(perKp.length, 11);
     expect(perKp['math.g3.v1.u06.k003'], 13);
     expect(perKp['math.g3.v1.u06.k008'], 9);
     expect(perKp['math.g3.v1.u06.k007'], 10);
+    expect(perKp['math.g3.v1.u06.k011'], 3);
     expect(
       perKp.entries
           .where((e) => !e.key.endsWith('k003') &&
               !e.key.endsWith('k007') &&
-              !e.key.endsWith('k008'))
+              !e.key.endsWith('k008') &&
+              !e.key.endsWith('k011'))
           .every((e) => e.value == 6),
       isTrue,
     );
   });
 
-  test('MA-19-7b：第 7 岛数据与 docs/data 同源，91 题、13 个知识点，k010、k013 各 12 题，k011 为 7 题，其余各 6 题', () {
+  test('MA-19-7b：第 7 岛数据与 docs/data 同源，97 题、15 个知识点，k010、k013 各 12 题，k011 为 7 题，其余各 6 题（MA-222 补 k014、k015）', () {
     final asset = File('assets/pep/g3a/data/math-g3-unit07-items.json')
         .readAsStringSync();
     expect(
@@ -258,7 +260,7 @@ void main() {
     final spec = unitSpecFor(7)!;
     expect(
       parseUnit01Items(asset, allowedGames: spec.allowedGames),
-      hasLength(91),
+      hasLength(97),
     );
     final json = jsonDecode(asset) as Map<String, dynamic>;
     final perKp = <String, int>{};
@@ -266,15 +268,19 @@ void main() {
       final kp = (i['knowledgePoints'] as List).single as String;
       perKp[kp] = (perKp[kp] ?? 0) + 1;
     }
-    expect(perKp.length, 13);
+    expect(perKp.length, 15);
     expect(perKp['math.g3.v1.u07.k011'], 7);
     expect(perKp['math.g3.v1.u07.k010'], 12);
     expect(perKp['math.g3.v1.u07.k013'], 12);
+    expect(perKp['math.g3.v1.u07.k014'], 3);
+    expect(perKp['math.g3.v1.u07.k015'], 3);
     expect(
       perKp.entries
           .where((e) => !e.key.endsWith('k010') &&
               !e.key.endsWith('k011') &&
-              !e.key.endsWith('k013'))
+              !e.key.endsWith('k013') &&
+              !e.key.endsWith('k014') &&
+              !e.key.endsWith('k015'))
           .every((e) => e.value == 6),
       isTrue,
     );
