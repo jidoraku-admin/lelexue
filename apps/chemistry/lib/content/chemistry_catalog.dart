@@ -243,9 +243,13 @@ ChemistryCatalog parseChemistryCatalog(
       throw FormatException('playFiles 的键必须是单元号：${e.key}');
     }
     play[unit] = CatalogPlayFiles(
-      experiments: v['experiments'] as String?,
-      builds: _stringList(v['builds']),
-      sorts: _stringList(v['sorts']),
+      experiments: (v['experiments'] as String?) == null
+          ? null
+          : chemistryResolvePath(v['experiments'] as String),
+      builds: [
+        for (final b in _stringList(v['builds'])) chemistryResolvePath(b),
+      ],
+      sorts: [for (final b in _stringList(v['sorts'])) chemistryResolvePath(b)],
     );
   }
   final anims = <int, UnitAnimationSpec>{};
@@ -279,7 +283,9 @@ Future<ChemistryCatalog> loadChemistryCatalog(AssetBundle bundle) async {
   final listed = jsonDecode(raw);
   if (listed is Map<String, dynamic> && listed['animations'] is Map) {
     for (final p in (listed['animations'] as Map).values) {
-      if (p is String) sources[p] = await bundle.loadString(p);
+      if (p is String) {
+        sources[p] = await bundle.loadString(chemistryResolvePath(p));
+      }
     }
   }
   final catalog = parseChemistryCatalog(
