@@ -10,7 +10,7 @@ const double kStageW = 960;
 const double kStageH = 400;
 
 /// 装置所在区域占舞台宽高的比例：右侧中下部。
-const Rect kApparatusArea = Rect.fromLTRB(0.50, 0.30, 0.97, 0.97);
+const Rect kApparatusArea = Rect.fromLTRB(0.40, 0.14, 0.98, 0.97);
 
 /// 哪些课要叠装置（课 id 如 u02.l3）。新增课只需在这里加一行并写对应的 painter。
 const Map<String, ApparatusKind> kStageApparatus = {
@@ -106,7 +106,7 @@ class _ApparatusPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
     Offset p(double x, double y) => Offset(x * w, y * h);
-    final lw = math.max(1.2, h * 0.007);
+    final lw = math.max(1.6, h * 0.012);
     Paint line(Color c, [double k = 1]) => Paint()
       ..color = c
       ..style = PaintingStyle.stroke
@@ -161,15 +161,8 @@ class _ApparatusPainter extends CustomPainter {
     canvas.drawRRect(troughRR, line(edge));
 
     // ---- 集气瓶：倒扣，瓶口在水面下；瓶内下方是水、上方是收集到的氧气 ----
-    final jar = Rect.fromLTRB(0.66 * w, 0.34 * h, 0.86 * w, 0.87 * h);
-    final cr = h * .06;
-    final jarPath = Path()
-      ..moveTo(jar.left, jar.bottom)
-      ..lineTo(jar.left, jar.top + cr)
-      ..quadraticBezierTo(jar.left, jar.top, jar.left + cr, jar.top)
-      ..lineTo(jar.right - cr, jar.top)
-      ..quadraticBezierTo(jar.right, jar.top, jar.right, jar.top + cr)
-      ..lineTo(jar.right, jar.bottom);
+    final jar = Rect.fromLTRB(0.64 * w, 0.30 * h, 0.88 * w, 0.87 * h);
+    final jarPath = _jarOutline(jar, true);
     final level = 0.56 * h; // 瓶内水面（水面以上是气体）
     canvas.save();
     canvas.clipPath(Path.from(jarPath)..close());
@@ -185,6 +178,7 @@ class _ApparatusPainter extends CustomPainter {
     );
     canvas.restore();
     canvas.drawPath(jarPath, line(edge));
+    _jarMouth(canvas, jar, true, h, edge);
     // 玻璃高光
     canvas.drawLine(
       Offset(jar.left + w * .018, jar.top + h * .07),
@@ -403,10 +397,75 @@ class _ApparatusPainter extends CustomPainter {
     }
   }
 
+  /// 集气瓶轮廓：宽身、平肩、短颈、口沿外翻；[inv] 为倒扣（瓶口朝下）。
+  /// 返回闭合区域路径（瓶口那一端开口，不封）。
+  Path _jarOutline(Rect r, bool inv) {
+    double my(double y) => inv ? r.top + r.bottom - y : y;
+    final cx = r.center.dx;
+    final nw = r.width * .24; // 瓶颈半宽
+    final sh = r.height * .20; // 肩高
+    final cr = r.height * .05;
+    final path = Path()
+      ..moveTo(cx - nw, my(r.top))
+      ..lineTo(cx - nw, my(r.top + sh * .45))
+      ..quadraticBezierTo(
+        r.left,
+        my(r.top + sh * .45),
+        r.left,
+        my(r.top + sh * 1.2),
+      )
+      ..lineTo(r.left, my(r.bottom - cr))
+      ..quadraticBezierTo(r.left, my(r.bottom), r.left + cr, my(r.bottom))
+      ..lineTo(r.right - cr, my(r.bottom))
+      ..quadraticBezierTo(r.right, my(r.bottom), r.right, my(r.bottom - cr))
+      ..lineTo(r.right, my(r.top + sh * 1.2))
+      ..quadraticBezierTo(
+        r.right,
+        my(r.top + sh * .45),
+        cx + nw,
+        my(r.top + sh * .45),
+      )
+      ..lineTo(cx + nw, my(r.top));
+    return path;
+  }
+
+  /// 瓶口：外翻的口沿，口沿面是磨砂的（浅灰色加细斜纹）。
+  void _jarMouth(Canvas canvas, Rect r, bool inv, double h, Color edge) {
+    double my(double y) => inv ? r.top + r.bottom - y : y;
+    final cx = r.center.dx;
+    final nw = r.width * .24;
+    final lip = Rect.fromLTRB(
+      cx - nw - r.width * .06,
+      math.min(my(r.top), my(r.top + h * .035)),
+      cx + nw + r.width * .06,
+      math.max(my(r.top), my(r.top + h * .035)),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(lip, Radius.circular(h * .01)),
+      _fl(const Color(0xFFE3E9F1)),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(lip, Radius.circular(h * .01)),
+      _ln(h, edge),
+    );
+    final hatch = _ln(h, const Color(0xFFB4BFCF), .5);
+    for (
+      var x = lip.left + lip.width * .1;
+      x < lip.right - lip.width * .05;
+      x += lip.width * .12
+    ) {
+      canvas.drawLine(
+        Offset(x, lip.top + lip.height * .2),
+        Offset(x + lip.width * .05, lip.bottom - lip.height * .2),
+        hatch,
+      );
+    }
+  }
+
   Paint _ln(double w, Color c, [double k = 1]) => Paint()
     ..color = c
     ..style = PaintingStyle.stroke
-    ..strokeWidth = math.max(1.2, w * 0.007) * k
+    ..strokeWidth = math.max(1.6, w * 0.012) * k
     ..strokeCap = StrokeCap.round
     ..strokeJoin = StrokeJoin.round;
   Paint _fl(Color c) => Paint()..color = c;
@@ -495,8 +554,8 @@ class _ApparatusPainter extends CustomPainter {
     tube(0.20, 0.10 + 0.52 * 0.64, neg: true); // 气体约 2 份
     tube(0.44, 0.10 + 0.26 * 0.64, neg: false); // 气体约 1 份（上半管比下面更满）
 
-    // 电源（右侧）：小方盒，上面两个接线柱，加减记号用线画
-    final box = Rect.fromLTRB(0.72 * w, 0.62 * h, 0.94 * w, 0.90 * h);
+    // 电源（右侧）：小方盒，接线柱在盒底边，导线从下方接上来，不穿过盒面；加减记号在盒面上
+    final box = Rect.fromLTRB(0.68 * w, 0.46 * h, 0.96 * w, 0.76 * h);
     canvas.drawRRect(
       RRect.fromRectAndRadius(box, Radius.circular(h * .03)),
       _fl(const Color(0xFFDCE4EE)),
@@ -505,40 +564,41 @@ class _ApparatusPainter extends CustomPainter {
       RRect.fromRectAndRadius(box, Radius.circular(h * .03)),
       line,
     );
-    final negT = Offset(0.76 * w, 0.62 * h);
-    final posT = Offset(0.90 * w, 0.62 * h);
+    final posT = Offset(0.74 * w, box.bottom); // 靠近的接线柱：正极
+    final negT = Offset(0.90 * w, box.bottom); // 较远的接线柱：负极
     for (final t in [negT, posT]) {
-      canvas.drawCircle(t, h * .018, _fl(metal));
+      canvas.drawCircle(t, h * .02, _fl(metal));
     }
     final mk = _ln(h, const Color(0xFF3F4756), 1.6);
+    final my = box.bottom - h * .09;
     canvas.drawLine(
-      negT + Offset(-w * .012, -h * .06),
-      negT + Offset(w * .012, -h * .06),
+      Offset(negT.dx - w * .014, my),
+      Offset(negT.dx + w * .014, my),
       mk,
     );
     canvas.drawLine(
-      posT + Offset(-w * .012, -h * .06),
-      posT + Offset(w * .012, -h * .06),
+      Offset(posT.dx - w * .014, my),
+      Offset(posT.dx + w * .014, my),
       mk,
     );
     canvas.drawLine(
-      posT + Offset(0, -h * .06 - w * .012),
-      posT + Offset(0, -h * .06 + w * .012),
+      Offset(posT.dx, my - w * .014),
+      Offset(posT.dx, my + w * .014),
       mk,
     );
 
-    // 导线：负极管电极 → 电源负极；正极管电极 → 电源正极
-    final wire = _ln(h, const Color(0xFF55627A), 1.4);
+    // 导线：负极管电极 → 电源负极；正极管电极 → 电源正极；两根线互不相交
+    final wire = _ln(h, const Color(0xFF55627A), 1.6);
     final wA = Path()
       ..moveTo(p(0.20, 0.84).dx, p(0.20, 0.84).dy)
-      ..lineTo(p(0.20, 0.93).dx, p(0.20, 0.93).dy)
-      ..lineTo(p(0.76, 0.93).dx, p(0.76, 0.93).dy)
-      ..lineTo(negT.dx, negT.dy + h * .03);
+      ..lineTo(p(0.20, 0.96).dx, p(0.20, 0.96).dy)
+      ..lineTo(negT.dx, 0.96 * h)
+      ..lineTo(negT.dx, negT.dy + h * .02);
     final wB = Path()
       ..moveTo(p(0.44, 0.84).dx, p(0.44, 0.84).dy)
-      ..lineTo(p(0.44, 0.97).dx, p(0.44, 0.97).dy)
-      ..lineTo(p(0.90, 0.97).dx, p(0.90, 0.97).dy)
-      ..lineTo(posT.dx, posT.dy + h * .03);
+      ..lineTo(p(0.44, 0.90).dx, p(0.44, 0.90).dy)
+      ..lineTo(posT.dx, 0.90 * h)
+      ..lineTo(posT.dx, posT.dy + h * .02);
     canvas.drawPath(wA, wire);
     canvas.drawPath(wB, wire);
   }
@@ -637,51 +697,43 @@ class _ApparatusPainter extends CustomPainter {
 
     // 导管：刚伸出塞子 → 向上、向右 → 向下伸到集气瓶底
     final tx = cx + 0.018 * w;
-    final jar = Rect.fromLTRB(0.60 * w, 0.46 * h, 0.86 * w, 0.94 * h);
-    final jx = jar.left + jar.width * .28;
+    final jar = Rect.fromLTRB(0.58 * w, 0.44 * h, 0.88 * w, 0.94 * h);
+    final jcx = jar.center.dx;
+    final jnw = jar.width * .24;
+    final jx = jcx - jnw * .55; // 导管从瓶口左边的缝进去
     final pipe = Path()
       ..moveTo(tx, 0.43 * h)
-      ..lineTo(tx, 0.30 * h)
-      ..lineTo(jx, 0.30 * h)
+      ..lineTo(tx, 0.28 * h)
+      ..lineTo(jx, 0.28 * h)
       ..lineTo(jx, jar.bottom - h * .07);
     canvas.drawPath(pipe, _ln(h, edge, 3.2));
     canvas.drawPath(pipe, _ln(h, const Color(0xFFEAF6FF), 1.6));
 
-    // 集气瓶：口朝上，口上盖着玻璃片（略错开留出导管的缝）
-    final jarPath = Path()
-      ..moveTo(jar.left, jar.top)
-      ..lineTo(jar.left, jar.bottom - h * .03)
-      ..quadraticBezierTo(jar.left, jar.bottom, jar.left + h * .03, jar.bottom)
-      ..lineTo(jar.right - h * .03, jar.bottom)
-      ..quadraticBezierTo(
-        jar.right,
-        jar.bottom,
-        jar.right,
-        jar.bottom - h * .03,
-      )
-      ..lineTo(jar.right, jar.top);
+    // 集气瓶：口朝上，宽身短颈、磨砂口沿；玻璃片盖住瓶口一部分，导管从留出的缝里进去
+    final jarPath = _jarOutline(jar, false);
     canvas.save();
     canvas.clipPath(Path.from(jarPath)..close());
     canvas.drawRect(jar, _fl(const Color(0x33EAF6FF)));
     canvas.restore();
     canvas.drawPath(jarPath, line);
+    _jarMouth(canvas, jar, false, h, edge);
     final plate = Rect.fromLTRB(
-      jar.left + w * .04,
+      jx + w * .02,
       jar.top - h * .035,
-      jar.right + w * .02,
-      jar.top,
+      jcx + jnw + w * .05,
+      jar.top - h * .005,
     );
     canvas.drawRRect(
       RRect.fromRectAndRadius(plate, Radius.circular(h * .01)),
-      _fl(const Color(0x88D6EBFF)),
+      _fl(const Color(0x99D6EBFF)),
     );
     canvas.drawRRect(
       RRect.fromRectAndRadius(plate, Radius.circular(h * .01)),
       line,
     );
     canvas.drawLine(
-      Offset(jar.left + w * .012, jar.top + h * .06),
-      Offset(jar.left + w * .012, jar.bottom - h * .1),
+      Offset(jar.left + w * .014, jar.top + h * .20),
+      Offset(jar.left + w * .014, jar.bottom - h * .1),
       _ln(h, const Color(0xCCFFFFFF), 2),
     );
   }
