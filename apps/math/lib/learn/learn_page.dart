@@ -665,15 +665,7 @@ class _LearnPageState extends State<LearnPage> {
                                 // 矮屏：头像缩小排在气泡上方、朗读钮同一行，文字占满宽度。
                                 characterAbove: compact,
                                 bubbleFontSize: compact ? 16 : 18,
-                                sceneAction: compact
-                                    ? IconButton(
-                                        visualDensity: VisualDensity.compact,
-                                        key: const Key('learn-speaker'),
-                                        tooltip: '朗读这一屏',
-                                        icon: const Icon(Icons.volume_up),
-                                        onPressed: _readAloud,
-                                      )
-                                    : null,
+                                // 朗读钮已在上方小标签同一行（_speakerButton），这里不再放第二个。
                                 characterSize: compact ? 40 : 96,
                                 colors: const [
                                   Color(0xFFFFF1DC),

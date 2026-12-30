@@ -54,7 +54,6 @@ void main() {
 
   testWidgets('课页有「闯」，只有一关时点「闯」直接开始（不再绕地图和简介）', (t) async {
     await _openLesson(t);
-    await t.ensureVisible(find.byKey(const Key('lesson-step-challenge')));
     await tapVisible(t, find.byKey(const Key('lesson-step-challenge')));
     await t.pumpAndSettle();
     // MA-300：本课闯＝应用挑战，只有 1 关，点一下就进题目。

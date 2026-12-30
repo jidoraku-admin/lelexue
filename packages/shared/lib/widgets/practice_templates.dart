@@ -106,11 +106,19 @@ class PracticeProgressBody extends StatelessWidget {
     required this.total,
     this.streak,
     this.retryNo = 0,
+    this.titleKey,
+    this.titleText,
   });
   final String subject;
   final int done;
   final int total;
   final Widget? streak;
+
+  /// 「第 i / N 题」那一行的 Key（测试与读屏定位用）。
+  final Key? titleKey;
+
+  /// 非 null 时用它代替默认的「第 i / N 题」「再练 k 题」（如多局时加「（第 2 / 4 局）」）。
+  final String? titleText;
 
   /// 大于 0＝正在做补的第几道「再练」题；题号与环仍按本组 [total] 题不变。
   final int retryNo;
@@ -134,9 +142,11 @@ class PracticeProgressBody extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                retryNo > 0
-                    ? '再练 $retryNo 题'
-                    : '第 ${(done + 1).clamp(1, total)} / $total 题',
+                titleText ??
+                    (retryNo > 0
+                        ? '再练 $retryNo 题'
+                        : '第 ${(done + 1).clamp(1, total)} / $total 题'),
+                key: titleKey,
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,

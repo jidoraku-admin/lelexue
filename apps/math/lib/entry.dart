@@ -1369,7 +1369,7 @@ class _MathEntryState extends State<MathEntry> {
               : '${mathUnitLabel(u.unitNo)} ${u.title}',
           subtitle: _unlocks.isUnlocked(u.unitNo, _ledger.level)
               ? _unitDoneText(u.unitNo)
-              : null,
+              : '升到 ${_unlocks.levelFor(u.unitNo)} 级开放',
           onTap: () => _openIsland(u),
         ),
     ],

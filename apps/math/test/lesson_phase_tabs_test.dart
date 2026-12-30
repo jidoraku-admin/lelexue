@@ -27,15 +27,12 @@ Widget _app({required bool unlockAll}) => MaterialApp(
 Future<void> _openLesson1(WidgetTester tester) async {
   await tester.tap(find.byKey(const Key('math-unit01')));
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const Key('math-lesson-1-1')));
+  await tapVisible(tester, find.byKey(const Key('math-lesson-1-1')));
   await tester.pumpAndSettle();
 }
 
 Future<void> _tap(WidgetTester tester, String key) async {
-  await tester.ensureVisible(find.byKey(Key(key)));
-  await tester.pumpAndSettle();
-  await tester.tap(find.byKey(Key(key)));
-  await tester.pumpAndSettle();
+  await tapVisible(tester, find.byKey(Key(key)));
 }
 
 int _phase(WidgetTester tester) =>

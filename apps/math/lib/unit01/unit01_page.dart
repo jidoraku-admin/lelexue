@@ -632,6 +632,40 @@ class _Unit01PageState extends State<Unit01Page> {
     });
   }
 
+  /// 题号文字：本组固定「第 i / N 题」；多局应用挑战加「（第 r / R 局）」；补的题另写「再练 k 题」。
+  String _progressTitle(int done, int total, int retryNo) {
+    if (retryNo > 0) return '再练 $retryNo 题';
+    final base = '第 ${(done + 1).clamp(1, total)} / $total 题';
+    return _multiRound ? '$base（第 ${_applyRound + 1} / $_applyRoundCount 局）' : base;
+  }
+
+  /// 结算页右栏：只列首次答错的题；有知识点名就按知识点分组（标题是知识点名，点开看错题与讲解）。
+  List<({String title, String? hint})> _missedListItems() {
+    final names = widget.learnLesson?.kpNames ?? const <String, String>{};
+    final byKp = <String, List<Unit01Item>>{};
+    for (final it in _base) {
+      if (_missed.contains(_k(it))) (byKp[it.kpId] ??= []).add(it);
+    }
+    final out = <({String title, String? hint})>[];
+    for (final e in byKp.entries) {
+      final name = names[e.key];
+      if (name == null || name.isEmpty) {
+        for (final it in e.value) {
+          out.add((title: '错题：${it.prompt}', hint: it.hint));
+        }
+      } else {
+        out.add((
+          title: name,
+          hint: [
+            for (final it in e.value) '错题：${it.prompt}',
+            if (e.value.first.hint != null) e.value.first.hint!,
+          ].join('\n'),
+        ));
+      }
+    }
+    return out;
+  }
+
   /// 答错回链的目标屏：优先「方法小结」屏，没有则回第一屏。
   int _backScreen(LearnLesson l, [String? kp]) {
     if (kp != null && l.screens.any((s) => s.kps.isNotEmpty)) {
@@ -864,12 +898,7 @@ class _Unit01PageState extends State<Unit01Page> {
                   ? (spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！')
                   : retryLabel,
               learnedTitle: '这一局的错题',
-              learned: mathLearnedItems([
-                // 只列首次答错的题和对应讲解；做对的不列。
-                for (final it in _base)
-                  if (_missed.contains(_k(it)))
-                    (title: '错题：${it.prompt}', hint: it.hint),
-              ]),
+              learned: mathLearnedItems(_missedListItems()),
             ),
           ),
           Padding(
@@ -881,6 +910,16 @@ class _Unit01PageState extends State<Unit01Page> {
                 Text(
                   '本轮答对 $_roundCorrect / $_roundTotal 题',
                   key: const Key('summary'),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: LxColors.textSecondary,
+                  ),
+                ),
+                Text(
+                  _learned.isEmpty
+                      ? '这一轮还没有一次答对的题，看看上面的讲解'
+                      : '本次答对了 ${_learned.length} 道题',
+                  key: const Key('learned-correct'),
                   style: const TextStyle(
                     fontSize: 13,
                     color: LxColors.textSecondary,
@@ -998,6 +1037,17 @@ class _Unit01PageState extends State<Unit01Page> {
             ),
             const SizedBox(height: 8),
           ],
+          if (_isExtra(item)) ...[
+            Text(
+              '补做同一个点的另一道题',
+              textAlign: wide ? TextAlign.center : TextAlign.start,
+              style: const TextStyle(
+                fontSize: 14,
+                color: LxColors.textSecondary,
+              ),
+            ),
+            const SizedBox(height: 6),
+          ],
           Text(
             item.prompt,
             key: const Key('prompt'),
@@ -1043,6 +1093,19 @@ class _Unit01PageState extends State<Unit01Page> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // 答错直接翻出讲解卡（不出失败画面，0043）；答对仍是一句话。v2 反馈面板（MA-50-b）。
+              if (!_solved)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    '正确答案：${item.answer}',
+                    key: const Key('correct-answer'),
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: LxColors.correct,
+                    ),
+                  ),
+                ),
               if (_solved)
                 FeedbackSheet.correct(
                   key: const Key('feedback'),
@@ -1061,13 +1124,22 @@ class _Unit01PageState extends State<Unit01Page> {
                   key: Key('wrong-run-hint'),
                   style: TextStyle(fontSize: 14, color: LxColors.textSecondary),
                 ),
+                const SizedBox(height: 6),
+                LxButton.primary(
+                  key: const Key('wrong-run-back'),
+                  onPressed: () => widget.onBackToLearn!(
+                    _backScreen(widget.learnLesson!, item.kpId),
+                  ),
+                  label: '回去看一看',
+                ),
               ],
               if (!_solved && canLearnBack) ...[
                 const SizedBox(height: 8),
                 LxButton.secondary(
                   key: const Key('learn-back'),
-                  onPressed: () =>
-                      widget.onBackToLearn!(_backScreen(widget.learnLesson!)),
+                  onPressed: () => widget.onBackToLearn!(
+                    _backScreen(widget.learnLesson!, item.kpId),
+                  ),
                   label: '回到学习',
                 ),
               ],
@@ -1084,18 +1156,31 @@ class _Unit01PageState extends State<Unit01Page> {
           );
     // 题号固定「第 i / 本组题数」；补的「再练」题另算，不改总数、不让环倒退。
     final total = _base.length;
-    final inRetry = _index >= _base.length;
-    final retryNo = inRetry ? _index - _base.length + 1 : 0;
-    final done = _index.clamp(0, total);
+    final inRetry = _index >= _seqLen;
+    final retryNo = inRetry ? _index - _seqLen + 1 : 0;
+    // 补做的同点备用题不占题号：按「已过的本组题」算，题号只前进一格。
+    final done = inRetry
+        ? total
+        : (_baseOrdinal(_index) - 1).clamp(0, total);
     return PracticeCardLayout(
       card: cardOf,
       feedback: feedback,
       tight: tight,
-      tightTop: streakText,
+      tightTop: Row(
+        children: [
+          Text(
+            _progressTitle(done, total, retryNo),
+            key: const Key('item-progress'),
+            style: const TextStyle(fontSize: 13, color: LxColors.textSecondary),
+          ),
+          if (streakText != null) ...[const SizedBox(width: 8), streakText],
+        ],
+      ),
       narrowInfo: _NarrowInfo(
         done: done,
         total: total,
         retryNo: retryNo,
+        title: _progressTitle(done, total, retryNo),
         unitTitle: spec.title,
         lessonName: info.name,
         streak: streakText,
@@ -1109,6 +1194,8 @@ class _Unit01PageState extends State<Unit01Page> {
             total: total,
             streak: streakText,
             retryNo: retryNo,
+            titleKey: const Key('item-progress'),
+            titleText: _progressTitle(done, total, retryNo),
           ),
         ),
         PracticeSideCard(
@@ -1130,6 +1217,7 @@ class _NarrowInfo extends StatelessWidget {
     required this.done,
     required this.total,
     required this.retryNo,
+    required this.title,
     required this.unitTitle,
     required this.lessonName,
     required this.streak,
@@ -1137,6 +1225,7 @@ class _NarrowInfo extends StatelessWidget {
   final int done;
   final int total;
   final int retryNo;
+  final String title;
   final String unitTitle;
   final String? lessonName;
   final Widget? streak;
@@ -1163,6 +1252,7 @@ class _NarrowInfo extends StatelessWidget {
             retryNo > 0
                 ? '再练 $retryNo 题'
                 : '第 ${(done + 1).clamp(1, total)} / $total 题',
+            key: const Key('item-progress'),
             style: const TextStyle(fontSize: 13, color: LxColors.textSecondary),
           ),
           if (streak != null) ...[const SizedBox(width: 8), streak!],

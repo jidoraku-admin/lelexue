@@ -230,6 +230,10 @@ Widget _panelArea({
   onReplay: onReplay,
   onBackToLesson: onBackToLesson,
   learnedCardKey: const Key('math-settlement-learned-card'),
+  // 各小游戏结算沿用原按钮文案：主按钮「下一步」固定底部，「再来一次」次按钮，「回到课」小字链接。
+  replayLabel: UxLabels.replay,
+  backLabel: UxLabels.backToLesson,
+  backAsLink: true,
 );
 
 /// 固定在结算页底部的「下一步 / 完成，回到课」。
