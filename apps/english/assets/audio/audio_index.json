@@ -1008,5 +1008,9 @@
   "How many": "how-many.wav",
   "My name is": "my-name-is.wav",
   "We can": "we-can.wav",
-  "What colour": "what-colour.wav"
+  "What colour": "what-colour.wav",
+  "slow|Kim": "slow/kim.wav",
+  "Kim": "kim.wav",
+  "slow|won": "slow/won.wav",
+  "won": "won.wav"
 }

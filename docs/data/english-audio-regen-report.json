@@ -1,26 +1,5 @@
 [
  {
-  "file": "am.wav",
-  "text": "am",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
-  "file": "an-apples.wav",
-  "text": "an apples",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
-  "file": "an.wav",
-  "text": "an",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "and.wav",
   "text": "and",
   "manual": false,
@@ -47,20 +26,6 @@
   "zipformer": "ARE"
  },
  {
-  "file": "aunt.wav",
-  "text": "aunt",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
-  "file": "bag.wav",
-  "text": "bag",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "bear.wav",
   "text": "bear",
   "manual": false,
@@ -74,13 +39,6 @@
   "zipformer": "BEAR"
  },
  {
-  "file": "boy.wav",
-  "text": "boy",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "bye-mike.wav",
   "text": "Bye, Mike!",
   "manual": false,
@@ -92,41 +50,6 @@
   "noise_w": 0.96,
   "whisper": "Bye Mike",
   "zipformer": "BYE MIKE"
- },
- {
-  "file": "cab.wav",
-  "text": "cab",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
-  "file": "chen-jie.wav",
-  "text": "Chen Jie",
-  "manual": true,
-  "tried": 48,
-  "status": "manual"
- },
- {
-  "file": "cup.wav",
-  "text": "cup",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
-  "file": "dig.wav",
-  "text": "dig",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
-  "file": "egg.wav",
-  "text": "egg",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
  },
  {
   "file": "eight-eyes.wav",
@@ -220,13 +143,6 @@
   "zipformer": "FOR"
  },
  {
-  "file": "gab.wav",
-  "text": "gab",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "goodbye.wav",
   "text": "Goodbye",
   "manual": false,
@@ -305,13 +221,6 @@
   "zipformer": "HULLO MISS CAT"
  },
  {
-  "file": "hello-miss-zoo.wav",
-  "text": "Hello, Miss Zoo!",
-  "manual": true,
-  "tried": 48,
-  "status": "manual"
- },
- {
   "file": "hi-what-s-sarah.wav",
   "text": "Hi, What's Sarah?",
   "manual": false,
@@ -388,13 +297,6 @@
   "noise_w": 0.93,
   "whisper": "I'm black",
   "zipformer": "I'M BLACK"
- },
- {
-  "file": "i-m-chen-jie.wav",
-  "text": "I'm Chen Jie.",
-  "manual": true,
-  "tried": 48,
-  "status": "manual"
  },
  {
   "file": "i-m.wav",
@@ -540,20 +442,6 @@
   "zipformer": "JOB"
  },
  {
-  "file": "lab.wav",
-  "text": "lab",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
-  "file": "led.wav",
-  "text": "led",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "lion.wav",
   "text": "lion",
   "manual": false,
@@ -606,13 +494,6 @@
   "zipformer": "NEST"
  },
  {
-  "file": "o-clock.wav",
-  "text": "o'clock",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "ruler.wav",
   "text": "ruler",
   "manual": false,
@@ -637,13 +518,6 @@
   "noise_w": 0.8,
   "whisper": "Sad",
   "zipformer": "SAD"
- },
- {
-  "file": "sit.wav",
-  "text": "sit",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
  },
  {
   "file": "six.wav",
@@ -698,13 +572,6 @@
   "zipformer": "THE"
  },
  {
-  "file": "tub.wav",
-  "text": "tub",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "two.wav",
   "text": "two",
   "manual": false,
@@ -731,13 +598,6 @@
   "zipformer": "UP"
  },
  {
-  "file": "van.wav",
-  "text": "van",
-  "manual": false,
-  "tried": 48,
-  "status": "failed"
- },
- {
   "file": "vet.wav",
   "text": "vet",
   "manual": false,
@@ -749,6 +609,177 @@
   "noise_w": 0.89,
   "whisper": "Vet",
   "zipformer": "VET"
+ },
+ {
+  "file": "your.wav",
+  "text": "your",
+  "manual": false,
+  "tried": 8,
+  "status": "adopted",
+  "form": "your,",
+  "length_scale": 1.1,
+  "noise_scale": 0.5,
+  "noise_w": 0.6,
+  "whisper": "Your",
+  "zipformer": "YOUR"
+ },
+ {
+  "file": "am.wav",
+  "text": "am",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "an-apples.wav",
+  "text": "an apples",
+  "manual": false,
+  "tried": 31,
+  "status": "adopted",
+  "form": "an apples!",
+  "length_scale": 1.21,
+  "noise_scale": 0.86,
+  "noise_w": 0.86,
+  "whisper": "an apples",
+  "zipformer": "AN APPLES"
+ },
+ {
+  "file": "an.wav",
+  "text": "an",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "aunt.wav",
+  "text": "aunt",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "bag.wav",
+  "text": "bag",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "boy.wav",
+  "text": "boy",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "cab.wav",
+  "text": "cab",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "chen-jie.wav",
+  "text": "Chen Jie",
+  "manual": true,
+  "tried": 48,
+  "status": "manual"
+ },
+ {
+  "file": "cup.wav",
+  "text": "cup",
+  "manual": false,
+  "tried": 38,
+  "status": "adopted",
+  "form": "cup.",
+  "length_scale": 1.06,
+  "noise_scale": 0.85,
+  "noise_w": 0.54,
+  "whisper": "Cup",
+  "zipformer": "CUP"
+ },
+ {
+  "file": "dig.wav",
+  "text": "dig",
+  "manual": false,
+  "tried": 28,
+  "status": "adopted",
+  "form": "dig,",
+  "length_scale": 1.0,
+  "noise_scale": 0.87,
+  "noise_w": 0.4,
+  "whisper": "Dig",
+  "zipformer": "DIG"
+ },
+ {
+  "file": "egg.wav",
+  "text": "egg",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "gab.wav",
+  "text": "gab",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "hello-miss-zoo.wav",
+  "text": "Hello, Miss Zoo!",
+  "manual": true,
+  "tried": 48,
+  "status": "manual"
+ },
+ {
+  "file": "i-m-chen-jie.wav",
+  "text": "I'm Chen Jie.",
+  "manual": true,
+  "tried": 48,
+  "status": "manual"
+ },
+ {
+  "file": "lab.wav",
+  "text": "lab",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "led.wav",
+  "text": "led",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "o-clock.wav",
+  "text": "o'clock",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "sit.wav",
+  "text": "sit",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "tub.wav",
+  "text": "tub",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "van.wav",
+  "text": "van",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
  },
  {
   "file": "win.wav",
@@ -772,19 +803,6 @@
   "status": "failed"
  },
  {
-  "file": "your.wav",
-  "text": "your",
-  "manual": false,
-  "tried": 8,
-  "status": "adopted",
-  "form": "your,",
-  "length_scale": 1.1,
-  "noise_scale": 0.5,
-  "noise_w": 0.6,
-  "whisper": "Your",
-  "zipformer": "YOUR"
- },
- {
   "file": "zip.wav",
   "text": "Zip",
   "manual": false,
@@ -794,6 +812,53 @@
  {
   "file": "zoo.wav",
   "text": "zoo",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "kim.wav",
+  "text": "Kim",
+  "manual": false,
+  "tried": 3,
+  "status": "adopted",
+  "form": "Kim!",
+  "length_scale": 1.0,
+  "noise_scale": 0.667,
+  "noise_w": 0.8,
+  "whisper": "Kim",
+  "zipformer": "KIM"
+ },
+ {
+  "file": "vat.wav",
+  "text": "vat",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "won.wav",
+  "text": "won",
+  "manual": false,
+  "tried": 23,
+  "status": "adopted",
+  "form": "won!",
+  "length_scale": 1.27,
+  "noise_scale": 0.83,
+  "noise_w": 0.6,
+  "whisper": "1",
+  "zipformer": "ONE"
+ },
+ {
+  "file": "yum.wav",
+  "text": "yum",
+  "manual": false,
+  "tried": 48,
+  "status": "failed"
+ },
+ {
+  "file": "zig.wav",
+  "text": "zig",
   "manual": false,
   "tried": 48,
   "status": "failed"
