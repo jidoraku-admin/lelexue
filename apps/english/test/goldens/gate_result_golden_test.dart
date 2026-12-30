@@ -1,12 +1,15 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/ui/gate_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/settlement_panel.dart';
 
 /// EN-T-392：⑧机关门结算页 golden（决定 0094）——答完守卫到统一结算页后截图。
 void main() {
+  // 句子有配音后会真去播，测试环境没有播放插件：关掉朗读（EN-T-726）。
+  SpeechPlayer.enabled = false;
   testWidgets('机关门：玩到结算页并截图', (tester) async {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
