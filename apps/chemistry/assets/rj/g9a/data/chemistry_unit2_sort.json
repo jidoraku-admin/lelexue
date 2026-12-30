@@ -8,7 +8,7 @@
     {
       "id": "chemistry.g9.v1.u02.sort.001",
       "unit": 2,
-      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k032",
       "itemType": "sequence",
       "level": 2,
       "title": "S2-1 加热固体制氧：装配后的操作顺序",
@@ -29,7 +29,7 @@
     {
       "id": "chemistry.g9.v1.u04.sort.001",
       "unit": 4,
-      "knowledgePointId": "chemistry.g9.v1.u04.k001",
+      "knowledgePointId": "chemistry.g9.v1.u04.k004",
       "itemType": "sequence",
       "level": 2,
       "title": "S4-2 蒸馏的操作顺序",
