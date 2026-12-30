@@ -100,7 +100,7 @@ void main() {
     );
   });
 
-  test('MA-19-3b：第 3 岛数据与 docs/data 同源，85 题、11 个知识点，k007 含估测共 12 题，k001 12 题，k008 11 题，k010 8 题，其余各 6 题', () {
+  test('MA-19-3b：第 3 岛数据与 docs/data 同源，93 题、13 个知识点，k007 含估测共 12 题，k001 12 题，k008 11 题，k010 8 题，k012、k013 各 4 题，其余各 6 题', () {
     final asset = File('assets/pep/g3a/data/math-g3-unit03-items.json')
         .readAsStringSync();
     expect(
@@ -110,7 +110,7 @@ void main() {
     final spec = unitSpecFor(3)!;
     expect(
       parseUnit01Items(asset, allowedGames: spec.allowedGames),
-      hasLength(85),
+      hasLength(93),
     );
     final json = jsonDecode(asset) as Map<String, dynamic>;
     final perKp = <String, int>{};
@@ -118,14 +118,16 @@ void main() {
       final kp = (i['knowledgePoints'] as List).single as String;
       perKp[kp] = (perKp[kp] ?? 0) + 1;
     }
-    expect(perKp.length, 11);
+    expect(perKp.length, 13);
+    expect(perKp['math.g3.v1.u03.k012'], 4);
+    expect(perKp['math.g3.v1.u03.k013'], 4);
     expect(perKp['math.g3.v1.u03.k007'], 12);
     expect(perKp['math.g3.v1.u03.k001'], 12);
     expect(perKp['math.g3.v1.u03.k008'], 11);
     expect(perKp['math.g3.v1.u03.k010'], 8);
     expect(
       perKp.entries
-          .where((e) => !['k007', 'k001', 'k008', 'k010'].any(e.key.endsWith))
+          .where((e) => !['k007', 'k001', 'k008', 'k010', 'k012', 'k013'].any(e.key.endsWith))
           .every((e) => e.value == 6),
       isTrue,
     );
