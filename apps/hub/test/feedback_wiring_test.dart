@@ -3,7 +3,11 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:lelexue_chemistry/slices/report_entry.dart' as ch;
+import 'package:lelexue_chinese/feedback_entry.dart' as zh;
 import 'package:lelexue_english/feedback_entry.dart' as en;
+import 'package:lelexue_math/feedback/math_feedback.dart' show MathFeedback;
+import 'package:lelexue_physics/feedback_entry.dart' as ph;
 import 'package:lelexue_hub/auth.dart';
 import 'package:lelexue_hub/feedback_wiring.dart';
 import 'package:shared/feedback/feedback.dart';
@@ -55,6 +59,7 @@ void main() {
       auth,
       '/api/identity',
       page: Uri.parse('https://lelexue.jidoraku.com/'),
+      outbox: MemoryFeedbackOutbox(),
       client: MockClient((r) async {
         calls.add(r);
         return http.Response('{}', status);
@@ -65,7 +70,8 @@ void main() {
         'https://lelexue.jidoraku.com/api/identity/feedback');
     expect(calls.single.headers['X-Lelexue-Session-Token'], 'tok-1');
     status = 500;
-    expect(await client.submit(_sub()), FeedbackResult.failed);
+    // 服务端出错：不能显示成功，存本机之后重发。
+    expect(await client.submit(_sub()), FeedbackResult.queued);
     status = 429;
     expect(await client.submit(_sub()), FeedbackResult.rateLimited);
   });
@@ -123,5 +129,52 @@ void main() {
       type: FeedbackType.rating,
     ));
     expect(fake.submitted.last.context.appVersion, 'old');
+  });
+
+  test('断网时五科的反馈都存本机、界面得到「已保存会再试」；恢复后补发，不串到别的账号', () async {
+    final auth = await _loggedIn();
+    final box = MemoryFeedbackOutbox();
+    var offline = true;
+    final sent = <String>[];
+    final c = buildFeedbackClient(
+      auth,
+      '/api/identity',
+      page: Uri.parse('https://x.test/'),
+      outbox: box,
+      client: MockClient((r) async {
+        if (offline) throw http.ClientException('offline');
+        sent.add(r.body);
+        return http.Response('{"id":1}', 201);
+      }),
+    );
+    installFeedbackClients(c, autoFlush: false);
+    FeedbackSubmission sub(String subject) => FeedbackSubmission(
+          role: FeedbackRole.student,
+          context: FeedbackContext(
+              subject: subject, targetKind: FeedbackTargetKind.game, targetId: 'g1'),
+          type: FeedbackType.correction,
+          wrongTarget: 'ans',
+          wrongKind: FeedbackWrongKind.wrongAnswer,
+          expected: feedbackUnsure,
+        );
+    final clients = {
+      'english': en.englishFeedbackClient,
+      'math': MathFeedback.client,
+      'chinese': zh.chineseFeedbackClient,
+      'physics': ph.physicsFeedbackClient,
+      'chemistry': ch.chemistryFeedbackClient,
+    };
+    for (final e in clients.entries) {
+      expect(await e.value.submit(sub(e.key)), FeedbackResult.queued, reason: e.key);
+    }
+    expect(box.data['s1'], hasLength(5));
+    offline = false;
+    await c.flush();
+    expect(box.data['s1'], isEmpty);
+    expect(sent, hasLength(5));
+    for (final k in clients.keys) {
+      expect(sent.any((b) => b.contains('"subject":"$k"')), isTrue, reason: k);
+    }
+    expect(sent.every((b) => b.contains('"appVersion"')), isTrue);
   });
 }
