@@ -38,7 +38,14 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
     super.dispose();
   }
 
-  Widget _quiz(String id, String prompt, List<String> options, int answer) {
+  /// [listenWord] 不为空时是「听音选字母」题：题目下方放「听单词」按钮，点了读出这个词，可反复听。
+  Widget _quiz(
+    String id,
+    String prompt,
+    List<String> options,
+    int answer, {
+    String? listenWord,
+  }) {
     final picked = _picked[id];
     return LxCard(
       child: Padding(
@@ -47,16 +54,34 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(prompt, style: Theme.of(context).textTheme.titleMedium),
+            if (listenWord != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: LxButton.secondary(
+                  key: Key('$id-listen'),
+                  label: '🔊 听单词',
+                  expand: false,
+                  onPressed: () => _speech.speak(listenWord),
+                ),
+              ),
             for (var i = 0; i < options.length; i++)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
-                child: ChoiceTile(
-                  key: Key('$id-option-$i'),
-                  subject: 'english',
-                  label: options[i],
-                  onTap: picked == answer
-                      ? null
-                      : () => setState(() => _picked[id] = i),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: ChoiceTile(
+                    key: Key('$id-option-$i'),
+                    subject: 'english',
+                    label: options[i],
+                    state: picked == null || picked != i
+                        ? ChoiceState.normal
+                        : (picked == answer
+                              ? ChoiceState.correct
+                              : ChoiceState.selected),
+                    onTap: picked == answer
+                        ? null
+                        : () => setState(() => _picked[id] = i),
+                  ),
                 ),
               ),
             if (picked != null)
@@ -103,6 +128,7 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
           '听一听，「${p.questions[i].word}」以哪个字母开头？',
           p.questions[i].options,
           p.questions[i].answer,
+          listenWord: p.questions[i].word,
         ),
     ];
   }
