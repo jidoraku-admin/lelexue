@@ -5,6 +5,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_drop_content.dart';
 import 'package:lelexue_chemistry/content/experiment_models.dart';
+import 'package:lelexue_chemistry/slices/experiment/fix_setup_page.dart';
+import 'package:lelexue_chemistry/slices/experiment/spot_error_page.dart';
+import 'package:lelexue_chemistry/slices/experiment/variable_dial_page.dart';
 import 'package:lelexue_chemistry/content/water_filter_model.dart';
 import 'package:lelexue_chemistry/slices/water_filter/water_filter_page.dart';
 import 'package:lelexue_chemistry/content/oxygen_maker_model.dart';
@@ -44,7 +47,10 @@ Future<void> _tapText(WidgetTester t, String s) async {
         .join(' | ');
     fail('找不到 $s；页面文字：$all');
   }
-  final f = find.textContaining(s).first;
+  final exact = find.text(s);
+  final f = exact.evaluate().isNotEmpty
+      ? exact.first
+      : find.textContaining(s).first;
   await t.ensureVisible(f);
   await t.pump();
   await t.tap(f);
@@ -60,6 +66,17 @@ void main() {
   final scenes = parsePhenomenonScenes(
     File('assets/rj/g9a/data/chemistry_phenomena.json').readAsStringSync(),
   );
+  final sets = <ExperimentSet>[
+    for (var u = 1; u <= 7; u++)
+      if (File('assets/rj/g9a/data/chemistry_unit${u}_experiments.json')
+          .existsSync())
+        parseExperimentSet(
+          File('assets/rj/g9a/data/chemistry_unit${u}_experiments.json')
+              .readAsStringSync(),
+        ),
+  ];
+  final spots = [for (final x in sets) ...x.spotErrors];
+  final dials = [for (final x in sets) ...x.variableControls];
   final preds = <PredictionExperiment>[
     for (var u = 1; u <= 7; u++)
       if (File('assets/rj/g9a/data/chemistry_unit${u}_experiments.json')
@@ -207,6 +224,117 @@ void main() {
         await _tapKey(t, const Key('ox-run'));
         await _tapKey(t, const Key('ox-next'));
         expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+      });
+
+      testWidgets('找错：${spots.length} 个，先点错一处看讲解，再点全错处', (t) async {
+        t.view.physicalSize = e.value;
+        t.view.devicePixelRatio = 1.0;
+        addTearDown(t.view.reset);
+        for (final sp in spots) {
+          var done = false;
+          if (sp.fix != null) {
+            await t.pumpWidget(
+              MaterialApp(
+                key: UniqueKey(),
+                home: FixSetupPage(
+                  experiment: sp,
+                  onFinished: (_) => done = true,
+                ),
+              ),
+            );
+            await _readSafety(t);
+            await _tapKey(t, const Key('fix-start'));
+            expect(
+              find.byKey(const Key('fix-problems')),
+              findsOneWidget,
+              reason: sp.id,
+            );
+            for (final p in sp.fix!.parts) {
+              await _tapKey(t, Key('fix-part-${p.id}'));
+              final right = p.states.indexWhere((x) => x.correct);
+              await _tapKey(t, Key('fix-opt-${p.id}-$right'));
+            }
+            if (find.byKey(const Key('fix-start')).evaluate().isNotEmpty) {
+              await _tapKey(t, const Key('fix-start'));
+            }
+            for (var i = 0; i < 60 && !done; i++) {
+              if (find.byKey(const Key('fix-pour-btn')).evaluate().isEmpty)
+                break;
+              await t.ensureVisible(find.byKey(const Key('fix-pour-btn')));
+              await t.tap(find.byKey(const Key('fix-pour-btn')));
+              await t.pump(const Duration(milliseconds: 900));
+            }
+            expect(
+              find.byKey(const Key('fix-success')),
+              findsOneWidget,
+              reason: sp.id,
+            );
+            await _tapKey(t, const Key('fix-finish'));
+            expect(
+              find.byKey(const Key('chem-settlement')),
+              findsOneWidget,
+              reason: sp.id,
+            );
+            continue;
+          }
+          await t.pumpWidget(
+            MaterialApp(
+              key: UniqueKey(),
+              home: SpotErrorPage(
+                experiment: sp,
+                onFinished: (_) => done = true,
+              ),
+            ),
+          );
+          await _readSafety(t);
+          final ok = sp.hotspots.where((h) => !h.isError);
+          if (ok.isNotEmpty) {
+            await _tapKey(t, Key('spot-${ok.first.id}'));
+            expect(find.textContaining('点错 1 次'), findsWidgets, reason: sp.id);
+          }
+          for (final h in sp.hotspots.where((h) => h.isError)) {
+            await _tapKey(t, Key('spot-${h.id}'));
+          }
+          await _tapKey(t, const Key('spot-finish'));
+          expect(
+            find.byKey(const Key('chem-settlement')),
+            findsOneWidget,
+            reason: sp.id,
+          );
+        }
+      });
+
+      testWidgets('变量旋钮：${dials.length} 个，先同时改两个看提示，再只改目标', (t) async {
+        t.view.physicalSize = e.value;
+        t.view.devicePixelRatio = 1.0;
+        addTearDown(t.view.reset);
+        for (final d in dials) {
+          var done = false;
+          await t.pumpWidget(
+            MaterialApp(
+              key: UniqueKey(),
+              home: VariableDialPage(
+                experiment: d,
+                onFinished: (_) => done = true,
+              ),
+            ),
+          );
+          await _readSafety(t);
+          final other = d.factors.firstWhere((f) => f != d.varied);
+          await _tapKey(t, Key('dial-$other'));
+          await _tapKey(t, Key('dial-${d.varied}'));
+          await _tapText(t, '试一试');
+          expect(find.textContaining('一次只改一个'), findsOneWidget, reason: d.id);
+          expect(done, isFalse, reason: d.id);
+          await _tapKey(t, Key('dial-$other'));
+          await _tapText(t, '试一试');
+          expect(done, isTrue, reason: d.id);
+          expect(
+            find.byKey(const Key('dial-done')),
+            findsOneWidget,
+            reason: d.id,
+          );
+        }
       });
 
       testWidgets('仪器配对：${unit.rounds.length} 轮，第一件先配错看讲解', (t) async {
