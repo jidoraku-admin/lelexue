@@ -1,0 +1,1990 @@
+{
+ "_meta": {
+  "format": "question-model v1（单元测试专用题）",
+  "subject": "english",
+  "unit": "Unit 2 Different families",
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；共 45 题"
+ },
+ "items": [
+  {
+   "id": "en.g3a.v1.u02.e001",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "向朋友介绍你的妈妈，应该说："
+   },
+   "options": [
+    {
+     "text": "Bye, mum."
+    },
+    {
+     "text": "Is this your mum?"
+    },
+    {
+     "text": "This is my mum."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "介绍家人用 This is my ...；Is this your ...? 是在提问。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e002",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“This is my grandpa.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "这是我的爷爷（外公）。"
+    },
+    {
+     "text": "你有一个爷爷。"
+    },
+    {
+     "text": "那是你的奶奶。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "This is my ... 表示“这是我的……”，grandpa 是爷爷（外公）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e003",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "朋友说：“This is my mum.”你可以回答："
+   },
+   "options": [
+    {
+     "text": "Bye!"
+    },
+    {
+     "text": "Nice to meet you."
+    },
+    {
+     "text": "Oh no!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "见到新认识的人，说 Nice to meet you. 表示很高兴认识你。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e004",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "填空：This is ___ sister."
+   },
+   "options": [
+    {
+     "text": "are"
+    },
+    {
+     "text": "I"
+    },
+    {
+     "text": "my"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "“我的”用 my；I 是“我”，are 不能放在这里。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e005",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "grandma 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "奶奶（外婆）"
+    },
+    {
+     "text": "爷爷（外公）"
+    },
+    {
+     "text": "妈妈"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "grandma 是奶奶或外婆；爷爷是 grandpa；妈妈是 mum。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e006",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“爸爸”？"
+   },
+   "options": [
+    {
+     "text": "mum"
+    },
+    {
+     "text": "dad"
+    },
+    {
+     "text": "sister"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "dad 是爸爸，mum 是妈妈，sister 是姐妹。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e007",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“姐姐或妹妹”？"
+   },
+   "options": [
+    {
+     "text": "grandpa"
+    },
+    {
+     "text": "mum"
+    },
+    {
+     "text": "sister"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "sister 是姐姐或妹妹；grandpa 是爷爷，mum 是妈妈。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e008",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "grandma 还可以说成："
+   },
+   "options": [
+    {
+     "text": "grandfather"
+    },
+    {
+     "text": "grandmother"
+    },
+    {
+     "text": "mother"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "grandmother 和 grandma 都是奶奶（外婆）；grandfather 是爷爷，mother 是妈妈。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e009",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "father 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "妈妈"
+    },
+    {
+     "text": "奶奶"
+    },
+    {
+     "text": "爸爸"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "father 就是 dad，意思是爸爸。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e010",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“How are you?” 是在问什么？"
+   },
+   "options": [
+    {
+     "text": "你几岁了？"
+    },
+    {
+     "text": "你叫什么名字？"
+    },
+    {
+     "text": "你好吗？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "How are you? 用来问候对方“你好吗”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e011",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“How do you do?” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "再见"
+    },
+    {
+     "text": "你好（初次见面的问候）"
+    },
+    {
+     "text": "谢谢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "How do you do? 是见面时的问候语，常用在初次见面。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e012",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "第一次见到新朋友，可以对他说："
+   },
+   "options": [
+    {
+     "text": "How do you do?"
+    },
+    {
+     "text": "It's OK."
+    },
+    {
+     "text": "Bye!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "How do you do? 是见面问候；Bye 是再见；It's OK. 是“没关系”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e013",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "字母顺序 E, F, G, ___，空格里应填："
+   },
+   "options": [
+    {
+     "text": "H"
+    },
+    {
+     "text": "F"
+    },
+    {
+     "text": "D"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "字母表中 G 后面是 H。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e014",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "大写字母 G 的小写是哪个？"
+   },
+   "options": [
+    {
+     "text": "q"
+    },
+    {
+     "text": "y"
+    },
+    {
+     "text": "g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "G 的小写是 g。注意 g 和 q 的写法不同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e015",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个单词以字母 F 开头？"
+   },
+   "options": [
+    {
+     "text": "egg"
+    },
+    {
+     "text": "fish"
+    },
+    {
+     "text": "hat"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "fish 以 F 开头；egg 以 E 开头；hat 以 H 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e016",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪一组大写和小写是正确的搭配？"
+   },
+   "options": [
+    {
+     "text": "H g"
+    },
+    {
+     "text": "E e"
+    },
+    {
+     "text": "F h"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "E 对应 e；F 对应 f；H 对应 h。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e017",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k002"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "同学指着你的哥哥问：“Is this your brother?”你想回答“是的”，应该说："
+   },
+   "options": [
+    {
+     "text": "Thank you."
+    },
+    {
+     "text": "No, it's my cousin."
+    },
+    {
+     "text": "Yes, it is."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "回答“是的”用 Yes, it is.；No, it's my ... 表示“不是，是我的……”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e018",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k002"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "同学指着你的叔叔问：“Is that your dad?”其实他是你的叔叔，你应该回答："
+   },
+   "options": [
+    {
+     "text": "Yes, it is."
+    },
+    {
+     "text": "No, it's my uncle."
+    },
+    {
+     "text": "Nice to meet you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "不是爸爸而是叔叔，所以用 No, it's my uncle. 回答。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e019",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k002"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“Is that your aunt?” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "那是你的阿姨（姑姑）吗？"
+    },
+    {
+     "text": "你有一个阿姨吗？"
+    },
+    {
+     "text": "这是我的阿姨。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Is that your ...? 用来问远一点的人或物“那是你的……吗”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e020",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k002"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "填空：___ this your sister? — Yes, it is."
+   },
+   "options": [
+    {
+     "text": "Have"
+    },
+    {
+     "text": "Am"
+    },
+    {
+     "text": "Is"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "问“这是你的……吗”用 Is this your ...?。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e021",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "uncle 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "叔叔（舅舅、伯伯）"
+    },
+    {
+     "text": "阿姨（姑姑）"
+    },
+    {
+     "text": "奶奶"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "uncle 是叔叔、舅舅、伯伯等男性长辈。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e022",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“阿姨（姑姑）”？"
+   },
+   "options": [
+    {
+     "text": "cousin"
+    },
+    {
+     "text": "uncle"
+    },
+    {
+     "text": "aunt"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "aunt 是阿姨、姑姑；uncle 是叔叔；cousin 是堂（表）兄弟姐妹。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e023",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "cousin 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "爷爷"
+    },
+    {
+     "text": "堂（表）兄弟姐妹"
+    },
+    {
+     "text": "小宝宝"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "cousin 指叔伯姑舅姨家的孩子，即堂（表）兄弟姐妹。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e024",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“哥哥或弟弟”？"
+   },
+   "options": [
+    {
+     "text": "aunt"
+    },
+    {
+     "text": "sister"
+    },
+    {
+     "text": "brother"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "brother 是兄弟；sister 是姐妹；aunt 是阿姨。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e025",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "baby sister 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "爷爷"
+    },
+    {
+     "text": "小妹妹（妹妹宝宝）"
+    },
+    {
+     "text": "小弟弟"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "baby 是宝宝，sister 是姐妹，baby sister 就是年纪很小的妹妹。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e026",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“I have a baby sister.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "我有一个小妹妹。"
+    },
+    {
+     "text": "你有小妹妹吗？"
+    },
+    {
+     "text": "我是一个小妹妹。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "I have ... 表示“我有……”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e027",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "你有一个表哥，想告诉朋友，可以说："
+   },
+   "options": [
+    {
+     "text": "Is that your cousin?"
+    },
+    {
+     "text": "I have a cousin."
+    },
+    {
+     "text": "Nice to meet you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "I have a ... 用来说“我有一个……”；Is that your ...? 是提问。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e028",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "填空：I ___ a brother."
+   },
+   "options": [
+    {
+     "text": "is"
+    },
+    {
+     "text": "am"
+    },
+    {
+     "text": "have"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "I 后面用 have 表示“有”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e029",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "填空：I have ___ uncle."
+   },
+   "options": [
+    {
+     "text": "is"
+    },
+    {
+     "text": "an"
+    },
+    {
+     "text": "a"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "uncle 以元音音素开头，前面用 an。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e030",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "big 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "大的"
+    },
+    {
+     "text": "好的"
+    },
+    {
+     "text": "小的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "big 是大，small 是小，good 是好。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e031",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“a small family” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "一个大家庭"
+    },
+    {
+     "text": "一个小家庭"
+    },
+    {
+     "text": "一个好朋友"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "small 是小，family 是家庭。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e032",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“They love each other.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "他们都很高。"
+    },
+    {
+     "text": "他们互相道别。"
+    },
+    {
+     "text": "他们互相关爱（互相喜爱）。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "love each other 是彼此相爱、互相关爱。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e033",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "family 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "朋友"
+    },
+    {
+     "text": "动物"
+    },
+    {
+     "text": "家庭（家人）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "family 指家庭、家人。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e034",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "你想向同学介绍家庭树上的爷爷，应该说："
+   },
+   "options": [
+    {
+     "text": "Is this your grandpa?"
+    },
+    {
+     "text": "Bye, grandpa."
+    },
+    {
+     "text": "This is my grandpa."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "介绍自己的家人用 This is my ...。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e035",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "做家庭树，下面哪一组词都是家人？"
+   },
+   "options": [
+    {
+     "text": "ear, eye, mouth"
+    },
+    {
+     "text": "mum, dad, sister"
+    },
+    {
+     "text": "hand, arm, smile"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "mum、dad、sister 都是家人；ear、eye、mouth 是身体部位。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e036",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "自我检查：想用英语说“我有一个哥哥”，应该说："
+   },
+   "options": [
+    {
+     "text": "I have a brother."
+    },
+    {
+     "text": "Is this your brother?"
+    },
+    {
+     "text": "Nice to meet you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "I have a ... 表示“我有一个……”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e037",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Amy: Is that your uncle, Tom? Tom: No, it's my dad. 那个人是 Tom 的什么人？"
+   },
+   "options": [
+    {
+     "text": "叔叔"
+    },
+    {
+     "text": "哥哥"
+    },
+    {
+     "text": "爸爸"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Tom 回答 No, it's my dad.，所以那个人是他的爸爸。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e038",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Sam has a big family. He has a dad, a mum, a grandpa and a grandma. 这段话里没有提到谁？"
+   },
+   "options": [
+    {
+     "text": "妈妈"
+    },
+    {
+     "text": "姐姐（妹妹）"
+    },
+    {
+     "text": "爷爷"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "文中提到 dad、mum、grandpa、grandma，没有提到 sister。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e039",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Lily: Is this your sister? Mia: Yes, it is. It's my baby sister. Mia 说那个小宝宝是她的："
+   },
+   "options": [
+    {
+     "text": "小妹妹"
+    },
+    {
+     "text": "妈妈"
+    },
+    {
+     "text": "阿姨"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Mia 说 It's my baby sister.，所以是她的小妹妹。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e901",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k012"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "family 的意思是："
+   },
+   "options": [
+    {
+     "text": "朋友"
+    },
+    {
+     "text": "学校"
+    },
+    {
+     "text": "家；家庭"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "family 是“家；家人”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e902",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k012"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "向朋友介绍“这是我的家人”，用 This is my ___.，空格里填："
+   },
+   "options": [
+    {
+     "text": "family"
+    },
+    {
+     "text": "hello"
+    },
+    {
+     "text": "nice"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "This is my family. 是介绍家人的句子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e903",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k012"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "Look! This is my family. 最接近的意思是："
+   },
+   "options": [
+    {
+     "text": "看！这是我的家人。"
+    },
+    {
+     "text": "听！这是我的名字。"
+    },
+    {
+     "text": "再见！这是我的朋友。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Look 是“看”，my family 是“我的家人”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e904",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k016"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "have 的意思是："
+   },
+   "options": [
+    {
+     "text": "看"
+    },
+    {
+     "text": "有"
+    },
+    {
+     "text": "是"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "have 表示“有”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e905",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k016"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "big 的意思是："
+   },
+   "options": [
+    {
+     "text": "小的"
+    },
+    {
+     "text": "红的"
+    },
+    {
+     "text": "大的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "big 是“大的”，和 small（小的）相反。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e906",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k016"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "I ___ a big family.（我有一个大家庭。）空格里填："
+   },
+   "options": [
+    {
+     "text": "have"
+    },
+    {
+     "text": "name"
+    },
+    {
+     "text": "look"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "I have ... 表示“我有……”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

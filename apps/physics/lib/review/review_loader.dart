@@ -8,6 +8,7 @@ import 'package:shared/progress/progress_store.dart';
 import 'package:shared/spaced_review/spaced_review.dart';
 
 import '../core/catalog.dart';
+import '../core/physics_assets.dart';
 import '../data/knowledge_points.dart';
 import '../data/question_bank.dart';
 import 'review_page.dart';
@@ -24,20 +25,17 @@ class ReviewChapter {
   final String unit;
 }
 
-/// 各章复习入口：标题读目录（reviewTitle），题库文件按章号取。
+/// 各章复习入口：章数、标题、题库文件都读目录（`review.title`、`review.asset`），
+/// 不写死 6 章；目录没写题库文件名时按 `<单元键>-review.json` 取。
 List<ReviewChapter> get reviewChapters {
   final catalog = PhysicsCatalog.current;
-  final assets = <String>[
-    ch01ReviewAsset,
-    ch02ReviewAsset,
-    ch03ReviewAsset,
-    ch04ReviewAsset,
-    ch05ReviewAsset,
-    ch06ReviewAsset,
-  ];
   return <ReviewChapter>[
-    for (var i = 0; i < assets.length; i++)
-      ReviewChapter(catalog.unit(i + 1).reviewTitle, assets[i], catalog.unit(i + 1).code),
+    for (final u in catalog.units)
+      ReviewChapter(
+        u.reviewTitle,
+        physicsData(u.reviewAsset.isEmpty ? '${u.code}-review.json' : u.reviewAsset),
+        u.code,
+      ),
   ];
 }
 

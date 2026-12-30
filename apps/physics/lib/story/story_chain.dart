@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
 
+import '../audio/story_voice.dart';
 import '../concept/concept_player.dart';
 import 'race_story.dart';
 
@@ -44,6 +45,8 @@ class StoryChain extends StatefulWidget {
     required this.service,
     this.animationKey,
     this.onFinished,
+    this.voiceDir,
+    this.voice,
   });
 
   final List<StorySegment> segments;
@@ -52,6 +55,10 @@ class StoryChain extends StatefulWidget {
 
   /// 全部播完或被跳过后回调；参数 true 表示被跳过。
   final void Function(bool skipped)? onFinished;
+
+  /// 配音目录名（如 ch2、ch3），为空则不播配音（PH-IN-183）。
+  final String? voiceDir;
+  final StoryVoice? voice;
 
   @override
   State<StoryChain> createState() => _StoryChainState();
@@ -84,6 +91,8 @@ class _StoryChainState extends State<StoryChain> {
           animationKey: widget.animationKey ?? storyAnimationKey,
           service: widget.service,
           onFinished: _onSegmentDone,
+          voiceDir: widget.voiceDir,
+          voice: widget.voice,
         ),
       ],
     );
