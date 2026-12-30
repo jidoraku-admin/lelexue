@@ -155,7 +155,7 @@ class _FormulaStepState extends State<_FormulaStep> {
     return LessonScaffold(
       subject: 'chemistry',
       title: q.displayTitle,
-      report: ChemReportButton(targetId: q.title),
+      report: ChemReportButton(targetId: q.title, questionId: q.id),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(

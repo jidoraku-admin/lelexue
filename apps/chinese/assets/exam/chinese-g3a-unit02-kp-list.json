@@ -8,91 +8,91 @@
  },
  "knowledgePoints": [
   {
-   "id": "zh.g3a.u02.l01.pinyin",
+   "id": "chinese.g3.v1.u02.k201",
    "name": "第4课 古诗三首·字音",
    "lesson": "4",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u02.l01.word",
+   "id": "chinese.g3.v1.u02.k202",
    "name": "第4课 古诗三首·词语",
    "lesson": "4",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u02.l01.sentence",
+   "id": "chinese.g3.v1.u02.k203",
    "name": "第4课 古诗三首·句子",
    "lesson": "4",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u02.l02.pinyin",
+   "id": "chinese.g3.v1.u02.k204",
    "name": "第5课 铺满金色巴掌的水泥道·字音",
    "lesson": "5",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u02.l02.word",
+   "id": "chinese.g3.v1.u02.k205",
    "name": "第5课 铺满金色巴掌的水泥道·词语",
    "lesson": "5",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u02.l02.sentence",
+   "id": "chinese.g3.v1.u02.k206",
    "name": "第5课 铺满金色巴掌的水泥道·句子",
    "lesson": "5",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u02.l03.pinyin",
+   "id": "chinese.g3.v1.u02.k207",
    "name": "第6课 秋天的雨·字音",
    "lesson": "6",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u02.l03.word",
+   "id": "chinese.g3.v1.u02.k208",
    "name": "第6课 秋天的雨·词语",
    "lesson": "6",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u02.l03.sentence",
+   "id": "chinese.g3.v1.u02.k209",
    "name": "第6课 秋天的雨·句子",
    "lesson": "6",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u02.l04.pinyin",
+   "id": "chinese.g3.v1.u02.k210",
    "name": "第7课 听听，秋的声音·字音",
    "lesson": "7",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u02.l04.word",
+   "id": "chinese.g3.v1.u02.k211",
    "name": "第7课 听听，秋的声音·词语",
    "lesson": "7",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u02.l05.extend",
+   "id": "chinese.g3.v1.u02.k212",
    "name": "语文园地二·积累运用",
    "lesson": "园地二",
    "type": "extend",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u02.l05.element",
+   "id": "chinese.g3.v1.u02.k213",
    "name": "语文园地二·语文要素（理解词语的方法）",
    "lesson": "园地二",
    "type": "element",
