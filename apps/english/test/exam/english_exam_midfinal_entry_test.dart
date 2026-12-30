@@ -26,10 +26,12 @@ void main() {
     await t.pumpWidget(const MaterialApp(home: UnitListPage()));
     await _settle(t);
     expect(find.byKey(const ValueKey<String>('open-final-exam')), findsOneWidget);
+    await expectLater(find.byType(Scaffold).first, matchesGoldenFile('goldens/exam_unit_list_entries.png'));
     await t.ensureVisible(find.byKey(const ValueKey<String>('open-midterm-exam')));
     await t.tap(find.byKey(const ValueKey<String>('open-midterm-exam')));
     await _settle(t, find.byKey(const Key('exam-start')));
     expect(find.byKey(const Key('exam-start')), findsOneWidget);
     expect(find.textContaining('期中考试'), findsWidgets);
+    await expectLater(find.byType(Scaffold).last, matchesGoldenFile('goldens/exam_intro_midterm.png'));
   });
 }

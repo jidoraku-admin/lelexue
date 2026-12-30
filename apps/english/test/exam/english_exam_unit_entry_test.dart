@@ -27,10 +27,12 @@ void main() {
     await t.pumpAndSettle();
     await t.ensureVisible(find.byKey(const ValueKey<String>('open-unit-exam')));
     await t.pumpAndSettle();
+    await expectLater(find.byType(Scaffold).first, matchesGoldenFile('goldens/exam_lesson_list_entry.png'));
     await t.tap(find.byKey(const ValueKey<String>('open-unit-exam')));
     await _settle(t, find.byKey(const Key('exam-start')));
     expect(find.byKey(const Key('exam-start')), findsOneWidget);
     expect(find.byKey(const Key('exam-not-ready')), findsOneWidget);
     expect(find.byKey(const Key('exam-range')), findsOneWidget);
+    await expectLater(find.byType(Scaffold).last, matchesGoldenFile('goldens/exam_intro_not_ready.png'));
   });
 }

@@ -43,6 +43,7 @@ void main() {
     await t.pumpWidget(MaterialApp(home: Scaffold(body: w)));
     expect(find.byKey(const Key('exam-audio-play')), findsOneWidget);
     expect(find.text('听一听'), findsOneWidget);
+    await expectLater(find.byType(Scaffold).first, matchesGoldenFile('goldens/exam_audio_button.png'));
   });
 
 
