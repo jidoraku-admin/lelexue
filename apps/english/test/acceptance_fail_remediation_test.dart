@@ -109,6 +109,10 @@ void main() {
       findsNothing,
     );
     expect(find.textContaining('间隔'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('acceptance-blocked-back')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('验收页桌面宽度下「下一题」不超过 900', (tester) async {
