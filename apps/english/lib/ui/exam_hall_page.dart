@@ -16,6 +16,7 @@ import '../domain/exam_gloss.dart';
 import '../domain/exam_hall_adapter.dart';
 import '../domain/exam_hall_round.dart';
 import '../domain/unit_loader.dart';
+import 'en_sentence_build_view.dart';
 import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
@@ -359,7 +360,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
                   ),
                 ),
               EnDragScope(
-                child: DragBuildView(
+                child: EnSentenceBuildView(
                   key: ValueKey(
                     'exam-hall-${r.stageIndex}-${s.index}-${s.engine.hashCode}',
                   ),

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart' show CachingAssetBundle, rootBundle;
+import 'package:lelexue_english/ui/en_one_row.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/domain/sentence_tap_round.dart';
@@ -45,7 +46,9 @@ void main() {
       for (final w in byZh[zh]!.words) {
         await tester.pump(const Duration(seconds: 2));
         await tester.tap(
-          find.descendant(of: find.byType(Wrap), matching: find.text(w)).first,
+          find
+              .descendant(of: find.byType(EnOneRow), matching: find.text(w))
+              .first,
         );
         await tester.pump();
       }

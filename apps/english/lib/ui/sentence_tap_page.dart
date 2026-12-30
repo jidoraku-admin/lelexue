@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/sentence_tap_round.dart';
+import 'en_one_row.dart';
 import 'en_tile.dart';
 import 'english_settlement.dart';
 import 'lx_loading_view.dart';
@@ -234,10 +235,12 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
                     ),
                   ),
                 ),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 10,
-                  runSpacing: 10,
+                EnOneRow(
+                  labels: r.cards,
+                  style: enTileStyle(fontSize: 20),
+                  chipPadding: 36,
+                  minChipWidth: 56,
+                  gap: 10,
                   children: [
                     // 已点掉的牌原位留空（占位不显示），其余牌位置不变，点哪个就是哪个（EN-T-406）。
                     for (var i = 0; i < r.cards.length; i++)

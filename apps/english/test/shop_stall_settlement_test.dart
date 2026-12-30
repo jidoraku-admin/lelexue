@@ -1,9 +1,10 @@
 import 'package:flutter/services.dart' show CachingAssetBundle, rootBundle;
+import 'package:lelexue_english/ui/en_sentence_build_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/ui/shop_stall_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show DragBuildView, Mascot;
+import 'package:shared/widgets/widgets.dart' show Mascot;
 
 /// EN-T-400：摆摊找零走到统一结算页，能看到乐乐、星级、下一步。
 void main() {
@@ -15,7 +16,7 @@ void main() {
         home: ShopStallPage(assetPath: 'assets/data/pep/unit6.json'),
       ),
     );
-    final view = find.byType(DragBuildView);
+    final view = find.byType(EnSentenceBuildView);
     for (var i = 0; i < 40 && view.evaluate().isEmpty; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 200)),
@@ -26,7 +27,7 @@ void main() {
     final result = find.byKey(const ValueKey('shop-stall-result'));
     var guard = 0;
     while (result.evaluate().isEmpty && guard++ < 30) {
-      final engine = tester.widget<DragBuildView>(view).engine;
+      final engine = tester.widget<EnSentenceBuildView>(view).engine;
       final slots = engine.config.slots.map((s) => s.id).toList();
       // 摆错两次会自动收走干扰货，按序放满即可逐步摆对。
       var k = 0;
