@@ -68,4 +68,14 @@ void main() {
     );
     expect(await boom.submit(_sub()), FeedbackResult.failed);
   });
+
+  test('服务端不收的标识字符被规整，合规的原样', () {
+    expect(IdentityFeedbackClient.wireToken('ch01-l1#1'), 'ch01-l1_1');
+    expect(IdentityFeedbackClient.wireToken('learn:math.g3'), 'learn:math.g3');
+    final h = IdentityFeedbackClient.wireToken('课题1 我们周围的空气')!;
+    expect(RegExp(r'^[A-Za-z0-9_.:\-]{1,64}$').hasMatch(h), isTrue);
+    expect(h, IdentityFeedbackClient.wireToken('课题1 我们周围的空气'));
+    expect(IdentityFeedbackClient.wireToken('a' * 90)!.length, 64);
+    expect(IdentityFeedbackClient.wireToken(null), isNull);
+  });
 }

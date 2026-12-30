@@ -234,6 +234,11 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
+    // 真实资源读取不走假时钟：给它一点真实时间，再继续排帧（题库加了知识点字段后文件更大，时序更紧）。
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 800)),
+    );
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lesson-1')));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('step-learn')), findsNothing);

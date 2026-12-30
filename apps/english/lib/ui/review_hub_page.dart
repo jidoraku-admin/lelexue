@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/english_edition.dart';
 import '../data/progress_store.dart';
 import '../feedback_entry.dart';
 import '../domain/acceptance_blueprint.dart';
@@ -25,7 +26,7 @@ class ReviewHubPage extends StatelessWidget {
     required this.store,
     this.now,
     this.bank = const [],
-    this.unitAsset = 'assets/data/pep/unit1.json',
+    this.unitAsset,
   });
 
   final Unit unit;
@@ -37,7 +38,8 @@ class ReviewHubPage extends StatelessWidget {
   final List<Question> bank;
 
   /// 当前单元数据文件，听写按它出词。
-  final String unitAsset;
+  /// 单元数据文件；缺省取当前册的第一个单元（独立入口与测试用）。
+  final String? unitAsset;
 
   @override
   Widget build(BuildContext context) {
@@ -129,7 +131,10 @@ class ReviewHubPage extends StatelessWidget {
             label: '听写',
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (_) => DictationPage(unitCode: unit.code, unitAsset: unitAsset),
+                builder: (_) => DictationPage(
+                  unitCode: unit.code,
+                  unitAsset: unitAsset ?? firstUnitAssetPath(),
+                ),
               ),
             ),
           ),

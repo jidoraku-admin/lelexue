@@ -71,7 +71,8 @@ void main() {
       ),
     );
     expect(find.byKey(const Key('island2-unlock-skip')), findsNothing);
-    expect(find.text('第二单元 混合运算（升到 2 级开放）'), findsOneWidget);
+    expect(find.text('第二单元 混合运算'), findsOneWidget);
+    expect(find.text('升到 2 级开放'), findsOneWidget);
   });
 
   testWidgets('过场可跳过，跳过后回调一次', (tester) async {

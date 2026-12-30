@@ -1,0 +1,547 @@
+{
+ "_meta": {
+  "note": "fake 应用题，自编"
+ },
+ "items": [
+  {
+   "id": "math.g3.v2.u01.a001",
+   "legacyId": "math.g3.v2.u01.k001",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 2,
+   "unit": "u01",
+   "knowledgePoints": [
+    "math.g3.v2.u01.k001"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "假题：11 + 3 = ？"
+   },
+   "options": [
+    {
+     "text": "13"
+    },
+    {
+     "text": "14"
+    },
+    {
+     "text": "15"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "hint": "视视：只有加减，从左往右，一步一步算。"
+   },
+   "explanation": {
+    "text": "只有加减或只有乘除，从左往右：48 − 15 = 33，33 + 7 = 40。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v2.u01.a002",
+   "legacyId": "math.g3.v2.u01.k001",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 2,
+   "unit": "u01",
+   "knowledgePoints": [
+    "math.g3.v2.u01.k001"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "假题：12 + 4 = ？"
+   },
+   "options": [
+    {
+     "text": "15"
+    },
+    {
+     "text": "16"
+    },
+    {
+     "text": "17"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "hint": "视视：只有加减，从左往右，一步一步算。"
+   },
+   "explanation": {
+    "text": "只有加减或只有乘除，从左往右：48 − 15 = 33，33 + 7 = 40。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v2.u01.a003",
+   "legacyId": "math.g3.v2.u01.k001",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 2,
+   "unit": "u01",
+   "knowledgePoints": [
+    "math.g3.v2.u01.k001"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "假题：13 + 5 = ？"
+   },
+   "options": [
+    {
+     "text": "17"
+    },
+    {
+     "text": "18"
+    },
+    {
+     "text": "19"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "hint": "视视：只有加减，从左往右，一步一步算。"
+   },
+   "explanation": {
+    "text": "只有加减或只有乘除，从左往右：48 − 15 = 33，33 + 7 = 40。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v2.u01.a004",
+   "legacyId": "math.g3.v2.u01.k001",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 2,
+   "unit": "u01",
+   "knowledgePoints": [
+    "math.g3.v2.u01.k001"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "假题：14 + 6 = ？"
+   },
+   "options": [
+    {
+     "text": "19"
+    },
+    {
+     "text": "20"
+    },
+    {
+     "text": "21"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "hint": "视视：只有加减，从左往右，一步一步算。"
+   },
+   "explanation": {
+    "text": "只有加减或只有乘除，从左往右：48 − 15 = 33，33 + 7 = 40。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v2.u01.a005",
+   "legacyId": "math.g3.v2.u01.k001",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 2,
+   "unit": "u01",
+   "knowledgePoints": [
+    "math.g3.v2.u01.k001"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "假题：15 + 7 = ？"
+   },
+   "options": [
+    {
+     "text": "21"
+    },
+    {
+     "text": "22"
+    },
+    {
+     "text": "23"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "hint": "视视：只有加减，从左往右，一步一步算。"
+   },
+   "explanation": {
+    "text": "只有加减或只有乘除，从左往右：48 − 15 = 33，33 + 7 = 40。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v2.u01.a006",
+   "legacyId": "math.g3.v2.u01.k001",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 2,
+   "unit": "u01",
+   "knowledgePoints": [
+    "math.g3.v2.u01.k001"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "假题：16 + 8 = ？"
+   },
+   "options": [
+    {
+     "text": "23"
+    },
+    {
+     "text": "24"
+    },
+    {
+     "text": "25"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "hint": "视视：只有加减，从左往右，一步一步算。"
+   },
+   "explanation": {
+    "text": "只有加减或只有乘除，从左往右：48 − 15 = 33，33 + 7 = 40。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v2.u01.a007",
+   "legacyId": "math.g3.v2.u01.k002",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 2,
+   "unit": "u01",
+   "knowledgePoints": [
+    "math.g3.v2.u01.k002"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "假题：12 + 3 = ？"
+   },
+   "options": [
+    {
+     "text": "14"
+    },
+    {
+     "text": "15"
+    },
+    {
+     "text": "16"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "hint": "视视：只有加减，从左往右，一步一步算。"
+   },
+   "explanation": {
+    "text": "只有加减或只有乘除，从左往右：48 − 15 = 33，33 + 7 = 40。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v2.u01.a008",
+   "legacyId": "math.g3.v2.u01.k002",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 2,
+   "unit": "u01",
+   "knowledgePoints": [
+    "math.g3.v2.u01.k002"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "假题：13 + 4 = ？"
+   },
+   "options": [
+    {
+     "text": "16"
+    },
+    {
+     "text": "17"
+    },
+    {
+     "text": "18"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "hint": "视视：只有加减，从左往右，一步一步算。"
+   },
+   "explanation": {
+    "text": "只有加减或只有乘除，从左往右：48 − 15 = 33，33 + 7 = 40。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v2.u01.a009",
+   "legacyId": "math.g3.v2.u01.k002",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 2,
+   "unit": "u01",
+   "knowledgePoints": [
+    "math.g3.v2.u01.k002"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "假题：14 + 5 = ？"
+   },
+   "options": [
+    {
+     "text": "18"
+    },
+    {
+     "text": "19"
+    },
+    {
+     "text": "20"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "hint": "视视：只有加减，从左往右，一步一步算。"
+   },
+   "explanation": {
+    "text": "只有加减或只有乘除，从左往右：48 − 15 = 33，33 + 7 = 40。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v2.u01.a010",
+   "legacyId": "math.g3.v2.u01.k002",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 2,
+   "unit": "u01",
+   "knowledgePoints": [
+    "math.g3.v2.u01.k002"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "假题：15 + 6 = ？"
+   },
+   "options": [
+    {
+     "text": "20"
+    },
+    {
+     "text": "21"
+    },
+    {
+     "text": "22"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "hint": "视视：只有加减，从左往右，一步一步算。"
+   },
+   "explanation": {
+    "text": "只有加减或只有乘除，从左往右：48 − 15 = 33，33 + 7 = 40。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v2.u01.a011",
+   "legacyId": "math.g3.v2.u01.k002",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 2,
+   "unit": "u01",
+   "knowledgePoints": [
+    "math.g3.v2.u01.k002"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "假题：16 + 7 = ？"
+   },
+   "options": [
+    {
+     "text": "22"
+    },
+    {
+     "text": "23"
+    },
+    {
+     "text": "24"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "hint": "视视：只有加减，从左往右，一步一步算。"
+   },
+   "explanation": {
+    "text": "只有加减或只有乘除，从左往右：48 − 15 = 33，33 + 7 = 40。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v2.u01.a012",
+   "legacyId": "math.g3.v2.u01.k002",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 2,
+   "unit": "u01",
+   "knowledgePoints": [
+    "math.g3.v2.u01.k002"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "假题：17 + 8 = ？"
+   },
+   "options": [
+    {
+     "text": "24"
+    },
+    {
+     "text": "25"
+    },
+    {
+     "text": "26"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "hint": "视视：只有加减，从左往右，一步一步算。"
+   },
+   "explanation": {
+    "text": "只有加减或只有乘除，从左往右：48 − 15 = 33，33 + 7 = 40。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

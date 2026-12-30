@@ -196,11 +196,74 @@
      ],
      "answer": 1,
      "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 A 的小写是哪个？",
+     "options": [
+      "a",
+      "b",
+      "c"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 B 的小写是哪个？",
+     "options": [
+      "c",
+      "b",
+      "a"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 C 的小写是哪个？",
+     "options": [
+      "a",
+      "b",
+      "c"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 D 的小写是哪个？",
+     "options": [
+      "d",
+      "a",
+      "b"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 a 的大写是哪个？",
+     "options": [
+      "C",
+      "A",
+      "B"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 b 的大写是哪个？",
+     "options": [
+      "A",
+      "C",
+      "B"
+     ],
+     "answer": 2,
+     "backup": true
     }
    ],
    "kp": {
     "sounds": "english.g3.v1.u01.k017",
-    "read": "english.g3.v1.u01.k018"
+    "read": "english.g3.v1.u01.k018",
+    "names": "english.g3.v1.u01.k007"
    }
   },
   {
@@ -395,11 +458,74 @@
      ],
      "answer": 1,
      "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 E 的小写是哪个？",
+     "options": [
+      "e",
+      "f",
+      "g"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 F 的小写是哪个？",
+     "options": [
+      "g",
+      "f",
+      "e"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 G 的小写是哪个？",
+     "options": [
+      "e",
+      "f",
+      "g"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 H 的小写是哪个？",
+     "options": [
+      "h",
+      "e",
+      "f"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 e 的大写是哪个？",
+     "options": [
+      "G",
+      "E",
+      "F"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 f 的大写是哪个？",
+     "options": [
+      "E",
+      "G",
+      "F"
+     ],
+     "answer": 2,
+     "backup": true
     }
    ],
    "kp": {
     "sounds": "english.g3.v1.u02.k014",
-    "read": "english.g3.v1.u02.k015"
+    "read": "english.g3.v1.u02.k015",
+    "names": "english.g3.v1.u02.k006"
    }
   },
   {
@@ -596,11 +722,74 @@
      ],
      "answer": 1,
      "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 I 的小写是哪个？",
+     "options": [
+      "i",
+      "j",
+      "k"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 J 的小写是哪个？",
+     "options": [
+      "k",
+      "j",
+      "i"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 K 的小写是哪个？",
+     "options": [
+      "i",
+      "j",
+      "k"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 L 的小写是哪个？",
+     "options": [
+      "l",
+      "i",
+      "j"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 i 的大写是哪个？",
+     "options": [
+      "K",
+      "I",
+      "J"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 j 的大写是哪个？",
+     "options": [
+      "I",
+      "K",
+      "J"
+     ],
+     "answer": 2,
+     "backup": true
     }
    ],
    "kp": {
     "sounds": "english.g3.v1.u03.k015",
-    "read": "english.g3.v1.u03.k016"
+    "read": "english.g3.v1.u03.k016",
+    "names": "english.g3.v1.u03.k006"
    }
   },
   {
@@ -796,11 +985,74 @@
      ],
      "answer": 1,
      "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 M 的小写是哪个？",
+     "options": [
+      "m",
+      "n",
+      "o"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 N 的小写是哪个？",
+     "options": [
+      "o",
+      "n",
+      "m"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 O 的小写是哪个？",
+     "options": [
+      "m",
+      "n",
+      "o"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 P 的小写是哪个？",
+     "options": [
+      "p",
+      "m",
+      "n"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 m 的大写是哪个？",
+     "options": [
+      "O",
+      "M",
+      "N"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 n 的大写是哪个？",
+     "options": [
+      "M",
+      "O",
+      "N"
+     ],
+     "answer": 2,
+     "backup": true
     }
    ],
    "kp": {
     "sounds": "english.g3.v1.u04.k013",
-    "read": "english.g3.v1.u04.k014"
+    "read": "english.g3.v1.u04.k014",
+    "names": "english.g3.v1.u04.k006"
    }
   },
   {
@@ -1033,11 +1285,84 @@
      ],
      "answer": 1,
      "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 Q 的小写是哪个？",
+     "options": [
+      "q",
+      "r",
+      "s"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 R 的小写是哪个？",
+     "options": [
+      "s",
+      "r",
+      "q"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 S 的小写是哪个？",
+     "options": [
+      "q",
+      "r",
+      "s"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 T 的小写是哪个？",
+     "options": [
+      "t",
+      "q",
+      "r"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 U 的小写是哪个？",
+     "options": [
+      "r",
+      "u",
+      "q"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 q 的大写是哪个？",
+     "options": [
+      "S",
+      "Q",
+      "R"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 r 的大写是哪个？",
+     "options": [
+      "Q",
+      "S",
+      "R"
+     ],
+     "answer": 2,
+     "backup": true
     }
    ],
    "kp": {
     "sounds": "english.g3.v1.u05.k013",
-    "read": "english.g3.v1.u05.k014"
+    "read": "english.g3.v1.u05.k014",
+    "names": "english.g3.v1.u05.k005"
    }
   },
   {
@@ -1258,11 +1583,84 @@
      ],
      "answer": 1,
      "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 V 的小写是哪个？",
+     "options": [
+      "v",
+      "w",
+      "x"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 W 的小写是哪个？",
+     "options": [
+      "x",
+      "w",
+      "v"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 X 的小写是哪个？",
+     "options": [
+      "v",
+      "w",
+      "x"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 Y 的小写是哪个？",
+     "options": [
+      "y",
+      "v",
+      "w"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "names",
+     "prompt": "大写 Z 的小写是哪个？",
+     "options": [
+      "w",
+      "z",
+      "v"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 v 的大写是哪个？",
+     "options": [
+      "X",
+      "V",
+      "W"
+     ],
+     "answer": 1,
+     "backup": true
+    },
+    {
+     "kind": "names",
+     "prompt": "小写 w 的大写是哪个？",
+     "options": [
+      "V",
+      "X",
+      "W"
+     ],
+     "answer": 2,
+     "backup": true
     }
    ],
    "kp": {
     "sounds": "english.g3.v1.u06.k017",
-    "read": "english.g3.v1.u06.k018"
+    "read": "english.g3.v1.u06.k018",
+    "names": "english.g3.v1.u06.k008"
    }
   }
  ]

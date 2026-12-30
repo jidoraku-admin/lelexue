@@ -13,7 +13,7 @@ import 'volume_paths.dart';
 
 List<SpotPassage> _load() => parseSpotItems(
   jsonDecode(
-    File('$testVolumeDir/chinese-g3a-spot-items.json').readAsStringSync(),
+    File('$testVolumeDir/chinese-spot-items.json').readAsStringSync(),
   ) as Map<String, dynamic>,
 );
 

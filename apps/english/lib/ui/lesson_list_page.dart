@@ -5,8 +5,8 @@ import '../domain/kp_codes.dart';
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/feedback/learning_location.dart';
+import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -16,6 +16,7 @@ import '../data/question_type_bank.dart';
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
 import '../data/english_assets.dart';
+import '../data/english_edition.dart';
 import '../domain/learn_content.dart';
 import '../domain/learn_script.dart';
 import '../domain/lesson_catalog.dart';
@@ -188,7 +189,11 @@ class _LessonListPageState extends State<LessonListPage> {
     final activities = <String>{};
     try {
       final src = await englishBundle.loadString(
-        'assets/data/lesson_play.json',
+        englishVolumeFile(
+          'assets/data/lesson_play.json',
+          'data',
+          'lesson_play.json',
+        ),
       );
       play = parseLessonPlay(src);
       // 只在本单元出现的活动（EN-T-511）：并进本课的玩法清单。
@@ -252,8 +257,8 @@ class _LessonListPageState extends State<LessonListPage> {
     Lesson lesson, {
     LearnScreenType? startAt,
   }) async {
-    _markActive(d, lesson);
     _enterLesson(d, lesson);
+    _markActive(d, lesson);
     final content = learnContentForUnit(d.unit.code);
     if (content == null) return;
     Future<void> done() async {
@@ -376,8 +381,8 @@ class _LessonListPageState extends State<LessonListPage> {
     Lesson lesson, {
     bool resume = true,
   }) async {
-    _markActive(d, lesson);
     _enterLesson(d, lesson);
+    _markActive(d, lesson);
     if (lessonNeedsLearnFirst(
       d.progress,
       lesson,
@@ -457,8 +462,8 @@ class _LessonListPageState extends State<LessonListPage> {
   }
 
   Future<void> _openStep(_Loaded d, Lesson lesson, LessonStep step) async {
-    _markActive(d, lesson);
     _enterLesson(d, lesson);
+    _markActive(d, lesson);
     if (lessonNeedsLearnFirst(
       d.progress,
       lesson,
@@ -982,12 +987,12 @@ class _LessonListPageState extends State<LessonListPage> {
               label: '玩 · ${g.value.title}',
               expand: false,
               onPressed: () {
-                _markActive(d, lesson);
                 LearningLocation.enterLesson(
                   'english',
                   d.unit.code,
                   '${lesson.number}',
                 );
+                _markActive(d, lesson);
                 Navigator.of(context).push<void>(
                   MaterialPageRoute(
                     builder: (_) =>

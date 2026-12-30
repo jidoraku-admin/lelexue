@@ -10,7 +10,7 @@ import 'volume_paths.dart';
 void main() {
   final groups = parseTextbookPointItems(
     jsonDecode(
-      File('$testVolumeDir/chinese-g3a-textbook-point-items.json')
+      File('$testVolumeDir/chinese-textbook-point-items.json')
           .readAsStringSync(),
     ) as Map<String, dynamic>,
   );

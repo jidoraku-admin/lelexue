@@ -37,9 +37,9 @@ void main() {
       }
       expect(find.byType(SettlementPanel), findsOneWidget);
       expect(find.byType(LxStars), findsOneWidget);
-      expect(find.text('再玩一组'), findsOneWidget);
+      expect(find.text('再来一次'), findsOneWidget);
       expect(find.byKey(const Key('summary')), findsOneWidget);
-      await tester.tap(find.text('再玩一组'));
+      await tester.tap(find.text('再来一次'));
       await tester.pump();
       expect(find.text('第1题'), findsOneWidget);
     });
@@ -102,6 +102,6 @@ void main() {
     await playToEnd(tester, Unit01Page(items: _items, showConcepts: false));
     expect(find.byType(Mascot), findsWidgets);
     expect(find.byType(LxStars), findsOneWidget);
-    expect(find.text('再玩一组'), findsOneWidget);
+    expect(find.text('再来一次'), findsOneWidget);
   });
 }

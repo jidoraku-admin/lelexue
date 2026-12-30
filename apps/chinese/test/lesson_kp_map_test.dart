@@ -98,7 +98,7 @@ void main() {
     final afterClassIds = <String>{
       for (final l
           in (_json(
-                '$testVolumeDir/chinese-g3a-after-class-items.json',
+                '$testVolumeDir/chinese-after-class-items.json',
               )['lessons']
               as List))
         for (final i in ((l as Map)['items'] as List))
