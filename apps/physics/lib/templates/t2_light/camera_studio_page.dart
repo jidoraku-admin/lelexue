@@ -3,6 +3,7 @@
 // 无倒计时，答错可再试，不扣已得。原创内容，自绘。
 import 'dart:convert';
 
+import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
@@ -527,6 +528,8 @@ class _CameraStudioPageState extends State<CameraStudioPage> {
                   builder: (context, c) => GestureDetector(
                     key: const Key('cam-drag'),
                     behavior: HitTestBehavior.opaque,
+                    // 起点取按下的位置，不取越过拖动阈值后的位置，否则触屏会漏掉起点附近的器件。
+                    dragStartBehavior: DragStartBehavior.down,
                     onHorizontalDragStart: (e) =>
                         _dragStart(e.localPosition.dx, c.maxWidth),
                     onHorizontalDragUpdate: (e) =>

@@ -24,8 +24,17 @@ class BuildButtonTheme extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final base = Theme.of(context);
+    // 手机窄屏：零件与槽的字缩到 13，一行能放下两个零件，装配板和零件池
+    // 才能同屏，手指拖得到（C-IN-319 发现 B2-2 在 360×640 放不进同一屏）。
+    final narrow = MediaQuery.sizeOf(context).width < 480;
     return Theme(
       data: base.copyWith(
+        textTheme: narrow
+            ? base.textTheme.copyWith(
+                bodyMedium: (base.textTheme.bodyMedium ?? const TextStyle())
+                    .copyWith(fontSize: 13),
+              )
+            : base.textTheme,
         filledButtonTheme: FilledButtonThemeData(
           style: FilledButton.styleFrom(
             backgroundColor: kBuildButtonBg,

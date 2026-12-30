@@ -7,7 +7,7 @@ import 'package:lelexue_chinese/ui/unit_explain_page.dart';
 void main() {
   test('文字找茬改正选项：不含原错字，含正确字，三个选项互不相同', () {
     final root = jsonDecode(
-      File('assets/tongbian/g3a/chinese-g3a-spot-items.json')
+      File('assets/tongbian/g3a/chinese-spot-items.json')
           .readAsStringSync(),
     ) as Map<String, dynamic>;
     var n = 0;

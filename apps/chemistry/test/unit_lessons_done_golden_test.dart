@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/unit_lessons_done.dart';
 import 'package:material_ui/material_ui.dart';
 
-// C-IN-103：单元页顶部「这个单元学了 N / M 课」golden（0 课、部分、全部学完；手机与网页两种尺寸）。
+// C-IN-103：单元页顶部「已完成 N / M 课」golden（0 课、部分、全部学完；手机与网页两种尺寸）。
 void main() {
   for (final size in const [Size(390, 844), Size(1280, 800)]) {
     final tag = '${size.width.toInt()}x${size.height.toInt()}';
@@ -31,9 +31,9 @@ void main() {
           ),
         ),
       );
-      expect(find.text('这个单元学了 0 / 3 课'), findsOneWidget);
-      expect(find.text('这个单元学了 1 / 3 课'), findsOneWidget);
-      expect(find.text('这个单元学了 3 / 3 课'), findsOneWidget);
+      expect(find.text('已完成 0 / 3 课'), findsOneWidget);
+      expect(find.text('已完成 1 / 3 课'), findsOneWidget);
+      expect(find.text('已完成 3 / 3 课'), findsOneWidget);
       await expectLater(
         find.byKey(const Key('shot')),
         matchesGoldenFile('goldens/unit_lessons_done_$tag.png'),

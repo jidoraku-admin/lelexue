@@ -1517,6 +1517,216 @@
    "knowledgePointsV1": [
     "english.g3.v1.u04.k015"
    ]
+  },
+  {
+   "id": "english.g3.pep.u04.ch201",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "纸花园 Project 里把植物做出来，是为了："
+   },
+   "options": [
+    {
+     "text": "说一说植物需要什么、怎么长"
+    },
+    {
+     "text": "比赛画画"
+    },
+    {
+     "text": "数一数有几个"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "纸花园是用来介绍植物需要什么、怎么长。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u04.k009"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u04.ch202",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "介绍纸花园里的植物，可以说："
+   },
+   "options": [
+    {
+     "text": "Plants need air, water and sun."
+    },
+    {
+     "text": "Is this your uncle?"
+    },
+    {
+     "text": "I have a pen."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Plants need air, water and sun. 是植物需要空气、水和阳光。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u04.k009"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u04.ch203",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "做 Self-check 时选「基本会了」，意思是："
+   },
+   "options": [
+    {
+     "text": "大部分会了，还可以再练练"
+    },
+    {
+     "text": "完全不会"
+    },
+    {
+     "text": "一点都不用学"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "「基本会了」说明还可以再练一练。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u04.k009"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u04.ch204",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "them 的意思是："
+   },
+   "options": [
+    {
+     "text": "它们（他们）"
+    },
+    {
+     "text": "我们"
+    },
+    {
+     "text": "你们"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "them 是它们或他们。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u04.k015"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u04.ch205",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "We can help them. 的意思是："
+   },
+   "options": [
+    {
+     "text": "我们可以帮助它们。"
+    },
+    {
+     "text": "它们可以帮助我们。"
+    },
+    {
+     "text": "我们可以吃它们。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "help 是帮助，them 是它们。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u04.k015"
+   ]
   }
  ]
 }

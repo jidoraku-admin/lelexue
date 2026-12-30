@@ -33,13 +33,28 @@ class ProgressPullScope extends StatefulWidget {
     return w?.done ?? Future<void>.value();
   }
 
+  /// 取回是否成功。失败（断网、401、非 2xx）时为 false：这时不上传，免得本机旧数据盖掉服务端的。
+  /// 没有该作用域、没配置取回（本来就不取回）为 true。
+  static Future<bool> okOf(BuildContext context) {
+    final w = context.getInheritedWidgetOfExactType<_PullGate>();
+    return w?.ok ?? Future<bool>.value(true);
+  }
+
+  /// 重试取回（先前失败后，回到前台或一局结算时用）。成功返回 true，并已合并服务端进度；
+  /// 没有该作用域或没配置取回为 true。同时多次调用共用一次请求。
+  static Future<bool> retryOf(BuildContext context) {
+    final w = context.getInheritedWidgetOfExactType<_PullGate>();
+    return w?.retry() ?? Future<bool>.value(true);
+  }
+
   @override
   State<ProgressPullScope> createState() => _ProgressPullScopeState();
 }
 
 class _ProgressPullScopeState extends State<ProgressPullScope> {
   final ValueNotifier<int> _generation = ValueNotifier<int>(0);
-  late final Future<void> _done = _pull();
+  late final Future<bool> _ok = _pull();
+  late final Future<void> _done = _ok.then((_) {});
 
   @override
   void initState() {
@@ -53,18 +68,26 @@ class _ProgressPullScopeState extends State<ProgressPullScope> {
     super.dispose();
   }
 
-  Future<void> _pull() async {
+  Future<bool>? _retrying;
+
+  Future<bool> _retry() => _retrying ??= _pull().whenComplete(
+    () => _retrying = null,
+  );
+
+  Future<bool> _pull() async {
     final client = widget.client;
-    if (client == null || widget.userId() == null) return;
+    if (client == null || widget.userId() == null) return true; // 不取回，也就没有盖掉的风险
     try {
       final codes = await (widget.unitCodes ?? _indexCodes)();
-      final changed = await pullAndMergeProgress(
+      final r = await pullAndMergeProgressChecked(
         client: client,
         unitCodes: codes,
       );
-      if (changed.isNotEmpty && mounted) _generation.value++;
+      if (r.changed.isNotEmpty && mounted) _generation.value++;
+      return r.ok;
     } catch (_) {
-      // 取回失败不影响学习，下次进入再取。
+      // 取回失败不影响学习，下次进入再取；这次不上传。
+      return false;
     }
   }
 
@@ -76,15 +99,24 @@ class _ProgressPullScopeState extends State<ProgressPullScope> {
   Widget build(BuildContext context) {
     return _PullGate(
       done: _done,
+      ok: _ok,
+      retry: _retry,
       child: ProgressRefresh(notifier: _generation, child: widget.child),
     );
   }
 }
 
 class _PullGate extends InheritedWidget {
-  const _PullGate({required this.done, required super.child});
+  const _PullGate({
+    required this.done,
+    required this.ok,
+    required this.retry,
+    required super.child,
+  });
 
   final Future<void> done;
+  final Future<bool> ok;
+  final Future<bool> Function() retry;
 
   @override
   bool updateShouldNotify(_PullGate old) => false;
