@@ -36,8 +36,6 @@ import 'student_login_page.dart';
 import 'lesson_list_page.dart';
 import 'pep_appendix_page.dart';
 import '../domain/unlock_all.dart';
-import '../exam/english_exam.dart';
-import 'package:shared/exam.dart' show ExamKind, ExamScope;
 
 /// 学生登录对外开放日（决定 0028）；此前入口只显示未开放说明，不发请求。
 final DateTime studentLoginOpenDate = DateTime(2027, 1, 2);
@@ -245,47 +243,6 @@ class _UnitListPageState extends State<UnitListPage> {
             });
           }
         });
-  }
-
-  /// 期中、期末：范围按考试配置（期中 midtermUnitIds，期末全册）；没学完只提示，不锁。
-  Future<void> _openMidFinal(List<UnitIndexEntry> units, ExamKind kind) async {
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      final spec = await loadEnglishExamSpec();
-      final scope = kind == ExamKind.midterm ? const ExamScope.midterm() : const ExamScope.final_();
-      final ids = [for (final u in spec.unitsIn(scope)) u.unitId];
-      final bank = await loadEnglishExamBank(ids);
-      final inScope = [
-        for (final e in units)
-          if (ids.contains(englishExamUnitId(e.code))) e,
-      ];
-      final readiness = await englishScopeReadiness(inScope);
-      if (!mounted) return;
-      if (bank.isEmpty) {
-        messenger.showSnackBar(const SnackBar(content: Text('这场考试还在准备')));
-        return;
-      }
-      await openEnglishExam(
-        context,
-        scope: scope,
-        title: kind == ExamKind.midterm ? '期中考试' : '期末考试',
-        spec: spec,
-        bank: bank,
-        readiness: readiness,
-        onStudyLesson: (lessonId) {
-          final ref = englishExamLessonRef(lessonId);
-          if (ref == null || !mounted) return;
-          for (final e in units) {
-            if (englishExamUnitId(e.code) == 'u${ref.unit.toString().padLeft(2, '0')}') {
-              _openUnit(e, false);
-              return;
-            }
-          }
-        },
-      );
-    } catch (_) {
-      messenger.showSnackBar(const SnackBar(content: Text('考试暂时打不开，请稍后再试')));
-    }
   }
 
   @override
@@ -512,25 +469,6 @@ class _UnitListPageState extends State<UnitListPage> {
                     ),
                   // 全书统一的复习与附录（Revision、歌曲、歌谣、表达法、字母表）放在册首页，
                   // 不再挂在每个单元下（避免 U4 里出现 U1 的 Revision）。
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      LxButton.secondary(
-                        key: const ValueKey<String>('open-midterm-exam'),
-                        label: '期中考试',
-                        expand: false,
-                        onPressed: () => _openMidFinal(units, ExamKind.midterm),
-                      ),
-                      LxButton.secondary(
-                        key: const ValueKey<String>('open-final-exam'),
-                        label: '期末考试',
-                        expand: false,
-                        onPressed: () => _openMidFinal(units, ExamKind.final_),
-                      ),
-                    ],
-                  ),
                   const SizedBox(height: 8),
                   Align(
                     alignment: Alignment.centerLeft,

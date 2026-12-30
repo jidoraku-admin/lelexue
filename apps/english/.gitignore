@@ -50,4 +50,3 @@ app.*.map.json
 # golden 测试失败产物
 test/goldens/failures/
 test/failures/
-test/exam/failures/
