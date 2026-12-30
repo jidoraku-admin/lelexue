@@ -353,7 +353,8 @@ class _LessonListPageState extends State<LessonListPage> {
                 onTap: _openAlbum,
               );
         final tiles = [
-          for (final lesson in lessons) _tile(catalog, lesson, starsOf, awarded),
+          for (final lesson in lessons)
+            _tile(catalog, lesson, starsOf, awarded),
         ];
         return LayoutBuilder(
           builder: (context, box) {
@@ -363,7 +364,9 @@ class _LessonListPageState extends State<LessonListPage> {
               alignment: Alignment.topCenter,
               child: ConstrainedBox(
                 constraints: BoxConstraints(
-                  maxWidth: wide ? LxContentFrame.maxWidthFor(box.maxWidth) : mathMaxContentWidth,
+                  maxWidth: wide
+                      ? LxContentFrame.maxWidthFor(box.maxWidth)
+                      : mathMaxContentWidth,
                 ),
                 child: ListView(
                   key: Key('lesson-list-${widget.unitNo}'),
@@ -383,7 +386,11 @@ class _LessonListPageState extends State<LessonListPage> {
                           ),
                         ],
                       )
-                    else ...[?story, ?album, ...tiles],
+                    else ...[
+                      ?story,
+                      ?album,
+                      ...tiles,
+                    ],
                   ],
                 ),
               ),
@@ -411,8 +418,11 @@ class _LessonListPageState extends State<LessonListPage> {
         ))
           l,
     ].length;
-    final bg = SceneAssets.unit('math', widget.unitNo,
-        alignment: const Alignment(0.7, 0));
+    final bg = SceneAssets.unit(
+      'math',
+      widget.unitNo,
+      alignment: const Alignment(0.7, 0),
+    );
     const ink = Color(0xFF0F3D2E);
     final spec = mathUnitManifest.where((u) => u.unitNo == widget.unitNo);
     return SceneBanner(
@@ -428,7 +438,8 @@ class _LessonListPageState extends State<LessonListPage> {
       textBackdrop: bg == null ? null : const Color(0xCCFFFFFF),
       titleColor: bg == null ? Colors.white : ink,
       subtitleColor: bg == null ? Colors.white : ink,
-      character: SceneAssets.character('shishi_pencil') ??
+      character:
+          SceneAssets.character('shishi_pencil') ??
           const Mascot(MascotPose.cheer, size: 120),
       characterSize: 120,
     );
@@ -749,6 +760,16 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
       MaterialPageRoute<void>(
         builder: (_) => FinalMapPage(
           title: '第 ${lesson.lessonNo} 课 闯一闯',
+          bannerText: '第 ${lesson.lessonNo} 课 闯一闯：${lesson.name}',
+          scene:
+              SceneAssets.lesson('math', lesson.unitNo, lesson.lessonNo) ??
+              SceneAssets.unit(
+                'math',
+                lesson.unitNo,
+                alignment: const Alignment(0.7, 0),
+              ),
+          stageTitle: (stage) =>
+              kinds.firstWhere((k) => k.name == stage.id).label,
           stages: stages,
           onVolumeDone: () => _onSettled(lesson, dare: true),
           stageBuilder: (ctx, stage, onDone) {
@@ -780,7 +801,11 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
   Widget _lessonBanner(LessonSpec lesson) {
     final bg =
         SceneAssets.lesson('math', lesson.unitNo, lesson.lessonNo) ??
-        SceneAssets.unit('math', lesson.unitNo, alignment: const Alignment(0.7, 0));
+        SceneAssets.unit(
+          'math',
+          lesson.unitNo,
+          alignment: const Alignment(0.7, 0),
+        );
     return SceneBanner(
       key: const Key('lesson-banner'),
       minHeight: 140,

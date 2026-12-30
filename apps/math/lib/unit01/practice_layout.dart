@@ -118,10 +118,14 @@ class PracticeProgressBody extends StatelessWidget {
     required this.done,
     required this.total,
     this.streak,
+    this.retryNo = 0,
   });
   final int done;
   final int total;
   final Widget? streak;
+
+  /// 大于 0＝正在做补的第几道「再练」题；题号与环仍按本组 [total] 题不变。
+  final int retryNo;
 
   @override
   Widget build(BuildContext context) {
@@ -142,7 +146,9 @@ class PracticeProgressBody extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '第 ${(done + 1).clamp(1, total)} 题 / 共 $total 题',
+                retryNo > 0
+                    ? '再练 $retryNo 题'
+                    : '第 ${(done + 1).clamp(1, total)} / $total 题',
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
@@ -151,7 +157,9 @@ class PracticeProgressBody extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                left > 0 ? '还剩 $left 题' : '最后一题啦',
+                retryNo > 0
+                    ? '本组 $total 题已做完，再巩固一下'
+                    : (left > 1 ? '还剩 ${left - 1} 题' : '最后一题啦'),
                 style: const TextStyle(
                   fontSize: 14,
                   color: LxColors.textSecondary,
@@ -243,7 +251,8 @@ class PracticeConceptFrame extends StatelessWidget {
             child: KeyedSubtree(
               key: canvasKey,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 56, 12, 12),
+                // 字幕放在画面下方的留白里，不压住图上的人物。
+                padding: const EdgeInsets.fromLTRB(12, 56, 12, 112),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(LxTheme.cardRadius),
                   child: ColoredBox(
@@ -258,7 +267,7 @@ class PracticeConceptFrame extends StatelessWidget {
           Positioned(
             left: 24,
             right: 24,
-            bottom: 36,
+            bottom: 16,
             child: AnimatedBuilder(
               animation: animation,
               builder: (context, _) {
@@ -272,7 +281,7 @@ class PracticeConceptFrame extends StatelessWidget {
                     constraints: const BoxConstraints(maxWidth: 640),
                     padding: const EdgeInsets.symmetric(
                       horizontal: 24,
-                      vertical: 14,
+                      vertical: 12,
                     ),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.94),
@@ -281,8 +290,10 @@ class PracticeConceptFrame extends StatelessWidget {
                     child: Text(
                       caption(shot),
                       textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 22,
+                        fontSize: 20,
                         fontWeight: FontWeight.w800,
                         color: LxColors.text,
                       ),
@@ -303,6 +314,113 @@ class PracticeConceptFrame extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// 选项的显示状态：正常、选错（✗）、正确答案（✓）。
+enum PracticeOptionState { normal, wrong, correct }
+
+/// 答题选项：白底描边，按下有反应；选错标 ✗（红），正确答案标 ✓（绿）。宽屏更大，手机高度 ≥ 56。
+class PracticeOption extends StatefulWidget {
+  const PracticeOption({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.state = PracticeOptionState.normal,
+    this.big = false,
+    this.compact = false,
+  });
+  final String label;
+  final VoidCallback? onTap;
+  final PracticeOptionState state;
+  final bool big;
+
+  /// 手机上答完出反馈时压到最小可点高度 48。
+  final bool compact;
+
+  @override
+  State<PracticeOption> createState() => _PracticeOptionState();
+}
+
+class _PracticeOptionState extends State<PracticeOption> {
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = LxColors.subjectColor('math');
+    final st = widget.state;
+    final border = switch (st) {
+      PracticeOptionState.wrong => const Color(0xFFD64545),
+      PracticeOptionState.correct => LxColors.correct,
+      _ => _down ? color : color.withValues(alpha: 0.55),
+    };
+    final bg = switch (st) {
+      PracticeOptionState.wrong => const Color(0xFFFFEDED),
+      PracticeOptionState.correct => LxColors.correctBg,
+      _ => _down ? color.withValues(alpha: 0.12) : Colors.white,
+    };
+    final mark = switch (st) {
+      PracticeOptionState.wrong => '✗',
+      PracticeOptionState.correct => '✓',
+      _ => null,
+    };
+    return Semantics(
+      button: true,
+      label: widget.label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: widget.onTap == null
+            ? null
+            : (_) => setState(() => _down = true),
+        onTapCancel: () => setState(() => _down = false),
+        onTapUp: (_) => setState(() => _down = false),
+        onTap: widget.onTap,
+        child: AnimatedScale(
+          scale: _down ? 0.98 : 1,
+          duration: const Duration(milliseconds: 80),
+          child: Container(
+            constraints: BoxConstraints(
+              minHeight: widget.big ? 72 : (widget.compact ? 48 : 56),
+            ),
+            padding: EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: widget.compact ? 6 : 10,
+            ),
+            decoration: BoxDecoration(
+              color: bg,
+              borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+              border: Border.all(color: border, width: 2),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    widget.label,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: widget.big ? 24 : 18,
+                      fontWeight: FontWeight.w800,
+                      color: LxColors.text,
+                    ),
+                  ),
+                ),
+                if (mark != null)
+                  Text(
+                    mark,
+                    style: TextStyle(
+                      fontSize: widget.big ? 26 : 20,
+                      fontWeight: FontWeight.w900,
+                      color: st == PracticeOptionState.wrong
+                          ? const Color(0xFFD64545)
+                          : LxColors.correct,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

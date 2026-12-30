@@ -162,8 +162,20 @@ class FinalMapPage extends StatefulWidget {
     this.onVolumeDone,
     this.onBackToLearn,
     this.title = '期末闯关',
+    this.bannerText,
+    this.scene,
+    this.stageTitle,
   });
   final String title;
+
+  /// 横幅上的话；为空时按 [title] 写。
+  final String? bannerText;
+
+  /// 横幅与大卡配的场景图；为空时用第 7 单元图。
+  final Widget? scene;
+
+  /// 每关「玩什么」的短标题；为空时只写「第 N 关」。
+  final String Function(MapStage stage)? stageTitle;
   final List<MapStage> stages;
   final Widget Function(
     BuildContext context,
@@ -200,16 +212,72 @@ class _FinalMapPageState extends State<FinalMapPage> {
     );
   }
 
+  String _stageName(int i) {
+    final stage = widget.stages[i];
+    final what = widget.stageTitle?.call(stage);
+    final base = what == null ? '第 ${i + 1} 关' : '第 ${i + 1} 关 · $what';
+    return _passed.contains(stage.id) ? '$base（已通过）' : base;
+  }
+
+  /// 只有一两关时用大卡：配场景图，标题写明玩什么，不空着半屏。
+  Widget _bigStageCard(int i, Color color, bool wide) {
+    final stage = widget.stages[i];
+    final passed = _passed.contains(stage.id);
+    final img =
+        widget.scene ??
+        SceneAssets.unit('math', 7, alignment: const Alignment(0.7, 0));
+    return LxCard(
+      key: Key('map-stage-${stage.id}'),
+      outlineColor: passed ? LxColors.correct : null,
+      outlineWidth: 2,
+      padding: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (img != null)
+            ClipRRect(
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(LxTheme.cardRadius),
+              ),
+              child: SizedBox(height: wide ? 170 : 130, child: img),
+            ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    _stageName(i),
+                    style: TextStyle(
+                      fontSize: wide ? 22 : 18,
+                      fontWeight: FontWeight.w800,
+                      color: LxColors.text,
+                    ),
+                  ),
+                ),
+                LxButton.primary(
+                  label: passed ? '再玩一次' : '去闯关',
+                  expand: false,
+                  onPressed: () => _open(stage),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final all = _passed.length == widget.stages.length;
     final wide = MediaQuery.sizeOf(context).width >= 900;
     final color = LxColors.subjectColor('math');
-    final scene = SceneAssets.unit(
-      'math',
-      7,
-      alignment: const Alignment(0.7, 0),
-    );
+    Widget? sceneCopy() =>
+        widget.scene ??
+        SceneAssets.unit('math', 7, alignment: const Alignment(0.7, 0));
+    final scene = sceneCopy();
+    final big = widget.stages.length <= 2;
     final banner = ClipRRect(
       borderRadius: BorderRadius.circular(LxTheme.cardRadius),
       child: Container(
@@ -226,7 +294,7 @@ class _FinalMapPageState extends State<FinalMapPage> {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  '期末闯关地图：挑一关，慢慢来。',
+                  widget.bannerText ?? '${widget.title}：挑一关，慢慢来。',
                   style: TextStyle(
                     fontSize: wide ? 22 : 18,
                     fontWeight: FontWeight.w800,
@@ -245,56 +313,56 @@ class _FinalMapPageState extends State<FinalMapPage> {
         for (var i = 0; i < widget.stages.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: LxCard(
-              key: Key('map-stage-${widget.stages[i].id}'),
-              outlineColor: _passed.contains(widget.stages[i].id)
-                  ? LxColors.correct
-                  : null,
-              outlineWidth: 2,
-              child: Row(
-                children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: _passed.contains(widget.stages[i].id)
-                          ? LxColors.correct
-                          : color,
-                    ),
-                    child: Text(
-                      '${i + 1}',
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                      ),
+            child: big
+                ? _bigStageCard(i, color, wide)
+                : LxCard(
+                    key: Key('map-stage-${widget.stages[i].id}'),
+                    outlineColor: _passed.contains(widget.stages[i].id)
+                        ? LxColors.correct
+                        : null,
+                    outlineWidth: 2,
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 40,
+                          height: 40,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: _passed.contains(widget.stages[i].id)
+                                ? LxColors.correct
+                                : color,
+                          ),
+                          child: Text(
+                            '${i + 1}',
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            _stageName(i),
+                            style: const TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700,
+                              color: LxColors.text,
+                            ),
+                          ),
+                        ),
+                        LxButton.secondary(
+                          label: _passed.contains(widget.stages[i].id)
+                              ? '再玩一次'
+                              : '去闯关',
+                          expand: false,
+                          onPressed: () => _open(widget.stages[i]),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      _passed.contains(widget.stages[i].id)
-                          ? '第 ${i + 1} 关 已通过'
-                          : '第 ${i + 1} 关',
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                        color: LxColors.text,
-                      ),
-                    ),
-                  ),
-                  LxButton.secondary(
-                    label: _passed.contains(widget.stages[i].id)
-                        ? '再玩一次'
-                        : '去闯关',
-                    expand: false,
-                    onPressed: () => _open(widget.stages[i]),
-                  ),
-                ],
-              ),
-            ),
           ),
         if (all)
           const LxCard(
