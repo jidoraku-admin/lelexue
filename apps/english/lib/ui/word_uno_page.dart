@@ -1,4 +1,5 @@
 import '../feedback_entry.dart';
+import 'en_content_width.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -118,127 +119,129 @@ class _WordUnoPageState extends State<WordUnoPage> {
         title: const Text('单词 UNO'),
         actions: [englishReportButton(gameId: 'word_uno')],
       ),
-      body: FutureBuilder<Unit>(
-        future: _future,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return Center(child: Text('加载失败：${snapshot.error}'));
-          }
-          if (!snapshot.hasData) {
-            return const LxLoadingView();
-          }
-          final unit = snapshot.data!;
-          final game = _game ??= KitUnoRound.fromItems(
-            wordsToItems(unit.words),
-            seed: _seed++,
-            opponent: true,
-          );
-          if (game.isWon || game.opponentWon) {
-            return EnglishSettlement(
-              key: const ValueKey('uno-result'),
-              firstTryCorrect: game.isWon ? 1 : 0,
-              total: 1,
-              learned: [
-                for (final w in unit.words.take(6))
-                  SettlementLearnedItem(
-                    title: w.en,
-                    explanation: '${w.en}：${w.zh}',
-                  ),
-              ],
-              onReplay: () => _newGame(unit),
-              onBack: () => Navigator.of(context).maybePop(),
+      body: EnContentWidth(
+        child: FutureBuilder<Unit>(
+          future: _future,
+          builder: (context, snapshot) {
+            if (snapshot.hasError) {
+              return Center(child: Text('加载失败：${snapshot.error}'));
+            }
+            if (!snapshot.hasData) {
+              return const LxLoadingView();
+            }
+            final unit = snapshot.data!;
+            final game = _game ??= KitUnoRound.fromItems(
+              wordsToItems(unit.words),
+              seed: _seed++,
+              opponent: true,
             );
-          }
-          final theme = Theme.of(context);
-          return Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
-                Text(
-                  '电脑还剩 ${game.opponentCards} 张，你还剩 ${game.hand.length} 张，先出完的赢',
-                  key: const ValueKey('uno-opponent-count'),
-                  style: theme.textTheme.titleSmall,
-                ),
-                const SizedBox(height: 8),
-                Text('顶牌', style: theme.textTheme.titleSmall),
-                const SizedBox(height: 8),
-                _CardTile(card: game.top, big: true),
-                const SizedBox(height: 12),
-                if (_message != null)
+            if (game.isWon || game.opponentWon) {
+              return EnglishSettlement(
+                key: const ValueKey('uno-result'),
+                firstTryCorrect: game.isWon ? 1 : 0,
+                total: 1,
+                learned: [
+                  for (final w in unit.words.take(6))
+                    SettlementLearnedItem(
+                      title: w.en,
+                      explanation: '${w.en}：${w.zh}',
+                    ),
+                ],
+                onReplay: () => _newGame(unit),
+                onBack: () => Navigator.of(context).maybePop(),
+              );
+            }
+            final theme = Theme.of(context);
+            return Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
                   Text(
-                    _message!,
-                    style: theme.textTheme.titleMedium,
-                    textAlign: TextAlign.center,
+                    '电脑还剩 ${game.opponentCards} 张，你还剩 ${game.hand.length} 张，先出完的赢',
+                    key: const ValueKey('uno-opponent-count'),
+                    style: theme.textTheme.titleSmall,
                   ),
-                if (_pickingWild != null) ...[
                   const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      for (var i = 0; i < _colorNames.length; i++)
+                  Text('顶牌', style: theme.textTheme.titleSmall),
+                  const SizedBox(height: 8),
+                  _CardTile(card: game.top, big: true),
+                  const SizedBox(height: 12),
+                  if (_message != null)
+                    Text(
+                      _message!,
+                      style: theme.textTheme.titleMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                  if (_pickingWild != null) ...[
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (var i = 0; i < _colorNames.length; i++)
+                          LxButton.secondary(
+                            label: _colorNames[i],
+                            expand: false,
+                            onPressed: () => _pickColor(i),
+                          ),
                         LxButton.secondary(
-                          label: _colorNames[i],
+                          label: '取消',
                           expand: false,
-                          onPressed: () => _pickColor(i),
+                          onPressed: () => setState(() {
+                            _pickingWild = null;
+                            _message = null;
+                          }),
                         ),
-                      LxButton.secondary(
-                        label: '取消',
-                        expand: false,
-                        onPressed: () => setState(() {
-                          _pickingWild = null;
-                          _message = null;
-                        }),
+                      ],
+                    ),
+                  ],
+                  const SizedBox(height: 12),
+                  Text(
+                    '手牌 ${game.hand.length} 张（点能出的牌）',
+                    style: theme.textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 8),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final c in game.hand)
+                            _CardTile(
+                              card: c,
+                              playable: game.canPlay(c),
+                              onTap: () => _play(c),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: LxButton.secondary(
+                          label: game.drawPile.isEmpty
+                              ? '摸牌（洗回弃牌）'
+                              : '摸牌（剩 ${game.drawPile.length}）',
+                          onPressed: game.canDraw ? _draw : null,
+                        ),
                       ),
                     ],
                   ),
-                ],
-                const SizedBox(height: 12),
-                Text(
-                  '手牌 ${game.hand.length} 张（点能出的牌）',
-                  style: theme.textTheme.titleSmall,
-                ),
-                const SizedBox(height: 8),
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final c in game.hand)
-                          _CardTile(
-                            card: c,
-                            playable: game.canPlay(c),
-                            onTap: () => _play(c),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Expanded(
+                  if (game.isStuck && !game.opponentWon)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
                       child: LxButton.secondary(
-                        label: game.drawPile.isEmpty
-                            ? '摸牌（洗回弃牌）'
-                            : '摸牌（剩 ${game.drawPile.length}）',
-                        onPressed: game.canDraw ? _draw : null,
+                        label: '卡住了，重新发牌',
+                        onPressed: () => _newGame(unit),
                       ),
                     ),
-                  ],
-                ),
-                if (game.isStuck && !game.opponentWon)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: LxButton.secondary(
-                      label: '卡住了，重新发牌',
-                      onPressed: () => _newGame(unit),
-                    ),
-                  ),
-              ],
-            ),
-          );
-        },
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

@@ -542,11 +542,18 @@ class _LearnPageState extends State<LearnPage> {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            const SizedBox(height: 4),
-                            Text(
-                              _typeLabels[s.type] ?? '',
-                              key: const Key('learn-progress'),
-                              style: const TextStyle(fontSize: 14),
+                            // MA-300：喇叭放在小标签同一行右侧（长文字屏喇叭不会被挤到底栏下面）。
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    _typeLabels[s.type] ?? '',
+                                    key: const Key('learn-progress'),
+                                    style: const TextStyle(fontSize: 14),
+                                  ),
+                                ),
+                                _speakerButton(compact),
+                              ],
                             ),
                             const SizedBox(height: 12),
                             if (!wide && _i == 0 && (widget.goal ?? '').isNotEmpty) ...[
@@ -691,10 +698,6 @@ class _LearnPageState extends State<LearnPage> {
                                 (s.type == 'check' || s.type == 'keypoints') &&
                                 s.text == _typeLabels[s.type]))
                               _screenText(s.text, compact),
-                            Align(
-                              alignment: Alignment.centerLeft,
-                              child: _speakerButton(compact),
-                            ),
                             if (_speakerFailed && !_speakerHint)
                               const Padding(
                                 padding: EdgeInsets.only(bottom: 8),

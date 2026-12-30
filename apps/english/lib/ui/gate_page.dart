@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'en_content_width.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/settlement_panel.dart';
 import 'package:shared/widgets/widgets.dart' show LxButton;
@@ -133,13 +135,15 @@ class _GatePageState extends State<GatePage>
         title: const Text('机关门'),
         actions: [englishReportButton(gameId: 'gate')],
       ),
-      body: !_loaded
-          ? const LxLoadingView()
-          : r!.doors.isEmpty
-          ? const Center(key: Key('gate-empty'), child: Text('这个单元暂时没有机关门'))
-          : r.finished
-          ? _result(r)
-          : _door(r),
+      body: EnContentWidth(
+        child: !_loaded
+            ? const LxLoadingView()
+            : r!.doors.isEmpty
+            ? const Center(key: Key('gate-empty'), child: Text('这个单元暂时没有机关门'))
+            : r.finished
+            ? _result(r)
+            : _door(r),
+      ),
     );
   }
 
