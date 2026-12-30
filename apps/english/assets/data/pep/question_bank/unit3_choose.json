@@ -1607,6 +1607,48 @@
    "knowledgePointsV1": [
     "english.g3.v1.u03.k005"
    ]
+  },
+  {
+   "id": "english.g3.pep.u03.ch100",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "Let's ___ to the zoo! 空格里填："
+   },
+   "options": [
+    {
+     "text": "go"
+    },
+    {
+     "text": "am"
+    },
+    {
+     "text": "is"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "go 是去，Let's go to the zoo! 是“我们去动物园吧！”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k017"
+   ]
   }
  ]
 }

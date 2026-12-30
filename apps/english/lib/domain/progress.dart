@@ -243,6 +243,30 @@ class Progress {
     return added;
   }
 
+  /// 记录页面内练习（字母页等）的首答：每个 [itemId] 只记第一次，记完按掌握规则判一次。
+  bool recordPageItem(
+    String itemId,
+    String knowledgePointV1,
+    bool correct,
+    DateTime now, {
+    String levelId = 'page',
+  }) {
+    final id = 'page:$itemId';
+    if (attemptsV1.any((a) => a.questionId == id)) return false;
+    attemptsV1.add(
+      QuestionAttempt(
+        questionId: id,
+        knowledgePointId: knowledgePointV1,
+        levelId: levelId,
+        correct: correct,
+        answeredAt: now,
+        itemType: Stage.use.name,
+      ),
+    );
+    applyMastery(now);
+    return true;
+  }
+
   /// 记录一关的首次作答；未标注知识点的题目不记录。
   void recordAttempts(
     String levelId,

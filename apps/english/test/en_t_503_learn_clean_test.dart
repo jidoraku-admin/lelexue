@@ -49,6 +49,10 @@ const _ok = <String>{
   'even',
   'hurry',
   'cake',
+  'head',
+  'spider',
+  'child',
+  'shop',
   'cut',
   'eat', //
 };

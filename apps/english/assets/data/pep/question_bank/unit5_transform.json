@@ -173,6 +173,42 @@
    "knowledgePointsV1": [
     "english.g3.v1.u05.k007"
    ]
+  },
+  {
+   "id": "english.g3.pep.u05.tr100",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "写出“我们来画些粉色吧”的句子（首字母大写，加句号）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "Let's draw some pink.",
+     "Let's draw some pink",
+     "Let’s draw some pink.",
+     "Let’s draw some pink"
+    ]
+   },
+   "explanation": {
+    "text": "说 Let's draw some pink."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k015"
+   ]
   }
  ]
 }

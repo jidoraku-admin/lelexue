@@ -2198,6 +2198,174 @@
    "knowledgePointsV1": [
     "english.g3.v1.u06.k011"
    ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch100",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想说“我们去商店吧”，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's go to the shop."
+    },
+    {
+     "text": "Let's go to the zoo."
+    },
+    {
+     "text": "Here you are."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "商店是 shop：Let's go to the shop."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k019"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch101",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Let's go to the shop. 的意思是？"
+   },
+   "options": [
+    {
+     "text": "我们去商店吧。"
+    },
+    {
+     "text": "我们去动物园吧。"
+    },
+    {
+     "text": "我们去学校吧。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "shop 是商店，go to the shop 是去商店。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k019"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch102",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Let's go ___ the shop. 空格里填："
+   },
+   "options": [
+    {
+     "text": "to"
+    },
+    {
+     "text": "is"
+    },
+    {
+     "text": "an"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "go to 是“去”，go to the shop 是去商店。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k019"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch103",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "shop 的意思是？"
+   },
+   "options": [
+    {
+     "text": "商店"
+    },
+    {
+     "text": "动物园"
+    },
+    {
+     "text": "学校"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "shop 是商店。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k019"
+   ]
   }
  ]
 }

@@ -422,9 +422,28 @@
        ],
        "study": {
         "can": [
-         "u1-b",
-         "u1-c",
-         "cards"
+         "u1-letters"
+        ],
+        "apple": [
+         "u1-letters"
+        ],
+        "bag": [
+         "u1-letters"
+        ],
+        "bed": [
+         "u1-letters"
+        ],
+        "Bob": [
+         "u1-letters"
+        ],
+        "cat": [
+         "u1-letters"
+        ],
+        "dog": [
+         "u1-letters"
+        ],
+        "sad": [
+         "u1-letters"
         ]
        },
        "practice": {
@@ -432,9 +451,14 @@
          "english.g3.pep.u01.ch016",
          "english.g3.pep.u01.ch020",
          "english.g3.pep.u01.cd004"
+        ],
+        "apple": [
+         "letters:u1-letters",
+         "letters:u1-letters",
+         "letters:u1-letters"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -448,9 +472,25 @@
         "cab",
         "dad"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap",
+       "study": {
+        "bad": [
+         "u1-letters"
+        ],
+        "cab": [
+         "u1-letters"
+        ],
+        "dad": [
+         "u1-letters"
+        ]
+       },
+       "practice": {
+        "bad": [
+         "letters:u1-letters",
+         "letters:u1-letters",
+         "letters:u1-letters"
+        ]
+       },
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       }
@@ -1029,9 +1069,40 @@
         "hot",
         "hat"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap",
+       "study": {
+        "egg": [
+         "u2-letters"
+        ],
+        "nest": [
+         "u2-letters"
+        ],
+        "fish": [
+         "u2-letters"
+        ],
+        "beef": [
+         "u2-letters"
+        ],
+        "girl": [
+         "u2-letters"
+        ],
+        "pig": [
+         "u2-letters"
+        ],
+        "hot": [
+         "u2-letters"
+        ],
+        "hat": [
+         "u2-letters"
+        ]
+       },
+       "practice": {
+        "egg": [
+         "letters:u2-letters",
+         "letters:u2-letters",
+         "letters:u2-letters"
+        ]
+       },
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -1045,9 +1116,25 @@
         "gab",
         "had"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap",
+       "study": {
+        "fed": [
+         "u2-letters"
+        ],
+        "gab": [
+         "u2-letters"
+        ],
+        "had": [
+         "u2-letters"
+        ]
+       },
+       "practice": {
+        "fed": [
+         "letters:u2-letters",
+         "letters:u2-letters",
+         "letters:u2-letters"
+        ]
+       },
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       }
@@ -1733,9 +1820,28 @@
        ],
        "study": {
         "lion": [
-         "u3-b",
-         "u3-c",
-         "cards"
+         "u3-letters"
+        ],
+        "ill": [
+         "u3-letters"
+        ],
+        "kid": [
+         "u3-letters"
+        ],
+        "job": [
+         "u3-letters"
+        ],
+        "jet": [
+         "u3-letters"
+        ],
+        "Kim": [
+         "u3-letters"
+        ],
+        "kite": [
+         "u3-letters"
+        ],
+        "leg": [
+         "u3-letters"
         ]
        },
        "practice": {
@@ -1743,9 +1849,14 @@
          "english.g3.pep.u03.ch008",
          "english.g3.pep.u03.ch010",
          "english.g3.pep.u03.jp005"
+        ],
+        "ill": [
+         "letters:u3-letters",
+         "letters:u3-letters",
+         "letters:u3-letters"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -1760,9 +1871,28 @@
         "lab",
         "led"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap",
+       "study": {
+        "dig": [
+         "u3-letters"
+        ],
+        "Jim": [
+         "u3-letters"
+        ],
+        "lab": [
+         "u3-letters"
+        ],
+        "led": [
+         "u3-letters"
+        ]
+       },
+       "practice": {
+        "dig": [
+         "letters:u3-letters",
+         "letters:u3-letters",
+         "letters:u3-letters"
+        ]
+       },
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       }
@@ -1806,7 +1936,8 @@
        },
        "practice": {
         "Let's go to the zoo": [
-         "english.g3.pep.u03.ch017"
+         "english.g3.pep.u03.ch017",
+         "english.g3.pep.u03.ch100"
         ],
         "What's this": [
          "english.g3.pep.u03.ch001",
@@ -2056,10 +2187,11 @@
        },
        "practice": {
         "go": [
-         "english.g3.pep.u03.ch017"
+         "english.g3.pep.u03.ch017",
+         "english.g3.pep.u03.ch100"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -2375,14 +2507,28 @@
        ],
        "study": {
         "new": [
-         "u4-b",
-         "cards",
-         "explain:u4-b"
+         "u4-letters"
         ],
         "orange": [
-         "u4-a",
-         "u4-c",
-         "cards"
+         "u4-letters"
+        ],
+        "map": [
+         "u4-letters"
+        ],
+        "mum": [
+         "u4-letters"
+        ],
+        "fan": [
+         "u4-letters"
+        ],
+        "fox": [
+         "u4-letters"
+        ],
+        "pen": [
+         "u4-letters"
+        ],
+        "cup": [
+         "u4-letters"
         ]
        },
        "practice": {
@@ -2394,9 +2540,14 @@
         "orange": [
          "english.g3.pep.u04.cd002",
          "english.g3.pep.u04.lc001"
+        ],
+        "map": [
+         "letters:u4-letters",
+         "letters:u4-letters",
+         "letters:u4-letters"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -2411,9 +2562,28 @@
         "nap",
         "pig"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap",
+       "study": {
+        "hop": [
+         "u4-letters"
+        ],
+        "men": [
+         "u4-letters"
+        ],
+        "nap": [
+         "u4-letters"
+        ],
+        "pig": [
+         "u4-letters"
+        ]
+       },
+       "practice": {
+        "hop": [
+         "letters:u4-letters",
+         "letters:u4-letters",
+         "letters:u4-letters"
+        ]
+       },
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       }
@@ -2699,10 +2869,11 @@
        },
        "practice": {
         "them": [
-         "english.g3.pep.u04.ch023"
+         "english.g3.pep.u04.ch023",
+         "english.g3.pep.u04.ch100"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -3064,20 +3235,34 @@
        ],
        "study": {
         "red": [
-         "u5-a",
-         "u5-b",
-         "u5-c",
-         "cards",
-         "explain:u5-a",
-         "explain:u5-b"
+         "u5-letters"
         ],
         "sit": [
-         "u5-c",
-         "cards"
+         "u5-letters"
         ],
         "up": [
-         "u5-c",
-         "cards"
+         "u5-letters"
+        ],
+        "quiet": [
+         "u5-letters"
+        ],
+        "queen": [
+         "u5-letters"
+        ],
+        "ruler": [
+         "u5-letters"
+        ],
+        "see": [
+         "u5-letters"
+        ],
+        "bus": [
+         "u5-letters"
+        ],
+        "Ted": [
+         "u5-letters"
+        ],
+        "run": [
+         "u5-letters"
         ]
        },
        "practice": {
@@ -3095,9 +3280,14 @@
          "english.g3.pep.u05.cd005",
          "english.g3.pep.u05.cd006",
          "english.g3.pep.u05.lc009"
+        ],
+        "quiet": [
+         "letters:u5-letters",
+         "letters:u5-letters",
+         "letters:u5-letters"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -3115,11 +3305,29 @@
        ],
        "study": {
         "tap": [
-         "explain:u5-b"
+         "u5-letters"
+        ],
+        "quit": [
+         "u5-letters"
+        ],
+        "rot": [
+         "u5-letters"
+        ],
+        "set": [
+         "u5-letters"
+        ],
+        "tub": [
+         "u5-letters"
         ]
        },
-       "practice": {},
-       "status": "gap",
+       "practice": {
+        "quit": [
+         "letters:u5-letters",
+         "letters:u5-letters",
+         "letters:u5-letters"
+        ]
+       },
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       }
@@ -3267,11 +3475,13 @@
         ],
         "draw": [
          "english.g3.pep.u05.ch032",
-         "english.g3.pep.u05.ch033"
+         "english.g3.pep.u05.ch033",
+         "english.g3.pep.u05.ch100"
         ],
         "some": [
          "english.g3.pep.u05.ch032",
-         "english.g3.pep.u05.ch033"
+         "english.g3.pep.u05.ch033",
+         "english.g3.pep.u05.ch100"
         ]
        },
        "status": "covered",
@@ -3362,9 +3572,19 @@
        "terms": [
         "Let's draw some"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap",
+       "study": {
+        "Let's draw some": [
+         "u5-b"
+        ]
+       },
+       "practice": {
+        "Let's draw some": [
+         "english.g3.pep.u05.ch100",
+         "english.g3.pep.u05.ch101",
+         "english.g3.pep.u05.ch102"
+        ]
+       },
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       },
@@ -3715,9 +3935,34 @@
        ],
        "study": {
         "six": [
-         "u6-b",
-         "u6-c",
-         "cards"
+         "u6-letters"
+        ],
+        "van": [
+         "u6-letters"
+        ],
+        "vet": [
+         "u6-letters"
+        ],
+        "we": [
+         "u6-letters"
+        ],
+        "win": [
+         "u6-letters"
+        ],
+        "box": [
+         "u6-letters"
+        ],
+        "yellow": [
+         "u6-letters"
+        ],
+        "yo-yo": [
+         "u6-letters"
+        ],
+        "Zip": [
+         "u6-letters"
+        ],
+        "quiz": [
+         "u6-letters"
         ]
        },
        "practice": {
@@ -3725,9 +3970,14 @@
          "english.g3.pep.u06.ch010",
          "english.g3.pep.u06.ch040",
          "english.g3.pep.u06.ch041"
+        ],
+        "van": [
+         "letters:u6-letters",
+         "letters:u6-letters",
+         "letters:u6-letters"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -3743,14 +3993,35 @@
         "yum",
         "zig"
        ],
-       "study": {},
+       "study": {
+        "vat": [
+         "u6-letters"
+        ],
+        "won": [
+         "u6-letters"
+        ],
+        "yes": [
+         "u6-letters"
+        ],
+        "yum": [
+         "u6-letters"
+        ],
+        "zig": [
+         "u6-letters"
+        ]
+       },
        "practice": {
         "yes": [
          "english.g3.pep.u06.jp005",
          "english.g3.pep.u06.jp006"
+        ],
+        "vat": [
+         "letters:u6-letters",
+         "letters:u6-letters",
+         "letters:u6-letters"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       }
@@ -3930,6 +4201,15 @@
         ],
         "toes": [
          "u6-b"
+        ],
+        "head": [
+         "u6-b"
+        ],
+        "child": [
+         "u6-b"
+        ],
+        "spider": [
+         "u6-b"
         ]
        },
        "practice": {
@@ -3969,7 +4249,7 @@
          "english.g3.pep.u06.ch041"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "reviewChange": "改",
        "reviewNote": "补 head、child、spider；仍是活动",
        "class": "C",
@@ -4105,9 +4385,19 @@
        "terms": [
         "go to the shop"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap",
+       "study": {
+        "go to the shop": [
+         "u6-b"
+        ]
+       },
+       "practice": {
+        "go to the shop": [
+         "english.g3.pep.u06.ch100",
+         "english.g3.pep.u06.ch101",
+         "english.g3.pep.u06.ch102"
+        ]
+       },
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       },

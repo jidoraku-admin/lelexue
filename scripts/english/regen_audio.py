@@ -136,6 +136,18 @@ def main():
     voice = PiperVoice.load(a.model)
     asr = Asr(a.asr_dir)
     targets = json.loads(pathlib.Path(a.targets).read_text(encoding='utf-8'))
+    # 新词（英语页新增、索引里还没有的词）：docs/data/english-audio-new-words.json，择优通过后补进 audio_index.json
+    newf = ROOT / 'docs/data/english-audio-new-words.json'
+    idx_path = ASSETS / 'audio_index.json'
+    idx = json.loads(idx_path.read_text(encoding='utf-8'))
+    if newf.exists():
+        targets = targets + [t for t in json.loads(newf.read_text(encoding='utf-8'))
+                             if t['text'] not in idx]
+        # 已采用的旧条目不重做（再跑只做新词）
+        rp = pathlib.Path(a.report)
+        if rp.exists():
+            done = {r['file'] for r in json.loads(rp.read_text(encoding='utf-8')) if r.get('status') == 'adopted'}
+            targets = [t for t in targets if t.get('new') or t['file'] not in done]
     if a.limit:
         targets = targets[:a.limit]
     if a.carrier_for:
@@ -164,11 +176,20 @@ def main():
             sr2, x = read(str(tmp))
             y = stretch(x, 0.7)
             save(ASSETS / 'slow' / t['file'], sr2, np.frombuffer(y.tobytes(), dtype=np.int16))
+            if t.get('new'):
+                idx[t['text']] = t['file']
+                idx['slow|' + t['text']] = 'slow/' + t['file']
+                idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
             rec.update(status='adopted', form=form, length_scale=ls, noise_scale=ns, noise_w=nw, whisper=ws, zipformer=zs)
         else:
             rec.update(status='manual' if t.get('manual') else 'failed')
         report.append(rec)
         print(rec['status'], t['file'], tried, flush=True)
+    rp = pathlib.Path(a.report)
+    if rp.exists():  # 只做新词时保留以前的记录
+        old = json.loads(rp.read_text(encoding='utf-8'))
+        new_files = {r['file'] for r in report}
+        report = [r for r in old if r['file'] not in new_files] + report
     pathlib.Path(a.report).write_text(json.dumps(report, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     from collections import Counter
     print(Counter(r['status'] for r in report))

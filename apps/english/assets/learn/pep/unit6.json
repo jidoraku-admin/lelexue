@@ -121,7 +121,7 @@
         },
         {
           "type": "pattern",
-          "text": "Listen and chant：数身体部位。legs 是腿，wings 是翅膀，toes 是脚趾，eyes 是眼睛；bee 是蜜蜂，有六条腿。问 How many eyes do you have? 答 Two."
+          "text": "Listen and chant：数身体部位。legs 是腿，wings 是翅膀，toes 是脚趾，eyes 是眼睛；bee 是蜜蜂，有六条腿；head 是头，spider 是蜘蛛，child 是孩子。问 How many eyes do you have? 答 Two."
         },
         {
           "type": "pattern",
@@ -130,6 +130,10 @@
             "two",
             "six"
           ]
+        },
+        {
+          "type": "pattern",
+          "text": "想说“我们去商店吧”，用 Let's go to the shop.（go to 是去，shop 是商店。）到了商店，可以问 How many apples? 数一数。"
         },
         {
           "type": "check",
@@ -151,7 +155,7 @@
         "问数量：How many apples? 答：Two.",
         "付钱：Here you are.",
         "读一读：o'clock、Happy birthday",
-        "legs、wings、toes；odd 单数 even 双数"
+        "legs、wings、toes；odd 单 even 双"
       ]
     },
     {

@@ -31,6 +31,6 @@ void main() {
         expect(q['knowledgePoints'], isNotEmpty, reason: '$id 旧号被删');
       }
     }
-    expect(n, 412); // 387 + 补 5 个考试点的 25 题（EN-T-830/832/834）
+    expect(n, 424); // 412 + 补 Part B 与字母页缺的练习题（EN-T-830/832/834）
   });
 }

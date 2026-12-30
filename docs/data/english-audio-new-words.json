@@ -1,0 +1,7 @@
+[
+ {"file": "kim.wav", "text": "Kim", "manual": false, "from_slow": false, "new": true},
+ {"file": "vat.wav", "text": "vat", "manual": false, "from_slow": false, "new": true},
+ {"file": "won.wav", "text": "won", "manual": false, "from_slow": false, "new": true},
+ {"file": "yum.wav", "text": "yum", "manual": false, "from_slow": false, "new": true},
+ {"file": "zig.wav", "text": "zig", "manual": false, "from_slow": false, "new": true}
+]
