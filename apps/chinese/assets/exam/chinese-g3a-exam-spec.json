@@ -77,6 +77,36 @@
           "name": "语文园地一·语文要素（关注新鲜感词句）",
           "lessonId": "u1-garden",
           "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u01.k336",
+          "name": "第1课 大青树下的小学·课后练习：画出有新鲜感的词句并交流",
+          "lessonId": "u1-l1",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u01.k339",
+          "name": "第1课 大青树下的小学·课后练习：读读记记词语",
+          "lessonId": "u1-l1",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u01.k341",
+          "name": "第2课 花的学校·课后练习：体会加点词句",
+          "lessonId": "u1-l2",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u01.k344",
+          "name": "第3课 不懂就要问·课后练习：默读，说讲了什么事并谈看法",
+          "lessonId": "u1-l3",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u01.k345",
+          "name": "第3课 不懂就要问·课后练习：画出有新鲜感的词句并交流",
+          "lessonId": "u1-l3",
+          "kpClass": "A"
         }
       ]
     },
@@ -161,6 +191,54 @@
           "name": "语文园地二·语文要素（理解词语的方法）",
           "lessonId": "u2-garden",
           "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u02.k229",
+          "name": "语文园地二·日积月累（古诗默写）",
+          "lessonId": "u2-garden",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u02.k214",
+          "name": "第4课 古诗三首·课后练习：朗读、背诵三首古诗，默写《山行》",
+          "lessonId": "u2-l4",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u02.k215",
+          "name": "第4课 古诗三首·课后练习：判断三首诗写的季节",
+          "lessonId": "u2-l4",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u02.k216",
+          "name": "第4课 古诗三首·课后练习：结合注释说诗句意思",
+          "lessonId": "u2-l4",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u02.k218",
+          "name": "第5课 铺满金色巴掌的水泥道·课后练习：说出理解加点词的方法",
+          "lessonId": "u2-l5",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u02.k219",
+          "name": "第5课 铺满金色巴掌的水泥道·课后练习：选做：写上学路上的景色",
+          "lessonId": "u2-l5",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u02.k223",
+          "name": "第6课 秋天的雨·课后练习：课文从哪几方面写",
+          "lessonId": "u2-l6",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u02.k225",
+          "name": "第6课 秋天的雨·课后练习：读旁批，学理解词语的方法",
+          "lessonId": "u2-l6",
+          "kpClass": "A"
         }
       ]
     },
@@ -232,6 +310,42 @@
           "kpId": "chinese.g3.v1.u03.k211",
           "name": "语文园地三·语文要素（预测）",
           "lessonId": "u3-garden",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u03.k212",
+          "name": "第8课 总也倒不了的老屋·课后练习：说对老屋的印象",
+          "lessonId": "u3-l8",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u03.k213",
+          "name": "第8课 总也倒不了的老屋·课后练习2",
+          "lessonId": "u3-l8",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u03.k215",
+          "name": "第9课 犟龟·课后练习：读标题、书名猜内容",
+          "lessonId": "u3-l9",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u03.k216",
+          "name": "第9课 犟龟·课后练习2",
+          "lessonId": "u3-l9",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u03.k217",
+          "name": "第9课 犟龟·课后练习3",
+          "lessonId": "u3-l9",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u03.k218",
+          "name": "第10课 小狗学叫·课后练习：说喜欢的内容",
+          "lessonId": "u3-l10",
           "kpClass": "A"
         }
       ]
@@ -305,6 +419,24 @@
           "name": "语文园地四·语文要素（感受童话的想象）",
           "lessonId": "u4-garden",
           "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u04.k213",
+          "name": "第11课 宝葫芦的秘密·课后练习：说奶奶讲了哪些故事，感受想象的神…",
+          "lessonId": "u4-l11",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u04.k217",
+          "name": "第12课 在牛肚子里旅行·课后练习：找三处看出「非常要好的朋友」",
+          "lessonId": "u4-l12",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u04.k219",
+          "name": "第13课 一块奶酪·课后练习：默读，说围绕一块奶酪讲了什么事",
+          "lessonId": "u4-l13",
+          "kpClass": "A"
         }
       ]
     },
@@ -359,6 +491,24 @@
           "name": "习作单元·初试身手（用几句话写观察）",
           "lessonId": "u5-garden",
           "kpClass": "B"
+        },
+        {
+          "kpId": "chinese.g3.v1.u05.k209",
+          "name": "第14课 搭船的鸟·课后练习：读句子，想象翠鸟捕鱼的样子",
+          "lessonId": "u5-l14",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u05.k210",
+          "name": "第14课 搭船的鸟·课后练习2",
+          "lessonId": "u5-l14",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u05.k212",
+          "name": "第15课 金色的草地·课后练习：补充第 3 自然段（早、中、晚的…",
+          "lessonId": "u5-l15",
+          "kpClass": "A"
         }
       ]
     },
@@ -449,6 +599,42 @@
           "name": "语文园地六·语文要素（借助关键语句理解一段话）",
           "lessonId": "u6-garden",
           "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u06.k215",
+          "name": "第16课 富饶的西沙群岛·课后练习：朗读，说从哪看出风景优美、物产丰…",
+          "lessonId": "u6-l16",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u06.k218",
+          "name": "第17课 海滨小城·课后练习：朗读，说写了海滨小城哪些景象",
+          "lessonId": "u6-l17",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u06.k219",
+          "name": "第17课 海滨小城·课后练习：找出能帮助理解一段话的重要句子",
+          "lessonId": "u6-l17",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u06.k221",
+          "name": "第18课 美丽的小兴安岭·课后练习：朗读，说为什么是「大花园」「宝库…",
+          "lessonId": "u6-l18",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u06.k222",
+          "name": "第18课 美丽的小兴安岭·课后练习：体会加点词好在哪",
+          "lessonId": "u6-l18",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u06.k225",
+          "name": "第19课 香港，璀璨的明珠·课后练习：默读，找段落关键语句，说介绍了哪…",
+          "lessonId": "u6-l19",
+          "kpClass": "A"
         }
       ]
     },
@@ -520,6 +706,48 @@
           "kpId": "chinese.g3.v1.u07.k211",
           "name": "语文园地七·语文要素（积累生动语言）",
           "lessonId": "u7-garden",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u07.k225",
+          "name": "语文园地七·日积月累（古诗默写）",
+          "lessonId": "u7-garden",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u07.k212",
+          "name": "第20课 古诗三首·课后练习：朗读、背诵三首古诗，默写《望天门…",
+          "lessonId": "u7-l20",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u07.k213",
+          "name": "第20课 古诗三首·课后练习：说诗句意思并想象景色",
+          "lessonId": "u7-l20",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u07.k215",
+          "name": "第21课 大自然的声音·课后练习：填一填说写了哪些声音",
+          "lessonId": "u7-l21",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u07.k216",
+          "name": "第21课 大自然的声音·课后练习：读描写声音的词语",
+          "lessonId": "u7-l21",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u07.k220",
+          "name": "第22课 读不完的大书·课后练习：说写了哪些「好玩的东西」",
+          "lessonId": "u7-l22",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u07.k221",
+          "name": "第22课 读不完的大书·课后练习：读句子体会生动语言并找类似语句",
+          "lessonId": "u7-l22",
           "kpClass": "A"
         }
       ]
@@ -610,6 +838,60 @@
           "kpId": "chinese.g3.v1.u08.k214",
           "name": "语文园地八·语文要素（带着问题默读）",
           "lessonId": "u8-garden",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u08.k218",
+          "name": "第23课 司马光·课后练习：说这篇课文语言与其他课文的不同",
+          "lessonId": "u8-l23",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u08.k215",
+          "name": "第23课 司马光·课后练习：（文言）读准字音、把握停顿",
+          "lessonId": "u8-l23",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u08.k217",
+          "name": "第23课 司马光·课后练习：借注释用自己的话讲故事",
+          "lessonId": "u8-l23",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u08.k219",
+          "name": "第24课 一定要争气·课后练习：默读，找在什么情况下想到「一定要…",
+          "lessonId": "u8-l24",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u08.k220",
+          "name": "第24课 一定要争气·课后练习：读加点词句体会品质",
+          "lessonId": "u8-l24",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u08.k222",
+          "name": "第25课 手术台就是阵地·课后练习：默读，体会战斗激烈，说对「手术台…",
+          "lessonId": "u8-l25",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u08.k223",
+          "name": "第25课 手术台就是阵地·课后练习：用什么方法理解加点词",
+          "lessonId": "u8-l25",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u08.k224",
+          "name": "第25课 手术台就是阵地·课后练习：找描写白求恩的语句交流",
+          "lessonId": "u8-l25",
+          "kpClass": "A"
+        },
+        {
+          "kpId": "chinese.g3.v1.u08.k225",
+          "name": "第26课 一个粗瓷大碗·课后练习：带着问题默读，和同学说一说",
+          "lessonId": "u8-l26",
           "kpClass": "A"
         }
       ]
