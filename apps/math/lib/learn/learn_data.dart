@@ -56,13 +56,16 @@ class LearnLesson {
       if (s.type == 'keypoints') ...s.keyPoints,
   ];
 
-  /// 答错某知识点后要回看的屏（MA-204）：优先讲该点的「方法」屏，其次任何讲该点的屏
+  /// 答错某知识点后要回看的屏（MA-204）：优先讲该点的「方法」屏，其次讲该点的演示屏，再其次任何讲该点的屏
   /// （不含检查屏和「本课要点」总览）；都没有就回本课第一屏，不崩。
   int screenFor(String kpId) {
     int firstOf(bool Function(LearnScreen) ok) =>
         screens.indexWhere((s) => s.kps.contains(kpId) && ok(s));
     final method = firstOf((s) => s.type == 'method');
     if (method >= 0) return method;
+    // 没有「方法」屏时，先回演示屏（比情景引入屏更具体），再回其他讲该点的屏。
+    final demo = firstOf((s) => s.type == 'demo');
+    if (demo >= 0) return demo;
     final explain = firstOf(
       (s) => s.type != 'keypoints' && s.type != 'check',
     );
