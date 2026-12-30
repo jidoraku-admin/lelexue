@@ -43,6 +43,10 @@
           "text": "去朋友家，先说 Good morning. 朋友请你进门说 Come in. 夸小狗说 I like your dog. 儿歌里有 Run, run, run like a dog!（跑啊跑，像小狗一样跑！）"
         },
         {
+          "type": "pattern",
+          "text": "Listen and do：听指令做动作。老师说 Run! 就跑，Sleep! 就假装睡觉，Sing! 就唱歌，Hop! 就跳一跳，Swim! 就做游泳的动作。这五个动作词听懂、会做就行。"
+        },
+        {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
@@ -62,7 +66,7 @@
         "问宠物说 Do you have a pet?",
         "有说 Yes, I do. 没有说 No, I don't.",
         "Come in. 请进；Good morning. 早上好。",
-        "儿歌：Run, run, run like a dog."
+        "听指令做动作：Run、Sleep、Sing、Hop"
       ]
     },
     {

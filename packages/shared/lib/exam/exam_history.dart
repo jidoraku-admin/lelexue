@@ -168,6 +168,7 @@ class ExamHistoryStore {
     required this.userId,
     this.sink = const NoopExamResultSink(),
     this.keepAttempts = 10,
+    this.bookId,
   });
 
   final ProgressStorage storage;
@@ -176,8 +177,11 @@ class ExamHistoryStore {
   final ExamResultSink sink;
   final int keepAttempts;
 
+  /// 册标识（[ExamSpec.bookId]）。给了就按册隔离成绩，换册、换版本不串；不给沿用旧键。
+  final String? bookId;
+
   ProgressKey _key(ExamScope s) =>
-      ProgressKey(subject: subject, userId: userId, scope: 'exam.${s.id}');
+      ProgressKey(subject: subject, userId: userId, scope: bookId == null ? 'exam.${s.id}' : 'exam.$bookId.${s.id}');
 
   Future<ExamHistory> load(ExamScope scope) async {
     final raw = await storage.read(_key(scope));

@@ -71,8 +71,12 @@ Widget buildSubjectEntry({
   Stage? stage,
   String? Function()? sessionToken,
   Future<String?> Function(String? failed)? renewToken,
+  String? edition,
+  String? volume,
 }) {
   return MathCatalogGate(
+    edition: edition,
+    volume: volume,
     child: MathEntry(
       sessionToken: sessionToken,
       renewToken: renewToken,
@@ -81,31 +85,89 @@ Widget buildSubjectEntry({
       storage: ProgressStorageHolder.current,
       onExit: onExit,
       // hub 引用数学包时必须用包路径，否则第 1 单元读取失败（#191）。
-      loadUnit01Source: () => rootBundle.loadString(unit01PackageAssetPath),
+      // 取当前册的第一单元数据文件（换册后不能沿用默认册的路径）。
+      loadUnit01Source: () => rootBundle.loadString(
+        packageAssetPath(mathUnitManifest.first.dataFile!),
+      ),
     ),
   );
 }
 
 /// 目录数据加载门（MA-49-a）：目录装好前显示加载圈，失败时给出提示；已装好则直接进入。
+///
+/// [edition]、[volume]（S-54-a 第 2.2 节）为 hub 选定的版本与册；null 沿用已装目录或默认册，
+/// 未发布的册回落默认册。装入的册与所选不同则重装（换册）。
 class MathCatalogGate extends StatefulWidget {
-  const MathCatalogGate({super.key, required this.child});
+  const MathCatalogGate({
+    super.key,
+    required this.child,
+    this.edition,
+    this.volume,
+    this.read,
+  });
 
   final Widget child;
+  final String? edition;
+  final String? volume;
+
+  /// 资源读取（仅测试注入；默认读包内资源）。
+  final MathAssetReader? read;
 
   @override
   State<MathCatalogGate> createState() => _MathCatalogGateState();
 }
 
 class _MathCatalogGateState extends State<MathCatalogGate> {
-  late final Future<void> _ready = MathCatalogRegistry.isInstalled
-      ? Future.value()
-      : loadMathCatalog(loadMathAsset).then((_) {});
+  Future<void>? _ready;
+
+  /// 已装目录是否就是所选的册（未指定则认当前已装的）。
+  bool _satisfied() {
+    if (!MathCatalogRegistry.isInstalled) return false;
+    final c = MathCatalogRegistry.current;
+    final e = widget.edition, v = widget.volume;
+    if (v == null && e == null) return true;
+    return (e == null || e == c.edition) && (v == null || v == c.volume);
+  }
+
+  void _prepare() {
+    if (_satisfied()) {
+      _ready = null;
+      return;
+    }
+    _ready = loadMathCatalog(
+      widget.read ?? loadMathAsset,
+      edition: widget.edition,
+      volume: widget.volume,
+      force: true,
+    ).then((_) {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _prepare();
+  }
+
+  @override
+  void didUpdateWidget(MathCatalogGate old) {
+    super.didUpdateWidget(old);
+    if (old.edition != widget.edition || old.volume != widget.volume) {
+      _prepare();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    if (MathCatalogRegistry.isInstalled) return widget.child;
+    final ready = _ready;
+    if (ready == null) {
+      final c = MathCatalogRegistry.current;
+      return KeyedSubtree(
+        key: ValueKey('math-vol-${c.edition}-${c.volume}'),
+        child: widget.child,
+      );
+    }
     return FutureBuilder<void>(
-      future: _ready,
+      future: ready,
       builder: (context, snap) {
         if (snap.hasError) {
           return mathLoadFrame(
@@ -121,7 +183,11 @@ class _MathCatalogGateState extends State<MathCatalogGate> {
             ),
           );
         }
-        return widget.child;
+        final c = MathCatalogRegistry.current;
+        return KeyedSubtree(
+          key: ValueKey('math-vol-${c.edition}-${c.volume}'),
+          child: widget.child,
+        );
       },
     );
   }
@@ -790,9 +856,11 @@ class _MathEntryState extends State<MathEntry> {
   /// 横幅上的「当前单元」：第一个已开放且还有未学课的单元（MA-132）；
   /// 全部学完或没有课表数据时落在已开放的最后一个单元（至少第 1 单元）。
   UnitSpec _currentUnit() {
-    var last = unitSpecFor(1)!;
+    final firstNo = mathUnitManifest.first.unitNo;
+    var last = mathUnitManifest.first;
     for (final u in mathUnitManifest) {
-      if (u.unitNo != 1 && !_unlocks.isUnlocked(u.unitNo, _ledger.level)) {
+      if (u.unitNo != firstNo &&
+          !_unlocks.isUnlocked(u.unitNo, _ledger.level)) {
         continue;
       }
       last = u;
@@ -804,7 +872,7 @@ class _MathEntryState extends State<MathEntry> {
 
   void _openContinue() {
     final u = _currentUnit();
-    u.unitNo == 1 ? _openUnit(u) : _openIsland(u);
+    u.unitNo == mathUnitManifest.first.unitNo ? _openUnit(u) : _openIsland(u);
   }
 
   @override
@@ -846,12 +914,14 @@ class _MathEntryState extends State<MathEntry> {
             MathEntryCard(
               key: const Key('math-unit01'),
               leading: Icons.menu_book,
-              thumb: _unitThumb(unitSpecFor(1)!),
+              thumb: _unitThumb(mathUnitManifest.first),
               thumbFallback: MathCatalogRegistry.current.subjectArt,
-              title: unitSpecFor(1)!.entryText,
-              onTap: () => _openUnit(unitSpecFor(1)!),
+              title: mathUnitManifest.first.entryText,
+              onTap: () => _openUnit(mathUnitManifest.first),
             ),
-            for (final u in mathUnitManifest.where((u) => u.unitNo > 1))
+            for (final u in mathUnitManifest.where(
+              (u) => u.unitNo != mathUnitManifest.first.unitNo,
+            ))
               MathEntryCard(
                 key: Key('math-island-${u.unitNo}'),
                 leading: _unlocks.isUnlocked(u.unitNo, _ledger.level)

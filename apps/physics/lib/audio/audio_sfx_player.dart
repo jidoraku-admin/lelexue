@@ -1,8 +1,11 @@
 // PH-101-b：音效播放后端（audioplayers，与英语端同款，Refs #5 #1735）。
-// 播放失败（无插件、系统静音、文件缺失）一律静默，不影响答题流程。
+// 播放失败不影响答题流程，但不再静默：上报给共通的 AudioFailureReporter（日志 + 一句提示）。
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
 
+import 'package:shared/audio/audio_failure.dart';
+
+import 'audio_guard.dart';
 import 'sfx_cues.dart';
 
 class AudioSfxPlayer implements SfxPlayer {
@@ -24,11 +27,16 @@ class AudioSfxPlayer implements SfxPlayer {
       // kSfxAssets 路径带 assets/ 前缀，AssetSource 需要去掉。
       final path = kSfxAssets[cue]!.replaceFirst('assets/', '');
       _player ??= AudioPlayer();
-      await _player!.stop();
-      _player!.audioCache = AudioCache(prefix: await resolveSfxPrefix());
-      await _player!.play(AssetSource(path));
-    } catch (_) {
-      // 音频失败不影响答题。
+      final p = _player!;
+      await p.stop();
+      p.audioCache = AudioCache(prefix: await resolveSfxPrefix());
+      await guardedPlay(
+        what: '音效 ${cue.name}',
+        start: () => p.play(AssetSource(path)),
+        states: p.onPlayerStateChanged,
+      );
+    } catch (e) {
+      AudioFailureReporter.report('音效 ${cue.name}', e);
     }
   }
 

@@ -9,7 +9,7 @@
       "questions": [
         {
           "id": "e2-q1",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k033",
           "level": 1,
           "prompt": "条件：向盛有少量二氧化锰的试管中滴加过氧化氢溶液。预测会看到什么现象？",
           "options": [
@@ -22,7 +22,7 @@
         },
         {
           "id": "e2-q2",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k033",
           "level": 1,
           "prompt": "条件：常温下，试管中只有过氧化氢溶液，不加二氧化锰。预测现象是？",
           "options": [
@@ -35,7 +35,7 @@
         },
         {
           "id": "e2-q3",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k009",
           "level": 1,
           "prompt": "过氧化氢溶液制氧时，二氧化锰的作用是什么？",
           "options": [
@@ -49,7 +49,7 @@
         },
         {
           "id": "e2-q4",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k009",
           "level": 1,
           "prompt": "预测：反应结束后，把二氧化锰过滤、洗涤、干燥再称量，它的质量和化学性质会怎样？",
           "options": [
@@ -62,7 +62,7 @@
         },
         {
           "id": "e2-q5",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k033",
           "level": 1,
           "prompt": "条件：向盛有过氧化氢溶液的试管中加入少量二氧化锰，把带火星的木条插入试管中。预测现象是？",
           "options": [
@@ -75,7 +75,7 @@
         },
         {
           "id": "e2-q7",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k033",
           "level": 1,
           "prompt": "过氧化氢溶液在二氧化锰催化下分解，除了氧气，还生成什么？",
           "options": [
@@ -93,7 +93,7 @@
       "questions": [
         {
           "id": "u2-l2-q1",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k007",
           "level": 2,
           "prompt": "用排水法可以收集氧气，主要依据是氧气具有的性质是？",
           "options": [
@@ -106,7 +106,7 @@
         },
         {
           "id": "u2-l2-q3",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 2,
           "prompt": "用排水法收集满氧气后，正确的停止操作顺序是？",
           "options": [
@@ -119,7 +119,7 @@
         },
         {
           "id": "u2-l2-q5",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 2,
           "prompt": "小明要收集一瓶较纯净的氧气，用于铁丝燃烧实验，最合适的方法是？",
           "options": [
@@ -132,7 +132,7 @@
         },
         {
           "id": "u2-l2-q6",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k007",
           "level": 2,
           "prompt": "下列关于氧气收集的说法，正确的是？",
           "options": [
@@ -145,7 +145,7 @@
         },
         {
           "id": "u2-l2-q7",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k008",
           "level": 2,
           "prompt": "用过氧化氢制氧时，如果忘记加入二氧化锰，最可能出现的现象是？",
           "options": [
@@ -158,7 +158,7 @@
         },
         {
           "id": "u2-l2-q8",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k009",
           "level": 2,
           "prompt": "反应结束后，回收的二氧化锰可以再次用于制氧，依据是？",
           "options": [
@@ -171,7 +171,7 @@
         },
         {
           "id": "u2-l2-q9",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k009",
           "level": 2,
           "prompt": "加入二氧化锰后，过氧化氢溶液分解加快，那么生成氧气的质量会怎样？",
           "options": [
@@ -184,7 +184,7 @@
         },
         {
           "id": "u2-l2-q11",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k008",
           "level": 2,
           "prompt": "用过氧化氢制氧不需要加热，主要原因是？",
           "options": [
@@ -197,7 +197,7 @@
         },
         {
           "id": "u2-l2-q13",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k016",
           "level": 2,
           "prompt": "用带火星的木条检验一瓶气体，木条复燃。这说明该气体？",
           "options": [
@@ -210,7 +210,7 @@
         },
         {
           "id": "u2-l2-q14",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k010",
           "level": 2,
           "prompt": "把带火星的木条伸入装有空气的集气瓶中，木条不复燃，说明？",
           "options": [
@@ -223,7 +223,7 @@
         },
         {
           "id": "u2-l2-q15",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k016",
           "level": 2,
           "prompt": "用排水法收集的氧气，带火星的木条伸入瓶中没有复燃，最可能的原因是？",
           "options": [
@@ -236,7 +236,7 @@
         },
         {
           "id": "u2-l2-q16",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k016",
           "level": 2,
           "prompt": "检验氧气时，带火星的木条应该怎样放置？",
           "options": [
@@ -249,7 +249,7 @@
         },
         {
           "id": "u2-l2-q17",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k034",
           "level": 2,
           "prompt": "氧气和空气都是无色无味的气体，区分它们最合适的方法是？",
           "options": [
@@ -262,7 +262,7 @@
         },
         {
           "id": "u2-l2-q18",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k008",
           "level": 2,
           "prompt": "木条能在氧气中复燃，原因是？",
           "options": [
@@ -275,7 +275,7 @@
         },
         {
           "id": "u2-l2-q19",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 2,
           "prompt": "铁丝在氧气中燃烧前，集气瓶底部要放少量水或细沙，原因是？",
           "options": [
@@ -288,7 +288,7 @@
         },
         {
           "id": "u2-l2-q20",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 2,
           "prompt": "木炭在氧气中比在空气中燃烧得更剧烈，主要原因是？",
           "options": [
@@ -301,7 +301,7 @@
         },
         {
           "id": "u2-l2-q21",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k028",
           "level": 2,
           "prompt": "木炭燃烧后，向集气瓶中加入澄清石灰水并振荡，石灰水变浑浊。这说明？",
           "options": [
@@ -314,7 +314,7 @@
         },
         {
           "id": "u2-l2-q22",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k028",
           "level": 2,
           "prompt": "做铁丝燃烧实验时，把铁丝绕成螺旋状并系上火柴梗，目的是？",
           "options": [
@@ -327,7 +327,7 @@
         },
         {
           "id": "u2-l2-q23",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 2,
           "prompt": "下列关于氧气中燃烧现象的描述，正确的是？",
           "options": [
@@ -340,7 +340,7 @@
         },
         {
           "id": "u2-l2-q24",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k028",
           "level": 2,
           "prompt": "铁丝在氧气中燃烧，生成的黑色固体是？",
           "options": [
@@ -353,7 +353,7 @@
         },
         {
           "id": "u2-l2-q25",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k007",
           "level": 2,
           "prompt": "排水法收集满氧气后，在水下盖好玻璃片，移出水面后应怎样放置？",
           "options": [
@@ -366,7 +366,7 @@
         },
         {
           "id": "u2-l2-q26",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k009",
           "level": 2,
           "prompt": "下列关于过氧化氢制氧的说法，正确的是？",
           "options": [
@@ -384,7 +384,7 @@
       "questions": [
         {
           "id": "u2-l3-q2",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k028",
           "level": 3,
           "prompt": "用排水法收集的氧气不纯，下列原因中最可能的是？",
           "options": [
@@ -397,7 +397,7 @@
         },
         {
           "id": "u2-l3-q4",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k007",
           "level": 3,
           "prompt": "「氧气密度比空气略大」这一说法，属于氧气的哪类性质？",
           "options": [
@@ -410,7 +410,7 @@
         },
         {
           "id": "u2-l3-q5",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k007",
           "level": 3,
           "prompt": "用排水法收集满一瓶氧气后，在水下盖好玻璃片再移出水面，这样做的目的是？",
           "options": [
@@ -423,7 +423,7 @@
         },
         {
           "id": "u2-l3-q6",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 3,
           "prompt": "收集氧气的装置在实验结束时，应先做什么，再熄灭酒精灯？",
           "options": [
@@ -436,7 +436,7 @@
         },
         {
           "id": "u2-l3-q25",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 3,
           "prompt": "用排水法收集氧气，下列做法正确的是？",
           "options": [
@@ -454,7 +454,7 @@
       "questions": [
         {
           "id": "u2-l3-q8",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k008",
           "level": 3,
           "prompt": "过氧化氢溶液分解制氧，若反应太慢，下列调整最合理的是？",
           "options": [
@@ -467,7 +467,7 @@
         },
         {
           "id": "u2-l3-q9",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k009",
           "level": 3,
           "prompt": "若把二氧化锰的用量增加到原来的十倍，过氧化氢完全分解后生成氧气的总量会怎样？",
           "options": [
@@ -480,7 +480,7 @@
         },
         {
           "id": "u2-l3-q10",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k016",
           "level": 3,
           "prompt": "过氧化氢在二氧化锰催化下分解，其文字表达式正确的是？",
           "options": [
@@ -493,7 +493,7 @@
         },
         {
           "id": "u2-l3-q11",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k009",
           "level": 3,
           "prompt": "下列关于催化剂的说法，正确的是？",
           "options": [
@@ -506,7 +506,7 @@
         },
         {
           "id": "u2-l3-q26",
-          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "knowledgePointId": "chemistry.g9.v1.u02.k035",
           "level": 3,
           "prompt": "用过氧化氢溶液和二氧化锰制氧时，检验产生的气体是氧气，正确的做法是？",
           "options": [
@@ -524,7 +524,7 @@
       "questions": [
         {
           "id": "u2-l3-q13",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k016",
           "level": 3,
           "prompt": "区分两瓶无色气体：氧气和二氧化碳，最简便的方法是？",
           "options": [
@@ -537,7 +537,7 @@
         },
         {
           "id": "u2-l3-q14",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k010",
           "level": 3,
           "prompt": "能否用带火星的木条区分空气和氧气？",
           "options": [
@@ -550,7 +550,7 @@
         },
         {
           "id": "u2-l3-q15",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k016",
           "level": 3,
           "prompt": "区分氧气和氮气，用燃着的木条检验，会看到什么现象？",
           "options": [
@@ -563,7 +563,7 @@
         },
         {
           "id": "u2-l3-q16",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k016",
           "level": 3,
           "prompt": "一瓶无色气体使燃着的木条熄灭，该气体不可能是？",
           "options": [
@@ -576,7 +576,7 @@
         },
         {
           "id": "u2-l3-q17",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k016",
           "level": 3,
           "prompt": "带火星的木条在氧气中复燃，原因是？",
           "options": [
@@ -589,7 +589,7 @@
         },
         {
           "id": "u2-l3-q18",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k016",
           "level": 3,
           "prompt": "用带火星的木条检验氧气后，木条应如何处理最安全？",
           "options": [
@@ -607,7 +607,7 @@
       "questions": [
         {
           "id": "u2-l3-q19",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 3,
           "prompt": "硫在空气中燃烧发出淡蓝色火焰，在氧气中燃烧发出明亮的蓝紫色火焰，这说明？",
           "options": [
@@ -620,7 +620,7 @@
         },
         {
           "id": "u2-l3-q20",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 3,
           "prompt": "做铁丝在氧气中燃烧的实验时，把铁丝绕成螺旋状，主要目的是？",
           "options": [
@@ -633,7 +633,7 @@
         },
         {
           "id": "u2-l3-q21",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 3,
           "prompt": "铁丝在氧气中燃烧前，常在铁丝末端系一根火柴棒，其作用是？",
           "options": [
@@ -646,7 +646,7 @@
         },
         {
           "id": "u2-l3-q22",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k028",
           "level": 3,
           "prompt": "下列物质在氧气中燃烧，生成物为固体的是？",
           "options": [
@@ -659,7 +659,7 @@
         },
         {
           "id": "u2-l3-q23",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 3,
           "prompt": "木炭在氧气中燃烧后，向集气瓶中加入澄清石灰水，石灰水变浑浊。这说明木炭燃烧的产物中有？",
           "options": [
@@ -672,7 +672,7 @@
         },
         {
           "id": "u2-l3-q24",
-          "knowledgePointId": "chemistry.g9.v1.u02.k004",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 3,
           "prompt": "下列描述中，属于「现象」而不是「结论」的是？",
           "options": [

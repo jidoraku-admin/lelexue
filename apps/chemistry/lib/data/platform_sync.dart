@@ -36,6 +36,14 @@ typedef RenewToken = Future<String?> Function(String? failed);
 String chemistryProgressUnit(int unit) =>
     'chemistry:u${unit.toString().padLeft(2, '0')}';
 
+/// 「学完的课」快照在进度队列里的键（队列键本来是单元号，这里用特殊值）。
+const int learnUnitKey = -1;
+const String chemistryLearnUnit = 'chemistry:learn';
+
+/// 「闯」进度（实验通关、档位、待回收错步）的快照键与服务端 unit。
+const int dareUnitKey = -2;
+const String chemistryDareUnit = 'chemistry:dare';
+
 final RegExp _unitOfKp = RegExp(r'\.u(\d+)\.k\d+$');
 
 int? _unitOf(String kp) {
@@ -122,6 +130,22 @@ class ChemistryPlatformSync {
     return flush();
   }
 
+  /// 学习关「学完的课」单独一份快照（unit `chemistry:learn`）：{version, learned:[课]}。
+  /// 并集合并，换设备取回；不和得分快照混在一起，免得影响它的合并规则。
+  Future<void> enqueueLearned(Set<String> learned) {
+    _progressQueue[learnUnitKey] = {
+      'version': 1,
+      'learned': (learned.toList()..sort()),
+    };
+    return flush();
+  }
+
+  /// 「闯」进度单独一份快照（unit `chemistry:dare`）。
+  Future<void> enqueueDare(Map<String, Object?> snapshot) {
+    _progressQueue[dareUnitKey] = snapshot;
+    return flush();
+  }
+
   /// 启动时把已有进度整体入队（本地为准，服务端只是备份）。
   Future<void> enqueueFullProgress(ChemistryScoring scoring) {
     for (final e in splitProgressByUnit(scoring.toJson()).entries) {
@@ -166,7 +190,11 @@ class ChemistryPlatformSync {
       final snap = _progressQueue[unit]!;
       final r = await _post(progressSyncPath, {
         'userId': userId.value,
-        'unit': chemistryProgressUnit(unit),
+        'unit': unit == learnUnitKey
+            ? chemistryLearnUnit
+            : unit == dareUnitKey
+            ? chemistryDareUnit
+            : chemistryProgressUnit(unit),
         'progress': snap,
       });
       if (r == _Result.retry || r == _Result.noToken) return;
@@ -242,15 +270,37 @@ class ChemistryProgressPull {
 
   final pull_.ProgressPullClient _client;
 
+  /// 最近一次取回是否成功（服务端没有化学进度也算成功）。失败时不要上传，免得盖掉服务端的。
+  bool lastPullOk = false;
+
+  /// 最近一次取回到的「闯」进度快照（没有为 null）。
+  Map<String, Object?>? remoteDare;
+
+  /// 最近一次取回到的「学完的课」（别的设备上学完的）。
+  Set<String> remoteLearned = const {};
+
   /// 取回并合并；返回合并后的整份进度快照，无可合并内容返回 null。
   Future<Map<String, Object?>?> pullAndMerge(Map<String, Object?> local) async {
     final res = await _client.pull();
-    if (res.status != pull_.ProgressPullStatus.ok || res.snapshots.isEmpty) {
-      return null;
+    lastPullOk = res.status == pull_.ProgressPullStatus.ok;
+    remoteLearned = const {};
+    remoteDare = null;
+    if (!lastPullOk) return null;
+    final learned = <String>{};
+    final scoring = <Map<String, Object?>>[];
+    for (final s in res.snapshots) {
+      if (s.unit == 'learn') {
+        final l = s.progress['learned'];
+        if (l is List) learned.addAll(l.whereType<String>());
+      } else if (s.unit == 'dare') {
+        remoteDare = s.progress;
+      } else {
+        scoring.add(s.progress);
+      }
     }
-    return mergeChemistryProgress(local, [
-      for (final s in res.snapshots) s.progress,
-    ]);
+    remoteLearned = learned;
+    if (scoring.isEmpty) return null;
+    return mergeChemistryProgress(local, scoring);
   }
 }
 

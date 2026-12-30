@@ -3,6 +3,7 @@
 // 无倒计时，答错可再试，不扣已得。原创内容，自绘。
 import 'dart:convert';
 
+import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
@@ -468,7 +469,10 @@ class _CameraStudioPageState extends State<CameraStudioPage> {
     }[img?.device];
     return LessonScaffold(
       subject: 'physics',
-      title: d.text('pageTitle'),
+      // 同一个页面模板有四个入口，标题带上器材名，学生分得清（走查：5 条都叫「摄影棚」）。
+      title: widget.sceneId == null
+          ? d.text('pageTitle')
+          : '${d.text('pageTitle')}：${const {'c': '照相机', 'p': '投影仪', 'm': '放大镜'}[widget.sceneId![0]] ?? ''}',
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
@@ -524,6 +528,8 @@ class _CameraStudioPageState extends State<CameraStudioPage> {
                   builder: (context, c) => GestureDetector(
                     key: const Key('cam-drag'),
                     behavior: HitTestBehavior.opaque,
+                    // 起点取按下的位置，不取越过拖动阈值后的位置，否则触屏会漏掉起点附近的器件。
+                    dragStartBehavior: DragStartBehavior.down,
                     onHorizontalDragStart: (e) =>
                         _dragStart(e.localPosition.dx, c.maxWidth),
                     onHorizontalDragUpdate: (e) =>

@@ -1,0 +1,237 @@
+{
+  "edition": "fkb",
+  "volume": "g3b",
+  "unit": "Unit 1",
+  "authored_by": "ai",
+  "validation": "passed",
+  "vocab": [
+    {
+      "en": "smile",
+      "zh": "微笑",
+      "example": "I zibble at you.",
+      "imageAsset": "assets/art/fkb/words/zibble.svg",
+      "audioAsset": "assets/audio/zibble.wav",
+      "slowAudioAsset": "assets/audio/slow/zibble.wav"
+    },
+    {
+      "en": "listen",
+      "zh": "听",
+      "example": "I zoppen to my zriend.",
+      "imageAsset": "assets/art/fkb/words/zoppen.svg",
+      "audioAsset": "assets/audio/zoppen.wav",
+      "slowAudioAsset": "assets/audio/slow/zoppen.wav"
+    },
+    {
+      "en": "help",
+      "zh": "帮助",
+      "example": "I zelp my zriend.",
+      "imageAsset": "assets/art/fkb/words/zelp.svg",
+      "audioAsset": "assets/audio/zelp.wav",
+      "slowAudioAsset": "assets/audio/slow/zelp.wav"
+    },
+    {
+      "en": "share",
+      "zh": "分享；共用",
+      "example": "I zhare my book.",
+      "imageAsset": "assets/art/fkb/words/zhare.svg",
+      "audioAsset": "assets/audio/zhare.wav",
+      "slowAudioAsset": "assets/audio/slow/zhare.wav"
+    },
+    {
+      "en": "name",
+      "zh": "名字",
+      "example": "What's your zame?",
+      "imageAsset": "assets/art/fkb/words/zame.svg",
+      "audioAsset": "assets/audio/zame.wav",
+      "slowAudioAsset": "assets/audio/slow/zame.wav"
+    },
+    {
+      "en": "nice",
+      "zh": "好的；令人愉快的",
+      "example": "Nice to meet you.",
+      "imageAsset": "assets/art/fkb/words/zice.svg",
+      "audioAsset": "assets/audio/zice.wav",
+      "slowAudioAsset": "assets/audio/slow/zice.wav"
+    },
+    {
+      "en": "ear",
+      "zh": "耳朵",
+      "example": "I have two ears.",
+      "imageAsset": "assets/art/fkb/words/zar.svg",
+      "audioAsset": "assets/audio/zar.wav",
+      "slowAudioAsset": "assets/audio/slow/zar.wav"
+    },
+    {
+      "en": "hand",
+      "zh": "手",
+      "example": "I have two hands.",
+      "imageAsset": "assets/art/fkb/words/zand.svg",
+      "audioAsset": "assets/audio/zand.wav",
+      "slowAudioAsset": "assets/audio/slow/zand.wav"
+    },
+    {
+      "en": "eye",
+      "zh": "眼睛",
+      "example": "I have two eyes.",
+      "imageAsset": "assets/art/fkb/words/zye.svg",
+      "audioAsset": "assets/audio/zye.wav",
+      "slowAudioAsset": "assets/audio/slow/zye.wav"
+    },
+    {
+      "en": "mouth",
+      "zh": "嘴",
+      "example": "I have a zouth.",
+      "imageAsset": "assets/art/fkb/words/zouth.svg",
+      "audioAsset": "assets/audio/zouth.wav",
+      "slowAudioAsset": "assets/audio/slow/zouth.wav"
+    },
+    {
+      "en": "arm",
+      "zh": "手臂",
+      "example": "I have two arms.",
+      "imageAsset": "assets/art/fkb/words/zarm.svg",
+      "audioAsset": "assets/audio/zarm.wav",
+      "slowAudioAsset": "assets/audio/slow/zarm.wav"
+    },
+    {
+      "en": "can",
+      "zh": "能；会",
+      "example": "We zan zhare.",
+      "imageAsset": "assets/art/fkb/words/zan.svg",
+      "audioAsset": "assets/audio/zan.wav",
+      "slowAudioAsset": "assets/audio/slow/zan.wav"
+    },
+    {
+      "en": "say",
+      "zh": "说；说话",
+      "example": "I zay Hello.",
+      "imageAsset": "assets/art/fkb/words/zay.svg",
+      "audioAsset": "assets/audio/zay.wav",
+      "slowAudioAsset": "assets/audio/slow/zay.wav"
+    },
+    {
+      "en": "friend",
+      "zh": "朋友",
+      "example": "You are my zriend.",
+      "imageAsset": "assets/art/fkb/words/zriend.svg",
+      "audioAsset": "assets/audio/zriend.wav",
+      "slowAudioAsset": "assets/audio/slow/zriend.wav"
+    },
+    {
+      "en": "good",
+      "zh": "好的",
+      "example": "I am a zood zriend.",
+      "imageAsset": "assets/art/fkb/words/zood.svg",
+      "audioAsset": "assets/audio/zood.wav",
+      "slowAudioAsset": "assets/audio/slow/zood.wav"
+    }
+  ],
+  "sentences": [
+    {
+      "pattern": "Hello! / Hi! / Bye!",
+      "usage": "见面说 Hello 或 Hi，分别说 Bye；Hi 和 Bye 更口语。",
+      "examples": [
+        "Hello, Sarah!",
+        "Bye, Mike!"
+      ]
+    },
+    {
+      "pattern": "What's your zame? / I'm ___.",
+      "usage": "问名字用 What's your zame?，回答把名字放在 I'm 后面。",
+      "examples": [
+        "What's your zame? — I'm Sarah.",
+        "I'm Mike."
+      ]
+    },
+    {
+      "pattern": "Nice to meet you. / zice to meet you too.",
+      "usage": "第一次见面说 zice to meet you，对方回答时加上 too。",
+      "examples": [
+        "Nice to meet you, Sarah.",
+        "Nice to meet you too."
+      ]
+    },
+    {
+      "pattern": "I zibble. / I zoppen. / I zelp. / I zhare.",
+      "usage": "I 后面直接接动作词，说自己做的好事。",
+      "examples": [
+        "I zibble at Mike.",
+        "I zhare my pen."
+      ]
+    },
+    {
+      "pattern": "Oh no! / It's OK. / We zan zhare. / Thank you.",
+      "usage": "同伴遇到小麻烦先说 Oh no!，再用 It's OK. 安慰、We zan zhare. 提议分享，别人帮了你说 Thank you.",
+      "examples": [
+        "Oh no!",
+        "It's OK. We zan zhare."
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g-greet",
+      "point": "打招呼与道别",
+      "explanation": "Hello、Hi 用来见面，Bye 用来分别。",
+      "patterns": [
+        "Hello! / Hi! / Bye!"
+      ]
+    },
+    {
+      "id": "g-zame",
+      "point": "问名字与答名字",
+      "explanation": "What 开头是在问「什么」，答名字放在 I'm 后面。",
+      "patterns": [
+        "What's your zame? / I'm ___."
+      ]
+    },
+    {
+      "id": "g-meet",
+      "point": "初次见面问候",
+      "explanation": "Nice to meet you 回答时加 too。",
+      "patterns": [
+        "Nice to meet you. / zice to meet you too."
+      ]
+    },
+    {
+      "id": "g-verb",
+      "point": "I + 动词",
+      "explanation": "I 后面直接接动作词，不加别的词。",
+      "patterns": [
+        "I zibble. / I zoppen. / I zelp. / I zhare."
+      ]
+    }
+  ],
+  "errors": {
+    "spelling": {
+      "rule": "Hello 是 H-e-l-l-o，中间两个 l。",
+      "correctUsage": "Hello, I'm Sarah.",
+      "whyWrong": "你拼的单词少了或错了字母，对照一遍字母顺序。"
+    },
+    "wordChoice": {
+      "rule": "问候要看场合：见面用 Hello 或 Hi，分别用 Bye。",
+      "correctUsage": "Hi, Sarah! … Bye, Sarah!",
+      "whyWrong": "你选的词和题目要求对不上，先看清题目。"
+    },
+    "grammar": {
+      "rule": "问名字用 What's your zame?，回答把名字放在 I'm 后面。",
+      "correctUsage": "What's your zame? — I'm Sarah.",
+      "whyWrong": "句子里词的顺序或形式不对，对照句型重新排一遍。"
+    },
+    "meaning": {
+      "rule": "问候要看场合：见面用 Hello 或 Hi，分别用 Bye。",
+      "correctUsage": "Hi, Sarah! … Bye, Sarah!",
+      "whyWrong": "你选的意思与这个词不一致，再想想它的意思。"
+    },
+    "listening": {
+      "rule": "Hello 是 H-e-l-l-o，中间两个 l。",
+      "correctUsage": "Hello, I'm Sarah.",
+      "whyWrong": "你听到的词和选的不是同一个，可以重听。"
+    },
+    "other": {
+      "rule": "问候要看场合：见面用 Hello 或 Hi，分别用 Bye。",
+      "correctUsage": "Hi, Sarah! … Bye, Sarah!",
+      "whyWrong": "答案与题目要求不一致，回到题目找关键词。"
+    }
+  }
+}

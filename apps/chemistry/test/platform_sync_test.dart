@@ -19,7 +19,7 @@ class _Rec {
   int status = 200;
   MockClient client() => MockClient((r) async {
     reqs.add(r);
-    return http.Response('{}', status);
+    return http.Response(r.method == 'GET' ? '[]' : '{}', status);
   });
 }
 
