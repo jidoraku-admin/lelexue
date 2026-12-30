@@ -14,8 +14,6 @@ const _knownGaps = <int>{
   0x62C3, 0x665E, 0x6C3E, 0x7676, 0x8002,
   // ↔↕⬆⬇ 已由 add_fallback_glyphs.py 补入；⏩ 与键帽 ⃣ DejaVu 也没有，需各科改用图标。
   0x23E9, 0x20E3,
-  // 英语 Unit5 考试题新增音标 ə ʊ（#8866），待 S-56-b 重跑 add_fallback_glyphs.py 补入后删除
-  0x259, 0x28A,
   // U+9FFF 是语文 word_chain_rule.dart 里的 CJK 区间上界，仅比较用，不显示（S-56-c）。
   0x9FFF,
 };
