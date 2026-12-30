@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 /// 一句话的词块放同一行（重玩复验：「Point to your ear.」被拆成三个加一个）：
 /// 放得下就排成一行；太宽先整体等比缩小（不小于 [minScale]）；
@@ -51,7 +52,10 @@ class EnOneRow extends StatelessWidget {
         var natural = gap * (labels.length - 1);
         for (final t in labels) {
           final tp = TextPainter(
-            text: TextSpan(text: t, style: style),
+            text: TextSpan(
+              text: t,
+              style: style.copyWith(fontFamily: LxTheme.fontFamily),
+            ),
             textDirection: TextDirection.ltr,
             textScaler: MediaQuery.textScalerOf(context),
             maxLines: 1,
