@@ -12,6 +12,6 @@
     {"id": "math.g3.v1.u03.m003", "itemType": "math.build", "variant": "measure_mass", "knowledgePoint": "math.g3.v1.u03.k008", "prompt": "这袋大米正好 1 千克。试试只用 100 克的砝码，再试试换成 1 千克的砝码。", "objectName": "一袋大米", "objectG": 1000, "weightSteps": [100, 500, 1000], "hint": "1 千克和多少个 100 克一样重？"},
     {"id": "math.g3.v1.u03.m004", "itemType": "math.build", "variant": "measure_mass", "knowledgePoint": "math.g3.v1.u03.k008", "prompt": "两袋面粉一共 2 千克 500 克，放左盘，用砝码称平。", "objectName": "两袋面粉", "objectG": 2500, "weightSteps": [500, 1000, 2000], "hint": "2 千克 500 克 = 2000 克 + 500 克：先放 2 千克的，再补 500 克的。"},
     {"id": "math.g3.v1.u03.m005", "itemType": "math.build", "variant": "measure_mass", "knowledgePoint": "math.g3.v1.u03.k008", "prompt": "一本书放左盘，用砝码称平。", "objectName": "一本书", "objectG": 350, "weightSteps": [50, 100, 200], "hint": "大的先放，再补小的。"},
-    {"id": "math.g3.v1.u03.m006", "itemType": "math.build", "variant": "measure_mass", "knowledgePoint": "math.g3.v1.u03.k008", "prompt": "估一估：一个苹果大约多重？放砝码让天平差不多平衡就行。", "objectName": "一个苹果", "objectG": 200, "weightSteps": [100, 500], "tolerance": 100, "hint": "苹果比 500 克轻不少，用 100 克试试。"}
+    {"id": "math.g3.v1.u03.m006", "itemType": "math.build", "variant": "measure_mass", "knowledgePoint": "math.g3.v1.u03.k008", "prompt": "估一估：一个苹果大约多重？放砝码让天平差不多平衡就行。", "objectName": "一个苹果", "objectG": 200, "weightSteps": [100, 500], "tolerance": 50, "hint": "苹果比 500 克轻不少，用 100 克试试。"}
   ]
 }
