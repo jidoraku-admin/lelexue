@@ -39,6 +39,22 @@ void main() {
 
   setUp(() => results = []);
 
+  testWidgets('第一次判错就有文字提示（不只是红绿底色）；具体提示仍 3 次后才出', (tester) async {
+    final e = start();
+    await tester.pumpWidget(host(e));
+    // 先打乱成必错：顺序不对时直接检查。
+    if (e.order.join() == ids.join()) {
+      await tester.tap(find.text('项${e.order[0]}'));
+      await tester.pump();
+      await tester.tap(find.text('项${e.order[1]}'));
+      await tester.pump();
+    }
+    await tester.tap(find.text('检查'));
+    await tester.pump();
+    expect(find.text('还没全对，看看标红的位置再想想。'), findsOneWidget);
+    expect(find.textContaining('提示：'), findsNothing);
+  });
+
   testWidgets('点选两项互换后检查，直到全部在位', (tester) async {
     final e = start();
     await tester.pumpWidget(host(e));
