@@ -8,7 +8,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
-import 'package:shared/widgets/widgets.dart' show LxColors;
+import 'package:shared/widgets/widgets.dart' show LxColors, PracticeConceptFrame;
 
 import '../catalog/math_catalog.dart';
 import '../unit01/practice_layout.dart';
@@ -176,8 +176,8 @@ class _UnitConceptAnimationState extends State<UnitConceptAnimation>
       frameKey: const Key('unit-concept-animation'),
       canvasKey: const Key('unit-concept-canvas'),
       skipKey: const Key('unit-concept-skip'),
-      unitNo: widget.concept.unitNo,
-      lessonNo: widget.lessonNo,
+      subject: 'math',
+      image: practiceSceneImage(widget.concept.unitNo, widget.lessonNo),
       captionKey: const Key('unit-concept-caption'),
       animation: _c,
       caption: (shot) => widget.concept.captions[shot],

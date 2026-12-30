@@ -6,7 +6,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
-import 'package:shared/widgets/widgets.dart' show LxColors;
+import 'package:shared/widgets/widgets.dart' show LxColors, PracticeConceptFrame;
 
 import '../unlock/island1_intro.dart';
 import 'practice_layout.dart';
@@ -141,8 +141,8 @@ class _ConceptAnimationState extends State<ConceptAnimation>
       frameKey: const Key('concept-animation'),
       canvasKey: const Key('concept-canvas'),
       skipKey: const Key('concept-skip'),
-      unitNo: widget.unitNo ?? 1,
-      lessonNo: widget.lessonNo,
+      subject: 'math',
+      image: practiceSceneImage(widget.unitNo ?? 1, widget.lessonNo),
       captionKey: const Key('concept-caption'),
       animation: _c,
       caption: (shot) => conceptCaptions[widget.kind]![shot],

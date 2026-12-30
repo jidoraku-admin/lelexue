@@ -124,8 +124,7 @@ Widget mathSettlementBody({
   );
 }
 
-/// 结算主区（新版版面）：宽屏（≥900）左边是乐乐、星级和得了几颗星/做对几题，右边是一张卡列「错题和对应知识点」；
-/// 窄屏仍是单列，列表在星级下面一起滚。「下一步」等按钮固定在下面，不盖住列表。
+/// 结算主区：版面由共通 [SettlementLayout] 负责（宽屏左乐乐星级、右错题卡；窄屏单列）。
 Widget _panelArea({
   required int firstTryCorrect,
   required int total,
@@ -134,61 +133,16 @@ Widget _panelArea({
   required String learnedTitle,
   VoidCallback? onReplay,
   VoidCallback? onBackToLesson,
-}) {
-  return Builder(
-    builder: (context) {
-      final wide = MediaQuery.sizeOf(context).width >= 900;
-      if (!wide || learned.isEmpty) {
-        return SettlementPanel(
-          firstTryCorrect: firstTryCorrect,
-          total: total,
-          rewardText: rewardText,
-          learned: learned,
-          learnedTitle: learnedTitle,
-          onReplay: onReplay,
-          onBackToLesson: onBackToLesson,
-          completed: true, // 进入结算＝做完了一组
-          pinActions: true,
-        );
-      }
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            flex: 5,
-            child: SettlementPanel(
-              firstTryCorrect: firstTryCorrect,
-              total: total,
-              rewardText: rewardText,
-              onReplay: onReplay,
-              onBackToLesson: onBackToLesson,
-              completed: true,
-              pinActions: true,
-            ),
-          ),
-          const SizedBox(width: 20),
-          Expanded(
-            flex: 6,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(0, 16, 16, 8),
-              child: LxCard(
-                key: const Key('math-settlement-learned-card'),
-                padding: EdgeInsets.zero,
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(20),
-                  child: SettlementLearnedList(
-                    items: learned,
-                    title: learnedTitle,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      );
-    },
-  );
-}
+}) => SettlementLayout(
+  firstTryCorrect: firstTryCorrect,
+  total: total,
+  rewardText: rewardText,
+  learned: learned,
+  learnedTitle: learnedTitle,
+  onReplay: onReplay,
+  onBackToLesson: onBackToLesson,
+  learnedCardKey: const Key('math-settlement-learned-card'),
+);
 
 /// 固定在结算页底部的「下一步 / 完成，回到课」。
 Widget mathSettlementNextButton(MathStepFlow? flow) {

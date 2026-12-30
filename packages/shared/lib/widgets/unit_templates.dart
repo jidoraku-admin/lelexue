@@ -59,7 +59,7 @@ class LessonEntryCard extends StatelessWidget {
   final bool locked;
 
   /// 88×52 圆角缩略图（课情景图）。
-  static Widget thumb(Widget child, {Key? key, double width = 88, double height = 52}) =>
+  static Widget thumb(Widget? child, {Key? key, double width = 88, double height = 52}) =>
       Padding(
         padding: const EdgeInsets.only(right: 12),
         child: ClipRRect(

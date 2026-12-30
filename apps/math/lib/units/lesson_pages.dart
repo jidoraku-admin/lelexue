@@ -372,57 +372,13 @@ class _LessonListPageState extends State<LessonListPage> {
         ];
         return LayoutBuilder(
           builder: (context, box) {
-            final wide = box.maxWidth >= 900;
             final banner = _unitBanner(catalog, lessons, awarded);
-            return Align(
-              alignment: Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: wide
-                      ? LxContentFrame.maxWidthFor(box.maxWidth)
-                      : mathMaxContentWidth,
-                ),
-                child: ListView(
-                  key: Key('lesson-list-${widget.unitNo}'),
-                  padding: const EdgeInsets.all(16),
-                  children: [
-                    banner,
-                    const SizedBox(height: 16),
-                    if (wide) ...[
-                      // 宽屏：看故事、知识卡册并成一行，课按两列卡片排满一屏。
-                      if (story != null || album != null)
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            if (story != null) Expanded(child: story),
-                            if (story != null && album != null)
-                              const SizedBox(width: 16),
-                            if (album != null) Expanded(child: album),
-                          ],
-                        ),
-                      for (var i = 0; i < tiles.length; i += 2)
-                        Row(
-                          key: Key('lesson-row-${i ~/ 2}'),
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(child: tiles[i]),
-                            const SizedBox(width: 16),
-                            Expanded(
-                              child: i + 1 < tiles.length
-                                  ? tiles[i + 1]
-                                  : const SizedBox.shrink(),
-                            ),
-                          ],
-                        ),
-                    ] else ...[
-                      ...tiles,
-                      // 手机：课在前，故事和知识卡册放在课的下面。
-                      ?story,
-                      ?album,
-                    ],
-                  ],
-                ),
-              ),
+            return UnitPageLayout(
+              listKey: Key('lesson-list-${widget.unitNo}'),
+              banner: banner,
+              tiles: tiles,
+              story: story,
+              album: album,
             );
           },
         );
@@ -839,21 +795,16 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
   }
 
   /// 本课情景图（整张显示、不裁人物；没有登记就用本单元场景图）。
-  Widget _lessonArt(LessonSpec lesson) {
-    final img =
-        SceneAssets.lesson('math', lesson.unitNo, lesson.lessonNo, fit: BoxFit.fill) ??
-        SceneAssets.unit('math', lesson.unitNo, alignment: const Alignment(0.7, 0.5));
-    return ClipRRect(
-      key: const Key('lesson-art'),
-      borderRadius: BorderRadius.circular(LxTheme.largeCardRadius),
-      child: AspectRatio(
-        aspectRatio: 960 / 400,
-        child: img ?? DecoratedBox(
-          decoration: BoxDecoration(gradient: LxColors.subjectGradient('math')),
+  Widget _lessonArt(LessonSpec lesson) => LessonStepsLayout.artImage(
+    'math',
+    SceneAssets.lesson('math', lesson.unitNo, lesson.lessonNo, fit: BoxFit.fill) ??
+        SceneAssets.unit(
+          'math',
+          lesson.unitNo,
+          alignment: const Alignment(0.7, 0.5),
         ),
-      ),
-    );
-  }
+    key: const Key('lesson-art'),
+  );
 
   /// 步骤副标题：写清这一步练什么、大约几题。
   String? _stepHint(
@@ -877,40 +828,13 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
   }
 
   /// 课名、第几课、本课目标。
-  Widget _lessonHeading(LessonSpec lesson) {
-    final goal = lessonOneLiner(lesson, widget.learn);
-    return Column(
-      key: const Key('lesson-heading'),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          '第 ${lesson.lessonNo} 课',
-          key: const Key('lesson-banner-title'),
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-            color: LxColors.textSecondary,
-          ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          lesson.name,
-          style: const TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.w800,
-            color: LxColors.text,
-          ),
-        ),
-        if (goal != null) ...[
-          const SizedBox(height: 6),
-          Text(
-            goal,
-            style: const TextStyle(fontSize: 16, height: 1.5, color: LxColors.textSecondary),
-          ),
-        ],
-      ],
-    );
-  }
+  Widget _lessonHeading(LessonSpec lesson) => LessonStepsLayout.headingText(
+    key: const Key('lesson-heading'),
+    ordinalKey: const Key('lesson-banner-title'),
+    ordinal: '第 ${lesson.lessonNo} 课',
+    title: lesson.name,
+    goal: lessonOneLiner(lesson, widget.learn),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -932,7 +856,6 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
       ),
       body: LayoutBuilder(
         builder: (context, box) {
-          final wide = box.maxWidth >= 900;
           final cards = <Widget>[
             if (hasLearn)
               MathEntryCard(
@@ -1016,43 +939,10 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                 },
               ),
           ];
-          final art = _lessonArt(lesson);
-          final head = _lessonHeading(lesson);
-          if (wide) {
-            return Align(
-              alignment: Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: LxContentFrame.maxWidthFor(box.maxWidth),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // 左：本课情景图放大，下面是课名与学习目标；右：步骤。
-                      Expanded(
-                        flex: 11,
-                        child: SingleChildScrollView(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [art, const SizedBox(height: 16), head],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 24),
-                      Expanded(flex: 9, child: ListView(children: cards)),
-                    ],
-                  ),
-                ),
-              ),
-            );
-          }
-          return MathContentWidth(
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [art, const SizedBox(height: 12), head, const SizedBox(height: 8), ...cards],
-            ),
+          return LessonStepsLayout(
+            art: _lessonArt(lesson),
+            heading: _lessonHeading(lesson),
+            steps: cards,
           );
         },
       ),

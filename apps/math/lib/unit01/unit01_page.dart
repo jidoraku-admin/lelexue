@@ -10,7 +10,6 @@ import '../build/math_settlement.dart';
 import '../learn/learn_data.dart';
 import '../mastery/mastery_rules.dart';
 import '../mastery/mastery_tracker.dart';
-import '../layout/math_layout.dart';
 import 'concept_animation.dart';
 import 'practice_layout.dart';
 import '../unlock/island1_intro.dart';
@@ -478,8 +477,6 @@ class _Unit01PageState extends State<Unit01Page> {
                 key: const Key('math-back-lesson'),
                 onTap: () => Navigator.of(context).maybePop(),
               );
-        final applyPrimary = applyReached ? applyForward : applyReplay;
-        final applyOther = applyReached ? applyReplay : applyForward;
         return Column(
           children: [
             Expanded(
@@ -506,37 +503,10 @@ class _Unit01PageState extends State<Unit01Page> {
               '应用题答对 ${_applyTracker.totalCorrect} / ${_applyTracker.totalAttempts} 题',
               key: const Key('apply-summary'),
             ),
-            Padding(
-              key: const Key('settlement-bottom-bar'),
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 640),
-                  child: Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 12,
-                    runSpacing: 8,
-                    children: [
-                      SizedBox(
-                        width: 300,
-                        child: LxButton.secondary(
-                          key: applyOther.key,
-                          label: applyOther.label,
-                          onPressed: applyOther.onTap,
-                        ),
-                      ),
-                      SizedBox(
-                        width: 300,
-                        child: LxButton.primary(
-                          key: applyPrimary.key,
-                          label: applyPrimary.label,
-                          onPressed: applyPrimary.onTap,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+            PinnedActionBar(
+              reached: applyReached,
+              replay: applyReplay,
+              forward: applyForward,
             ),
           ],
         );
@@ -583,8 +553,6 @@ class _Unit01PageState extends State<Unit01Page> {
               key: const Key('math-back-lesson'),
               onTap: () => Navigator.of(context).maybePop(),
             );
-      final primary = reached ? forward : replay;
-      final other = reached ? replay : forward;
       return Column(
         children: [
           Expanded(
@@ -631,38 +599,7 @@ class _Unit01PageState extends State<Unit01Page> {
             ),
           ),
           // 两个按钮固定在底栏：主按钮实心，另一个白底。
-          Padding(
-            key: const Key('settlement-bottom-bar'),
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 640),
-                child: Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 12,
-                  runSpacing: 8,
-                  children: [
-                    SizedBox(
-                      width: 300,
-                      child: LxButton.secondary(
-                        key: other.key,
-                        label: other.label,
-                        onPressed: other.onTap,
-                      ),
-                    ),
-                    SizedBox(
-                      width: 300,
-                      child: LxButton.primary(
-                        key: primary.key,
-                        label: primary.label,
-                        onPressed: primary.onTap,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          PinnedActionBar(reached: reached, replay: replay, forward: forward),
         ],
       );
     }
@@ -720,111 +657,80 @@ class _Unit01PageState extends State<Unit01Page> {
 
     // 手机答完出反馈时：反馈钉在下面占大半屏，题卡收紧（选项压到 48 高），「你选的」和「正确的」同屏可见。
     final tight = !wide && _feedback != null;
-    Widget cardOf(double minHeight) => LxCard(
-      padding: EdgeInsets.all(wide ? 24 : 14),
-      child: Column(
+    Widget cardOf(double minHeight) => PracticeQuestionCard(
+      wide: wide,
+      tight: tight,
+      minHeight: minHeight,
+      onPause: _pause,
+      strip: PracticeSceneStrip(
+        subject: 'math',
+        image: practiceSceneImage(spec.unitNo, widget.lessonNo),
+        height: wide ? (_feedback == null ? 96 : 64) : (tight ? 36 : 56),
+        guide: ShishiGuide(service: _service, state: _guide),
+        // 作答前只放鼓励，不说方法（方法一说等于先把答案说了）；答错后才出现方法提示。
+        opening: Text(
+          wrongNow
+              ? (widget.guideOpening ?? spec.guideOpening)
+              : '视视：慢慢看题，选一个你觉得对的答案。',
+          key: const Key('guide-opening'),
+          maxLines: tight ? 1 : 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: tight ? 13 : 15,
+            fontWeight: FontWeight.w600,
+            color: LxColors.text,
+          ),
+        ),
+      ),
+      stem: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // 「先到这里」放右上角小字（A3）：作答已逐题记入掌握度，直接看小结，不丢进度。
-          if (!tight)
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                key: const Key('practice-pause'),
-                onPressed: _pause,
-                style: TextButton.styleFrom(
-                  minimumSize: const Size(48, 36),
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  foregroundColor: LxColors.textSecondary,
-                  textStyle: const TextStyle(fontSize: 13),
-                ),
-                child: const Text('先到这里'),
+          if (item.imageAsset != null) ...[
+            Center(
+              child: Image.asset(
+                item.imageAsset!,
+                key: const Key('prompt-image'),
+                height: wide ? 140 : 110,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),
             ),
-          PracticeSceneStrip(
-            unitNo: spec.unitNo,
-            lessonNo: widget.lessonNo,
-            height: wide ? (_feedback == null ? 96 : 64) : (tight ? 36 : 56),
-            guide: ShishiGuide(service: _service, state: _guide),
-            // 作答前只放鼓励，不说方法（方法一说等于先把答案说了）；答错后才出现方法提示。
-            opening: Text(
-              wrongNow
-                  ? (widget.guideOpening ?? spec.guideOpening)
-                  : '视视：慢慢看题，选一个你觉得对的答案。',
-              key: const Key('guide-opening'),
-              maxLines: tight ? 1 : 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: tight ? 13 : 15,
-                fontWeight: FontWeight.w600,
-                color: LxColors.text,
-              ),
-            ),
-          ),
-          // 题干与选项在卡里垂直居中，下半不留空。
-          ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: (minHeight - 150).clamp(0.0, 4000.0),
-            ),
-            child: Align(
-              alignment: Alignment.center,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(height: wide ? 16 : (tight ? 6 : 12)),
-                  if (item.imageAsset != null) ...[
-                    Center(
-                      child: Image.asset(
-                        item.imageAsset!,
-                        key: const Key('prompt-image'),
-                        height: wide ? 140 : 110,
-                        errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                  ],
-                  Text(
-                    item.prompt,
-                    key: const Key('prompt'),
-                    textAlign: wide ? TextAlign.center : TextAlign.start,
-                    style: TextStyle(
-                      fontSize: wide ? 38 : (tight ? 20 : 22),
-                      fontWeight: FontWeight.w800,
-                      height: 1.35,
-                      color: LxColors.text,
-                    ),
-                  ),
-                  SizedBox(height: wide ? 28 : (tight ? 8 : 16)),
-                  if (item.isFill)
-                    _FillInput(
-                      key: ValueKey('fill-$_index-${item.id}'),
-                      blanks: item.blanks!.length,
-                      locked: _solved,
-                      onSubmit: (values) => _answerFill(item, values),
-                    )
-                  else
-                    MathOptionGrid(
-                      children: [
-                        for (final option in displayOptions(item))
-                          PracticeOption(
-                            key: Key('option-$option'),
-                            label: option,
-                            big: wide,
-                            compact: tight,
-                            state: optState(item, option),
-                            onTap: _solved ? null : () => _answer(item, option),
-                          ),
-                      ],
-                    ),
-                  SizedBox(height: wide ? 16 : (tight ? 0 : 8)),
-                ],
-              ),
+            const SizedBox(height: 8),
+          ],
+          Text(
+            item.prompt,
+            key: const Key('prompt'),
+            textAlign: wide ? TextAlign.center : TextAlign.start,
+            style: TextStyle(
+              fontSize: wide ? 38 : (tight ? 20 : 22),
+              fontWeight: FontWeight.w800,
+              height: 1.35,
+              color: LxColors.text,
             ),
           ),
         ],
       ),
+      options: item.isFill
+          ? _FillInput(
+              key: ValueKey('fill-$_index-${item.id}'),
+              blanks: item.blanks!.length,
+              locked: _solved,
+              onSubmit: (values) => _answerFill(item, values),
+            )
+          : PracticeOptionGrid(
+              children: [
+                for (final option in displayOptions(item))
+                  PracticeOption(
+                    key: Key('option-$option'),
+                    subject: 'math',
+                    label: option,
+                    big: wide,
+                    compact: tight,
+                    state: optState(item, option),
+                    onTap: _solved ? null : () => _answer(item, option),
+                  ),
+              ],
+            ),
     );
     final canLearnBack =
         widget.learnLesson != null && widget.onBackToLearn != null;
@@ -880,79 +786,36 @@ class _Unit01PageState extends State<Unit01Page> {
     final inRetry = _index >= _base.length;
     final retryNo = inRetry ? _index - _base.length + 1 : 0;
     final done = _index.clamp(0, total);
-    final main = Column(
-      children: [
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, c) => SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (tight && streakText != null) streakText,
-                  if (!wide && !tight) ...[
-                    _NarrowInfo(
-                      done: done,
-                      total: total,
-                      retryNo: retryNo,
-                      unitTitle: spec.title,
-                      lessonName: info.name,
-                      streak: streakText,
-                    ),
-                    const SizedBox(height: 8),
-                  ],
-                  cardOf(
-                    wide && feedback == null
-                        ? (c.maxHeight - 48).clamp(0.0, 4000.0)
-                        : 0,
-                  ),
-                  // 宽屏：反馈卡紧跟题卡、同宽同圆角，一起滚，题卡底边不被截断。
-                  if (wide && feedback != null) ...[
-                    const SizedBox(height: 12),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(LxTheme.cardRadius),
-                      child: feedback,
-                    ),
-                  ],
-                ],
-              ),
-            ),
+    return PracticePageLayout(
+      card: cardOf,
+      feedback: feedback,
+      tight: tight,
+      tightTop: streakText,
+      narrowInfo: _NarrowInfo(
+        done: done,
+        total: total,
+        retryNo: retryNo,
+        unitTitle: spec.title,
+        lessonName: info.name,
+        streak: streakText,
+      ),
+      sideCards: [
+        PracticeSideCard(
+          title: '本课进度',
+          child: PracticeProgressBody(
+            subject: 'math',
+            done: done,
+            total: total,
+            streak: streakText,
+            retryNo: retryNo,
           ),
         ),
-        if (!wide && feedback != null) ...[const SizedBox(height: 8), feedback],
-      ],
-    );
-    if (!wide) return main;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(flex: 7, child: main),
-        const SizedBox(width: 20),
-        Expanded(
-          flex: 4,
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                PracticeSideCard(
-                  title: '本课进度',
-                  child: PracticeProgressBody(
-                    done: done,
-                    total: total,
-                    streak: streakText,
-                    retryNo: retryNo,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                PracticeSideCard(
-                  title: '本题考的知识点',
-                  child: PracticeKnowledgeBody(
-                    unitTitle: spec.title,
-                    lessonName: info.name,
-                    goal: info.goal,
-                  ),
-                ),
-              ],
-            ),
+        PracticeSideCard(
+          title: '本题考的知识点',
+          child: PracticeKnowledgeBody(
+            unitTitle: spec.title,
+            lessonName: info.name,
+            goal: info.goal,
           ),
         ),
       ],

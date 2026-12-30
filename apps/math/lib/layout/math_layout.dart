@@ -3,7 +3,7 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
-    show LessonScaffold, LxCard, LxColors, LxTheme, SceneAssets;
+    show LessonEntryCard, LessonScaffold, LxColors, LxTheme, SceneAssets;
 
 /// 视觉 v2 顶栏：v2 底色、无阴影与滚动着色、标题加粗用 v2 文字色。
 AppBar mathAppBar(String title, {List<Widget>? actions}) => AppBar(
@@ -220,124 +220,49 @@ class MathEntryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = LxColors.subjectColor('math');
-    final card = Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5),
-      child: LxCard(
-        onTap: onTap,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
-          child: Row(
-            children: [
-              if (sceneLesson != null &&
-                  (SceneAssets.lessonPath('math', sceneLesson!.$1, sceneLesson!.$2) != null ||
-                      (sceneLesson!.$1 == 7 && SceneAssets.unitPath('math', 7) != null))) ...[
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
-                  child: SizedBox(
-                    key: const Key('entry-lesson-thumb'),
-                    width: 88,
-                    height: 52,
-                    // 没有本课情景图（如第 7 单元）：用单元图，按课序横向裁不同的一块。
-                    child: SceneAssets.lesson(
-                          'math',
-                          sceneLesson!.$1,
-                          sceneLesson!.$2,
-                        ) ??
-                        SceneAssets.unit(
-                          'math',
-                          sceneLesson!.$1,
-                          alignment: Alignment(
-                            -0.6 + 0.4 * ((sceneLesson!.$2 - 1) % 4),
-                            0.3,
-                          ),
-                        ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-              ] else if (thumb != null) ...[
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
-                  child: SizedBox(
-                    key: const Key('entry-thumb'),
-                    width: 48,
-                    height: 48,
-                    child: SceneAssets.unitThumb(
-                          'math',
-                          sceneUnit,
-                        ) ??
-                        MathSvg(
-                          thumb!,
-                          width: 48,
-                          height: 48,
-                          errorBuilder: (context, error, stack) =>
-                              thumbFallback == null
-                              ? Icon(leading ?? Icons.menu_book, color: color)
-                              : MathSvg(thumbFallback!),
-                        ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-              ] else if (leading != null) ...[
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    color: LxColors.subjectTint('math'),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Icon(leading, color: color),
-                ),
-                const SizedBox(width: 12),
-              ],
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
-                        color: LxColors.text,
-                      ),
-                    ),
-                    if (subtitle != null)
-                      Text(
-                        subtitle!,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          color: LxColors.textSecondary,
-                        ),
-                      ),
-                    ?bottom,
-                  ],
-                ),
-              ),
-              if (trailing != null) ...[
-                const SizedBox(width: 8),
-                Text(
-                  trailing!,
-                  key: trailingKey,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                    color: color,
-                  ),
-                ),
-              ],
-              const SizedBox(width: 4),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: LxColors.textSecondary,
-              ),
-            ],
-          ),
-        ),
-      ),
+    Widget? lead;
+    if (sceneLesson != null &&
+        (SceneAssets.lessonPath('math', sceneLesson!.$1, sceneLesson!.$2) != null ||
+            (sceneLesson!.$1 == 7 && SceneAssets.unitPath('math', 7) != null))) {
+      lead = LessonEntryCard.thumb(
+        key: const Key('entry-lesson-thumb'),
+        // 没有本课情景图（如第 7 单元）：用单元图，按课序横向裁不同的一块。
+        SceneAssets.lesson('math', sceneLesson!.$1, sceneLesson!.$2) ??
+            SceneAssets.unit(
+              'math',
+              sceneLesson!.$1,
+              alignment: Alignment(-0.6 + 0.4 * ((sceneLesson!.$2 - 1) % 4), 0.3),
+            ),
+      );
+    } else if (thumb != null) {
+      lead = LessonEntryCard.thumb(
+        key: const Key('entry-thumb'),
+        width: 48,
+        height: 48,
+        SceneAssets.unitThumb('math', sceneUnit) ??
+            MathSvg(
+              thumb!,
+              width: 48,
+              height: 48,
+              errorBuilder: (context, error, stack) => thumbFallback == null
+                  ? Icon(leading ?? Icons.menu_book, color: color)
+                  : MathSvg(thumbFallback!),
+            ),
+      );
+    } else if (leading != null) {
+      lead = LessonEntryCard.iconBlock('math', leading!);
+    }
+    return LessonEntryCard(
+      subject: 'math',
+      lead: lead,
+      title: title,
+      subtitle: subtitle,
+      trailing: trailing,
+      trailingKey: trailingKey,
+      bottom: bottom,
+      onTap: onTap,
+      locked: locked,
     );
-    return locked ? Opacity(opacity: 0.55, child: card) : card;
   }
 }
 
