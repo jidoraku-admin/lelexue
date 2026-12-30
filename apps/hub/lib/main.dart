@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared/widgets/ui_kit.dart';
 import 'package:shared/widgets/lx_ui.dart';
 import 'package:shared/widgets/mascot.dart';
+import 'package:shared/widgets/scene_layout.dart';
 
 import 'package:shared/daily_task/daily_task.dart';
 import 'package:shared/core/subject_code.dart';
@@ -28,8 +29,10 @@ import 'session_store.dart';
 import 'registry.dart';
 
 /// 身份服务地址，构建时用 `--dart-define=IDENTITY_BASE_URL=...` 覆盖。
-const _identityBaseUrl =
-    String.fromEnvironment('IDENTITY_BASE_URL', defaultValue: '/api/identity');
+const _identityBaseUrl = String.fromEnvironment(
+  'IDENTITY_BASE_URL',
+  defaultValue: '/api/identity',
+);
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -41,8 +44,9 @@ Future<void> main() async {
   final growth = await loadGrowthWiring();
   // S-73-b：安装对错反馈音效的进程级默认实例，各科 AnswerFeedback 自动使用。
   FeedbackSound.instance = FeedbackSound(
-      settings: await FeedbackSettings.load(),
-      backend: AudioplayersFeedbackBackend());
+    settings: await FeedbackSettings.load(),
+    backend: AudioplayersFeedbackBackend(),
+  );
   final prefs = await SharedPreferences.getInstance();
   final auth = AuthController(
     HttpAuthClient(baseUrl: _identityBaseUrl),
@@ -53,15 +57,17 @@ Future<void> main() async {
   // 决定 0084：刷新或重开后用已保存令牌恢复登录。
   await auth.restore();
   WidgetsBinding.instance.addObserver(_TabSync(auth));
-  runApp(HubApp(
-    growthCatalog: growth.catalog,
-    growthReviewDue: growth.reviewDue,
-    auth: auth,
-    editionMemory: SyncedEditionMemory(
-      PrefsEditionMemory(prefs),
-      ProgressStorageHolder.current,
+  runApp(
+    HubApp(
+      growthCatalog: growth.catalog,
+      growthReviewDue: growth.reviewDue,
+      auth: auth,
+      editionMemory: SyncedEditionMemory(
+        PrefsEditionMemory(prefs),
+        ProgressStorageHolder.current,
+      ),
     ),
-  ));
+  );
 }
 
 /// 标签页重新可见或获得焦点时，从存储同步别的标签页换发的令牌（S-81-k）。
@@ -114,7 +120,8 @@ class HubApp extends StatelessWidget {
             builder: (_) => HubHomePage(
               auth: auth,
               // S-81-l：学科卡进度与成长页同源（服务端掌握度汇总 + 各科已上线总数）。
-              growthSource: growthSource ??
+              growthSource:
+                  growthSource ??
                   HttpMasterySummarySource(
                     baseUrl: dataPlatformBaseUrl,
                     tokenProvider: () => auth.session?.sessionToken,
@@ -130,13 +137,15 @@ class HubApp extends StatelessWidget {
               auth: auth,
               catalog: growthCatalog,
               reviewDue: growthReviewDue,
-              students: growthStudents ??
+              students:
+                  growthStudents ??
                   HttpLinkedStudentsSource(
                     baseUrl: _identityBaseUrl,
                     tokenProvider: () => auth.session?.sessionToken,
                     renewToken: auth.renewToken,
                   ),
-              source: growthSource ??
+              source:
+                  growthSource ??
                   HttpMasterySummarySource(
                     baseUrl: dataPlatformBaseUrl,
                     tokenProvider: () => auth.session?.sessionToken,
@@ -151,8 +160,7 @@ class HubApp extends StatelessWidget {
           if (module != null) {
             return MaterialPageRoute(
               settings: settings,
-              builder: (_) =>
-                  SubjectEntryPage(
+              builder: (_) => SubjectEntryPage(
                 module: module,
                 auth: auth,
                 memory: editionMemory,
@@ -171,8 +179,8 @@ class HubApp extends StatelessWidget {
               message: '页面不存在',
               illustration: const Mascot(MascotPose.lost, size: 160),
               actionLabel: '回首页',
-              onAction: () => Navigator.of(ctx)
-                  .pushNamedAndRemoveUntil('/', (r) => false),
+              onAction: () =>
+                  Navigator.of(ctx).pushNamedAndRemoveUntil('/', (r) => false),
             ),
           ),
         );
@@ -211,7 +219,8 @@ class HubHomePage extends StatefulWidget {
 }
 
 class _HubHomePageState extends State<HubHomePage> {
-  late final DailyTaskController _tasks = widget.taskController ??
+  late final DailyTaskController _tasks =
+      widget.taskController ??
       DailyTaskController(
         modules: subjectRegistry,
         storage: ProgressStorageHolder.current,
@@ -219,7 +228,13 @@ class _HubHomePageState extends State<HubHomePage> {
 
   /// 各科已学课数（已有名称的知识点）；读不到时为空，卡片显示「还没开始」。
   Map<SubjectCode, int> _learned = const {};
+
+  /// 成长卡数据：只来自成长汇总（星星=各已学知识点最高星数之和，
+  /// 已掌握=达到 3 星的知识点数）；读不到为 null，成长卡显示空状态。
+  int? _stars;
+  int? _mastered;
   String? _progressUser;
+  final GlobalKey _gridKey = GlobalKey();
 
   @override
   void initState() {
@@ -233,10 +248,18 @@ class _HubHomePageState extends State<HubHomePage> {
     final userId = widget.auth.userId?.value;
     _progressUser = userId;
     if (src == null || userId == null) {
-      if (_learned.isNotEmpty) setState(() => _learned = const {});
+      if (_learned.isNotEmpty || _stars != null) {
+        setState(() {
+          _learned = const {};
+          _stars = null;
+          _mastered = null;
+        });
+      }
       return;
     }
     var learned = <SubjectCode, int>{};
+    int? stars;
+    int? mastered;
     try {
       final records = await src.fetch(userId);
       if (!mounted || _progressUser != userId) return;
@@ -246,9 +269,10 @@ class _HubHomePageState extends State<HubHomePage> {
         totalOnline: widget.growthCatalog.totalOnline,
         now: DateTime.now().toUtc(),
       );
-      learned = {
-        for (final s in summary.subjects) s.subject: s.learnedCount,
-      };
+      learned = {for (final s in summary.subjects) s.subject: s.learnedCount};
+      final points = [for (final s in summary.subjects) ...s.learned];
+      stars = points.fold<int>(0, (a, p) => a + p.level.clamp(1, 3));
+      mastered = points.where((p) => p.level >= 3).length;
     } catch (_) {
       // 进度只是展示，读取失败不阻塞首页；服务端读不到时仍可用本机进度补上。
     }
@@ -261,8 +285,12 @@ class _HubHomePageState extends State<HubHomePage> {
       } catch (_) {}
     }
     if (!mounted || _progressUser != userId) return;
-    if (learned.isNotEmpty || _learned.isNotEmpty) {
-      setState(() => _learned = learned);
+    if (learned.isNotEmpty || _learned.isNotEmpty || stars != null) {
+      setState(() {
+        _learned = learned;
+        _stars = stars;
+        _mastered = mastered;
+      });
     }
   }
 
@@ -282,27 +310,30 @@ class _HubHomePageState extends State<HubHomePage> {
     final module = findSubject(offer.subject.wireName);
     final userId = widget.auth.userId ?? currentDevUserId();
     if (module == null || userId == null) return;
-    Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (ctx) =>
-          module.build(
-            userId: userId,
-            stage: widget.auth.stage,
-            onExit: () => Navigator.of(ctx).popUntil((r) => r.isFirst),
-            initialTaskKey: offer.taskKey,
-            onTaskGroupDone: _tasks.onGroupDone,
-          ) ??
-          ComingSoonView(
-            title: module.displayName,
-            onHome: () => Navigator.of(ctx).popUntil((r) => r.isFirst),
-          ),
-    ));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (ctx) =>
+            module.build(
+              userId: userId,
+              stage: widget.auth.stage,
+              onExit: () => Navigator.of(ctx).popUntil((r) => r.isFirst),
+              initialTaskKey: offer.taskKey,
+              onTaskGroupDone: _tasks.onGroupDone,
+            ) ??
+            ComingSoonView(
+              title: module.displayName,
+              onHome: () => Navigator.of(ctx).popUntil((r) => r.isFirst),
+            ),
+      ),
+    );
   }
 
-  String _greeting() {
+  /// 问候分两段：标题（手机一行放得下）+ 副标题。
+  (String, String) _greeting() {
     final h = DateTime.now().hour;
-    if (h < 11) return '早上好，今天也来学一点吧';
-    if (h < 18) return '下午好，来学一点吧';
-    return '晚上好，学一点就休息吧';
+    if (h < 11) return ('早上好', '今天也来学一点吧');
+    if (h < 18) return ('下午好', '来学一点吧');
+    return ('晚上好', '学一点就休息吧');
   }
 
   @override
@@ -312,27 +343,47 @@ class _HubHomePageState extends State<HubHomePage> {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final columns = UiTokens.gridColumns(constraints.maxWidth);
+            final width = constraints.maxWidth;
+            final wide = width >= UiTokens.desktopBreakpoint;
             return UiContentFrame(
               child: ListenableBuilder(
                 listenable: _tasks,
-                builder: (context, _) => ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                  children: [
-                    _topBar(context),
-                    const SizedBox(height: 12),
-                    _greetingBanner(context),
-                    const SizedBox(height: 20),
-                    const Padding(
-                      padding: EdgeInsets.only(bottom: 10),
-                      child: Text('我的科目',
+                // 首页是固定的几块内容（五张卡），不需要懒加载，整页一次排好。
+                builder: (context, _) => SingleChildScrollView(
+                  padding: EdgeInsets.fromLTRB(
+                    16,
+                    8,
+                    16,
+                    width >= UiTokens.desktopBreakpoint ? 40 : 24,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _topBar(context),
+                      const SizedBox(height: 12),
+                      TwoColumnLayout(
+                        sideOnTopWhenNarrow: false,
+                        main: _greetingBanner(context, wide),
+                        side: _growthCard(context, wide),
+                      ),
+                      const SizedBox(height: 24),
+                      const Padding(
+                        padding: EdgeInsets.only(bottom: 12),
+                        child: Text(
+                          '我的科目',
                           style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w800,
-                              color: LxColors.text)),
-                    ),
-                    _subjectGrid(context, columns),
-                  ],
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800,
+                            color: LxColors.text,
+                          ),
+                        ),
+                      ),
+                      KeyedSubtree(
+                        key: _gridKey,
+                        child: _subjectGrid(context, width),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );
@@ -344,117 +395,211 @@ class _HubHomePageState extends State<HubHomePage> {
 
   /// §5.1-1 顶栏：左标志（吉祥物头像 + 字标），右「成长」「我」图标钮。
   Widget _topBar(BuildContext context) => Row(
-        children: [
-          const Expanded(
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: LelexueLogo(height: 40),
-            ),
-          ),
-          LxIconButton(
-            icon: Icons.emoji_events_outlined,
-            tooltip: '我的成长',
-            onPressed: () => Navigator.of(context).pushNamed('/growth'),
-          ),
-          HubAccountActions(auth: widget.auth),
-        ],
-      );
-
-  /// §5.1-2 问候横幅：浅橙渐变大卡，吉祥物 + 问候，内嵌今日小任务。
-  Widget _greetingBanner(BuildContext context) {
-    final loggedOut = _tasks.view == DailyTaskView.loggedOut;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFFFFE9D6), Color(0xFFFFF4E8)],
+    children: [
+      const Expanded(
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: LelexueLogo(height: 40),
         ),
-        borderRadius: BorderRadius.circular(24),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Mascot(loggedOut ? MascotPose.hello : MascotPose.cheer,
-                  size: 72),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 14, vertical: 12),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
+      LxIconButton(
+        icon: Icons.emoji_events_outlined,
+        tooltip: '我的成长',
+        onPressed: () => Navigator.of(context).pushNamed('/growth'),
+      ),
+      HubAccountActions(auth: widget.auth),
+    ],
+  );
+
+  /// §5.1-2 问候横幅：共用 [SceneBanner]（暂无场景图，用暖橙渐变 + 乐乐），内嵌今日小任务。
+  Widget _greetingBanner(BuildContext context, bool wide) {
+    final loggedOut = _tasks.view == DailyTaskView.loggedOut;
+    final (title, sub) = _greeting();
+    return SceneBanner(
+      titleKey: const Key('hub-greeting'),
+      minHeight: wide ? 300 : 0,
+      title: title,
+      subtitle: sub,
+      character: Mascot(
+        loggedOut ? MascotPose.hello : MascotPose.cheer,
+        size: 200,
+      ),
+      characterSize: 200,
+      child: _tasks.view == DailyTaskView.hidden
+          ? _pickSubjectCard()
+          : DailyTaskCard(
+              controller: _tasks,
+              onLogin: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => SubjectLoginPage(
+                    auth: widget.auth,
+                    subjectName: '乐乐学',
+                    closeOnSuccess: true,
                   ),
-                  child: Text(_greeting(),
-                      key: const Key('hub-greeting'),
-                      style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800,
-                          color: LxColors.text)),
                 ),
               ),
-            ],
-          ),
-          if (_tasks.view != DailyTaskView.loading &&
-              _tasks.view != DailyTaskView.hidden)
-            const SizedBox(height: 12),
-          DailyTaskCard(
-            controller: _tasks,
-            onLogin: () => Navigator.of(context).push(MaterialPageRoute<void>(
-              builder: (_) =>
-                  SubjectLoginPage(
-                  auth: widget.auth, subjectName: '乐乐学', closeOnSuccess: true),
-            )),
-            onStart: _startTask,
-          ),
-        ],
-      ),
+              onStart: _startTask,
+            ),
     );
   }
 
-  /// §5.1-4 学科卡：窄屏 2 列（第五张整行宽），宽屏 3 列。
-  Widget _subjectGrid(BuildContext context, int columns) {
-    final cards = [
-      for (final m in subjectRegistry)
-        _subjectCard(
-          context,
-          m,
-          illustrationSize: columns >= 3 ? 96 : 64,
-          showDot: _tasks.view == DailyTaskView.hasTask &&
-              _tasks.offer?.subject == m.code,
-          learned: _learned[m.code] ?? 0,
-          // 没学过时不传总数，卡片显示「还没开始」。
-          total: (_learned[m.code] ?? 0) > 0
-              ? (widget.growthCatalog.totalOnline[m.code] ?? 0)
-              : 0,
-        ),
-    ];
-    return GridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisCount: columns,
-      crossAxisSpacing: 12,
-      mainAxisSpacing: 12,
-      childAspectRatio: columns >= 3 ? 2.0 : 1.3,
-      children: cards,
+  /// 今天没有可派的小任务时：横幅里仍放一个主按钮，带孩子到下面的科目卡。
+  Widget _pickSubjectCard() => LxCard(
+    padding: const EdgeInsets.all(16),
+    child: LayoutBuilder(
+      builder: (context, c) {
+        final button = LxButton.primary(
+          key: const Key('home-pick-subject'),
+          label: '选一科开始',
+          onPressed: () {
+            final ctx = _gridKey.currentContext;
+            if (ctx != null) {
+              Scrollable.ensureVisible(
+                ctx,
+                duration: UiTokens.transition(context),
+                alignment: 0.05,
+              );
+            }
+          },
+        );
+        const text = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '挑一科，学一点',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w800,
+                color: LxColors.text,
+              ),
+            ),
+            Text(
+              '每天一点点，就会越来越棒',
+              style: TextStyle(fontSize: 14, color: LxColors.textSecondary),
+            ),
+          ],
+        );
+        if (c.maxWidth >= 440) {
+          return Row(
+            children: [
+              const Expanded(child: text),
+              const SizedBox(width: 16),
+              SizedBox(width: 160, child: button),
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [text, const SizedBox(height: 12), button],
+        );
+      },
+    ),
+  );
+
+  /// 右侧成长卡：星星、已学课数、已掌握知识点；没有数据时显示空状态。
+  Widget _growthCard(BuildContext context, bool wide) {
+    final lessons = _learned.values.fold<int>(0, (a, b) => a + b);
+    return GrowthCard(
+      key: const Key('hub-growth-card'),
+      compact: !wide,
+      minHeight: wide ? 300 : 0,
+      stars: _stars,
+      learnedLessons: _stars == null && lessons == 0 ? null : lessons,
+      masteredPoints: _mastered,
+      onTap: () => Navigator.of(context).pushNamed('/growth'),
     );
+  }
+
+  /// §5.1-4 学科卡：宽屏（≥1000）上 3 下 2 等高；其余 2 列，奇数的最后一张整行宽。
+  Widget _subjectGrid(BuildContext context, double screenW) {
+    return LayoutBuilder(
+      builder: (context, c) => _subjectRows(context, c.maxWidth, screenW),
+    );
+  }
+
+  Widget _subjectRows(BuildContext context, double width, double screenW) {
+    final desktop = screenW >= UiTokens.desktopBreakpoint;
+    final wide = screenW >= UiTokens.wideBreakpoint;
+    const gap = 12.0;
+    final perRow = wide ? 3 : 2;
+    Widget card(SubjectModule m, double illu) {
+      final isTask =
+          _tasks.view == DailyTaskView.hasTask &&
+          _tasks.offer?.subject == m.code;
+      final n = _learned[m.code] ?? 0;
+      return _subjectCard(
+        context,
+        m,
+        illustrationSize: illu,
+        showDot: isTask,
+        unitName: isTask ? _tasks.offer?.title : null,
+        learned: n,
+        // 没学过时不传总数，卡片显示「还没开始」。
+        total: n > 0 ? (widget.growthCatalog.totalOnline[m.code] ?? 0) : 0,
+      );
+    }
+
+    final mods = subjectRegistry;
+    // 单卡尺寸：手机宽高比 1.3；宽屏固定高度。
+    final cellW = (width - gap * (perRow - 1)) / perRow;
+    final cardH = desktop
+        ? (cellW * 0.56).clamp(150.0, 200.0)
+        : (wide ? 170.0 : cellW / 1.3);
+    final illu = desktop ? 96.0 : (wide ? 96.0 : 64.0);
+    final rows = <Widget>[];
+    for (var i = 0; i < mods.length; i += perRow) {
+      final chunk = mods.sublist(i, (i + perRow).clamp(0, mods.length));
+      // 最后一行不足 perRow 张：宽屏均分整行；手机单张整行宽。
+      rows.add(
+        SizedBox(
+          height: cardH,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var j = 0; j < chunk.length; j++) ...[
+                if (j > 0) const SizedBox(width: gap),
+                Expanded(child: card(chunk[j], illu)),
+              ],
+            ],
+          ),
+        ),
+      );
+      if (i + perRow < mods.length) rows.add(const SizedBox(height: gap));
+    }
+    return Column(children: rows);
   }
 }
 
-Widget _subjectCard(BuildContext context, SubjectModule module,
-    {bool showDot = false,
-    double illustrationSize = 64,
-    int learned = 0,
-    int total = 0}) {
+Widget _subjectCard(
+  BuildContext context,
+  SubjectModule module, {
+  bool showDot = false,
+  double illustrationSize = 64,
+  String? unitName,
+  int learned = 0,
+  int total = 0,
+}) {
   final code = module.code.wireName;
   return SubjectGradientCard(
     subject: code,
     name: module.displayName,
-    subtitle: showDot ? '今日小任务' : null,
+    tag: showDot ? '今日小任务' : null,
+    unitName: unitName,
+    unitThumb: unitName == null
+        ? null
+        : ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: ColoredBox(
+              color: Colors.white,
+              child: kSubjectIllustrationCodes.contains(code)
+                  ? Padding(
+                      padding: const EdgeInsets.all(2),
+                      child: SubjectIllustration(code, size: 24),
+                    )
+                  : null,
+            ),
+          ),
     learned: learned,
     total: total,
     illustration: kSubjectIllustrationCodes.contains(code)
@@ -493,8 +638,9 @@ class SubjectEntryPage extends StatefulWidget {
 }
 
 class _SubjectEntryPageState extends State<SubjectEntryPage> {
-  late Future<EditionCatalog?> _catalog =
-      widget.module.hasEntry ? widget.catalogLoader(widget.module) : Future.value(null);
+  late Future<EditionCatalog?> _catalog = widget.module.hasEntry
+      ? widget.catalogLoader(widget.module)
+      : Future.value(null);
   VolumeChoice? _picked;
   bool _choosing = false;
   Future<EditionCatalog?>? _restored;
@@ -506,8 +652,7 @@ class _SubjectEntryPageState extends State<SubjectEntryPage> {
     _restoredFor = userId.value;
     return _restored = _catalog.then((c) async {
       if (c != null) {
-        await widget.memory
-            .restore(userId.value, widget.module.code.wireName);
+        await widget.memory.restore(userId.value, widget.module.code.wireName);
       }
       return c;
     });
@@ -515,21 +660,21 @@ class _SubjectEntryPageState extends State<SubjectEntryPage> {
 
   /// 断网页（视觉 v2 §5.6）：「找不到」吉祥物 + 一句话 + 一个主按钮「再试一次」。
   Widget _offline() => Scaffold(
-        body: LxEmptyState(
-          message: '网络开小差了，检查一下网络再试试',
-          illustration: const Mascot(MascotPose.lost, size: 160),
-          actionLabel: '再试一次',
-          onAction: () => setState(() {
-            _restored = null;
-            _catalog = widget.catalogLoader(widget.module);
-          }),
-        ),
-      );
+    body: LxEmptyState(
+      message: '网络开小差了，检查一下网络再试试',
+      illustration: const Mascot(MascotPose.lost, size: 160),
+      actionLabel: '再试一次',
+      onAction: () => setState(() {
+        _restored = null;
+        _catalog = widget.catalogLoader(widget.module);
+      }),
+    ),
+  );
 
   Widget _placeholder() => ComingSoonView(
-        title: widget.module.displayName,
-        onHome: () => Navigator.of(context).popUntil((r) => r.isFirst),
-      );
+    title: widget.module.displayName,
+    onHome: () => Navigator.of(context).popUntil((r) => r.isFirst),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -588,7 +733,11 @@ class _SubjectEntryPageState extends State<SubjectEntryPage> {
     return page ?? _placeholder();
   }
 
-  Widget _withCatalog(BuildContext context, UserId userId, EditionCatalog? catalog) {
+  Widget _withCatalog(
+    BuildContext context,
+    UserId userId,
+    EditionCatalog? catalog,
+  ) {
     // 学科未迁移（没有 editions.json）：沿用旧入口，不传版本与册。
     if (catalog == null) return _entry(userId);
     final subject = widget.module.code.wireName;
@@ -600,7 +749,11 @@ class _SubjectEntryPageState extends State<SubjectEntryPage> {
         onCancel: () => setState(() => _choosing = false),
         onChosen: (c) {
           rememberChoice(
-              memory: widget.memory, userId: uid, subject: subject, choice: c);
+            memory: widget.memory,
+            userId: uid,
+            subject: subject,
+            choice: c,
+          );
           setState(() {
             _picked = c;
             _choosing = false;
@@ -608,7 +761,8 @@ class _SubjectEntryPageState extends State<SubjectEntryPage> {
         },
       );
     }
-    final choice = _picked ??
+    final choice =
+        _picked ??
         taskChoice(
           catalog: catalog,
           memory: widget.memory,

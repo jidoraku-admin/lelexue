@@ -531,11 +531,21 @@ class SubjectGradientCard extends StatelessWidget {
     this.total = 0,
     this.illustration,
     this.illustrationSize = 64,
+    this.unitName,
+    this.unitThumb,
+    this.tag,
   });
 
   final String subject;
   final String name;
   final String? subtitle;
+
+  /// 当前单元/任务名（可空）；有则在科名下显示一行，前面可带 [unitThumb] 小图。
+  final String? unitName;
+  final Widget? unitThumb;
+
+  /// 小标签（如「今日小任务」），白底胶囊，可空。
+  final String? tag;
   final int learned;
   final int total;
   final VoidCallback onTap;
@@ -589,7 +599,43 @@ class SubjectGradientCard extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                const SizedBox(height: 14),
+                if (tag != null) ...[
+                  const SizedBox(height: 6),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(tag!,
+                        style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: LxColors.subjectTextColor(subject))),
+                  ),
+                ],
+                if (unitName != null) ...[
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      if (unitThumb != null) ...[
+                        SizedBox(width: 28, height: 28, child: unitThumb),
+                        const SizedBox(width: 8),
+                      ],
+                      Expanded(
+                        child: Text(unitName!,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                fontSize: 14,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700)),
+                      ),
+                    ],
+                  ),
+                ],
+                SizedBox(height: unitName != null ? 12 : 14),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(5),
                   child: Stack(
