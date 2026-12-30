@@ -107,6 +107,15 @@ class LessonCatalog {
   String filtered(LessonSpec lesson, LessonStepKind kind) =>
       filterItemsByKnowledgePoints(_sources[kind]!, lesson.kpIds);
 
+  /// 本课某步骤的题数（给课页副标题写「约 N 题」）。
+  int countOf(LessonSpec lesson, LessonStepKind kind) {
+    try {
+      return summarizeItems(filtered(lesson, kind)).count;
+    } catch (_) {
+      return 0;
+    }
+  }
+
   /// 「闯」用的题：同一课同一步骤的题，但不是练习那一盘——题多时从练习那一组之后接着出，
   /// 题不够多时倒过来出，至少不再一模一样（MA-192）。
   String challenge(LessonSpec lesson, LessonStepKind kind) =>
@@ -340,6 +349,11 @@ class _LessonListPageState extends State<LessonListPage> {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: StoryFilmCard(
                   film: widget.storyFilm,
+                  fallbackCover: SceneAssets.unit(
+                    'math',
+                    widget.unitNo,
+                    alignment: const Alignment(0.7, 0),
+                  ),
                   onOpen: () => _openStory(catalog, widget.storyFilm!),
                 ),
               );
@@ -371,19 +385,38 @@ class _LessonListPageState extends State<LessonListPage> {
                   children: [
                     banner,
                     const SizedBox(height: 16),
-                    if (wide)
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(flex: 3, child: Column(children: tiles)),
-                          const SizedBox(width: 20),
-                          Expanded(
-                            flex: 2,
-                            child: Column(children: [?story, ?album]),
-                          ),
-                        ],
-                      )
-                    else ...[?story, ?album, ...tiles],
+                    if (wide) ...[
+                      // 宽屏：看故事、知识卡册并成一行，课按两列卡片排满一屏。
+                      if (story != null || album != null)
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (story != null) Expanded(child: story),
+                            if (story != null && album != null)
+                              const SizedBox(width: 16),
+                            if (album != null) Expanded(child: album),
+                          ],
+                        ),
+                      for (var i = 0; i < tiles.length; i += 2)
+                        Row(
+                          key: Key('lesson-row-${i ~/ 2}'),
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: tiles[i]),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: i + 1 < tiles.length
+                                  ? tiles[i + 1]
+                                  : const SizedBox.shrink(),
+                            ),
+                          ],
+                        ),
+                    ] else ...[
+                      ...tiles,
+                      // 手机：课在前，故事和知识卡册放在课的下面。
+                      ?story,
+                      ?album,
+                    ],
                   ],
                 ),
               ),
@@ -411,13 +444,14 @@ class _LessonListPageState extends State<LessonListPage> {
         ))
           l,
     ].length;
+    // 横幅比图扁得多：靠下、靠右取景，让船、摊位这些主体露出来，天空只留一点。
     final bg = SceneAssets.unit('math', widget.unitNo,
-        alignment: const Alignment(0.7, 0));
+        alignment: const Alignment(0.75, 0.9));
     const ink = Color(0xFF0F3D2E);
     final spec = mathUnitManifest.where((u) => u.unitNo == widget.unitNo);
     return SceneBanner(
       key: const Key('unit-banner'),
-      minHeight: 150,
+      minHeight: 190,
       colors: LxColors.gradientOf('math'),
       title: spec.isEmpty
           ? mathUnitLabel(widget.unitNo)
@@ -448,7 +482,9 @@ class _LessonListPageState extends State<LessonListPage> {
       sceneLesson: (lesson.unitNo, lesson.lessonNo),
       leading: open ? Icons.menu_book : Icons.lock,
       title: '第 ${lesson.lessonNo} 课 ${lesson.name}',
-      subtitle: open ? '点开选择练习步骤' : '先拿到上一课的 1★ 再来',
+      subtitle: open
+          ? (lessonOneLiner(lesson, _learn[learnLessonId(lesson)]) ?? '点开选择练习步骤')
+          : '先拿到上一课的 1★ 再来',
       trailing: open ? starText(stars) : null,
       trailingKey: Key('lesson-stars-${lesson.unitNo}-${lesson.lessonNo}'),
       bottom: Builder(
@@ -517,6 +553,18 @@ LessonLampState lessonLampState(
     dared: stars >= 2 || done.contains(dareDoneId(lesson)),
   ),
 );
+
+/// 这一课学什么的一句话：优先用目录里的学习目标，没有就取「方法小结」屏的那句，再退到第一条要点。
+String? lessonOneLiner(LessonSpec l, LearnLesson? learn) {
+  final g = lessonGoal(l.unitNo, l.lessonNo);
+  if (g != null && g.isNotEmpty) return g;
+  if (learn == null) return null;
+  for (final sc in learn.screens) {
+    if (sc.type == 'method' && sc.text.trim().isNotEmpty) return sc.text.trim();
+  }
+  final kp = learn.keyPoints;
+  return kp.isEmpty ? null : kp.first;
+}
 
 /// 学习数据里的课编号，对齐 [LessonSpec]：`<目录 kpPrefix>.uNN.lNN`。
 String learnLessonId(LessonSpec l) {
@@ -776,22 +824,77 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
     );
   }
 
-  /// 课页横幅：本课情景图（没有就用本单元场景图）+ 课名；字用深色加浅色底衬保证对比度。
-  Widget _lessonBanner(LessonSpec lesson) {
-    final bg =
-        SceneAssets.lesson('math', lesson.unitNo, lesson.lessonNo) ??
-        SceneAssets.unit('math', lesson.unitNo, alignment: const Alignment(0.7, 0));
-    return SceneBanner(
-      key: const Key('lesson-banner'),
-      minHeight: 140,
-      colors: LxColors.gradientOf('math'),
-      title: lesson.name,
-      subtitle: '第 ${lesson.lessonNo} 课',
-      titleKey: const Key('lesson-banner-title'),
-      background: bg,
-      textBackdrop: bg == null ? null : const Color(0xCCFFFFFF),
-      titleColor: bg == null ? Colors.white : const Color(0xFF0F3D2E),
-      subtitleColor: bg == null ? Colors.white : const Color(0xFF0F3D2E),
+  /// 本课情景图（整张显示、不裁人物；没有登记就用本单元场景图）。
+  Widget _lessonArt(LessonSpec lesson) {
+    final img =
+        SceneAssets.lesson('math', lesson.unitNo, lesson.lessonNo, fit: BoxFit.fill) ??
+        SceneAssets.unit('math', lesson.unitNo, alignment: const Alignment(0.7, 0.5));
+    return ClipRRect(
+      key: const Key('lesson-art'),
+      borderRadius: BorderRadius.circular(LxTheme.largeCardRadius),
+      child: AspectRatio(
+        aspectRatio: 960 / 400,
+        child: img ?? DecoratedBox(
+          decoration: BoxDecoration(gradient: LxColors.subjectGradient('math')),
+        ),
+      ),
+    );
+  }
+
+  /// 步骤副标题：写清这一步练什么、大约几题。
+  String? _stepHint(
+    LessonSpec lesson,
+    LessonStepKind kind,
+    LessonStepKind? mainKind,
+    bool hasLearn,
+  ) {
+    final n = widget.catalog.countOf(lesson, kind);
+    final cnt = n > 0 ? '约 $n 题' : null;
+    switch (kind) {
+      case LessonStepKind.observe:
+        return ['基础题，把本课的点练熟，答对拿 1★', ?cnt].join('，');
+      case LessonStepKind.apply:
+        return ['应用题，把本课的点用到生活里，答对拿 2★', ?cnt].join('，');
+      default:
+        return kind == mainKind
+            ? '动手玩一玩，把这一课的点玩明白'
+            : (hasLearn ? '想不起来？点上面的「学」再看一遍' : null);
+    }
+  }
+
+  /// 课名、第几课、本课目标。
+  Widget _lessonHeading(LessonSpec lesson) {
+    final goal = lessonOneLiner(lesson, widget.learn);
+    return Column(
+      key: const Key('lesson-heading'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '第 ${lesson.lessonNo} 课',
+          key: const Key('lesson-banner-title'),
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+            color: LxColors.textSecondary,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          lesson.name,
+          style: const TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.w800,
+            color: LxColors.text,
+          ),
+        ),
+        if (goal != null) ...[
+          const SizedBox(height: 6),
+          Text(
+            goal,
+            style: const TextStyle(fontSize: 16, height: 1.5, color: LxColors.textSecondary),
+          ),
+        ],
+      ],
     );
   }
 
@@ -813,12 +916,10 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
           ),
         ],
       ),
-      body: MathContentWidth(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            _lessonBanner(lesson),
-            const SizedBox(height: 12),
+      body: LayoutBuilder(
+        builder: (context, box) {
+          final wide = box.maxWidth >= 900;
+          final cards = <Widget>[
             if (hasLearn)
               MathEntryCard(
                 key: const Key('lesson-step-learn'),
@@ -858,11 +959,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                     ? '✓'
                     : null,
                 subtitle: practiceOpen
-                    ? (kind == mainKind
-                          ? '主练习：动手玩一玩'
-                          : mainKind != null && _isChoiceStep(kind)
-                          ? '小检查：巩固一下'
-                          : (hasLearn ? '想不起来？点上面的「学」再看一遍' : null))
+                    ? _stepHint(lesson, kind, mainKind, hasLearn)
                     : '学完这一课再来练',
                 onTap: () {
                   if (!practiceOpen) {
@@ -904,8 +1001,46 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                   _openChallenge(lesson, steps);
                 },
               ),
-          ],
-        ),
+          ];
+          final art = _lessonArt(lesson);
+          final head = _lessonHeading(lesson);
+          if (wide) {
+            return Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: LxContentFrame.maxWidthFor(box.maxWidth),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // 左：本课情景图放大，下面是课名与学习目标；右：步骤。
+                      Expanded(
+                        flex: 11,
+                        child: SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [art, const SizedBox(height: 16), head],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 24),
+                      Expanded(flex: 9, child: ListView(children: cards)),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          }
+          return MathContentWidth(
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [art, const SizedBox(height: 12), head, const SizedBox(height: 8), ...cards],
+            ),
+          );
+        },
       ),
     );
   }
