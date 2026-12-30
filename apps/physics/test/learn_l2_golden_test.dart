@@ -41,7 +41,7 @@ void main() {
     });
   }
 
-  testWidgets('360×640：首屏插图在文字上方，且落在可视区内', (t) async {
+  testWidgets('360×640：首屏先是情景图（整张在可视区内），示意图在其下方', (t) async {
     t.view.physicalSize = const Size(360, 640);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
@@ -54,9 +54,11 @@ void main() {
       ),
     ));
     await t.pumpAndSettle();
+    final scene = t.getRect(find.byKey(const ValueKey('learn-scene-0')));
+    expect(scene.top, greaterThan(0));
+    expect(scene.bottom, lessThanOrEqualTo(640));
     final fig = t.getRect(find.byKey(const ValueKey('learn-figure-0')));
-    expect(fig.top, greaterThan(0));
-    expect(fig.bottom, lessThanOrEqualTo(640));
+    expect(fig.top, greaterThanOrEqualTo(scene.bottom), reason: '示意图在情景图下方，不叠');
     expect(fig.height, greaterThan(100));
   });
 }
