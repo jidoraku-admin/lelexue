@@ -12,6 +12,7 @@ import 'server_sync.dart';
 const Map<String, MergeKind> mathMergeRules = {
   'xp': MergeKind.maxValue,
   'awarded': MergeKind.union,
+  'learned': MergeKind.union,
 };
 
 /// 构造取回客户端；地址无效时 baseUrl 为 null，不发请求。
@@ -48,7 +49,8 @@ Future<({MathProgress merged, bool serverChanged})?> pullMathProgress(
   for (final s in res.snapshots) {
     if (s.unit == 'all') snap = s;
   }
-  if (snap == null) return null;
+  // 服务端还没有数学进度：把本机的传上去（serverChanged）。取回失败（上面返回 null）不上传，免得盖掉服务端的。
+  if (snap == null) return (merged: local, serverChanged: true);
   final remote = _parse(snap.progress);
   if (remote == null) return null;
   final merged = mergeProgress(
@@ -59,7 +61,10 @@ Future<({MathProgress merged, bool serverChanged})?> pullMathProgress(
   );
   final m = _parse(merged);
   if (m == null) return null;
-  final changed = m.xp != remote.xp || !_sameSet(m.awarded, remote.awarded);
+  final changed =
+      m.xp != remote.xp ||
+      !_sameSet(m.awarded, remote.awarded) ||
+      !_sameSet(m.learned, remote.learned);
   return (merged: m, serverChanged: changed);
 }
 
@@ -67,6 +72,7 @@ Map<String, Object?> _toMap(MathProgress p) => {
   'version': MathProgress.version,
   'xp': p.xp,
   'awarded': p.awarded.toList(),
+  'learned': encodeLearned(p.learned),
 };
 
 MathProgress? _parse(Map<String, Object?> m) {
@@ -74,7 +80,13 @@ MathProgress? _parse(Map<String, Object?> m) {
   final a = m['awarded'];
   if (xp is! int || xp < 0) return null;
   if (a is! List || a.any((e) => e is! String)) return null;
-  return MathProgress(xp: xp, awarded: a.cast<String>().toSet());
+  // 旧快照没有 learned：按空处理，不当作损坏。
+  final l = m['learned'];
+  return MathProgress(
+    xp: xp,
+    awarded: a.cast<String>().toSet(),
+    learned: l is List ? decodeLearned(l) : const {},
+  );
 }
 
 bool _sameSet(Set<String> a, Set<String> b) =>

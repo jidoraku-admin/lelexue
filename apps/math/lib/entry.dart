@@ -3,7 +3,6 @@
 // 独立运行的 main.dart 保留，不受影响；hub 注册表由共通负责登记。
 import 'feedback/math_feedback.dart';
 
-import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
@@ -200,6 +199,9 @@ class _MathEntryState extends State<MathEntry> {
   ProgressPullClient? _puller;
   bool _introPlayed = false;
 
+  /// 登录后的取回完成前不上传：本机可能还是空的，传上去会盖掉服务端另一台设备的进度。
+  bool _pullDone = false;
+
   @override
   void initState() {
     super.initState();
@@ -269,8 +271,8 @@ class _MathEntryState extends State<MathEntry> {
       // 读取期间若已有新经验，以内存为准，避免覆盖。
       if (mounted && _ledger.xp <= 0) {
         setState(() => _ledger = p.toLedger());
-        _uploader?.submit(_progressJson(p));
       }
+      // 先取回再合并上传：不能先把本机（可能是空的）传上去，否则会盖掉服务端另一台设备的进度。
       await _pullFromServer();
     });
   }
@@ -281,25 +283,42 @@ class _MathEntryState extends State<MathEntry> {
     final repo = _repo;
     if (puller == null || repo == null || !mounted) return;
     try {
-      final r = await pullMathProgress(
-        puller,
-        MathProgress.fromLedger(_ledger),
-      );
+      final r = await pullMathProgress(puller, _localProgress());
       if (r == null || !mounted) return;
       // 取回期间可能又得了经验：再与当前内存取并集/较大值，避免覆盖。
-      final cur = MathProgress.fromLedger(_ledger);
+      final cur = _localProgress();
       final merged = MathProgress(
         xp: r.merged.xp >= cur.xp ? r.merged.xp : cur.xp,
         awarded: {...r.merged.awarded, ...cur.awarded},
+        learned: {...r.merged.learned, ...cur.learned},
       );
-      setState(() => _ledger = merged.toLedger());
+      final newLearned = merged.learned.difference(_learned).isNotEmpty;
+      setState(() {
+        _ledger = merged.toLedger();
+        if (newLearned) _learned = {..._learned, ...merged.learned};
+      });
       await repo.save(_ledger);
-      if (r.serverChanged) _uploader?.submit(_progressJson(merged));
+      if (newLearned) await _learnRepo?.save(_learned); // 另一台设备上学过的，本机也记上
+      _pullDone = true;
+      _uploader?.submit(_progressJson(merged)); // 取回合并后传一次，另一台设备取到的也是全的
     } catch (_) {}
   }
 
-  Map<String, Object?> _progressJson(MathProgress p) =>
-      jsonDecode(p.toJson()) as Map<String, Object?>;
+  /// 本机当前进度：经验、已发放，加上已学/练/闯记录（后者随快照上传、换设备取回）。
+  MathProgress _localProgress() {
+    final p = MathProgress.fromLedger(_ledger);
+    return MathProgress(xp: p.xp, awarded: p.awarded, learned: _learned);
+  }
+
+  Map<String, Object?> _progressJson(MathProgress p) => p.toSnapshot();
+
+  void _uploadProgress() {
+    if (!_pullDone) {
+      _pullFromServer(); // 取回还没成功：先取回（成功后会连同本机一起上传），不直接覆盖服务端
+      return;
+    }
+    _uploader?.submit(_progressJson(_localProgress()));
+  }
 
   // MA-43-c：单元 → 课 → 该课掌握步骤。单元页是课列表，题目按课所挂知识点筛选。
   void _openUnit(UnitSpec spec) {
@@ -425,6 +444,7 @@ class _MathEntryState extends State<MathEntry> {
     if (_learned.contains(lessonId)) return;
     setState(() => _learned = {..._learned, lessonId});
     _learnRepo?.save(_learned);
+    _uploadProgress(); // 已学/练/闯也上传，换浏览器能取回
   }
 
   // 读取某单元某步骤的全部题目数据（未按课筛选）；该单元没有这种步骤时返回 null。
@@ -747,7 +767,7 @@ class _MathEntryState extends State<MathEntry> {
     setState(() => gained = _ledger.award(drafts));
     if (gained > 0) {
       _repo?.save(_ledger);
-      _uploader?.submit(_progressJson(MathProgress.fromLedger(_ledger)));
+      _uploadProgress();
     }
     if (gained > 0) _showXpGain(gained);
     // 等级只增不减，新开放的岛只提示一次。
