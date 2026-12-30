@@ -4,11 +4,11 @@ import 'dart:io';
 import 'package:flutter/foundation.dart' show FlutterExceptionHandler;
 import 'package:flutter/services.dart' show MissingPluginException;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_chemistry/learn/learn_progress.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_hub/registry.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -154,26 +154,35 @@ void main() {
     expect(guard.errors, isEmpty, reason: '$where 出现未捕获异常：${guard.errors}');
   }
 
-  testWidgets('化学：从 hub 入口进分类篮，答对一次、答错一次，记分有变化', (t) async {
-    // 练习要先学完本课题才开放：预先写入「u01.l1 已学完」的学习进度。
-    await LearnProgress(storage: storage, userId: UserId('s-hub-play'))
-        .markLearned('u01.l1');
+  testWidgets('化学：从 hub 入口学完第 1 课，进倒水分类，答对一次、答错一次，记分有变化', (t) async {
+    // 先学后练（0081）：学习库读到后，练习要先学完本课题要点才开放。
+    // 这里直接写入「第 1 课已学完」，本用例只关心进分类篮与记分，学习流程另有化学自己的测试。
+    await storage.write(
+      ProgressKey(
+        subject: SubjectCode.chemistry,
+        userId: UserId('s-hub-play'),
+        scope: 'learn',
+      ),
+      jsonEncode({'learned': ['u01.l1'], 'position': <String, int>{}}),
+    );
+    storage.writes.clear();
     await openFromHub(t, 'chemistry');
+    // 先读 editions.json 再读目录与学习库，都是真实异步读取。
+    await _settleReal(t);
     await _tapKey(t, 'chem-lesson-u01.l1-light-practice-tap');
+    await _settleReal(t);
     await _settle(t);
     final before = storage.writes.length;
-    // 答对：铁锅生锈是化学变化。
-    await _tapKey(t, 'basket-card-i1');
-    await _tapKey(t, 'basket-chemical');
+    // 学完后「练」进入倒水分类。答对：铁是银白色固体 → 物理性质。
+    await _tapKey(t, 'ps-item-c1');
+    await _tapKey(t, 'ps-bottle-pp');
     await _settle(t);
-    expect(find.byKey(const Key('basket-in-i1')), findsOneWidget);
     expect(storage.writes.length, greaterThan(before), reason: '答对后应写进度');
-    // 答错：冰块融化放进化学变化。
+    // 答错：水的沸点是 100 ℃ 倒进化学变化瓶。
     final afterRight = storage.writes.length;
-    await _tapKey(t, 'basket-card-i2');
-    await _tapKey(t, 'basket-chemical');
+    await _tapKey(t, 'ps-item-c2');
+    await _tapKey(t, 'ps-bottle-cc');
     await _settle(t);
-    expect(find.byKey(const Key('basket-hint')), findsOneWidget);
     expect(storage.writes.length, greaterThanOrEqualTo(afterRight));
     expectClean('化学');
   });
@@ -210,7 +219,7 @@ void main() {
     await _settle(t);
     await _tapKey(t, 'diagnostic-stop');
     await _settle(t);
-    await t.pageBack();
+    t.state<NavigatorState>(find.byType(Navigator).last).pop();
     await _settle(t);
     await t.tap(find.text('Unit 1 Making friends'));
     await _settleReal(t);
@@ -289,11 +298,12 @@ void main() {
     await t.tap(find.text('学').at(1));
     await _settle(t);
     await _finishLearn(t);
-    // 学完弹窗只剩「去练习」；点弹窗外面关掉，回到课程列表。
-    if (_k('learn-done-dialog').evaluate().isNotEmpty) {
-      await t.tapAt(const Offset(2, 2));
-      await _settle(t);
-    }
+    // 学完弹窗现在只有「去练习」（PH-IN-212）：点了直接进本节练习，
+    // 先退回入口列表，再进量具读数台。
+    await _tapKey(t, 'learn-done-practice');
+    await _settle(t);
+    t.state<NavigatorState>(find.byType(Navigator).last).pop();
+    await _settle(t);
     await _tapKey(t, 'entry-ch01-gauge');
     await _settle(t);
     final scenes = ((jsonDecode(

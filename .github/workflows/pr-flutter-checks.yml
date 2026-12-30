@@ -45,6 +45,8 @@ jobs:
           if echo "$CH" | grep -q '^packages/shared/'; then PKGS="$ALL"; else
             PKGS=""
             for d in $ALL; do echo "$CH" | grep -q "^$d/" && PKGS="$PKGS $d" || true; done
+            # 改了任何学科 app，都要加跑 apps/hub（五科首页/入口联测在 hub 里，换册 PR 曾因此漏测）
+            case " $PKGS " in *" apps/chinese "*|*" apps/english "*|*" apps/math "*|*" apps/physics "*|*" apps/chemistry "*) case " $PKGS " in *" apps/hub "*) ;; *) PKGS="apps/hub $PKGS";; esac;; esac
           fi
           echo "pkgs=$(echo $PKGS | xargs)" >> "$GITHUB_OUTPUT"
           echo "测试包：${PKGS:-无}"
