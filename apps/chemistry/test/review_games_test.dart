@@ -205,4 +205,21 @@ void main() {
     await t.scrollUntilVisible(find.text('仪器图鉴'), 300);
     expect(find.text('仪器图鉴'), findsOneWidget);
   });
+
+  testWidgets('选中的页签是绿底白字，其余页签深色字', (t) async {
+    await _open(t);
+    TextStyle? styleOf(String k, String label) => t
+        .widget<Text>(
+          find.descendant(
+            of: find.byKey(Key('review-tab-$k')),
+            matching: find.text(label),
+          ),
+        )
+        .style;
+    expect(styleOf('inst', '仪器点名')!.color, Colors.white);
+    expect(styleOf('pair', '单元配对')!.color, isNot(Colors.white));
+    await _tab(t, 'pair');
+    expect(styleOf('pair', '单元配对')!.color, Colors.white);
+    expect(styleOf('inst', '仪器点名')!.color, isNot(Colors.white));
+  });
 }
