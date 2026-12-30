@@ -1350,6 +1350,90 @@
    "knowledgePointsV1": [
     "english.g3.v1.u02.k009"
    ]
+  },
+  {
+   "id": "english.g3.pep.u02.ch301",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "I have a big family. 的意思是："
+   },
+   "options": [
+    {
+     "text": "我有一个大家庭。"
+    },
+    {
+     "text": "我有一个小家庭。"
+    },
+    {
+     "text": "我是一个大家庭。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "have 是有，big 是大的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k016"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u02.ch302",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "big 的意思是："
+   },
+   "options": [
+    {
+     "text": "大的"
+    },
+    {
+     "text": "小的"
+    },
+    {
+     "text": "新的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "big 是大的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k016"
+   ]
   }
  ]
 }

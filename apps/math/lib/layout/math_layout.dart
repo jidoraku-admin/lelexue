@@ -83,8 +83,15 @@ class MathSvg extends StatelessWidget {
 /// 任何屏高（含 360×640 小屏）下按钮都在屏内，孩子不会以为卡住。
 /// 出现或内容变化时，把自己滚进可见区（反馈文字别被固定按钮挡在屏外）。
 class MathEnsureVisible extends StatefulWidget {
-  const MathEnsureVisible({super.key, required this.child});
+  const MathEnsureVisible({
+    super.key,
+    required this.child,
+    this.enabled = true,
+  });
   final Widget child;
+
+  /// 为 false 时只是个透明外壳，不滚动。
+  final bool enabled;
 
   @override
   State<MathEnsureVisible> createState() => _MathEnsureVisibleState();
@@ -92,7 +99,7 @@ class MathEnsureVisible extends StatefulWidget {
 
 class _MathEnsureVisibleState extends State<MathEnsureVisible> {
   void _show() => WidgetsBinding.instance.addPostFrameCallback((_) {
-    if (mounted) {
+    if (mounted && widget.enabled) {
       Scrollable.ensureVisible(
         context,
         duration: const Duration(milliseconds: 200),
@@ -124,16 +131,32 @@ class MathPinnedActions extends StatelessWidget {
     required this.actions,
     this.horizontal = 24,
     this.header,
+    this.controller,
+    this.topPadding,
+    this.bottomPadding = 24,
   });
 
   final Widget content;
   final Widget actions;
+
+  /// 给了控制器就在滚动区右侧常显滚动条（矮屏上提示「下面还有」）。
+  final ScrollController? controller;
+
+  /// 滚动区上留白；不给就按有无 [header] 取 12 或 24。
+  final double? topPadding;
+
+  /// 滚动区下留白。
+  final double bottomPadding;
 
   /// 固定在顶部、不随内容滚动的部分（如题号和题干），反馈出现时题干不会滚出屏。
   final Widget? header;
 
   /// 内容区左右留白；窄屏上并排多列时可调小。
   final double horizontal;
+
+  Widget _maybeScrollbar(Widget child) => controller == null
+      ? child
+      : Scrollbar(controller: controller, thumbVisibility: true, child: child);
 
   @override
   Widget build(BuildContext context) => Column(
@@ -148,14 +171,17 @@ class MathPinnedActions extends StatelessWidget {
           ),
         ),
       Expanded(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(
-            horizontal,
-            header == null ? 24 : 12,
-            horizontal,
-            24,
+        child: _maybeScrollbar(
+          SingleChildScrollView(
+            controller: controller,
+            padding: EdgeInsets.fromLTRB(
+              horizontal,
+              topPadding ?? (header == null ? 24 : 12),
+              horizontal,
+              bottomPadding,
+            ),
+            child: content,
           ),
-          child: content,
         ),
       ),
       Padding(

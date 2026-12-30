@@ -13,6 +13,9 @@ import '../feedback/math_feedback.dart';
 import '../layout/math_layout.dart';
 import '../learn/learn_data.dart';
 import '../learn/learn_page.dart';
+import '../exam/math_exam_data.dart' show mathExamUnits;
+import '../exam/math_exam_gate.dart';
+import '../exam/math_exam_launch.dart';
 import 'lesson_manifest.dart';
 import 'final_map.dart';
 import 'lesson_progress.dart';
@@ -161,10 +164,14 @@ class LessonListPage extends StatefulWidget {
     this.storyFilm,
     this.storyBackendFactory,
     this.initialLesson,
+    this.openExam,
   });
 
   /// 首页「继续学」直达：单元页一加载完就打开这一课（课序号，从 1 起）；找不到这一课就停在课列表。
   final int? initialLesson;
+
+  /// 单元测试入口（MA-201）：为空或本单元未开放时不显示卡片。
+  final void Function(MathExamLaunch launch)? openExam;
 
   /// 本单元故事片（MA-53）；为空不显示「看故事」卡片。
   final StoryFilm? storyFilm;
@@ -382,6 +389,8 @@ class _LessonListPageState extends State<LessonListPage> {
               for (final lesson in lessonsOfUnit(widget.unitNo))
                 if (catalog.stepsOf(lesson).isNotEmpty)
                   _tile(catalog, lesson, starsOf, awarded),
+              if (widget.openExam != null && mathExamUnits.contains(widget.unitNo))
+                _examCard(catalog, starsOf),
             ],
           ),
         );
@@ -411,6 +420,38 @@ class _LessonListPageState extends State<LessonListPage> {
           fontSize: 16,
           fontWeight: FontWeight.w600,
           color: LxColors.textSecondary,
+        ),
+      ),
+    );
+  }
+
+  // MA-201：单元测试入口。没学完也可以进（先试试），提示还差几课。
+  Widget _examCard(LessonCatalog catalog, int Function(LessonSpec) starsOf) {
+    final readiness = mathUnitExamReadiness(
+      widget.unitNo,
+      starsOf,
+      unlockAll: widget.unlockAll,
+      hasItems: (l) => catalog.stepsOf(l).isNotEmpty,
+    );
+    return MathEntryCard(
+      key: Key('math-unit-exam-${widget.unitNo}'),
+      leading: Icons.edit_note,
+      title: '单元测试',
+      subtitle: readiness.ready
+          ? '这个单元都学会啦，来考一考，看看得多少分'
+          : '还有 ${readiness.remainingLessons} 课没到 2★，先学更稳；也可以先试试',
+      onTap: () => widget.openExam!(
+        MathExamLaunch(
+          unitNo: widget.unitNo,
+          readiness: readiness,
+          openLesson: (lessonId) {
+            for (final l in lessonsOfUnit(widget.unitNo)) {
+              if (learnLessonId(l) == lessonId) {
+                _openLesson(catalog, l);
+                return;
+              }
+            }
+          },
         ),
       ),
     );

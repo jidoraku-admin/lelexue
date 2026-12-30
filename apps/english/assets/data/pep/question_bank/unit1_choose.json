@@ -1610,6 +1610,132 @@
    "knowledgePointsV1": [
     "english.g3.v1.u01.k011"
    ]
+  },
+  {
+   "id": "english.g3.pep.u01.ch301",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "can 的意思是："
+   },
+   "options": [
+    {
+     "text": "会、能够"
+    },
+    {
+     "text": "去"
+    },
+    {
+     "text": "坐"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "can 表示「会、能」。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u01.k019"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u01.ch302",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想说「我会帮助别人」，应该说："
+   },
+   "options": [
+    {
+     "text": "I can help."
+    },
+    {
+     "text": "Help I can."
+    },
+    {
+     "text": "I help can."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I can + 动作词，表示我会做某事。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u01.k019"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u01.ch303",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "I can share. 的意思是："
+   },
+   "options": [
+    {
+     "text": "我会分享。"
+    },
+    {
+     "text": "我喜欢分享。"
+    },
+    {
+     "text": "我不会分享。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I can share. 是我会分享。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u01.k019"
+   ]
   }
  ]
 }

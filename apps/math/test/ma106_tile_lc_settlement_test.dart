@@ -35,6 +35,9 @@ void main() {
   });
 
   testWidgets('拼放「平均分成 6 格」的整条画成 1×6，不多画行列', (t) async {
+    t.view.physicalSize = const Size(390, 844); // 矮屏格子 34，这里按常规尺寸量
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
     await t.pumpWidget(
       const MaterialApp(
         home: Scaffold(

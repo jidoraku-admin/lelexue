@@ -25,6 +25,7 @@ class LearnScreen {
     this.check,
     this.keyPoints = const [],
     this.visual,
+    this.kps = const [],
   });
   final String type; // scene|demo|method|check|keypoints
   final String text;
@@ -37,17 +38,37 @@ class LearnScreen {
 
   /// 本屏配图或可拖演示编号（MA-130）；见 learn_visual.dart。
   final String? visual;
+
+  /// 本屏讲的知识点（完整编号，MA-204）；旧数据没有时为空。
+  final List<String> kps;
 }
 
 class LearnLesson {
-  const LearnLesson(this.lessonId, this.screens);
+  const LearnLesson(this.lessonId, this.screens, {this.kpNames = const {}});
   final String lessonId;
   final List<LearnScreen> screens;
+
+  /// 本课知识点名称（完整编号 → 名称，原创概括，MA-208 课末小结用）。
+  final Map<String, String> kpNames;
 
   List<String> get keyPoints => [
     for (final s in screens)
       if (s.type == 'keypoints') ...s.keyPoints,
   ];
+
+  /// 答错某知识点后要回看的屏（MA-204）：优先讲该点的「方法」屏，其次任何讲该点的屏
+  /// （不含检查屏和「本课要点」总览）；都没有就回本课第一屏，不崩。
+  int screenFor(String kpId) {
+    int firstOf(bool Function(LearnScreen) ok) =>
+        screens.indexWhere((s) => s.kps.contains(kpId) && ok(s));
+    final method = firstOf((s) => s.type == 'method');
+    if (method >= 0) return method;
+    final explain = firstOf(
+      (s) => s.type != 'keypoints' && s.type != 'check',
+    );
+    if (explain >= 0) return explain;
+    return 0;
+  }
 }
 
 /// 学页检查题选项排布（MA-91）：数据里答案多在第 1 项，按题干种子做确定性洗牌
@@ -110,13 +131,18 @@ Map<String, LearnLesson> parseLearnUnit(String raw) {
             keyPoints: [
               for (final k in (s['keyPoints'] as List? ?? const [])) '$k',
             ],
+            kps: [for (final k in (s['kps'] as List? ?? const [])) '$k'],
           ),
         );
       }
       if (screens.isEmpty) continue;
+      final names = l['kpNames'];
       out[l['lessonId'] as String] = LearnLesson(
         l['lessonId'] as String,
         screens,
+        kpNames: names is Map
+            ? {for (final e in names.entries) '${e.key}': '${e.value}'}
+            : const {},
       );
     }
     return out;
