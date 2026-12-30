@@ -54,6 +54,8 @@ class LearnPage extends StatefulWidget {
     required this.lesson,
     required this.onLearned,
     this.jumpTo = 0,
+    this.phase = 0,
+    this.onBackToQuestion,
     this.goal,
     this.unitNo,
     this.lessonNo,
@@ -77,6 +79,13 @@ class LearnPage extends StatefulWidget {
   final LearnLesson lesson;
   final VoidCallback onLearned;
   final int jumpTo;
+
+  /// 从练习（1）或闯（2）答错回来时的环节：步骤条保持原来的状态，「练」不显示未解锁。
+  final int phase;
+
+  /// 从练习/闯答错「回到学习」进来时给：屏内多一个「回到刚才那题」按钮，点后返回原题，
+  /// 练习页的题号、已答、得分原样保留（学页是压在练习页上的一层）。
+  final VoidCallback? onBackToQuestion;
 
   /// 本课学习目标（MA-51），只在第一屏显示；为空则不显示。
   final String? goal;
@@ -109,9 +118,21 @@ class _LearnPageState extends State<LearnPage> {
   late final LearnSpeaker _speaker = widget.speaker ?? createDeviceSpeaker();
   final ScrollController _scroll = ScrollController();
   bool _speakerHint = false;
+  bool _speakerFailed = false;
+
+  /// MA-301：朗读失败的提示改放在内容里；全局提示条会盖住「上一屏/下一屏」，
+  /// 失败登记后（下一帧，提示条已弹出）马上收起，只留页内这一句。
+  void _onAudioFailure() {
+    if (!mounted) return;
+    setState(() => _speakerFailed = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      AudioFailureReporter.messengerKey.currentState?.hideCurrentSnackBar();
+    });
+  }
 
   @override
   void dispose() {
+    AudioFailureReporter.count.removeListener(_onAudioFailure);
     _speaker.stop();
     _scroll.dispose();
     super.dispose();
@@ -145,6 +166,7 @@ class _LearnPageState extends State<LearnPage> {
   @override
   void initState() {
     super.initState();
+    AudioFailureReporter.count.addListener(_onAudioFailure);
     _explain = widget.explain;
     if (_explain == null) _loadExplain();
   }
@@ -211,7 +233,7 @@ class _LearnPageState extends State<LearnPage> {
     return LessonScaffold(
       subject: 'math',
       title: widget.title,
-      phase: 0,
+      phase: widget.phase,
       step: _i + 1,
       total: total,
       onClose: () => Navigator.of(context).maybePop(),
@@ -294,13 +316,25 @@ class _LearnPageState extends State<LearnPage> {
                                 (s.type == 'check' || s.type == 'keypoints') &&
                                 s.text == _typeLabels[s.type]))
                               _screenText(s.text, compact),
+                            if (_speakerFailed && !_speakerHint)
+                              const Padding(
+                                padding: EdgeInsets.only(bottom: 8),
+                                child: Text(
+                                  AudioFailureReporter.hint,
+                                  key: Key('learn-speaker-failed'),
+                                ),
+                              ),
                             if (_speakerHint)
                               const Text(
                                 '这台设备暂时不能朗读，请自己读一读。',
                                 key: Key('learn-speaker-hint'),
                               ),
                             const SizedBox(height: 8),
-                            if (learnVisualKnown(s.visual)) ...[
+                            // MA-301：矮屏上要点超过 4 条时不放配图，最后一条要点不再被「学会啦」盖在下面。
+                            if (learnVisualKnown(s.visual) &&
+                                !(compact &&
+                                    s.type == 'keypoints' &&
+                                    s.keyPoints.length > 4)) ...[
                               if (compact &&
                                   !learnDraggableIds.contains(s.visual))
                                 // 矮屏上静态配图等比收到 88 高，选项和按钮不再被推到底栏下面。
@@ -372,6 +406,15 @@ class _LearnPageState extends State<LearnPage> {
               },
             ),
           ),
+          if (widget.onBackToQuestion != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+              child: LxButton.secondary(
+                key: const Key('learn-back-to-question'),
+                label: '回到刚才那题',
+                onPressed: widget.onBackToQuestion,
+              ),
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: _last && _i > 0
@@ -579,6 +622,39 @@ class _LearnPageState extends State<LearnPage> {
     );
   }
 
+  /// 小检查选项：答对带 ✓（绿）；答错点的那项带 ✗ 并描红，同时把正确项标 ✓，
+  /// 不只靠颜色分辨（MA-301）。
+  Widget _checkOption(LearnCheck c, int i, String o, bool wrong) {
+    final picked = _picked == i;
+    final isAnswer = i == c.answer;
+    final mark = picked && !isAnswer
+        ? '✗ '
+        : ((picked && isAnswer) || (wrong && isAnswer))
+        ? '✓ '
+        : '';
+    final tile = ChoiceTile(
+      key: Key('learn-option-$i'),
+      subject: 'math',
+      label: '$mark$o',
+      state: picked
+          ? (isAnswer ? ChoiceState.correct : ChoiceState.selected)
+          : (wrong && isAnswer ? ChoiceState.correct : ChoiceState.normal),
+      onTap: () => setState(() => _picked = i),
+    );
+    if (picked && !isAnswer) {
+      return DecoratedBox(
+        key: Key('learn-option-wrong-$i'),
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: const Color(0xFFD64545), width: 2),
+        ),
+        child: tile,
+      );
+    }
+    return tile;
+  }
+
   Widget _check(LearnCheck c) {
     final wrong = _picked != null && _picked != c.answer;
     return Column(
@@ -589,15 +665,7 @@ class _LearnPageState extends State<LearnPage> {
         for (final (i, o) in c.options.indexed)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 4),
-            child: ChoiceTile(
-              key: Key('learn-option-$i'),
-              subject: 'math',
-              label: o,
-              state: _picked == i
-                  ? (i == c.answer ? ChoiceState.correct : ChoiceState.selected)
-                  : ChoiceState.normal,
-              onTap: () => setState(() => _picked = i),
-            ),
+            child: _checkOption(c, i, o, wrong),
           ),
         // MA-173：反馈位固定高度，答对/答错出现时上面的题和选项不位移。
         SizedBox(

@@ -224,4 +224,38 @@ void main() {
     expect(miss, 1);
     expect(find.textContaining('多了 1 份'), findsOneWidget);
   });
+
+  testWidgets('MA-302 360 宽：一行 12 格消行时淡出的旧行不溢出', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    LineClearEffects.enabled.value = true;
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: LineClearPage(
+            item: const LineClearItem(
+              id: 'w',
+              prompt: 'p',
+              capacities: [12],
+              pieces: [12],
+              knowledgePointId: 'math.g3.v1.u04.k004',
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.ensureVisible(find.byKey(const Key('lc-piece-0')));
+    await tester.tap(find.byKey(const Key('lc-piece-0')));
+    await tester.pump();
+    await tester.ensureVisible(find.byKey(const Key('lc-row-0')));
+    await tester.tap(find.byKey(const Key('lc-row-0')));
+    await tester.pump();
+    expect(find.byKey(const Key('lc-ghost')), findsOneWidget);
+    expect(tester.takeException(), isNull, reason: '不应有 RenderFlex overflowed');
+    final r = tester.getRect(find.byKey(const Key('lc-ghost')));
+    expect(r.right, lessThanOrEqualTo(360));
+    await tester.pump(const Duration(milliseconds: 450));
+  });
 }

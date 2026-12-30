@@ -3481,6 +3481,7 @@
           "深蓝的天空"
         ],
         "answerIndex": 0,
+        "why": "短文说“浅的地方清清的，能看见白色的沙子和小鱼”。",
         "knowledgePoints": [
           "chinese.g3.v1.u06.k214"
         ]
@@ -3494,6 +3495,7 @@
           "松树"
         ],
         "answerIndex": 0,
+        "why": "短文说“岛上长着许多椰子树”。",
         "knowledgePoints": [
           "chinese.g3.v1.u06.k214"
         ]
@@ -3507,6 +3509,7 @@
           "傍晚"
         ],
         "answerIndex": 2,
+        "why": "短文说渔民们“傍晚载着满满的鱼虾回来”，所以是傍晚回来。",
         "knowledgePoints": [
           "chinese.g3.v1.u06.k214"
         ]
@@ -3520,6 +3523,21 @@
           "山上的积雪"
         ],
         "answerIndex": 0,
+        "why": "短文先写小岛的海水和岛上的椰子树，再写渔民每天出海、傍晚满载回来，主要写的是小岛的海水和渔民的生活。",
+        "knowledgePoints": [
+          "chinese.g3.v1.u06.k214"
+        ]
+      },
+      {
+        "id": "r5",
+        "question": "清早和傍晚，渔民们各做什么？",
+        "options": [
+          "清早划船出海，傍晚载鱼虾回",
+          "清早回家睡觉，傍晚去出海",
+          "清早在岛上种树，傍晚去休息"
+        ],
+        "answerIndex": 0,
+        "why": "短文说渔民们“每天清早划着小船出海，傍晚载着满满的鱼虾回来”。",
         "knowledgePoints": [
           "chinese.g3.v1.u06.k214"
         ]

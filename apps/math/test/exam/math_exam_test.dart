@@ -25,6 +25,13 @@ Future<(ExamSpec, List<ExamQuestion>)> _load() async {
 
 void main() {
   group('数据', () {
+    test('第 1–7 单元题库校验：每个知识点有题、无超纲、单元对得上（MA-202）', () async {
+      final spec = await loadMathExamSpec(_read);
+      final bank = await loadMathExamBank([1, 2, 3, 4, 5, 6, 7], _read, (n) => unitSpecFor(n)?.dataFile);
+      final r = validateBank(spec, bank);
+      expect(r.errors, isEmpty, reason: r.errors.join('\n'));
+    });
+
     test('规则文件解析成功：七个单元、分界在上半册、第 3 单元 13 个知识点', () async {
       final (spec, _) = await _load();
       expect(spec.units.length, 7);
@@ -235,7 +242,9 @@ void main() {
         await t.tap(find.byKey(Key('exam-study-${weak.first}')));
         expect(studied, kp.lessonId);
 
-        // 换题重考：新卷与上一卷题不同。
+        // 换题重考：新卷与上一卷题不同。重考按钮在结果页上半部，先滚回顶部。
+        await t.drag(find.byType(Scrollable).first, const Offset(0, 5000));
+        await t.pumpAndSettle();
         await t.scrollUntilVisible(find.byKey(const Key('exam-retake')), 200, scrollable: find.byType(Scrollable).first);
         await t.ensureVisible(find.byKey(const Key('exam-retake')));
         await t.pumpAndSettle();
@@ -337,10 +346,107 @@ void main() {
       expect(got!.readiness.unlockAll, isTrue);
     });
 
-    testWidgets('样板只开第 3 单元：第 1 单元没有入口', (t) async {
-      await t.pumpWidget(page(1, unlockAll: true, open: (_) {}));
-      await t.pumpAndSettle();
-      expect(find.byKey(const Key('math-unit-exam-1')), findsNothing);
+    testWidgets('第 1–7 单元都有单元测试入口（MA-202）', (t) async {
+      for (final n in [1, 2, 3, 4, 5, 6, 7]) {
+        await t.pumpWidget(page(n, unlockAll: true, open: (_) {}));
+        await t.pumpAndSettle();
+        expect(find.byKey(Key('math-unit-exam-$n')), findsOneWidget, reason: '第 $n 单元');
+      }
     });
+  });
+
+  group('期中、期末整场流程（样板）', () {
+    Future<(ExamSpec, List<ExamQuestion>)> loadAll() async {
+      final spec = await loadMathExamSpec(_read);
+      final bank = await loadMathExamBank([1, 2, 3, 4, 5, 6, 7], _read, (n) => unitSpecFor(n)?.dataFile);
+      return (spec, bank);
+    }
+
+    for (final c in [
+      (ExamScope.midterm(), 30, '期中考试', {'u01', 'u02', 'u03', 'u04'}),
+      (ExamScope.final_(), 40, '期末考试', {'u01', 'u02', 'u03', 'u04', 'u05', 'u06', 'u07'}),
+    ]) {
+      testWidgets('${c.$3}：${c.$2} 题 → 交卷 → 评分 → 看错题 → 回去补学 → 换题重考', (t) async {
+        await t.binding.setSurfaceSize(const Size(360, 640));
+        addTearDown(() => t.binding.setSurfaceSize(null));
+        final (spec, bank) = await t.runAsync(loadAll) as (ExamSpec, List<ExamQuestion>);
+        final storage = InMemoryProgressStorage();
+        var seed = 20;
+        String? studied;
+        await t.pumpWidget(MaterialApp(
+          theme: UiTokens.theme(),
+          home: MathExamFlow(
+            scope: c.$1, title: c.$3, spec: spec, bank: bank,
+            userId: UserId('stu-1'), storage: storage,
+            readiness: const ExamReadiness(ready: true, remainingLessons: 0),
+            onStudyLesson: (l) => studied = l, onExit: () {},
+            seedOf: () => seed++, nowIso: () => '2026-12-30T00:00:00Z',
+          ),
+        ));
+        await t.pumpAndSettle();
+        // 开考页 golden（不含随机抽题，画面稳定）。
+        await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/math_exam_intro_${c.$2}.png'));
+        await t.tap(find.byKey(const Key('exam-start')));
+        await t.pumpAndSettle();
+        expect(find.text('第 1/${c.$2} 题'), findsOneWidget);
+
+        final paper = composeExam(spec: spec, scope: c.$1, bank: bank, seed: 20);
+        expect(paper.questions.length, c.$2);
+        expect(paper.questions.map((q) => q.unitId).toSet(), c.$4);
+        // 每个范围内单元至少 1 题；整卷满分 100。
+        expect(paper.points.fold<int>(0, (a, b) => a + b), 100);
+
+        // 前 3/4 按标准答案答，其余答错。
+        final right = (c.$2 * 3) ~/ 4;
+        Map<String, List<String>> given = {};
+        for (var i = 0; i < c.$2; i++) {
+          final q = paper.questions[i];
+          final want = i < right ? q.answers.single : q.options.firstWhere((o) => o != q.answers.single);
+          given[q.id] = [want];
+          expect(find.text(q.prompt), findsOneWidget, reason: '第 ${i + 1} 题');
+          await t.tap(find.text(want));
+          await t.pump();
+          expect(find.textContaining('答对'), findsNothing);
+          expect(find.textContaining('答错'), findsNothing);
+          if (i < c.$2 - 1) {
+            await t.tap(find.byKey(const Key('exam-next')));
+            await t.pumpAndSettle();
+          }
+        }
+        await t.tap(find.byKey(const Key('exam-submit')).first);
+        await t.pumpAndSettle();
+        await t.tap(find.byKey(const Key('exam-confirm-submit')));
+        await t.pumpAndSettle();
+
+        final expected = scoreExam(paper, given, spec.defaults);
+        expect(find.text('${expected.score} 分'), findsOneWidget);
+        final h = await ExamHistoryStore(storage: storage, subject: SubjectCode.math, userId: UserId('stu-1')).load(c.$1);
+        expect(h.attempts.single.score, expected.score);
+
+        // 看错题：每题讲解在结果页里，错题能点开看正确答案。
+        expect(expected.items.where((i) => !i.correct), isNotEmpty);
+        // 补学：没掌握的点跳到所在课。
+        final weak = expected.unmasteredKpIds;
+        expect(weak, isNotEmpty);
+        final kp = [for (final u in spec.units) ...u.points].firstWhere((p) => p.kpId == weak.first);
+        await t.scrollUntilVisible(find.byKey(Key('exam-study-${weak.first}')), 200, scrollable: find.byType(Scrollable).first);
+        await t.ensureVisible(find.byKey(Key('exam-study-${weak.first}')));
+        await t.pumpAndSettle();
+        await t.tap(find.byKey(Key('exam-study-${weak.first}')));
+        expect(studied, kp.lessonId);
+
+        // 换题重考：新卷整套换，错过的点优先。
+        // 重考按钮在结果页上半部，先滚回顶部。
+        await t.drag(find.byType(Scrollable).first, const Offset(0, 5000));
+        await t.pumpAndSettle();
+        await t.scrollUntilVisible(find.byKey(const Key('exam-retake')), 200, scrollable: find.byType(Scrollable).first);
+        await t.ensureVisible(find.byKey(const Key('exam-retake')));
+        await t.pumpAndSettle();
+        await t.tap(find.byKey(const Key('exam-retake')));
+        await t.pumpAndSettle();
+        expect(find.text('第 1/${c.$2} 题'), findsOneWidget);
+        expect(t.takeException(), isNull);
+      });
+    }
   });
 }

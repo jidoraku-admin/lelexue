@@ -97,7 +97,7 @@ class _BasketPageState extends State<BasketPage> {
       return LessonScaffold(
         subject: 'chemistry',
         title: q.title,
-        report: ChemReportButton(targetId: q.title),
+        report: ChemReportButton(targetId: q.title, questionId: q.id),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: Padding(
@@ -123,7 +123,7 @@ class _BasketPageState extends State<BasketPage> {
       return LessonScaffold(
         subject: 'chemistry',
         title: q.title,
-        report: ChemReportButton(targetId: q.title),
+        report: ChemReportButton(targetId: q.title, questionId: q.id),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
@@ -140,7 +140,7 @@ class _BasketPageState extends State<BasketPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: q.title,
-      report: ChemReportButton(targetId: q.title),
+      report: ChemReportButton(targetId: q.title, questionId: q.id),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(

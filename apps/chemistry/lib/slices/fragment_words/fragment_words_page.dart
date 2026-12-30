@@ -139,7 +139,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
       return LessonScaffold(
         subject: 'chemistry',
         title: lv.title,
-        report: ChemReportButton(targetId: lv.title),
+        report: ChemReportButton(targetId: lv.title, questionId: lv.id),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
@@ -156,7 +156,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
     return LessonScaffold(
       subject: 'chemistry',
       title: lv.title,
-      report: ChemReportButton(targetId: lv.title),
+      report: ChemReportButton(targetId: lv.title, questionId: lv.id),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(

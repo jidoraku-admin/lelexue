@@ -109,6 +109,22 @@ Future<bool> _realDrag(
   return false;
 }
 
+/// 连续答错两次后：出现「回到学习」提示，点按钮调一次回调，页面还在，可以接着玩（C-IN-284）。
+Future<void> _expectBackToLearn(
+  WidgetTester t,
+  String id,
+  List<int> backs,
+) async {
+  expect(
+    find.byKey(const Key('game-step-down-hint')),
+    findsOneWidget,
+    reason: '$id 连错两次应出现回到学习',
+  );
+  await _tapKey(t, 'game-back-to-learn');
+  expect(backs.length, 1, reason: '$id 点回到学习应调一次回调');
+  backs.clear();
+}
+
 void main() {
   for (final e in _sizes.entries) {
     group('玩到结算 · ${e.key}', () {
@@ -120,6 +136,7 @@ void main() {
             .where((f) => f.path.contains('chemistry_pour_sort'))
             .toList();
         final seen = <String>{};
+        final backs = <int>[];
         var n = 0;
         final noWrong = <String>[];
         for (final f in files) {
@@ -130,6 +147,7 @@ void main() {
               MaterialApp(
                 home: PourSortPage(
                   key: ValueKey(l.id),
+                  onBackToLearn: () => backs.add(1),
                   scoring: ChemistryScoring(userId: UserId('u')),
                   level: l,
                 ),
@@ -147,6 +165,9 @@ void main() {
                 findsOneWidget,
                 reason: '${l.id} 倒错后应有讲解',
               );
+              await _tapKey(t, 'ps-item-${first.id}');
+              await _tapKey(t, 'ps-bottle-${bads.first.id}');
+              await _expectBackToLearn(t, l.id, backs);
             }
             for (final i in l.items) {
               await _tapKey(t, 'ps-item-${i.id}');
@@ -393,11 +414,13 @@ void main() {
         final qs = parseBasketQuestions(_file('chemistry_basket.json'));
         expect(qs.length, greaterThan(5));
         final needTap = <String>[];
+        final backs = <int>[];
         for (final q in qs) {
           await t.pumpWidget(
             MaterialApp(
               home: BasketPage(
                 key: ValueKey(q.id),
+                onBackToLearn: () => backs.add(1),
                 scoring: ChemistryScoring(userId: UserId('u')),
                 question: q,
               ),
@@ -425,6 +448,8 @@ void main() {
             findsOneWidget,
             reason: '${q.id} 放错后应有提示',
           );
+          await put(group.first.id, wrong.id);
+          await _expectBackToLearn(t, q.id, backs);
           for (final i in group) {
             await put(i.id, i.basketId);
           }
@@ -713,11 +738,13 @@ void main() {
       testWidgets('三合一消除：全部关卡', (t) async {
         await _size(t, e.value);
         final lv = parseTripleLevels(_file('chemistry_triple_match.json'));
+        final backs = <int>[];
         for (final l in lv) {
           await t.pumpWidget(
             MaterialApp(
               home: TripleMatchPage(
                 key: ValueKey(l.id),
+                onBackToLearn: () => backs.add(1),
                 scoring: ChemistryScoring(userId: UserId('u')),
                 level: l,
               ),
@@ -732,6 +759,10 @@ void main() {
             findsOneWidget,
             reason: '${l.id} 凑错后应有提示',
           );
+          await _tapKey(t, 'tm-card-${g[0].id}-name');
+          await _tapKey(t, 'tm-card-${g[0].id}-symbol');
+          await _tapKey(t, 'tm-card-${g[1].id}-picture');
+          await _expectBackToLearn(t, l.id, backs);
           for (final x in g) {
             for (final k in ['name', 'symbol', 'picture']) {
               await _tapKey(t, 'tm-card-${x.id}-$k');
@@ -748,11 +779,13 @@ void main() {
       testWidgets('碎片拼词：全部关卡', (t) async {
         await _size(t, e.value);
         final lv = parseFragmentLevels(_file('chemistry_fragment_words.json'));
+        final backs = <int>[];
         for (final l in lv) {
           await t.pumpWidget(
             MaterialApp(
               home: FragmentWordsPage(
                 key: ValueKey(l.id),
+                onBackToLearn: () => backs.add(1),
                 scoring: ChemistryScoring(userId: UserId('u')),
                 level: l,
               ),
@@ -782,6 +815,8 @@ void main() {
               findsOneWidget,
               reason: '${l.id} 拼错后应有提示',
             );
+            await spell(wrong);
+            await _expectBackToLearn(t, l.id, backs);
           }
           for (final tg in l.targets) {
             await _tapKey(t, 'fw-target-${tg.id}');

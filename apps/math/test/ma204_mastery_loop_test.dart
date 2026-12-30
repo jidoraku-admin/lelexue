@@ -90,21 +90,23 @@ void main() {
     expect(backs, [1]);
     await t.tap(find.text('我知道了'));
     await t.pump();
-    // 第 2 题（乙点）答错：回乙点屏（序号 2）。
+    // 答错后紧接着补做的是同点备用题，不是原题，也不是顺序的下一题。
+    expect(find.text('题a-v1'), findsOneWidget);
+    expect(find.text('题a1'), findsNothing);
+    expect(find.text('补做同一个点的另一道题'), findsOneWidget);
+    await t.tap(find.byKey(const Key('option-对')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('math-next-item')));
+    await t.pump();
+    // 第 2 题（乙点）答错：回乙点屏（序号 2），接着补做乙点备用题；进度仍是「第 2 / 2 题」。
     expect(find.text('题b1'), findsOneWidget);
+    expect(find.text('第 2 / 2 题'), findsOneWidget);
     await t.tap(find.byKey(const Key('option-错')));
     await t.pump();
     await t.tap(find.byKey(const Key('learn-back')));
     await t.pump();
     expect(backs, [1, 2]);
     await t.tap(find.text('我知道了'));
-    await t.pump();
-    // 队尾补做的是同点备用题，不是原题。
-    expect(find.text('题a-v1'), findsOneWidget);
-    expect(find.text('题a1'), findsNothing);
-    await t.tap(find.byKey(const Key('option-对')));
-    await t.pump();
-    await t.tap(find.byKey(const Key('math-next-item')));
     await t.pump();
     expect(find.text('题b-v1'), findsOneWidget);
     await t.tap(find.byKey(const Key('option-对')));
@@ -113,6 +115,8 @@ void main() {
     await t.pumpAndSettle();
     // 课末：按点小结，只含做过的点。
     expect(find.byKey(const Key('summary')), findsOneWidget);
+    // MA-191：「一次答对」分母只算本轮实际题数（2 题），不含补做的备用题。
+    expect(find.text('本轮答对 0 / 2 题'), findsOneWidget);
     expect(find.text('从正面看'), findsWidgets);
     expect(summary, isNotNull);
     expect(summary!.points.map((p) => p.knowledgePointId), [_a, _b]);

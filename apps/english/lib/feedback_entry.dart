@@ -18,13 +18,14 @@ const englishFeedbackTemplates = FeedbackTemplatePack(
   ratingExample: '我觉得这个玩法好懂，因为单词和图片对得很清楚。',
 );
 
-/// 玩法页顶栏入口。[gameId] 为玩法 id；[stateId] 为本题状态标识；
+/// 玩法页顶栏入口。[gameId] 为玩法 id；[questionId] 为当前题或句子的 id（带上后后台能对到具体哪一题）；[stateId] 为本题状态标识；
 /// [recentOps] 返回最近操作（至多 5 步，只记类型与选项编号），点开时才取。
 Widget englishReportButton({
   required String gameId,
   String? unit,
   String? lesson,
   String Function()? stateId,
+  String? questionId,
   List<String> Function()? recentOps,
   List<FeedbackElement> elements = const [
     FeedbackElement('question', '题目'),
@@ -44,7 +45,8 @@ Widget englishReportButton({
     targetId: gameId,
     unit: unit,
     lesson: lesson,
-    sceneId: stateId?.call() ?? 'game:$gameId',
+    sceneId:
+        stateId?.call() ?? (questionId != null ? '$gameId:$questionId' : 'game:$gameId'),
     recentOps: recentOps?.call() ?? const [],
     elements: elements,
   ),

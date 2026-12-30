@@ -13,6 +13,7 @@ import '../mastery/mastery_tracker.dart';
 import 'angle_judge.dart';
 import 'build_button_theme.dart';
 import 'math_settlement.dart';
+import 'math_verdict.dart';
 
 /// 摆出的卡拼成的角：直角卡 90°、半直角卡 45°，依次接在同一个顶点上（只画图，不写度数）。
 class AnglePreview extends StatelessWidget {
@@ -155,10 +156,12 @@ class AnglePracticeLoader extends StatelessWidget {
     super.key,
     required this.loadSource,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
 
   final Future<String> Function() loadSource;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+  final VoidCallback? onBackToLearn;
 
   @override
   Widget build(BuildContext context) {
@@ -185,6 +188,7 @@ class AnglePracticeLoader extends StatelessWidget {
         return AnglePracticePage(
           items: parseAngleItems(snap.data!),
           onMasteryDrafts: onMasteryDrafts,
+          onBackToLearn: onBackToLearn,
         );
       },
     );
@@ -197,11 +201,15 @@ class AnglePracticePage extends StatefulWidget {
     required this.items,
     this.tracker,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
 
   final List<AngleItem> items;
   final MasteryTracker? tracker;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+
+  /// 答错时「回去看讲解」的入口（MA-303）。
+  final VoidCallback? onBackToLearn;
 
   @override
   State<AnglePracticePage> createState() => _AnglePracticePageState();
@@ -339,10 +347,21 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
           if (_feedback != null) ...[
             const SizedBox(height: 8),
             MathEnsureVisible(
-              child: Text(_feedback!, key: const Key('angle-feedback')),
+              child: MathVerdict(
+                ok: _engine.completed,
+                child: Text(_feedback!, key: const Key('angle-feedback')),
+              ),
             ),
           ],
-          if (hint != null) Text('视视提示：$hint', key: const Key('angle-hint')),
+          if (_feedback != null && !_engine.completed)
+            MathWrongHelp(
+              hint: item.hint,
+              hintKey: const Key('angle-hint'),
+              onBackToLearn: widget.onBackToLearn,
+              backKey: const Key('angle-learn'),
+            )
+          else if (hint != null)
+            Text('视视提示：$hint', key: const Key('angle-hint')),
         ],
       ),
       actions: _engine.completed

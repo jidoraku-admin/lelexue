@@ -37,9 +37,8 @@ class _P2SlopeLabLoaderState extends State<P2SlopeLabLoader> {
     _future ??= DefaultAssetBundle.of(context)
         .loadString(physicsData('slopelab-ch01.json'))
         .then(
-          (s) => Map<String, String>.from(
-            (jsonDecode(s) as Map)['texts'] as Map,
-          ),
+          (s) =>
+              Map<String, String>.from((jsonDecode(s) as Map)['texts'] as Map),
         );
   }
 
@@ -72,6 +71,8 @@ class P2SlopeLabPage extends StatefulWidget {
 
 class _P2SlopeLabPageState extends State<P2SlopeLabPage> {
   final _ctl = TextEditingController();
+  double _stepVal = 0;
+  String _stepUnit = 'm/s';
   double? _s1, _t1, _s2, _t2;
   int _ask = 0; // 0..2 三问，3 = 结束
   SpeedJudgement? _last;
@@ -110,8 +111,43 @@ class _P2SlopeLabPageState extends State<P2SlopeLabPage> {
   void _nextAsk() => setState(() {
     _ask++;
     _last = null;
+    _stepVal = 0;
     _ctl.clear();
   });
+
+  // 手机上输入框偶尔点不中，这里提供点按调数值和单位的办法，结果写进同一个输入框。
+  void _bump(double d) => setState(() {
+    _stepVal = ((_stepVal + d).clamp(0.0, 99.0) * 100).round() / 100;
+    _ctl.text = '${_stepVal.toStringAsFixed(2)} $_stepUnit';
+    _last = null;
+  });
+
+  void _pickUnit(String u) => setState(() {
+    _stepUnit = u;
+    _ctl.text = '${_stepVal.toStringAsFixed(2)} $u';
+    _last = null;
+  });
+
+  Widget _stepper() => Wrap(
+    spacing: 8,
+    runSpacing: 8,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
+      for (final d in const [-0.1, -0.01, 0.01, 0.1])
+        OutlinedButton(
+          key: Key('slope-step-${d > 0 ? 'p' : 'm'}${d.abs()}'),
+          onPressed: () => _bump(d),
+          child: Text(d > 0 ? '+${d.toString()}' : d.toString()),
+        ),
+      for (final u in const ['m/s', 'cm/s', 'km/h'])
+        ChoiceChip(
+          key: Key('slope-unit-$u'),
+          label: Text(u),
+          selected: _stepUnit == u,
+          onSelected: (_) => _pickUnit(u),
+        ),
+    ],
+  );
 
   String _fb(SpeedJudgement j) => _t(switch (j) {
     SpeedJudgement.correct => 'feedbackCorrect',
@@ -212,6 +248,8 @@ class _P2SlopeLabPageState extends State<P2SlopeLabPage> {
             hint: _t('answerHint'),
           ),
           const SizedBox(height: 8),
+          _stepper(),
+          const SizedBox(height: 8),
           if (_last != null)
             Text(
               _fb(_last!),
@@ -244,7 +282,9 @@ class _P2SlopeLabPageState extends State<P2SlopeLabPage> {
     results: List.of(_results),
     summaryLine:
         '${_t('summary', {'correct': _results.where((x) => x).length, 'total': _results.length})} ${_t('afterAll')}',
-    learned: [SettlementLearnedItem(title: _t('title'), explanation: _t('learn'))],
+    learned: [
+      SettlementLearnedItem(title: _t('title'), explanation: _t('learn')),
+    ],
     onNext: () => Navigator.of(context).maybePop(),
     onBackToLesson: () => Navigator.of(context).maybePop(),
   );
