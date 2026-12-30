@@ -17,6 +17,8 @@ class LessonLights extends StatelessWidget {
     this.learnHint = '本课没有学习内容',
     this.practiceHint = '先学完再练',
     this.challengeHint = '先练再闯',
+    this.practiceNeed,
+    this.challengeNeed,
   });
 
   final String lessonId;
@@ -32,6 +34,10 @@ class LessonLights extends StatelessWidget {
   final String learnHint;
   final String practiceHint;
   final String challengeHint;
+
+  /// 灯没亮时写在灯下面的一行条件（为 null 不写）；让孩子知道还差什么，不白做。
+  final String? practiceNeed;
+  final String? challengeNeed;
 
   Widget _light(
     BuildContext context,
@@ -87,18 +93,42 @@ class LessonLights extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 8),
-    child: Wrap(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _light(context, 'learn', '学', learned, onLearn, learnHint),
-        _light(context, 'practice', '练', practiced, onPractice, practiceHint),
-        if (challengeOpen)
-          _light(
-            context,
-            'challenge',
-            '闯',
-            challenged,
-            onChallenge,
-            challengeHint,
+        Wrap(
+          children: [
+            _light(context, 'learn', '学', learned, onLearn, learnHint),
+            _light(
+              context,
+              'practice',
+              '练',
+              practiced,
+              onPractice,
+              practiceHint,
+            ),
+            if (challengeOpen)
+              _light(
+                context,
+                'challenge',
+                '闯',
+                challenged,
+                onChallenge,
+                challengeHint,
+              ),
+          ],
+        ),
+        if (!practiced && practiceNeed != null)
+          Text(
+            practiceNeed!,
+            key: Key('chem-lesson-$lessonId-practice-need'),
+            style: const TextStyle(fontSize: 12, color: LxColors.textSecondary),
+          )
+        else if (!challenged && challengeOpen && challengeNeed != null)
+          Text(
+            challengeNeed!,
+            key: Key('chem-lesson-$lessonId-challenge-need'),
+            style: const TextStyle(fontSize: 12, color: LxColors.textSecondary),
           ),
       ],
     ),
