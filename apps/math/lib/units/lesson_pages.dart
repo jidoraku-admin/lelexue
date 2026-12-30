@@ -157,7 +157,11 @@ String rotateForChallenge(String source) {
   }
 }
 
-String starText(int stars) => '★' * stars + '☆' * (2 - stars);
+/// 课行星星：只画 2 颗，2 颗就是本课满星；3★ 暂未启用，页面上不提（总监 12-30 裁定）。
+String starText(int stars) {
+  final s = stars.clamp(0, 2);
+  return '★' * s + '☆' * (2 - s);
+}
 
 /// 单元页：课列表。
 class LessonListPage extends StatefulWidget {
@@ -871,7 +875,8 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                     ? Icons.play_circle_outline
                     : Icons.lock_outline,
                 title: kind.label,
-                trailing: kind == LessonStepKind.observe && _lamps.practice
+                trailing: kind == LessonStepKind.observe &&
+                        (_lamps.practice || _lamps.dare)
                     ? '✓'
                     : kind == LessonStepKind.apply && _lamps.dare
                     ? '✓'
