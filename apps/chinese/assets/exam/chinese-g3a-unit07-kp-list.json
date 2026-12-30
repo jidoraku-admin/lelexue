@@ -1,0 +1,88 @@
+{
+ "_meta": {
+  "subject": "chinese",
+  "grade": 3,
+  "volume": 1,
+  "unit": "u07",
+  "note": "kp id 格式 zh.g3a.u07.lNN.<type>，lNN 为本单元内第 NN 项（l01 起，按课文顺序，园地/习作单元排在课文之后），lesson 字段为教材课号；type: pinyin 字音/word 词语/sentence 句子/extend 积累运用/element 语文要素"
+ },
+ "knowledgePoints": [
+  {
+   "id": "zh.g3a.u07.l01.pinyin",
+   "name": "第20课 古诗三首·字音",
+   "lesson": "20",
+   "type": "pinyin",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u07.l01.word",
+   "name": "第20课 古诗三首·词语",
+   "lesson": "20",
+   "type": "word",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u07.l01.sentence",
+   "name": "第20课 古诗三首·句子",
+   "lesson": "20",
+   "type": "sentence",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u07.l02.pinyin",
+   "name": "第21课 大自然的声音·字音",
+   "lesson": "21",
+   "type": "pinyin",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u07.l02.word",
+   "name": "第21课 大自然的声音·词语",
+   "lesson": "21",
+   "type": "word",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u07.l02.sentence",
+   "name": "第21课 大自然的声音·句子",
+   "lesson": "21",
+   "type": "sentence",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u07.l03.pinyin",
+   "name": "第22课 读不完的大书·字音",
+   "lesson": "22",
+   "type": "pinyin",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u07.l03.word",
+   "name": "第22课 读不完的大书·词语",
+   "lesson": "22",
+   "type": "word",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u07.l03.sentence",
+   "name": "第22课 读不完的大书·句子",
+   "lesson": "22",
+   "type": "sentence",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u07.l04.extend",
+   "name": "语文园地七·积累运用",
+   "lesson": "园地七",
+   "type": "extend",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u07.l04.element",
+   "name": "语文园地七·语文要素（积累生动语言）",
+   "lesson": "园地七",
+   "type": "element",
+   "itemCount": 3
+  }
+ ]
+}

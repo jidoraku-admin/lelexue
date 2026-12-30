@@ -89,7 +89,7 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
     try {
       final b = widget.backendFactory();
       _backend = b;
-      await b.open(uri); // 只打开，不自动播放
+      await b.open(uri).timeout(kFilmOpenTimeout); // 只打开，不自动播放
       if (_start > Duration.zero) await b.seekTo(_start); // 本课这段的起点
       if (!mounted) return;
       b.addListener(_tick);
@@ -174,6 +174,12 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
     }
   }
 
+  /// 封面图地址（同名 jpg）；没配置片子地址或不是 mp4 时为 null。
+  Uri? _coverUri() {
+    final c = _clip?.coverPath;
+    return c == null ? null : StoryFilmConfig.resolve(c);
+  }
+
   Widget _video(StoryFilmBackend b) {
     final clip = _clip!;
     final total = b.duration > Duration.zero ? b.duration : clip.duration;
@@ -213,17 +219,25 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
                         setState(() => _everPlayed = true);
                         _guard(b.play);
                       },
-                      child: const Center(
-                        child:
-                            Column(mainAxisSize: MainAxisSize.min, children: [
-                          Icon(Icons.play_circle_fill,
-                              size: 64, color: LxColors.brandStart),
-                          SizedBox(height: 6),
-                          Text('点这里开始看',
-                              style: TextStyle(
-                                  fontSize: 18, color: LxColors.text)),
-                        ]),
-                      ),
+                      child: Stack(fit: StackFit.expand, children: [
+                        if (_coverUri() case final cover?)
+                          Image.network(cover.toString(),
+                              key: const Key('explainVideoCoverImage'),
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) =>
+                                  const SizedBox.shrink()),
+                        const Center(
+                          child:
+                              Column(mainAxisSize: MainAxisSize.min, children: [
+                            Icon(Icons.play_circle_fill,
+                                size: 64, color: LxColors.brandStart),
+                            SizedBox(height: 6),
+                            Text('点这里开始看',
+                                style: TextStyle(
+                                    fontSize: 18, color: LxColors.text)),
+                          ]),
+                        ),
+                      ]),
                     ),
                   ),
               ]),
@@ -260,6 +274,7 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
       ),
       Row(children: [
         Expanded(
+          flex: 4,
           child: LxButton.primary(
               label: b.isPlaying ? '暂停' : (pos > _start ? '继续' : '播放'),
               onPressed: () {
@@ -274,18 +289,23 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
         ),
         const SizedBox(width: 8),
         Expanded(
+          flex: 4,
           child: LxButton.secondary(
               label: '重看', onPressed: () => _playFromStart(b)),
         ),
+        // 三个按钮同排：手机 360×640 下少占一行，「看整部」不再被底部「下一屏」遮住。
+        if (clip.hasRange) ...[
+          const SizedBox(width: 8),
+          Expanded(
+            flex: 5,
+            child: LxButton.secondary(
+              key: Key(_whole ? 'explainLessonPart' : 'explainWholeFilm'),
+              label: _whole ? '只看本课' : '看整部',
+              onPressed: () => _setWhole(b, !_whole),
+            ),
+          ),
+        ],
       ]),
-      if (clip.hasRange) ...[
-        const SizedBox(height: 8),
-        LxButton.secondary(
-          key: Key(_whole ? 'explainLessonPart' : 'explainWholeFilm'),
-          label: _whole ? '只看本课' : '看整部',
-          onPressed: () => _setWhole(b, !_whole),
-        ),
-      ],
     ]);
   }
 

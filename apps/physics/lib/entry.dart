@@ -621,7 +621,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     final unit = PhysicsCatalog.current.unit(ch);
     final label = unit.bossTitle;
     void onPassed() => _bossPassed(ch);
-    final Widget page = _bossPage(unit.bossPage, onPassed);
+    final Widget page = _bossPage(
+      unit.bossPage,
+      onPassed,
+      asset: unit.bossAsset,
+      chapter: ch,
+    );
     final done = _progress.bosses.contains(ch);
     return (
       key: Key('entry-boss-$ch'),
@@ -1513,7 +1518,12 @@ final BossStory _gemBossStory = (
   animationKey: echoAnimationKey,
 );
 
-Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
+Widget _bossPage(
+  String code,
+  VoidCallback onPassed, {
+  String asset = '',
+  int chapter = 1,
+}) => switch (code) {
   // PH-IN-110：各章 Boss 改为「归类闯关」（拖卡片进筐），只换章数据。
   'ch01_boss' => BasketBossLoader(
     assetName: 'bossbasket-ch01.json',
@@ -1574,6 +1584,13 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
     assetName: 'bossbasket-ch06.json',
     chapter: 6,
     story: _gemBossStory,
+    onPassed: onPassed,
+  ),
+  // 通用归类 Boss：目录 boss.asset 给出数据文件，换册新章不用改代码；
+  // 页码未知但写了 asset 时同样按归类 Boss 处理，没有 asset 才显示「暂未开放」。
+  _ when asset.isNotEmpty => BasketBossLoader(
+    assetName: asset,
+    chapter: chapter,
     onPassed: onPassed,
   ),
   _ => Builder(

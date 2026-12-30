@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "subject": "chinese",
+  "defaultEdition": "tongbian",
+  "defaultVolume": "g3a",
+  "editions": [
+    {
+      "code": "tongbian",
+      "name": "统编版",
+      "grades": [
+        {
+          "grade": 3,
+          "name": "三年级",
+          "stage": "primary",
+          "volumes": [
+            {
+              "code": "g3a",
+              "name": "上册",
+              "catalog": "tongbian/g3a/catalog.json",
+              "status": "published"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

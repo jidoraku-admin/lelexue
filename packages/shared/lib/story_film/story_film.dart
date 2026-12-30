@@ -61,6 +61,17 @@ class StoryFilm {
   final Duration duration;
   final List<StoryFilmCue> cues;
   final String? coverUrl;
+
+  /// 封面地址：数据里写了 cover 就用它；没写时按片子地址推出——同目录同名，把 .mp4 换成 .jpg
+  /// （例：en/en-u1-story-01-xxx-v6.mp4 → en/en-u1-story-01-xxx-v6.jpg）。取不到图时卡片退回灰底图标。
+  String? get effectiveCoverUrl {
+    final c = coverUrl;
+    if (c != null && c.isNotEmpty) return c;
+    return url.toLowerCase().endsWith('.mp4')
+        ? '${url.substring(0, url.length - 4)}.jpg'
+        : null;
+  }
+
   final int version;
 
   /// 没有这一项（null）就不显示卡片。字段缺失或类型不对时也返回 null，不抛错。
@@ -95,6 +106,9 @@ class StoryFilm {
     return null;
   }
 }
+
+/// 打开片子的等待上限：超过就按打不开处理，收起成一行提示。
+const Duration kFilmOpenTimeout = Duration(seconds: 12);
 
 /// 播放后端抽象：应用侧用 video_player 等实现，共通包不绑定具体插件，测试用假实现。
 /// 约定：网页与手机都要支持直接播放与拖动进度（seekTo）。

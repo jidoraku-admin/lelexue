@@ -140,8 +140,10 @@ class _ChangeAnimationState extends State<ChangeAnimation> {
             key: const Key('change-caption'),
             style: const TextStyle(color: LxColors.text, fontSize: 16),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
             children: [
               LxButton.secondary(
                 key: const Key('change-prev'),

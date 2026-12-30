@@ -124,7 +124,7 @@ class _SimShellState extends State<_SimShell> {
                   FilledButton(
                     key: const Key('sim-next'),
                     onPressed: () => setState(() => _done = true),
-                    child: const Text('看本局结算'),
+                    child: const Text(UxLabels.viewResult),
                   ),
               ],
             ),

@@ -11,10 +11,10 @@
       "safety": "用排水法收集氧气结束时，先把导管移出水面，再熄灭酒精灯，防止水倒吸；仅作示意，不在家操作。",
       "options": {
         "slots": [
-          { "id": "sl1", "acceptsKind": ["vessel"], "x": 0.15, "y": 0.60, "w": 0.2, "h": 0.25 },
-          { "id": "sl2", "acceptsKind": ["feed"], "x": 0.15, "y": 0.15, "w": 0.2, "h": 0.25 },
-          { "id": "sl3", "acceptsKind": ["stopper"], "x": 0.42, "y": 0.35, "w": 0.2, "h": 0.25 },
-          { "id": "sl4", "acceptsKind": ["collector"], "x": 0.70, "y": 0.55, "w": 0.2, "h": 0.25 }
+          { "id": "sl1", "label": "盛水的容器", "acceptsKind": ["vessel"], "x": 0.15, "y": 0.60, "w": 0.2, "h": 0.25 },
+          { "id": "sl2", "label": "导管口的位置", "acceptsKind": ["feed"], "x": 0.15, "y": 0.15, "w": 0.2, "h": 0.25 },
+          { "id": "sl3", "label": "试管口的塞子", "acceptsKind": ["stopper"], "x": 0.42, "y": 0.35, "w": 0.2, "h": 0.25 },
+          { "id": "sl4", "label": "收集用的集气瓶", "acceptsKind": ["collector"], "x": 0.70, "y": 0.55, "w": 0.2, "h": 0.25 }
         ],
         "parts": [
           { "id": "p1", "kind": "vessel", "label": "水槽（盛有水）", "hint": "排水法要在水槽里进行，水槽中要有水" },
@@ -40,11 +40,11 @@
       "safety": "加热时不要触碰灯焰和灯芯，不用时盖好灯帽；仅作示意，不在家操作。",
       "options": {
         "slots": [
-          { "id": "sl1", "acceptsKind": ["support"], "x": 0.10, "y": 0.20, "w": 0.18, "h": 0.25 },
-          { "id": "sl2", "acceptsKind": ["vessel"], "x": 0.33, "y": 0.40, "w": 0.18, "h": 0.25 },
-          { "id": "sl3", "acceptsKind": ["stopper"], "x": 0.55, "y": 0.30, "w": 0.18, "h": 0.25 },
-          { "id": "sl4", "acceptsKind": ["heater"], "x": 0.33, "y": 0.72, "w": 0.18, "h": 0.22 },
-          { "id": "sl5", "acceptsKind": ["collector"], "x": 0.78, "y": 0.55, "w": 0.18, "h": 0.25 }
+          { "id": "sl1", "label": "固定试管的支架", "acceptsKind": ["support"], "x": 0.10, "y": 0.20, "w": 0.18, "h": 0.25 },
+          { "id": "sl2", "label": "试管的放法", "acceptsKind": ["vessel"], "x": 0.33, "y": 0.40, "w": 0.18, "h": 0.25 },
+          { "id": "sl3", "label": "塞子和导管", "acceptsKind": ["stopper"], "x": 0.55, "y": 0.30, "w": 0.18, "h": 0.25 },
+          { "id": "sl4", "label": "加热用的灯", "acceptsKind": ["heater"], "x": 0.33, "y": 0.72, "w": 0.18, "h": 0.22 },
+          { "id": "sl5", "label": "收集用的集气瓶", "acceptsKind": ["collector"], "x": 0.78, "y": 0.55, "w": 0.18, "h": 0.25 }
         ],
         "parts": [
           { "id": "p1", "kind": "support", "label": "铁架台与试管夹" },
