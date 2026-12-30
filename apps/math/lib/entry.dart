@@ -1233,10 +1233,10 @@ class _MathEntryState extends State<MathEntry> {
           // 已开放的单元只写标题，知识点数放小字（不给孩子看题量）；未开放的写升级条件。
           title: _unlocks.isUnlocked(u.unitNo, _ledger.level)
               ? u.displayTitle
-              : '${mathUnitLabel(u.unitNo)} ${u.title}（升到 ${_unlocks.levelFor(u.unitNo)} 级开放）',
+              : '${mathUnitLabel(u.unitNo)} ${u.title}',
           subtitle: _unlocks.isUnlocked(u.unitNo, _ledger.level)
               ? u.knowledgePointNote
-              : null,
+              : '升到 ${_unlocks.levelFor(u.unitNo)} 级开放',
           onTap: () => _openIsland(u),
         ),
     ],
