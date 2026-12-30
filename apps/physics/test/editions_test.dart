@@ -28,7 +28,7 @@ void main() {
       '{"code":"g8a","catalog":"a.json","status":"published"},'
       '{"code":"g8b","catalog":"b.json","status":"draft"}]}]}',
     );
-    expect(e.catalogAsset('pep', 'g8b'), 'a.json');
+    expect(e.catalogAsset('pep', 'g8b'), 'assets/a.json');
   });
 
   test('ensureLoaded 按 editions.json 解析目录并读取', () async {

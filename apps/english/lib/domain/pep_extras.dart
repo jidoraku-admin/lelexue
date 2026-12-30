@@ -18,8 +18,21 @@ class FirstSoundQ {
   final int answer;
 }
 
+/// 字母页的一道练习：[kind] 是 sounds（看词选首字母，B 类）或 read（拼读，A 类）。
+class PageQ {
+  const PageQ(this.kind, this.prompt, this.options, this.answer, this.backup);
+  final String kind, prompt;
+  final List<String> options;
+  final int answer;
+  final bool backup;
+}
+
 class LettersPage {
   const LettersPage({
+    this.pageId = '',
+    this.kpSounds,
+    this.kpRead,
+    this.practice = const [],
     required this.unit,
     required this.title,
     required this.goal,
@@ -27,6 +40,9 @@ class LettersPage {
     required this.questions,
     required this.readWords,
   });
+  final String pageId;
+  final String? kpSounds, kpRead;
+  final List<PageQ> practice;
   final String unit, title, goal;
   final List<LetterItem> letters;
   final List<FirstSoundQ> questions;
@@ -62,7 +78,15 @@ LettersPage? parseLettersPage(String source, String unitCode) {
   for (final raw in (root['pages'] as List)) {
     final p = raw as Map<String, dynamic>;
     if (!_sameUnit(p['unit'], unitCode)) continue;
+    final kp = p['kp'] as Map<String, dynamic>?;
     return LettersPage(
+      pageId: p['pageId'] as String? ?? '',
+      kpSounds: kp?['sounds'] as String?,
+      kpRead: kp?['read'] as String?,
+      practice: [
+        for (final q in (p['practice'] as List? ?? const []))
+          _pageQ(q as Map<String, dynamic>, p['pageId'] as String? ?? ''),
+      ],
       unit: p['unit'] as String,
       title: p['title'] as String,
       goal: p['goal'] as String,
@@ -102,6 +126,21 @@ ReadingPassage? parseReadingPassage(String source, String unitCode) {
     );
   }
   return null;
+}
+
+PageQ _pageQ(Map<String, dynamic> q, String pageId) {
+  final sh = shuffleOptions(
+    'lp|$pageId|${q['prompt']}',
+    (q['options'] as List).cast<String>(),
+    q['answer'] as int,
+  );
+  return PageQ(
+    q['kind'] as String,
+    q['prompt'] as String,
+    sh.options,
+    sh.answerIndex,
+    q['backup'] == true,
+  );
 }
 
 FirstSoundQ _firstSoundQ(Map<String, dynamic> q) {

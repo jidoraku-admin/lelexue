@@ -1,0 +1,706 @@
+{
+ "note": "kp-map 点 → 词句 terms（含补充的单词），配合 kp-idmap.json 把游戏里的词句归到知识点编码；换册只换文件。",
+ "terms": {
+  "en.g3a.u01.a.open": [
+   "Look and think",
+   "Let's chant",
+   "Let's sing"
+  ],
+  "en.g3a.u01.a.hello-hi": [
+   "Bye",
+   "Goodbye",
+   "Hello",
+   "Hi"
+  ],
+  "en.g3a.u01.a.introduce": [
+   "I'm",
+   "My name is",
+   "name"
+  ],
+  "en.g3a.u01.a.nice-to-meet": [
+   "Nice to meet you",
+   "nice"
+  ],
+  "en.g3a.u01.a.body-words": [
+   "ear",
+   "eye",
+   "mouth",
+   "hand",
+   "arm"
+  ],
+  "en.g3a.u01.a.listen-do": [
+   "Listen!",
+   "Smile!"
+  ],
+  "en.g3a.u01.a.listen-do-cmds": [
+   "Look into my eyes",
+   "Point to your ear",
+   "Point to your mouth",
+   "Wave your arm"
+  ],
+  "en.g3a.u01.a.letters-a-d": [
+   "Aa",
+   "Bb",
+   "Cc",
+   "Dd"
+  ],
+  "en.g3a.u01.a.nice-to-meet-too": [
+   "Nice to meet you too"
+  ],
+  "en.g3a.u01.a.words-name-nice": [
+   "name",
+   "nice"
+  ],
+  "en.g3a.u01.a.role-play": [
+   "Role-play"
+  ],
+  "en.g3a.u01.a.letters-sounds": [
+   "apple",
+   "bag",
+   "bed",
+   "Bob",
+   "cat",
+   "can",
+   "dog",
+   "sad"
+  ],
+  "en.g3a.u01.a.letters-read": [
+   "bad",
+   "cab",
+   "dad"
+  ],
+  "en.g3a.u01.b.share-thanks": [
+   "Oh no",
+   "It's OK",
+   "We can share",
+   "Thank",
+   "can"
+  ],
+  "en.g3a.u01.b.good-friend-verbs": [
+   "smile",
+   "listen",
+   "help",
+   "share"
+  ],
+  "en.g3a.u01.b.start-to-read": [
+   "say",
+   "friend",
+   "good"
+  ],
+  "en.g3a.u01.b.word-can": [
+   "can"
+  ],
+  "en.g3a.u01.b.activities": [
+   "Look and match",
+   "Listen and chant",
+   "Are you a good friend"
+  ],
+  "en.g3a.u01.c.project-self": [
+   "思维导图",
+   "Self-check"
+  ],
+  "en.g3a.u01.r.reading": [
+   "Reading time"
+  ],
+  "en.g3a.u02.a.open": [
+   "Look and think",
+   "Let's chant",
+   "Let's sing"
+  ],
+  "en.g3a.u02.a.this-is": [
+   "This is my",
+   "Nice to meet you"
+  ],
+  "en.g3a.u02.a.family-words-a": [
+   "grandma",
+   "grandpa",
+   "mum",
+   "dad",
+   "sister",
+   "grandmother",
+   "mother",
+   "father",
+   "grandfather",
+   "me"
+  ],
+  "en.g3a.u02.a.greet-chant": [
+   "How do you do",
+   "How are you"
+  ],
+  "en.g3a.u02.a.letters-e-h": [
+   "Ee",
+   "Ff",
+   "Gg",
+   "Hh"
+  ],
+  "en.g3a.u02.a.look-family": [
+   "This is my family",
+   "family"
+  ],
+  "en.g3a.u02.a.sing-play": [
+   "Listen, sing and play"
+  ],
+  "en.g3a.u02.a.letters-sounds": [
+   "egg",
+   "nest",
+   "fish",
+   "beef",
+   "girl",
+   "pig",
+   "hot",
+   "hat"
+  ],
+  "en.g3a.u02.a.letters-read": [
+   "fed",
+   "gab",
+   "had"
+  ],
+  "en.g3a.u02.b.is-this-your": [
+   "Is this your",
+   "Is that your",
+   "Yes, it is",
+   "No, it's my"
+  ],
+  "en.g3a.u02.b.family-words-b": [
+   "uncle",
+   "aunt",
+   "cousin",
+   "baby sister",
+   "brother",
+   "baby"
+  ],
+  "en.g3a.u02.b.i-have": [
+   "I have",
+   "have"
+  ],
+  "en.g3a.u02.b.start-to-read": [
+   "big",
+   "small",
+   "family",
+   "love each other"
+  ],
+  "en.g3a.u02.b.words-have-big": [
+   "have",
+   "big"
+  ],
+  "en.g3a.u02.b.activities": [
+   "Ask and answer",
+   "Listen and chant",
+   "Draw your family"
+  ],
+  "en.g3a.u02.c.project-self": [
+   "家庭树",
+   "Self-check"
+  ],
+  "en.g3a.u02.r.reading": [
+   "Reading time"
+  ],
+  "en.g3a.u03.a.open": [
+   "Look and think",
+   "Let's chant",
+   "Let's sing"
+  ],
+  "en.g3a.u03.a.pet-dialog": [
+   "Do you have a pet",
+   "Yes, I do",
+   "No, I don't",
+   "Come in",
+   "I like your dog",
+   "Good morning"
+  ],
+  "en.g3a.u03.a.i-like": [
+   "I like",
+   "like"
+  ],
+  "en.g3a.u03.a.pet-words": [
+   "pet",
+   "dog",
+   "cat",
+   "fish",
+   "bird",
+   "rabbit"
+  ],
+  "en.g3a.u03.a.listen-do": [
+   "run",
+   "sleep",
+   "sing",
+   "hop",
+   "swim"
+  ],
+  "en.g3a.u03.a.letters-i-l": [
+   "Ii",
+   "Jj",
+   "Kk",
+   "Ll"
+  ],
+  "en.g3a.u03.a.good-morning-have": [
+   "Good morning",
+   "I have a"
+  ],
+  "en.g3a.u03.a.survey": [
+   "Do a survey"
+  ],
+  "en.g3a.u03.a.letters-sounds": [
+   "ill",
+   "kid",
+   "job",
+   "jet",
+   "Kim",
+   "kite",
+   "leg",
+   "lion"
+  ],
+  "en.g3a.u03.a.letters-read": [
+   "dig",
+   "Jim",
+   "lab",
+   "led"
+  ],
+  "en.g3a.u03.b.zoo-dialog": [
+   "Let's go to the zoo",
+   "What's this",
+   "What's that",
+   "It's cute",
+   "go",
+   "cute"
+  ],
+  "en.g3a.u03.b.wild-words": [
+   "panda",
+   "red panda",
+   "monkey",
+   "tiger",
+   "elephant",
+   "lion",
+   "fox",
+   "zoo",
+   "Miss White",
+   "Miss",
+   "red"
+  ],
+  "en.g3a.u03.b.its-a-an": [
+   "It's a",
+   "It's an"
+  ],
+  "en.g3a.u03.b.start-to-read": [
+   "giraffe",
+   "tall",
+   "fast",
+   "big",
+   "small",
+   "animal"
+  ],
+  "en.g3a.u03.b.word-go": [
+   "go"
+  ],
+  "en.g3a.u03.b.activities": [
+   "Play with hand shadows",
+   "Listen and chant",
+   "Circle the animals"
+  ],
+  "en.g3a.u03.c.project-self": [
+   "图画书",
+   "Self-check"
+  ],
+  "en.g3a.u03.r.reading": [
+   "Reading time"
+  ],
+  "en.g3a.u04.a.open": [
+   "Look and think",
+   "Let's chant",
+   "Let's sing"
+  ],
+  "en.g3a.u04.a.do-you-like": [
+   "Do you like",
+   "Yes, I do",
+   "No, I don't",
+   "fresh air"
+  ],
+  "en.g3a.u04.a.fruit-words": [
+   "apple",
+   "banana",
+   "grape",
+   "orange",
+   "farm",
+   "air"
+  ],
+  "en.g3a.u04.a.letters-m-p": [
+   "Mm",
+   "Nn",
+   "Oo",
+   "Pp"
+  ],
+  "en.g3a.u04.a.activities": [
+   "Ask and answer",
+   "Listen and chant"
+  ],
+  "en.g3a.u04.a.letters-sounds": [
+   "map",
+   "mum",
+   "new",
+   "fan",
+   "orange",
+   "fox",
+   "pen",
+   "cup"
+  ],
+  "en.g3a.u04.a.letters-read": [
+   "hop",
+   "men",
+   "nap",
+   "pig"
+  ],
+  "en.g3a.u04.b.we-can-help": [
+   "need help",
+   "We can water",
+   "We can plant",
+   "plant new trees",
+   "How can we help",
+   "need"
+  ],
+  "en.g3a.u04.b.plant-words": [
+   "sun",
+   "water",
+   "tree",
+   "flower",
+   "grass",
+   "garden",
+   "plant",
+   "school",
+   "new",
+   "them"
+  ],
+  "en.g3a.u04.b.plants-need": [
+   "Plants need"
+  ],
+  "en.g3a.u04.b.start-to-read": [
+   "give us",
+   "Plants can give",
+   "give",
+   "us"
+  ],
+  "en.g3a.u04.b.word-them": [
+   "them"
+  ],
+  "en.g3a.u04.b.activities": [
+   "Look and talk",
+   "Listen and chant",
+   "Circle the things you see"
+  ],
+  "en.g3a.u04.c.project-self": [
+   "纸花园",
+   "Self-check"
+  ],
+  "en.g3a.u04.r.reading": [
+   "Reading time"
+  ],
+  "en.g3a.u05.a.open": [
+   "Look and think",
+   "Let's chant",
+   "Let's sing"
+  ],
+  "en.g3a.u05.a.what-colour": [
+   "What colour is it",
+   "It's green",
+   "It's orange"
+  ],
+  "en.g3a.u05.a.mix-colours": [
+   "make"
+  ],
+  "en.g3a.u05.a.colour-words-a": [
+   "green",
+   "blue",
+   "purple",
+   "brown",
+   "yellow",
+   "duck",
+   "bear",
+   "sea"
+  ],
+  "en.g3a.u05.a.letters-q-u": [
+   "Qq",
+   "Rr",
+   "Ss",
+   "Tt",
+   "Uu"
+  ],
+  "en.g3a.u05.a.activities": [
+   "Guess and check",
+   "Listen and chant"
+  ],
+  "en.g3a.u05.a.letters-sounds": [
+   "quiet",
+   "queen",
+   "red",
+   "ruler",
+   "see",
+   "bus",
+   "Ted",
+   "sit",
+   "up",
+   "run"
+  ],
+  "en.g3a.u05.a.letters-read": [
+   "quit",
+   "rot",
+   "set",
+   "tap",
+   "tub"
+  ],
+  "en.g3a.u05.b.colours-you-like": [
+   "What colours do you like",
+   "I like red and pink"
+  ],
+  "en.g3a.u05.b.colour-words-b": [
+   "pink",
+   "orange",
+   "red",
+   "white",
+   "black",
+   "colour",
+   "draw",
+   "some"
+  ],
+  "en.g3a.u05.b.listen-do": [
+   "sit down"
+  ],
+  "en.g3a.u05.b.start-to-read": [
+   "No!",
+   "Go!",
+   "Be careful"
+  ],
+  "en.g3a.u05.b.draw-some": [
+   "Let's draw some"
+  ],
+  "en.g3a.u05.b.activities": [
+   "Colour and say",
+   "Read, think and colour"
+  ],
+  "en.g3a.u05.c.project-self": [
+   "颜色书",
+   "Self-check"
+  ],
+  "en.g3a.u05.r.reading": [
+   "Reading time"
+  ],
+  "en.g3a.u06.a.open": [
+   "Look and think",
+   "Let's chant",
+   "Let's sing"
+  ],
+  "en.g3a.u06.a.how-old": [
+   "How old are you",
+   "years old",
+   "Me too",
+   "old",
+   "year"
+  ],
+  "en.g3a.u06.a.numbers-1-5": [
+   "one",
+   "two",
+   "three",
+   "four",
+   "five"
+  ],
+  "en.g3a.u06.a.letters-v-z": [
+   "Vv",
+   "Ww",
+   "Xx",
+   "Yy",
+   "Zz"
+  ],
+  "en.g3a.u06.a.words-old-year": [
+   "old",
+   "year"
+  ],
+  "en.g3a.u06.a.activities": [
+   "Choose and role-play",
+   "Listen and chant"
+  ],
+  "en.g3a.u06.a.letters-sounds": [
+   "van",
+   "vet",
+   "we",
+   "win",
+   "box",
+   "six",
+   "yellow",
+   "yo-yo",
+   "Zip",
+   "quiz"
+  ],
+  "en.g3a.u06.a.letters-read": [
+   "vat",
+   "won",
+   "yes",
+   "yum",
+   "zig"
+  ],
+  "en.g3a.u06.b.how-many": [
+   "How many"
+  ],
+  "en.g3a.u06.b.yuan": [
+   "yuan",
+   "Here you are"
+  ],
+  "en.g3a.u06.b.numbers-6-10": [
+   "six",
+   "seven",
+   "eight",
+   "nine",
+   "ten"
+  ],
+  "en.g3a.u06.b.chant-body": [
+   "Listen and chant",
+   "legs",
+   "bee",
+   "wings",
+   "eyes",
+   "toes"
+  ],
+  "en.g3a.u06.b.odd-even": [
+   "odd",
+   "even"
+  ],
+  "en.g3a.u06.b.start-to-read": [
+   "o'clock",
+   "Happy birthday",
+   "cut",
+   "eat",
+   "cake"
+  ],
+  "en.g3a.u06.b.go-to-shop": [
+   "go to the shop"
+  ],
+  "en.g3a.u06.b.activities": [
+   "Count and say",
+   "Circle the numbers"
+  ],
+  "en.g3a.u06.c.project-self": [
+   "生日卡",
+   "Self-check"
+  ],
+  "en.g3a.u06.r.reading": [
+   "Reading time"
+  ],
+  "en.g3a.back.revision": [],
+  "en.g3a.back.app1-songs": [],
+  "en.g3a.back.app2-chants": [],
+  "en.g3a.back.app3-unit-words": [],
+  "en.g3a.back.app4-vocabulary": [],
+  "en.g3a.back.app5-expressions": [],
+  "en.g3a.back.app6-alphabet": []
+ },
+ "names": {
+  "en.g3a.u01.a.open": "开篇页：Look and think、Let's chant、Let's sing（附录 1 p78）",
+  "en.g3a.u01.a.hello-hi": "打招呼",
+  "en.g3a.u01.a.introduce": "说名字与自我介绍",
+  "en.g3a.u01.a.nice-to-meet": "初次见面问候",
+  "en.g3a.u01.a.body-words": "身体部位词",
+  "en.g3a.u01.a.listen-do": "Listen and do 指令",
+  "en.g3a.u01.a.listen-do-cmds": "Listen and do 其余指令（眼、耳、口、手、手臂）",
+  "en.g3a.u01.a.letters-a-d": "Letters and sounds Aa–Dd",
+  "en.g3a.u01.a.nice-to-meet-too": "Nice to meet you too（应答）",
+  "en.g3a.u01.a.words-name-nice": "词 name、nice",
+  "en.g3a.u01.a.role-play": "Role-play",
+  "en.g3a.u01.a.letters-sounds": "Letters and sounds 字母音与例词",
+  "en.g3a.u01.a.letters-read": "Letters and sounds：Can you read the words（拼读）",
+  "en.g3a.u01.b.share-thanks": "Oh no! / It's OK. / We can share. / Thank you",
+  "en.g3a.u01.b.good-friend-verbs": "做好朋友的动作词",
+  "en.g3a.u01.b.start-to-read": "Start to read：say、friend、good",
+  "en.g3a.u01.b.word-can": "词 can",
+  "en.g3a.u01.b.activities": "Part B 活动：Look and match、Listen and chant（I ___）、Start to read 圈词与 Are you a good friend",
+  "en.g3a.u01.c.project-self": "Project 交友思维导图与 Self-check",
+  "en.g3a.u01.r.reading": "Reading time（Zoom 的故事）",
+  "en.g3a.u02.a.open": "开篇页：Look and think、Let's chant、Let's sing（附录 1 My family、Finger family song p78）",
+  "en.g3a.u02.a.this-is": "This is my ___. / Nice to meet you",
+  "en.g3a.u02.a.family-words-a": "家人词 grandma、grandpa、mum、dad、sister",
+  "en.g3a.u02.a.greet-chant": "chant：How do you do? / How are you?",
+  "en.g3a.u02.a.letters-e-h": "Letters and sounds Ee–Hh",
+  "en.g3a.u02.a.look-family": "Look! This is my family / 词 family",
+  "en.g3a.u02.a.sing-play": "Listen, sing and play",
+  "en.g3a.u02.a.letters-sounds": "Letters and sounds 字母音与例词",
+  "en.g3a.u02.a.letters-read": "Letters and sounds：Can you read the words（拼读）",
+  "en.g3a.u02.b.is-this-your": "Is this/that your ___? Yes, it is. / No, it's my ___.",
+  "en.g3a.u02.b.family-words-b": "uncle、aunt、cousin、baby sister、brother",
+  "en.g3a.u02.b.i-have": "I have a/an ___.",
+  "en.g3a.u02.b.start-to-read": "Start to read：big/small family、They love each other",
+  "en.g3a.u02.b.words-have-big": "词 have、big",
+  "en.g3a.u02.b.activities": "Part B 活动：Ask and answer、Listen and chant（I have an uncle）、Start to read 勾家人与画家人",
+  "en.g3a.u02.c.project-self": "Project 家庭树与 Self-check",
+  "en.g3a.u02.r.reading": "Reading time",
+  "en.g3a.u03.a.open": "开篇页：Look and think、Let's chant、Let's sing（附录 1 Animal song p78-79）",
+  "en.g3a.u03.a.pet-dialog": "Good morning! Come in. / I like your dog. / Do you have a pet?",
+  "en.g3a.u03.a.i-like": "I like ___.",
+  "en.g3a.u03.a.pet-words": "pet、dog、cat、fish、bird、rabbit",
+  "en.g3a.u03.a.listen-do": "Listen and do：run、sleep、sing、hop、swim",
+  "en.g3a.u03.a.letters-i-l": "Letters and sounds Ii–Ll",
+  "en.g3a.u03.a.good-morning-have": "Good morning! / Yes, I do. I have a ___.",
+  "en.g3a.u03.a.survey": "Do a survey",
+  "en.g3a.u03.a.letters-sounds": "Letters and sounds 字母音与例词",
+  "en.g3a.u03.a.letters-read": "Letters and sounds：Can you read the words（拼读）",
+  "en.g3a.u03.b.zoo-dialog": "Let's go to the zoo! / What's this? / What's that? It's cute!",
+  "en.g3a.u03.b.wild-words": "panda、red panda、monkey、tiger、elephant、lion、fox、zoo、Miss",
+  "en.g3a.u03.b.its-a-an": "It's a/an ___.",
+  "en.g3a.u03.b.start-to-read": "Start to read：giraffe、tall、fast、big、small",
+  "en.g3a.u03.b.word-go": "词 go",
+  "en.g3a.u03.b.activities": "Part B 活动：Play with hand shadows、Listen and chant（What's this?）、Start to read 圈动物与分组",
+  "en.g3a.u03.c.project-self": "Project 动物图画书与 Self-check",
+  "en.g3a.u03.r.reading": "Reading time",
+  "en.g3a.u04.a.open": "开篇页：Look and think、Let's chant、Let's sing（附录 1 Plants and us p79）",
+  "en.g3a.u04.a.do-you-like": "Do you like ___? Yes, I do. / No, I don't. I like ___.",
+  "en.g3a.u04.a.fruit-words": "apples、bananas、grapes、oranges、farm、air",
+  "en.g3a.u04.a.letters-m-p": "Letters and sounds Mm–Pp",
+  "en.g3a.u04.a.activities": "Part A 活动：Ask and answer、Listen and chant（水果歌谣）",
+  "en.g3a.u04.a.letters-sounds": "Letters and sounds 字母音与例词",
+  "en.g3a.u04.a.letters-read": "Letters and sounds：Can you read the words（拼读）",
+  "en.g3a.u04.b.we-can-help": "The school gardens need help. / We can water the flowers. / How can we help?",
+  "en.g3a.u04.b.plant-words": "sun、air、water、trees、flowers、grass、garden、plant",
+  "en.g3a.u04.b.plants-need": "Plants need air, water and sun.",
+  "en.g3a.u04.b.start-to-read": "Start to read：Plants can give us many things",
+  "en.g3a.u04.b.word-them": "词 them（We can help them）",
+  "en.g3a.u04.b.activities": "Part B 活动：Look and talk、Listen and chant（air/water/sun）、Start to read 圈物与说植物",
+  "en.g3a.u04.c.project-self": "Project 纸花园与 Self-check",
+  "en.g3a.u04.r.reading": "Reading time",
+  "en.g3a.u05.a.open": "开篇页：Look and think、Let's chant、Let's sing（附录 1 Colour song p79）",
+  "en.g3a.u05.a.what-colour": "What colour is it? It's ___.",
+  "en.g3a.u05.a.mix-colours": "Red and blue make purple.",
+  "en.g3a.u05.a.colour-words-a": "green、blue、purple、brown、yellow、duck、bear、sea",
+  "en.g3a.u05.a.letters-q-u": "Letters and sounds Qq–Uu",
+  "en.g3a.u05.a.activities": "Part A 活动：Guess and check、Listen and chant（I see colours）",
+  "en.g3a.u05.a.letters-sounds": "Letters and sounds 字母音与例词（Qq 的音为 /kw/）",
+  "en.g3a.u05.a.letters-read": "Letters and sounds：Can you read the words（拼读）",
+  "en.g3a.u05.b.colours-you-like": "What colours do you like? I like red and pink.",
+  "en.g3a.u05.b.colour-words-b": "pink、orange、red、white、black、colour、draw、some（colour、orange、red 首现 p52）",
+  "en.g3a.u05.b.listen-do": "Listen and do：Black, black, sit down 类动作指令",
+  "en.g3a.u05.b.start-to-read": "Start to read：颜色含义与混色（No!、Go!、Be careful、Use again!）",
+  "en.g3a.u05.b.draw-some": "Let's draw some ___",
+  "en.g3a.u05.b.activities": "Part B 活动：Colour and say、Start to read 圈颜色与混色涂色",
+  "en.g3a.u05.c.project-self": "Project 颜色书与 Self-check",
+  "en.g3a.u05.r.reading": "Reading time",
+  "en.g3a.u06.a.open": "开篇页：Look and think、Let's chant、Let's sing（附录 1 Numbers p79）",
+  "en.g3a.u06.a.how-old": "How old are you? I'm five years old. Me too.",
+  "en.g3a.u06.a.numbers-1-5": "one、two、three、four、five",
+  "en.g3a.u06.a.letters-v-z": "Letters and sounds Vv–Zz",
+  "en.g3a.u06.a.words-old-year": "词 old、year",
+  "en.g3a.u06.a.activities": "Part A 活动：Choose and role-play、Listen and chant（数数）",
+  "en.g3a.u06.a.letters-sounds": "Letters and sounds 字母音与例词",
+  "en.g3a.u06.a.letters-read": "Letters and sounds：Can you read the words（拼读）",
+  "en.g3a.u06.b.how-many": "How many ___? Two. / Three.",
+  "en.g3a.u06.b.yuan": "I have ten yuan. / That's ten yuan, please. / Here you are.",
+  "en.g3a.u06.b.numbers-6-10": "six、seven、eight、nine、ten",
+  "en.g3a.u06.b.chant-body": "Listen and chant：数身体部位与动物腿数（含 head、child、spider）",
+  "en.g3a.u06.b.odd-even": "odd / even 单双数分组",
+  "en.g3a.u06.b.start-to-read": "Start to read：o'clock、Happy birthday、cut、eat、cake、It's seven o'clock、Hurry!",
+  "en.g3a.u06.b.go-to-shop": "go to the shop",
+  "en.g3a.u06.b.activities": "Part B 活动：Count and say、Start to read 圈数与分组说数",
+  "en.g3a.u06.c.project-self": "Project 生日卡与 Self-check",
+  "en.g3a.u06.r.reading": "Reading time",
+  "en.g3a.back.revision": "Revision Being a good guest",
+  "en.g3a.back.app1-songs": "Appendix 1 Songs",
+  "en.g3a.back.app2-chants": "Appendix 2 Chants in Letters and sounds",
+  "en.g3a.back.app3-unit-words": "Appendix 3 Words in each unit",
+  "en.g3a.back.app4-vocabulary": "Appendix 4 Vocabulary",
+  "en.g3a.back.app5-expressions": "Appendix 5 Useful expressions",
+  "en.g3a.back.app6-alphabet": "Appendix 6 The alphabet"
+ }
+}

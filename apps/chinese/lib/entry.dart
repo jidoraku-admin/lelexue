@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
+import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/game_kit/game_kit.dart';
@@ -276,8 +277,7 @@ Widget _buildChineseEntry({
     volume: vol,
     userId: userId,
     onExit: onExit,
-    tocLoader:
-        tocLoader ?? () => loadTextbookToc(edition: ed, volume: vol),
+    tocLoader: tocLoader ?? () => loadTextbookToc(edition: ed, volume: vol),
     loader: loader,
     unitLoader: (unit) => loadUnitData(unit, null, ed, vol),
     unitWordChainLoader: (unit) => loadWordChainRounds(unit, null, ed, vol),
@@ -288,10 +288,8 @@ Widget _buildChineseEntry({
     // CH-60-e：默认取 hub 注入的持久化存储（S-47-a），重启不清空；未注入时回退进程内存储。
     storage: storage ?? ProgressStorageHolder.current,
     masterySender:
-        masterySender ?? createMasterySender(
-          sessionToken: sessionToken,
-          renewToken: renewToken,
-        ),
+        masterySender ??
+        createMasterySender(sessionToken: sessionToken, renewToken: renewToken),
     knowledgeMapLoader:
         knowledgeMapLoader ??
         () => loadChineseKnowledgeMap(edition: ed, volume: vol),
@@ -449,6 +447,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
 
   /// 各单元已通关的步骤。
   final Map<int, Set<String>> _done = {};
+
+  /// 登录后的取回完成前不上传：上传是整份替换，本机少于服务端时会盖掉另一台设备学完的步骤。
+  bool _pullDone = false;
   ChineseGrowth _growth = ChineseGrowth();
   ChineseProgressRepository? _progressRepo;
   ChineseGrowthRepository? _growthRepo;
@@ -549,21 +550,20 @@ class _ChineseEntryState extends State<ChineseEntry> {
     return [
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: Row(
-          children: [
-            Expanded(
-              child: _stepRow(
-                key: const ValueKey('step-learn'),
-                iconKey: ValueKey('step-learn-${learned ? 'done' : 'todo'}'),
-                done: learned,
-                label: learned ? '学（已学，可重看）' : '第一步 学：先看一看这课',
-                onPressed: () => _openLearn(lesson, l),
-              ),
-            ),
-            LxButton.secondary(
+        // 手机宽 360 时「第一步 学…」被知识卡册按钮挤成「第一步 …」：窄屏上下排，宽屏并排。
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final stepRow = _stepRow(
+              key: const ValueKey('step-learn'),
+              iconKey: ValueKey('step-learn-${learned ? 'done' : 'todo'}'),
+              done: learned,
+              label: learned ? '学（已学，可重看）' : '第一步 学：先看一看这课',
+              onPressed: () => _openLearn(lesson, l),
+            );
+            final cardBook = LxButton.secondary(
               key: const ValueKey('card-book'),
               label: '知识卡册',
-              expand: false,
+              expand: c.maxWidth < 480,
               onPressed: () => _push(
                 KnowledgeCardBookPage(
                   lessons: u.lessons,
@@ -571,8 +571,20 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   cardFor: _afterClassFor,
                 ),
               ),
-            ),
-          ],
+            );
+            if (c.maxWidth < 480) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [stepRow, const SizedBox(height: 8), cardBook],
+              );
+            }
+            return Row(
+              children: [
+                Expanded(child: stepRow),
+                cardBook,
+              ],
+            );
+          },
         ),
       ),
     ];
@@ -698,9 +710,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
         done[u] = (await pr.load(u)).completedSteps;
       }
       final g = await gr.load();
-      for (final e in done.entries) {
-        if (e.value.isNotEmpty) widget.progressSync?.sync(e.key, e.value);
-      }
       if (!mounted) return;
       setState(() {
         for (final e in done.entries) {
@@ -711,13 +720,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
       // CH-67：从服务端取回进度，与本地取并集后写回并刷新单元地图；失败不影响进入。
       final sync = widget.progressSync;
       if (sync == null) return;
-      Map<int, Set<String>> remote;
+      Map<int, Set<String>>? remote;
       try {
         remote = await sync.pull(toc.unitNumbers);
       } catch (_) {
         return;
       }
-      for (final e in remote.entries) {
+      final got = remote;
+      if (got == null) return; // 取回失败：不上传
+      for (final e in got.entries) {
         final known = _done[e.key] ?? const <String>{};
         for (final step in e.value.difference(known)) {
           await pr.completeStep(e.key, step);
@@ -725,10 +736,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
       }
       if (!mounted) return;
       setState(() {
-        for (final e in remote.entries) {
+        for (final e in got.entries) {
           (_done[e.key] ??= {}).addAll(e.value);
         }
       });
+      // 取回合并之后才上传（整份替换）；取回失败（上面已返回）不上传。
+      _pullDone = true;
+      for (final e in _done.entries) {
+        if (e.value.isNotEmpty) sync.sync(e.key, e.value);
+      }
     }();
   }
 
@@ -805,7 +821,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
     if (!steps.add(key)) return;
     if (kps != null) _grantFirstStar(kps);
     _progressRepo?.completeStep(unit, key);
-    widget.progressSync?.sync(unit, steps);
+    if (_pullDone) widget.progressSync?.sync(unit, steps);
     if (!mounted) return;
     setState(() {});
     if (_unitComplete(unit) && unit < _toc!.units.last.no) {
@@ -1430,7 +1446,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
               key: ValueKey('lesson-point-match-${g.id}'),
               label: pointMatchLabel(g),
               onPressed: () {
-                final cfg = buildTextbookPointMatchConfig(g, _reporter(_unit, 'link'));
+                final cfg = buildTextbookPointMatchConfig(
+                  g,
+                  _reporter(_unit, 'link'),
+                );
                 if (cfg == null) return;
                 // 字音连线趣味 3 分、不合格：同一批字音数据改用已合格的配对消除。
                 _push(
@@ -1507,8 +1526,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 if (cfg == null) return;
                 _push(
                   SentenceFillPage(
-                    title: '教材点专练 · ${g.point}',
-                    hint: '读一读题目，选出正确的答案',
+                    // 手机上标题放不下「教材点专练 · …」会被截成省略号：标题只放点名，全名写进提示行。
+                    title: g.point,
+                    hint: '教材点专练：${g.point}。读一读题目，选出正确的答案',
                     config: cfg,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
@@ -1528,8 +1548,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 if (cfg == null) return;
                 _push(
                   SentenceFillPage(
-                    title: '教材点专练 · ${g.point}',
-                    hint: '读一读题目，选出正确的答案',
+                    // 手机上标题放不下「教材点专练 · …」会被截成省略号：标题只放点名，全名写进提示行。
+                    title: g.point,
+                    hint: '教材点专练：${g.point}。读一读题目，选出正确的答案',
                     config: cfg,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
@@ -1545,7 +1566,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
               key: ValueKey('point-match-${g.id}'),
               label: pointMatchLabel(g),
               onPressed: () {
-                final cfg = buildTextbookPointMatchConfig(g, _reporter(_unit, 'link'));
+                final cfg = buildTextbookPointMatchConfig(
+                  g,
+                  _reporter(_unit, 'link'),
+                );
                 if (cfg == null) return;
                 // 字音连线趣味 3 分、不合格：同一批字音数据改用已合格的配对消除。
                 _push(
@@ -2004,8 +2028,28 @@ class _ChineseEntryState extends State<ChineseEntry> {
     );
   }
 
+  /// 当前学习位置跟着本页的单元、课走（反馈入口据此补单元、课）。
+  /// 练习、学习、阅读等页都是从这里压栈，进入前最近一次构建已写好位置。
+  void _syncLocation() {
+    if (_toc == null) return;
+    final unit = '$_unit';
+    final lesson = _lesson;
+    if (lesson == null) {
+      if (LearningLocation.subject != 'chinese' ||
+          LearningLocation.unit != unit ||
+          LearningLocation.lesson != null) {
+        LearningLocation.enterUnit('chinese', unit);
+      }
+    } else if (LearningLocation.subject != 'chinese' ||
+        LearningLocation.unit != unit ||
+        LearningLocation.lesson != '$lesson') {
+      LearningLocation.enterLesson('chinese', unit, '$lesson');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    _syncLocation();
     final unit = _unit;
     if (_toc == null) {
       return LessonScaffold(

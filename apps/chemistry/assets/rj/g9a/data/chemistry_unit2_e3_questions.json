@@ -6,7 +6,7 @@
       "questions": [
         {
           "id": "e3-q1",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k016",
           "level": 1,
           "prompt": "预测：把带火星的木条伸入一瓶无色气体，木条复燃。该气体最可能是？",
           "options": [
@@ -19,7 +19,7 @@
         },
         {
           "id": "e3-q2",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k035",
           "level": 1,
           "prompt": "预测：把燃着的木条伸入一瓶氮气中，木条的现象是？",
           "options": [
@@ -32,7 +32,7 @@
         },
         {
           "id": "e3-q3",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k010",
           "level": 1,
           "prompt": "预测：把燃着的木条伸入一瓶空气中，木条的现象是？",
           "options": [
@@ -45,7 +45,7 @@
         },
         {
           "id": "e3-q4",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k010",
           "level": 1,
           "prompt": "预测：把燃着的木条伸入一瓶氧气中，木条的现象是？",
           "options": [
@@ -58,7 +58,7 @@
         },
         {
           "id": "e3-q5",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k034",
           "level": 1,
           "prompt": "检验一瓶无色气体是否为氧气，最合适的操作是？",
           "options": [
@@ -71,7 +71,7 @@
         },
         {
           "id": "e3-q6",
-          "knowledgePointId": "chemistry.g9.v1.u02.k003",
+          "knowledgePointId": "chemistry.g9.v1.u02.k016",
           "level": 1,
           "prompt": "预测：向一瓶无色气体中伸入带火星的木条，木条没有复燃。这说明什么？",
           "options": [

@@ -12,6 +12,7 @@ class StoryChapter {
     required this.lesson,
     required this.lines,
     this.voiceStale = false,
+    this.voicePending = const {},
   });
 
   factory StoryChapter.fromJson(Map<String, dynamic> json) => StoryChapter(
@@ -19,6 +20,9 @@ class StoryChapter {
     lesson: json['lesson'] as String,
     lines: (json['lines'] as List).cast<String>(),
     voiceStale: json['voiceStale'] == true,
+    voicePending: {
+      for (final n in (json['voicePending'] as List? ?? const [])) n as int,
+    },
   );
 
   final int chapter;
@@ -28,6 +32,9 @@ class StoryChapter {
   /// 剧情文字已重写、配音待重新生成（决定 0080）：为 true 时暂不播放旧配音。
   /// 重新生成并入库后在章数据里去掉该字段。
   final bool voiceStale;
+
+  /// 配音未通过核对、暂不播放的句号（从 1 起）。
+  final Set<int> voicePending;
 }
 
 /// 剧情资源键，按章号生成；先带包前缀（hub 依赖引用），再不带。

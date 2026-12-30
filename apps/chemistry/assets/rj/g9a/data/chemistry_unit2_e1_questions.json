@@ -6,7 +6,7 @@
       "questions": [
         {
           "id": "e1-q1",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k007",
           "level": 1,
           "prompt": "收集较纯净的氧气，最好选择哪种方法？",
           "options": [
@@ -19,7 +19,7 @@
         },
         {
           "id": "e1-q2",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 1,
           "prompt": "用排水法收集氧气，什么时候开始收集？",
           "options": [
@@ -32,7 +32,7 @@
         },
         {
           "id": "e1-q5",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k007",
           "level": 1,
           "prompt": "实验室收集氧气常用排水法，主要理由是什么？",
           "options": [
@@ -45,7 +45,7 @@
         },
         {
           "id": "e1-q6",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 1,
           "prompt": "用排水法收集氧气，实验结束时应先做什么？",
           "options": [
@@ -58,7 +58,7 @@
         },
         {
           "id": "e1-q7",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 1,
           "prompt": "用排水法收集氧气前，集气瓶要先怎样准备？",
           "options": [
@@ -71,7 +71,7 @@
         },
         {
           "id": "e1-q8",
-          "knowledgePointId": "chemistry.g9.v1.u02.k001",
+          "knowledgePointId": "chemistry.g9.v1.u02.k026",
           "level": 1,
           "prompt": "用排水法收集氧气，什么时候在水面下盖上玻璃片？",
           "options": [

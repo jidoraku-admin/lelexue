@@ -1,3 +1,4 @@
+import 'content/play_coverage.dart';
 import 'content/chemistry_assets.dart';
 import 'content/fragment_words_model.dart';
 import 'content/pour_sort_model.dart';
@@ -9,6 +10,7 @@ import 'content/triple_match_model.dart';
 
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -235,6 +237,12 @@ class _ChemistryEntry extends StatefulWidget {
 }
 
 class _ChemistryEntryState extends State<_ChemistryEntry> {
+  @override
+  void initState() {
+    super.initState();
+    LearningLocation.enterSubject('chemistry');
+  }
+
   // 复习间隔由后台配置下发（lib/config.dart）；未配置时 3★ 不启用。
   // 进度按 UserId 键读写（C1-10-b）：每次作答后保存，进入时先读取，读完前不显示练习入口。
   late final ChemistryProgressRepository _repo = ChemistryProgressRepository(
@@ -316,6 +324,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           .catchError((_) {});
 
   late final Future<bool> _progressLoaded = _editionReady
+      .then((_) => loadLegacyKpSplit(widget.learnBundle ?? chemistryBundle))
       .then((_) => _repo.load(_scoring))
       .then((r) async {
         // 目录装入后才知道有几个单元（学习数据按单元数读）。
@@ -334,6 +343,15 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         }
         _sync?.enqueueFullProgress(_scoring);
         await _learn.load();
+        // 学完的课：并入别的设备上学完的；取回成功后才开始上传（取回失败不传，免得盖掉服务端的）。
+        final pull = _pull;
+        if (pull != null) {
+          await _learn.mergeLearned(pull.remoteLearned);
+          if (pull.lastPullOk) {
+            _learn.onLearnedChanged = (l) => _sync?.enqueueLearned(l);
+            _sync?.enqueueLearned(_learn.learnedLessons);
+          }
+        }
         await _challenge.load();
         // 学习数据后台加载，到位后刷新；不挡住练习入口。
         loadGuides(widget.learnBundle ?? chemistryBundle).then((_) {
@@ -1109,9 +1127,17 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final lesson in lessons)
-                  ..._lessonSection(context, unit, lesson, data, gate, d, lq),
+                  _lessonAt(
+                    n,
+                    lesson,
+                    _lessonSection(context, unit, lesson, data, gate, d, lq),
+                  ),
                 if (strayPoints.isNotEmpty || strayPlay)
-                  ..._lessonSection(context, unit, stray, data, gate, d, lq),
+                  _lessonAt(
+                    n,
+                    stray,
+                    _lessonSection(context, unit, stray, data, gate, d, lq),
+                  ),
               ],
             );
           },
@@ -1145,14 +1171,30 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     ChemistryLesson? lesson,
   ]) {
     if (qs.isEmpty) return false;
-    return qs.every((q) {
-      final kp = q.knowledgePointId;
-      if (lesson?.coversPlay(kp, level) ?? false) return true;
-      return _pours.any((p) => p.knowledgePointId == kp && p.level == level) ||
-          _fragments.any((f) => f.knowledgePointId == kp && f.level == level) ||
-          _triples.any((t) => t.knowledgePointId == kp && t.level == level);
-    });
+    // C-IN-281：玩法累计计分作答 ≥5 次才隐藏同点同星级的三选一，不足就恢复入口。
+    return qs.every(
+      (q) => playCovers(
+        q.knowledgePointId,
+        level,
+        pours: _pours,
+        fragments: _fragments,
+        triples: _triples,
+      ),
+    );
   }
+
+  /// 这一课的整块入口：手指按下时先写好当前学习位置（单元、课），
+  /// 之后点开的任何页面里的反馈入口都据此补单元、课。
+  Widget _lessonAt(int n, ChemistryLesson lesson, List<Widget> children) =>
+      Listener(
+        behavior: HitTestBehavior.translucent,
+        onPointerDown: (_) =>
+            LearningLocation.enterLesson('chemistry', '$n', lesson.id),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
+        ),
+      );
 
   /// 一节课：标题与星级，下面列出该课的掌握步骤按钮（题组按课筛选）。
   List<Widget> _lessonSection(
@@ -1230,16 +1272,28 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
 
     // C-IN-109：1★「认识」三选一已被本课动手玩法覆盖的知识点不再单列入口，
     // 题库仍留在数据里（掌握度由动手玩法按同一知识点记录）。
+    // C-IN-281：三类玩法按累计计分作答 ≥5 次才算覆盖；分类篮等整课型入口仍整体覆盖。
+    final entryCovered = lesson.entries.any(
+      (e) => const {'basket', 'labbench', 'match', 'drop'}.contains(e.kind),
+    );
     final opsCovered = <String>{
-      for (final f in _fragments)
-        if (f.level == 1) f.knowledgePointId,
-      for (final p in _pours)
-        if (p.level == 1) p.knowledgePointId,
-      for (final t in _triples)
-        if (t.level == 1) t.knowledgePointId,
-      if (lesson.entries.any(
-        (e) => const {'basket', 'labbench', 'match', 'drop'}.contains(e.kind),
-      ))
+      for (final id in {
+        for (final f in _fragments)
+          if (f.level == 1) f.knowledgePointId,
+        for (final p in _pours)
+          if (p.level == 1) p.knowledgePointId,
+        for (final t in _triples)
+          if (t.level == 1) t.knowledgePointId,
+      })
+        if (playCovers(
+          id,
+          1,
+          pours: _pours,
+          fragments: _fragments,
+          triples: _triples,
+        ))
+          id,
+      if (entryCovered)
         for (final p in lesson.points) chemistryCatalog.fullId(p),
     };
     bool level1Covered(List<Question> qs) =>

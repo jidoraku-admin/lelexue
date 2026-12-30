@@ -11,8 +11,8 @@ import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
 // C-IN-16：登录后从服务端取回进度（hub-contract.md 第 10 节）。
-const _kp2 = 'chemistry.g9.v1.u02.k001';
-const _kp3 = 'chemistry.g9.v1.u03.k001';
+const _kp2 = 'chemistry.g9.v1.u02.k013';
+const _kp3 = 'chemistry.g9.v1.u03.k010';
 
 ChemistryScoring _masterKp(UserId u, String kp) {
   final sc = ChemistryScoring(userId: u);

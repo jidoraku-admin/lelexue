@@ -228,4 +228,78 @@ void main() {
     }
     expect(s.drainPendingMastery(), isEmpty);
   });
+
+  group('旧粗编码细分后继承旧进度（C-IN-316）', () {
+    const oldKp = 'chemistry.g9.v1.u04.k005';
+    const kidA = 'chemistry.g9.v1.u04.k040';
+    const kidB = 'chemistry.g9.v1.u04.k041';
+    tearDown(() => ChemistryScoring.legacySplit = const {});
+
+    ChemistryScoring withOldProgress() {
+      final s = newScoring();
+      for (var i = 0; i < 5; i++) {
+        s.recordAnswer(
+          knowledgePointId: oldKp,
+          level: 1,
+          correct: true,
+          answeredAt: at,
+          questionId: 'q$i',
+        );
+      }
+      // 2★ 答了 3 题（未达标），也要带过去
+      for (var i = 0; i < 3; i++) {
+        s.recordAnswer(
+          knowledgePointId: oldKp,
+          level: 2,
+          correct: true,
+          answeredAt: at,
+          questionId: 'r$i',
+        );
+      }
+      return s;
+    }
+
+    test('旧编码的 1★ 掌握和 2★ 作答数继承给新编码，旧编码自己不变', () {
+      final json = withOldProgress().toJson();
+      ChemistryScoring.legacySplit = {oldKp: [kidA, kidB]};
+      final s = newScoring()..restore(json);
+      expect(s.isMastered(oldKp, 1), isTrue);
+      expect(s.isMastered(kidA, 1), isTrue);
+      expect(s.isMastered(kidB, 1), isTrue);
+      expect(s.isMastered(kidA, 2), isFalse);
+      // 2★ 继承了 3 次作答：再答 2 题全对就达标
+      for (var i = 0; i < 2; i++) {
+        s.recordAnswer(
+          knowledgePointId: kidA,
+          level: 2,
+          correct: true,
+          answeredAt: at,
+          questionId: 'n$i',
+        );
+      }
+      expect(s.isMastered(kidA, 2), isTrue);
+      expect(s.isMastered(kidB, 2), isFalse);
+    });
+
+    test('新编码已有自己的记录时不被覆盖；再恢复一次结果不变', () {
+      final json = withOldProgress().toJson();
+      ChemistryScoring.legacySplit = {oldKp: [kidA, kidB]};
+      final s = newScoring()..restore(json);
+      s.recordAnswer(
+        knowledgePointId: kidB,
+        level: 2,
+        correct: false,
+        answeredAt: at,
+        questionId: 'x',
+      );
+      final again = newScoring()..restore(s.toJson());
+      expect(again.toJson()['tallies'], s.toJson()['tallies']);
+      expect(again.toJson()['mastered'], s.toJson()['mastered']);
+    });
+
+    test('没有对照表时不继承', () {
+      final s = newScoring()..restore(withOldProgress().toJson());
+      expect(s.isMastered(kidA, 1), isFalse);
+    });
+  });
 }

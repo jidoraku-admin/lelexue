@@ -10,6 +10,11 @@ permissions:
   contents: read
   pull-requests: write
 
+# 同一 PR 有新提交就取消旧检查，少占并发
+concurrency:
+  group: pr-flutter-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   flutter:
     # 按作业分流到 Lisa 自托管运行器：仓库变量 SELF_HOSTED_JOBS 为逗号分隔、无空格的清单（本作业的名字是 flutter），
@@ -40,6 +45,8 @@ jobs:
           if echo "$CH" | grep -q '^packages/shared/'; then PKGS="$ALL"; else
             PKGS=""
             for d in $ALL; do echo "$CH" | grep -q "^$d/" && PKGS="$PKGS $d" || true; done
+            # 改了任何学科 app，都要加跑 apps/hub（五科首页/入口联测在 hub 里，换册 PR 曾因此漏测）
+            case " $PKGS " in *" apps/chinese "*|*" apps/english "*|*" apps/math "*|*" apps/physics "*|*" apps/chemistry "*) case " $PKGS " in *" apps/hub "*) ;; *) PKGS="apps/hub $PKGS";; esac;; esac
           fi
           echo "pkgs=$(echo $PKGS | xargs)" >> "$GITHUB_OUTPUT"
           echo "测试包：${PKGS:-无}"

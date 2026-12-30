@@ -1,0 +1,1550 @@
+{
+ "_meta": {
+  "format": "question-model v1（单元测试专用题）",
+  "subject": "english",
+  "unit": "Unit 6 Useful numbers",
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；；盲核后 36 题；盲核后 35 题"
+ },
+ "items": [
+  {
+   "id": "en.g3a.v1.u06.e001",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "想问朋友几岁了，应该说："
+   },
+   "options": [
+    {
+     "text": "How old are you?"
+    },
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "How are you?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "How old are you? 是问年龄。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e002",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“I'm five years old.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "我有五块钱。"
+    },
+    {
+     "text": "我有五个朋友。"
+    },
+    {
+     "text": "我五岁了。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "years old 表示“……岁”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e003",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "朋友说：“I'm eight years old.”你也八岁，可以说："
+   },
+   "options": [
+    {
+     "text": "Bye."
+    },
+    {
+     "text": "Me too."
+    },
+    {
+     "text": "Oh no!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Me too. 的意思是“我也是”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e004",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“Me too.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "谢谢。"
+    },
+    {
+     "text": "我也是。"
+    },
+    {
+     "text": "再见。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Me too. 表示“我也一样”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e005",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "你七岁，回答“How old are you?”应该说："
+   },
+   "options": [
+    {
+     "text": "I like seven."
+    },
+    {
+     "text": "It's seven."
+    },
+    {
+     "text": "I'm seven years old."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "问年龄用 I'm ... years old. 回答。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e006",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "three 是数字几？"
+   },
+   "options": [
+    {
+     "text": "2"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "5"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "three 是 3。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e007",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个单词表示 5？"
+   },
+   "options": [
+    {
+     "text": "five"
+    },
+    {
+     "text": "four"
+    },
+    {
+     "text": "one"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "five 是 5，four 是 4，one 是 1。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e008",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "one, two, three, ___, five，空格里应填："
+   },
+   "options": [
+    {
+     "text": "two"
+    },
+    {
+     "text": "one"
+    },
+    {
+     "text": "four"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "3 后面是 4，也就是 four。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e009",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个单词表示 1？"
+   },
+   "options": [
+    {
+     "text": "two"
+    },
+    {
+     "text": "three"
+    },
+    {
+     "text": "one"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "one 是 1，two 是 2，three 是 3。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e010",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Two and three make ___."
+   },
+   "options": [
+    {
+     "text": "five"
+    },
+    {
+     "text": "three"
+    },
+    {
+     "text": "four"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "2 + 3 = 5，也就是 five。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e011",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "字母顺序 V, W, X, Y, ___，空格里应填："
+   },
+   "options": [
+    {
+     "text": "Z"
+    },
+    {
+     "text": "V"
+    },
+    {
+     "text": "W"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "字母表最后一个字母是 Z。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e012",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个单词以字母 W 开头？"
+   },
+   "options": [
+    {
+     "text": "green"
+    },
+    {
+     "text": "white"
+    },
+    {
+     "text": "yellow"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "white 以 W 开头；yellow 以 Y 开头；green 以 G 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e013",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个单词以字母 Y 开头？"
+   },
+   "options": [
+    {
+     "text": "white"
+    },
+    {
+     "text": "purple"
+    },
+    {
+     "text": "yellow"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "yellow 以 Y 开头；white 以 W 开头；purple 以 P 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e014",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪一组大写和小写是正确的搭配？"
+   },
+   "options": [
+    {
+     "text": "Y y"
+    },
+    {
+     "text": "X v"
+    },
+    {
+     "text": "W z"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Y 对应 y；X 对应 x；W 对应 w。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e015",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“How many cats?” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "有几只猫？"
+    },
+    {
+     "text": "这是猫吗？"
+    },
+    {
+     "text": "你喜欢猫吗？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "How many ...? 是问数量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e016",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Tom has three fish. How many fish? 应该回答："
+   },
+   "options": [
+    {
+     "text": "Ten."
+    },
+    {
+     "text": "Five."
+    },
+    {
+     "text": "Three."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Tom 有三条鱼，所以回答 Three.。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e017",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "想问“有几个苹果？”，应该说："
+   },
+   "options": [
+    {
+     "text": "Do you like apples?"
+    },
+    {
+     "text": "How many apples?"
+    },
+    {
+     "text": "How old are you?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "How many ...? 用来问有几个。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e018",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "I have two cats and one dog. How many pets? 应该回答："
+   },
+   "options": [
+    {
+     "text": "One."
+    },
+    {
+     "text": "Two."
+    },
+    {
+     "text": "Three."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "2 只猫加 1 只狗，一共 3 只宠物。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e019",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“I have ten yuan.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "我今年十岁。"
+    },
+    {
+     "text": "我有十只猫。"
+    },
+    {
+     "text": "我有十元钱。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "yuan 是元，I have ten yuan. 表示“我有十元”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e020",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "买东西付钱，把钱递给店员时说："
+   },
+   "options": [
+    {
+     "text": "Here you are."
+    },
+    {
+     "text": "Bye."
+    },
+    {
+     "text": "Come in."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Here you are. 是递东西给别人时说的“给你”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e021",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "店员说：“That's ten yuan, please.”意思是："
+   },
+   "options": [
+    {
+     "text": "我今年十岁。"
+    },
+    {
+     "text": "一共十元，请付款。"
+    },
+    {
+     "text": "我有十元钱。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "That's ten yuan, please. 是告诉你价钱。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e022",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "别人递东西给你说：“Here you are.”你应该回答："
+   },
+   "options": [
+    {
+     "text": "Bye."
+    },
+    {
+     "text": "Thank you."
+    },
+    {
+     "text": "Oh no!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "收到东西要说 Thank you.。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e023",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个单词表示 6？"
+   },
+   "options": [
+    {
+     "text": "six"
+    },
+    {
+     "text": "seven"
+    },
+    {
+     "text": "nine"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "six 是 6，seven 是 7，nine 是 9。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e024",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "seven 是数字几？"
+   },
+   "options": [
+    {
+     "text": "9"
+    },
+    {
+     "text": "7"
+    },
+    {
+     "text": "6"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "seven 是 7。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e025",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "six, seven, ___, nine, ten，空格里应填："
+   },
+   "options": [
+    {
+     "text": "five"
+    },
+    {
+     "text": "ten"
+    },
+    {
+     "text": "eight"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "7 后面是 8，也就是 eight。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e026",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个单词表示 10？"
+   },
+   "options": [
+    {
+     "text": "ten"
+    },
+    {
+     "text": "six"
+    },
+    {
+     "text": "nine"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "ten 是 10，nine 是 9，six 是 6。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e027",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Five and five make ___."
+   },
+   "options": [
+    {
+     "text": "nine"
+    },
+    {
+     "text": "six"
+    },
+    {
+     "text": "ten"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "5 + 5 = 10，也就是 ten。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e043",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k012"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "做生日卡，给朋友写祝福，应该写："
+   },
+   "options": [
+    {
+     "text": "Nice to meet you!"
+    },
+    {
+     "text": "Happy birthday!"
+    },
+    {
+     "text": "Oh no!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "生日卡上写 Happy birthday!。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e044",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k012"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "生日卡上写：“I'm nine years old.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "我有九块钱。"
+    },
+    {
+     "text": "现在九点钟。"
+    },
+    {
+     "text": "我九岁了。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "I'm ... years old. 表示“我……岁了”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e045",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k012"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "生日卡上想写数字 8，应该写哪个单词？"
+   },
+   "options": [
+    {
+     "text": "eight"
+    },
+    {
+     "text": "nine"
+    },
+    {
+     "text": "seven"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "eight 是 8。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e046",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k013"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Amy is eight years old. Mum has a cake. Amy 几岁了？"
+   },
+   "options": [
+    {
+     "text": "10 岁"
+    },
+    {
+     "text": "8 岁"
+    },
+    {
+     "text": "7 岁"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "文中说 eight years old，即 8 岁。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e047",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k013"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Ben: Happy birthday, Tom! Tom: Thank you! Tom 为什么说谢谢？"
+   },
+   "options": [
+    {
+     "text": "Ben 问他几岁"
+    },
+    {
+     "text": "Ben 邀请他去动物园"
+    },
+    {
+     "text": "Ben 祝他生日快乐"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Ben 说了 Happy birthday，Tom 回答 Thank you。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e048",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k013"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Lily has ten yuan. The cake is ten yuan. Lily: Here you are. Lily 用十元钱做什么？"
+   },
+   "options": [
+    {
+     "text": "买蛋糕"
+    },
+    {
+     "text": "切蛋糕"
+    },
+    {
+     "text": "画蛋糕"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "蛋糕十元，Lily 递钱说 Here you are.，是在买蛋糕。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e901",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "old 的意思是："
+   },
+   "options": [
+    {
+     "text": "新的"
+    },
+    {
+     "text": "老的；旧的"
+    },
+    {
+     "text": "小的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "old 表示“老的；旧的”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e903",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "I am nine years ___.（我九岁了。）空格里填："
+   },
+   "options": [
+    {
+     "text": "nice"
+    },
+    {
+     "text": "big"
+    },
+    {
+     "text": "old"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "说年龄用 ... years old。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
