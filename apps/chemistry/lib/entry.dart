@@ -326,6 +326,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           .catchError((_) {});
 
   late final Future<bool> _progressLoaded = _editionReady
+      .then((_) => loadLegacyKpSplit(widget.learnBundle ?? chemistryBundle))
       .then((_) => _repo.load(_scoring))
       .then((r) async {
         // 目录装入后才知道有几个单元（学习数据按单元数读）。

@@ -23,10 +23,11 @@ class StoryVoice {
     int chapter,
     int line, {
     bool stale = false,
+    Set<int> pending = const {},
     String edition = defaultChineseEdition,
     String volume = defaultChineseVolume,
   }) async {
-    if (!enabled || stale) return;
+    if (!enabled || stale || pending.contains(line + 1)) return;
     final dir = chineseVolumeDir(edition: edition, volume: volume);
     final file =
         '$dir/voice/ch$chapter/ch$chapter-${(line + 1).toString().padLeft(2, '0')}.mp3';
@@ -84,6 +85,7 @@ class _StoryPageState extends State<StoryPage> {
       widget.chapter.chapter,
       0,
       stale: widget.chapter.voiceStale,
+      pending: widget.chapter.voicePending,
       edition: widget.edition,
       volume: widget.volume,
     );
@@ -113,6 +115,7 @@ class _StoryPageState extends State<StoryPage> {
         widget.chapter.chapter,
         _index,
         stale: widget.chapter.voiceStale,
+        pending: widget.chapter.voicePending,
         edition: widget.edition,
         volume: widget.volume,
       );

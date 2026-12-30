@@ -14,15 +14,34 @@ StoryChapter ch1() => StoryChapter.fromJson(
 );
 
 void main() {
-  test('配音待重做标记取自章数据：缺省 false，数据写 voiceStale 才为 true', () {
+  test('配音标记取自章数据：voiceStale 缺省 false；未通过核对的句号进 voicePending', () {
     final j = jsonDecode(
-      File('$testVolumeDir/chinese-story-ch1.json').readAsStringSync(),
+      File('$testVolumeDir/chinese-story-ch5.json').readAsStringSync(),
     ) as Map<String, dynamic>;
-    expect(StoryChapter.fromJson(j).voiceStale, isTrue);
+    final c = StoryChapter.fromJson(j);
+    expect(c.voiceStale, isFalse);
+    expect(c.voicePending, {4});
     expect(
-      StoryChapter.fromJson(Map.of(j)..remove('voiceStale')).voiceStale,
-      isFalse,
+      StoryChapter.fromJson(Map.of(j)..['voiceStale'] = true).voiceStale,
+      isTrue,
     );
+    for (var ch = 1; ch <= 10; ch++) {
+      final d = StoryChapter.fromJson(
+        jsonDecode(
+          File('$testVolumeDir/chinese-story-ch$ch.json').readAsStringSync(),
+        ) as Map<String, dynamic>,
+      );
+      for (var i = 1; i <= d.lines.length; i++) {
+        if (d.voicePending.contains(i)) continue;
+        expect(
+          File(
+            '$testVolumeDir/voice/ch$ch/ch$ch-${i.toString().padLeft(2, '0')}.mp3',
+          ).existsSync(),
+          isTrue,
+          reason: 'ch$ch-$i',
+        );
+      }
+    }
   });
 
   test('assets 剧情与 docs/data 同源', () {

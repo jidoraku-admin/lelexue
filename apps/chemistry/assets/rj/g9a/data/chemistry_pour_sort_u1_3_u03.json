@@ -3,7 +3,7 @@
  "levels": [
   {
    "id": "ps-u03-k001-l3",
-   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "knowledgePointId": "chemistry.g9.v1.u03.k002",
    "level": 3,
    "title": "倒水分类：生活物质的构成粒子（迁移关）",
    "explain": "物质可由分子、原子或离子构成：气态非金属多由分子，金属和稀有气体由原子，氯化钠等由离子。",
@@ -56,7 +56,7 @@
   },
   {
    "id": "ps-u03-k002-l3",
-   "knowledgePointId": "chemistry.g9.v1.u03.k002",
+   "knowledgePointId": "chemistry.g9.v1.u03.k010",
    "level": 3,
    "title": "倒水分类：分子的性质与生活现象（迁移关）",
    "explain": "分子很小、不断运动、之间有间隔。",
@@ -286,7 +286,7 @@
   },
   {
    "id": "ps-u03-k008-l3",
-   "knowledgePointId": "chemistry.g9.v1.u03.k008",
+   "knowledgePointId": "chemistry.g9.v1.u03.k009",
    "level": 3,
    "title": "倒水分类：相对原子质量大小（迁移关）",
    "explain": "相对原子质量可以在元素周期表或常见元素表中查到（C 约 12，O 约 16，Fe 约 56，Cu 约 63.5，Zn 约 65）。",
@@ -341,7 +341,7 @@
   },
   {
    "id": "ps-u03-k009-l2",
-   "knowledgePointId": "chemistry.g9.v1.u03.k009",
+   "knowledgePointId": "chemistry.g9.v1.u03.k027",
    "level": 2,
    "title": "倒水分类：元素符号是一个字母还是两个字母（应用关）",
    "explain": "元素符号由一个或两个字母组成，第一个字母大写，第二个字母小写。",
@@ -467,7 +467,7 @@
   },
   {
      "id": "ps-u03-k003",
-     "knowledgePointId": "chemistry.g9.v1.u03.k003",
+     "knowledgePointId": "chemistry.g9.v1.u03.k015",
      "level": 1,
      "title": "倒水分类：变化中分子与原子怎么变",
      "explain": "按「分子的种类变没变」来分：物理变化中分子本身没变，只是间隔或排列变了；化学变化中分子分成原子，原子再重新组合成新分子，分子种类变了。",
