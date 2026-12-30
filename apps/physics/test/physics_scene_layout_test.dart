@@ -6,6 +6,8 @@ import 'package:lelexue_physics/learn/learn_data.dart';
 import 'package:lelexue_physics/learn/learn_explain.dart';
 import 'package:lelexue_physics/learn/learn_page.dart';
 import 'package:lelexue_physics/learn/learn_texts.dart';
+import 'package:lelexue_physics/story/story_film_page.dart';
+import 'package:shared/story_film/story_film_all.dart' show StoryFilm;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -32,6 +34,7 @@ void main() {
 
   Widget entry() => MaterialApp(
     home: buildSubjectEntry(
+      expandPractice: true,
       userId: UserId('scene-layout'),
       subject: SubjectCode.physics,
       onExit: () {},
@@ -50,11 +53,11 @@ void main() {
         await t.pumpWidget(entry());
         await t.pumpAndSettle();
         expect(t.takeException(), isNull);
-        expect(find.byType(SceneBanner), findsOneWidget);
+        expect(find.byKey(const Key('physics-banner')), findsOneWidget);
         expect(find.byType(TwoColumnLayout), findsOneWidget);
         expect(find.byType(ProgressRing), findsOneWidget);
         // 已学 N / 28 课，题量不出现在横幅上。
-        expect(find.text('已学 0 / 28 课'), findsOneWidget);
+        expect(find.text('已完成 0 / 28 课'), findsOneWidget);
         expect(find.text('0/28'), findsOneWidget);
         expect(find.byKey(const Key('physics-continue')), findsOneWidget);
 
@@ -102,6 +105,30 @@ void main() {
       expect(find.textContaining('已通过 1 步'), findsNothing);
       expect(find.textContaining('已通过） · ✓ 已通过'), findsNothing);
       expect(find.textContaining('已完成 0 / 4 课'), findsWidgets);
+    });
+
+    testWidgets('课卡只留主按钮，练习与闯关默认收起，点开再选', (t) async {
+      setView(t, const Size(1280, 1600));
+      await t.pumpWidget(
+        MaterialApp(
+          home: buildSubjectEntry(
+            userId: UserId('scene-layout'),
+            subject: SubjectCode.physics,
+            onExit: () {},
+            storage: InMemoryProgressStorage(),
+            unlockAll: true,
+            learnTexts: Future.value(texts),
+            learnData: Future.value({for (final l in ch01) l.lessonId: l}),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('entry-learn-1-1')), findsOneWidget);
+      expect(find.byKey(const Key('entry-practice-toggle-1-1')), findsOneWidget);
+      expect(find.byKey(const Key('entry-slice-p1')), findsNothing);
+      await t.tap(find.byKey(const Key('entry-practice-toggle-1-1')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('entry-slice-p1')), findsOneWidget);
     });
 
     testWidgets('每节课卡用自己的序号，不重复同一张章图', (t) async {
@@ -209,6 +236,18 @@ void main() {
       }
     });
 
+    testWidgets('「这一课怎么学」每屏有各自的名字，四个想一想分得清', (t) async {
+      await open(t, const Size(1280, 800), l1);
+      final side = find.byKey(const Key('learn-side'));
+      final texts = t
+          .widgetList<Text>(find.descendant(of: side, matching: find.byType(Text)))
+          .map((e) => e.data ?? '')
+          .where((e) => e.startsWith('想一想'))
+          .toList();
+      expect(texts.length, greaterThanOrEqualTo(2));
+      expect(texts.toSet().length, texts.length, reason: '$texts');
+    });
+
     testWidgets('左上角是返回箭头，不是 ×', (t) async {
       await open(t, const Size(360, 640), l1);
       expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
@@ -220,5 +259,24 @@ void main() {
       expect(find.text('第 1 节 长度和时间的测量'), findsOneWidget);
       expect(find.textContaining('学：'), findsNothing);
     });
+  });
+
+  testWidgets('故事页：不画学练闯，放不了时有重试和本章要点', (t) async {
+    setView(t, const Size(1280, 800));
+    final film = StoryFilm(
+      id: 'f',
+      title: '赛道上的争论',
+      url: '',
+      duration: const Duration(seconds: 97),
+    );
+    await t.pumpWidget(
+      MaterialApp(
+        home: PhysicsStoryFilmPage(film: film, points: const ['要点甲', '要点乙']),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('lesson-phase-0')), findsNothing);
+    expect(find.byKey(const Key('physics-story-retry')), findsOneWidget);
+    expect(find.text('• 要点甲'), findsOneWidget);
   });
 }

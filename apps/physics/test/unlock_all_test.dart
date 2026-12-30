@@ -9,6 +9,7 @@ import 'package:shared/progress/progress_store.dart';
 
 Widget _app({required bool unlockAll}) => MaterialApp(
   home: buildSubjectEntry(
+    expandPractice: true,
     userId: UserId('unlock-all-physics'),
     subject: SubjectCode.physics,
     onExit: () {},

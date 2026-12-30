@@ -24,6 +24,7 @@ LearnTexts _texts() =>
 
 Widget _app({required bool unlockAll}) => MaterialApp(
   home: buildSubjectEntry(
+    expandPractice: true,
     userId: UserId('learn-first'),
     subject: SubjectCode.physics,
     onExit: () {},

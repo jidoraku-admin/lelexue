@@ -17,7 +17,15 @@ class PhysicsStoryFilmPage extends StatefulWidget {
     super.key,
     required this.film,
     this.backendFactory,
+    this.points = const [],
+    this.art,
   });
+
+  /// 本章要点（片子放不了时在退回卡片下面显示，页面不留大片空白）。
+  final List<String> points;
+
+  /// 本章场景图（可空）。
+  final Widget? art;
 
   final StoryFilm film;
 
@@ -31,6 +39,7 @@ class PhysicsStoryFilmPage extends StatefulWidget {
 class _PhysicsStoryFilmPageState extends State<PhysicsStoryFilmPage> {
   VideoPlayerStoryFilmBackend? _video;
   bool _failed = false;
+  int _attempt = 0;
 
   StoryFilmBackend _make() {
     final f = widget.backendFactory;
@@ -52,6 +61,7 @@ class _PhysicsStoryFilmPageState extends State<PhysicsStoryFilmPage> {
       subject: 'physics',
       title: widget.film.title,
       phase: 0,
+      showPhases: false, // 故事片不属于学/练/闯任何一环，不画药丸条
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: widget.film.id,
@@ -83,12 +93,22 @@ class _PhysicsStoryFilmPageState extends State<PhysicsStoryFilmPage> {
                         label: physicsStoryGoLessonLabel,
                         onPressed: () => _close(true),
                       ),
+                      const SizedBox(height: 8),
+                      LxButton.secondary(
+                        key: const Key('physics-story-retry'),
+                        label: '重试',
+                        onPressed: () => setState(() {
+                          _failed = false;
+                          _attempt++;
+                        }),
+                      ),
                     ],
                   ),
                 ),
               )
             else
               StoryFilmPlayer(
+                key: ValueKey('story-$_attempt'),
                 film: widget.film,
                 backendFactory: _make,
                 goLessonLabel: physicsStoryGoLessonLabel,
@@ -99,6 +119,53 @@ class _PhysicsStoryFilmPageState extends State<PhysicsStoryFilmPage> {
                     WidgetsBinding.instance.addPostFrameCallback((_) {
                       if (mounted) setState(() => _failed = true);
                     }),
+              ),
+            if (_failed && (widget.points.isNotEmpty || widget.art != null))
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+                child: LxCard(
+                  key: const Key('physics-story-points'),
+                  padding: EdgeInsets.zero,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (widget.points.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                '本章要点',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w800,
+                                  color: LxColors.text,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              for (final p in widget.points)
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 3,
+                                  ),
+                                  child: Text(
+                                    '• $p',
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      height: 1.45,
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      // 场景图放在要点下面并限高，要点不被图挤出首屏。
+                      if (widget.art != null)
+                        SizedBox(height: 180, child: widget.art),
+                    ],
+                  ),
+                ),
               ),
           ],
         ),

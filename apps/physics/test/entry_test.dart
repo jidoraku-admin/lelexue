@@ -15,6 +15,7 @@ import 'package:lelexue_physics/entry.dart' as entry;
 Widget _app({required VoidCallback onExit}) => MaterialApp(
   home: Builder(
     builder: (_) => buildSubjectEntry(
+      expandPractice: true,
       userId: UserId('test-student'),
       storage: unlockedPhysicsStorage(UserId('test-student')),
       subject: SubjectCode.physics,
@@ -86,6 +87,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: entry.buildSubjectEntry(
+            expandPractice: true,
             userId: UserId('test-student'),
             subject: SubjectCode.physics,
             onExit: () {},

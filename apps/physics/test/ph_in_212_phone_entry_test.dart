@@ -17,6 +17,7 @@ const _rawSim =
 
 Widget _app({Map<String, LearnLesson> learn = const {}}) => MaterialApp(
   home: buildSubjectEntry(
+    expandPractice: true,
     userId: UserId('phone-entry'),
     subject: SubjectCode.physics,
     onExit: () {},

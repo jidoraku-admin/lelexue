@@ -14,13 +14,14 @@ void main() {
       await t.pumpWidget(
         MaterialApp(
           home: buildSubjectEntry(
+            expandPractice: true,
             userId: UserId('test-student'),
             subject: SubjectCode.physics,
             onExit: () {},
           ),
         ),
       );
-      expect(find.byType(SceneBanner), findsOneWidget);
+      expect(find.byKey(const Key('physics-banner')), findsOneWidget);
       expect(find.byKey(const Key('physics-continue')), findsOneWidget);
       expect(find.byKey(const Key('physics-level')), findsOneWidget);
     });

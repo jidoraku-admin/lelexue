@@ -11,6 +11,7 @@ import 'package:shared/core/core.dart';
 
 Widget _app() => MaterialApp(
   home: buildSubjectEntry(
+    expandPractice: true,
     userId: UserId('test-student'),
     subject: SubjectCode.physics,
     onExit: () {},

@@ -17,6 +17,7 @@ import 'package:shared/progress/progress_store.dart';
 
 Widget _app(ProgressStorage s) => MaterialApp(
       home: buildSubjectEntry(
+        expandPractice: true,
         userId: UserId('playtest-physics'),
         subject: SubjectCode.physics,
         onExit: () {},

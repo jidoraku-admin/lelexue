@@ -147,6 +147,28 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
     LearnScreenType.keypoints: '本课要点',
   };
 
+  /// 右栏「这一课怎么学」里每一屏的名字：类型 + 该屏主题（演示/动手屏的标题、取不到就取文字前半句），
+  /// 同名再加编号，四个「想一想」也分得清。
+  String _screenTitle(int k) {
+    final screens = widget.lesson.screens;
+    final s = screens[k];
+    final base = _typeLabels[s.type] ?? '';
+    if (s.type != LearnScreenType.card && s.type != LearnScreenType.sim) {
+      return base;
+    }
+    String? sub;
+    final label = s.visual?.data['label'];
+    if (label is String && label.trim().isNotEmpty) sub = label.trim();
+    sub ??= s.text.split(RegExp(r'[。，,：:；;？?！!]')).first.trim();
+    if (sub.length > 12) sub = '${sub.substring(0, 12)}…';
+    final dup = [
+      for (var j = 0; j < screens.length; j++)
+        if (_typeLabels[screens[j].type] == base) j,
+    ];
+    final n = dup.length > 1 ? '${dup.indexOf(k) + 1}' : '';
+    return sub.isEmpty ? '$base$n' : '$base$n·$sub';
+  }
+
   /// 气泡里的话（角色讲的那一句）：检查屏是题干，要点屏是标题，其余是本屏文字。
   String _bubble(LearnScreen s, LearnTexts tx) => switch (s.type) {
     LearnScreenType.check => s.check!.stem,
@@ -278,12 +300,12 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      if (fig != null) SizedBox(height: 112, child: fig),
+                      // 图占上半、演示占下半，左侧不留空；演示放不下时在自己的区域里滚动，不被裁掉。
+                      if (fig != null) Expanded(flex: 3, child: fig),
                       if (vis != null)
                         Expanded(
-                          child: SingleChildScrollView(
-                            child: Center(child: vis),
-                          ),
+                          flex: 4,
+                          child: _BarScroll(child: Center(child: vis)),
                         ),
                     ],
                   ),
@@ -291,7 +313,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                 const SizedBox(width: 16),
                 Expanded(
                   flex: 6,
-                  child: SingleChildScrollView(
+                  child: _BarScroll(
                     child: ExplainPlayer(
                       key: const Key('learn-explain'),
                       lesson: ex,
@@ -497,8 +519,11 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                         ),
                       ),
                       const SizedBox(width: 10),
-                      Text(
-                        _typeLabels[widget.lesson.screens[k].type] ?? '',
+                      Expanded(
+                      child: Text(
+                        _screenTitle(k),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: k == _i
@@ -506,6 +531,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                               : FontWeight.w500,
                           color: LxColors.text,
                         ),
+                      ),
                       ),
                     ],
                   ),
@@ -895,4 +921,30 @@ class _LearnStepList extends StatelessWidget {
       ],
     );
   }
+}
+
+/// 自带滚动控制器的竖向滚动区（常显滚动条），内容放不下时在自己的区域里滚动，不被裁掉。
+class _BarScroll extends StatefulWidget {
+  const _BarScroll({required this.child});
+  final Widget child;
+
+  @override
+  State<_BarScroll> createState() => _BarScrollState();
+}
+
+class _BarScrollState extends State<_BarScroll> {
+  final _c = ScrollController();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scrollbar(
+    controller: _c,
+    thumbVisibility: true,
+    child: SingleChildScrollView(controller: _c, child: widget.child),
+  );
 }

@@ -22,6 +22,7 @@ void main() {
       await t.pumpWidget(
         MaterialApp(
           home: buildSubjectEntry(
+            expandPractice: true,
             userId: UserId('test-student'),
             subject: SubjectCode.physics,
             onExit: () {},

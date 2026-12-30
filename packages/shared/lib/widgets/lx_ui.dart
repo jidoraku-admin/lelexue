@@ -1449,7 +1449,11 @@ class LessonScaffold extends StatelessWidget {
     this.report,
     this.onPhaseSelect,
     this.hiddenPhases = const {},
+    this.showPhases = true,
   });
+
+  /// false 时不画「学练闯」药丸条（故事片页等不属于某一环节的页面）；缺省 true，各科不变。
+  final bool showPhases;
 
   /// 本课不存在的环节序号（如没有闯：{2}）。登记了 [LessonPhaseNav] 时以其 states 为准。
   final Set<int> hiddenPhases;
@@ -1547,10 +1551,11 @@ class LessonScaffold extends StatelessWidget {
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 2, 16, 0),
-                child: _phaseBar(context),
-              ),
+              if (showPhases)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 2, 16, 0),
+                  child: _phaseBar(context),
+                ),
               if (total > 0)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),

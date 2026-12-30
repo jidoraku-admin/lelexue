@@ -13,6 +13,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(MaterialApp(
       home: buildSubjectEntry(
+        expandPractice: true,
         userId: UserId('test-student'),
         storage: unlockedPhysicsStorage(UserId('test-student')),
         subject: SubjectCode.physics,
@@ -37,6 +38,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(MaterialApp(
       home: buildSubjectEntry(
+        expandPractice: true,
         userId: UserId('test-student'),
         storage: unlockedPhysicsStorage(UserId('test-student')),
         subject: SubjectCode.physics,
@@ -63,6 +65,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       debugShowCheckedModeBanner: false,
       home: buildSubjectEntry(
+        expandPractice: true,
         userId: UserId('test-student'),
         storage: unlockedPhysicsStorage(UserId('test-student')),
         subject: SubjectCode.physics,

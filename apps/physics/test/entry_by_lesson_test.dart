@@ -10,6 +10,7 @@ import 'package:shared/progress/progress_store.dart';
 // PH-IN-10：入口为 单元 → 课 → 该课掌握步骤。
 Widget _app() => MaterialApp(
   home: buildSubjectEntry(
+    expandPractice: true,
     userId: UserId('by-lesson-physics'),
     subject: SubjectCode.physics,
     onExit: () {},
@@ -29,6 +30,7 @@ Future<void> _pumpUnit(WidgetTester t, ChapterProgress? p, String name) async {
   await t.pumpWidget(
     MaterialApp(
       home: buildSubjectEntry(
+        expandPractice: true,
         userId: u,
         subject: SubjectCode.physics,
         onExit: () {},
@@ -67,7 +69,12 @@ void main() {
       for (var l = 1; l <= e.value.length; l++) {
         final k = find.byKey(Key('lesson-${e.key}-$l'));
         expect(k, findsOneWidget);
-        expect(find.text(lessonTitle(e.key, l)), findsOneWidget);
+        // 横幅标题会写「接下来学哪一节」，同名最多多一处。
+        expect(find.text(lessonTitle(e.key, l)), findsWidgets);
+        expect(
+          find.descendant(of: k, matching: find.text(lessonTitle(e.key, l))),
+          findsOneWidget,
+        );
       }
     }
   });
