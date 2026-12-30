@@ -209,7 +209,7 @@ class _GasPainter extends CustomPainter {
     if (funnelAbove) {
       // 气体从漏斗里跑出去
       for (var i = 0; i < 3; i++) {
-        _gasBall(canvas, Offset(fx + (i - 1) * 6, h * .17 - i * h * .06), h * .00034);
+        _gasBall(canvas, Offset(fx + w * .06 + i * 16, h * .2 - i * h * .045), h * .00034);
       }
     }
     // 导管：从塞子右侧出来
@@ -241,7 +241,8 @@ class _GasPainter extends CustomPainter {
       fillP(const Color(0xFFB07A4F)),
     );
     canvas.restore();
-    drawLamp(canvas, Offset(w * .13, h * .93), h * .13);
+    drawLamp(canvas, Offset(w * .1, h * .93), h * .13);
+    drawLabel(canvas, '棉花', Offset(w * .27, h * .4), size: h * .05);
     final o = Offset(w * .36, h * .62);
     canvas.drawLine(Offset(w * .22 + w * .15, h * .58 + .2 * w * .15), o, strokeP(kGlass, 2.2));
     return o;
@@ -318,7 +319,7 @@ class _GasPainter extends CustomPainter {
         }
         if (!ok) {
           // 气体溶进水里：水里没有多少气泡，也收不到气
-          drawLabel(canvas, '溶于水，收不到', Offset(jarX, h * .62), size: h * .05, color: kAccent);
+          drawLabel(canvas, '溶于水，收不到', Offset(jarX, h * .3), size: h * .05, color: kAccent);
         }
         _splintAt(canvas, Offset(jarX, jr.bottom), fill, ok, below: true);
     }

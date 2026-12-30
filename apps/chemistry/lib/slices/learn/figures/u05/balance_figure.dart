@@ -237,7 +237,7 @@ class _BalancePainter extends CustomPainter {
         _o2(canvas, Offset(fl.center.dx + fl.width * .16, fl.top + fl.height * .42), h * 0.055);
         drawLabel(canvas, '瓶里的空气（含氧气）', Offset(fl.right + 8, fl.top + fl.height * .45), size: h * .06, anchor: -1);
       } else {
-        drawLabel(canvas, '氧气和铜结合成了氧化铜', Offset(fl.right + 8, fl.top + fl.height * .45), size: h * .06, anchor: -1);
+        drawLabel(canvas, '氧气和铜结合成了氧化铜', Offset(size.width - 8, fl.top + fl.height * .45), size: h * .05, anchor: 1);
       }
     } else if (after) {
       for (var i = 0; i < 2; i++) {

@@ -72,10 +72,10 @@ class _ExtPainter extends CustomPainter {
     final cand = Rect.fromCenter(center: Offset(cx, baseY - h * .17), width: w * .08, height: h * .34);
     if (m == 1) {
       canvas.drawRRect(
-        RRect.fromRectAndRadius(cand.translate(w * .22, -h * .05), const Radius.circular(3)),
+        RRect.fromRectAndRadius(cand.translate(w * .22, 0), const Radius.circular(3)),
         fillP(const Color(0xFFF4E9C8)),
       );
-      drawLabel(canvas, '蜡烛被移走', Offset(cx + w * .22, baseY - h * .48), size: h * .05, color: kAccent);
+      drawLabel(canvas, '蜡烛被移走', Offset(cx + w * .22, baseY - h * .4), size: h * .05, color: kAccent);
       drawLabel(canvas, '没有可燃物', Offset(cx, baseY - h * .15), size: h * .05, color: kInk);
     } else {
       canvas.drawRRect(RRect.fromRectAndRadius(cand, const Radius.circular(3)), fillP(const Color(0xFFF4E9C8)));
