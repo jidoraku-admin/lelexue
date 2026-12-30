@@ -6,12 +6,13 @@
 课文页码、课后题、单元要素等取自 docs/planning/textbook-alignment/chinese.md 第一节的表格。
 产品侧：取自 apps/chinese/assets/tongbian/g3a/。故事片知识点由 film_directions.json 维护（PR #4881），这里不重复。
 教材原文不进产品（0003、0012），只写页码与知识点名称。
-用法：python3 -I tool/gen_lesson_kp_map.py（相对 apps/chinese）
+用法：python3 -I tool/gen_lesson_kp_map.py（相对 apps/chinese）；加 --check 只比对不写入
 """
 import json
 import pathlib
 import re
 import runpy
+import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 repo = root.parent.parent
@@ -239,6 +240,101 @@ for u, v in units.items():
         items.append({'kind': kind, 'textbook': text, 'productIds': ids, 'status': 'covered'})
     UNIT_ITEMS[str(u)] = items
 
+
+
+def apply_overlay(d):
+    """叠加表（PR「语文清单按教材复核改定稿」，Refs #8148）：按 kp-review-chinese 复核结果修正教材侧点名、页码、字段，
+    新增 C 类了解点，挂注细节。textbook-alignment 的 md 输入不改，复核结果统一在这里叠加。"""
+    U,L,UI=d['units'],d['lessons'],d['unitItems']
+    def sub(s,a,b):
+        assert a in s,(a,s); return s.replace(a,b)
+    def item(u,kind): return next(i for i in UI[str(u)] if i['kind']==kind)
+    def uitem_text(u,a,b):
+        it=item(u,'语文园地等') if False else None
+    # 1) 栏目名统一（E12）：梳理交流 → 梳理与交流（只改教材侧文字）
+    def walk(o):
+        if isinstance(o,dict):
+            for k,v in o.items():
+                if isinstance(v,str) and k in('textbook',) or (isinstance(v,str) and False): o[k]=v.replace('梳理交流','梳理与交流')
+                else: walk(v)
+        elif isinstance(o,list):
+            for i,v in enumerate(o):
+                if isinstance(v,str): o[i]=v.replace('梳理交流','梳理与交流')
+                else: walk(v)
+    walk(U); walk(UI); walk(L)
+    def both(u,kind,a,b):
+        """同步改 units[u].items 与 unitItems[u] 里同一条的教材侧文字"""
+        n=0
+        for i,s in enumerate(U[str(u)]['items']):
+            if a in s: U[str(u)]['items'][i]=s.replace(a,b); n+=1
+        for it in UI[str(u)]:
+            if it['kind']==kind and a in it['textbook']: it['textbook']=it['textbook'].replace(a,b); n+=1
+        assert n==2,(u,a,n)
+    # E1 第6单元 ABB
+    both(6,'语文园地等','ABB/AABB 类词语','ABB 式词语（懒洋洋、慢腾腾等 8 个）')
+    it=item(6,'语文园地等'); it['note']='教材 P82 只有 ABB 式；产品 garden6-abb 题组含 AABB，属超出教材的内容，不计入教材点'
+    # E4 第7单元 接龙句式
+    both(7,'语文园地等','词句段运用（叠词；照样子说）','词句段运用（接龙句式：上句末词作下句首词；接着往下说）')
+    it=item(7,'语文园地等'); it['status']='partial'
+    it['note']='产品 garden7-redup 是叠词题组，未对应接龙句式；待核：P94 词句段运用的图文版面未看图，判断依据为文本层'
+    it['verify']='待核'
+    # E6/E9 第4单元
+    both(4,'语文园地等','识字加油站（形近字对比：申/介/宗/旨/占/乏）','识字加油站（形近字对比：申/介/绍/宗/旨/占/乏 共 7 字，对比字伸、界、棕、指、站、泛此前已学，挂注不新增点）')
+    both(4,'语文园地等','口字旁动作词与拟声词','动作词与拟声词（三组：吃咬类、喊叫类、拟声词）')
+    it=item(4,'语文园地等'); it['note']='喊叫类动作词（嚷喊叫唤啼吵吼）此前清单漏列；产品 garden4-sound 是否含该组待产品侧核对'
+    # E10 第7单元
+    both(7,'语文园地等','虫字旁：田螺/螃蟹','虫字旁：田螺/蝌蚪/螃蟹（蝌蚪此前已学，不属 29 字）')
+    # C 挂注：已有点上挂教材细节（不新建点）
+    def attach(it,txt,key='attached'):
+        it.setdefault(key,[]).append(txt)
+    # 书写提示示范字
+    attach(item(2,'语文园地等'),'书写提示示范字（狂相罚票笛频湿霜）P26，挂书写提示点')
+    attach(item(7,'语文园地等'),'书写提示示范字（未欠梨奥英苍楚欲）P94，挂书写提示点')
+    # 习作细节
+    attach(item(3,'习作'),'P42 细节：看图想象接下来发生什么；写完交流更喜欢谁写的故事')
+    attach(item(4,'习作'),'P54 写前提示：角色、时间地点、做什么与发生什么事')
+    attach(item(5,'习作'),'P65 收尾任务：交流观察感受的三条心得（细致、变化；多种感官；多方面观察）')
+    attach(item(6,'习作'),'P80 随文提供 12 个词语提示（盛开、翠绿、明朗等），可用本学期新学词语；复用已有词语，挂注不新增点')
+    # 单元新增点（C 类了解点，产品无对应内容如实记缺或部分）
+    UI['4'].append({"kind":"快乐读书吧书目","tier":"C","textbook":"快乐读书吧书目 P57–58：《安徒生童话》（P57 你读过吗、拇指姑娘选段）、《稻草人》《格林童话》（P58 相信你可以读更多）；读法提示：想象自己是主人公、阅读时发挥想象","productIds":[],"status":"missing","note":"产品 reading-bar4 只覆盖「推荐读童话、打卡清单」，没有这三本书目与读法提示"})
+    UI['5'].append({"kind":"例文任务","tier":"C","textbook":"例文两项任务：《我家的小狗》找出觉得淘气可爱的部分交流 P67；《我爱故乡的杨梅》填表体会细致观察（外形、颜色、味道）P68","productIds":["composition5"],"status":"partial","note":"产品 composition5-2 只考「读例文学怎样写具体」，没有两项任务本身（找淘气可爱的部分、填表）"})
+    # 课后点
+    a=L['5']; 
+    for i in a['afterClassItems']:
+        if i['textbook']=='读记词语两组（印、列）': i['textbook']='读记词语四组（印、凌、列、增）P18'
+    a['textbook']['afterClass']=a['textbook']['afterClass'].replace('读记词语两组（印、列）','读记词语四组（印、凌、列、增）')
+    b=L['6']; b['textbook']['pages']='P19–21'
+    b['afterClassItems'].append({"textbook":"阅读链接（《太阳时钟》选段）P21","tier":"C","productIds":[],"status":"missing","note":"第5、21课的阅读链接有要点卡，第6课 after-class-l6 没有"})
+    b['textbook']['afterClass']+='；阅读链接'
+    c=L['26']
+    c['afterClassItems'].append({"textbook":"课后提示：查资料了解赵一曼的事迹并向他人介绍 P103","tier":"C","productIds":[],"status":"missing","note":"产品 after-class-l26 只有「带着问题默读」一张卡"})
+    c['textbook']['afterClass']+='；查资料了解赵一曼的事迹并向他人介绍'
+    # C 挂注：课内细节
+    attach(L['9'],'读前提示题「陶陶是怎样的乌龟」P32；旁批类预测依据 P34–35','attached')
+    attach(L['16'],'旁批：这段话围绕第一句话来写 P71（关键语句示范）','attached')
+    # E8 afterClass 字串由 items 拼出（第 11、17、21、24 课）
+    for k in ['11','17','21','24']:
+        L[k]['textbook']['afterClass']='；'.join(i['textbook'] for i in L[k]['afterClassItems'])
+    # E5 / 29 字：园地条目 pages、title
+    meta={'g3':('P43','语文园地三·识字加油站'),'g4':('P55','语文园地四·识字加油站'),'g7':('P93','语文园地七·识字加油站'),'g8':('P107','语文园地八·识字加油站')}
+    for k,(pg,t) in meta.items():
+        L[k]['textbook']['pages']=pg; L[k]['title']=t
+        L[k]['textbook']['scope']='写字表收录（会写），同时在识字表（会认）；属 250 个新生字'
+    L['g7']['textbook']['note']='栏目提示语只说「读一读，认一认」，写字表仍收录 6 字，按写字表归会写；产品如取保守口径需另注'
+    L['g8']['textbook']['note']='栏目提示语在文本层未出现（可能是图片），待核'; L['g8']['verify']='待核'
+    # E7 蓝色多音字
+    duoyin={'2':'假','4':'磨挑','9':'几','10':'吗中弹','11':'少冲系','12':'答应骨','13':'处','14':'啦','16':'参','17':'臂','18':'兴舍','19':'角','20':'抹','21':'呢哩','25':'大担','26':'还禁'}
+    assert sum(len(v) for v in duoyin.values())==27
+    for k,v in duoyin.items():
+        L[k]['textbook']['shiziDuoyin']=v
+    d['shiziCount']={"shiziBiaoItems":277,"duoyinBlue":27,"newShengzi":250,"xieziBiao":250,"ciyuBiao":250,"note":"识字表 277 项含 27 个蓝色多音字（此前已认读，作多音字学习，不计入生字总数）；生字 250 = 277 − 27。各课蓝色字见 lessons.*.textbook.shiziDuoyin"}
+    # X1 古诗重复
+    for u in ('2','7'):
+        item(u,'古诗')['note']='与对应课（第4/20课）课后题内容重复，计点时只算一处；测试断言古诗项数，暂不删'
+    # 待核标注
+    d['verifyNote']='待核（图内文字未核，需在能渲染 PDF 的机器上补看）：第7单元 P94 词句段运用版面；P93 栏目图示；P107 园地八识字加油站提示语；P55 对比字；P82 词语排版'
+    return d
+
 result = {
     'version': 1,
     'source': 'CH-92（0085）：统编版三年级上册，识字表 P109-111、写字表 P112-113、词语表 P114-116；只写页码与知识点名称，不含课文原文（0003、0012）',
@@ -247,6 +343,13 @@ result = {
     'unitItems': UNIT_ITEMS,
     'lessons': out_lessons,
 }
+result = apply_overlay(result)
 dst = repo / 'docs/data/chinese-g3a-lesson-kp-map.json'
-dst.write_text(json.dumps(result, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-print('wrote', dst, len(out_lessons))
+text = json.dumps(result, ensure_ascii=False, indent=1) + '\n'
+if '--check' in sys.argv:
+    if dst.read_text(encoding='utf-8') != text:
+        sys.exit('不一致：%s 与脚本输出不同，请重跑 tool/gen_lesson_kp_map.py' % dst)
+    print('一致', dst)
+else:
+    dst.write_text(text, encoding='utf-8')
+    print('wrote', dst, len(out_lessons))
