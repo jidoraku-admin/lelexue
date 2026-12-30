@@ -21,6 +21,12 @@ import 'learn_sim.dart';
 import 'learn_speaker.dart';
 import 'learn_texts.dart';
 
+/// 宽屏两栏的断点（与共通 LessonStepsLayout 的 kTemplateWideBreakpoint 同为 900）。
+const double kLearnWideBreakpoint = 900;
+
+/// 宽屏右栏示意图的排版宽度；整体按右栏可用空间缩放。
+const double kLearnFigureDesignWidth = 560;
+
 /// 点「朗读这一屏」时交给设备朗读的文字（每屏必须有可读内容，见 learn_speaker_test）。
 String learnSpokenText(LearnScreen s) {
   switch (s.type) {
@@ -208,6 +214,10 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                   // 矮视口（360×640 手机）：缩小配图与字号，检查屏不放配图，
                   // 让题干和选项不被底栏截断（PH-IN-177）。
                   final compact = c.maxHeight < 420;
+                  if (c.maxWidth >= kLearnWideBreakpoint &&
+                      (s.figure != null || s.visual != null)) {
+                    return _wideTwoColumn(s, tx, c);
+                  }
                   return Scrollbar(
                     controller: _scroll,
                     thumbVisibility: true,
@@ -226,29 +236,19 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                             if (s.scene != null) ...[
                               KeyedSubtree(
                                 key: ValueKey('learn-scene-$_i'),
-                                child: learnScene(s.scene!),
+                                child: learnScene(
+                                  s.scene!,
+                                  maxWidth: c.maxWidth >= kLearnWideBreakpoint
+                                      ? kSceneMaxWidth
+                                      : null,
+                                ),
                               ),
                               const SizedBox(height: 12),
                             ],
                             if (s.figure != null &&
                                 !(compact &&
                                     s.type == LearnScreenType.check)) ...[
-                              if (isCodeFigure(s.figure))
-                                KeyedSubtree(
-                                  key: ValueKey('learn-figure-$_i'),
-                                  child: learnCodeFigure(s.figure!),
-                                )
-                              else
-                                SizedBox(
-                                  height: compact ? 104 : 140,
-                                  child: SvgPicture.asset(
-                                    '${PhysicsCatalog.current.root}${s.figure}',
-                                    key: ValueKey('learn-figure-$_i'),
-                                    fit: BoxFit.contain,
-                                    placeholderBuilder: (_) =>
-                                        const SizedBox.shrink(),
-                                  ),
-                                ),
+                              _figureWidget(s, compact),
                               const SizedBox(height: 12),
                             ],
                             if (_i == 0 && widget.explain != null)
@@ -288,18 +288,10 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                                   ),
                             if (s.visual != null) ...[
                               const SizedBox(height: 16),
-                              if (s.visual!.template ==
-                                  ExplainTemplates.stepThrough)
-                                _LearnStepList(
-                                  key: ValueKey('learn-visual-$_i'),
-                                  data: s.visual!.data,
-                                )
-                              else
-                                ExplainDemoView(
-                                  key: ValueKey('learn-visual-$_i'),
-                                  spec: s.visual!,
-                                ),
+                              _visualWidget(s),
                             ],
+                            // 底部留白：正文滚到底时不被「上一屏／下一屏」按钮压住。
+                            const SizedBox(height: 32),
                           ],
                         ),
                       ),
@@ -366,9 +358,121 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       s.type == LearnScreenType.card ||
       s.type == LearnScreenType.keypoints;
 
-  Widget _body(LearnScreen s, LearnTexts tx, [bool compact = false]) {
+  Widget _figureWidget(LearnScreen s, bool compact) {
+    if (isCodeFigure(s.figure)) {
+      return KeyedSubtree(
+        key: ValueKey('learn-figure-$_i'),
+        child: learnCodeFigure(s.figure!),
+      );
+    }
+    return SizedBox(
+      height: compact ? 104 : 140,
+      child: SvgPicture.asset(
+        '${PhysicsCatalog.current.root}${s.figure}',
+        key: ValueKey('learn-figure-$_i'),
+        fit: BoxFit.contain,
+        placeholderBuilder: (_) => const SizedBox.shrink(),
+      ),
+    );
+  }
+
+  Widget _visualWidget(LearnScreen s) =>
+      s.visual!.template == ExplainTemplates.stepThrough
+      ? _LearnStepList(key: ValueKey('learn-visual-$_i'), data: s.visual!.data)
+      : ExplainDemoView(key: ValueKey('learn-visual-$_i'), spec: s.visual!);
+
+  /// 宽屏（≥900）有示意图的屏：左（flex 11）情景图 + 朗读 + 问题和正文，右（flex 9）示意图。
+  /// 间距、圆角与共通 LessonStepsLayout 一致（外边距 16、两栏间距 24）。
+  /// 右栏示意图按 [kLearnFigureDesignWidth] 宽排好再整体缩放到右栏放得下的最大尺寸：
+  /// 一屏内看全，不被底栏挡住，也不留大片空白。
+  Widget _wideTwoColumn(LearnScreen s, LearnTexts tx, BoxConstraints c) {
+    // 左栏：情景图高度 = 可用高度 − 朗读条与正文所需高度（按字数估行数），整张不裁，正文放得下。
+    final fs = s.text.length > 150 ? 16.0 : (s.text.length > 90 ? 18.0 : 20.0);
+    final colW = (c.maxWidth - 24) * 11 / 20;
+    final lines = (s.text.length / (colW / fs)).ceil().clamp(1, 12);
+    final reserve = 48 + 8 + lines * fs * 1.5 + 12;
+    final sceneMaxH = (c.maxHeight - reserve).clamp(120.0, 340.0);
+    final left = SingleChildScrollView(
+      controller: _scroll,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (s.scene != null) ...[
+            KeyedSubtree(
+              key: ValueKey('learn-scene-$_i'),
+              child: learnScene(s.scene!, maxWidth: sceneMaxH * kSceneAspect),
+            ),
+            const SizedBox(height: 8),
+          ],
+          if (_i == 0 && widget.explain != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: ExplainPlayer(
+                key: const Key('learn-explain'),
+                lesson: widget.explain!,
+                backendFactory:
+                    widget.explainBackendFactory ??
+                    VideoPlayerStoryFilmBackend.new,
+              ),
+            ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: IconButton(
+              visualDensity: VisualDensity.compact,
+              key: const Key('learn-speaker'),
+              tooltip: '朗读这一屏',
+              icon: const Icon(Icons.volume_up),
+              onPressed: _readAloud,
+            ),
+          ),
+          if (_speakerHint)
+            const Text('这台设备暂时不能朗读，请自己读一读。', key: Key('learn-speaker-hint')),
+          _body(s, tx, false, true),
+        ],
+      ),
+    );
+    final right = Center(
+      child: FittedBox(
+        fit: BoxFit.contain,
+        child: SizedBox(
+          key: const Key('learn-wide-right'),
+          width: kLearnFigureDesignWidth,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (s.figure != null) _figureWidget(s, false),
+              if (s.visual != null) ...[
+                const SizedBox(height: 16),
+                _visualWidget(s),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(flex: 11, child: left),
+        const SizedBox(width: 24),
+        Expanded(flex: 9, child: right),
+      ],
+    );
+  }
+
+  Widget _body(
+    LearnScreen s,
+    LearnTexts tx, [
+    bool compact = false,
+    bool wide = false,
+  ]) {
     final big = TextStyle(
-      fontSize: compact ? 16 : (_centered(s) ? 24 : 20),
+      fontSize: compact
+          ? 16
+          : wide
+          ? (s.text.length > 150 ? 16 : (s.text.length > 90 ? 18 : 20))
+          : (_centered(s) ? 24 : 20),
       height: compact ? 1.35 : 1.5,
     );
     switch (s.type) {
