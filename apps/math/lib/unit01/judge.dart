@@ -14,6 +14,7 @@ class Unit01Item {
     required this.answer,
     required this.distractors,
     this.hint,
+    this.explanation,
     this.imageAsset,
     this.blanks,
     this.sourceId,
@@ -30,6 +31,9 @@ class Unit01Item {
 
   /// 答错后的观察角度提示（向导「视视」定稿文案，可为空）。
   final String? hint;
+
+  /// 这道题的解析（数据里 explanation.text，答错后展示，MA-205）；没有时为空。
+  final String? explanation;
 
   /// 题干配图资源路径（可选，第 5、6 单元用）。
   final String? imageAsset;
