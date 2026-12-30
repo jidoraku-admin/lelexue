@@ -683,6 +683,10 @@ class _Loaded {
   final Set<String> chestDecorations;
 }
 
+/// 「闯」：单元 Boss、复习关、补救关；认词关等是「练」。课页的「闯」灯只认本课小测，名称上分开。
+bool _isChallenge(Level l) =>
+    l.isBoss || l.stage == Stage.review || l.stage == Stage.remediation;
+
 class _LevelTile extends StatelessWidget {
   const _LevelTile({
     required this.level,
@@ -725,7 +729,7 @@ class _LevelTile extends StatelessWidget {
           ),
           title: Text(level.title),
           subtitle: Text(
-            '${level.questions.length} 题 · 通过线 ${(level.passRate * 100).round()}%',
+            '${_isChallenge(level) ? '单元闯关 · ' : ''}${level.questions.length} 题 · 通过线 ${(level.passRate * 100).round()}%',
           ),
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
