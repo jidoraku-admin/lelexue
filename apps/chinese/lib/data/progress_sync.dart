@@ -80,7 +80,9 @@ class ChineseProgressSync {
   ///
   /// 无令牌、地址未配置、断网、401 等一律返回空表，不抛出；兼容旧码 `chinese:u<N>`（仅缺省册）。
   /// 同一单元新旧码并存时步骤取并集。
-  Future<Map<int, Set<String>>> pull(Iterable<int> units) async {
+  /// 取回服务端各单元已完成步骤。取回失败返回 null（调用方不得上传：上传是整份替换）；
+  /// 没配置地址/令牌返回空（本来就不会上传）。
+  Future<Map<int, Set<String>>?> pull(Iterable<int> units) async {
     final base = _base;
     if (base == null || sessionToken == null) return const {};
     final client = ProgressPullClient(
@@ -96,7 +98,7 @@ class ChineseProgressSync {
       },
     );
     final res = await client.pull();
-    if (res.status != ProgressPullStatus.ok) return const {};
+    if (res.status != ProgressPullStatus.ok) return null;
     final isDefault =
         edition == defaultChineseEdition && volume == defaultChineseVolume;
     final byCode = <String, int>{};

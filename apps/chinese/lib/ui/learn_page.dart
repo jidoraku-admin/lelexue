@@ -15,6 +15,7 @@ import 'package:shared/widgets/widgets.dart'
 
 import '../data/after_class_items.dart';
 import '../data/textbook_point_items.dart' show TextbookPointItem;
+import '../data/char_voice.dart';
 import '../domain/lesson_learn.dart';
 import '../domain/option_shuffle.dart';
 import 'char_card_view.dart';
@@ -320,6 +321,8 @@ class _LearnPageState extends State<LearnPage> {
     if (f == null) return;
     for (final c in chars) {
       if (!mounted) return;
+      final card = widget.lesson.charCards[c];
+      if (card != null) CharVoice.rememberReading(c, card.pinyin);
       f(c);
       await Future<void>.delayed(const Duration(milliseconds: 900));
     }
