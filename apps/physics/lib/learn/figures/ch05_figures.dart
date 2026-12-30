@@ -3,6 +3,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'fig_ch05.dart';
+import 'ch245_drag.dart';
 import 'fig_core.dart';
 
 final Map<String, Widget Function()> ch05CodeFigures = {
@@ -20,4 +21,5 @@ final Map<String, Widget Function()> ch05CodeFigures = {
   'ch05_eye_acc': () => FigureCanvas(painter: const EyePainter(focus: 'accommodate'), semanticLabel: '图：看远处晶状体变薄，看近处晶状体变厚'),
   'ch05_eye_ask': () => FigureCanvas(painter: const EyePainter(focus: 'ask'), semanticLabel: '图：近视眼看远处，像成在视网膜前'),
   'ch05_tele': () => FigureCanvas(painter: const TelescopePainter(), semanticLabel: '图：望远镜的物镜成缩小的像，目镜把这个像再放大'),
+  'ch05_lens_drag': lensDragFig,
 };
