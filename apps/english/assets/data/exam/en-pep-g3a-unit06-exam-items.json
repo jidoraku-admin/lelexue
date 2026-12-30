@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "english",
   "unit": "Unit 6 Useful numbers",
-  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；；盲核后 36 题"
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；；盲核后 36 题；盲核后 35 题"
  },
  "items": [
   {
@@ -1493,50 +1493,6 @@
    },
    "explanation": {
     "text": "old 表示“老的；旧的”。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版三年级上册 Unit 6（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "en.g3a.v1.u06.e902",
-   "subject": "english",
-   "stage": "primary",
-   "grade": 3,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "english.g3.v1.u06.k015"
-   ],
-   "itemType": "english.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "year 的意思是："
-   },
-   "options": [
-    {
-     "text": "年"
-    },
-    {
-     "text": "月"
-    },
-    {
-     "text": "天"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "year 是“年”。"
    },
    "source": {
     "origin": "original",

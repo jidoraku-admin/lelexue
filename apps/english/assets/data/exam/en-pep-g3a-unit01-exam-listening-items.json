@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题：听音）",
   "subject": "english",
   "unit": "Making friends",
-  "note": "听音选词；录音只用 docs/data/english-audio-verified-2026-12-30.json 里 verified 或 regenerated_verified 的词；知识点号为服务端编码；status=draft；；盲核后 4 题"
+  "note": "听音选词；录音只用 docs/data/english-audio-verified-2026-12-30.json 里 verified 或 regenerated_verified 的词；知识点号为服务端编码；status=draft；；盲核后 4 题；盲核后 4 题"
  },
  "items": [
   {
