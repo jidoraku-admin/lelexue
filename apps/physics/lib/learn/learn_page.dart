@@ -633,7 +633,6 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       step: _i + 1,
       total: total,
       stepUnit: '屏',
-      phaseBarHeight: 44, // 学练闯药丸点击区 ≥ 44
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: widget.lesson.lessonId,

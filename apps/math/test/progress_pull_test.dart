@@ -192,4 +192,82 @@ void main() {
     await tester.pumpAndSettle();
     expect(log, isEmpty);
   });
+
+  test('已学/练/闯记录：压缩成每课一条，来回不丢；格式不对的条目跳过', () {
+    final ids = {
+      'math.g3.v1.u02.l01',
+      'math.g3.v1.u02.l01#practice',
+      'math.g3.v1.u02.l01#step-main',
+      'math.g3.v1.u03.l02#dare',
+    };
+    final enc = encodeLearned(ids);
+    expect(enc, [
+      'math.g3.v1.u02.l01:L,practice,step-main',
+      'math.g3.v1.u03.l02:dare',
+    ]);
+    expect(decodeLearned(enc), ids);
+    expect(decodeLearned(['坏条目', 7, ':x', 'a:']), isEmpty);
+    // 一整册 40 课、每课 5 条记录，压缩后仍远小于服务端 8 KB 上限。
+    final big = {
+      for (var u = 1; u <= 8; u++)
+        for (var l = 1; l <= 5; l++)
+          for (final suf in ['', '#practice', '#dare', '#step-a', '#step-b'])
+            'math.g3.v1.u0$u.l0$l$suf',
+    };
+    expect(jsonEncode(encodeLearned(big)).length, lessThan(3000));
+  });
+
+  test('取回合并 learned：服务端有、本机没有的，合并后都在；旧快照没有 learned 不算损坏', () async {
+    final log = <http.Request>[];
+    final client = buildMathPullClient(
+      baseUrl: _base,
+      sessionToken: () => 'tok',
+      client: _server(
+        log,
+        _snaps({
+          'version': 1,
+          'xp': 10,
+          'awarded': ['a'],
+          'learned': ['math.g3.v1.u02.l01:L,practice'],
+        }),
+      ),
+    );
+    final r = await pullMathProgress(
+      client,
+      const MathProgress(xp: 5, learned: {'math.g3.v1.u03.l01'}),
+    );
+    expect(r!.merged.learned, {
+      'math.g3.v1.u02.l01',
+      'math.g3.v1.u02.l01#practice',
+      'math.g3.v1.u03.l01',
+    });
+    expect(r.serverChanged, isTrue); // 本机多出的要再传上去
+
+    final old = buildMathPullClient(
+      baseUrl: _base,
+      sessionToken: () => 'tok',
+      client: _server(log, _snaps({'version': 1, 'xp': 10, 'awarded': ['a']})),
+    );
+    final r2 = await pullMathProgress(old, const MathProgress(xp: 5));
+    expect(r2!.merged.xp, 10);
+    expect(r2.merged.learned, isEmpty);
+  });
+
+  test('服务端还没有数学进度：把本机的传上去；取回失败：不传，免得盖掉服务端的', () async {
+    final log = <http.Request>[];
+    final empty = buildMathPullClient(
+      baseUrl: _base,
+      sessionToken: () => 'tok',
+      client: _server(log, '[]'),
+    );
+    final r = await pullMathProgress(empty, const MathProgress(xp: 5));
+    expect(r!.merged.xp, 5);
+    expect(r.serverChanged, isTrue);
+    final bad = buildMathPullClient(
+      baseUrl: _base,
+      sessionToken: () => 'tok',
+      client: _server(log, 'x', status: 500),
+    );
+    expect(await pullMathProgress(bad, const MathProgress(xp: 5)), isNull);
+  });
 }

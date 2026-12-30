@@ -3,6 +3,7 @@
 // 两种路径依次尝试，页面代码继续写 `assets/...` 即可。
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LxColors;
 
 import 'catalog.dart';
 
@@ -116,10 +117,14 @@ class PhysicsContentWidth extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: physicsMaxContentWidth),
-      child: child,
+  Widget build(BuildContext context) => ColoredBox(
+    // 两侧空白与中间同一底色（不再是白底）。
+    color: LxColors.background,
+    child: Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: physicsMaxContentWidth),
+        child: child,
+      ),
     ),
   );
 }

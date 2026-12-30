@@ -81,13 +81,18 @@ void main() {
     await tester.pumpAndSettle();
     await _openLesson1(tester);
     await _tap(tester, 'lesson-step-challenge');
-    await tester.tap(find.text('去闯关').first);
-    await tester.pumpAndSettle();
+    if (find.text('去闯关').evaluate().isNotEmpty) {
+      await tester.tap(find.text('去闯关').first);
+      await tester.pumpAndSettle();
+    }
     final start = find.byWidgetPredicate(
       (w) => (w.key?.toString() ?? '').contains('challenge-start-'),
     );
-    await tester.tap(start.first);
-    await tester.pumpAndSettle();
+    // 只有一关时（main #8765）点「闯」直接开始，没有「开始这一关」页。
+    if (start.evaluate().isNotEmpty) {
+      await tester.tap(start.first);
+      await tester.pumpAndSettle();
+    }
     expect(_phase(tester), 2);
   });
 

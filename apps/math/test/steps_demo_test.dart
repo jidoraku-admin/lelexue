@@ -65,14 +65,14 @@ void main() {
     expect(demos.every((s) => s.demoSteps.length >= 3), isTrue);
   });
 
-  test('第七单元两处 steps 演示都带分步内容', () {
+  test('第七单元四处 steps 演示都带分步内容', () {
     final raw = File('assets/pep/g3a/learn/unit07.json').readAsStringSync();
     final demos = [
       for (final l in parseLearnUnit(raw).values)
         for (final s in l.screens)
           if (s.demoKind == 'steps') s,
     ];
-    expect(demos, hasLength(2));
+    expect(demos, hasLength(4));
     expect(demos.every((s) => s.demoSteps.length >= 3), isTrue);
   });
 }

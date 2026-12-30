@@ -95,6 +95,15 @@ void main() {
       });
     }
 
+    testWidgets('学习入口只写一次状态，课名完整不拼状态', (t) async {
+      setView(t, const Size(1280, 800));
+      await t.pumpWidget(entry());
+      await t.pumpAndSettle();
+      expect(find.textContaining('已通过 1 步'), findsNothing);
+      expect(find.textContaining('已通过） · ✓ 已通过'), findsNothing);
+      expect(find.textContaining('已完成 0 / 4 课'), findsWidgets);
+    });
+
     testWidgets('每节课卡用自己的序号，不重复同一张章图', (t) async {
       setView(t, const Size(1280, 800));
       await t.pumpWidget(entry());
@@ -183,20 +192,27 @@ void main() {
       expect(find.byKey(const Key('learn-goal')), findsOneWidget);
     });
 
-    testWidgets('学练闯药丸点击区 ≥ 44（360 与 1280）', (t) async {
+    testWidgets('学练闯药丸热区 ≥ 44，视觉仍是 32（360 与 1280）', (t) async {
       for (final size in const [Size(360, 640), Size(1280, 800)]) {
         await open(t, size, l1);
         for (var i = 0; i < 3; i++) {
-          final r = t.getRect(find.byKey(Key('lesson-phase-$i')));
-          expect(r.height, greaterThanOrEqualTo(44), reason: '${size.width}');
+          final pill = find.byKey(Key('lesson-phase-$i'));
+          expect(t.getSize(pill).height, 32);
+          final hot = find.ancestor(of: pill, matching: find.byType(GestureDetector));
+          expect(t.getSize(hot.first).height, greaterThanOrEqualTo(44));
         }
-        // 药丸加高后按钮仍在屏内、无溢出。
         expect(t.takeException(), isNull);
         expect(
           t.getRect(find.byKey(const Key('learn-next'))).bottom,
           lessThanOrEqualTo(size.height),
         );
       }
+    });
+
+    testWidgets('左上角是返回箭头，不是 ×', (t) async {
+      await open(t, const Size(360, 640), l1);
+      expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.close_rounded), findsNothing);
     });
 
     testWidgets('页头标题用课名，不带「学：」前缀', (t) async {

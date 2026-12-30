@@ -46,6 +46,6 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('对').first);
     await tester.pump();
-    expect(got, ['math.g3.v1.u01.k001:false']);
+    expect(got, ['math.g3.v1.u01.k001|题 math.g3.v1.u01.k001:false']);
   });
 }

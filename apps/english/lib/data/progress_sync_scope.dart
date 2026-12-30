@@ -7,6 +7,7 @@ import '../domain/http_analytics_transport.dart';
 import 'progress_pull_scope.dart';
 import 'progress_store.dart';
 import 'progress_sync.dart';
+import 'user_scope.dart';
 import 'renew_retry.dart';
 import 'unit_index.dart';
 
@@ -90,15 +91,28 @@ class _SyncHandle extends InheritedWidget {
 class _ProgressSyncScopeState extends State<ProgressSyncScope>
     with WidgetsBindingObserver {
   ProgressSync? _sync;
+  bool _pullOk = true;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     final up = widget.uploader;
-    if (up != null) _sync = ProgressSync(uploader: up);
+    if (up != null) {
+      // 上传前确认存储里当前还是这个学生（换了就不传，免得把别的学生的进度传到这个学生名下）。
+      _sync = ProgressSync(
+        uploader: (c, j) async {
+          final uid = widget.userId();
+          if (englishWritesBlocked ||
+              (uid != null && !await englishUserStillActive(uid))) {
+            throw StateError('student changed');
+          }
+          await up(c, j);
+        },
+      );
+    }
     // 启动时先等服务端进度取回合并完（EN-T-257），再补传，避免本地旧数据覆盖服务端。
-    _flush(before: ProgressPullScope.doneOf(context));
+    _flush(before: ProgressPullScope.okOf(context));
   }
 
   @override
@@ -112,8 +126,16 @@ class _ProgressSyncScopeState extends State<ProgressSyncScope>
     if (state == AppLifecycleState.resumed) _flush();
   }
 
-  Future<void> _flush({Future<void>? before}) async {
-    if (before != null) await before;
+  Future<void> _flush({Future<bool>? before}) async {
+    // 启动补传要等取回；取回失败后本次运行都不上传。
+    if (before != null) _pullOk = await before;
+    if (!_pullOk) {
+      // 取回没成功过：先重试取回（回到前台、一局结算时）；成功并合并后才上传，
+      // 免得本机旧数据整份替换服务端另一台设备的进度。网络恢复后进度即补传。
+      if (!mounted) return;
+      _pullOk = await ProgressPullScope.retryOf(context);
+      if (!_pullOk) return;
+    }
     final sync = _sync;
     if (sync == null || widget.userId() == null) return;
     try {

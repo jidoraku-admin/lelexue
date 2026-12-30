@@ -51,7 +51,7 @@ class _PhysicsStoryFilmPageState extends State<PhysicsStoryFilmPage> {
     return LessonScaffold(
       subject: 'physics',
       title: widget.film.title,
-      phase: 1,
+      phase: 0,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: widget.film.id,

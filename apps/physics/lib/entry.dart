@@ -516,7 +516,11 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   late final Future<List<LevelIndexEntry>> _dataLevels = _repository
       .loadIndex();
 
-  Future<void> _openDataLevel(LevelIndexEntry entry, {int? lesson}) async {
+  Future<void> _openDataLevel(
+    LevelIndexEntry entry, {
+    int? lesson,
+    String? group,
+  }) async {
     final ChoiceLevel level;
     final LampTexts lampTexts;
     try {
@@ -543,6 +547,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     if (!mounted) return;
     // 合并题库按课筛选题目（PH-IN-10）；章号取自关卡 id（chNN-…）。
     final chapter = PhysicsCatalog.current.chapterOfLevel(entry.id) ?? 1;
+    // 同一课分多组时，第二组起用「关卡 id-组名」作步骤 id，进度与通关各记各的（PH-IN-195）。
+    final stepId = group == null || group == 'a'
+        ? level.id
+        : '${level.id}-$group';
     await Navigator.of(context).push(
       physicsRoute(
         PhysicsSettleScope(
@@ -559,14 +567,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
             lampTexts: lampTexts,
             level: lesson == null
                 ? level
-                : level.forLesson(lessonKey(chapter, lesson)),
+                : level.forLesson(lessonKey(chapter, lesson), group: group),
             onGoLearn:
                 lesson != null && _learn.containsKey(lessonKey(chapter, lesson))
                 ? (screen) => _openLearn(chapter, lesson, screen: screen)
                 : null,
             initialIndex: lesson == null
                 ? 0
-                : _progress.partial[lessonStepKey(chapter, lesson, level.id)] ??
+                : _progress.partial[lessonStepKey(chapter, lesson, stepId)] ??
                       0,
             onProgress: lesson == null
                 ? null
@@ -574,7 +582,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                     if (mounted) {
                       _update(
                         _progress.withPartial(
-                          lessonStepKey(chapter, lesson, level.id),
+                          lessonStepKey(chapter, lesson, stepId),
                           n,
                         ),
                       );
@@ -585,7 +593,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                 : () {
                     if (mounted) {
                       _update(
-                        _progress.withLessonStep(chapter, lesson, level.id),
+                        _progress.withLessonStep(chapter, lesson, stepId),
                       );
                     }
                   },
@@ -690,9 +698,29 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           explain: _explain[k],
           simBuilder: (id) => id == 'ch01_observation'
               ? const _Ch01ObservationLoader()
-              : Scaffold(
-                  appBar: AppBar(),
-                  body: SafeArea(child: buildLearnSim(id)),
+              // 「动手试一试」页用统一页头：中文标题和关闭按钮，不再是只有英文「Back」的裸页面。
+              : Builder(
+                  builder: (ctx) => LessonScaffold(
+                    subject: 'physics',
+                    title: _h('trySimTitle'),
+                    phase: 0,
+                    onClose: () => Navigator.of(ctx).maybePop(),
+                    body: SafeArea(
+                      child: Column(
+                        children: [
+                          Expanded(child: buildLearnSim(id)),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                            child: LxButton.primary(
+                              key: const Key('try-sim-done'),
+                              label: _h('trySimDone'),
+                              onPressed: () => Navigator.of(ctx).maybePop(),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
           onLearned: () {
             if (mounted && !_learned(k)) {
@@ -707,12 +735,18 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     if (goPractice == true && mounted) {
       final levels = await _dataLevels;
       if (!mounted) return;
-      for (final i in _itemsOf(ch, levels)) {
-        if (i.lesson == lesson && i.onTap != null) {
-          i.onTap!();
-          return;
-        }
-      }
+      // 先找「练」：闯关（P1–P4 切片）排在后面，不能当作「去练习」的第一站。
+      final mine = [
+        for (final i in _itemsOf(ch, levels))
+          if (i.lesson == lesson && i.onTap != null) i,
+      ];
+      final practice = mine.where(
+        (i) => !(i.key.toString().contains('entry-slice-')),
+      );
+      final target = practice.isNotEmpty
+          ? practice.first
+          : (mine.isNotEmpty ? mine.first : null);
+      target?.onTap!();
     }
   }
 
@@ -721,7 +755,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     final film = PhysicsCatalog.current.unit(ch).storyFilm;
     if (film == null) return;
     final goLesson = await Navigator.of(context)
-        .push<bool>(physicsRoute(PhysicsStoryFilmPage(film: film)));
+        .push<bool>(physicsRoute(PhysicsStoryFilmPage(film: film), wide: true));
     if (goLesson == true && mounted && _learn.containsKey(lessonKey(ch, 1))) {
       await _openLearn(ch, 1);
     }
@@ -782,23 +816,36 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         if (byId[l.id] != null) byId[l.id]!,
     ];
     int lessonOf(String id) => dataLevelLesson[id] ?? 1;
+    // 同一课的题分几组时每组一个入口：第一组沿用原键，后面的组键加 -g<组名>（PH-IN-195）。
+    List<String?> groupsOf(String id, int l) {
+      final g = unit.levels
+          .where((x) => x.id == id)
+          .expand((x) => x.lessonGroups[l] ?? const <String>[])
+          .toList();
+      return g.isEmpty ? [null] : g;
+    }
+
+    _Item levelItem(LevelIndexEntry e, int l, String keyBase, String? group) {
+      final idx = groupsOf(e.id, l).indexOf(group);
+      final multi = groupsOf(e.id, l).length > 1;
+      final label = _levelLabel(e, l);
+      return (
+        key: Key(idx > 0 ? '$keyBase-g$group' : keyBase),
+        label: multi ? '$label · 第 ${idx + 1} 组' : label,
+        onTap: () => _openDataLevel(e, lesson: l, group: group),
+        lesson: l,
+      );
+    }
+
     final levels = <_Item>[
       for (final e in chapterData)
-        (
-          key: Key('entry-level-${e.id}'),
-          label: _levelLabel(e, lessonOf(e.id)),
-          onTap: () => _openDataLevel(e, lesson: lessonOf(e.id)),
-          lesson: lessonOf(e.id),
-        ),
+        for (final g in groupsOf(e.id, lessonOf(e.id)))
+          levelItem(e, lessonOf(e.id), 'entry-level-${e.id}', g),
       // 合并题库在其余各课的入口（同一关卡数据，按课筛选题目）。
       for (final e in chapterData)
         for (final l in lessonExtra[e.id] ?? const <int>[])
-          (
-            key: Key('entry-level-${e.id}-l$l'),
-            label: _levelLabel(e, l),
-            onTap: () => _openDataLevel(e, lesson: l),
-            lesson: l,
-          ),
+          for (final g in groupsOf(e.id, l))
+            levelItem(e, l, 'entry-level-${e.id}-l$l', g),
     ];
     final review = (
       key: Key('entry-review-$ch'),
@@ -982,12 +1029,17 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     );
   }
 
-  // 单元页顶部「这个单元学了 N / M 课」（PH-IN-104）：课学完＝学、练、闯三盏灯都亮。
+  // 单元页顶部「已完成 N / M 课」：完成＝学完且练到 1 星（有通过的练习步骤），闯不计。
   Widget _unitLearned(int ch) {
     final total = physicsLessons[ch]!.length;
-    final n = countDoneLessons([
-      for (var l = 1; l <= total; l++) _lampsOf(ch, l),
-    ]);
+    var n = 0;
+    for (var l = 1; l <= total; l++) {
+      final k = lessonKey(ch, l);
+      final practiced = _progress.lessonSteps
+          .where((s) => s.startsWith('$k:') && s != '$k:learn')
+          .isNotEmpty;
+      if (_learned(k) && practiced) n++;
+    }
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Text(
@@ -1033,7 +1085,11 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   String _lessonHeading(int ch, int l) => lessonTitle(ch, l);
 
   Widget _button(_Item i) {
-    final status = _statusOf(i);
+    // 标签本身已写明「已通过」时不再拼一遍状态，只留一处。
+    final selfDone =
+        i.label.endsWith(_h('clearedSuffix')) ||
+        i.label.endsWith(_h('doneSuffix'));
+    final status = selfDone ? null : _statusOf(i);
     final label = status == null ? i.label : '${i.label}  · $status';
     final isLearn = '${i.key}'.contains('entry-learn-');
     final enabled = i.onTap != null;
@@ -1379,6 +1435,21 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                   child: StoryFilmCard(
                     film: PhysicsCatalog.current.unit(ch).storyFilm,
                     onOpen: () => _openStoryFilm(ch),
+                    // 没有封面（或取不到）时用本章场景图，不再是灰块。
+                    coverFallback:
+                        SceneAssets.unit('physics', ch) ??
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LxColors.subjectGradient('physics'),
+                          ),
+                          child: const Center(
+                            child: Icon(
+                              Icons.play_circle_fill,
+                              color: Colors.white,
+                              size: 32,
+                            ),
+                          ),
+                        ),
                   ),
                 ),
               ),

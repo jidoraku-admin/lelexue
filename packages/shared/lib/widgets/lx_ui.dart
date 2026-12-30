@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../feedback/feedback_sound.dart';
 import '../feedback/feedback_tones.dart';
+import '../progress/lesson_lamps.dart' show lessonUnlockAllBuild;
 import 'lesson_phase_tabs.dart';
 import 'lx_frame.dart';
 import 'mascot.dart' show brandAssetPath;
@@ -999,7 +1000,16 @@ class UnitTile extends StatelessWidget {
     this.stars,
     this.current = false,
     this.lights,
+    this.lightsApplicable,
+    this.unlockAll = lessonUnlockAllBuild,
   });
+
+  /// [学, 练, 闯] 三盏灯各自是否存在（来自 LessonLampState.applicableFlags）；
+  /// 不存在的灯整个不画（如没有闯的课只显示学、练两盏）。null＝全部存在。
+  final List<bool>? lightsApplicable;
+
+  /// 测试站（LELEXUE_UNLOCK_ALL）：不显示锁，未开放的单元也可点。
+  final bool unlockAll;
 
   final String subject;
   final String title;
@@ -1025,7 +1035,7 @@ class UnitTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = LxColors.subjectColor(subject);
-    final locked = status == UnitStatus.locked;
+    final locked = status == UnitStatus.locked && !unlockAll;
     final tag = switch (status) {
       UnitStatus.done => (LxColors.correctBg, LxColors.correct),
       UnitStatus.inProgress => (LxColors.subjectTint(subject), color),
@@ -1073,7 +1083,12 @@ class UnitTile extends StatelessWidget {
                   ),
                 ),
                 if (stars != null) LxStars(count: stars!),
-                if (lights != null) _Lights(on: lights!, color: color),
+                if (lights != null)
+                  _Lights(
+                    on: lights!,
+                    applicable: lightsApplicable,
+                    color: color,
+                  ),
               ],
             ),
           ),
@@ -1155,9 +1170,10 @@ class LxStars extends StatelessWidget {
 }
 
 class _Lights extends StatelessWidget {
-  const _Lights({required this.on, required this.color});
+  const _Lights({required this.on, required this.color, this.applicable});
 
   final List<bool> on;
+  final List<bool>? applicable;
   final Color color;
 
   static const _names = ['学', '练', '闯'];
@@ -1169,26 +1185,27 @@ class _Lights extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         for (var i = 0; i < on.length && i < 3; i++)
-          Padding(
-            padding: const EdgeInsets.only(right: 6),
-            child: Container(
-              width: 20,
-              height: 20,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: on[i] ? color : LxColors.starOff,
-              ),
-              child: Text(
-                _names[i],
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                  color: Colors.white,
+          if (applicable == null || i >= applicable!.length || applicable![i])
+            Padding(
+              padding: const EdgeInsets.only(right: 6),
+              child: Container(
+                width: 20,
+                height: 20,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: on[i] ? color : LxColors.starOff,
+                ),
+                child: Text(
+                  _names[i],
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
+                  ),
                 ),
               ),
             ),
-          ),
       ],
     ),
   );
@@ -1206,23 +1223,15 @@ class LessonPhaseStrip extends StatefulWidget {
     this.onSelect,
     this.showHints = false,
     this.lockedSlots = const {},
-    this.unlockAll = lessonStripUnlockAllBuild,
-    this.pillHeight = 32,
+    this.hiddenSlots = const {},
+    this.unlockAll = lessonUnlockAllBuild,
   });
 
-  /// 药丸高度（点击区高度）。缺省 32 不变；要 ≥44 点击区的页面传 44。
-  final double pillHeight;
+  /// 本课不存在的环节（如没有闯）：药丸整个不出现，不是灰色或锁住。
+  final Set<int> hiddenSlots;
 
-  /// 构建时 `--dart-define=LELEXUE_UNLOCK_ALL=true`（测试站）：学练闯一律不画锁、不弹「先学完再练」。
-  static const lessonStripUnlockAllBuild = bool.fromEnvironment(
-    'LELEXUE_UNLOCK_ALL',
-  );
-
-  /// 全开：不画任何锁（含 [lockedSlots] 与 [showHints] 的灰锁）。
+  /// 测试站：不画锁、不弹锁提示。
   final bool unlockAll;
-
-  bool _showLock(int i) =>
-      !unlockAll && ((showHints && i > phase) || lockedSlots.contains(i));
 
   /// 带小锁的药丸序号（0 学、1 练、2 闯）；只画锁，点击由 [onSelect] 自行处理。
   final Set<int> lockedSlots;
@@ -1234,6 +1243,9 @@ class LessonPhaseStrip extends StatefulWidget {
   final int phase;
   final ValueChanged<int>? onSelect;
   final bool showHints;
+
+  bool _showLock(int i) =>
+      !unlockAll && ((showHints && i > phase) || lockedSlots.contains(i));
 
   @override
   State<LessonPhaseStrip> createState() => _LessonPhaseStripState();
@@ -1329,15 +1341,19 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
     final color = LxColors.subjectColor(subject);
     final interactive = widget.onSelect != null || widget.showHints;
     final hinting = _entry != null;
+    final shown = [
+      for (var i = 0; i < 3; i++)
+        if (!widget.hiddenSlots.contains(i)) i,
+    ];
     return Row(
       children: [
-        for (var i = 0; i < 3; i++)
+        for (final i in shown)
           Expanded(
             child: Semantics(
               button: interactive,
               selected: i == phase,
               label:
-                  '第 ${i + 1} 步，共 3 步：${LessonScaffold.phases[i]}'
+                  '第 ${shown.indexOf(i) + 1} 步，共 ${shown.length} 步：${LessonScaffold.phases[i]}'
                   '${i == phase
                       ? "，当前"
                       : i < phase
@@ -1351,12 +1367,17 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: interactive ? () => _tap(i) : null,
-                  child: AnimatedBuilder(
+                  // 热区 44 高（药丸视觉仍是 32）：外层 SizedBox 扩热区，药丸居中；
+                  // LessonScaffold 里药丸上下的留白相应各减 6，页头总高不变。
+                  child: SizedBox(
+                    height: 44,
+                    child: Center(
+                      child: AnimatedBuilder(
                     animation: _pulse,
                     builder: (context, child) => Container(
                       key: Key('lesson-phase-$i'),
-                      height: widget.pillHeight,
-                      margin: EdgeInsets.only(right: i < 2 ? 8 : 0),
+                      height: 32,
+                      margin: EdgeInsets.only(right: i != shown.last ? 8 : 0),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: i == phase
@@ -1400,6 +1421,8 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
                       ],
                     ),
                   ),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -1425,11 +1448,11 @@ class LessonScaffold extends StatelessWidget {
     this.feedback,
     this.report,
     this.onPhaseSelect,
-    this.phaseBarHeight = 32,
+    this.hiddenPhases = const {},
   });
 
-  /// 学练闯药丸高度；缺省 32（各科现状不变），课页要求 ≥44 点击区时传 44。
-  final double phaseBarHeight;
+  /// 本课不存在的环节序号（如没有闯：{2}）。登记了 [LessonPhaseNav] 时以其 states 为准。
+  final Set<int> hiddenPhases;
 
   /// 页头进度「第 N / M ▢」里的量词（题、屏、组、关…）。进度只在页头画一处，页内不再重复。
   final String stepUnit;
@@ -1470,7 +1493,7 @@ class LessonScaffold extends StatelessWidget {
         subject: subject,
         phase: phase,
         onSelect: onPhaseSelect,
-        pillHeight: phaseBarHeight,
+        hiddenSlots: hiddenPhases,
       );
     }
     final nav = LessonPhaseNav.active;
@@ -1479,7 +1502,7 @@ class LessonScaffold extends StatelessWidget {
         subject: subject,
         phase: phase,
         showHints: true,
-        pillHeight: phaseBarHeight,
+        hiddenSlots: hiddenPhases,
       );
     }
     return LessonPhaseTabs(
@@ -1488,7 +1511,6 @@ class LessonScaffold extends StatelessWidget {
       states: nav.states(),
       unlockAll: nav.unlockAll,
       extraLock: nav.extraLock,
-      pillHeight: phaseBarHeight,
       // 有题数的按进度判断；没传题数的玩法页无法得知，玩法环节（练、闯）一律当作进行中。
       isMidPlay: () => total > 0 ? step > 0 && step < total : phase >= 1,
       onSelect: (slot) => nav.select(context, slot),
@@ -1510,7 +1532,7 @@ class LessonScaffold extends StatelessWidget {
                   children: [
                     LxIconButton(
                       key: const Key('lesson-close'),
-                      icon: Icons.close_rounded,
+                      icon: Icons.arrow_back_rounded, // 五科统一：左上角一律返回箭头（不用 ×）
                       tooltip: '退出',
                       onPressed: onClose,
                     ),
@@ -1526,12 +1548,12 @@ class LessonScaffold extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                padding: const EdgeInsets.fromLTRB(16, 2, 16, 0),
                 child: _phaseBar(context),
               ),
               if (total > 0)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
                   child: Row(
                     children: [
                       Expanded(
@@ -1577,11 +1599,11 @@ class LessonTitleText extends StatelessWidget {
   static const sizes = <double>[20, 18, 16, 14, 12];
 
   static TextStyle _style(double size) => TextStyle(
-        fontFamily: LxTheme.fontFamily,
-        fontSize: size,
-        fontWeight: FontWeight.w800,
-        color: LxColors.text,
-      );
+    fontFamily: LxTheme.fontFamily,
+    fontSize: size,
+    fontWeight: FontWeight.w800,
+    color: LxColors.text,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -1594,8 +1616,7 @@ class LessonTitleText extends StatelessWidget {
           final tp = TextPainter(
             text: TextSpan(
               text: text,
-              style: DefaultTextStyle.of(context)
-                  .style
+              style: DefaultTextStyle.of(context).style
                   .merge(_style(size))
                   .copyWith(
                     fontFamily: DefaultTextStyle.of(context).style.fontFamily,

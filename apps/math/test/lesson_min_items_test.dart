@@ -95,4 +95,14 @@ void main() {
         .readAsStringSync();
     expect(kps, contains(_kp(3, 11)));
   });
+
+  test('MA-220：第 3 单元 k012（估计后实际测量）、k013（选合适的质量单位）各 4 道观察题、3 道应用题（首轮≥3 题＋备用≥2）', () {
+    for (final n in [12, 13]) {
+      expect(_countByKp('assets/pep/g3a/data/math-g3-unit03-items.json')[_kp(3, n)], 4);
+      expect(
+        _countByKp('assets/pep/g3a/data/math-g3-unit03-apply-items.json')[_kp(3, n)],
+        3,
+      );
+    }
+  });
 }

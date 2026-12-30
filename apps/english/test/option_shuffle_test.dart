@@ -112,7 +112,7 @@ void main() {
         total++;
       }
     }
-    expect(total, 12);
+    expect(total, 30);
     for (final c in counts.values) {
       expect(c / total, lessThanOrEqualTo(0.5), reason: '$counts');
     }

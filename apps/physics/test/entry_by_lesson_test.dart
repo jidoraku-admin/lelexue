@@ -18,7 +18,7 @@ Widget _app() => MaterialApp(
   ),
 );
 
-// PH-IN-104：单元页顶部「这个单元学了 N / M 课」；课学完＝学、练、闯三盏灯都亮。
+// PH-IN-104：单元页顶部「已完成 N / M 课」；完成＝学完且练到 1 星，闯不计。
 Future<void> _pumpUnit(WidgetTester t, ChapterProgress? p, String name) async {
   t.view.physicalSize = const Size(800, 30000);
   t.view.devicePixelRatio = 1;
@@ -72,24 +72,24 @@ void main() {
     }
   });
 
-  testWidgets('0 课：这个单元学了 0 / 4 课', (t) async {
+  testWidgets('0 课：已完成 0 / 4 课', (t) async {
     await _pumpUnit(t, null, 'u104-zero');
     expect(
       t.widget<Text>(find.byKey(const Key('unit-learned-1'))).data,
-      '这个单元学了 0 / 4 课',
+      '已完成 0 / 4 课',
     );
   });
 
-  testWidgets('部分：第 1 课三灯齐亮，学了 1 / 4 课', (t) async {
+  testWidgets('部分：第 1 课三灯齐亮，已完成 1 / 4 课', (t) async {
     final p = const ChapterProgress()
         .withLessonStep(1, 1, 'learn')
         .withLessonStep(1, 1, 'p1')
         .withSlice(SliceLevel.p1);
     await _pumpUnit(t, p, 'u104-part');
-    expect(find.text('这个单元学了 1 / 4 课'), findsOneWidget);
+    expect(find.text('已完成 1 / 4 课'), findsOneWidget);
   });
 
-  testWidgets('全部学完：学了 4 / 4 课', (t) async {
+  testWidgets('全部完成：已完成 4 / 4 课', (t) async {
     var p = const ChapterProgress();
     for (final s in SliceLevel.values) {
       p = p.withSlice(s);
@@ -98,6 +98,6 @@ void main() {
       p = p.withLessonStep(1, l, 'learn').withLessonStep(1, l, 'p1');
     }
     await _pumpUnit(t, p, 'u104-all');
-    expect(find.text('这个单元学了 4 / 4 课'), findsOneWidget);
+    expect(find.text('已完成 4 / 4 课'), findsOneWidget);
   });
 }
