@@ -8,9 +8,10 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
-import 'package:shared/widgets/widgets.dart' show LxButton, LxColors;
+import 'package:shared/widgets/widgets.dart' show LxColors;
 
 import '../catalog/math_catalog.dart';
+import '../unit01/practice_layout.dart';
 import '../unlock/island1_intro.dart';
 
 /// 一段概念动画：键、所属单元、触发知识点（题 id 末段）与 4 镜字幕。
@@ -110,7 +111,6 @@ void registerUnitConcepts(DefaultAnimationService s) {
 // 视觉 v2：动画配色取共通令牌（主色=数学学科色，灯=太阳黄，底=正文深色）。
 final Color _teal = LxColors.subjectColor('math');
 const Color _lamp = LxColors.sun;
-const Color _navy = LxColors.text;
 final Color _mid = LxColors.gradientOf('math').last;
 
 /// 概念动画播放器：播完或点「跳过」后回调 [onDone]，仅一次。
@@ -121,8 +121,11 @@ class UnitConceptAnimation extends StatefulWidget {
     required this.onDone,
     this.service,
     this.duration = unitConceptDuration,
+    this.lessonNo,
   });
 
+  /// 课号（场景图用，缺省用单元图）。
+  final int? lessonNo;
   final UnitConcept concept;
   final VoidCallback onDone;
   final AnimationService? service;
@@ -169,55 +172,18 @@ class _UnitConceptAnimationState extends State<UnitConceptAnimation>
   @override
   Widget build(BuildContext context) {
     final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-    return Container(
-      key: const Key('unit-concept-animation'),
-      color: _navy,
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: AnimatedBuilder(
-              animation: _c,
-              builder: (context, _) {
-                final shot = (_c.value * 4).floor().clamp(0, 3);
-                final t = reduce ? (shot + 0.5) / 4 : _c.value;
-                return CustomPaint(
-                  key: const Key('unit-concept-canvas'),
-                  painter: UnitConceptPainter(t),
-                  child: Align(
-                    alignment: Alignment.bottomCenter,
-                    child: Container(
-                      key: const Key('unit-concept-caption'),
-                      margin: const EdgeInsets.only(bottom: 24),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 24,
-                        vertical: 8,
-                      ),
-                      color: _navy,
-                      child: Text(
-                        widget.concept.captions[shot],
-                        style: const TextStyle(
-                          color: LxColors.background,
-                          fontSize: 24,
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-          Positioned(
-            top: 0,
-            right: 0,
-            child: LxButton.secondary(
-              key: const Key('unit-concept-skip'),
-              label: '跳过',
-              expand: false,
-              onPressed: _finish,
-            ),
-          ),
-        ],
-      ),
+    return PracticeConceptFrame(
+      frameKey: const Key('unit-concept-animation'),
+      canvasKey: const Key('unit-concept-canvas'),
+      skipKey: const Key('unit-concept-skip'),
+      unitNo: widget.concept.unitNo,
+      lessonNo: widget.lessonNo,
+      captionKey: const Key('unit-concept-caption'),
+      animation: _c,
+      caption: (shot) => widget.concept.captions[shot],
+      shots: 4,
+      reduce: reduce,
+      onSkip: _finish,
     );
   }
 }

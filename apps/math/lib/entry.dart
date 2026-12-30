@@ -542,6 +542,7 @@ class _MathEntryState extends State<MathEntry> {
         final read = widget.loadAsset ?? loadMathAsset;
         body = Unit01Loader(
           unitNo: lesson.unitNo,
+          lessonNo: lesson.lessonNo,
           applyOnly: kind == LessonStepKind.apply,
           guideOpening: lessonGuideOpening(lesson.unitNo, lesson.lessonNo),
           loadSource: kind == LessonStepKind.observe ? src : null,
