@@ -11,6 +11,7 @@ import 'content/triple_match_model.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -425,6 +426,52 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         },
       ),
     );
+  }
+
+  // 课内玩法页顶部「学练闯」胶囊的登记（共用 LessonPhaseTabs）。
+  LessonPhaseNav? _phaseNav;
+  String? _navLesson;
+  final Map<String, LessonLampState> _navStates = {};
+  final Map<String, bool> _navDareOpen = {};
+  final Map<String, Map<LessonLampSlot, VoidCallback?>> _navOpen = {};
+
+  LessonLampState _navStatesNow() =>
+      _navStates[_navLesson] ??
+      judgeLessonLamps(
+        const LessonLampFacts(learned: false, practiced: false, dared: false),
+      );
+
+  void _navOpenSlot(LessonLampSlot slot) {
+    if (!mounted) return;
+    _navOpen[_navLesson]?[slot]?.call();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_phaseNav == null) {
+      final route = ModalRoute.of(context);
+      _phaseNav = LessonPhaseNav(
+        states: _navStatesNow,
+        open: _navOpenSlot,
+        unlockAll: chemistryUnlockAll,
+        route: route,
+        enabled: () =>
+            _navStates.containsKey(_navLesson) && !(route?.isCurrent ?? true),
+        // 闯：集齐本单元知识卡才开放（与课页入口同一规则）。
+        extraLock: (slot) =>
+            slot == LessonLampSlot.dare && !(_navDareOpen[_navLesson] ?? true)
+            ? '先学完本单元知识卡，闯关就开了'
+            : null,
+      );
+      LessonPhaseNav.install(_phaseNav!);
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_phaseNav != null) LessonPhaseNav.remove(_phaseNav!);
+    super.dispose();
   }
 
   /// 打开页面，返回后刷新（作答可能开放了新的单元或星级）。
@@ -1621,7 +1668,46 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       LessonKind.activity => '（实验活动）',
       LessonKind.practice => '（实践活动）',
     };
-    return [
+    // 课内玩法页顶部「学练闯」胶囊要用的本课事实与去向（共用 LessonPhaseTabs）。
+    final dareOpen =
+        recipe != null &&
+        (chemistryUnlockAll ||
+            gate.unlockAll ||
+            (lessonsOfUnit(
+              n,
+            ).every((l) => _learnLib[l.id] == null || _learn.isLearned(l.id))));
+    if (!isStray) {
+      _navStates[lesson.id] = judgeLessonLamps(
+        LessonLampFacts(
+          learned: learned,
+          practiced: stars >= 1,
+          dared: _challenge.isCleared(
+            recipeIn(_recipes, lesson.id)?.lessonShortId ?? lesson.id,
+          ),
+          hasLearn: learnLesson != null,
+          hasDare: recipe != null,
+        ),
+      );
+      _navDareOpen[lesson.id] = dareOpen;
+      _navOpen[lesson.id] = {
+        LessonLampSlot.learn: learnLesson == null
+            ? null
+            : () => _open(
+                () => LearnPage(
+                  lesson: learnLesson,
+                  title: learnTitle,
+                  progress: _learn,
+                  explain: _explainLib[lesson.id],
+                ),
+              ),
+        LessonLampSlot.practice: _firstEntryTap([
+          ...buttons,
+          ...practiceButtons,
+        ]),
+        LessonLampSlot.dare: _firstEntryTap(challengeButtons),
+      };
+    }
+    final section = <Widget>[
       Padding(
         padding: const EdgeInsets.only(top: 8, bottom: 8),
         child: Row(
@@ -1727,6 +1813,15 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         ],
       ],
       ...challengeButtons,
+    ];
+    // 手指按在本课任何入口上，就记下「现在在这一课」，进玩法页后胶囊据此判定。
+    return [
+      for (final w in section)
+        Listener(
+          behavior: HitTestBehavior.translucent,
+          onPointerDown: (_) => _navLesson = lesson.id,
+          child: w,
+        ),
     ];
   }
 }

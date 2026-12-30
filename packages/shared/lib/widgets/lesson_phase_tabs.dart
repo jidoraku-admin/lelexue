@@ -19,8 +19,13 @@ class LessonPhaseTabs extends StatelessWidget {
     required this.onSelect,
     this.isMidPlay,
     this.confirmLeave,
+    this.extraLock,
     this.unlockAll = lessonUnlockAllBuild,
   });
+
+  /// 学科自己的附加锁（如化学「集齐知识卡才开放闯」）：返回非空文案＝锁住并提示。
+  /// [unlockAll] 为真时不查。
+  final String? Function(LessonLampSlot slot)? extraLock;
 
   final String subject;
 
@@ -58,9 +63,15 @@ class LessonPhaseTabs extends StatelessWidget {
     return lampLockHint(s, tapping: slot, unlockAll: unlockAll);
   }
 
+  String? _lockOf(LessonLampSlot slot) {
+    final base = lockText(states, slot, unlockAll: unlockAll);
+    if (base != null || unlockAll) return base;
+    return extraLock?.call(slot);
+  }
+
   Set<int> get _locked => {
     for (final slot in LessonLampSlot.values)
-      if (lockText(states, slot, unlockAll: unlockAll) != null) slot.index,
+      if (_lockOf(slot) != null) slot.index,
   };
 
   static Future<bool> defaultConfirm(BuildContext context) async {
@@ -90,7 +101,7 @@ class LessonPhaseTabs extends StatelessWidget {
   Future<void> _tap(BuildContext context, int i) async {
     if (i == current) return;
     final slot = LessonLampSlot.values[i];
-    final hint = lockText(states, slot, unlockAll: unlockAll);
+    final hint = _lockOf(slot);
     if (hint != null) {
       final m = ScaffoldMessenger.maybeOf(context);
       m?.hideCurrentSnackBar();
@@ -130,7 +141,11 @@ class LessonPhaseNav {
     this.unlockAll = LessonPhaseTabs.lessonUnlockAllBuild,
     this.route,
     this.enabled,
+    this.extraLock,
   });
+
+  /// 学科自己的附加锁，见 [LessonPhaseTabs.extraLock]。
+  final String? Function(LessonLampSlot slot)? extraLock;
 
   /// 现在是否在某一节课里；返回 false 时本登记不生效（如科目入口里没点开课时）。null＝一直生效。
   final bool Function()? enabled;
