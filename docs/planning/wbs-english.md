@@ -749,7 +749,7 @@
 | EN-T-785 | 审核与合并 | 审核 | EN-T-784 产出审核（决定 0094：对照本行「修好标准」逐条核对，不满足不通过） | 英语-785 | 12/30 | 12/31 | 未开始 | EN-T-784 | 与其他审核泳道并行 | 总监（审核） | 待估 |
 | EN-T-790 | 补玩修补 | 听音摆放提示语与声音一致 | 修好标准：①整句题写「听句子」「再听一遍句子」，单词题写「听单词」「再听一遍单词」；②不再出现笼统的「听指令」；③测试覆盖。 | 英语-790 | 12/30 | 12/30 | 已完成（PR #8725、PR #8733） | EN-T-515 | 与其他审核泳道并行 | 英语开发 | 待估 |
 | EN-T-791 | 审核与合并 | 审核 | EN-T-790 产出审核（决定 0094：对照本行「修好标准」逐条核对，不满足不通过） | 英语-791 | 12/30 | 12/31 | 未开始 | EN-T-790 | 与其他审核泳道并行 | 总监（审核） | 待估 |
-| EN-T-840 | 知识点编码 | 写 kp-idmap | 范围：docs/data/english-pep-g3a-kp-idmap.json、apps/english/assets/data/pep/kp-idmap.json、scripts 检查。把 kp-map 的点（en.g3a.* 与 english.g3.v1.uNN.kNNN）一对一映射；运行时副本放各科 assets 并登记 pubspec。验收口径：映射一对一、核心点不合并；新点在该单元已有最大 k 序号后续编；运行时副本与 docs/data 一致；python3 scripts/kpmap/check_kp_idmap.py 通过（含 --kpmap 与 --runtime）；单元测试线程用同一份。依据 docs/architecture/shared/kp-idmap.md。 | 英语-840 | 12/31 | 1/2 | 进行中（PR 见本分支） | 共通 kp-idmap PR 合并 | 与其他行并行 | 英语 | 待估 |
+| EN-T-840 | 知识点编码 | 写 kp-idmap | 范围：docs/data/english-pep-g3a-kp-idmap.json、apps/english/assets/data/pep/kp-idmap.json、scripts 检查。把 kp-map 的点（en.g3a.* 与 english.g3.v1.uNN.kNNN）一对一映射；运行时副本放各科 assets 并登记 pubspec。验收口径：映射一对一、核心点不合并；新点在该单元已有最大 k 序号后续编；运行时副本与 docs/data 一致；python3 scripts/kpmap/check_kp_idmap.py 通过（含 --kpmap 与 --runtime）；单元测试线程用同一份。依据 docs/architecture/shared/kp-idmap.md。 | 英语-840 | 12/31 | 1/2 | 进行中（PR #8756） | 共通 kp-idmap PR 合并 | 与其他行并行 | 英语 | 待估 |
 | EN-T-841 | 审核与合并 | 审核 | EN-T-840 产出审核（决定 0094：对照本行要求逐条核对，须有修前修后与测试输出） | 英语-841 | 12/31 | 1/2 | 未开始 | EN-T-840 | 与其他审核泳道并行 | 总监（审核） | 待估 |
 
 ## 三、阻塞项（英语侧）
