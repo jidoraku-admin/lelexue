@@ -1,0 +1,77 @@
+name: 英语配音重生成与识别择优（Piper 同一声线，决定 0068）
+
+# 手动触发一次批量跑：按 docs/data/english-audio-regen-targets.json 重生成每条的多个版本，
+# 两个识别模型（Whisper base.en、Zipformer gigaspeech）都识别正确的才采用，同时重做慢速档；
+# 没通过的保持原文件并写入报告。结果推到分支并开 PR。
+on:
+  workflow_dispatch:
+    inputs:
+      variants:
+        description: "每条尝试的语速/噪声组合数（每组再试 4 种结尾标点）"
+        required: true
+        default: "12"
+      wbs:
+        description: "WBS 行号（写入提交信息）"
+        required: true
+        default: EN-T-850
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装 Piper、识别库与 ffmpeg
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          pip install piper-tts sherpa-onnx numpy
+
+      - name: 下载声线与两个识别模型
+        run: |
+          mkdir -p voices asr
+          python -m piper.download_voices --download-dir voices en_US-amy-medium
+          cd asr
+          base=https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models
+          for m in sherpa-onnx-whisper-base.en sherpa-onnx-zipformer-gigaspeech-2023-12-12; do
+            curl -sL -o "$m.tar.bz2" "$base/$m.tar.bz2"
+            tar xjf "$m.tar.bz2"
+          done
+          ls
+
+      - name: 重生成并择优
+        run: |
+          python3 scripts/english/regen_audio.py \
+            --model voices/en_US-amy-medium.onnx --asr-dir asr \
+            --variants "${{ inputs.variants }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: english-audio-regen
+          path: |
+            docs/data/english-audio-regen-report.json
+            apps/english/assets/audio
+
+      - name: 推送分支并开 PR
+        run: |
+          branch="bot/english-audio-regen-${GITHUB_RUN_ID}"
+          git config user.name "claude[bot]"
+          git config user.email "noreply@anthropic.com"
+          git checkout -b "$branch"
+          git add apps/english/assets/audio docs/data/english-audio-regen-report.json
+          git commit -m "feat(english): 配音重生成并经两模型识别择优（${{ inputs.wbs }}）"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "feat(english): 配音重生成并经两模型识别择优（${{ inputs.wbs }}）" \
+            --body "由 english-audio-regen 工作流重生成：同一声线 en_US-amy-medium，每条多版本，Whisper base.en 与 Zipformer 都识别正确才采用，慢速档同步重做。未通过的见 docs/data/english-audio-regen-report.json。"

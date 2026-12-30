@@ -84,7 +84,7 @@ class ExamController extends ChangeNotifier {
   void next() => goTo(_index + 1);
   void prev() => goTo(_index - 1);
 
-  void _emitDraft() => onDraft?.call(ExamDraft(seed: paper.seed, answers: _answers, index: _index, onlyKpIds: onlyKpIds));
+  void _emitDraft() => onDraft?.call(ExamDraft(seed: paper.seed, answers: _answers, index: _index, onlyKpIds: onlyKpIds, part: paper.part));
 
   /// 交卷：打分后锁定作答。
   ExamResult submit() {

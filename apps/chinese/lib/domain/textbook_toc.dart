@@ -8,9 +8,12 @@ import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart';
 import 'package:shared/story_film/story_film.dart' show StoryFilm;
 
+import '../data/asset_paths.dart';
+
 /// 缺省版本、册（统编版当前册）；hub 不传版本、册时使用（S-54-a 第 2 节）。
-const defaultTextbookEdition = 'tongbian';
-const defaultTextbookVolume = 'g3a';
+/// 与 [defaultChineseEdition]、[defaultChineseVolume] 同一份（只在 asset_paths.dart 定义，editions.json 为准）。
+const defaultTextbookEdition = defaultChineseEdition;
+const defaultTextbookVolume = defaultChineseVolume;
 
 /// 一课：课次、课题与该课对应的剧情章。
 class TextbookLesson {
@@ -170,12 +173,19 @@ class TextbookToc {
   ];
 }
 
-const _cnNumerals = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+const _cnDigits = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
 
-/// 单元叫法，如「第一单元」。
-String chineseUnitLabel(int unit) => unit >= 1 && unit <= _cnNumerals.length
-    ? '第${_cnNumerals[unit - 1]}单元'
-    : '第 $unit 单元';
+/// 1～99 的中文数字（十、十一、二十、二十五）；超出范围返回阿拉伯数字。
+String chineseNumber(int n) {
+  if (n < 1 || n > 99) return '$n';
+  if (n < 10) return _cnDigits[n];
+  final tens = n ~/ 10, ones = n % 10;
+  return '${tens == 1 ? '' : _cnDigits[tens]}十${_cnDigits[ones]}';
+}
+
+/// 单元叫法，如「第一单元」「第十二单元」。
+String chineseUnitLabel(int unit) =>
+    unit >= 1 && unit <= 99 ? '第${chineseNumber(unit)}单元' : '第 $unit 单元';
 
 /// 读取一册目录；缺省为 [defaultTextbookEdition]/[defaultTextbookVolume]。
 /// 指定的版本、册读不到时回落到缺省册（S-54-a 第 2.2 节），缺省册也读不到才抛错。

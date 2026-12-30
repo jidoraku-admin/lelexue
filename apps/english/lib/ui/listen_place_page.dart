@@ -251,8 +251,10 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                 else
                   // 看字展开时不推动下面的槽位和牌（与考场一致，EN-T-564）。
                   ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minHeight: examCaptionMinHeight,
+                    constraints: BoxConstraints(
+                      minHeight: MediaQuery.sizeOf(context).height < 700
+                          ? 64
+                          : examCaptionMinHeight,
                     ),
                     child: Listener(
                       key: const ValueKey('listen-place-caption-peek'),
