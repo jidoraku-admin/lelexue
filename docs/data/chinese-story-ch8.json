@@ -1,7 +1,6 @@
 {
   "chapter": 8,
   "lesson": "祖国风光",
-  "voiceStale": true,
   "note": "CH-50（语文-157，#4）第 8 章（第 6 单元）剧情正文，取自 chinese-story-u2-u8.json（CH-50-d 定稿，CH-RV-76），原创。正文用字属 chinese-g3a-char-lists.json 或豁免名单。章名为界面标签。 2026-12-15（CH-64-a）重写为通顺的三年级口吻，正文可使用 docs/data/chinese-story-common-chars.json 中的常用字（决定 0080）。",
   "exempt": [
     "西沙岛",
@@ -20,5 +19,6 @@
     "祖国的风景真优美，小芽心里很欢喜。",
     "小芽说：“{玩家}，我们大声读，读得朗朗上口！”"
   ],
-  "commonChars": "的海水又清有风美说快看那民也很树林高真心里欢我们声得上口"
+  "commonChars": "的海水又清有风美说快看那民也很树林高真心里欢我们声得上口",
+  "voiceNote": "2026-12-30 配音按现行文本重配（做片线程，讲解片同一音色）并经两种识别按拼音核对；voicePending 里的句号未通过核对，暂不播放。"
 }
