@@ -250,7 +250,10 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
         learned: knowledgeItems([
           for (var i = 0; i < _count; i++) widget.items[i].prompt,
         ], fractionOpsKnowledge),
-        onBack: widget.onBackToLearn,
+        // MA-301：结算页「回到课」是回课页（退出本页），不是再开一层「学」页叠在结算上。
+        onBack: widget.onBackToLearn == null
+            ? null
+            : () => Navigator.of(context).maybePop(),
       );
     }
     final item = _item;
