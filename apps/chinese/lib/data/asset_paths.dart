@@ -7,7 +7,8 @@ library;
 const String defaultChineseEdition = 'tongbian';
 
 /// 缺省册编码（三年级上册）。
-const String defaultChineseVolume = 'g3a';
+const String defaultChineseVolume =
+    'g3a'; // edition-contract: legacy 函数默认参数须为常量，测试断言与 editions.json 一致
 
 /// 册目录，不带包前缀，如 `assets/tongbian/g3a`。
 String chineseVolumeDir({

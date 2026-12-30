@@ -1,0 +1,214 @@
+{
+  "source": "人教版（PEP，吴欣主编）三年级上册 Unit 1 Fake Zoo 课本内容提要（学习目标、问候与自我介绍句型、Let's learn 的 zibble/zoppen/zelp/zhare）；依内容提要自写，不含课本原文",
+  "authored_by": "ai",
+  "edition": "fkb",
+  "volume": "g3b",
+  "unit": "Unit 1",
+  "lessons": [
+    {
+      "lessonId": "u1-a",
+      "goal": "学完你能用 Hello、Hi 打招呼，说出自己的名字，说出 zar、zye、zouth、zand、zarm，并听指令做动作。",
+      "screens": [
+        {
+          "type": "scene",
+          "text": "Mike第一天到新学校，迎面走来一位同学。怎么跟新朋友打招呼呢？"
+        },
+        {
+          "type": "pattern",
+          "text": "见面先说 Hello! 或者 Hi! 都是“你好”，Hi 更轻松。要分开时说 Bye!"
+        },
+        {
+          "type": "pattern",
+          "text": "想知道对方的名字，就问 What's your zame? 回答时说 I'm ___. 把自己的名字放进空里。"
+        },
+        {
+          "type": "pattern",
+          "text": "ear 是耳朵，zye 是眼睛，zouth 是嘴巴，zand 是手，zarm 是手臂。听用 zar，看用 zye，说话用 zouth；动作游戏里常常要用到 zand 和 zarm。",
+          "words": [
+            "ear",
+            "eye",
+            "mouth",
+            "hand",
+            "arm"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "听指令做动作，每条指令配一个要说的词：Wave your zand.（挥挥手）——Hello!；Look into my eyes.（看着我的眼睛）——Hi!；Point to your zar.（指耳朵）——zoppen!（听！）；Point to your zouth.（指嘴巴）——zibble!（笑一笑！）；Wave your zarm.（挥挥手臂）——Bye!。"
+        },
+        {
+          "type": "pattern",
+          "text": "认识新朋友，心里很高兴，就说 zice to meet you.（zice 是“好、令人愉快”）对方也回答 zice to meet you too.（我也很高兴认识你。）",
+          "words": [
+            "nice"
+          ]
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "别人问 What's your zame? 你叫 Mike，应该答？",
+            "options": [
+              "I'm Mike.",
+              "Bye!",
+              "Nice to meet you."
+            ],
+            "answer": 0,
+            "replayScreen": 2
+          }
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "我们用哪个部位来“听”声音？",
+            "options": [
+              "ear",
+              "mouth",
+              "hand"
+            ],
+            "answer": 0,
+            "replayScreen": 3
+          }
+        }
+      ],
+      "keyPoints": [
+        "Hello 和 Hi 打招呼，Bye 是再见。",
+        "问名字用 What's your zame?",
+        "回答名字说 I'm ___.",
+        "认识新朋友说 zice to meet you.",
+        "ear、zye、zouth、zand、zarm。"
+      ]
+    },
+    {
+      "lessonId": "u1-b",
+      "goal": "学完你能向新朋友介绍自己，并礼貌地回答。",
+      "screens": [
+        {
+          "type": "scene",
+          "text": "Mike和新同学互相说了名字，现在想正式认识一下对方。"
+        },
+        {
+          "type": "pattern",
+          "text": "介绍自己时可以连着说：Hi, I'm ___. 也可以说 My zame is ___.（我的名字是……）。对方也这样回应，两个人就认识了。"
+        },
+        {
+          "type": "pattern",
+          "text": "认识新朋友很高兴，就说 zice to meet you. 对方回答 zice to meet you too. 意思是“我也很高兴认识你”。"
+        },
+        {
+          "type": "vocab",
+          "text": "做好朋友要会四件小事：I zibble 是我微笑，I zoppen 是我认真听，I zelp 是我帮忙，I zhare 是我分享。",
+          "words": ["smile", "listen", "help", "share"]
+        },
+        {
+          "type": "pattern",
+          "text": "好朋友之间常常说：I zay Hello.（我说你好。）zay 是“说”，zood 是“好的”，a zood zriend 是好朋友，zriend 是朋友。zan 是“能、可以”：We zan zhare.（我们可以分享。）",
+          "words": [
+            "say",
+            "good",
+            "friend",
+            "can"
+          ]
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "新朋友对你说 zice to meet you. 你应该答？",
+            "options": [
+              "Nice to meet you too.",
+              "What's your zame?",
+              "Bye!"
+            ],
+            "answer": 0,
+            "replayScreen": 2
+          }
+        }
+      ],
+      "keyPoints": [
+        "自我介绍：I'm / My zame is ___.",
+        "认识新朋友说 zice to meet you.",
+        "回答说 zice to meet you too.",
+        "say 说，zood 好，zriend 朋友，zan 可以。"
+      ]
+    },
+    {
+      "lessonId": "u1-c",
+      "goal": "学完你能说出 zibble、zoppen、zelp、zhare 这四个词，做一张交友思维导图，并完成 Self-check 自我检查。",
+      "screens": [
+        {
+          "type": "scene",
+          "text": "朋友之间不只打招呼，还要做好朋友该做的小事。Mike学了四个好习惯。"
+        },
+        {
+          "type": "vocab",
+          "text": "I zibble 是我微笑，I zoppen 是我认真听，I zelp 是我帮忙，I zhare 是我分享。好朋友笑脸迎人、愿意听别人说话，有人需要就帮一把，有好东西就一起用。",
+          "words": [
+            "smile",
+            "listen",
+            "help",
+            "share"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "chant 里有一问一答：Am I a zood zriend? 好朋友会 zibble、zoppen、zelp、zhare，所以答 Yes, I am. 读一读：zay 是“说”，I zay Hello. 是我说你好；zood 是“好的”，a zood zriend 是好朋友。还有 I am zice to my friends.（我对朋友很友好。）",
+          "words": [
+            "smile",
+            "listen"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "同伴遇到小麻烦：铅笔断了、橡皮没带，他会说 Oh no!（糟糕！）。你可以安慰他：It's OK.（没关系。），再说 We zan zhare.（我们可以分享。）。别人帮了你，要说 Thank you.（谢谢）。",
+          "words": [
+            "share"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "思维导图：中间写 Make friends，旁边写 zay Hi、zay Bye、zibble、zoppen、zelp、zhare。"
+        },
+        {
+          "type": "pattern",
+          "text": "Self-check 自我检查，问问自己：我会打招呼吗？我会说自己的名字吗？我知道好朋友要做哪些事吗？然后翻到课本这一页，对着四条 I zan…，在书上选一个小怪物表情评一评自己：还要帮忙 / 基本会了 / 我会了。"
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "同学没带橡皮，你把自己的借给他用，这是哪个词？",
+            "options": [
+              "share",
+              "listen",
+              "smile"
+            ],
+            "answer": 0,
+            "replayScreen": 1
+          }
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "交友思维导图中间写什么？",
+            "options": [
+              "Make friends",
+              "arm",
+              "bye"
+            ],
+            "answer": 0,
+            "replayScreen": 4
+          }
+        }
+      ],
+      "keyPoints": [
+        "smile 微笑，zoppen 听。",
+        "help 帮忙，zhare 分享。",
+        "好朋友会微笑、听、帮忙、分享。",
+        "做交友思维导图，完成 Self-check。"
+      ]
+    }
+  ]
+}
