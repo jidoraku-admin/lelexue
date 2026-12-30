@@ -115,7 +115,7 @@ class _BalanceEqFigureState extends State<BalanceEqFigure> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  '${_coef[i] == 1 && _plain ? '' : _coef[i]}${sp.formula}${sp.gas && !_plain && ok ? '↑' : ''}',
+                  '${_coef[i] == 1 ? '' : _coef[i]}${sp.formula}${sp.gas && !_plain && ok ? '↑' : ''}',
                   key: Key('eq-term-$i'),
                   style: style,
                 ),

@@ -74,12 +74,14 @@ class _RearrangePainter extends CustomPainter {
     final sc = math.min(size.width / bw, (size.height - top - 6) / bh);
     final cx = size.width / 2 - (b.minX + b.maxX) / 2 * sc;
     final cy = top + (size.height - top) / 2 - (b.minY + b.maxY) / 2 * sc;
-    drawLabel(
+    final parts = spec.equation.split(' ＝ ');
+    drawEquation(
       canvas,
-      spec.equation,
-      Offset(size.width / 2, size.height * .09),
+      left: parts.first,
+      right: parts.last,
+      cond: spec.condition,
+      center: Offset(size.width / 2, size.height * .1),
       size: math.min(size.height * .075, 20),
-      bold: true,
     );
     final i = t.floor().clamp(0, spec.stages.length - 2);
     final f = _ease((t - i).clamp(0.0, 1.0));

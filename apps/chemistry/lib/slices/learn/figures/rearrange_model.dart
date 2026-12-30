@@ -26,6 +26,7 @@ class RearrangeSpec {
     required this.stageNotes,
     required this.stages,
     required this.equation,
+    this.condition = '',
   }) : atoms = _build(stages);
 
   final String title;
@@ -36,7 +37,9 @@ class RearrangeSpec {
   final List<List<MolPlacement>> stages;
 
   /// 图上方写的化学方程式或文字式（程序写字）。
+  /// 方程式，左右用「＝」隔开；条件另放在等号上方。
   final String equation;
+  final String condition;
   final List<RearrangeAtom> atoms;
 
   static List<RearrangeAtom> _build(List<List<MolPlacement>> stages) {

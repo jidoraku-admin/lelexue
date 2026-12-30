@@ -308,3 +308,41 @@ void drawArrowDown(Canvas canvas, Offset from, double len, Color c) {
   canvas.drawLine(from.translate(0, len), from.translate(-4, len - 6), p);
   canvas.drawLine(from.translate(0, len), from.translate(4, len - 6), p);
 }
+
+/// 写化学方程式：左式、等号、右式；反应条件写在等号上方（课本写法）。
+void drawEquation(
+  Canvas canvas, {
+  required String left,
+  required String right,
+  required String cond,
+  required Offset center,
+  double size = 16,
+  Color color = kInk,
+}) {
+  TextPainter tp(String t, double sz, {bool bold = true}) => TextPainter(
+    text: TextSpan(
+      text: t,
+      style: TextStyle(
+        fontFamily: LxTheme.fontFamily,
+        fontSize: sz,
+        color: color,
+        fontWeight: bold ? FontWeight.bold : FontWeight.normal,
+        height: 1.15,
+      ),
+    ),
+    textDirection: TextDirection.ltr,
+  )..layout();
+  final l = tp('$left ＝ ', size);
+  final r = tp(right, size);
+  final eq = tp('＝', size);
+  final total = l.width + r.width;
+  final x0 = center.dx - total / 2;
+  l.paint(canvas, Offset(x0, center.dy - l.height / 2));
+  r.paint(canvas, Offset(x0 + l.width, center.dy - r.height / 2));
+  if (cond.isNotEmpty) {
+    final c = tp(cond, size * .62, bold: false);
+    // 等号在 l 的末尾（含一个空格宽度），条件居中放在它上方。
+    final eqCenter = x0 + l.width - eq.width * .5 - tp(' ', size).width * .5;
+    c.paint(canvas, Offset(eqCenter - c.width / 2, center.dy - l.height / 2 - c.height * .85));
+  }
+}

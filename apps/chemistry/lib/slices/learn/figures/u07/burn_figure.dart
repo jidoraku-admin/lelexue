@@ -123,7 +123,7 @@ class _BurnPainter extends CustomPainter {
     // 铜片（盖在水面上）
     final plate = Rect.fromLTWH(beaker.left + w * .04, beaker.top + beaker.height * .2, w * .72, h * .045);
     canvas.drawRRect(RRect.fromRectAndRadius(plate, const Radius.circular(3)), fillP(const Color(0xFFC8783C)));
-    drawLabel(canvas, '铜片', Offset(plate.left + 4, plate.top - 6), size: h * .05, anchor: -1);
+    drawLabel(canvas, '铜片', Offset(plate.left + w * .05, plate.top - h * .045), size: h * .05, anchor: -1);
     // 热水：温度标
     drawLabel(
       canvas,
@@ -158,7 +158,7 @@ class _BurnPainter extends CustomPainter {
           );
         }
       }
-      drawLabel(canvas, '水下白磷', u.translate(0, h * .15), size: h * .05, bold: true);
+      drawLabel(canvas, '水下白磷', u.translate(0, h * .085), size: h * .05, bold: true);
       drawLabel(canvas, b.burns ? '燃烧' : '不燃烧', u.translate(-h * .11, -h * .04), size: h * .05, color: b.burns ? kAccent : kInk);
     }
     drawLabel(canvas, '三个条件缺一不可：可燃物、氧气、温度达到着火点', Offset(w * .5, h * .055), size: h * .05, bold: true);

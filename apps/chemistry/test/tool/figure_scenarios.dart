@@ -63,7 +63,10 @@ List<FigureScenario> extraScenarios() => [
     FigureScenario(
       'bal_${c.id}_after_open',
       () => BalanceFigure(kase: c),
-      act: (t) => _tap(t, 'bal-step-1'),
+      act: (t) async {
+        await _tap(t, 'bal-step-1');
+        if (c.hasGas || c.usesAir) await _tap(t, 'bal-seal-0');
+      },
     ),
     if (c.hasGas || c.usesAir)
       FigureScenario(

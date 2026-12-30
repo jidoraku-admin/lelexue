@@ -268,7 +268,7 @@ class _GasPainter extends CustomPainter {
         canvas.drawLine(Offset(jarX, outlet.dy), Offset(jarX, jarBot - h * .06), tubeP);
         _jarOpenUp(canvas, jar);
         _airDots(canvas, jar, fill, fromBottom: true);
-        _stack(canvas, jar, mol, ms, ok ? fill : fill * .3, fromBottom: true);
+        _stack(canvas, jar, mol, ms, ok ? fill : 0, fromBottom: true);
         if (!ok) _escape(canvas, Offset(jarX, jarTop), up: true);
         _splintAt(canvas, Offset(jarX, jarTop), fill, ok);
       case Collector.downAir:
@@ -279,7 +279,7 @@ class _GasPainter extends CustomPainter {
         canvas.drawLine(Offset(jarX, under), Offset(jarX, jarTop + h * .05), tubeP);
         _jarOpenDown(canvas, jar);
         _airDots(canvas, jar, fill, fromBottom: false);
-        _stack(canvas, jar, mol, ms, ok ? fill : fill * .3, fromBottom: false);
+        _stack(canvas, jar, mol, ms, ok ? fill : 0, fromBottom: false);
         if (!ok) _escape(canvas, Offset(jarX, jarBot + h * .01), up: false);
         _splintAt(canvas, Offset(jarX, jarBot), fill, ok, below: true);
       case Collector.water:

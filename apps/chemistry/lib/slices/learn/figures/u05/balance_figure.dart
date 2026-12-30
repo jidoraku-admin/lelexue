@@ -279,7 +279,7 @@ class _BalancePainter extends CustomPainter {
   void _magnesium(Canvas canvas, Size size, double cx, double panTop) {
     final h = size.height;
     // 陶土网上的镁条 / 白色氧化镁。
-    final net = Rect.fromCenter(center: Offset(cx, panTop - h * .05), width: size.width * .26, height: h * .05);
+    final net = Rect.fromCenter(center: Offset(cx, panTop - h * .025), width: size.width * .26, height: h * .05);
     canvas.drawRRect(RRect.fromRectAndRadius(net, const Radius.circular(3)), fillP(const Color(0xFFCFCABD)));
     canvas.drawRRect(RRect.fromRectAndRadius(net, const Radius.circular(3)), strokeP(kGlass, 1.2));
     if (!after) {
@@ -290,7 +290,7 @@ class _BalancePainter extends CustomPainter {
         for (var i = 0; i < 3; i++) {
           _o2(canvas, Offset(cx + net.width * (.6 + i * .12), net.top - h * (.1 + i * .08)), h * 0.051);
         }
-        drawLabel(canvas, '空气里的氧气', Offset(cx + net.width * .52, net.top - h * .36), size: h * .06, anchor: -1);
+        drawLabel(canvas, '空气里的氧气', Offset(size.width - 8, net.top - h * .36), size: h * .05, anchor: 1);
       }
     } else {
       final pile = Path()
@@ -305,7 +305,7 @@ class _BalancePainter extends CustomPainter {
           final p = (t + i / 2) % 1;
           _o2(canvas, Offset(cx + net.width * (.65 - .2 * p), net.top - h * (.22 - .14 * p)), h * 0.051);
         }
-        drawLabel(canvas, '氧气加入了反应', Offset(cx + net.width * .52, net.top - h * .36), size: h * .06, anchor: -1, color: kAccent);
+        drawLabel(canvas, '氧气加入了反应', Offset(size.width - 8, net.top - h * .36), size: h * .05, anchor: 1, color: kAccent);
       }
     }
     if (sealed) {
@@ -315,7 +315,7 @@ class _BalancePainter extends CustomPainter {
         RRect.fromRectAndCorners(bell, topLeft: Radius.circular(bell.width * .4), topRight: Radius.circular(bell.width * .4)),
         strokeP(kGlass, 2),
       );
-      drawLabel(canvas, '密闭容器：氧气本来就在里面', Offset(bell.right + 8, bell.top + h * .1), size: h * .06, anchor: -1);
+      drawLabel(canvas, '密闭容器：氧气本来就在里面', Offset(size.width - 8, bell.top - h * .06), size: h * .05, anchor: 1);
       if (!after) {
         _o2(canvas, Offset(bell.center.dx + bell.width * .15, bell.top + h * .14), h * 0.046);
       }

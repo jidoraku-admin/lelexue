@@ -13,7 +13,8 @@ MolSpec _h2o() => MolSpec.water();
 /// 2H₂ + O₂ → 2H₂O：氢分子、氧分子 → 分成原子 → 重新组合成水分子。
 RearrangeSpec h2BurnSpec() => RearrangeSpec(
   title: '氢气在氧气中燃烧',
-  equation: '2H₂ + O₂ → 2H₂O（点燃）',
+  equation: '2H₂ + O₂ ＝ 2H₂O',
+  condition: '点燃',
   stageLabels: const ['反应前', '分成原子', '重新组合'],
   stageNotes: const [
     '反应前：2 个氢分子（4 个氢原子）、1 个氧分子（2 个氧原子）。',
@@ -44,7 +45,8 @@ RearrangeSpec h2BurnSpec() => RearrangeSpec(
 /// 2H₂O → 2H₂ + O₂：水分子 → 分成原子 → 重新组合成氢分子和氧分子。
 RearrangeSpec waterSplitSpec() => RearrangeSpec(
   title: '水通电分解',
-  equation: '2H₂O → 2H₂ + O₂（通电）',
+  equation: '2H₂O ＝ 2H₂ + O₂',
+  condition: '通电',
   stageLabels: const ['反应前', '分成原子', '重新组合'],
   stageNotes: const [
     '反应前：2 个水分子，共 4 个氢原子、2 个氧原子。',

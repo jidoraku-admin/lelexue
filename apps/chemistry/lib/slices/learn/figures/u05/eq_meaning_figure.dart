@@ -65,7 +65,7 @@ class _MeaningPainter extends CustomPainter {
     const e = quantH2Burn;
     final w = size.width;
     final h = size.height;
-    drawLabel(canvas, '2H₂ + O₂ → 2H₂O（点燃）', Offset(w / 2, h * .1), size: h * .085, bold: true);
+    drawEquation(canvas, left: '2H₂ + O₂', right: '2H₂O', cond: '点燃', center: Offset(w / 2, h * .1), size: h * .075);
     final colX = [w * .2, w * .5, w * .8];
     final names = ['氢气', '氧气', '水'];
     for (var i = 0; i < 3; i++) {
@@ -76,14 +76,14 @@ class _MeaningPainter extends CustomPainter {
           final mol = i == 0
               ? MolSpec.diatomic('H', 'H')
               : (i == 1 ? MolSpec.diatomic('O', 'O') : MolSpec.water());
-          drawMol(canvas, mol, Offset(colX[i], h * .55), h * .0035);
+          drawMol(canvas, mol, Offset(colX[i], h * .55), h * .0011);
           drawLabel(canvas, s.formula, Offset(colX[i], h * .85), size: h * .07);
         case 1:
           final mol = i == 0
               ? MolSpec.diatomic('H', 'H')
               : (i == 1 ? MolSpec.diatomic('O', 'O') : MolSpec.water());
           for (var k = 0; k < s.coef; k++) {
-            drawMol(canvas, mol, Offset(colX[i], h * (.42 + .22 * k)), h * .0030);
+            drawMol(canvas, mol, Offset(colX[i], h * (.42 + .22 * k)), h * .0009);
           }
           drawLabel(canvas, '${s.coef} 个', Offset(colX[i], h * .9), size: h * .075, bold: true);
         default:
