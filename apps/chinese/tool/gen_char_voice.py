@@ -49,7 +49,7 @@ def main():
     a = ap.parse_args()
     chars = collect(a.data_dir)
     if a.only:
-        chars = [c for c in chars if c in a.only]
+        chars = [c for c in a.only if '\u4e00' <= c <= '\u9fff']
     if not chars:
         print("未找到任何 charCards", file=sys.stderr)
         sys.exit(1)
