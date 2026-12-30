@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "chemistry",
   "unit": "第 4 单元 自然界的水",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 93 题；盲核后 93 题；盲核后 93 题；盲核后 91 题"
  },
  "items": [
   {
@@ -243,13 +243,13 @@
    },
    "options": [
     {
-     "text": "食盐溶解在水中，能穿过滤纸"
+     "text": "溶解的盐能随水穿过滤纸"
     },
     {
-     "text": "海水不能通过滤纸"
+     "text": "海水太浓不能通过滤纸"
     },
     {
-     "text": "滤纸会吸收水"
+     "text": "滤纸会把海水全部吸收"
     }
    ],
    "answer": {
@@ -422,10 +422,10 @@
      "text": "缓解北方地区缺水"
     },
     {
-     "text": "增加海水量"
+     "text": "增加沿海海水总量"
     },
     {
-     "text": "发电"
+     "text": "利用水能大量发电"
     }
    ],
    "answer": {
@@ -683,13 +683,13 @@
    },
    "options": [
     {
-     "text": "杀菌消毒"
+     "text": "杀灭水中全部细菌"
     },
     {
-     "text": "使硬水变软水"
+     "text": "使硬水转化为软水"
     },
     {
-     "text": "吸附悬浮杂质，使其沉降"
+     "text": "吸附悬浮杂质使其沉降"
     }
    ],
    "answer": {
@@ -727,13 +727,13 @@
    },
    "options": [
     {
-     "text": "水中悬浮的小颗粒逐渐沉到底部"
+     "text": "悬浮小颗粒逐渐沉到底部"
     },
     {
-     "text": "水变成蓝色"
+     "text": "水逐渐变成蓝色溶液"
     },
     {
-     "text": "水中产生大量气泡"
+     "text": "水中不断冒出大量气泡"
     }
    ],
    "answer": {
@@ -877,50 +877,6 @@
    },
    "explanation": {
     "text": "紧靠内壁防止液滴溅出。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u04.e021",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u04",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u04.k003"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 2,
-   "stem": {
-    "text": "过滤后滤液仍浑浊，可能的原因是？"
-   },
-   "options": [
-    {
-     "text": "漏斗下端紧靠烧杯内壁"
-    },
-    {
-     "text": "液面低于滤纸边缘"
-    },
-    {
-     "text": "滤纸破损"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "滤纸破损会使杂质漏过。"
    },
    "source": {
     "origin": "original",
@@ -1079,13 +1035,13 @@
    },
    "options": [
     {
-     "text": "不含任何杂质的水"
+     "text": "不含任何杂质的纯水"
     },
     {
-     "text": "含有大量泥沙的水"
+     "text": "含有大量泥沙的浑水"
     },
     {
-     "text": "含较多可溶性钙、镁化合物的水"
+     "text": "含较多钙镁化合物的水"
     }
    ],
    "answer": {
@@ -1167,13 +1123,13 @@
    },
    "options": [
     {
-     "text": "使衣物更洁白"
+     "text": "使衣物洗得更洁白"
     },
     {
-     "text": "锅炉易结水垢，浪费燃料"
+     "text": "锅炉易结水垢浪费燃料"
     },
     {
-     "text": "水垢减少"
+     "text": "使水壶内水垢减少"
     }
    ],
    "answer": {
@@ -1299,13 +1255,13 @@
    },
    "options": [
     {
-     "text": "它温度最高"
+     "text": "它的沸点最高"
     },
     {
-     "text": "它质量最大"
+     "text": "它的质量最大"
     },
     {
-     "text": "可能含有较多杂质"
+     "text": "它可能含有杂质"
     }
    ],
    "answer": {
@@ -1343,13 +1299,13 @@
    },
    "options": [
     {
-     "text": "有刺激性气味"
+     "text": "有刺激性气味，易溶于水"
     },
     {
-     "text": "无色无味，难溶于水，密度很小"
+     "text": "无色无味，难溶于水"
     },
     {
-     "text": "易溶于水"
+     "text": "无色无味，密度比空气大"
     }
    ],
    "answer": {
@@ -1695,13 +1651,13 @@
    },
    "options": [
     {
-     "text": "防止烧杯炸裂"
+     "text": "防止烧杯受热炸裂"
     },
     {
-     "text": "使氢气更纯"
+     "text": "使氢气燃烧更充分"
     },
     {
-     "text": "避免原有的水干扰对生成物的判断"
+     "text": "避免原有水珠干扰判断"
     }
    ],
    "answer": {
@@ -1713,50 +1669,6 @@
    },
    "explanation": {
     "text": "烧杯不干燥无法判断水是否来自反应。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u04.e040",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u04",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u04.k005"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "电解水时，与电源负极相连的玻璃管中产生的气体是？"
-   },
-   "options": [
-    {
-     "text": "氧气"
-    },
-    {
-     "text": "氢气"
-    },
-    {
-     "text": "氮气"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "负极产生氢气。"
    },
    "source": {
     "origin": "original",
@@ -1830,10 +1742,10 @@
      "text": "带火星的木条，看是否复燃"
     },
     {
-     "text": "澄清石灰水"
+     "text": "澄清石灰水，看是否变浑浊"
     },
     {
-     "text": "闻气味"
+     "text": "点燃气体，看是否有淡蓝色火焰"
     }
    ],
    "answer": {
@@ -1959,13 +1871,13 @@
    },
    "options": [
     {
-     "text": "凭想象"
+     "text": "科学家的主观想象"
     },
     {
      "text": "多个实验的事实证据"
     },
     {
-     "text": "只看水的颜色"
+     "text": "水的颜色和状态"
     }
    ],
    "answer": {
@@ -2003,13 +1915,13 @@
    },
    "options": [
     {
-     "text": "水分子分成氢原子和氧原子，原子重新组合成氢分子和氧分子"
+     "text": "水分子拆成原子，原子重新组合"
     },
     {
-     "text": "水分子变成氢分子"
+     "text": "水分子直接变成氢分子和氧分子"
     },
     {
-     "text": "氢原子和氧原子变成水分子"
+     "text": "氢原子和氧原子直接结合成水分子"
     }
    ],
    "answer": {
@@ -2399,13 +2311,13 @@
    },
    "options": [
     {
-     "text": "用元素符号和数字表示物质组成的式子"
+     "text": "用元素符号表示物质组成的式子"
     },
     {
-     "text": "表示物质颜色的式子"
+     "text": "用化学符号表示反应过程的式子"
     },
     {
-     "text": "表示反应条件的式子"
+     "text": "用数字表示物质质量的式子"
     }
    ],
    "answer": {
@@ -2443,13 +2355,13 @@
    },
    "options": [
     {
-     "text": "2 个水分子"
+     "text": "水分子的个数是2个"
     },
     {
-     "text": "一个水分子中含有 2 个氢原子"
+     "text": "一个水分子含2个氢原子"
     },
     {
-     "text": "2 个氢元素"
+     "text": "氢元素的个数是2个"
     }
    ],
    "answer": {
@@ -3986,10 +3898,10 @@
      "text": "吸附色素和异味"
     },
     {
-     "text": "杀菌"
+     "text": "杀灭水中细菌"
     },
     {
-     "text": "软化硬水"
+     "text": "降低水的硬度"
     }
    ],
    "answer": {
@@ -4027,13 +3939,13 @@
    },
    "options": [
     {
-     "text": "一定可以"
+     "text": "一定可以直接饮用"
     },
     {
-     "text": "不一定，还需要消毒和检测"
+     "text": "不一定，还需消毒检测"
     },
     {
-     "text": "一定不能"
+     "text": "一定不能直接饮用"
     }
    ],
    "answer": {
