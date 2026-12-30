@@ -23,3 +23,24 @@ ExamReadiness mathUnitExamReadiness(
   );
 }
 
+
+/// 期中、期末：范围内各单元的各课都达到 2★ 才算就绪（没到不锁死，只提示还差几课）。
+/// [starsOfUnit] 给某单元的星级函数（调用方按单元读取目录后给出）。
+ExamReadiness mathScopeExamReadiness(
+  Iterable<int> unitNos,
+  int Function(LessonSpec) Function(int unitNo) starsOfUnit, {
+  bool unlockAll = false,
+  bool Function(LessonSpec)? Function(int unitNo)? hasItemsOfUnit,
+}) {
+  var remaining = 0;
+  for (final n in unitNos) {
+    final stars = starsOfUnit(n);
+    final r = mathUnitExamReadiness(n, stars, hasItems: hasItemsOfUnit?.call(n));
+    remaining += r.remainingLessons;
+  }
+  return ExamReadiness(
+    ready: unlockAll || remaining == 0,
+    remainingLessons: unlockAll ? 0 : remaining,
+    unlockAll: unlockAll,
+  );
+}

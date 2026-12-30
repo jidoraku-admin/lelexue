@@ -6,6 +6,7 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'learned_knowledge.dart';
 import 'math_settlement.dart';
+import 'math_verdict.dart';
 import 'tile_judge.dart';
 
 class TilePracticePage extends StatefulWidget {
@@ -14,8 +15,12 @@ class TilePracticePage extends StatefulWidget {
     required this.item,
     this.onDone,
     this.onMiss,
+    this.onBackToLearn,
   });
   final TileItem item;
+
+  /// 答错时「回去看讲解」的入口（MA-303）。
+  final VoidCallback? onBackToLearn;
   final VoidCallback? onDone;
 
   /// 点「摆好了」但没拼满：只用于记录，不扣分。
@@ -25,6 +30,10 @@ class TilePracticePage extends StatefulWidget {
   State<TilePracticePage> createState() => _TilePracticePageState();
 }
 
+const _wrongStyle = TextStyle(
+  color: Color(0xFFC62828),
+  fontWeight: FontWeight.w700,
+);
 class _TilePracticePageState extends State<TilePracticePage> {
   /// 格子边长：不再把整个页面等比缩小（原先手机上格子只剩 16px），而是按屏幕定大小——
   /// 手机（矮屏）34（行数多的大题 32，不低于 32），宽屏按剩余高度放大到最多 48，其余 40。
@@ -393,6 +402,13 @@ class _TilePracticePageState extends State<TilePracticePage> {
               ],
             ),
           ),
+          if (_countWrong || (_checked && !result.correct))
+            MathWrongHelp(
+              hint: '先数一数目标有几格，再选形状正好拼满的块，不能重叠也不能留空。',
+              hintKey: const Key('tile-hint'),
+              onBackToLearn: widget.onBackToLearn,
+              backKey: const Key('tile-learn'),
+            ),
         ],
       ),
       actions: Column(
@@ -411,14 +427,21 @@ class _TilePracticePageState extends State<TilePracticePage> {
                       overflow: TextOverflow.ellipsis,
                     )
                   : _countWrong
-                  ? const Text('再数一数，一格一格点着数。', key: Key('tile-count-wrong'))
+                  ? const Text(
+                      '✗ 再数一数，一格一格点着数。',
+                      key: Key('tile-count-wrong'),
+                      style: _wrongStyle,
+                    )
                   : _checked
                   ? Text(
-                      tileFeedback(result),
+                      result.correct
+                          ? tileFeedback(result)
+                          : '✗ ${tileFeedback(result)}',
                       key: const Key('tile-feedback'),
                       textAlign: TextAlign.center,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
+                      style: result.correct ? null : _wrongStyle,
                     )
                   : null,
             ),
@@ -530,9 +553,11 @@ class TilePracticeLoader extends StatelessWidget {
     super.key,
     required this.loadSource,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
   final Future<String> Function() loadSource;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+  final VoidCallback? onBackToLearn;
 
   @override
   Widget build(BuildContext context) {
@@ -558,6 +583,7 @@ class TilePracticeLoader extends StatelessWidget {
         return TileSeriesPage(
           items: parseTileItems(snap.data!),
           onMasteryDrafts: onMasteryDrafts,
+          onBackToLearn: onBackToLearn,
         );
       },
     );
@@ -571,10 +597,12 @@ class TileSeriesPage extends StatefulWidget {
     required this.items,
     this.tracker,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
   final List<TileItem> items;
   final MasteryTracker? tracker;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+  final VoidCallback? onBackToLearn;
 
   @override
   State<TileSeriesPage> createState() => _TileSeriesPageState();
@@ -632,6 +660,7 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
             child: TilePracticePage(
               key: ValueKey(item.id),
               item: item,
+              onBackToLearn: widget.onBackToLearn,
               onMiss: () => _missed = true,
               onDone: () {
                 if (_solved) return;

@@ -17,6 +17,7 @@ class EnBuildView extends StatefulWidget {
     this.undoLabel = '撤回',
     this.clearLabel = '清空',
     this.onSubmitted,
+    this.onChanged,
     this.partPicture,
     this.slotPicture,
     this.tapSelects = false,
@@ -37,6 +38,9 @@ class EnBuildView extends StatefulWidget {
   final String clearLabel;
   final ValueChanged<BuildResult>? onSubmitted;
 
+  /// 摆放有变化（选牌、放进格子、撤回、清空）时回调，页面据此清掉旧提示。
+  final VoidCallback? onChanged;
+
   @override
   State<EnBuildView> createState() => _EnBuildViewState();
 }
@@ -52,6 +56,7 @@ class _EnBuildViewState extends State<EnBuildView> {
   void _place(String slotId, String partId) => setState(() {
     _e.place(slotId, partId);
     _last = null;
+    widget.onChanged?.call();
   });
 
   /// 点托盘里的块：放进第一个没有块、没锁的槽（按行列顺序）。
@@ -61,6 +66,7 @@ class _EnBuildViewState extends State<EnBuildView> {
       setState(() {
         _e.selectPart(partId);
         _last = null;
+        widget.onChanged?.call();
       });
       return;
     }
@@ -85,6 +91,7 @@ class _EnBuildViewState extends State<EnBuildView> {
       _e.tapSlot(slot.id);
     }
     _last = null;
+    widget.onChanged?.call();
   });
 
   void _submit() {
@@ -148,6 +155,7 @@ class _EnBuildViewState extends State<EnBuildView> {
                   : () => setState(() {
                       _e.undo();
                       _last = null;
+                      widget.onChanged?.call();
                     }),
               child: Text(widget.undoLabel),
             ),
@@ -157,6 +165,7 @@ class _EnBuildViewState extends State<EnBuildView> {
                   : () => setState(() {
                       _e.clear();
                       _last = null;
+                      widget.onChanged?.call();
                     }),
               child: Text(widget.clearLabel),
             ),

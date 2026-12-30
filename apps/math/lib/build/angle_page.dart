@@ -156,10 +156,12 @@ class AnglePracticeLoader extends StatelessWidget {
     super.key,
     required this.loadSource,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
 
   final Future<String> Function() loadSource;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+  final VoidCallback? onBackToLearn;
 
   @override
   Widget build(BuildContext context) {
@@ -186,6 +188,7 @@ class AnglePracticeLoader extends StatelessWidget {
         return AnglePracticePage(
           items: parseAngleItems(snap.data!),
           onMasteryDrafts: onMasteryDrafts,
+          onBackToLearn: onBackToLearn,
         );
       },
     );
@@ -198,11 +201,15 @@ class AnglePracticePage extends StatefulWidget {
     required this.items,
     this.tracker,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
 
   final List<AngleItem> items;
   final MasteryTracker? tracker;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+
+  /// 答错时「回去看讲解」的入口（MA-303）。
+  final VoidCallback? onBackToLearn;
 
   @override
   State<AnglePracticePage> createState() => _AnglePracticePageState();
@@ -346,7 +353,15 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
               ),
             ),
           ],
-          if (hint != null) Text('视视提示：$hint', key: const Key('angle-hint')),
+          if (_feedback != null && !_engine.completed)
+            MathWrongHelp(
+              hint: item.hint,
+              hintKey: const Key('angle-hint'),
+              onBackToLearn: widget.onBackToLearn,
+              backKey: const Key('angle-learn'),
+            )
+          else if (hint != null)
+            Text('视视提示：$hint', key: const Key('angle-hint')),
         ],
       ),
       actions: _engine.completed
