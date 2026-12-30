@@ -241,7 +241,7 @@ class StraightLightPainter extends FigurePainter {
 }
 
 class ReflectionPainter extends FigurePainter {
-  const ReflectionPainter({super.focus = 'angle'});
+  const ReflectionPainter({super.focus = 'angle', super.value});
 
   @override
   void draw(Canvas canvas) {
@@ -252,12 +252,14 @@ class ReflectionPainter extends FigurePainter {
         _diffuse(canvas);
       case 'angle30':
         _angle(canvas, 30, showR: false);
+      case 'drag':
+        _angle(canvas, value ?? 40, showR: true, numeric: true);
       default:
         _angle(canvas, 40, showR: true);
     }
   }
 
-  void _angle(Canvas canvas, double theta, {required bool showR}) {
+  void _angle(Canvas canvas, double theta, {required bool showR, bool numeric = false}) {
     const o = Offset(160, 130);
     // 镜面（粗线 + 背面斜线）
     canvas.drawLine(const Offset(40, 130), const Offset(280, 130), stroke(FigColors.mirror, 3));
@@ -280,14 +282,24 @@ class ReflectionPainter extends FigurePainter {
     }
     // 角标：入射角（法线到入射光线）
     drawArc(canvas, o, 32, -math.pi / 2 - rad(theta), -math.pi / 2, color: FigColors.hi, width: 2);
-    drawText(canvas, showR ? '入射角 i' : '入射角 30°',
-        o + dir(90 + theta / 2) * 44, color: FigColors.hi, bold: true,
-        anchor: const Offset(1, 0.5), background: FigColors.bg);
-    if (showR) {
+    if (numeric) {
+      // 拖动版：角标只写字母 i、r，放在弧外侧；数值写在镜面下方两角，不压光线
+      drawText(canvas, 'i', o + dir(90 + theta / 2) * 62, color: FigColors.hi, bold: true, background: FigColors.bg);
       drawArc(canvas, o, 32, -math.pi / 2, -math.pi / 2 + rad(theta), color: FigColors.hi, width: 2);
-      drawText(canvas, '反射角 r', o + dir(90 - theta / 2) * 44, color: FigColors.hi, bold: true,
-          anchor: const Offset(0, 0.5), background: FigColors.bg);
-      drawText(canvas, 'r = i', const Offset(160, 160), bold: true, color: FigColors.hi, size: 14);
+      drawText(canvas, 'r', o + dir(90 - theta / 2) * 62, color: FigColors.hi, bold: true, background: FigColors.bg);
+      drawText(canvas, '入射角 i = ${theta.round()}°', const Offset(10, 166), color: FigColors.hi, bold: true, anchor: const Offset(0, 0.5));
+      drawText(canvas, '反射角 r = ${reflectionAngle(theta).round()}°', const Offset(310, 166), color: FigColors.hi, bold: true, anchor: const Offset(1, 0.5));
+      drawText(canvas, '反射光线', b + const Offset(6, 0), anchor: const Offset(0, 0.5));
+    } else {
+      drawText(canvas, showR ? '入射角 i' : '入射角 30°',
+          o + dir(90 + theta / 2) * 44, color: FigColors.hi, bold: true,
+          anchor: const Offset(1, 0.5), background: FigColors.bg);
+      if (showR) {
+        drawArc(canvas, o, 32, -math.pi / 2, -math.pi / 2 + rad(theta), color: FigColors.hi, width: 2);
+        drawText(canvas, '反射角 r', o + dir(90 - theta / 2) * 44, color: FigColors.hi, bold: true,
+            anchor: const Offset(0, 0.5), background: FigColors.bg);
+        drawText(canvas, 'r = i', const Offset(160, 160), bold: true, color: FigColors.hi, size: 14);
+      }
     }
     drawText(canvas, '入射光线', a + const Offset(-6, 0), anchor: const Offset(1, 0.5));
   }
@@ -372,7 +384,7 @@ double mirrorReflectionPointY(Offset obj, Offset eye) {
 }
 
 class MirrorImagePainter extends FigurePainter {
-  const MirrorImagePainter({super.focus = 'distance'});
+  const MirrorImagePainter({super.focus = 'distance', super.value});
 
   @override
   void draw(Canvas canvas) {
@@ -381,6 +393,8 @@ class MirrorImagePainter extends FigurePainter {
         _body(canvas, u: 80, labels: false, unknown: false);
       case 'ask':
         _body(canvas, u: 80, labels: false, unknown: true);
+      case 'drag':
+        _body(canvas, u: value ?? 80, labels: false, unknown: false);
       default:
         _body(canvas, u: 80, labels: true, unknown: false);
     }
@@ -479,7 +493,7 @@ double refractionPointX({
 }
 
 class RefractionPainter extends FigurePainter {
-  const RefractionPainter({super.focus = 'ray'});
+  const RefractionPainter({super.focus = 'ray', super.value});
 
   @override
   void draw(Canvas canvas) {
@@ -490,13 +504,15 @@ class RefractionPainter extends FigurePainter {
         _chopstick(canvas);
       case 'ask':
         _ray(canvas, ask: true);
+      case 'drag':
+        _ray(canvas, ask: false, theta: value ?? 50, numeric: true);
       default:
         _ray(canvas, ask: false);
     }
   }
 
   // 空气 → 水：斜射时折射光线向法线偏（折射角 < 入射角），垂直入射不偏折。
-  void _ray(Canvas canvas, {required bool ask}) {
+  void _ray(Canvas canvas, {required bool ask, double theta = 50, bool numeric = false}) {
     const surfaceY = 90.0;
     canvas.drawRect(const Rect.fromLTRB(0, surfaceY, kFigW, kFigH), fill(FigColors.water));
     canvas.drawLine(const Offset(0, surfaceY), const Offset(kFigW, surfaceY), stroke(FigColors.glassEdge, 2));
@@ -505,12 +521,11 @@ class RefractionPainter extends FigurePainter {
     const o = Offset(170, surfaceY);
     drawDashed(canvas, o + const Offset(0, -80), o + const Offset(0, 80), color: FigColors.normal, width: 1.2);
     drawText(canvas, '法线', o + const Offset(6, -74), anchor: const Offset(0, 0.5));
-    const theta = 50.0;
     final ti = rad(theta);
     final from = o + Offset(-math.sin(ti), -math.cos(ti)) * 82;
     canvas.drawLine(from, o, stroke(FigColors.rayEdge, 2));
     drawMidArrow(canvas, from, o, t: 0.5);
-    drawText(canvas, '入射光线', from + const Offset(-6, 0), anchor: const Offset(1, 0.5));
+    if (!numeric) drawText(canvas, '入射光线', from + const Offset(-6, 0), anchor: const Offset(1, 0.5));
     if (ask) {
       drawText(canvas, '？', o + const Offset(30, 28), size: 24, bold: true, color: FigColors.hi);
       drawText(canvas, '光线进入水里会怎样？', const Offset(236, 150), anchor: const Offset(0.5, 0.5));
@@ -525,8 +540,8 @@ class RefractionPainter extends FigurePainter {
     drawDashed(canvas, o, o + Offset(math.sin(ti), math.cos(ti)) * 82, color: FigColors.soft, width: 1.2);
     drawArc(canvas, o, 30, -math.pi / 2 - ti, -math.pi / 2, color: FigColors.hi, width: 2);
     drawArc(canvas, o, 40, math.pi / 2 - r, math.pi / 2, color: FigColors.hi, width: 2);
-    drawText(canvas, '入射角', o + const Offset(-40, -22), anchor: const Offset(1, 0.5), bold: true, color: FigColors.hi, background: FigColors.bg);
-    drawText(canvas, '折射角', o + const Offset(-6, 56), anchor: const Offset(1, 0.5), bold: true, color: FigColors.hi);
+    drawText(canvas, numeric ? '入射角 ${theta.round()}°' : '入射角', o + const Offset(-40, -22), anchor: const Offset(1, 0.5), bold: true, color: FigColors.hi, background: FigColors.bg);
+    drawText(canvas, numeric ? '折射角 约${tr.round()}°' : '折射角', o + const Offset(-6, 56), anchor: const Offset(1, 0.5), bold: true, color: FigColors.hi);
     drawText(canvas, '折射角 < 入射角', const Offset(40, 124), bold: true, color: FigColors.hi, size: 14, anchor: const Offset(0, 0.5));
     // 垂直入射：方向不变
     drawArrow(canvas, const Offset(268, 20), const Offset(268, 70), color: FigColors.rayEdge, width: 2, head: 7);
@@ -583,7 +598,7 @@ class RefractionPainter extends FigurePainter {
     final apparentBottom = Offset(bottom.dx, surfaceY + apparentDepth(bottom.dy - surfaceY, kNWater));
     canvas.drawLine(enter, apparentBottom, stroke(FigColors.obj, 5));
     drawText(canvas, '看起来折断了', const Offset(172, 34), anchor: const Offset(0, 0.5), color: FigColors.hi, bold: true);
-    drawText(canvas, '真实位置', bottom + const Offset(8, 0), anchor: const Offset(0, 0.5), color: FigColors.normal);
+    drawText(canvas, '真实位置', bottom + const Offset(-6, 10), anchor: const Offset(1, 0.5), color: FigColors.normal);
     drawText(canvas, '水', const Offset(86, 152), bold: true, color: FigColors.glassEdge);
   }
 }

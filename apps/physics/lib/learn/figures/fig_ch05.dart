@@ -260,7 +260,7 @@ class LensConceptPainter extends FigurePainter {
 /// 凸透镜成像光路。focus：far（u>2f）、mid（f<u<2f）、near（u<f）、equal2（u=2f）；
 /// 加后缀 `_ask` 只画物、透镜与焦点，不画光线和像（用于小检查，不泄露答案）。
 class LensImagePainter extends FigurePainter {
-  const LensImagePainter({super.focus = 'far'});
+  const LensImagePainter({super.focus = 'far', super.value});
 
   @override
   void draw(Canvas canvas) {
@@ -272,6 +272,7 @@ class LensImagePainter extends FigurePainter {
       'mid' => 15.0,
       'near' => 6.0,
       'equal2' => 20.0,
+      'drag' => value ?? 30.0,
       _ => 30.0,
     };
     if (ask) {
@@ -360,8 +361,8 @@ class EyePainter extends FigurePainter {
   void draw(Canvas canvas) {
     switch (focus) {
       case 'both':
-        _eye(canvas, const Offset(16, 100), 0.6, fEye: 100, withGlass: true, title: '近视眼：凹透镜');
-        _eye(canvas, const Offset(176, 100), 0.6, fEye: 170, withGlass: true, title: '远视眼：凸透镜');
+        _eye(canvas, const Offset(14, 100), 0.58, fEye: 100, withGlass: true, title: '近视眼：凹透镜');
+        _eye(canvas, const Offset(168, 100), 0.58, fEye: 170, withGlass: true, title: '远视眼：凸透镜');
       case 'myopia_fix':
         _eye(canvas, const Offset(30, 96), 1.0, fEye: 100, withGlass: true, title: '近视眼戴凹透镜后，像成在视网膜上');
       case 'hyper_fix':
@@ -448,7 +449,7 @@ class EyePainter extends FigurePainter {
       r = r.throughLens(_lensX, fEye);
       pts.add(w(_lensX, r.y));
       final end = r.advance(240);
-      pts.add(w(240, end.y));
+      if (!ask) pts.add(w(240, end.y)); // 提问图只画到晶状体
       for (var i = 0; i < pts.length - 1; i++) {
         canvas.drawLine(pts[i], pts[i + 1], stroke(FigColors.rayEdge, 1.4));
       }
@@ -459,6 +460,10 @@ class EyePainter extends FigurePainter {
           drawDashed(canvas, pts.last, w(cross, 0), color: FigColors.soft, width: 1);
         }
       }
+    }
+    if (ask) {
+      // 提问图：光线只画到晶状体，后面留问号，让学生自己判断像成在哪
+      drawText(canvas, '？', w(_lensX + 70, 0), size: 22, bold: true, color: FigColors.hi);
     }
     if (!ask) {
       final cond = withGlass ? EyeCondition.normal : eyeCondition(fEye, _retina);
