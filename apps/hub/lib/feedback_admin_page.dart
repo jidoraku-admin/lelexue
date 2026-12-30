@@ -39,29 +39,35 @@ class FeedbackItem {
   final String? text;
   final String status;
 
+  /// 身份服务返回小驼峰（targetId、submitterRole…），导出脚本和旧测试用下划线：两种都认。
   factory FeedbackItem.fromJson(Map<String, dynamic> j) {
-    final unit = j['unit'], lesson = j['lesson'], target = j['target_id'];
-    final sec = j['position_sec'];
+    Object? v(String camel) =>
+        j[camel] ??
+        j[camel.replaceAllMapped(
+            RegExp(r'[A-Z]'), (m) => '_${m[0]!.toLowerCase()}')];
+    final unit = v('unit'), lesson = v('lesson'), target = v('targetId');
+    final sec = v('positionSec');
     final pos = [
       if (unit != null) '$unit',
       if (lesson != null) '$lesson',
       if (target != null) '$target',
       if (sec != null) '$sec 秒',
     ].join(' / ');
+    final unsure = v('expectedUnsure') == true;
     return FeedbackItem(
       id: (j['id'] as num).toInt(),
-      subject: j['subject'] as String? ?? '',
+      subject: v('subject') as String? ?? '',
       position: pos,
-      category: j['category'] as String? ?? 'other',
-      submitterRole: j['submitter_role'] as String? ?? '',
-      kind: j['kind'] as String? ?? 'correction',
-      wrongKind: j['wrong_kind'] as String?,
-      expected: j['expected'] as String?,
-      reasons: [for (final r in (j['reasons'] as List? ?? const [])) '$r'],
-      textbookPage: j['textbook_page']?.toString(),
-      evidenceComplete: j['evidence_complete'] == true,
-      text: j['text'] as String?,
-      status: j['status'] as String? ?? 'new',
+      category: v('category') as String? ?? 'other',
+      submitterRole: v('submitterRole') as String? ?? '',
+      kind: v('kind') as String? ?? 'correction',
+      wrongKind: v('wrongKind') as String?,
+      expected: unsure ? '提交人不确定正确答案' : v('expected') as String?,
+      reasons: [for (final r in (v('reasons') as List? ?? const [])) '$r'],
+      textbookPage: v('textbookPage')?.toString(),
+      evidenceComplete: v('evidenceComplete') == true,
+      text: v('text') as String?,
+      status: v('status') as String? ?? 'new',
     );
   }
 }
@@ -402,6 +408,69 @@ class _FeedbackAdminPageState extends State<FeedbackAdminPage> {
               : ListView(children: [for (final i in _items) _card(i)]),
         ),
       ]),
+    );
+  }
+}
+
+/// 运营入口页：地址 `#/admin/feedback`，不在任何学生或家长界面里放链接。
+/// 运营令牌由运营自己输入，只放在本页内存里，不保存、不写日志。
+class FeedbackAdminEntryPage extends StatefulWidget {
+  const FeedbackAdminEntryPage({super.key, required this.baseUrl, this.client});
+
+  /// 身份服务地址，如 `/api/identity`；审核接口在其下 `/admin/feedback`。
+  final String baseUrl;
+
+  /// 测试注入。
+  final http.Client? client;
+
+  @override
+  State<FeedbackAdminEntryPage> createState() => _FeedbackAdminEntryPageState();
+}
+
+class _FeedbackAdminEntryPageState extends State<FeedbackAdminEntryPage> {
+  final _token = TextEditingController();
+  String? _active;
+
+  @override
+  void dispose() {
+    _token.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = _active;
+    if (t != null) {
+      return FeedbackAdminGate(
+        operatorToken: t,
+        clientFor: (tok) => HttpFeedbackAdminClient(
+            baseUrl: widget.baseUrl, operatorToken: tok, client: widget.client),
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(title: const Text('反馈审核（运营）')),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('请输入运营令牌。令牌只留在本页，关闭页面即清除。'),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('adminTokenField'),
+            controller: _token,
+            obscureText: true,
+            decoration: const InputDecoration(labelText: '运营令牌'),
+          ),
+          const SizedBox(height: 12),
+          FilledButton(
+            key: const Key('adminTokenGo'),
+            onPressed: () {
+              final v = _token.text.trim();
+              if (v.isNotEmpty) setState(() => _active = v);
+            },
+            child: const Text('进入'),
+          ),
+        ]),
+      ),
     );
   }
 }

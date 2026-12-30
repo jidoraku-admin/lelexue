@@ -9,8 +9,8 @@ import 'asset_paths.dart';
 List<String> gardenCardsAssetKeys({
   String edition = defaultChineseEdition,
   String volume = defaultChineseVolume,
-}) => chineseAssetKeys(
-  'chinese-g3a-garden-cards.json',
+}) => chineseVolumeFileKeys(
+  'garden-cards',
   edition: edition,
   volume: volume,
 );

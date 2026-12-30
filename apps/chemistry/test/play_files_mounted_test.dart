@@ -1,4 +1,7 @@
 import 'dart:convert';
+
+import 'package:lelexue_chemistry/content/chemistry_edition.dart';
+
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -43,7 +46,10 @@ void main() {
           RegExp(r'\.u(\d\d)\.').firstMatch(id)!.group(1)!,
         );
         final f = playFiles['$unit'] as Map<String, dynamic>?;
-        final mounted = [...list(f?['sorts']), ...list(f?['builds'])];
+        final mounted = [
+          ...list(f?['sorts']),
+          ...list(f?['builds']),
+        ].map((p) => chemistryResolvePath(p)).toList();
         expect(mounted, contains(path), reason: '$id 所在文件没有挂到第 $unit 单元');
         final key = (q['title'] as String).split(' ').first;
         expect(

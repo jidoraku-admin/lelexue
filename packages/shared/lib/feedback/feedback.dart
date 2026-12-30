@@ -7,3 +7,4 @@ export 'feedback_sound.dart';
 export 'feedback_tones.dart';
 export 'feedback_widgets.dart';
 export 'identity_feedback_client.dart';
+export 'learning_location.dart';

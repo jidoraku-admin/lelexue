@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
+import '../content/chemistry_edition.dart';
 import 'chemistry_scoring.dart';
 
 /// 化学学科进度读写（C1-10-b）：按 UserId 键存取，依据 docs/architecture/shared/progress-store.md。
@@ -14,12 +15,16 @@ class ChemistryProgressRepository {
   ChemistryProgressRepository({
     required this.storage,
     required this.userId,
-    this.scope = 'progress',
-  });
+    String? scope,
+    // ignore: prefer_initializing_formals
+  }) : _scope = scope;
 
   final ProgressStorage storage;
   final UserId userId;
-  final String scope;
+  final String? _scope;
+
+  /// 缺省册沿用旧键；其他册带版本与册，进度不串用。
+  String get scope => _scope ?? chemistryProgressScope('progress');
 
   ProgressKey get _key =>
       ProgressKey(subject: SubjectCode.chemistry, userId: userId, scope: scope);
