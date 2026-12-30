@@ -160,10 +160,11 @@ def main():
         if won and not t.get('manual'):
             sr, pcm, form, ls, ns, nw, ws, zs = won
             save(ASSETS / t['file'], sr, pcm)
-            tmp = ASSETS / t['file']
-            sr2, x = read(str(tmp))
-            y = stretch(x, 0.7)
-            save(ASSETS / 'slow' / t['file'], sr2, np.frombuffer(y.tobytes(), dtype=np.int16))
+            idx = json.loads((ASSETS / 'audio_index.json').read_text(encoding='utf-8'))
+            if any(k.startswith('slow|') and v == 'slow/' + t['file'] for k, v in idx.items()):  # 只重做索引里登记过的慢速档
+                sr2, x = read(str(ASSETS / t['file']))
+                y = stretch(x, 0.7)
+                save(ASSETS / 'slow' / t['file'], sr2, np.frombuffer(y.tobytes(), dtype=np.int16))
             rec.update(status='adopted', form=form, length_scale=ls, noise_scale=ns, noise_w=nw, whisper=ws, zipformer=zs)
         else:
             rec.update(status='manual' if t.get('manual') else 'failed')
