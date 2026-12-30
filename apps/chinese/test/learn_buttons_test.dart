@@ -14,9 +14,8 @@ void main() {
   testWidgets('学习页底部按钮显示文字且有显式前景色', (t) async {
     final unit = UnitLearn.fromJson(
       jsonDecode(
-            File('$testVolumeDir/chinese-learn-unit1.json').readAsStringSync(),
-          )
-          as Map<String, dynamic>,
+        File('$testVolumeDir/chinese-learn-unit1.json').readAsStringSync(),
+      ) as Map<String, dynamic>,
     );
     await t.binding.setSurfaceSize(const Size(480, 900));
     addTearDown(() => t.binding.setSurfaceSize(null));
@@ -25,7 +24,12 @@ void main() {
         home: LearnPage(lesson: unit.forLesson(1)!, onComplete: () {}),
       ),
     );
-    for (final k in ['learn-prev', 'learn-skip', 'learn-next']) {
+    final skipText = find.descendant(
+      of: find.byKey(const ValueKey('learn-skip')),
+      matching: find.text('跳到要点'),
+    );
+    expect(skipText, findsOneWidget);
+    for (final k in ['learn-prev', 'learn-next']) {
       final b = find.byKey(ValueKey(k));
       expect(b, findsOneWidget);
       expect(
@@ -38,7 +42,11 @@ void main() {
             find.descendant(of: b, matching: find.byType(FilledButton)),
           )
           .style!;
-      expect(style.foregroundColor!.resolve({}), Colors.white);
+      // 下一屏是唯一主按钮（白字）；上一屏是次要样式（白底深字）。
+      expect(
+        style.foregroundColor!.resolve({}),
+        k == 'learn-next' ? Colors.white : isNot(Colors.white),
+      );
     }
     expect(find.text('跳到要点'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('learn-next')));

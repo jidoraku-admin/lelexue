@@ -1,0 +1,149 @@
+[
+ {
+  "file": "am.wav",
+  "text": "am",
+  "carrier_hits": 0,
+  "carrier_total": 9,
+  "verdict": "句内也识别不到"
+ },
+ {
+  "file": "an-apples.wav",
+  "text": "an apples",
+  "carrier_hits": 0,
+  "carrier_total": 9,
+  "verdict": "句内也识别不到"
+ },
+ {
+  "file": "an.wav",
+  "text": "an",
+  "carrier_hits": 6,
+  "carrier_total": 9,
+  "verdict": "句内两模型都识别到"
+ },
+ {
+  "file": "aunt.wav",
+  "text": "aunt",
+  "carrier_hits": 4,
+  "carrier_total": 9,
+  "verdict": "句内两模型都识别到"
+ },
+ {
+  "file": "bag.wav",
+  "text": "bag",
+  "carrier_hits": 2,
+  "carrier_total": 9,
+  "verdict": "句内部分识别到"
+ },
+ {
+  "file": "boy.wav",
+  "text": "boy",
+  "carrier_hits": 9,
+  "carrier_total": 9,
+  "verdict": "句内两模型都识别到"
+ },
+ {
+  "file": "cab.wav",
+  "text": "cab",
+  "carrier_hits": 3,
+  "carrier_total": 9,
+  "verdict": "句内部分识别到"
+ },
+ {
+  "file": "cup.wav",
+  "text": "cup",
+  "carrier_hits": 4,
+  "carrier_total": 9,
+  "verdict": "句内两模型都识别到"
+ },
+ {
+  "file": "dig.wav",
+  "text": "dig",
+  "carrier_hits": 3,
+  "carrier_total": 9,
+  "verdict": "句内部分识别到"
+ },
+ {
+  "file": "egg.wav",
+  "text": "egg",
+  "carrier_hits": 8,
+  "carrier_total": 9,
+  "verdict": "句内两模型都识别到"
+ },
+ {
+  "file": "gab.wav",
+  "text": "gab",
+  "carrier_hits": 0,
+  "carrier_total": 9,
+  "verdict": "句内也识别不到"
+ },
+ {
+  "file": "lab.wav",
+  "text": "lab",
+  "carrier_hits": 2,
+  "carrier_total": 9,
+  "verdict": "句内部分识别到"
+ },
+ {
+  "file": "led.wav",
+  "text": "led",
+  "carrier_hits": 3,
+  "carrier_total": 9,
+  "verdict": "句内部分识别到"
+ },
+ {
+  "file": "o-clock.wav",
+  "text": "o'clock",
+  "carrier_hits": 0,
+  "carrier_total": 9,
+  "verdict": "句内也识别不到"
+ },
+ {
+  "file": "sit.wav",
+  "text": "sit",
+  "carrier_hits": 7,
+  "carrier_total": 9,
+  "verdict": "句内两模型都识别到"
+ },
+ {
+  "file": "tub.wav",
+  "text": "tub",
+  "carrier_hits": 8,
+  "carrier_total": 9,
+  "verdict": "句内两模型都识别到"
+ },
+ {
+  "file": "van.wav",
+  "text": "van",
+  "carrier_hits": 4,
+  "carrier_total": 9,
+  "verdict": "句内两模型都识别到"
+ },
+ {
+  "file": "win.wav",
+  "text": "win",
+  "carrier_hits": 0,
+  "carrier_total": 9,
+  "verdict": "句内也识别不到"
+ },
+ {
+  "file": "yo-yo.wav",
+  "text": "yo-yo",
+  "carrier_hits": 0,
+  "carrier_total": 9,
+  "verdict": "句内也识别不到"
+ },
+ {
+  "file": "zip.wav",
+  "text": "Zip",
+  "carrier_hits": 8,
+  "carrier_total": 9,
+  "verdict": "句内两模型都识别到"
+ },
+ {
+  "file": "zoo.wav",
+  "text": "zoo",
+  "carrier_hits": 4,
+  "carrier_total": 9,
+  "verdict": "句内两模型都识别到"
+ }
+]

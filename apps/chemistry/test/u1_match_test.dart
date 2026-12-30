@@ -20,7 +20,7 @@ void main() {
   final unit = _loadUnit();
 
   test('仪器配对数据文件结构合法：每轮 3 件仪器、3 个用途、配对唯一', () {
-    expect(unit.knowledgePointId, 'chemistry.g9.v1.u01.k002');
+    expect(unit.knowledgePointId, 'chemistry.g9.v1.u01.k023'); // C-IN-316 细分后：仪器名称与用途
     for (final round in unit.rounds) {
       expect(round.instruments.length, 3);
       expect(round.uses.length, 3);
@@ -69,7 +69,7 @@ void main() {
       greaterThanOrEqualTo(ChemistryScoring.minAttempts),
     );
     for (final q in questions) {
-      expect(q.knowledgePointId, 'chemistry.g9.v1.u01.k002');
+      expect(q.knowledgePointId, 'chemistry.g9.v1.u01.k023');
       expect(q.level, 1);
       expect(q.explanation.trim(), isNotEmpty);
       expect(q.isCorrect(q.answerIndex), isTrue);

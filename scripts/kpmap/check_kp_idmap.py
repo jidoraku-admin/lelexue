@@ -27,6 +27,11 @@ def kp_ids(subject, d):
     elif subject == "chemistry":
         for l in d["lessons"]:
             ids += [k["id"] for k in l["kps"]]
+    elif subject == "chinese":
+        import pathlib
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+        import chinese_kp
+        ids = [p[0] for p in chinese_kp.points()]
     else:
         raise SystemExit(f"{subject} 的 kp-map 暂无点编码，须先给每个点编码再检查")
     return ids

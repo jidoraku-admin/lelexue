@@ -1,269 +1,431 @@
 {
-  "source": "人教版（PEP，吴欣主编）三年级上册各单元 Reading time 板块（见 textbookPage）对应的自写短阅读，仅使用本册目标词与本单元句型；情节原创，不含课本原文",
-  "authored_by": "ai",
-  "edition": "pep",
-  "volume": "g3a",
-  "passages": [
+ "source": "人教版（PEP，吴欣主编）三年级上册各单元 Reading time 板块（见 textbookPage）对应的自写短阅读，仅使用本册目标词与本单元句型；情节原创，不含课本原文",
+ "authored_by": "ai",
+ "edition": "pep",
+ "volume": "g3a",
+ "passages": [
+  {
+   "passageId": "u1-reading-time",
+   "unit": "Unit 1",
+   "textbookPage": 12,
+   "title": "My good friend",
+   "sentences": [
+    "Hello! I am Sarah.",
+    "I can smile. I can listen.",
+    "I can help my friend.",
+    "I can share. I am a good friend!",
+    "Bye!"
+   ],
+   "keyWords": [
+    "smile",
+    "listen",
+    "help",
+    "share",
+    "friend",
+    "good"
+   ],
+   "questions": [
     {
-      "passageId": "u1-reading-time",
-      "unit": "Unit 1",
-      "textbookPage": 12,
-      "title": "My good friend",
-      "sentences": [
-        "Hello! I am Sarah.",
-        "I can smile. I can listen.",
-        "I can help my friend.",
-        "I can share. I am a good friend!",
-        "Bye!"
-      ],
-      "keyWords": [
-        "smile",
-        "listen",
-        "help",
-        "share",
-        "friend",
-        "good"
-      ],
-      "questions": [
-        {
-          "q": "Sarah can ___ her friend.",
-          "options": [
-            "help",
-            "eat",
-            "cut"
-          ],
-          "answer": 0
-        },
-        {
-          "q": "Who is the story about?",
-          "options": [
-            "Sarah",
-            "Mum",
-            "a panda"
-          ],
-          "answer": 0
-        }
-      ]
+     "q": "Sarah can ___ her friend.",
+     "options": [
+      "help",
+      "eat",
+      "cut"
+     ],
+     "answer": 0
     },
     {
-      "passageId": "u2-reading-time",
-      "unit": "Unit 2",
-      "textbookPage": 24,
-      "title": "My big family",
-      "sentences": [
-        "This is my family.",
-        "I have a mum and a dad.",
-        "I have a sister and a brother.",
-        "I have an uncle and an aunt.",
-        "It is a big family. I love my family!"
-      ],
-      "keyWords": [
-        "mum",
-        "dad",
-        "sister",
-        "brother",
-        "uncle",
-        "aunt",
-        "family",
-        "big"
-      ],
-      "questions": [
-        {
-          "q": "It is a ___ family.",
-          "options": [
-            "big",
-            "small",
-            "red"
-          ],
-          "answer": 0
-        },
-        {
-          "q": "Who is in the family?",
-          "options": [
-            "a mum and a dad",
-            "a cat and a dog",
-            "a tiger"
-          ],
-          "answer": 0
-        }
-      ]
+     "q": "Who is the story about?",
+     "options": [
+      "Sarah",
+      "Mum",
+      "a panda"
+     ],
+     "answer": 0
     },
     {
-      "passageId": "u3-reading-time",
-      "unit": "Unit 3",
-      "textbookPage": 36,
-      "title": "At the zoo",
-      "sentences": [
-        "Let's go to the zoo!",
-        "It's a panda. It's cute.",
-        "It's a tall giraffe.",
-        "It's a fast lion.",
-        "I like animals. I like the zoo!"
-      ],
-      "keyWords": [
-        "zoo",
-        "panda",
-        "cute",
-        "giraffe",
-        "tall",
-        "lion",
-        "fast",
-        "animal"
-      ],
-      "questions": [
-        {
-          "q": "The giraffe is ___.",
-          "options": [
-            "tall",
-            "small",
-            "fast"
-          ],
-          "answer": 0
-        },
-        {
-          "q": "Where do they go?",
-          "options": [
-            "the zoo",
-            "the school",
-            "the garden"
-          ],
-          "answer": 0
-        }
-      ]
+     "q": "I can share. 里 share 的意思是：",
+     "options": [
+      "分享",
+      "吃",
+      "画"
+     ],
+     "answer": 0
     },
     {
-      "passageId": "u4-reading-time",
-      "unit": "Unit 4",
-      "textbookPage": 48,
-      "title": "Plants and us",
-      "sentences": [
-        "Plants need air, water and sun.",
-        "Trees give us apples.",
-        "Flowers are in the garden.",
-        "We can water the grass.",
-        "We can help the plants!"
-      ],
-      "keyWords": [
-        "plant",
-        "air",
-        "water",
-        "sun",
-        "tree",
-        "flower",
-        "grass",
-        "garden",
-        "apple",
-        "help"
-      ],
-      "questions": [
-        {
-          "q": "Plants need air, water and ___.",
-          "options": [
-            "sun",
-            "cake",
-            "duck"
-          ],
-          "answer": 0
-        },
-        {
-          "q": "Where are the flowers?",
-          "options": [
-            "in the garden",
-            "in the sea",
-            "in the bag"
-          ],
-          "answer": 0
-        }
-      ]
+     "q": "Sarah 说 I can smile. I can listen.，她会：",
+     "options": [
+      "笑和听",
+      "跑和跳",
+      "吃和喝"
+     ],
+     "answer": 0
     },
     {
-      "passageId": "u5-reading-time",
-      "unit": "Unit 5",
-      "textbookPage": 60,
-      "title": "Colours around me",
-      "sentences": [
-        "I see a yellow duck.",
-        "I see a brown bear.",
-        "I see green grass and a blue sea.",
-        "Red and blue make purple.",
-        "I like the colours!"
-      ],
-      "keyWords": [
-        "colour",
-        "yellow",
-        "brown",
-        "green",
-        "blue",
-        "red",
-        "purple",
-        "make",
-        "duck",
-        "bear",
-        "sea"
-      ],
-      "questions": [
-        {
-          "q": "Red and blue make ___.",
-          "options": [
-            "purple",
-            "green",
-            "black"
-          ],
-          "answer": 0
-        },
-        {
-          "q": "What colour is the duck?",
-          "options": [
-            "yellow",
-            "brown",
-            "purple"
-          ],
-          "answer": 0
-        }
-      ]
-    },
-    {
-      "passageId": "u6-reading-time",
-      "unit": "Unit 6",
-      "textbookPage": 72,
-      "title": "A birthday cake",
-      "sentences": [
-        "It is my birthday.",
-        "I am six years old.",
-        "It is seven o'clock.",
-        "I have a cake. I cut the cake.",
-        "We eat the cake. Happy birthday!"
-      ],
-      "keyWords": [
-        "old",
-        "year",
-        "six",
-        "seven",
-        "o'clock",
-        "cake",
-        "cut",
-        "eat"
-      ],
-      "questions": [
-        {
-          "q": "How old is the child?",
-          "options": [
-            "six",
-            "seven",
-            "ten"
-          ],
-          "answer": 0
-        },
-        {
-          "q": "What do they eat?",
-          "options": [
-            "the cake",
-            "an apple",
-            "a duck"
-          ],
-          "answer": 0
-        }
-      ]
+     "q": "判断：Sarah 说她是一个 good friend。",
+     "options": [
+      "对",
+      "错"
+     ],
+     "answer": 0
     }
-  ]
+   ],
+   "kp": "english.g3.v1.u01.k012"
+  },
+  {
+   "passageId": "u2-reading-time",
+   "unit": "Unit 2",
+   "textbookPage": 24,
+   "title": "My big family",
+   "sentences": [
+    "This is my family.",
+    "I have a mum and a dad.",
+    "I have a sister and a brother.",
+    "I have an uncle and an aunt.",
+    "It is a big family. I love my family!"
+   ],
+   "keyWords": [
+    "mum",
+    "dad",
+    "sister",
+    "brother",
+    "uncle",
+    "aunt",
+    "family",
+    "big"
+   ],
+   "questions": [
+    {
+     "q": "It is a ___ family.",
+     "options": [
+      "big",
+      "small",
+      "red"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who is in the family?",
+     "options": [
+      "a mum and a dad",
+      "a cat and a dog",
+      "a tiger"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "判断：这个家里有 an uncle 和 an aunt。",
+     "options": [
+      "对",
+      "错"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "I love my family! 里 love 的意思是：",
+     "options": [
+      "爱",
+      "恨",
+      "忘"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "I have a sister and a brother. 的意思是：",
+     "options": [
+      "我有一个姐妹和一个兄弟。",
+      "我有一个叔叔和一个阿姨。",
+      "我有爷爷和奶奶。"
+     ],
+     "answer": 0
+    }
+   ],
+   "kp": "english.g3.v1.u02.k010"
+  },
+  {
+   "passageId": "u3-reading-time",
+   "unit": "Unit 3",
+   "textbookPage": 36,
+   "title": "At the zoo",
+   "sentences": [
+    "Let's go to the zoo!",
+    "It's a panda. It's cute.",
+    "It's a tall giraffe.",
+    "It's a fast lion.",
+    "I like animals. I like the zoo!"
+   ],
+   "keyWords": [
+    "zoo",
+    "panda",
+    "cute",
+    "giraffe",
+    "tall",
+    "lion",
+    "fast",
+    "animal"
+   ],
+   "questions": [
+    {
+     "q": "The giraffe is ___.",
+     "options": [
+      "tall",
+      "small",
+      "fast"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where do they go?",
+     "options": [
+      "the zoo",
+      "the school",
+      "the garden"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "The panda is ___.",
+     "options": [
+      "cute",
+      "tall",
+      "fast"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "The lion is ___.",
+     "options": [
+      "fast",
+      "tall",
+      "cute"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "判断：作者喜欢动物园。",
+     "options": [
+      "对",
+      "错"
+     ],
+     "answer": 0
+    }
+   ],
+   "kp": "english.g3.v1.u03.k011"
+  },
+  {
+   "passageId": "u4-reading-time",
+   "unit": "Unit 4",
+   "textbookPage": 48,
+   "title": "Plants and us",
+   "sentences": [
+    "Plants need air, water and sun.",
+    "Trees give us apples.",
+    "Flowers are in the garden.",
+    "We can water the grass.",
+    "We can help the plants!"
+   ],
+   "keyWords": [
+    "plant",
+    "air",
+    "water",
+    "sun",
+    "tree",
+    "flower",
+    "grass",
+    "garden",
+    "apple",
+    "help"
+   ],
+   "questions": [
+    {
+     "q": "Plants need air, water and ___.",
+     "options": [
+      "sun",
+      "cake",
+      "duck"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Where are the flowers?",
+     "options": [
+      "in the garden",
+      "in the sea",
+      "in the bag"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Trees give us ___.",
+     "options": [
+      "apples",
+      "cake",
+      "ducks"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "We can water the ___.",
+     "options": [
+      "grass",
+      "sea",
+      "bag"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "判断：我们可以帮助植物。",
+     "options": [
+      "对",
+      "错"
+     ],
+     "answer": 0
+    }
+   ],
+   "kp": "english.g3.v1.u04.k010"
+  },
+  {
+   "passageId": "u5-reading-time",
+   "unit": "Unit 5",
+   "textbookPage": 60,
+   "title": "Colours around me",
+   "sentences": [
+    "I see a yellow duck.",
+    "I see a brown bear.",
+    "I see green grass and a blue sea.",
+    "Red and blue make purple.",
+    "I like the colours!"
+   ],
+   "keyWords": [
+    "colour",
+    "yellow",
+    "brown",
+    "green",
+    "blue",
+    "red",
+    "purple",
+    "make",
+    "duck",
+    "bear",
+    "sea"
+   ],
+   "questions": [
+    {
+     "q": "Red and blue make ___.",
+     "options": [
+      "purple",
+      "green",
+      "black"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What colour is the duck?",
+     "options": [
+      "yellow",
+      "brown",
+      "purple"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What colour is the bear?",
+     "options": [
+      "brown",
+      "yellow",
+      "green"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "The sea is ___.",
+     "options": [
+      "blue",
+      "red",
+      "black"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "判断：作者喜欢这些颜色。",
+     "options": [
+      "对",
+      "错"
+     ],
+     "answer": 0
+    }
+   ],
+   "kp": "english.g3.v1.u05.k010"
+  },
+  {
+   "passageId": "u6-reading-time",
+   "unit": "Unit 6",
+   "textbookPage": 72,
+   "title": "A birthday cake",
+   "sentences": [
+    "It is my birthday.",
+    "I am six years old.",
+    "It is seven o'clock.",
+    "I have a cake. I cut the cake.",
+    "We eat the cake. Happy birthday!"
+   ],
+   "keyWords": [
+    "old",
+    "year",
+    "six",
+    "seven",
+    "o'clock",
+    "cake",
+    "cut",
+    "eat"
+   ],
+   "questions": [
+    {
+     "q": "How old is the child?",
+     "options": [
+      "six",
+      "seven",
+      "ten"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do they eat?",
+     "options": [
+      "the cake",
+      "an apple",
+      "a duck"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do they do with the cake?",
+     "options": [
+      "They cut it and eat it.",
+      "They draw it.",
+      "They sing it."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "It is ___ o'clock.",
+     "options": [
+      "seven",
+      "six",
+      "ten"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "判断：这个孩子六岁。",
+     "options": [
+      "对",
+      "错"
+     ],
+     "answer": 0
+    }
+   ],
+   "kp": "english.g3.v1.u06.k013"
+  }
+ ]
 }

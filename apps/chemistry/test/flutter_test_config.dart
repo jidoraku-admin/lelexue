@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'dart:ui' show Size;
+
+import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/chemistry_catalog.dart';
 import 'package:lelexue_chemistry/content/chemistry_edition.dart';
 
@@ -23,6 +26,23 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
     animationSources: sources,
   );
   installChemistryCatalog(catalog);
+  // 玩到结算的两种屏幕：flutter test --dart-define=LX_SIZE=360x640（或 1905x840），
+  // 让全部用例在该屏幕下重跑（用例自己设了尺寸的以它为准）。缺省不设，行为不变。
+  const sizeSpec = String.fromEnvironment('LX_SIZE');
+  if (sizeSpec.isNotEmpty) {
+    final wh = sizeSpec.split('x').map(double.parse).toList();
+    final binding = TestWidgetsFlutterBinding.ensureInitialized();
+    setUp(() {
+      final v = binding.platformDispatcher.implicitView!;
+      v.physicalSize = Size(wh[0], wh[1]);
+      v.devicePixelRatio = 1.0;
+    });
+    tearDown(() {
+      final v = binding.platformDispatcher.implicitView!;
+      v.resetPhysicalSize();
+      v.resetDevicePixelRatio();
+    });
+  }
   await testMain();
 }
 

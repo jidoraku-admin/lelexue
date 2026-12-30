@@ -161,8 +161,8 @@ class _BasketPageState extends State<BasketPage> {
                   for (final i in _group)
                     SizedBox(
                       key: Key('basket-slot-${i.id}'),
-                      width: 150,
-                      height: 130,
+                      width: _narrow(context) ? 140 : 150,
+                      height: _narrow(context) ? 100 : 130,
                       child: _placed.containsKey(i.id)
                           ? null
                           : Center(child: _card(i)),
@@ -212,6 +212,9 @@ class _BasketPageState extends State<BasketPage> {
     );
   }
 
+  /// 手机窄屏：卡片缩小成一行放两张，篮子和卡片同屏，手指才拖得到。
+  bool _narrow(BuildContext context) => MediaQuery.sizeOf(context).width < 480;
+
   Widget _card(BasketItem i) {
     final selected = _selected == i.id;
     final wrong = _wrongCard == i.id;
@@ -228,13 +231,16 @@ class _BasketPageState extends State<BasketPage> {
         borderRadius: BorderRadius.circular(8),
         onTap: () => setState(() => _selected = selected ? null : i.id),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48, maxWidth: 150),
+          constraints: BoxConstraints(
+            minHeight: 48,
+            maxWidth: _narrow(context) ? 140 : 150,
+          ),
           child: Padding(
             padding: const EdgeInsets.all(10),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                ?_art(i, 72),
+                ?_art(i, _narrow(context) ? 56 : 72),
                 Text(
                   i.label,
                   textAlign: TextAlign.center,
