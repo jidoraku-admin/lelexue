@@ -4,6 +4,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'dart:convert';
 
 import '../data/english_assets.dart';
+import 'exam_hall_page.dart' show ExamHallPage;
 import '../data/speech_player.dart';
 import '../domain/sentence_blocks_adapter.dart';
 import '../domain/unit_sentences.dart';
@@ -28,7 +29,9 @@ class UnitSentencesPage extends StatefulWidget {
 class _UnitSentencesPageState extends State<UnitSentencesPage> {
   final SpeechPlayer _speech = SpeechPlayer();
   late final Future<List<String>> _future = englishBundle
-      .loadString('assets/data/pep/unit_sentences.json')
+      .loadString(
+        ExamHallPage.dataPathFor(widget.assetPath, 'unit_sentences.json'),
+      )
       .then((raw) => parseUnitSentences(raw, widget.unitCode));
 
   Map<String, dynamic>? _unit;

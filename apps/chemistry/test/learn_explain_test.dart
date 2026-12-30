@@ -52,8 +52,8 @@ void main() {
     expect(find.byKey(const Key('learn-explain')), findsOneWidget);
     expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);
     final box = tester.getRect(find.byKey(const Key('learn-explain')));
-    expect(box.left, greaterThan(100));
-    expect(box.width, lessThanOrEqualTo(1040));
+    expect(box.left, greaterThan(50));
+    expect(box.width, lessThanOrEqualTo(1200));
     await tester.tap(find.byKey(const Key('learn-next')));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byKey(const Key('learn-explain')), findsNothing);

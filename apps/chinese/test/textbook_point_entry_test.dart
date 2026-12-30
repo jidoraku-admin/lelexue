@@ -48,6 +48,15 @@ void main() {
     final entry = find.byKey(const ValueKey('point-similar-chars-u4'));
     expect(entry, findsOneWidget);
     expect(find.byKey(const ValueKey('point-polyphone-u4')), findsOneWidget);
+    // 手机宽度下按钮标题放不下长点名：按钮只写「教材点专练」，点名在上方可换行，分得清是哪一项。
+    expect(find.text('教材点专练'), findsWidgets);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('point-polyphone-u4')).hitTestable(),
+        matching: find.textContaining('：'),
+      ),
+      findsNothing,
+    );
     await t.tap(entry);
     await t.pumpAndSettle();
     expect(find.textContaining('教材点专练'), findsWidgets);
@@ -55,7 +64,7 @@ void main() {
 
   test('查字典组：选择题转句中选词，连线题转配对；多音字组没有连线', () {
     final data = jsonDecode(
-      File('$testVolumeDir/chinese-g3a-textbook-point-items.json')
+      File('$testVolumeDir/chinese-textbook-point-items.json')
           .readAsStringSync(),
     ) as Map<String, dynamic>;
     final groups = parseTextbookPointItems(data);
@@ -78,7 +87,7 @@ void main() {
 
   test('CH-112：选项按题 id 固定洗牌，答案仍在选项中且不恒在第 1 项', () {
     final data = jsonDecode(
-      File('$testVolumeDir/chinese-g3a-textbook-point-items.json')
+      File('$testVolumeDir/chinese-textbook-point-items.json')
           .readAsStringSync(),
     ) as Map<String, dynamic>;
     final groups = parseTextbookPointItems(data);
@@ -105,7 +114,7 @@ void main() {
 
   test('CH-112：教材点选择题答案位置分布，任一位置占比不超过 50%', () {
     final data = jsonDecode(
-      File('$testVolumeDir/chinese-g3a-textbook-point-items.json')
+      File('$testVolumeDir/chinese-textbook-point-items.json')
           .readAsStringSync(),
     ) as Map<String, dynamic>;
     final counts = <int, int>{};

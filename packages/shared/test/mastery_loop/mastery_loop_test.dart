@@ -3,6 +3,7 @@ import 'package:shared/spaced_review/spaced_review.dart';
 import 'package:test/test.dart';
 
 void main() {
+  groupTests();
   List<String> pool(String kp) => ['$kp.q1', '$kp.q2', '$kp.q3', '$kp.q4'];
 
   PointAnswer a(String kp, int n, bool ok) =>
@@ -103,5 +104,77 @@ void main() {
         .toLearnedItems((id) => id == 'k2' ? '同分母分数比大小' : id);
     expect(items.single.title, '同分母分数比大小');
     expect(items.single.explanation, '答对 1/3，还需再练');
+  });
+}
+
+void groupTests() {
+  group('并组与了解类', () {
+    PointAnswer a(String kp, String q, bool ok) =>
+        PointAnswer(knowledgePointId: kp, questionId: q, correct: ok);
+
+    test('组内合计不足 5 次不判断，够 5 次且首答正确率 ≥80% 整组掌握', () {
+      final run = MasteryRun(groups: {'g1': ['k1', 'k2', 'k3']});
+      for (var i = 0; i < 4; i++) {
+        run.record(a('k${i % 3 + 1}', 'q$i', true));
+      }
+      expect(run.summary(['k1', 'k2', 'k3']).points.single.status, PointStatus.notEnough);
+      run.record(a('k1', 'q9', true));
+      final s = run.summary(['k1', 'k2', 'k3']);
+      expect(s.points.length, 1);
+      expect(s.points.single.status, PointStatus.mastered);
+      expect(s.masteredIds, ['k1', 'k2', 'k3']);
+    });
+
+    test('首答错多了还需再练；答错后重做同题不改首答', () {
+      final run = MasteryRun(groups: {'g1': ['k1', 'k2']});
+      for (var i = 0; i < 5; i++) {
+        run.record(a('k1', 'q$i', i < 3));
+      }
+      run.record(a('k2', 'q5', true));
+      run.record(a('k1', 'q3', true)); // 重做，不改首答
+      final r = run.summary(['k1', 'k2']).points.single;
+      expect(r.status, PointStatus.needsPractice);
+      expect(run.summary(['k1', 'k2']).needPracticeIds, ['k1', 'k2']);
+    });
+
+    test('历史作答带进来，5 次可分布在首轮、闯关和复习里', () {
+      final run = MasteryRun(
+        groups: {'g1': ['k1', 'k2']},
+        history: [a('k1', 'q0', true), a('k2', 'q1', true), a('k1', 'q2', true)],
+      );
+      run.record(a('k2', 'q3', true));
+      run.record(a('k1', 'q4', true));
+      expect(run.summary(['k1']).points.single.status, PointStatus.mastered);
+    });
+
+    test('组内有点一次都没答过，合计够了也不算整组掌握', () {
+      final run = MasteryRun(groups: {'g1': ['k1', 'k2']});
+      for (var i = 0; i < 5; i++) {
+        run.record(a('k1', 'q$i', true));
+      }
+      expect(run.resultOf('g1').status, PointStatus.notEnough);
+      run.record(a('k2', 'q9', true));
+      expect(run.resultOf('g1').status, PointStatus.mastered);
+    });
+
+    test('从分层分组数据读：了解类、组、组名', () {
+      final t = MasteryTiers.fromJson({
+        'aware': ['c1'],
+        'groups': {
+          'g01': {'name': '氧气的性质', 'members': ['k1', 'k2']}
+        }
+      });
+      final run = MasteryRun.withTiers(t);
+      expect(run.resultOf('c1').status, PointStatus.notEnough);
+      expect(t.nameOf((id) => '点$id')('g01'), '氧气的性质');
+      expect(t.nameOf((id) => '点$id')('k9'), '点k9');
+    });
+
+    test('了解类点：问到一次即算，没问到不算', () {
+      final run = MasteryRun(awareness: {'c1'});
+      expect(run.resultOf('c1').status, PointStatus.notEnough);
+      run.record(a('c1', 'q1', false));
+      expect(run.resultOf('c1').status, PointStatus.mastered);
+    });
   });
 }

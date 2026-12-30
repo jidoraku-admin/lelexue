@@ -717,34 +717,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
         }
         if (_growth.totalXp == 0 && _growth.states.isEmpty) _growth = g;
       });
-      // CH-67：从服务端取回进度，与本地取并集后写回并刷新单元地图；失败不影响进入。
-      final sync = widget.progressSync;
-      if (sync == null) return;
-      Map<int, Set<String>>? remote;
-      try {
-        remote = await sync.pull(toc.unitNumbers);
-      } catch (_) {
-        return;
-      }
-      final got = remote;
-      if (got == null) return; // 取回失败：不上传
-      for (final e in got.entries) {
-        final known = _done[e.key] ?? const <String>{};
-        for (final step in e.value.difference(known)) {
-          await pr.completeStep(e.key, step);
-        }
-      }
-      if (!mounted) return;
-      setState(() {
-        for (final e in got.entries) {
-          (_done[e.key] ??= {}).addAll(e.value);
-        }
-      });
-      // 取回合并之后才上传（整份替换）；取回失败（上面已返回）不上传。
-      _pullDone = true;
-      for (final e in _done.entries) {
-        if (e.value.isNotEmpty) sync.sync(e.key, e.value);
-      }
+      await _pullMerge();
     }();
   }
 
@@ -814,6 +787,46 @@ class _ChineseEntryState extends State<ChineseEntry> {
         r(GameAnswer(itemId: 'dictation-$ch', correct: ok, durationMs: 0));
   }
 
+  Future<bool>? _pulling;
+
+  /// CH-67：从服务端取回进度，与本地取并集后写回并刷新单元地图；成功后才上传（整份替换）。
+  /// 失败（断网、401…）返回 false 且不上传；之后完成一步时会再试，网络恢复后本次进度即补传。
+  Future<bool> _pullMerge() =>
+      _pulling ??= _doPullMerge().whenComplete(() => _pulling = null);
+
+  Future<bool> _doPullMerge() async {
+    final pr = _progressRepo;
+    final toc = _toc;
+    final sync = widget.progressSync;
+    if (sync == null || pr == null || toc == null) return false;
+    Map<int, Set<String>>? remote;
+    try {
+      remote = await sync.pull(toc.unitNumbers);
+    } catch (_) {
+      return false;
+    }
+    final got = remote;
+    if (got == null) return false; // 取回失败：不上传
+    for (final e in got.entries) {
+      final known = _done[e.key] ?? const <String>{};
+      for (final step in e.value.difference(known)) {
+        await pr.completeStep(e.key, step);
+      }
+    }
+    if (!mounted) return true;
+    setState(() {
+      for (final e in got.entries) {
+        (_done[e.key] ??= {}).addAll(e.value);
+      }
+    });
+    // 取回合并之后才上传（整份替换）。
+    _pullDone = true;
+    for (final e in _done.entries) {
+      if (e.value.isNotEmpty) sync.sync(e.key, e.value);
+    }
+    return true;
+  }
+
   /// 完成一步：按课的步骤写 `lesson<N>.<step>`；单元阅读（[lesson] 为空）写原步骤名。
   void _complete(int unit, String step, {int? lesson, List<String>? kps}) {
     final key = lesson == null ? step : lessonStepKey(lesson, step);
@@ -821,7 +834,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
     if (!steps.add(key)) return;
     if (kps != null) _grantFirstStar(kps);
     _progressRepo?.completeStep(unit, key);
-    if (_pullDone) widget.progressSync?.sync(unit, steps);
+    if (_pullDone) {
+      widget.progressSync?.sync(unit, steps);
+    } else if (widget.progressSync != null) {
+      _pullMerge(); // 启动取回没成功：重试，成功后连同本次进度一起上传
+    }
     if (!mounted) return;
     setState(() {});
     if (_unitComplete(unit) && unit < _toc!.units.last.no) {
@@ -1546,9 +1563,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
         if (buildTextbookPointFillConfig(g, widget.onAnswer) != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: LxButton.secondary(
+            child: _pointPracticeTile(
+              g.point,
               key: ValueKey('point-${g.id}'),
-              label: '教材点专练：${g.point}',
               onPressed: () {
                 final cfg = buildTextbookPointFillConfig(g, widget.onAnswer);
                 if (cfg == null) return;
@@ -1568,9 +1585,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
         if (buildTextbookPointChoiceConfig(g, widget.onAnswer) != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: LxButton.secondary(
+            child: _pointPracticeTile(
+              g.point,
               key: ValueKey('point-${g.id}'),
-              label: '教材点专练：${g.point}',
               onPressed: () {
                 final cfg = buildTextbookPointChoiceConfig(g, widget.onAnswer);
                 if (cfg == null) return;
@@ -2280,4 +2297,27 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
     );
   }
+}
+
+/// 教材点专练入口：点名可能很长（如「园地一·成语特点」），按钮一行放不下会被截成省略号、分不清哪一项。
+/// 点名放在按钮上方并允许换行，按钮只写「教材点专练」。
+Widget _pointPracticeTile(
+  String point, {
+  required Key key,
+  required VoidCallback onPressed,
+}) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 6),
+        child: Text(
+          point,
+          softWrap: true,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        ),
+      ),
+      LxButton.secondary(key: key, label: '教材点专练', onPressed: onPressed),
+    ],
+  );
 }
