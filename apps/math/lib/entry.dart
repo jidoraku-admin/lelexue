@@ -901,7 +901,7 @@ class _MathEntryState extends State<MathEntry> {
             SubjectBanner(
               key: const Key('math-banner'),
               subject: 'math',
-              unitTitle: _currentUnit().entryText,
+              unitTitle: _unitCardParts(_currentUnit().entryText).$1,
               onContinue: () => _openContinue(),
               mascot: const Mascot(MascotPose.cheer, size: 88),
             ),
