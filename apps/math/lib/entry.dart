@@ -504,32 +504,6 @@ class _MathEntryState extends State<MathEntry> {
     );
   }
 
-  // MA-46-b：学习数据 assets/pep/g3a/learn/unitNN.json；读不到返回 null，课页不显示「学」。
-  Future<String?> _readLearnSource(int unitNo) async {
-    try {
-      final read = widget.loadAsset ?? loadMathAsset;
-      final f = unitSpecFor(unitNo)?.learnFile;
-      if (f == null) return null;
-      return await read(f);
-    } catch (_) {
-      return null;
-    }
-  }
-
-  String _posKey(LessonSpec lesson, LessonStepKind kind) =>
-      '${learnLessonId(lesson)}|${kind.name}';
-
-  // 练习位置：随时退出下次接着做（A3）；做完一组回 0。
-  void _savePosition(String key, int index) {
-    if (index <= 0) {
-      _positions.remove(key);
-    } else {
-      _positions[key] = index;
-    }
-    _posRepo?.save(_positions);
-  }
-
-  // 错题本：每题首次作答后记录，答对移出（MA-46-e）。
   // 期中、期末：范围按 spec（期中 midtermUnitIds，期末全册）；就绪＝范围内各课 2★。
   Future<void> _openMidFinal(ExamKind kind) async {
     final nav = Navigator.of(context);
@@ -580,7 +554,32 @@ class _MathEntryState extends State<MathEntry> {
     );
   }
 
+  // MA-46-b：学习数据 assets/pep/g3a/learn/unitNN.json；读不到返回 null，课页不显示「学」。
+  Future<String?> _readLearnSource(int unitNo) async {
+    try {
+      final read = widget.loadAsset ?? loadMathAsset;
+      final f = unitSpecFor(unitNo)?.learnFile;
+      if (f == null) return null;
+      return await read(f);
+    } catch (_) {
+      return null;
+    }
+  }
 
+  String _posKey(LessonSpec lesson, LessonStepKind kind) =>
+      '${learnLessonId(lesson)}|${kind.name}';
+
+  // 练习位置：随时退出下次接着做（A3）；做完一组回 0。
+  void _savePosition(String key, int index) {
+    if (index <= 0) {
+      _positions.remove(key);
+    } else {
+      _positions[key] = index;
+    }
+    _posRepo?.save(_positions);
+  }
+
+  // 错题本：每题首次作答后记录，答对移出（MA-46-e）。
   void _onItemResult(
     LessonSpec lesson,
     String itemId,
