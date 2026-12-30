@@ -13,6 +13,7 @@
         "slots": [
           {
             "id": "sl1",
+            "label": "滤纸的放法",
             "acceptsKind": [
               "paper"
             ],
@@ -23,6 +24,7 @@
           },
           {
             "id": "sl2",
+            "label": "玻璃棒的用法",
             "acceptsKind": [
               "rod"
             ],
@@ -33,6 +35,7 @@
           },
           {
             "id": "sl3",
+            "label": "漏斗下端管口",
             "acceptsKind": [
               "funnel_tip"
             ],
