@@ -163,8 +163,16 @@ class FinalMapPage extends StatefulWidget {
     this.onVolumeDone,
     this.onBackToLearn,
     this.title = '期末闯关',
+    this.intro = '期末闯关地图：挑一关，慢慢来。',
+    this.stageLabels,
   });
   final String title;
+
+  /// 地图页顶部的一句话说明（课内「闯一闯」用本课口径，不再写「期末」）。
+  final String intro;
+
+  /// 每一关的名字（与 [stages] 一一对应）；没有就只写「第 N 关」。
+  final List<String>? stageLabels;
   final List<MapStage> stages;
   final Widget Function(
     BuildContext context,
@@ -214,7 +222,7 @@ class _FinalMapPageState extends State<FinalMapPage> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              const Text('期末闯关地图：挑一关，慢慢来。'),
+              Text(widget.intro),
               const SizedBox(height: 12),
               for (var i = 0; i < widget.stages.length; i++)
                 Padding(
@@ -225,9 +233,9 @@ class _FinalMapPageState extends State<FinalMapPage> {
                       children: [
                         Expanded(
                           child: Text(
-                            _passed.contains(widget.stages[i].id)
-                                ? '第 ${i + 1} 关 已通过'
-                                : '第 ${i + 1} 关',
+                            '第 ${i + 1} 关'
+                            '${widget.stageLabels == null ? '' : '：${widget.stageLabels![i]}'}'
+                            '${_passed.contains(widget.stages[i].id) ? ' 已通过' : ''}',
                           ),
                         ),
                         LxButton.secondary(
