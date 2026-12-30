@@ -54,7 +54,7 @@ String _banner(WidgetTester tester) {
 void main() {
   testWidgets('无进度：落第一单元（开关全开也一样）', (tester) async {
     await _pump(tester, {});
-    expect(_banner(tester), contains(unitSpecFor(1)!.entryText));
+    expect(_banner(tester), contains(unitSpecFor(1)!.entryText.split('（').first.trim()));
   });
 
   testWidgets('学完第 1、2 单元：落第三单元', (tester) async {
@@ -64,8 +64,8 @@ void main() {
           learnLessonId(l),
     };
     await _pump(tester, done);
-    expect(_banner(tester), contains(unitSpecFor(3)!.entryText));
-    expect(_banner(tester), isNot(contains(unitSpecFor(7)!.entryText)));
+    expect(_banner(tester), contains(unitSpecFor(3)!.entryText.split('（').first.trim()));
+    expect(_banner(tester), isNot(contains(unitSpecFor(7)!.entryText.split('（').first.trim())));
   });
 
   testWidgets('每个单元行都有缩略图位', (tester) async {

@@ -6,6 +6,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/pour_sort_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../back_to_learn.dart';
 import '../chem_settlement.dart';
 import '../report_entry.dart';
 
@@ -21,10 +22,14 @@ class CollectLevelPage extends StatefulWidget {
     required this.scoring,
     required this.level,
     this.random,
+    this.onBackToLearn,
   });
 
   final ChemistryScoring scoring;
   final PourLevel level;
+
+  /// 连续答错 2 次后「回到学习」的入口（C-IN-284）；不是从课内进来时为空。
+  final VoidCallback? onBackToLearn;
 
   /// 测试里传固定种子，让每一局的气泡节奏可复现。
   final math.Random? random;
@@ -67,6 +72,7 @@ class _CollectLevelPageState extends State<CollectLevelPage>
   int _phase = 0; // 0 看气泡收集，1 确认题，2 结算
   int _check = 0;
   String? _wrongHint;
+  final _wrongRun = WrongRun();
   String? _reason;
   final Set<String> _firstTry = {};
   final Set<String> _answered = {};
@@ -161,6 +167,7 @@ class _CollectLevelPageState extends State<CollectLevelPage>
     final ok = i == c.answer;
     setState(() {
       _record(c.id, ok);
+      _wrongRun.record(ok);
       if (ok) {
         _wrongHint = null;
         _reason = '✓ ${c.why}';
@@ -185,7 +192,7 @@ class _CollectLevelPageState extends State<CollectLevelPage>
       return LessonScaffold(
         subject: 'chemistry',
         title: lv.title,
-        report: ChemReportButton(targetId: lv.title),
+        report: ChemReportButton(targetId: lv.title, questionId: lv.id),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
@@ -202,7 +209,7 @@ class _CollectLevelPageState extends State<CollectLevelPage>
     return LessonScaffold(
       subject: 'chemistry',
       title: lv.title,
-      report: ChemReportButton(targetId: lv.title),
+      report: ChemReportButton(targetId: lv.title, questionId: lv.id),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
@@ -330,6 +337,7 @@ class _CollectLevelPageState extends State<CollectLevelPage>
             style: const TextStyle(color: LxColors.brandAccent),
           ),
         ),
+      BackToLearnPrompt(run: _wrongRun, onTap: widget.onBackToLearn),
       const SizedBox(height: 8),
       for (var i = 0; i < c.options.length; i++)
         Padding(

@@ -146,6 +146,9 @@ jobs:
                 [ -n "$k" ] && break
               done
             fi
+            # 改动跨科（如 apps/hub + apps/chemistry）且标题没有科目 issue：归共通，与 pr_review_queue.py 的归属一致；
+            # 否则这类 PR（#8788 红灯修复）不会有任何审核运行，只能干等队列
+            if [ -z "$k" ] && [ -n "$files" ]; then k=shared; fi
             if [ -n "$k" ]; then echo "分支名未匹配科目，按改动路径或标题推断为：$k" >&2; printf '%s' "$k"; fi
           }
           if [ "$EVENT" = "workflow_dispatch" ]; then
@@ -203,7 +206,8 @@ jobs:
   loop:
     name: 科目循环（${{ needs.resolve.outputs.label }}）
     needs: resolve
-    if: needs.resolve.outputs.mode != 'none'
+    # 工作模式槽数为 0（subjects.json 的 slots=0）时整科暂停开发；审核模式不受影响（slot_count 恒为 1）
+    if: needs.resolve.outputs.mode != 'none' && needs.resolve.outputs.slot_count != '0'
     # 按作业分流到 Lisa 自托管运行器：仓库变量 SELF_HOSTED_JOBS 为逗号分隔、无空格的清单（工作模式按「科目-槽」，如 english-7,english-8），
     # 命中的作业用 [self-hosted, lelexue]，其余照旧托管；清空变量即全部退回托管。fork 的 PR 一律托管。
     runs-on: ${{ (contains(format(',{0},', vars.SELF_HOSTED_JOBS), format(',{0}-{1},', needs.resolve.outputs.subject, matrix.slot)) && needs.resolve.outputs.mode == 'work') && fromJSON('["self-hosted","lelexue"]') || 'ubuntu-latest' }}
@@ -835,6 +839,7 @@ jobs:
             1. 读取 CLAUDE.md、docs/ownership.md、本科目的 WBS、docs/decisions/（尤其 0032、0036、0040）以及本 PR 的改动与描述。
             1a. 在 WBS 中找到本 PR 对应的交付行（S-xx），再找到其审核泳道：WBS 中「审核与合并」泳道里，写着「审核 共通-NN 产出（…含本 PR 的交付行…）」的那一行（如 S-43-01 … S-43-12），按该审核泳道的要求审核。找不到对应审核行时不再补救、也不阻塞：PR 本身即入队（决定 0070），按本条 2 的检查项审核并在结论中写明「无对应审核行」。
             2. 检查：改动只在负责目录内；没有直接推送 main；analyze/test 输出齐全且与 head sha 对应；符合 WBS 的依赖与决定记录。
+               例外（只放宽「输出对应哪个 head」，不放宽任何代码检查）：若描述里的输出对应的是上一个 head，而当前 head 与它相比只多了「把 main 合进分支」的合并提交（用 git diff <上一个 head> <当前 head> -- <本 PR 改过的文件> 核对，本 PR 改过的文件内容无差异，WBS 状态列也无变化），并且当前 head 的 CI「flutter」检查结论为 success，则视为输出与当前 head 对应，不因此退回；结论里写明上一个 head、当前 head 与核对方法。只要本 PR 改过的文件有任何差异，或当前 head 的 CI 不是 success，仍按原规则要求重跑并贴输出。
             3. 通过：在本 PR 下留一句结论（写明对应审核泳道 S-43-xx（无则写「无对应审核行」）、检查过的 head sha 与测试输出结论），结论中必须写明检查过的 head sha 前 7 位（合并步骤据此判定，决定 0073），并在 #${{ needs.resolve.outputs.issue }} 留一句结论，签名【自动审核｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】。
             3a. 无论通过与否，都必须在本 PR 下留一条结论评论；不得静默退出。
             3b. 给出通过结论前，确认本 PR 对应 WBS 行的「状态」列已更新为「已完成（PR #N）」或「进行中（PR #N）」；未更新则在本分支补改并提交，待下一次审核，不合并。

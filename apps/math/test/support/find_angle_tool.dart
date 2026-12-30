@@ -11,15 +11,16 @@ Future<void> doFindAngleTool(WidgetTester t) async {
   await t.ensureVisible(pad);
   await t.pump();
   final origin = t.getTopLeft(pad);
-  // 顶点在 (40, 98)；从底边右侧按下，拖到目标方向。
-  const start = Offset(130, 98);
+  // 顶点在 (40, 画布高-12)（矮屏紧凑版画布矮一些）；从底边右侧按下，拖到目标方向。
+  final v = Offset(40, t.getSize(pad).height - 12);
+  final start = v + const Offset(90, 0);
   final Offset target;
   if (text.contains('正好是直角')) {
-    target = const Offset(40, 38);
+    target = v + const Offset(0, -60);
   } else if (text.contains('比直角大')) {
-    target = const Offset(10, 46);
+    target = v + const Offset(-30, -52);
   } else {
-    target = const Offset(82, 56);
+    target = v + const Offset(42, -42);
   }
   await t.dragFrom(origin + start, target - start);
   await t.pump();

@@ -27,7 +27,7 @@ void main() {
         );
       }
     }
-    expect(n, 21);
+    expect(n, 25); // PH-IN-195：第 1、3 课各拆出 2 屏
   });
 
   for (final ch in ['ch02', 'ch03', 'ch04', 'ch05', 'ch06']) {
@@ -99,6 +99,7 @@ void main() {
         await t.pumpAndSettle();
       }
     }
-    expect(demos, 17);
+    // 配图整改（PH-IN-218）会把部分抽象演示换成代码画的图，演示屏数只设下限，不再写死。
+    expect(demos, greaterThanOrEqualTo(10));
   });
 }

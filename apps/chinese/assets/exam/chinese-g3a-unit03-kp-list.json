@@ -8,77 +8,77 @@
  },
  "knowledgePoints": [
   {
-   "id": "zh.g3a.u03.l01.pinyin",
+   "id": "chinese.g3.v1.u03.k201",
    "name": "第8课 总也倒不了的老屋·字音",
    "lesson": "8",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u03.l01.word",
+   "id": "chinese.g3.v1.u03.k202",
    "name": "第8课 总也倒不了的老屋·词语",
    "lesson": "8",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u03.l01.sentence",
+   "id": "chinese.g3.v1.u03.k203",
    "name": "第8课 总也倒不了的老屋·句子",
    "lesson": "8",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u03.l02.pinyin",
+   "id": "chinese.g3.v1.u03.k204",
    "name": "第9课 犟龟·字音",
    "lesson": "9",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u03.l02.word",
+   "id": "chinese.g3.v1.u03.k205",
    "name": "第9课 犟龟·词语",
    "lesson": "9",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u03.l02.sentence",
+   "id": "chinese.g3.v1.u03.k206",
    "name": "第9课 犟龟·句子",
    "lesson": "9",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u03.l03.pinyin",
+   "id": "chinese.g3.v1.u03.k207",
    "name": "第10课 小狗学叫·字音",
    "lesson": "10",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u03.l03.word",
+   "id": "chinese.g3.v1.u03.k208",
    "name": "第10课 小狗学叫·词语",
    "lesson": "10",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u03.l03.sentence",
+   "id": "chinese.g3.v1.u03.k209",
    "name": "第10课 小狗学叫·句子",
    "lesson": "10",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u03.l04.extend",
+   "id": "chinese.g3.v1.u03.k210",
    "name": "语文园地三·积累运用",
    "lesson": "园地三",
    "type": "extend",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u03.l04.element",
+   "id": "chinese.g3.v1.u03.k211",
    "name": "语文园地三·语文要素（预测）",
    "lesson": "园地三",
    "type": "element",

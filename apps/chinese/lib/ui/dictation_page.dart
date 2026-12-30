@@ -14,11 +14,12 @@ import 'package:shared/widgets/widgets.dart'
         LxColors,
         LxIconButton,
         SettlementLearnedItem,
-        SettlementPanel;
+        SettlementLearnedList;
 
 import 'package:shared/feedback/caption_settings.dart';
 
 import '../data/caption_store.dart';
+import '../data/char_voice.dart';
 import '../domain/dictation_session.dart';
 import '../feedback_entry.dart';
 import '../domain/lesson_learn.dart';
@@ -72,6 +73,7 @@ class _DictationPageState extends State<DictationPage> {
     widget.cards.keys.toList(),
     rng: widget.rng,
   );
+  late List<String> _run = List.of(_chars);
   late DictationSession _s = DictationSession(_chars);
   _Phase _phase = _Phase.listen;
   bool _reported = false;
@@ -113,26 +115,102 @@ class _DictationPageState extends State<DictationPage> {
     );
   }
 
-  void _restart() => setState(() {
-    _s = DictationSession(_chars);
+  void _restart({List<String>? only}) => setState(() {
+    if (only != null) {
+      _run = List.of(only);
+    } else {
+      _run = List.of(_chars);
+    }
+    _s = DictationSession(_run);
     _phase = _Phase.listen;
     _plays = 0;
     _reported = false;
   });
 
-  /// CH-139：共通统一结算页；首次就写对 = 本组字数 - 选过「再看看」的字数。
+  /// 结算：听写不打星、不打分（设计第 1 节），只说「写对 N 个」，并把还要再练的字列出来，可直接再练这几个。
   Widget _finished() {
     final total = _s.total;
-    final first = (total - _s.lookAgainChars.length).clamp(0, total);
-    return SettlementPanel(
+    final again = [
+      for (final ch in _run)
+        if (_s.lookAgainChars.contains(ch)) ch,
+    ];
+    final right = (total - again.length).clamp(0, total);
+    return Center(
       key: const ValueKey('dictation-done'),
-      completed: true,
-      firstTryCorrect: first,
-      total: total,
-      learned: [for (final ch in _chars) _learned(ch)],
-      onReplay: _restart,
-      onNext: widget.onExit,
-      onBackToLesson: widget.onExit,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                '这组听写写完了',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w800,
+                  color: LxColors.text,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                '写对 $right 个',
+                key: const ValueKey('dictation-right-count'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 18, color: LxColors.text),
+              ),
+              if (again.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  '还要再练：${again.join('  ')}',
+                  key: const ValueKey('dictation-practice-again'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    color: LxColors.text,
+                  ),
+                ),
+              ] else ...[
+                const SizedBox(height: 8),
+                const Text(
+                  '每个字都写对了，真棒！',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 16, color: LxColors.textSecondary),
+                ),
+              ],
+              const SizedBox(height: 16),
+              SettlementLearnedList(
+                items: [
+                  for (final ch in again.isEmpty ? _run : again) _learned(ch),
+                ],
+              ),
+              const SizedBox(height: 24),
+              if (again.isNotEmpty) ...[
+                LxButton.primary(
+                  key: const ValueKey('dictation-redo-wrong'),
+                  label: '再练这几个字',
+                  onPressed: () => _restart(only: again),
+                ),
+                const SizedBox(height: 12),
+              ],
+              LxButton.secondary(
+                key: const ValueKey('dictation-replay'),
+                label: '整组再写一遍',
+                onPressed: _restart,
+              ),
+              const SizedBox(height: 12),
+              LxButton.secondary(
+                key: const ValueKey('dictation-back'),
+                label: '回到课',
+                onPressed: widget.onExit,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -147,7 +225,7 @@ class _DictationPageState extends State<DictationPage> {
 
   Widget _step(String ch) {
     final n = _s.index + 1;
-    return SingleChildScrollView(
+    final scroll = SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -164,6 +242,14 @@ class _DictationPageState extends State<DictationPage> {
           },
         ],
       ),
+    );
+    if (_phase != _Phase.check) return scroll;
+    // 「写对了/再看看」固定在底部，小屏内容长时也一眼看全，不被底栏压半截。
+    return Column(
+      children: [
+        Expanded(child: scroll),
+        Padding(padding: const EdgeInsets.only(top: 8), child: _answerRow()),
+      ],
     );
   }
 
@@ -209,6 +295,7 @@ class _DictationPageState extends State<DictationPage> {
           icon: Icons.volume_up,
           onPressed: () {
             widget.onSpeak?.call(_clue(ch));
+            CharVoice.rememberReading(ch, widget.cards[ch]!.pinyin);
             widget.onSpeakChar?.call(ch);
             setState(() => _plays++);
           },
@@ -257,25 +344,26 @@ class _DictationPageState extends State<DictationPage> {
         showStrokes: !widget.cards[ch]!.hasStrokes,
         onSpeak: widget.onSpeakChar,
       ),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Expanded(
-            child: LxButton.primary(
-              key: const ValueKey('dictation-right'),
-              label: '写对了',
-              onPressed: () => _answer(true),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: LxButton.secondary(
-              key: const ValueKey('dictation-again'),
-              label: '再看看',
-              onPressed: () => _answer(false),
-            ),
-          ),
-        ],
+    ],
+  );
+
+  Widget _answerRow() => Row(
+    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+    children: [
+      Expanded(
+        child: LxButton.primary(
+          key: const ValueKey('dictation-right'),
+          label: '写对了',
+          onPressed: () => _answer(true),
+        ),
+      ),
+      const SizedBox(width: 12),
+      Expanded(
+        child: LxButton.secondary(
+          key: const ValueKey('dictation-again'),
+          label: '再看看',
+          onPressed: () => _answer(false),
+        ),
       ),
     ],
   );

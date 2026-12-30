@@ -286,7 +286,9 @@ class _ExamHallPageState extends State<ExamHallPage> {
     return FutureBuilder<_ExamData>(
       future: _future,
       builder: (context, snap) {
-        if (snap.hasError) return Center(child: Text('加载失败：${snap.error}'));
+        if (snap.hasError) {
+          return const LxEmptyState(message: '这个单元的考场题还在整理中');
+        }
         if (!snap.hasData) return const LxLoadingView();
         if (_data == null) {
           _data = snap.data;
@@ -314,86 +316,91 @@ class _ExamHallPageState extends State<ExamHallPage> {
           total: r.stages.fold<int>(0, (a, e) => a + e.total),
           onClose: close,
           report: englishReportButton(gameId: 'exam_hall'),
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                '${r.examiner.isEmpty ? '考官' : r.examiner}：第 ${r.stageIndex + 1} 式 · ${s.move}',
-                key: const ValueKey('exam-hall-stage'),
-                textAlign: TextAlign.center,
-                style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 18),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                _hint(s),
-                key: const ValueKey('exam-hall-hint'),
-                textAlign: TextAlign.center,
-              ),
-              TextButton.icon(
-                key: const ValueKey('exam-hall-listen'),
-                onPressed: () {
-                  setState(() => _listenClicks++);
-                  _speakStage(s);
-                },
-                icon: const Icon(Icons.volume_up),
-                label: const Text('再听一遍'),
-              ),
-              if (s is ListenPlaceStage)
-                // 给「看字」行和展开的整句留出固定高度：点「看字」展开时槽位和牌不跳动，
-                // 学生已经按旧位置伸手拖放时不会落空（EN-T-564）。
-                ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minHeight: examCaptionMinHeight,
+          body: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  '${r.examiner.isEmpty ? '考官' : r.examiner}：第 ${r.stageIndex + 1} 式 · ${s.move}',
+                  key: const ValueKey('exam-hall-stage'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: LxTheme.fontFamily,
+                    fontSize: 18,
                   ),
-                  child: Listener(
-                    onPointerUp: (_) {
-                      if (_listenClicks >= 1) _peeked = true;
-                    },
-                    child: AudioCaption(
-                      key: const ValueKey('exam-hall-audio-caption'),
-                      text: s.round.current.fullPrompt,
-                      // 进题自动读一遍，再加上点「再听一遍」的次数（S-76-a：听满两遍才可看字）。
-                      playedCount: _listenClicks + 1,
-                      settings: englishCaptions,
-                      resetKey: '${r.stageIndex}-${s.index}-$_seed',
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  _hint(s),
+                  key: const ValueKey('exam-hall-hint'),
+                  textAlign: TextAlign.center,
+                ),
+                TextButton.icon(
+                  key: const ValueKey('exam-hall-listen'),
+                  onPressed: () {
+                    setState(() => _listenClicks++);
+                    _speakStage(s);
+                  },
+                  icon: const Icon(Icons.volume_up),
+                  label: const Text('再听一遍'),
+                ),
+                if (s is ListenPlaceStage)
+                  // 给「看字」行和展开的整句留出固定高度：点「看字」展开时槽位和牌不跳动，
+                  // 学生已经按旧位置伸手拖放时不会落空（EN-T-564）。
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minHeight: examCaptionMinHeight,
+                    ),
+                    child: Listener(
+                      onPointerUp: (_) {
+                        if (_listenClicks >= 1) _peeked = true;
+                      },
+                      child: AudioCaption(
+                        key: const ValueKey('exam-hall-audio-caption'),
+                        text: s.round.current.fullPrompt,
+                        // 进题自动读一遍，再加上点「再听一遍」的次数（S-76-a：听满两遍才可看字）。
+                        playedCount: _listenClicks + 1,
+                        settings: englishCaptions,
+                        resetKey: '${r.stageIndex}-${s.index}-$_seed',
+                      ),
                     ),
                   ),
-                ),
-              EnDragScope(
-                child: EnSentenceBuildView(
-                  key: ValueKey(
-                    'exam-hall-${r.stageIndex}-${s.index}-${s.engine.hashCode}',
-                  ),
-                  engine: s.engine,
-                  submitLabel: '检查',
-                  undoLabel: '撤回',
-                  clearLabel: '清空',
-                  onSubmitted: _afterSubmit,
-                ),
-              ),
-              if (_message != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(
-                    _message!,
-                    key: const ValueKey('exam-hall-notice'),
-                    textAlign: TextAlign.center,
+                EnDragScope(
+                  child: EnSentenceBuildView(
+                    key: ValueKey(
+                      'exam-hall-${r.stageIndex}-${s.index}-${s.engine.hashCode}',
+                    ),
+                    engine: s.engine,
+                    submitLabel: '检查',
+                    undoLabel: '撤回',
+                    clearLabel: '清空',
+                    onSubmitted: _afterSubmit,
                   ),
                 ),
-              if (s.itemDone)
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: LxButton.primary(
-                    key: const ValueKey('exam-hall-next'),
-                    label: r.isFinished
-                        ? '看结果'
-                        : last
-                        ? '下一式'
-                        : '下一题',
-                    onPressed: _next,
+                if (_message != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      _message!,
+                      key: const ValueKey('exam-hall-notice'),
+                      textAlign: TextAlign.center,
+                    ),
                   ),
-                ),
-            ],
+                if (s.itemDone)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: LxButton.primary(
+                      key: const ValueKey('exam-hall-next'),
+                      label: r.isFinished
+                          ? '看结果'
+                          : last
+                          ? '下一式'
+                          : '下一题',
+                      onPressed: _next,
+                    ),
+                  ),
+              ],
+            ),
           ),
         );
       },

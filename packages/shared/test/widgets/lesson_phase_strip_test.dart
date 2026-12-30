@@ -49,7 +49,7 @@ void main() {
       ),
     ));
     final r = tester.getRect(find.byKey(const Key('lx-content-frame')));
-    expect(r.width, LxContentFrame.defaultMaxWidth);
+    expect(r.width, LxContentFrame.desktopMaxWidth);
     expect(r.center.dx, 640);
   });
 

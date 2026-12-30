@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/about/about_credits_page.dart';
 import 'package:shared/widgets/lx_ui.dart';
+import 'feedback_wiring.dart' show kAppVersion;
 import 'package:shared/widgets/mascot.dart';
 
 import 'auth.dart';
@@ -287,6 +289,14 @@ class _SubjectLoginPageState extends State<SubjectLoginPage> {
   }
 }
 
+/// 打开「关于 · 版权与致谢」（路由名 /about，跨科共用，页面在 packages/shared）。
+void openAboutCredits(BuildContext context) {
+  Navigator.of(context).push(MaterialPageRoute<void>(
+    settings: const RouteSettings(name: AboutCreditsPage.routeName),
+    builder: (_) => const AboutCreditsPage(appVersion: kAppVersion),
+  ));
+}
+
 /// 顶栏右侧的账号区（ui-layout-visual.md §3.1）：登录状态并入「我」，不再单独占一整行。
 /// 未登录：「登录」与「家长入口」；已登录：「我」菜单（显示角色与「退出」）。
 class HubAccountActions extends StatelessWidget {
@@ -331,6 +341,15 @@ class HubAccountActions extends StatelessWidget {
                               showLoginDialog(context, auth, 'parent');
                             },
                           ),
+                          const SizedBox(height: 8),
+                          LxButton.secondary(
+                            key: const Key('about-entry'),
+                            label: '关于/版权',
+                            onPressed: () {
+                              Navigator.of(sheetContext).pop();
+                              openAboutCredits(context);
+                            },
+                          ),
                         ],
                       ),
                     ),
@@ -346,11 +365,17 @@ class HubAccountActions extends StatelessWidget {
           icon: const Icon(Icons.person_outline, color: LxColors.text),
           onSelected: (v) {
             if (v == 'logout') auth.logout();
+            if (v == 'about') openAboutCredits(context);
           },
           itemBuilder: (_) => [
             PopupMenuItem<String>(
               enabled: false,
               child: Text(s.kind == AuthKind.parent ? '家长已登录' : '学生已登录'),
+            ),
+            const PopupMenuItem<String>(
+              key: Key('about-entry'),
+              value: 'about',
+              child: Text('关于/版权'),
             ),
             const PopupMenuItem<String>(
               key: Key('logout'),

@@ -26,7 +26,11 @@
         "Let's chant",
         "Let's sing"
        ],
-       "study": {},
+       "study": {
+        "Look and think": [
+         "u1-a"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -312,8 +316,30 @@
         "Cc",
         "Dd"
        ],
-       "study": {},
-       "practice": {},
+       "study": {
+        "Aa": [
+         "u1-letters"
+        ],
+        "Bb": [
+         "u1-letters"
+        ],
+        "Cc": [
+         "u1-letters"
+        ],
+        "Dd": [
+         "u1-letters"
+        ]
+       },
+       "practice": {
+        "Aa": [
+         "page:u1-letters:names0",
+         "page:u1-letters:names1",
+         "page:u1-letters:names2",
+         "page:u1-letters:names3",
+         "page:u1-letters:names4",
+         "page:u1-letters:names5"
+        ]
+       },
        "status": "covered",
        "attached": [
         {
@@ -397,7 +423,11 @@
        "terms": [
         "Role-play"
        ],
-       "study": {},
+       "study": {
+        "Role-play": [
+         "u1-a"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -422,19 +452,48 @@
        ],
        "study": {
         "can": [
-         "u1-b",
-         "u1-c",
-         "cards"
+         "u1-letters"
+        ],
+        "apple": [
+         "u1-letters"
+        ],
+        "bag": [
+         "u1-letters"
+        ],
+        "bed": [
+         "u1-letters"
+        ],
+        "Bob": [
+         "u1-letters"
+        ],
+        "cat": [
+         "u1-letters"
+        ],
+        "dog": [
+         "u1-letters"
+        ],
+        "sad": [
+         "u1-letters"
         ]
        },
        "practice": {
         "can": [
          "english.g3.pep.u01.ch016",
          "english.g3.pep.u01.ch020",
-         "english.g3.pep.u01.cd004"
+         "english.g3.pep.u01.ch202"
+        ],
+        "apple": [
+         "page:u1-letters:sounds0",
+         "page:u1-letters:sounds1",
+         "page:u1-letters:sounds2",
+         "page:u1-letters:sounds3",
+         "page:u1-letters:sounds4",
+         "page:u1-letters:sounds5",
+         "page:u1-letters:sounds6",
+         "page:u1-letters:sounds7"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -448,9 +507,27 @@
         "cab",
         "dad"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap",
+       "study": {
+        "bad": [
+         "u1-letters"
+        ],
+        "cab": [
+         "u1-letters"
+        ],
+        "dad": [
+         "u1-letters"
+        ]
+       },
+       "practice": {
+        "bad": [
+         "page:u1-letters:read0",
+         "page:u1-letters:read1",
+         "page:u1-letters:read2",
+         "page:u1-letters:read3",
+         "page:u1-letters:read4"
+        ]
+       },
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       }
@@ -646,7 +723,7 @@
         "can": [
          "english.g3.pep.u01.ch016",
          "english.g3.pep.u01.ch020",
-         "english.g3.pep.u01.cd004"
+         "english.g3.pep.u01.ch202"
         ]
        },
        "status": "covered",
@@ -663,7 +740,11 @@
         "Listen and chant",
         "Are you a good friend"
        ],
-       "study": {},
+       "study": {
+        "Look and match": [
+         "u1-b"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -696,10 +777,13 @@
        },
        "practice": {
         "思维导图": [
-         "english.g3.pep.u01.ch019"
+         "english.g3.pep.u01.ch019",
+         "english.g3.pep.u01.ch201"
         ],
         "Self-check": [
-         "english.g3.pep.u01.ch020"
+         "english.g3.pep.u01.ch020",
+         "english.g3.pep.u01.ch203",
+         "english.g3.pep.u01.ch204"
         ]
        },
        "status": "covered"
@@ -718,8 +802,20 @@
        "terms": [
         "Reading time"
        ],
-       "study": {},
-       "practice": {},
+       "study": {
+        "Reading time": [
+         "u1-reading-time"
+        ]
+       },
+       "practice": {
+        "Reading time": [
+         "page:u1-reading-time:q0",
+         "page:u1-reading-time:q1",
+         "page:u1-reading-time:q2",
+         "page:u1-reading-time:q3",
+         "page:u1-reading-time:q4"
+        ]
+       },
        "status": "covered"
       }
      ]
@@ -747,7 +843,11 @@
         "Let's chant",
         "Let's sing"
        ],
-       "study": {},
+       "study": {
+        "Look and think": [
+         "u2-a"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -881,8 +981,8 @@
         ],
         "mum": [
          "english.g3.pep.u02.ch001",
-         "english.g3.pep.u02.cd002",
-         "english.g3.pep.u02.jp001"
+         "english.g3.pep.u02.ch210",
+         "english.g3.pep.u02.cd002"
         ],
         "dad": [
          "english.g3.pep.u02.ch002",
@@ -892,7 +992,7 @@
         "sister": [
          "english.g3.pep.u02.ch006",
          "english.g3.pep.u02.ch011",
-         "english.g3.pep.u02.cd004"
+         "english.g3.pep.u02.ch201"
         ],
         "grandmother": [
          "english.g3.pep.u02.ch021"
@@ -931,13 +1031,20 @@
          "u2-c"
         ],
         "How are you": [
+         "u2-a",
          "u2-c"
         ]
        },
        "practice": {
         "How do you do": [
          "english.g3.pep.u02.ch014",
-         "english.g3.pep.u02.ch019"
+         "english.g3.pep.u02.ch019",
+         "english.g3.pep.u02.ch203"
+        ],
+        "How are you": [
+         "english.g3.pep.u02.ch201",
+         "english.g3.pep.u02.ch202",
+         "english.g3.pep.u02.ch203"
         ]
        },
        "status": "covered"
@@ -953,8 +1060,30 @@
         "Gg",
         "Hh"
        ],
-       "study": {},
-       "practice": {},
+       "study": {
+        "Ee": [
+         "u2-letters"
+        ],
+        "Ff": [
+         "u2-letters"
+        ],
+        "Gg": [
+         "u2-letters"
+        ],
+        "Hh": [
+         "u2-letters"
+        ]
+       },
+       "practice": {
+        "Ee": [
+         "page:u2-letters:names0",
+         "page:u2-letters:names1",
+         "page:u2-letters:names2",
+         "page:u2-letters:names3",
+         "page:u2-letters:names4",
+         "page:u2-letters:names5"
+        ]
+       },
        "status": "covered",
        "attached": [
         {
@@ -986,7 +1115,9 @@
        },
        "practice": {
         "This is my family": [
-         "english.g3.pep.u02.ch019"
+         "english.g3.pep.u02.ch019",
+         "english.g3.pep.u02.ch205",
+         "english.g3.pep.u02.ch206"
         ],
         "family": [
          "english.g3.pep.u02.ch017",
@@ -1006,7 +1137,11 @@
        "terms": [
         "Listen, sing and play"
        ],
-       "study": {},
+       "study": {
+        "Listen, sing and play": [
+         "u2-a"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -1029,9 +1164,45 @@
         "hot",
         "hat"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap",
+       "study": {
+        "egg": [
+         "u2-letters"
+        ],
+        "nest": [
+         "u2-letters"
+        ],
+        "fish": [
+         "u2-letters"
+        ],
+        "beef": [
+         "u2-letters"
+        ],
+        "girl": [
+         "u2-letters"
+        ],
+        "pig": [
+         "u2-letters"
+        ],
+        "hot": [
+         "u2-letters"
+        ],
+        "hat": [
+         "u2-letters"
+        ]
+       },
+       "practice": {
+        "egg": [
+         "page:u2-letters:sounds0",
+         "page:u2-letters:sounds1",
+         "page:u2-letters:sounds2",
+         "page:u2-letters:sounds3",
+         "page:u2-letters:sounds4",
+         "page:u2-letters:sounds5",
+         "page:u2-letters:sounds6",
+         "page:u2-letters:sounds7"
+        ]
+       },
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -1045,9 +1216,27 @@
         "gab",
         "had"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap",
+       "study": {
+        "fed": [
+         "u2-letters"
+        ],
+        "gab": [
+         "u2-letters"
+        ],
+        "had": [
+         "u2-letters"
+        ]
+       },
+       "practice": {
+        "fed": [
+         "page:u2-letters:read0",
+         "page:u2-letters:read1",
+         "page:u2-letters:read2",
+         "page:u2-letters:read3",
+         "page:u2-letters:read4"
+        ]
+       },
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       }
@@ -1243,8 +1432,9 @@
        },
        "practice": {
         "big": [
-         "english.g3.pep.u02.jp005",
-         "english.g3.pep.u02.lc009"
+         "english.g3.pep.u02.ch301",
+         "english.g3.pep.u02.ch302",
+         "english.g3.pep.u02.jp005"
         ],
         "small": [
          "english.g3.pep.u02.ch017",
@@ -1289,8 +1479,9 @@
          "english.g3.pep.u02.ch011"
         ],
         "big": [
-         "english.g3.pep.u02.jp005",
-         "english.g3.pep.u02.lc009"
+         "english.g3.pep.u02.ch301",
+         "english.g3.pep.u02.ch302",
+         "english.g3.pep.u02.jp005"
         ]
        },
        "status": "covered",
@@ -1307,7 +1498,11 @@
         "Listen and chant",
         "Draw your family"
        ],
-       "study": {},
+       "study": {
+        "Ask and answer": [
+         "u2-b"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -1345,7 +1540,8 @@
          "english.g3.pep.u02.ch016"
         ],
         "Self-check": [
-         "english.g3.pep.u02.ch016"
+         "english.g3.pep.u02.ch016",
+         "english.g3.pep.u02.ch211"
         ]
        },
        "status": "covered"
@@ -1364,8 +1560,20 @@
        "terms": [
         "Reading time"
        ],
-       "study": {},
-       "practice": {},
+       "study": {
+        "Reading time": [
+         "u2-reading-time"
+        ]
+       },
+       "practice": {
+        "Reading time": [
+         "page:u2-reading-time:q0",
+         "page:u2-reading-time:q1",
+         "page:u2-reading-time:q2",
+         "page:u2-reading-time:q3",
+         "page:u2-reading-time:q4"
+        ]
+       },
        "status": "covered"
       }
      ]
@@ -1393,7 +1601,11 @@
         "Let's chant",
         "Let's sing"
        ],
-       "study": {},
+       "study": {
+        "Look and think": [
+         "u3-a"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -1595,34 +1807,48 @@
          "u3-a",
          "cards"
         ],
+        "sleep": [
+         "u3-a"
+        ],
         "sing": [
+         "u3-a",
          "cards"
+        ],
+        "hop": [
+         "u3-a"
+        ],
+        "swim": [
+         "u3-a"
         ]
        },
        "practice": {
         "run": [
+         "english.g3.pep.u03.ch041",
          "english.g3.pep.u03.cd007",
          "english.g3.pep.u03.lc014"
         ],
         "sleep": [
-         "english.g3.pep.u03.cd007",
-         "english.g3.pep.u03.jp007",
-         "english.g3.pep.u03.lc012"
+         "english.g3.pep.u03.ch037",
+         "english.g3.pep.u03.ch041",
+         "english.g3.pep.u03.cd007"
         ],
         "sing": [
+         "english.g3.pep.u03.ch038",
+         "english.g3.pep.u03.ch041",
          "english.g3.pep.u03.cd007"
         ],
         "hop": [
          "english.g3.pep.u03.ch016",
-         "english.g3.pep.u03.jp007",
-         "english.g3.pep.u03.tr007"
+         "english.g3.pep.u03.ch038",
+         "english.g3.pep.u03.ch040"
         ],
         "swim": [
          "english.g3.pep.u03.ch015",
-         "english.g3.pep.u03.jp007"
+         "english.g3.pep.u03.ch038",
+         "english.g3.pep.u03.ch039"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "C",
        "requirement": "activity",
        "activityGame": "listen_do",
@@ -1639,8 +1865,30 @@
         "Kk",
         "Ll"
        ],
-       "study": {},
-       "practice": {},
+       "study": {
+        "Ii": [
+         "u3-letters"
+        ],
+        "Jj": [
+         "u3-letters"
+        ],
+        "Kk": [
+         "u3-letters"
+        ],
+        "Ll": [
+         "u3-letters"
+        ]
+       },
+       "practice": {
+        "Ii": [
+         "page:u3-letters:names0",
+         "page:u3-letters:names1",
+         "page:u3-letters:names2",
+         "page:u3-letters:names3",
+         "page:u3-letters:names4",
+         "page:u3-letters:names5"
+        ]
+       },
        "status": "covered",
        "attached": [
         {
@@ -1694,7 +1942,11 @@
        "terms": [
         "Do a survey"
        ],
-       "study": {},
+       "study": {
+        "Do a survey": [
+         "u3-a"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -1719,9 +1971,28 @@
        ],
        "study": {
         "lion": [
-         "u3-b",
-         "u3-c",
-         "cards"
+         "u3-letters"
+        ],
+        "ill": [
+         "u3-letters"
+        ],
+        "kid": [
+         "u3-letters"
+        ],
+        "job": [
+         "u3-letters"
+        ],
+        "jet": [
+         "u3-letters"
+        ],
+        "Kim": [
+         "u3-letters"
+        ],
+        "kite": [
+         "u3-letters"
+        ],
+        "leg": [
+         "u3-letters"
         ]
        },
        "practice": {
@@ -1729,9 +2000,19 @@
          "english.g3.pep.u03.ch008",
          "english.g3.pep.u03.ch010",
          "english.g3.pep.u03.jp005"
+        ],
+        "ill": [
+         "page:u3-letters:sounds0",
+         "page:u3-letters:sounds1",
+         "page:u3-letters:sounds2",
+         "page:u3-letters:sounds3",
+         "page:u3-letters:sounds4",
+         "page:u3-letters:sounds5",
+         "page:u3-letters:sounds6",
+         "page:u3-letters:sounds7"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -1746,9 +2027,30 @@
         "lab",
         "led"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap",
+       "study": {
+        "dig": [
+         "u3-letters"
+        ],
+        "Jim": [
+         "u3-letters"
+        ],
+        "lab": [
+         "u3-letters"
+        ],
+        "led": [
+         "u3-letters"
+        ]
+       },
+       "practice": {
+        "dig": [
+         "page:u3-letters:read0",
+         "page:u3-letters:read1",
+         "page:u3-letters:read2",
+         "page:u3-letters:read3",
+         "page:u3-letters:read4"
+        ]
+       },
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       }
@@ -1792,7 +2094,9 @@
        },
        "practice": {
         "Let's go to the zoo": [
-         "english.g3.pep.u03.ch017"
+         "english.g3.pep.u03.ch017",
+         "english.g3.pep.u03.ch100",
+         "english.g3.pep.u03.ch205"
         ],
         "What's this": [
          "english.g3.pep.u03.ch001",
@@ -2042,10 +2346,12 @@
        },
        "practice": {
         "go": [
-         "english.g3.pep.u03.ch017"
+         "english.g3.pep.u03.ch017",
+         "english.g3.pep.u03.ch100",
+         "english.g3.pep.u03.ch204"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -2059,7 +2365,11 @@
         "Listen and chant",
         "Circle the animals"
        ],
-       "study": {},
+       "study": {
+        "Play with hand shadows": [
+         "u3-b"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -2093,11 +2403,13 @@
        "practice": {
         "图画书": [
          "english.g3.pep.u03.ch025",
-         "english.g3.pep.u03.ch026"
+         "english.g3.pep.u03.ch026",
+         "english.g3.pep.u03.ch201"
         ],
         "Self-check": [
          "english.g3.pep.u03.ch027",
-         "english.g3.pep.u03.ch028"
+         "english.g3.pep.u03.ch028",
+         "english.g3.pep.u03.ch203"
         ]
        },
        "status": "covered"
@@ -2116,8 +2428,20 @@
        "terms": [
         "Reading time"
        ],
-       "study": {},
-       "practice": {},
+       "study": {
+        "Reading time": [
+         "u3-reading-time"
+        ]
+       },
+       "practice": {
+        "Reading time": [
+         "page:u3-reading-time:q0",
+         "page:u3-reading-time:q1",
+         "page:u3-reading-time:q2",
+         "page:u3-reading-time:q3",
+         "page:u3-reading-time:q4"
+        ]
+       },
        "status": "covered"
       }
      ]
@@ -2145,7 +2469,11 @@
         "Let's chant",
         "Let's sing"
        ],
-       "study": {},
+       "study": {
+        "Look and think": [
+         "u4-a"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -2239,6 +2567,7 @@
        "study": {
         "apple": [
          "u4-a",
+         "u4-b",
          "u4-c",
          "cards",
          "explain:u4-c"
@@ -2316,8 +2645,30 @@
         "Oo",
         "Pp"
        ],
-       "study": {},
-       "practice": {},
+       "study": {
+        "Mm": [
+         "u4-letters"
+        ],
+        "Nn": [
+         "u4-letters"
+        ],
+        "Oo": [
+         "u4-letters"
+        ],
+        "Pp": [
+         "u4-letters"
+        ]
+       },
+       "practice": {
+        "Mm": [
+         "page:u4-letters:names0",
+         "page:u4-letters:names1",
+         "page:u4-letters:names2",
+         "page:u4-letters:names3",
+         "page:u4-letters:names4",
+         "page:u4-letters:names5"
+        ]
+       },
        "status": "covered",
        "attached": [
         {
@@ -2335,7 +2686,11 @@
         "Ask and answer",
         "Listen and chant"
        ],
-       "study": {},
+       "study": {
+        "Ask and answer": [
+         "u4-a"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -2360,14 +2715,28 @@
        ],
        "study": {
         "new": [
-         "u4-b",
-         "cards",
-         "explain:u4-b"
+         "u4-letters"
         ],
         "orange": [
-         "u4-a",
-         "u4-c",
-         "cards"
+         "u4-letters"
+        ],
+        "map": [
+         "u4-letters"
+        ],
+        "mum": [
+         "u4-letters"
+        ],
+        "fan": [
+         "u4-letters"
+        ],
+        "fox": [
+         "u4-letters"
+        ],
+        "pen": [
+         "u4-letters"
+        ],
+        "cup": [
+         "u4-letters"
         ]
        },
        "practice": {
@@ -2379,9 +2748,22 @@
         "orange": [
          "english.g3.pep.u04.cd002",
          "english.g3.pep.u04.lc001"
+        ],
+        "pen": [
+         "english.g3.pep.u04.ch202"
+        ],
+        "map": [
+         "page:u4-letters:sounds0",
+         "page:u4-letters:sounds1",
+         "page:u4-letters:sounds2",
+         "page:u4-letters:sounds3",
+         "page:u4-letters:sounds4",
+         "page:u4-letters:sounds5",
+         "page:u4-letters:sounds6",
+         "page:u4-letters:sounds7"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -2396,9 +2778,30 @@
         "nap",
         "pig"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap",
+       "study": {
+        "hop": [
+         "u4-letters"
+        ],
+        "men": [
+         "u4-letters"
+        ],
+        "nap": [
+         "u4-letters"
+        ],
+        "pig": [
+         "u4-letters"
+        ]
+       },
+       "practice": {
+        "hop": [
+         "page:u4-letters:read0",
+         "page:u4-letters:read1",
+         "page:u4-letters:read2",
+         "page:u4-letters:read3",
+         "page:u4-letters:read4"
+        ]
+       },
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       }
@@ -2655,13 +3058,17 @@
        },
        "practice": {
         "give us": [
-         "english.g3.pep.u04.ch022"
+         "english.g3.pep.u04.ch022",
+         "english.g3.pep.u04.ch037",
+         "english.g3.pep.u04.ch038"
         ],
         "Plants can give": [
-         "english.g3.pep.u04.ch022"
+         "english.g3.pep.u04.ch022",
+         "english.g3.pep.u04.ch038",
+         "english.g3.pep.u04.ch041"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       },
       {
        "id": "en.g3a.u04.b.word-them",
@@ -2680,10 +3087,12 @@
        },
        "practice": {
         "them": [
-         "english.g3.pep.u04.ch023"
+         "english.g3.pep.u04.ch023",
+         "english.g3.pep.u04.ch100",
+         "english.g3.pep.u04.ch204"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -2697,7 +3106,11 @@
         "Listen and chant",
         "Circle the things you see"
        ],
-       "study": {},
+       "study": {
+        "Look and talk": [
+         "u4-b"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -2731,11 +3144,13 @@
        "practice": {
         "纸花园": [
          "english.g3.pep.u04.ch018",
-         "english.g3.pep.u04.ch019"
+         "english.g3.pep.u04.ch019",
+         "english.g3.pep.u04.ch201"
         ],
         "Self-check": [
          "english.g3.pep.u04.ch020",
-         "english.g3.pep.u04.ch021"
+         "english.g3.pep.u04.ch021",
+         "english.g3.pep.u04.ch203"
         ]
        },
        "status": "covered"
@@ -2754,8 +3169,20 @@
        "terms": [
         "Reading time"
        ],
-       "study": {},
-       "practice": {},
+       "study": {
+        "Reading time": [
+         "u4-reading-time"
+        ]
+       },
+       "practice": {
+        "Reading time": [
+         "page:u4-reading-time:q0",
+         "page:u4-reading-time:q1",
+         "page:u4-reading-time:q2",
+         "page:u4-reading-time:q3",
+         "page:u4-reading-time:q4"
+        ]
+       },
        "status": "covered"
       }
      ]
@@ -2783,7 +3210,11 @@
         "Let's chant",
         "Let's sing"
        ],
-       "study": {},
+       "study": {
+        "Look and think": [
+         "u5-a"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -2858,7 +3289,8 @@
        "practice": {
         "make": [
          "english.g3.pep.u05.ch017",
-         "english.g3.pep.u05.ch018"
+         "english.g3.pep.u05.ch018",
+         "english.g3.pep.u05.ch201"
         ]
        },
        "status": "covered",
@@ -2994,13 +3426,32 @@
        ],
        "study": {
         "Qq": [
-         "u5-c"
+         "u5-letters"
         ],
         "Uu": [
-         "u5-c"
+         "u5-letters"
+        ],
+        "Rr": [
+         "u5-letters"
+        ],
+        "Ss": [
+         "u5-letters"
+        ],
+        "Tt": [
+         "u5-letters"
         ]
        },
-       "practice": {},
+       "practice": {
+        "Qq": [
+         "page:u5-letters:names0",
+         "page:u5-letters:names1",
+         "page:u5-letters:names2",
+         "page:u5-letters:names3",
+         "page:u5-letters:names4",
+         "page:u5-letters:names5",
+         "page:u5-letters:names6"
+        ]
+       },
        "status": "covered",
        "attached": [
         {
@@ -3018,7 +3469,11 @@
         "Guess and check",
         "Listen and chant"
        ],
-       "study": {},
+       "study": {
+        "Guess and check": [
+         "u5-a"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -3045,20 +3500,34 @@
        ],
        "study": {
         "red": [
-         "u5-a",
-         "u5-b",
-         "u5-c",
-         "cards",
-         "explain:u5-a",
-         "explain:u5-b"
+         "u5-letters"
         ],
         "sit": [
-         "u5-c",
-         "cards"
+         "u5-letters"
         ],
         "up": [
-         "u5-c",
-         "cards"
+         "u5-letters"
+        ],
+        "quiet": [
+         "u5-letters"
+        ],
+        "queen": [
+         "u5-letters"
+        ],
+        "ruler": [
+         "u5-letters"
+        ],
+        "see": [
+         "u5-letters"
+        ],
+        "bus": [
+         "u5-letters"
+        ],
+        "Ted": [
+         "u5-letters"
+        ],
+        "run": [
+         "u5-letters"
         ]
        },
        "practice": {
@@ -3076,9 +3545,21 @@
          "english.g3.pep.u05.cd005",
          "english.g3.pep.u05.cd006",
          "english.g3.pep.u05.lc009"
+        ],
+        "quiet": [
+         "page:u5-letters:sounds0",
+         "page:u5-letters:sounds1",
+         "page:u5-letters:sounds2",
+         "page:u5-letters:sounds3",
+         "page:u5-letters:sounds4",
+         "page:u5-letters:sounds5",
+         "page:u5-letters:sounds6",
+         "page:u5-letters:sounds7",
+         "page:u5-letters:sounds8",
+         "page:u5-letters:sounds9"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -3096,11 +3577,31 @@
        ],
        "study": {
         "tap": [
-         "explain:u5-b"
+         "u5-letters"
+        ],
+        "quit": [
+         "u5-letters"
+        ],
+        "rot": [
+         "u5-letters"
+        ],
+        "set": [
+         "u5-letters"
+        ],
+        "tub": [
+         "u5-letters"
         ]
        },
-       "practice": {},
-       "status": "gap",
+       "practice": {
+        "quit": [
+         "page:u5-letters:read0",
+         "page:u5-letters:read1",
+         "page:u5-letters:read2",
+         "page:u5-letters:read3",
+         "page:u5-letters:read4"
+        ]
+       },
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       }
@@ -3248,11 +3749,13 @@
         ],
         "draw": [
          "english.g3.pep.u05.ch032",
-         "english.g3.pep.u05.ch033"
+         "english.g3.pep.u05.ch033",
+         "english.g3.pep.u05.ch100"
         ],
         "some": [
          "english.g3.pep.u05.ch032",
-         "english.g3.pep.u05.ch033"
+         "english.g3.pep.u05.ch033",
+         "english.g3.pep.u05.ch100"
         ]
        },
        "status": "covered",
@@ -3298,7 +3801,7 @@
        ],
        "study": {
         "No!": [
-         "u5-b"
+         "u5-reading-time"
         ],
         "Go!": [
          "u5-b"
@@ -3312,9 +3815,11 @@
        },
        "practice": {
         "No!": [
-         "english.g3.pep.u05.ch026",
-         "english.g3.pep.u05.ch028",
-         "english.g3.pep.u05.ch029"
+         "page:u5-reading-time:q0",
+         "page:u5-reading-time:q1",
+         "page:u5-reading-time:q2",
+         "page:u5-reading-time:q3",
+         "page:u5-reading-time:q4"
         ],
         "Go!": [
          "english.g3.pep.u05.ch026",
@@ -3328,7 +3833,8 @@
         ],
         "Use again": [
          "english.g3.pep.u05.ch028",
-         "english.g3.pep.u05.ch034"
+         "english.g3.pep.u05.ch034",
+         "english.g3.pep.u05.ch303"
         ]
        },
        "status": "covered",
@@ -3343,9 +3849,19 @@
        "terms": [
         "Let's draw some"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap",
+       "study": {
+        "Let's draw some": [
+         "u5-b"
+        ]
+       },
+       "practice": {
+        "Let's draw some": [
+         "english.g3.pep.u05.ch100",
+         "english.g3.pep.u05.ch101",
+         "english.g3.pep.u05.ch102"
+        ]
+       },
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       },
@@ -3358,7 +3874,11 @@
         "Colour and say",
         "Read, think and colour"
        ],
-       "study": {},
+       "study": {
+        "Colour and say": [
+         "u5-b"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -3391,11 +3911,14 @@
        },
        "practice": {
         "颜色书": [
-         "english.g3.pep.u05.ch022"
+         "english.g3.pep.u05.ch022",
+         "english.g3.pep.u05.ch204",
+         "english.g3.pep.u05.ch205"
         ],
         "Self-check": [
          "english.g3.pep.u05.ch024",
-         "english.g3.pep.u05.ch025"
+         "english.g3.pep.u05.ch025",
+         "english.g3.pep.u05.ch206"
         ]
        },
        "status": "covered"
@@ -3414,8 +3937,20 @@
        "terms": [
         "Reading time"
        ],
-       "study": {},
-       "practice": {},
+       "study": {
+        "Reading time": [
+         "u5-reading-time"
+        ]
+       },
+       "practice": {
+        "Reading time": [
+         "page:u5-reading-time:q0",
+         "page:u5-reading-time:q1",
+         "page:u5-reading-time:q2",
+         "page:u5-reading-time:q3",
+         "page:u5-reading-time:q4"
+        ]
+       },
        "status": "covered"
       }
      ]
@@ -3443,7 +3978,11 @@
         "Let's chant",
         "Let's sing"
        ],
-       "study": {},
+       "study": {
+        "Look and think": [
+         "u6-a"
+        ]
+       },
        "practice": {},
        "status": "gap",
        "class": "C",
@@ -3514,6 +4053,7 @@
        "study": {
         "one": [
          "u6-a",
+         "u6-b",
          "u6-c",
          "cards",
          "explain:u6-a",
@@ -3536,12 +4076,14 @@
         ],
         "four": [
          "u6-a",
+         "u6-b",
          "u6-c",
          "cards",
          "explain:u6-a"
         ],
         "five": [
          "u6-a",
+         "u6-b",
          "u6-c",
          "cards",
          "explain:u6-a"
@@ -3590,13 +4132,32 @@
        ],
        "study": {
         "Vv": [
-         "u6-c"
+         "u6-letters"
         ],
         "Zz": [
-         "u6-c"
+         "u6-letters"
+        ],
+        "Ww": [
+         "u6-letters"
+        ],
+        "Xx": [
+         "u6-letters"
+        ],
+        "Yy": [
+         "u6-letters"
         ]
        },
-       "practice": {},
+       "practice": {
+        "Vv": [
+         "page:u6-letters:names0",
+         "page:u6-letters:names1",
+         "page:u6-letters:names2",
+         "page:u6-letters:names3",
+         "page:u6-letters:names4",
+         "page:u6-letters:names5",
+         "page:u6-letters:names6"
+        ]
+       },
        "status": "covered",
        "attached": [
         {
@@ -3657,6 +4218,7 @@
        ],
        "study": {
         "Listen and chant": [
+         "u6-b",
          "u6-c"
         ]
        },
@@ -3692,9 +4254,34 @@
        ],
        "study": {
         "six": [
-         "u6-b",
-         "u6-c",
-         "cards"
+         "u6-letters"
+        ],
+        "van": [
+         "u6-letters"
+        ],
+        "vet": [
+         "u6-letters"
+        ],
+        "we": [
+         "u6-letters"
+        ],
+        "win": [
+         "u6-letters"
+        ],
+        "box": [
+         "u6-letters"
+        ],
+        "yellow": [
+         "u6-letters"
+        ],
+        "yo-yo": [
+         "u6-letters"
+        ],
+        "Zip": [
+         "u6-letters"
+        ],
+        "quiz": [
+         "u6-letters"
         ]
        },
        "practice": {
@@ -3702,9 +4289,20 @@
          "english.g3.pep.u06.ch010",
          "english.g3.pep.u06.ch040",
          "english.g3.pep.u06.ch041"
+        ],
+        "van": [
+         "page:u6-letters:sounds0",
+         "page:u6-letters:sounds1",
+         "page:u6-letters:sounds2",
+         "page:u6-letters:sounds3",
+         "page:u6-letters:sounds4",
+         "page:u6-letters:sounds5",
+         "page:u6-letters:sounds6",
+         "page:u6-letters:sounds7",
+         "page:u6-letters:sounds8"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "B",
        "reviewChange": "新增"
       },
@@ -3720,14 +4318,37 @@
         "yum",
         "zig"
        ],
-       "study": {},
+       "study": {
+        "vat": [
+         "u6-letters"
+        ],
+        "won": [
+         "u6-letters"
+        ],
+        "yes": [
+         "u6-letters"
+        ],
+        "yum": [
+         "u6-letters"
+        ],
+        "zig": [
+         "u6-letters"
+        ]
+       },
        "practice": {
         "yes": [
          "english.g3.pep.u06.jp005",
          "english.g3.pep.u06.jp006"
+        ],
+        "vat": [
+         "page:u6-letters:read0",
+         "page:u6-letters:read1",
+         "page:u6-letters:read2",
+         "page:u6-letters:read3",
+         "page:u6-letters:read4"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       }
@@ -3890,7 +4511,32 @@
        ],
        "study": {
         "Listen and chant": [
+         "u6-b",
          "u6-c"
+        ],
+        "legs": [
+         "u6-b"
+        ],
+        "bee": [
+         "u6-b"
+        ],
+        "wings": [
+         "u6-b"
+        ],
+        "eyes": [
+         "u6-b"
+        ],
+        "toes": [
+         "u6-b"
+        ],
+        "head": [
+         "u6-b"
+        ],
+        "child": [
+         "u6-b"
+        ],
+        "spider": [
+         "u6-b"
         ]
        },
        "practice": {
@@ -3906,16 +4552,20 @@
         ],
         "bee": [
          "english.g3.pep.u06.ch039",
-         "english.g3.pep.u06.ch040"
+         "english.g3.pep.u06.ch040",
+         "english.g3.pep.u06.ch051"
         ],
         "wings": [
-         "english.g3.pep.u06.ch039"
+         "english.g3.pep.u06.ch039",
+         "english.g3.pep.u06.ch049"
         ],
         "eyes": [
-         "english.g3.pep.u06.ch041"
+         "english.g3.pep.u06.ch041",
+         "english.g3.pep.u06.ch052"
         ],
         "toes": [
-         "english.g3.pep.u06.ch042"
+         "english.g3.pep.u06.ch042",
+         "english.g3.pep.u06.ch050"
         ],
         "child": [
          "english.g3.pep.u06.ch036",
@@ -3926,7 +4576,7 @@
          "english.g3.pep.u06.ch041"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "reviewChange": "改",
        "reviewNote": "补 head、child、spider；仍是活动",
        "class": "C",
@@ -3943,7 +4593,14 @@
         "odd",
         "even"
        ],
-       "study": {},
+       "study": {
+        "odd": [
+         "u6-b"
+        ],
+        "even": [
+         "u6-b"
+        ]
+       },
        "practice": {
         "odd": [
          "english.g3.pep.u06.ch035",
@@ -3956,7 +4613,7 @@
          "english.g3.pep.u06.ch037"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "class": "C",
        "requirement": "activity",
        "activityGame": "odd_even",
@@ -3978,6 +4635,7 @@
        "study": {
         "o'clock": [
          "u6-a",
+         "u6-b",
          "u6-c",
          "cards",
          "explain:u6-c"
@@ -3989,19 +4647,25 @@
          "explain:u6-c"
         ],
         "cut": [
+         "u6-b",
          "u6-c",
          "cards",
          "explain:u6-c"
         ],
         "eat": [
+         "u6-b",
          "u6-c",
          "cards",
          "explain:u6-c"
         ],
         "cake": [
+         "u6-b",
          "u6-c",
          "cards",
          "explain:u6-c"
+        ],
+        "Hurry": [
+         "u6-b"
         ]
        },
        "practice": {
@@ -4017,19 +4681,20 @@
         ],
         "cut": [
          "english.g3.pep.u06.ch018",
-         "english.g3.pep.u06.cd004",
-         "english.g3.pep.u06.jp005"
+         "english.g3.pep.u06.ch046",
+         "english.g3.pep.u06.cd004"
         ],
         "eat": [
-         "english.g3.pep.u06.ch019"
+         "english.g3.pep.u06.ch019",
+         "english.g3.pep.u06.ch047"
         ],
         "cake": [
          "english.g3.pep.u06.ch020",
-         "english.g3.pep.u06.cd004",
-         "english.g3.pep.u06.jp005"
+         "english.g3.pep.u06.ch045",
+         "english.g3.pep.u06.ch046"
         ]
        },
-       "status": "gap",
+       "status": "covered",
        "reviewChange": "改",
        "reviewNote": "补 It's seven o'clock、Hurry!",
        "attached": [
@@ -4047,9 +4712,19 @@
        "terms": [
         "go to the shop"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap",
+       "study": {
+        "go to the shop": [
+         "u6-b"
+        ]
+       },
+       "practice": {
+        "go to the shop": [
+         "english.g3.pep.u06.ch100",
+         "english.g3.pep.u06.ch101",
+         "english.g3.pep.u06.ch102"
+        ]
+       },
+       "status": "covered",
        "class": "A",
        "reviewChange": "新增"
       },
@@ -4062,7 +4737,11 @@
         "Count and say",
         "Circle the numbers"
        ],
-       "study": {},
+       "study": {
+        "Count and say": [
+         "u6-b"
+        ]
+       },
        "practice": {
         "Circle the numbers": [
          "english.g3.pep.u06.ch024"
@@ -4100,7 +4779,8 @@
        "practice": {
         "生日卡": [
          "english.g3.pep.u06.ch024",
-         "english.g3.pep.u06.ch025"
+         "english.g3.pep.u06.ch025",
+         "english.g3.pep.u06.ch201"
         ],
         "Self-check": [
          "english.g3.pep.u06.ch026",
@@ -4123,8 +4803,20 @@
        "terms": [
         "Reading time"
        ],
-       "study": {},
-       "practice": {},
+       "study": {
+        "Reading time": [
+         "u6-reading-time"
+        ]
+       },
+       "practice": {
+        "Reading time": [
+         "page:u6-reading-time:q0",
+         "page:u6-reading-time:q1",
+         "page:u6-reading-time:q2",
+         "page:u6-reading-time:q3",
+         "page:u6-reading-time:q4"
+        ]
+       },
        "status": "covered"
       }
      ]

@@ -39,6 +39,8 @@ jobs:
             PKGS=""
             for d in $ALL; do echo "$CH" | grep -q "^$d/" && PKGS="$PKGS $d" || true; done
             case " $PKGS " in *" apps/chinese "*|*" apps/english "*|*" apps/math "*|*" apps/physics "*|*" apps/chemistry "*) case " $PKGS " in *" apps/hub "*) ;; *) PKGS="apps/hub $PKGS";; esac;; esac
+            # 改了任何学科 assets（题库、考试题、音标等数据），加跑 packages/shared（缺字、字体覆盖测试在那里；#8866 曾因此漏测）
+            if echo "$CH" | grep -Eq '^apps/(chinese|english|math|physics|chemistry)/assets/'; then case " $PKGS " in *" packages/shared "*) ;; *) PKGS="$PKGS packages/shared";; esac; fi
           fi
           PKGS=$(echo $PKGS | xargs)
           echo "pkgs=$PKGS" >> "$GITHUB_OUTPUT"

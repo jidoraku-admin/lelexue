@@ -150,7 +150,7 @@
     },
     {
       "id": "tm-u02-k014",
-      "knowledgePointId": "chemistry.g9.v1.u02.k014",
+      "knowledgePointId": "chemistry.g9.v1.u02.k023",
       "level": 1,
       "title": "三合一消除：稀有气体的名称、符号、图",
       "explain": "稀有气体化学性质很不活泼，常用作保护气和电光源。",
@@ -204,7 +204,7 @@
     },
     {
       "id": "tm-u05-k009",
-      "knowledgePointId": "chemistry.g9.v1.u05.k009",
+      "knowledgePointId": "chemistry.g9.v1.u05.k008",
       "level": 1,
       "title": "三合一消除：方程式计算的应用",
       "explain": "应用方程式计算时，质量守恒可求未知质量，代入的必须是纯净物的质量，单位也要统一。",
@@ -228,7 +228,7 @@
     },
     {
       "id": "tm-u05-k005",
-      "knowledgePointId": "chemistry.g9.v1.u05.k005",
+      "knowledgePointId": "chemistry.g9.v1.u05.k007",
       "level": 1,
       "title": "三合一消除：写方程式要用的化学式",
       "explain": "书写化学方程式第一步是写出反应物和生成物的正确化学式。",
@@ -265,7 +265,7 @@
     },
     {
       "id": "tm-u06-k004",
-      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "knowledgePointId": "chemistry.g9.v1.u06.k023",
       "level": 1,
       "title": "三合一消除：一氧化碳、二氧化碳、碳酸与碳酸钙",
       "explain": "一氧化碳、二氧化碳是碳的氧化物；二氧化碳溶于水生成碳酸；大理石、石灰石的主要成分是碳酸钙。",
@@ -376,7 +376,7 @@
     },
     {
       "id": "tm-u02-k001",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
       "level": 1,
       "title": "三合一消除：氧气的收集方法",
       "explain": "氧气不易溶于水，可用排水法收集；氧气密度比空气大，可用向上排空气法收集。",
@@ -412,7 +412,7 @@
     },
     {
       "id": "tm-u02-k008",
-      "knowledgePointId": "chemistry.g9.v1.u02.k008",
+      "knowledgePointId": "chemistry.g9.v1.u02.k033",
       "level": 1,
       "title": "三合一消除：化合、分解与氧化反应",
       "explain": "化合反应是多变一，分解反应是一变多，物质与氧发生的反应叫氧化反应。",
@@ -424,7 +424,7 @@
     },
     {
       "id": "tm-u02-k002",
-      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k016",
       "level": 1,
       "title": "三合一消除：制氧的药品名、化学式、图",
       "explain": "实验室制氧气的药品：过氧化氢加二氧化锰、氯酸钾加二氧化锰、高锰酸钾；二氧化锰在前两个反应中是催化剂。",
@@ -461,7 +461,7 @@
     },
     {
       "id": "tm-u02-k007",
-      "knowledgePointId": "chemistry.g9.v1.u02.k007",
+      "knowledgePointId": "chemistry.g9.v1.u02.k029",
       "level": 1,
       "title": "三合一消除：物质在氧气中燃烧的产物",
       "explain": "镁、红磷、铁丝、木炭在氧气中燃烧，分别生成氧化镁、五氧化二磷、四氧化三铁和二氧化碳，都属于氧化反应。",
@@ -528,7 +528,7 @@
     },
     {
       "id": "tm-u06-k008",
-      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "knowledgePointId": "chemistry.g9.v1.u06.k029",
       "level": 1,
       "title": "三合一消除：实验室制二氧化碳的物质",
       "explain": "实验室用大理石（碳酸钙）与稀盐酸反应制二氧化碳，同时生成氯化钙和水。",
@@ -558,7 +558,7 @@
     },
     {
       "id": "tm-u07-k007",
-      "knowledgePointId": "chemistry.g9.v1.u07.k007",
+      "knowledgePointId": "chemistry.g9.v1.u07.k023",
       "level": 1,
       "title": "三合一消除：化石燃料燃烧带来的气体",
       "explain": "化石燃料燃烧会排出二氧化硫、二氧化氮等气体，溶于雨水形成酸雨；燃烧还产生二氧化碳，增强温室效应。",
@@ -588,7 +588,7 @@
     },
     {
       "id": "tm-u06-k005",
-      "knowledgePointId": "chemistry.g9.v1.u06.k005",
+      "knowledgePointId": "chemistry.g9.v1.u06.k023",
       "level": 1,
       "title": "三合一消除：二氧化碳的检验与水反应",
       "explain": "二氧化碳通入澄清石灰水，生成碳酸钙使石灰水变浑浊，这是检验二氧化碳的方法；二氧化碳溶于水生成碳酸，使紫色石蕊变红。",
@@ -618,7 +618,7 @@
     },
     {
       "id": "tm-u05-k001",
-      "knowledgePointId": "chemistry.g9.v1.u05.k001",
+      "knowledgePointId": "chemistry.g9.v1.u05.k010",
       "level": 1,
       "title": "三合一消除：质量守恒中的镁燃烧",
       "explain": "镁与氧气反应生成氧化镁，参加反应的镁和氧气的质量总和，等于生成的氧化镁的质量，这就是质量守恒定律。",
@@ -648,7 +648,7 @@
     },
     {
       "id": "tm-u05-k004",
-      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "knowledgePointId": "chemistry.g9.v1.u05.k007",
       "level": 1,
       "title": "三合一消除：化学方程式里的氢气燃烧",
       "explain": "化学方程式 2H₂ + O₂ 点燃 2H₂O 表示：氢气和氧气在点燃条件下反应生成水，还能读出各物质之间的粒子个数比和质量比。",
@@ -678,7 +678,7 @@
     },
     {
       "id": "tm-u07-k004",
-      "knowledgePointId": "chemistry.g9.v1.u07.k004",
+      "knowledgePointId": "chemistry.g9.v1.u07.k005",
       "level": 1,
       "title": "三合一消除：碳燃烧得到什么",
       "explain": "含碳燃料燃烧时，氧气充足生成二氧化碳，氧气不足就不充分燃烧，会生成有毒的一氧化碳，还浪费燃料。",
@@ -708,7 +708,7 @@
     },
     {
       "id": "tm-u07-k008",
-      "knowledgePointId": "chemistry.g9.v1.u07.k008",
+      "knowledgePointId": "chemistry.g9.v1.u07.k018",
       "level": 1,
       "title": "三合一消除：乙醇、沼气与氢气",
       "explain": "乙醇、沼气（主要成分甲烷）、氢气都是教材介绍的新能源：乙醇可由粮食发酵得到，沼气来自秸秆粪便发酵，氢气燃烧只生成水、最清洁。",
@@ -798,7 +798,7 @@
     },
     {
       "id": "tm-u04-k004",
-      "knowledgePointId": "chemistry.g9.v1.u04.k004",
+      "knowledgePointId": "chemistry.g9.v1.u04.k013",
       "level": 1,
       "title": "三合一消除：净水方法、作用、图",
       "explain": "过滤、活性炭吸附、蒸馏是三种常见净水方法，各自除掉的东西不一样。",
@@ -828,7 +828,7 @@
     },
     {
       "id": "tm-u04-k001",
-      "knowledgePointId": "chemistry.g9.v1.u04.k001",
+      "knowledgePointId": "chemistry.g9.v1.u04.k010",
       "level": 1,
       "title": "三合一消除：水资源现状与保护",
       "explain": "地球上水很多，但淡水很少，所以要节约用水、防治水体污染。",
@@ -864,7 +864,7 @@
     },
     {
       "id": "tm-u01-k001",
-      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "knowledgePointId": "chemistry.g9.v1.u01.k008",
       "level": 1,
       "title": "三合一消除：变化实例、判断依据、图",
       "explain": "判断物理变化还是化学变化，关键看有没有生成新物质。",
@@ -876,7 +876,7 @@
     },
     {
       "id": "tm-u01-k002-b",
-      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "knowledgePointId": "chemistry.g9.v1.u01.k025",
       "level": 1,
       "title": "三合一消除：加热与取药仪器、用途、图",
       "explain": "酒精灯用来加热，胶头滴管吸取和滴加少量液体，药匙取用粉末状固体药品。",
@@ -900,7 +900,7 @@
     },
     {
       "id": "tm-u02-k005-b",
-      "knowledgePointId": "chemistry.g9.v1.u02.k005",
+      "knowledgePointId": "chemistry.g9.v1.u02.k019",
       "level": 1,
       "title": "三合一消除：空气成分、体积分数、图",
       "explain": "空气是混合物，按体积分数计，氮气约占 78%，氧气约占 21%，稀有气体等约占 1%。",
@@ -912,7 +912,7 @@
     },
     {
       "id": "tm-u02-k004",
-      "knowledgePointId": "chemistry.g9.v1.u02.k004",
+      "knowledgePointId": "chemistry.g9.v1.u02.k028",
       "level": 1,
       "title": "三合一消除：硫、木炭、铁丝在氧气中燃烧的现象、图",
       "explain": "硫在氧气中燃烧发出明亮的蓝紫色火焰，木炭发出白光，铁丝剧烈燃烧、火星四射（课本 P39–40）。",
@@ -936,7 +936,7 @@
     },
     {
       "id": "tm-u07-k002",
-      "knowledgePointId": "chemistry.g9.v1.u07.k002",
+      "knowledgePointId": "chemistry.g9.v1.u07.k010",
       "level": 1,
       "title": "三合一消除：灭火原理、做法、图",
       "explain": "灭火就是破坏燃烧的条件：清除可燃物、隔绝氧气（或空气）、降温到着火点以下。",
@@ -948,7 +948,7 @@
     },
     {
       "id": "tm-u07-k003",
-      "knowledgePointId": "chemistry.g9.v1.u07.k003",
+      "knowledgePointId": "chemistry.g9.v1.u07.k012",
       "level": 1,
       "title": "三合一消除：易燃易爆场所、安全做法、图",
       "explain": "可燃性气体或粉尘与空气混合，遇明火可能发生爆炸，所以这些场所要严禁烟火、注意通风。",
@@ -972,7 +972,7 @@
     },
     {
       "id": "tm-u06-k007",
-      "knowledgePointId": "chemistry.g9.v1.u06.k007",
+      "knowledgePointId": "chemistry.g9.v1.u06.k024",
       "level": 1,
       "title": "三合一消除：一氧化碳、干冰、二氧化碳",
       "explain": "一氧化碳有毒；干冰是固态二氧化碳，升华时吸热，可用于人工降雨；二氧化碳能使澄清石灰水变浑浊。",
@@ -984,7 +984,7 @@
     },
     {
       "id": "tm-u06-k003",
-      "knowledgePointId": "chemistry.g9.v1.u06.k003",
+      "knowledgePointId": "chemistry.g9.v1.u06.k015",
       "level": 1,
       "title": "三合一消除：碳的稳定性与还原性",
       "explain": "常温下碳的化学性质不活泼，所以碳素墨水写的字能长久保存；高温下碳能与氧化铜反应，使黑色粉末变红，说明碳有还原性；碳在氧气中充分燃烧生成二氧化碳。",
@@ -1008,7 +1008,7 @@
     },
     {
       "id": "tm-u05-k003",
-      "knowledgePointId": "chemistry.g9.v1.u05.k003",
+      "knowledgePointId": "chemistry.g9.v1.u05.k011",
       "level": 1,
       "title": "三合一消除：有气体参加或生成的反应怎么称质量",
       "explain": "有气体参加或生成的反应，要在密闭容器中验证；敞口称量时，气体跑出去或空气中的气体进来，天平读数会变化，但质量守恒定律依然成立。",
@@ -1020,7 +1020,7 @@
     },
     {
       "id": "tm-u05-k002",
-      "knowledgePointId": "chemistry.g9.v1.u05.k002",
+      "knowledgePointId": "chemistry.g9.v1.u05.k003",
       "level": 1,
       "title": "三合一消除：质量守恒的微观原因",
       "explain": "化学反应的实质是分子分成原子、原子重新组合。反应前后原子的种类、数目、质量都不变，所以物质的总质量不变；分子的种类一定改变。",
@@ -1032,7 +1032,7 @@
     },
     {
       "id": "tm-u03-k002",
-      "knowledgePointId": "chemistry.g9.v1.u03.k002",
+      "knowledgePointId": "chemistry.g9.v1.u03.k013",
       "level": 1,
       "title": "三合一消除：分子间隔与物态变化",
       "explain": "分子之间有间隔。气体分子间隔大，容易被压缩；温度升高，分子间隔变大；水蒸气变成液态水，分子间隔变小。分子本身的大小不变。",
@@ -1056,7 +1056,7 @@
     },
     {
       "id": "tm-u03-k002-b",
-      "knowledgePointId": "chemistry.g9.v1.u03.k002",
+      "knowledgePointId": "chemistry.g9.v1.u03.k013",
       "level": 2,
       "title": "三合一消除：分子间隔的生活例子",
       "explain": "分子之间有间隔，物质三态变化、热胀冷缩、气体压缩，都是分子间隔改变的结果，分子本身大小不变。",
@@ -1068,7 +1068,7 @@
     },
     {
       "id": "tm-u03-k003",
-      "knowledgePointId": "chemistry.g9.v1.u03.k003",
+      "knowledgePointId": "chemistry.g9.v1.u03.k015",
       "level": 1,
       "title": "三合一消除：化学变化中的分子和原子",
       "explain": "化学变化中，分子可以再分成原子，原子重新组合成新分子。所以分子会变，原子不变；原子是化学变化中的最小粒子。",
@@ -1080,7 +1080,7 @@
     },
     {
       "id": "tm-u03-k003-b",
-      "knowledgePointId": "chemistry.g9.v1.u03.k003",
+      "knowledgePointId": "chemistry.g9.v1.u03.k015",
       "level": 2,
       "title": "三合一消除：水分解的微观过程",
       "explain": "化学变化的实质是分子分成原子，原子再重新组合成新分子。变化前后原子的种类和个数不变，变的是分子。",
@@ -1128,7 +1128,7 @@
     },
     {
       "id": "tm-u03-k007-b",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "knowledgePointId": "chemistry.g9.v1.u03.k027",
       "level": 2,
       "title": "三合一消除：汞、碘、锰的名称与符号",
       "explain": "每种元素都有固定的名称和符号，符号第一个字母大写，第二个字母小写。",
@@ -1140,7 +1140,7 @@
     },
     {
       "id": "tm-u03-k007-f",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "knowledgePointId": "chemistry.g9.v1.u03.k027",
       "level": 3,
       "title": "三合一消除：硅、磷、氟的名称与符号",
       "explain": "元素符号只有一个字母时要大写，硅是 Si（两个字母，第二个小写），磷是 P，氟是 F；别把磷 P 和硫 S 弄混。",
@@ -1152,7 +1152,7 @@
     },
     {
       "id": "tm-u02-k003",
-      "knowledgePointId": "chemistry.g9.v1.u02.k003",
+      "knowledgePointId": "chemistry.g9.v1.u02.k010",
       "level": 1,
       "title": "三合一消除：氧气的检验与验满",
       "explain": "检验氧气：把带火星的木条伸入集气瓶内，复燃就是氧气；验满：把带火星的木条放在集气瓶口，复燃说明已集满；氧气含量低（如空气）时木条不复燃。",
@@ -1176,7 +1176,7 @@
     },
     {
       "id": "tm-u07-k005",
-      "knowledgePointId": "chemistry.g9.v1.u07.k005",
+      "knowledgePointId": "chemistry.g9.v1.u07.k013",
       "level": 1,
       "title": "三合一消除：化学反应中的能量变化",
       "explain": "有的反应放出热量，有的反应吸收热量：燃料燃烧、生石灰与水反应放热，高温下碳与二氧化碳反应吸热。",
@@ -1188,7 +1188,7 @@
     },
     {
       "id": "tm-u04-k006-b",
-      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
       "level": 2,
       "title": "三合一消除：更多物质的名称、化学式、图",
       "explain": "化学式用元素符号和数字表示物质的组成：单质如 N₂，化合物按“某化某”读，如 MgO、SO₂。",
@@ -1224,7 +1224,7 @@
     },
     {
       "id": "tm-u03-k008",
-      "knowledgePointId": "chemistry.g9.v1.u03.k008",
+      "knowledgePointId": "chemistry.g9.v1.u03.k025",
       "level": 1,
       "title": "三合一消除：相对原子质量",
       "explain": "相对原子质量是以碳 12 原子质量的 1/12 为标准得到的比值，约等于质子数加中子数，单位是 1（一般不写）。",
@@ -1248,7 +1248,7 @@
     },
     {
       "id": "tm-u04-k008",
-      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "knowledgePointId": "chemistry.g9.v1.u04.k024",
       "level": 1,
       "title": "三合一消除：化合价的规律与计算",
       "explain": "单质中元素化合价为 0，化合物中各元素化合价的代数和为 0；氢通常为 +1，氧通常为 -2。",
@@ -1260,7 +1260,7 @@
     },
     {
       "id": "tm-u04-k008-b",
-      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "knowledgePointId": "chemistry.g9.v1.u04.k024",
       "level": 2,
       "title": "三合一消除：算出元素的化合价",
       "explain": "用“代数和为 0”求化合价：先写出已知的氢 +1、氧 -2、钠 +1，再算出未知元素。",
@@ -1320,7 +1320,7 @@
     },
     {
       "id": "tm-u04-k004-hard",
-      "knowledgePointId": "chemistry.g9.v1.u04.k004",
+      "knowledgePointId": "chemistry.g9.v1.u04.k014",
       "level": 1,
       "title": "三合一消除：硬水与软水的区分和转化",
       "explain": "用肥皂水可以区分硬水和软水；生活中煮沸、实验室蒸馏都能降低水的硬度。",
@@ -1332,7 +1332,7 @@
     },
     {
       "id": "tm-u06-k010",
-      "knowledgePointId": "chemistry.g9.v1.u06.k010",
+      "knowledgePointId": "chemistry.g9.v1.u06.k028",
       "level": 1,
       "title": "三合一消除：碳达峰与碳中和",
       "explain": "碳达峰是排放量升到最高点后不再增长；碳中和是排放量与吸收量相互抵消。",
@@ -1344,7 +1344,7 @@
     },
     {
       "id": "tm-u03-k009",
-      "knowledgePointId": "chemistry.g9.v1.u03.k009",
+      "knowledgePointId": "chemistry.g9.v1.u03.k027",
       "level": 1,
       "title": "三合一消除：元素周期表与元素符号",
       "explain": "元素周期表的横行叫周期，纵列叫族；元素符号第一个字母大写，第二个字母小写。",
@@ -1368,7 +1368,7 @@
     },
     {
       "id": "tm-u02-k015",
-      "knowledgePointId": "chemistry.g9.v1.u02.k015",
+      "knowledgePointId": "chemistry.g9.v1.u02.k021",
       "level": 1,
       "title": "三合一消除：数字化实验测氧气含量",
       "explain": "密闭容器中红磷燃烧，传感器记录氧气含量、温度、压强的变化，三条曲线各讲一件事。",
@@ -1380,7 +1380,7 @@
     },
     {
       "id": "tm-u02-k012",
-      "knowledgePointId": "chemistry.g9.v1.u02.k012",
+      "knowledgePointId": "chemistry.g9.v1.u02.k006",
       "level": 1,
       "title": "三合一消除：微型空气质量检测站",
       "explain": "自制微型空气质量检测站：先看清检测对象，再认常见污染物，最后规范记录数据并处理结果。",
@@ -1404,7 +1404,7 @@
     },
     {
       "id": "tm-u01-k001-b",
-      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "knowledgePointId": "chemistry.g9.v1.u01.k011",
       "level": 1,
       "title": "三合一消除：物理性质与化学性质",
       "explain": "不需要发生化学变化就能表现出来的是物理性质，要通过化学变化才能表现出来的是化学性质。",
@@ -1416,7 +1416,7 @@
     },
     {
       "id": "tm-u01-k002-d",
-      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "knowledgePointId": "chemistry.g9.v1.u01.k022",
       "level": 2,
       "title": "三合一消除：药品取用与量筒读数",
       "explain": "取块状固体用镊子，倾倒液体时标签向着手心，用量筒量液体时视线与凹液面最低处保持水平。",
@@ -1452,7 +1452,7 @@
     },
     {
       "id": "tm-u01-k002-f",
-      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "knowledgePointId": "chemistry.g9.v1.u01.k020",
       "level": 3,
       "title": "三合一消除：化学实验“三不”原则",
       "explain": "实验室里不用手直接接触药品、不凑近容器口闻气味、不尝任何药品的味道。",
@@ -1464,7 +1464,7 @@
     },
     {
       "id": "tm-u01-k001-d",
-      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "knowledgePointId": "chemistry.g9.v1.u01.k008",
       "level": 1,
       "title": "三合一消除：生活中的物理变化与化学变化",
       "explain": "判断变化类型，看变化中有没有生成新物质：没有是物理变化，有是化学变化。",
@@ -1476,7 +1476,7 @@
     },
     {
       "id": "tm-u01-k001-e",
-      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "knowledgePointId": "chemistry.g9.v1.u01.k009",
       "level": 1,
       "title": "三合一消除：化学变化的常见现象",
       "explain": "化学变化常伴随发光放热、颜色改变、产生气体或生成沉淀等现象，这些现象可帮助判断，但根本依据是有没有生成新物质。",
@@ -1488,7 +1488,7 @@
     },
     {
       "id": "tm-u01-k002-g",
-      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "knowledgePointId": "chemistry.g9.v1.u01.k020",
       "level": 1,
       "title": "三合一消除：药品存放用什么瓶",
       "explain": "固体药品放在广口瓶里，液体药品放在细口瓶里，气体放在集气瓶里并盖好玻璃片，这样取用方便又安全。",
@@ -1500,7 +1500,7 @@
     },
     {
       "id": "tm-u05-k002-b",
-      "knowledgePointId": "chemistry.g9.v1.u05.k002",
+      "knowledgePointId": "chemistry.g9.v1.u05.k011",
       "level": 2,
       "title": "三合一消除：天平为什么会不平衡",
       "explain": "质量守恒定律对所有化学反应都成立。天平不平衡，是因为有气体跑掉了，或者有气体参加了反应没有称进去，不是质量凭空多了或少了。",
@@ -1512,7 +1512,7 @@
     },
     {
       "id": "tm-u05-k001-b",
-      "knowledgePointId": "chemistry.g9.v1.u05.k001",
+      "knowledgePointId": "chemistry.g9.v1.u05.k003",
       "level": 2,
       "title": "三合一消除：化学反应前后什么变什么不变",
       "explain": "化学反应前后，原子的种类、数目和物质的总质量不变；分子的种类一定改变，因为生成了新物质。",
@@ -1542,7 +1542,7 @@
     },
     {
       "id": "tm-u05-k003-b",
-      "knowledgePointId": "chemistry.g9.v1.u05.k003",
+      "knowledgePointId": "chemistry.g9.v1.u05.k011",
       "level": 2,
       "title": "三合一消除：验证质量守恒怎么选装置",
       "explain": "验证质量守恒定律，有气体参加或生成的反应必须用密闭装置；没有气体参与的反应，敞口装置也可以。",
@@ -1572,7 +1572,7 @@
     },
     {
       "id": "tm-u05-k004-b",
-      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "knowledgePointId": "chemistry.g9.v1.u05.k007",
       "level": 2,
       "title": "三合一消除：从方程式读出镁燃烧的信息",
       "explain": "化学方程式 2Mg + O₂ 点燃 2MgO 能读出反应条件、粒子个数比和各物质的质量比。",
@@ -1632,7 +1632,7 @@
     },
     {
       "id": "tm-u05-k006-b",
-      "knowledgePointId": "chemistry.g9.v1.u05.k006",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "level": 2,
       "title": "三合一消除：写电解水的方程式",
       "explain": "书写 2H₂O 2H₂↑ + O₂↑ 时，要注明通电条件、配平系数、两种气体都标「↑」。",
@@ -1662,7 +1662,7 @@
     },
     {
       "id": "tm-u05-k007-b",
-      "knowledgePointId": "chemistry.g9.v1.u05.k007",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "level": 2,
       "title": "三合一消除：方程式计算的书写要点",
       "explain": "做方程式计算时，先写配平的方程式，再在化学式下写质量比，代入的已知量要是纯净物的质量并带单位。",
@@ -1692,7 +1692,7 @@
     },
     {
       "id": "tm-u05-k008-b",
-      "knowledgePointId": "chemistry.g9.v1.u05.k008",
+      "knowledgePointId": "chemistry.g9.v1.u05.k009",
       "level": 2,
       "title": "三合一消除：氢气燃烧的质量比",
       "explain": "2H₂ + O₂ 点燃 2H₂O 中，质量比等于相对分子质量乘系数之比：(2×2) : 32 : (2×18) = 4 : 32 : 36。",
@@ -1752,7 +1752,7 @@
     },
     {
       "id": "tm-u07-k001-b",
-      "knowledgePointId": "chemistry.g9.v1.u07.k001",
+      "knowledgePointId": "chemistry.g9.v1.u07.k005",
       "level": 2,
       "title": "三合一消除：燃料与燃烧产物",
       "explain": "燃料燃烧的产物由所含元素和氧气是否充足决定：氢气只生成水，含碳燃料充分燃烧生成二氧化碳，不充分时可能生成一氧化碳。",
@@ -1782,7 +1782,7 @@
     },
     {
       "id": "tm-u07-k002-b",
-      "knowledgePointId": "chemistry.g9.v1.u07.k002",
+      "knowledgePointId": "chemistry.g9.v1.u07.k010",
       "level": 2,
       "title": "三合一消除：生活中的灭火做法",
       "explain": "不同场合灭火，用的原理不同：盖灯帽是隔绝氧气，用水喷淋是降温到着火点以下，拆掉旁边的木棚是清除可燃物。",
@@ -1812,7 +1812,7 @@
     },
     {
       "id": "tm-u06-k004-b",
-      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "knowledgePointId": "chemistry.g9.v1.u06.k023",
       "level": 2,
       "title": "三合一消除：二氧化碳的性质与现象",
       "explain": "二氧化碳能使澄清石灰水变浑浊、使紫色石蕊溶液变红，还不燃烧也不支持燃烧、密度比空气大，所以能灭火。",
@@ -1872,7 +1872,7 @@
     },
     {
       "id": "tm-u07-k003-b",
-      "knowledgePointId": "chemistry.g9.v1.u07.k003",
+      "knowledgePointId": "chemistry.g9.v1.u07.k012",
       "level": 2,
       "title": "三合一消除：易燃易爆场所的防爆做法",
       "explain": "可燃性气体或粉尘在有限空间里遇到明火会爆炸：煤矿要通风、烟花厂不带火种、液化气罐要远离火源，都是为了不让可燃物与火源同时出现。",
@@ -1897,6 +1897,99 @@
           "symbol": "远离火源、不暴晒",
           "picture": "🛢️",
           "reason": "液化气是可燃性气体，漏出遇火会爆炸；受热压强变大也有危险，所以要远离火源、避免暴晒。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u05-k002-tw",
+      "knowledgePointId": "chemistry.g9.v1.u05.k003",
+      "level": 1,
+      "title": "三合一消除：质量守恒的微观原因（换一关）",
+      "explain": "化学反应的实质是原子重新组合：原子的质量、元素的种类都不变，所以总质量不变；物质的种类一定改变。",
+      "twinOnly": true,
+      "groups": [
+        {
+          "id": "tw-atom-mass",
+          "name": "原子的质量",
+          "symbol": "与反应前相等",
+          "picture": "⚖️",
+          "reason": "反应只是原子重新组合，原子的种类、数目和每个原子的质量都没有变，所以总质量也不变。"
+        },
+        {
+          "id": "tw-element-kind",
+          "name": "元素的种类",
+          "symbol": "反应前后不变",
+          "picture": "🔤",
+          "reason": "反应前后原子种类不变，所以元素的种类也不变。"
+        },
+        {
+          "id": "tw-substance-kind",
+          "name": "物质的种类",
+          "symbol": "反应前后一定改变",
+          "picture": "🔀",
+          "reason": "反应生成了新物质，所以物质的种类一定改变。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u05-k001-b-tw",
+      "knowledgePointId": "chemistry.g9.v1.u05.k003",
+      "level": 2,
+      "title": "三合一消除：化学反应前后什么变什么不变（换一关）",
+      "explain": "化学反应前后，元素的质量不变，分子的种类一定改变，分子的数目可能改变。",
+      "twinOnly": true,
+      "groups": [
+        {
+          "id": "tw2-element-mass",
+          "name": "元素的质量",
+          "symbol": "反应前后不变",
+          "picture": "⚖️",
+          "reason": "原子的种类、数目和质量都不变，所以每种元素的质量也不变。"
+        },
+        {
+          "id": "tw2-molecule-num",
+          "name": "分子的数目",
+          "symbol": "可能改变",
+          "picture": "🔢",
+          "reason": "有的反应前后分子数目相等，有的增多或减少，所以分子数目可能改变。"
+        },
+        {
+          "id": "tw2-molecule-kind",
+          "name": "分子的种类",
+          "symbol": "一定改变",
+          "picture": "🔀",
+          "reason": "旧分子拆成原子后重新组成新分子，所以分子种类一定改变。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u05-k006-tw",
+      "knowledgePointId": "chemistry.g9.v1.u05.k006",
+      "level": 1,
+      "title": "三合一消除：配平、沉淀符号与等号（换一关）",
+      "explain": "化学方程式用等号连接两边，等号两边每种原子的个数相等；配平的系数写成最简整数比；溶液中生成沉淀，在沉淀的化学式后标「↓」。",
+      "twinOnly": true,
+      "groups": [
+        {
+          "id": "tw-eq-equal",
+          "name": "等号",
+          "symbol": "两边原子个数相等",
+          "picture": "⚖️",
+          "reason": "化学方程式用等号连接反应物和生成物，等号两边每种原子的个数相等，体现质量守恒。"
+        },
+        {
+          "id": "tw-eq-coef",
+          "name": "系数",
+          "symbol": "写成最简整数比",
+          "picture": "🔢",
+          "reason": "配平后的系数要化成最简整数比，且只能改系数，不能改化学式里的小数字。"
+        },
+        {
+          "id": "tw-eq-ppt",
+          "name": "沉淀符号",
+          "symbol": "↓",
+          "picture": "⬇️",
+          "reason": "溶液中的反应，反应物没有固体而生成物中有固体沉淀时，在沉淀的化学式后标「↓」。"
         }
       ]
     }

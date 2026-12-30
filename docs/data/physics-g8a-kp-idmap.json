@@ -1,0 +1,1036 @@
+{
+ "subject": "physics",
+ "edition": "pep-g8a",
+ "map": [
+  {
+   "mapId": "1.1.1",
+   "serviceId": "physics.g8.v1.u01.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "1.1.2",
+   "serviceId": "physics.g8.v1.u01.k011",
+   "class": "A"
+  },
+  {
+   "mapId": "1.1.3",
+   "serviceId": "physics.g8.v1.u01.k012",
+   "class": "A"
+  },
+  {
+   "mapId": "1.1.4",
+   "serviceId": "physics.g8.v1.u01.k013",
+   "class": "A"
+  },
+  {
+   "mapId": "1.1.5",
+   "serviceId": "physics.g8.v1.u01.k014",
+   "class": "C"
+  },
+  {
+   "mapId": "1.1.6",
+   "serviceId": "physics.g8.v1.u01.k015",
+   "class": "A"
+  },
+  {
+   "mapId": "1.1.7",
+   "serviceId": "physics.g8.v1.u01.k016",
+   "class": "B"
+  },
+  {
+   "mapId": "1.1.8",
+   "serviceId": "physics.g8.v1.u01.k017",
+   "class": "A"
+  },
+  {
+   "mapId": "1.1.9",
+   "serviceId": "physics.g8.v1.u01.k018",
+   "class": "C"
+  },
+  {
+   "mapId": "1.1.10",
+   "serviceId": "physics.g8.v1.u01.k037",
+   "class": "C"
+  },
+  {
+   "mapId": "1.1.11",
+   "serviceId": "physics.g8.v1.u01.k038",
+   "class": "A"
+  },
+  {
+   "mapId": "1.2.1",
+   "serviceId": "physics.g8.v1.u01.k019",
+   "class": "A"
+  },
+  {
+   "mapId": "1.2.2",
+   "serviceId": "physics.g8.v1.u01.k020",
+   "class": "A"
+  },
+  {
+   "mapId": "1.2.3",
+   "serviceId": "physics.g8.v1.u01.k021",
+   "class": "A"
+  },
+  {
+   "mapId": "1.2.4",
+   "serviceId": "physics.g8.v1.u01.k022",
+   "class": "A"
+  },
+  {
+   "mapId": "1.3.1",
+   "serviceId": "physics.g8.v1.u01.k023",
+   "class": "A"
+  },
+  {
+   "mapId": "1.3.2",
+   "serviceId": "physics.g8.v1.u01.k024",
+   "class": "A"
+  },
+  {
+   "mapId": "1.3.3",
+   "serviceId": "physics.g8.v1.u01.k025",
+   "class": "A"
+  },
+  {
+   "mapId": "1.3.4",
+   "serviceId": "physics.g8.v1.u01.k026",
+   "class": "A"
+  },
+  {
+   "mapId": "1.3.5",
+   "serviceId": "physics.g8.v1.u01.k027",
+   "class": "A"
+  },
+  {
+   "mapId": "1.3.6",
+   "serviceId": "physics.g8.v1.u01.k028",
+   "class": "A"
+  },
+  {
+   "mapId": "1.3.7",
+   "serviceId": "physics.g8.v1.u01.k029",
+   "class": "A"
+  },
+  {
+   "mapId": "1.3.8",
+   "serviceId": "physics.g8.v1.u01.k030",
+   "class": "A"
+  },
+  {
+   "mapId": "1.3.9",
+   "serviceId": "physics.g8.v1.u01.k031",
+   "class": "C"
+  },
+  {
+   "mapId": "1.3.10",
+   "serviceId": "physics.g8.v1.u01.k039",
+   "class": "B"
+  },
+  {
+   "mapId": "1.4.1",
+   "serviceId": "physics.g8.v1.u01.k032",
+   "class": "A"
+  },
+  {
+   "mapId": "1.4.2",
+   "serviceId": "physics.g8.v1.u01.k033",
+   "class": "A"
+  },
+  {
+   "mapId": "1.4.3",
+   "serviceId": "physics.g8.v1.u01.k034",
+   "class": "A"
+  },
+  {
+   "mapId": "1.4.4",
+   "serviceId": "physics.g8.v1.u01.k035",
+   "class": "A"
+  },
+  {
+   "mapId": "1.4.5",
+   "serviceId": "physics.g8.v1.u01.k036",
+   "class": "C"
+  },
+  {
+   "mapId": "2.1.1",
+   "serviceId": "physics.g8.v1.u02.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "2.1.2",
+   "serviceId": "physics.g8.v1.u02.k011",
+   "class": "C"
+  },
+  {
+   "mapId": "2.1.3",
+   "serviceId": "physics.g8.v1.u02.k012",
+   "class": "A"
+  },
+  {
+   "mapId": "2.1.4",
+   "serviceId": "physics.g8.v1.u02.k013",
+   "class": "A"
+  },
+  {
+   "mapId": "2.1.5",
+   "serviceId": "physics.g8.v1.u02.k014",
+   "class": "A"
+  },
+  {
+   "mapId": "2.1.6",
+   "serviceId": "physics.g8.v1.u02.k015",
+   "class": "A"
+  },
+  {
+   "mapId": "2.1.7",
+   "serviceId": "physics.g8.v1.u02.k016",
+   "class": "A"
+  },
+  {
+   "mapId": "2.1.8",
+   "serviceId": "physics.g8.v1.u02.k017",
+   "class": "C"
+  },
+  {
+   "mapId": "2.1.9",
+   "serviceId": "physics.g8.v1.u02.k047",
+   "class": "A"
+  },
+  {
+   "mapId": "2.1.10",
+   "serviceId": "physics.g8.v1.u02.k048",
+   "class": "C"
+  },
+  {
+   "mapId": "2.1.11",
+   "serviceId": "physics.g8.v1.u02.k049",
+   "class": "C"
+  },
+  {
+   "mapId": "2.2.1",
+   "serviceId": "physics.g8.v1.u02.k018",
+   "class": "A"
+  },
+  {
+   "mapId": "2.2.2",
+   "serviceId": "physics.g8.v1.u02.k019",
+   "class": "A"
+  },
+  {
+   "mapId": "2.2.3",
+   "serviceId": "physics.g8.v1.u02.k020",
+   "class": "A"
+  },
+  {
+   "mapId": "2.2.4",
+   "serviceId": "physics.g8.v1.u02.k021",
+   "class": "B"
+  },
+  {
+   "mapId": "2.2.5",
+   "serviceId": "physics.g8.v1.u02.k022",
+   "class": "C"
+  },
+  {
+   "mapId": "2.2.6",
+   "serviceId": "physics.g8.v1.u02.k023",
+   "class": "A"
+  },
+  {
+   "mapId": "2.2.7",
+   "serviceId": "physics.g8.v1.u02.k024",
+   "class": "A"
+  },
+  {
+   "mapId": "2.2.8",
+   "serviceId": "physics.g8.v1.u02.k025",
+   "class": "A"
+  },
+  {
+   "mapId": "2.2.9",
+   "serviceId": "physics.g8.v1.u02.k026",
+   "class": "C"
+  },
+  {
+   "mapId": "2.2.10",
+   "serviceId": "physics.g8.v1.u02.k050",
+   "class": "C"
+  },
+  {
+   "mapId": "2.3.1",
+   "serviceId": "physics.g8.v1.u02.k027",
+   "class": "A"
+  },
+  {
+   "mapId": "2.3.2",
+   "serviceId": "physics.g8.v1.u02.k028",
+   "class": "A"
+  },
+  {
+   "mapId": "2.3.3",
+   "serviceId": "physics.g8.v1.u02.k029",
+   "class": "A"
+  },
+  {
+   "mapId": "2.3.4",
+   "serviceId": "physics.g8.v1.u02.k030",
+   "class": "A"
+  },
+  {
+   "mapId": "2.3.5",
+   "serviceId": "physics.g8.v1.u02.k031",
+   "class": "C"
+  },
+  {
+   "mapId": "2.3.6",
+   "serviceId": "physics.g8.v1.u02.k032",
+   "class": "A"
+  },
+  {
+   "mapId": "2.3.7",
+   "serviceId": "physics.g8.v1.u02.k033",
+   "class": "A"
+  },
+  {
+   "mapId": "2.3.8",
+   "serviceId": "physics.g8.v1.u02.k034",
+   "class": "A"
+  },
+  {
+   "mapId": "2.3.9",
+   "serviceId": "physics.g8.v1.u02.k035",
+   "class": "C"
+  },
+  {
+   "mapId": "2.4.1",
+   "serviceId": "physics.g8.v1.u02.k036",
+   "class": "A"
+  },
+  {
+   "mapId": "2.4.2",
+   "serviceId": "physics.g8.v1.u02.k037",
+   "class": "C"
+  },
+  {
+   "mapId": "2.4.3",
+   "serviceId": "physics.g8.v1.u02.k038",
+   "class": "A"
+  },
+  {
+   "mapId": "2.4.4",
+   "serviceId": "physics.g8.v1.u02.k039",
+   "class": "A"
+  },
+  {
+   "mapId": "2.4.5",
+   "serviceId": "physics.g8.v1.u02.k040",
+   "class": "A"
+  },
+  {
+   "mapId": "2.4.6",
+   "serviceId": "physics.g8.v1.u02.k041",
+   "class": "A"
+  },
+  {
+   "mapId": "2.4.7",
+   "serviceId": "physics.g8.v1.u02.k042",
+   "class": "A"
+  },
+  {
+   "mapId": "2.5.1",
+   "serviceId": "physics.g8.v1.u02.k043",
+   "class": "A"
+  },
+  {
+   "mapId": "2.5.2",
+   "serviceId": "physics.g8.v1.u02.k044",
+   "class": "A"
+  },
+  {
+   "mapId": "2.5.3",
+   "serviceId": "physics.g8.v1.u02.k045",
+   "class": "A"
+  },
+  {
+   "mapId": "2.5.4",
+   "serviceId": "physics.g8.v1.u02.k046",
+   "class": "A"
+  },
+  {
+   "mapId": "3.1.1",
+   "serviceId": "physics.g8.v1.u03.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "3.1.2",
+   "serviceId": "physics.g8.v1.u03.k011",
+   "class": "A"
+  },
+  {
+   "mapId": "3.1.3",
+   "serviceId": "physics.g8.v1.u03.k012",
+   "class": "A"
+  },
+  {
+   "mapId": "3.1.4",
+   "serviceId": "physics.g8.v1.u03.k013",
+   "class": "A"
+  },
+  {
+   "mapId": "3.1.5",
+   "serviceId": "physics.g8.v1.u03.k014",
+   "class": "A"
+  },
+  {
+   "mapId": "3.1.6",
+   "serviceId": "physics.g8.v1.u03.k015",
+   "class": "C"
+  },
+  {
+   "mapId": "3.1.7",
+   "serviceId": "physics.g8.v1.u03.k016",
+   "class": "C"
+  },
+  {
+   "mapId": "3.1.8",
+   "serviceId": "physics.g8.v1.u03.k017",
+   "class": "C"
+  },
+  {
+   "mapId": "3.1.9",
+   "serviceId": "physics.g8.v1.u03.k051",
+   "class": "C"
+  },
+  {
+   "mapId": "3.2.1",
+   "serviceId": "physics.g8.v1.u03.k018",
+   "class": "A"
+  },
+  {
+   "mapId": "3.2.2",
+   "serviceId": "physics.g8.v1.u03.k019",
+   "class": "A"
+  },
+  {
+   "mapId": "3.2.3",
+   "serviceId": "physics.g8.v1.u03.k020",
+   "class": "A"
+  },
+  {
+   "mapId": "3.2.4",
+   "serviceId": "physics.g8.v1.u03.k021",
+   "class": "A"
+  },
+  {
+   "mapId": "3.2.5",
+   "serviceId": "physics.g8.v1.u03.k022",
+   "class": "A"
+  },
+  {
+   "mapId": "3.2.6",
+   "serviceId": "physics.g8.v1.u03.k023",
+   "class": "C"
+  },
+  {
+   "mapId": "3.2.7",
+   "serviceId": "physics.g8.v1.u03.k024",
+   "class": "A"
+  },
+  {
+   "mapId": "3.2.8",
+   "serviceId": "physics.g8.v1.u03.k025",
+   "class": "C"
+  },
+  {
+   "mapId": "3.3.1",
+   "serviceId": "physics.g8.v1.u03.k026",
+   "class": "B"
+  },
+  {
+   "mapId": "3.3.2",
+   "serviceId": "physics.g8.v1.u03.k027",
+   "class": "A"
+  },
+  {
+   "mapId": "3.3.3",
+   "serviceId": "physics.g8.v1.u03.k028",
+   "class": "A"
+  },
+  {
+   "mapId": "3.3.4",
+   "serviceId": "physics.g8.v1.u03.k029",
+   "class": "B"
+  },
+  {
+   "mapId": "3.3.5",
+   "serviceId": "physics.g8.v1.u03.k030",
+   "class": "C"
+  },
+  {
+   "mapId": "3.3.6",
+   "serviceId": "physics.g8.v1.u03.k031",
+   "class": "A"
+  },
+  {
+   "mapId": "3.3.7",
+   "serviceId": "physics.g8.v1.u03.k032",
+   "class": "C"
+  },
+  {
+   "mapId": "3.3.8",
+   "serviceId": "physics.g8.v1.u03.k033",
+   "class": "A"
+  },
+  {
+   "mapId": "3.3.9",
+   "serviceId": "physics.g8.v1.u03.k034",
+   "class": "A"
+  },
+  {
+   "mapId": "3.3.10",
+   "serviceId": "physics.g8.v1.u03.k035",
+   "class": "A"
+  },
+  {
+   "mapId": "3.3.11",
+   "serviceId": "physics.g8.v1.u03.k036",
+   "class": "A"
+  },
+  {
+   "mapId": "3.3.12",
+   "serviceId": "physics.g8.v1.u03.k037",
+   "class": "A"
+  },
+  {
+   "mapId": "3.3.13",
+   "serviceId": "physics.g8.v1.u03.k038",
+   "class": "A"
+  },
+  {
+   "mapId": "3.3.14",
+   "serviceId": "physics.g8.v1.u03.k039",
+   "class": "C"
+  },
+  {
+   "mapId": "3.4.1",
+   "serviceId": "physics.g8.v1.u03.k040",
+   "class": "A"
+  },
+  {
+   "mapId": "3.4.2",
+   "serviceId": "physics.g8.v1.u03.k041",
+   "class": "A"
+  },
+  {
+   "mapId": "3.4.3",
+   "serviceId": "physics.g8.v1.u03.k042",
+   "class": "A"
+  },
+  {
+   "mapId": "3.4.4",
+   "serviceId": "physics.g8.v1.u03.k043",
+   "class": "A"
+  },
+  {
+   "mapId": "3.4.5",
+   "serviceId": "physics.g8.v1.u03.k044",
+   "class": "A"
+  },
+  {
+   "mapId": "3.4.6",
+   "serviceId": "physics.g8.v1.u03.k045",
+   "class": "A"
+  },
+  {
+   "mapId": "3.4.7",
+   "serviceId": "physics.g8.v1.u03.k046",
+   "class": "C"
+  },
+  {
+   "mapId": "3.4.8",
+   "serviceId": "physics.g8.v1.u03.k052",
+   "class": "C"
+  },
+  {
+   "mapId": "3.5.1",
+   "serviceId": "physics.g8.v1.u03.k047",
+   "class": "A"
+  },
+  {
+   "mapId": "3.5.2",
+   "serviceId": "physics.g8.v1.u03.k048",
+   "class": "A"
+  },
+  {
+   "mapId": "3.5.3",
+   "serviceId": "physics.g8.v1.u03.k049",
+   "class": "A"
+  },
+  {
+   "mapId": "3.5.4",
+   "serviceId": "physics.g8.v1.u03.k050",
+   "class": "A"
+  },
+  {
+   "mapId": "4.1.1",
+   "serviceId": "physics.g8.v1.u04.k010",
+   "class": "B"
+  },
+  {
+   "mapId": "4.1.2",
+   "serviceId": "physics.g8.v1.u04.k011",
+   "class": "A"
+  },
+  {
+   "mapId": "4.1.3",
+   "serviceId": "physics.g8.v1.u04.k012",
+   "class": "A"
+  },
+  {
+   "mapId": "4.1.4",
+   "serviceId": "physics.g8.v1.u04.k013",
+   "class": "C"
+  },
+  {
+   "mapId": "4.1.5",
+   "serviceId": "physics.g8.v1.u04.k014",
+   "class": "A"
+  },
+  {
+   "mapId": "4.1.6",
+   "serviceId": "physics.g8.v1.u04.k015",
+   "class": "A"
+  },
+  {
+   "mapId": "4.1.7",
+   "serviceId": "physics.g8.v1.u04.k016",
+   "class": "B"
+  },
+  {
+   "mapId": "4.1.8",
+   "serviceId": "physics.g8.v1.u04.k017",
+   "class": "C"
+  },
+  {
+   "mapId": "4.2.1",
+   "serviceId": "physics.g8.v1.u04.k018",
+   "class": "A"
+  },
+  {
+   "mapId": "4.2.2",
+   "serviceId": "physics.g8.v1.u04.k019",
+   "class": "A"
+  },
+  {
+   "mapId": "4.2.3",
+   "serviceId": "physics.g8.v1.u04.k020",
+   "class": "A"
+  },
+  {
+   "mapId": "4.2.4",
+   "serviceId": "physics.g8.v1.u04.k021",
+   "class": "A"
+  },
+  {
+   "mapId": "4.2.5",
+   "serviceId": "physics.g8.v1.u04.k022",
+   "class": "A"
+  },
+  {
+   "mapId": "4.2.6",
+   "serviceId": "physics.g8.v1.u04.k023",
+   "class": "A"
+  },
+  {
+   "mapId": "4.2.7",
+   "serviceId": "physics.g8.v1.u04.k024",
+   "class": "C"
+  },
+  {
+   "mapId": "4.2.8",
+   "serviceId": "physics.g8.v1.u04.k042",
+   "class": "A"
+  },
+  {
+   "mapId": "4.3.1",
+   "serviceId": "physics.g8.v1.u04.k025",
+   "class": "A"
+  },
+  {
+   "mapId": "4.3.2",
+   "serviceId": "physics.g8.v1.u04.k026",
+   "class": "A"
+  },
+  {
+   "mapId": "4.3.3",
+   "serviceId": "physics.g8.v1.u04.k027",
+   "class": "A"
+  },
+  {
+   "mapId": "4.3.4",
+   "serviceId": "physics.g8.v1.u04.k028",
+   "class": "C"
+  },
+  {
+   "mapId": "4.3.5",
+   "serviceId": "physics.g8.v1.u04.k029",
+   "class": "C"
+  },
+  {
+   "mapId": "4.3.6",
+   "serviceId": "physics.g8.v1.u04.k043",
+   "class": "A"
+  },
+  {
+   "mapId": "4.4.1",
+   "serviceId": "physics.g8.v1.u04.k030",
+   "class": "A"
+  },
+  {
+   "mapId": "4.4.2",
+   "serviceId": "physics.g8.v1.u04.k031",
+   "class": "A"
+  },
+  {
+   "mapId": "4.4.3",
+   "serviceId": "physics.g8.v1.u04.k032",
+   "class": "A"
+  },
+  {
+   "mapId": "4.4.4",
+   "serviceId": "physics.g8.v1.u04.k033",
+   "class": "A"
+  },
+  {
+   "mapId": "4.4.5",
+   "serviceId": "physics.g8.v1.u04.k034",
+   "class": "A"
+  },
+  {
+   "mapId": "4.4.6",
+   "serviceId": "physics.g8.v1.u04.k035",
+   "class": "A"
+  },
+  {
+   "mapId": "4.4.7",
+   "serviceId": "physics.g8.v1.u04.k036",
+   "class": "C"
+  },
+  {
+   "mapId": "4.5.1",
+   "serviceId": "physics.g8.v1.u04.k037",
+   "class": "A"
+  },
+  {
+   "mapId": "4.5.2",
+   "serviceId": "physics.g8.v1.u04.k038",
+   "class": "A"
+  },
+  {
+   "mapId": "4.5.3",
+   "serviceId": "physics.g8.v1.u04.k039",
+   "class": "A"
+  },
+  {
+   "mapId": "4.5.4",
+   "serviceId": "physics.g8.v1.u04.k040",
+   "class": "B"
+  },
+  {
+   "mapId": "4.5.5",
+   "serviceId": "physics.g8.v1.u04.k041",
+   "class": "B"
+  },
+  {
+   "mapId": "4.5.6",
+   "serviceId": "physics.g8.v1.u04.k044",
+   "class": "C"
+  },
+  {
+   "mapId": "5.1.1",
+   "serviceId": "physics.g8.v1.u05.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "5.1.2",
+   "serviceId": "physics.g8.v1.u05.k011",
+   "class": "B"
+  },
+  {
+   "mapId": "5.1.3",
+   "serviceId": "physics.g8.v1.u05.k012",
+   "class": "A"
+  },
+  {
+   "mapId": "5.1.4",
+   "serviceId": "physics.g8.v1.u05.k013",
+   "class": "C"
+  },
+  {
+   "mapId": "5.1.5",
+   "serviceId": "physics.g8.v1.u05.k014",
+   "class": "A"
+  },
+  {
+   "mapId": "5.1.6",
+   "serviceId": "physics.g8.v1.u05.k015",
+   "class": "C"
+  },
+  {
+   "mapId": "5.1.7",
+   "serviceId": "physics.g8.v1.u05.k016",
+   "class": "C"
+  },
+  {
+   "mapId": "5.2.1",
+   "serviceId": "physics.g8.v1.u05.k017",
+   "class": "A"
+  },
+  {
+   "mapId": "5.2.2",
+   "serviceId": "physics.g8.v1.u05.k018",
+   "class": "A"
+  },
+  {
+   "mapId": "5.2.3",
+   "serviceId": "physics.g8.v1.u05.k019",
+   "class": "A"
+  },
+  {
+   "mapId": "5.2.4",
+   "serviceId": "physics.g8.v1.u05.k020",
+   "class": "A"
+  },
+  {
+   "mapId": "5.2.5",
+   "serviceId": "physics.g8.v1.u05.k021",
+   "class": "C"
+  },
+  {
+   "mapId": "5.2.6",
+   "serviceId": "physics.g8.v1.u05.k022",
+   "class": "C"
+  },
+  {
+   "mapId": "5.2.7",
+   "serviceId": "physics.g8.v1.u05.k040",
+   "class": "C"
+  },
+  {
+   "mapId": "5.3.1",
+   "serviceId": "physics.g8.v1.u05.k023",
+   "class": "A"
+  },
+  {
+   "mapId": "5.3.2",
+   "serviceId": "physics.g8.v1.u05.k024",
+   "class": "A"
+  },
+  {
+   "mapId": "5.3.3",
+   "serviceId": "physics.g8.v1.u05.k025",
+   "class": "A"
+  },
+  {
+   "mapId": "5.3.4",
+   "serviceId": "physics.g8.v1.u05.k026",
+   "class": "A"
+  },
+  {
+   "mapId": "5.3.5",
+   "serviceId": "physics.g8.v1.u05.k041",
+   "class": "A"
+  },
+  {
+   "mapId": "5.4.1",
+   "serviceId": "physics.g8.v1.u05.k027",
+   "class": "A"
+  },
+  {
+   "mapId": "5.4.2",
+   "serviceId": "physics.g8.v1.u05.k028",
+   "class": "A"
+  },
+  {
+   "mapId": "5.4.3",
+   "serviceId": "physics.g8.v1.u05.k029",
+   "class": "A"
+  },
+  {
+   "mapId": "5.4.4",
+   "serviceId": "physics.g8.v1.u05.k030",
+   "class": "A"
+  },
+  {
+   "mapId": "5.4.5",
+   "serviceId": "physics.g8.v1.u05.k031",
+   "class": "A"
+  },
+  {
+   "mapId": "5.4.6",
+   "serviceId": "physics.g8.v1.u05.k032",
+   "class": "C"
+  },
+  {
+   "mapId": "5.4.7",
+   "serviceId": "physics.g8.v1.u05.k033",
+   "class": "C"
+  },
+  {
+   "mapId": "5.5.1",
+   "serviceId": "physics.g8.v1.u05.k034",
+   "class": "A"
+  },
+  {
+   "mapId": "5.5.2",
+   "serviceId": "physics.g8.v1.u05.k035",
+   "class": "A"
+  },
+  {
+   "mapId": "5.5.3",
+   "serviceId": "physics.g8.v1.u05.k036",
+   "class": "A"
+  },
+  {
+   "mapId": "5.5.4",
+   "serviceId": "physics.g8.v1.u05.k037",
+   "class": "A"
+  },
+  {
+   "mapId": "5.5.5",
+   "serviceId": "physics.g8.v1.u05.k038",
+   "class": "A"
+  },
+  {
+   "mapId": "5.5.6",
+   "serviceId": "physics.g8.v1.u05.k039",
+   "class": "C"
+  },
+  {
+   "mapId": "6.1.1",
+   "serviceId": "physics.g8.v1.u06.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "6.1.2",
+   "serviceId": "physics.g8.v1.u06.k011",
+   "class": "A"
+  },
+  {
+   "mapId": "6.1.3",
+   "serviceId": "physics.g8.v1.u06.k012",
+   "class": "C"
+  },
+  {
+   "mapId": "6.1.4",
+   "serviceId": "physics.g8.v1.u06.k013",
+   "class": "C"
+  },
+  {
+   "mapId": "6.1.5",
+   "serviceId": "physics.g8.v1.u06.k014",
+   "class": "A"
+  },
+  {
+   "mapId": "6.1.6",
+   "serviceId": "physics.g8.v1.u06.k015",
+   "class": "A"
+  },
+  {
+   "mapId": "6.1.7",
+   "serviceId": "physics.g8.v1.u06.k016",
+   "class": "A"
+  },
+  {
+   "mapId": "6.1.8",
+   "serviceId": "physics.g8.v1.u06.k017",
+   "class": "C"
+  },
+  {
+   "mapId": "6.2.1",
+   "serviceId": "physics.g8.v1.u06.k018",
+   "class": "A"
+  },
+  {
+   "mapId": "6.2.2",
+   "serviceId": "physics.g8.v1.u06.k019",
+   "class": "A"
+  },
+  {
+   "mapId": "6.2.3",
+   "serviceId": "physics.g8.v1.u06.k020",
+   "class": "A"
+  },
+  {
+   "mapId": "6.2.4",
+   "serviceId": "physics.g8.v1.u06.k021",
+   "class": "A"
+  },
+  {
+   "mapId": "6.2.5",
+   "serviceId": "physics.g8.v1.u06.k022",
+   "class": "A"
+  },
+  {
+   "mapId": "6.2.6",
+   "serviceId": "physics.g8.v1.u06.k023",
+   "class": "A"
+  },
+  {
+   "mapId": "6.2.7",
+   "serviceId": "physics.g8.v1.u06.k024",
+   "class": "C"
+  },
+  {
+   "mapId": "6.3.1",
+   "serviceId": "physics.g8.v1.u06.k025",
+   "class": "A"
+  },
+  {
+   "mapId": "6.3.2",
+   "serviceId": "physics.g8.v1.u06.k026",
+   "class": "A"
+  },
+  {
+   "mapId": "6.3.3",
+   "serviceId": "physics.g8.v1.u06.k027",
+   "class": "A"
+  },
+  {
+   "mapId": "6.3.4",
+   "serviceId": "physics.g8.v1.u06.k028",
+   "class": "A"
+  },
+  {
+   "mapId": "6.3.5",
+   "serviceId": "physics.g8.v1.u06.k029",
+   "class": "C"
+  },
+  {
+   "mapId": "6.4.1",
+   "serviceId": "physics.g8.v1.u06.k030",
+   "class": "A"
+  },
+  {
+   "mapId": "6.4.2",
+   "serviceId": "physics.g8.v1.u06.k031",
+   "class": "A"
+  },
+  {
+   "mapId": "6.4.3",
+   "serviceId": "physics.g8.v1.u06.k032",
+   "class": "A"
+  },
+  {
+   "mapId": "6.4.4",
+   "serviceId": "physics.g8.v1.u06.k033",
+   "class": "A"
+  },
+  {
+   "mapId": "6.4.5",
+   "serviceId": "physics.g8.v1.u06.k034",
+   "class": "C"
+  }
+ ]
+}

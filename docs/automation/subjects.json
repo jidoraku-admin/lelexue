@@ -8,7 +8,7 @@
       "branch_prefix": "feat/shared-",
       "enabled": true,
       "parallel": true,
-      "slots": 6,
+      "slots": 3,
       "review_slots": 1
     },
     {
@@ -49,7 +49,7 @@
       "enabled": true,
       "parallel": true,
       "review_slots": 3,
-      "slots": 2
+      "slots": 0
     },
     {
       "key": "physics",
@@ -59,7 +59,7 @@
       "enabled": true,
       "parallel": true,
       "review_slots": 2,
-      "slots": 3
+      "slots": 0
     },
     {
       "key": "chemistry",
@@ -69,7 +69,7 @@
       "enabled": true,
       "parallel": true,
       "review_slots": 2,
-      "slots": 2
+      "slots": 0
     },
     {
       "key": "plan-english",
