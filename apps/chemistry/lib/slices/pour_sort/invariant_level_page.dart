@@ -165,6 +165,13 @@ class _InvariantLevelPageState extends State<InvariantLevelPage> {
           answeredAt: DateTime.now().toUtc(),
           questionId: item.id,
         );
+        widget.scoring.recordAppliedToo(
+          knowledgePointId: widget.level.knowledgePointId,
+          level: widget.level.level,
+          correct: r.ok,
+          answeredAt: DateTime.now().toUtc(),
+          questionId: item.id,
+        );
       }
       _selected = null;
       if (r.ok) {

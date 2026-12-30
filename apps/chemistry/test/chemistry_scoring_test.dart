@@ -228,4 +228,47 @@ void main() {
     }
     expect(s.drainPendingMastery(), isEmpty);
   });
+
+  test('迁移题（3★）同时算 2★ 应用题：5 题全首答对 → 3★ 与 2★ 都达标', () {
+    final s = newScoring();
+    for (var i = 0; i < 5; i++) {
+      s.recordAnswer(
+        knowledgePointId: _kp,
+        level: 3,
+        correct: true,
+        answeredAt: at,
+        newContext: true,
+        questionId: 'p$i',
+      );
+      s.recordAppliedToo(
+        knowledgePointId: _kp,
+        level: 3,
+        correct: true,
+        answeredAt: at,
+        questionId: 'p$i',
+      );
+    }
+    expect(s.isMastered(_kp, 2), isTrue);
+  });
+
+  test('recordAppliedToo 只对 3★ 生效；答错同样按首答记进 2★', () {
+    final s = newScoring();
+    s.recordAppliedToo(
+      knowledgePointId: _kp,
+      level: 1,
+      correct: true,
+      answeredAt: at,
+      questionId: 'x',
+    );
+    for (var i = 0; i < 5; i++) {
+      s.recordAppliedToo(
+        knowledgePointId: _kp,
+        level: 3,
+        correct: i != 0 && i != 1,
+        answeredAt: at,
+        questionId: 'y$i',
+      );
+    }
+    expect(s.isMastered(_kp, 2), isFalse); // 3/5 < 80%
+  });
 }

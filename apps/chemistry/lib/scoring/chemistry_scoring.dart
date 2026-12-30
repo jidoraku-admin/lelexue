@@ -65,6 +65,25 @@ class ChemistryScoring {
     return mastered;
   }
 
+  /// 迁移题（3★ 新语境）同时算 2★ 的应用题（总监定）：同一首答对错再记进该点 2★。
+  /// 2★ 题目 id 加后缀，不与复习题冲突；3★ 以外的作答不重复记。
+  void recordAppliedToo({
+    required String knowledgePointId,
+    required int level,
+    required bool correct,
+    required DateTime answeredAt,
+    required String questionId,
+  }) {
+    if (level != 3) return;
+    recordAnswer(
+      knowledgePointId: knowledgePointId,
+      level: 2,
+      correct: correct,
+      answeredAt: answeredAt,
+      questionId: '$questionId#applied',
+    );
+  }
+
   bool _recordAnswer({
     required String knowledgePointId,
     required int level,

@@ -153,6 +153,13 @@ class _CollectLevelPageState extends State<CollectLevelPage>
         answeredAt: DateTime.now().toUtc(),
         questionId: id,
       );
+      widget.scoring.recordAppliedToo(
+        knowledgePointId: widget.level.knowledgePointId,
+        level: widget.level.level,
+        correct: ok,
+        answeredAt: DateTime.now().toUtc(),
+        questionId: id,
+      );
     }
   }
 

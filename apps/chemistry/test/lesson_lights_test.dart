@@ -80,8 +80,9 @@ void main() {
   });
 
   testWidgets('灯没亮时在灯下写明还差什么（练优先，其次闯）', (tester) async {
+    var tapped = 0;
     await tester.pumpWidget(
-      const MaterialApp(
+      MaterialApp(
         home: Scaffold(
           body: LessonLights(
             lessonId: 'u01.l1',
@@ -89,13 +90,18 @@ void main() {
             practiced: false,
             challenged: false,
             challengeOpen: true,
-            practiceNeed: '「练」点亮条件：本课 1★ 的知识点都答对达标，现在 1/3；做标着 1★ 的练习入口',
+            practiceNeed: '「练」点亮条件：本课 1★ 的知识点都答对达标，现在 1/3，还差：',
+            practiceMissing: [
+              MissingPoint(label: '空气里最多的气体', onTap: () => tapped++),
+            ],
             challengeNeed: '「闯」点亮条件：通关「闯 · 实验配方」',
           ),
         ),
       ),
     );
     expect(find.textContaining('现在 1/3'), findsOneWidget);
+    await tester.tap(find.text('空气里最多的气体'));
+    expect(tapped, 1);
     expect(find.textContaining('「闯」点亮条件'), findsNothing);
     await tester.pumpWidget(
       const MaterialApp(

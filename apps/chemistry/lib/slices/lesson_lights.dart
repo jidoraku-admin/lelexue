@@ -3,6 +3,13 @@ import 'package:shared/widgets/widgets.dart';
 
 /// 单元地图课站点的「学、练、闯」三盏灯（C-IN-15）。
 /// 亮灯用图标加文字区分，不只靠颜色；[challengeOpen] 为 false 表示该课没有「闯」，不画这盏灯（决定 0081 第 17 条：概念课不留空入口）。
+/// 「练」灯还差的一个知识点：[label] 是题干摘要，[onTap] 直接去练。
+class MissingPoint {
+  const MissingPoint({required this.label, required this.onTap});
+  final String label;
+  final VoidCallback onTap;
+}
+
 class LessonLights extends StatelessWidget {
   const LessonLights({
     super.key,
@@ -18,6 +25,7 @@ class LessonLights extends StatelessWidget {
     this.practiceHint = '先学完再练',
     this.challengeHint = '先练再闯',
     this.practiceNeed,
+    this.practiceMissing = const [],
     this.challengeNeed,
   });
 
@@ -37,6 +45,7 @@ class LessonLights extends StatelessWidget {
 
   /// 灯没亮时写在灯下面的一行条件（为 null 不写）；让孩子知道还差什么，不白做。
   final String? practiceNeed;
+  final List<MissingPoint> practiceMissing;
   final String? challengeNeed;
 
   Widget _light(
@@ -118,13 +127,28 @@ class LessonLights extends StatelessWidget {
               ),
           ],
         ),
-        if (!practiced && practiceNeed != null)
+        if (!practiced && practiceNeed != null) ...[
           Text(
             practiceNeed!,
             key: Key('chem-lesson-$lessonId-practice-need'),
             style: const TextStyle(fontSize: 12, color: LxColors.textSecondary),
-          )
-        else if (!challenged && challengeOpen && challengeNeed != null)
+          ),
+          if (practiceMissing.isNotEmpty)
+            Wrap(
+              spacing: 6,
+              children: [
+                for (var i = 0; i < practiceMissing.length; i++)
+                  ActionChip(
+                    key: Key('chem-lesson-$lessonId-missing-$i'),
+                    label: Text(
+                      practiceMissing[i].label,
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                    onPressed: practiceMissing[i].onTap,
+                  ),
+              ],
+            ),
+        ] else if (!challenged && challengeOpen && challengeNeed != null)
           Text(
             challengeNeed!,
             key: Key('chem-lesson-$lessonId-challenge-need'),

@@ -125,6 +125,13 @@ class _PourSortPageState extends State<PourSortPage>
           questionId: item.id,
           newContext: widget.level.level == 3,
         );
+        widget.scoring.recordAppliedToo(
+          knowledgePointId: widget.level.knowledgePointId,
+          level: widget.level.level,
+          correct: r.ok,
+          answeredAt: DateTime.now().toUtc(),
+          questionId: item.id,
+        );
       }
       _selected = null;
       if (r.ok) {
