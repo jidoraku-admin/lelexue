@@ -16,7 +16,8 @@ const MAXDEPTH = Number(opt('--depth', 4));
 const ONLY = opt('--only', '');   // 英语|数学|语文|物理|化学|home（首页其余按钮）；空=全部
 const SUBJ = /^(英语|数学|语文|物理|化学)/;
 fs.mkdirSync(outDir, { recursive: true });
-const SKIP = /退出登录|登出|删除|注销|清除|重置|退出$|^退出|返回$|^返回|Back|关闭|家长登录|学生登录/;
+const SKIP = /退出登录|登出|删除|注销|清除|重置|家长登录|学生登录/;
+const SOUND = /朗读|慢读|听一听|听单词|听音|听读|播放|读音|发音|读一读|跟读|试听|再听|听$|^听|喇叭|声音|配音|讲解语音|🔊/;
 const BACK = /^(退出|返回|Back|关闭)/;
 const mime = {'.html':'text/html','.js':'text/javascript','.json':'application/json','.wasm':'application/wasm','.png':'image/png','.otf':'font/otf','.ttf':'font/ttf','.mp3':'audio/mpeg','.wav':'audio/wav','.mp4':'video/mp4','.jpg':'image/jpeg','.svg':'image/svg+xml'};
 const mockLog = [];
@@ -34,7 +35,7 @@ const srv = http.createServer((q, r) => {
   }
   let p = decodeURIComponent(u); if (p.endsWith('/')) p += 'index.html';
   const f = path.join(dir, p);
-  if (!f.startsWith(dir) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
+  if (path.relative(dir, f).startsWith('..') || path.isAbsolute(path.relative(dir, f)) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
   r.writeHead(200, {'content-type': mime[path.extname(f)] || 'application/octet-stream'}); fs.createReadStream(f).pipe(r);
 });
 
@@ -60,6 +61,8 @@ let rec;                    // 当前页面的采集容器
       Promise.resolve(p).then(() => { rec.ok = true; }, e => { rec.ok = false; rec.err = String(e); });
       return p;
     };
+    if (window.speechSynthesis) { const sp = speechSynthesis.speak.bind(speechSynthesis); speechSynthesis.speak = u => { window.__audio.push({ src: 'speechSynthesis:' + (u && u.text || '').slice(0, 20), tag: 'TTS', ok: true }); return sp(u); }; }
+    if (window.AudioBufferSourceNode) { const st = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function () { window.__audio.push({ src: 'webaudio-buffer', tag: 'WEBAUDIO', ok: true }); return st.apply(this, arguments); }; }
     document.addEventListener('error', e => { const t = e.target; if (t && t.tagName && /AUDIO|VIDEO/.test(t.tagName)) window.__audio.push({ src: t.currentSrc || t.src, tag: t.tagName, ok: false, err: 'media error ' + (t.error && t.error.code) }); }, true);
   });
   await ctx.route(/^https?:\/\/(?!localhost)/, r => { if (rec) rec.external.push(r.request().url()); r.abort(); });
@@ -116,11 +119,37 @@ let rec;                    // 当前页面的采集容器
     if (s.isNew) { seen.add(key); states.push(s); await page.screenshot({ path: path.join(outDir, `s${String(idx).padStart(3, '0')}.png`) }); }
     return { s, bs, key };
   }
+  // 点每一个声音类按钮：核对有播放记录且成功、音频请求不是非 200；点了换页的不判（记 navigated）
+  async function soundCheck(trail, bs, baseTexts) {
+    const out = [];
+    const labels = [...new Set(bs.map(b => b.label))].filter(l => l && SOUND.test(l) && !SKIP.test(l)).slice(0, 12);
+    for (const label of labels) {
+      let b = (await buttons()).find(x => x.label === label);
+      if (!b) { if (!(await replay(trail))) { out.push({ label, result: 'unreachable' }); continue; } b = (await buttons()).find(x => x.label === label); if (!b) { out.push({ label, result: 'unreachable' }); continue; } }
+      await page.evaluate(() => window.__audio.splice(0));
+      const failedBefore = rec.failed.length;
+      await page.mouse.click(b.x + b.w / 2, b.y + b.h / 2);
+      await page.waitForTimeout(2000);
+      const audio = await page.evaluate(() => window.__audio.splice(0));
+      const newFailed = rec.failed.slice(failedBefore).filter(f => /\.(mp3|wav|ogg|m4a|aac)|audio|voice/i.test(f));
+      const now = (await texts()).join('|');
+      let result;
+      if (now !== baseTexts) { result = 'navigated'; await replay(trail); }
+      else if (newFailed.length || audio.some(a => a.ok === false)) result = 'fail';
+      else if (audio.some(a => a.ok === true)) result = 'ok';
+      else result = 'silent';
+      out.push({ label, result, audio: audio.map(a => `${a.ok ? '✓' : '✗'} ${String(a.src).split('/').pop()}${a.err ? ' ' + a.err : ''}`), failedRequests: newFailed });
+    }
+    return out;
+  }
   async function dfs(trail, depth) {
     if (states.length >= BUDGET) return;
     const { s, bs } = await snapshot(trail, '');
+    if (s.isNew) { s.sound = await soundCheck(trail, bs, (await texts()).join('|')); }
     if (!s.isNew || depth >= MAXDEPTH) return;
     let todo = [...new Set(bs.map(b => b.label))].filter(l => l && !SKIP.test(l)).slice(0, 30);
+    const PRI = /跳过|继续学习|开始|进入|第 ?1 课|第一/;
+    todo.sort((a, b) => (PRI.test(b) ? 1 : 0) - (PRI.test(a) ? 1 : 0));
     if (depth === 0 && ONLY) todo = todo.filter(l => ONLY === 'home' ? !SUBJ.test(l) : l.startsWith(ONLY));
     for (const label of todo) {
       if (states.length >= BUDGET) return;
@@ -145,9 +174,16 @@ let rec;                    // 当前页面的采集容器
   await browser.close(); srv.close();
   const allLabels = [...new Set(states.flatMap(s => s.buttons))].filter(Boolean);
   const notClicked = allLabels.filter(l => !clicked.has(l));
+  // 无效判定：页面没打开 / 一个按钮都没点到，不能当「没问题」
+  const invalid = [];
+  if (!states.length || !states[0].buttons.length) invalid.push('首页没有任何可点按钮（页面没打开或没渲染）');
+  if (clicked.size === 0) invalid.push('一个按钮都没点到');
+  if (ONLY && ONLY !== 'home' && states.length < 3) invalid.push(`只扫到 ${states.length} 个页面，没进到「${ONLY}」里面`);
+  if (invalid.length) console.error('扫描无效：' + invalid.join('；'));
   const bad = states.filter(s => s.failed.length || s.external.length || s.pageErrors.length || s.layout.length || s.audio.some(a => a.ok === false));
-  fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify({ viewport: `${VW}x${VH}`, pages: states.length, mockApiCalls: [...new Set(mockLog)], states }, null, 1));
+  fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify({ viewport: `${VW}x${VH}`, pages: states.length, invalid, clicked: clicked.size, mockApiCalls: [...new Set(mockLog)], states }, null, 1));
   let md = `# 全站扫描 ${VW}×${VH}\n\n页面（去重后）${states.length} 个，有问题 ${bad.length} 个。截图在同目录 sNNN.png。\n\n`;
+  if (invalid.length) md += `**⚠ 本块扫描无效（不能算通过）：${invalid.join('；')}**\n\n`;
   md += `## 自动发现的问题\n\n`;
   for (const s of bad) {
     md += `### s${String(s.id).padStart(3, '0')} ${s.trail.join(' › ') || '首页'}\n`;
@@ -160,7 +196,13 @@ let rec;                    // 当前页面的采集容器
   }
   md += `## 声音（有播放记录的页面）\n\n`;
   for (const s of states.filter(s => s.audio.length)) md += `- s${String(s.id).padStart(3, '0')} ${s.trail.join(' › ')}：${s.audio.map(a => `${a.ok ? '✓' : '✗'} ${String(a.src).split('/').pop()}`).join('，')}\n`;
+  md += `\n## 声音按钮点测（朗读/慢读/听一听/听单词等）\n\n`;
+  const snd = states.flatMap(s => (s.sound || []).map(x => ({ page: `s${String(s.id).padStart(3, '0')} ${s.trail.join(' › ') || '首页'}`, ...x })));
+  const cnt = r => snd.filter(x => x.result === r).length;
+  md += `共点 ${snd.length} 个：有声 ${cnt('ok')}，没响（silent）${cnt('silent')}，播放失败 ${cnt('fail')}，点了换页未判 ${cnt('navigated')}，没点到 ${cnt('unreachable')}。\n\n`;
+  for (const x of snd.filter(x => x.result === 'silent' || x.result === 'fail' || x.result === 'unreachable')) md += `- ✗ [${x.result}] ${x.page} › 「${x.label}」${(x.audio || []).join('，')}${(x.failedRequests || []).length ? ' 请求失败：' + x.failedRequests.join('，') : ''}\n`;
   md += `\n## 需要人看的\n\n- 逐页看截图：版面是否整齐、提示是否自相矛盾、文字是否被裁切（脚本只能查横向溢出与点按目标大小）。\n- 游戏玩一整局、单元测试答完评分：见 docs/planning/final-recheck/checklist.md 中标「手动/通关脚本」的项。\n- 按钮标签出现 ${allLabels.length} 个，已点 ${clicked.size} 个；没点到的（深度/预算外或在跳过名单）：${notClicked.length} 个，需要补点或人工：\n${notClicked.map(l => '  - ' + l).join('\n')}\n`;
   fs.writeFileSync(path.join(outDir, 'report.md'), md);
+  if (invalid.length) process.exitCode = 2;
   console.log(`页面 ${states.length}，有问题 ${bad.length}，报告 ${path.join(outDir, 'report.md')}`);
 })();
