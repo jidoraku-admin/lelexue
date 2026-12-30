@@ -3,7 +3,7 @@
   "format": "question-model v1（章测试专用题）",
   "subject": "physics",
   "unit": "第 5 章 透镜及其应用",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 88 题"
  },
  "items": [
   {
@@ -2751,13 +2751,13 @@
    },
    "options": [
     {
-     "text": "晶状体太薄"
+     "text": "晶状体太薄，折光能力太弱"
     },
     {
-     "text": "视网膜变透明"
+     "text": "眼球前后径太短"
     },
     {
-     "text": "晶状体太厚（折光能力太强）"
+     "text": "晶状体太厚，折光能力太强"
     }
    ],
    "answer": {
@@ -2927,13 +2927,13 @@
    },
    "options": [
     {
-     "text": "焦度（焦距的倒数）"
+     "text": "镜片的焦距，焦距越短度数越大"
     },
     {
-     "text": "颜色"
+     "text": "镜片的直径，直径越大度数越大"
     },
     {
-     "text": "厚度的颜色"
+     "text": "镜片的重量，重量越大度数越大"
     }
    ],
    "answer": {
@@ -2945,50 +2945,6 @@
    },
    "explanation": {
     "text": "眼镜度数与透镜焦度有关。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "physics.g8.v1.ch05.e068",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "ch05",
-   "knowledgePoints": [
-    "physics.g8.v1.u05.k032"
-   ],
-   "itemType": "physics.exam_choice",
-   "difficulty": 2,
-   "stem": {
-    "text": "凸透镜的焦距越短，则它的焦度？"
-   },
-   "options": [
-    {
-     "text": "越小"
-    },
-    {
-     "text": "越大"
-    },
-    {
-     "text": "不变"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "焦度是焦距的倒数，焦距短焦度大。"
    },
    "source": {
     "origin": "original",
@@ -3147,18 +3103,18 @@
    },
    "options": [
     {
-     "text": "5 cm"
+     "text": "约 5 cm"
     },
     {
-     "text": "2 cm"
+     "text": "约 25 cm 或更远"
     },
     {
-     "text": "25 cm 以上（约一尺）"
+     "text": "约 10 cm"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 2
+    "index": 1
    },
    "params": {
     "examPool": true
@@ -3429,50 +3385,6 @@
    },
    "explanation": {
     "text": "望远镜增大视角，使远处的物体看起来大而近。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "physics.g8.v1.ch05.e079",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "ch05",
-   "knowledgePoints": [
-    "physics.g8.v1.u05.k036"
-   ],
-   "itemType": "physics.exam_choice",
-   "difficulty": 2,
-   "stem": {
-    "text": "望远镜的放大倍率等于？"
-   },
-   "options": [
-    {
-     "text": "物镜焦距÷目镜焦距"
-    },
-    {
-     "text": "目镜焦距÷物镜焦距"
-    },
-    {
-     "text": "物镜焦距×目镜焦距"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "放大倍率=物镜焦距/目镜焦距。"
    },
    "source": {
     "origin": "original",
@@ -3807,13 +3719,13 @@
    },
    "options": [
     {
-     "text": "只介绍外观"
+     "text": "只介绍外观和材料，不说明原理与效果"
     },
     {
-     "text": "不用介绍"
+     "text": "只介绍使用效果，不说明原理与制作过程"
     },
     {
-     "text": "原理、制作过程、使用效果与改进建议"
+     "text": "介绍原理、制作过程、使用效果和改进建议"
     }
    ],
    "answer": {
@@ -3895,13 +3807,13 @@
    },
    "options": [
     {
-     "text": "把天体拉近物理距离"
+     "text": "缩短天体与地球的实际距离，使其更清晰"
     },
     {
-     "text": "增大视角，收集更多光，看清遥远天体"
+     "text": "增大视角并收集更多光，看清遥远天体"
     },
     {
-     "text": "改变天体运动"
+     "text": "增强天体自身亮度，使其发出更多光"
     }
    ],
    "answer": {

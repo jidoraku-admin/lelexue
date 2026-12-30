@@ -3,7 +3,7 @@
   "format": "question-model v1（章测试专用题）",
   "subject": "physics",
   "unit": "第 1 章 机械运动",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 65 题"
  },
  "items": [
   {
@@ -771,13 +771,13 @@
    },
    "options": [
     {
-     "text": "误差可以完全避免"
+     "text": "误差和错误都可以完全避免"
     },
     {
-     "text": "错误不可避免，只能减小"
+     "text": "误差可以完全避免，错误只能减小"
     },
     {
-     "text": "误差不能完全避免，只能减小；错误可以避免"
+     "text": "误差只能减小，错误可以避免"
     }
    ],
    "answer": {
@@ -2751,18 +2751,18 @@
    },
    "options": [
     {
-     "text": "路程会变长"
+     "text": "小车从中点释放时受到的摩擦力变大，所测时间偏大"
     },
     {
-     "text": "小车质量会变化"
+     "text": "小车从中点释放时初速度为零，所测时间不等于经过下半段的时间"
     },
     {
-     "text": "小车从中点静止释放的速度情况与经过中点时不同，时间不等于下半段的真实时间"
+     "text": "小车从中点释放时下滑的路程变长，所测时间无法记录"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 2
+    "index": 1
    },
    "params": {
     "examPool": true

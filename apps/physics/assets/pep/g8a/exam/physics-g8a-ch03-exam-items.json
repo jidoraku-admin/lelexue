@@ -3,7 +3,7 @@
   "format": "question-model v1（章测试专用题）",
   "subject": "physics",
   "unit": "第 3 章 物态变化",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 122 题"
  },
  "items": [
   {
@@ -843,50 +843,6 @@
    "status": "draft"
   },
   {
-   "id": "physics.g8.v1.ch03.e020",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "ch03",
-   "knowledgePoints": [
-    "physics.g8.v1.u03.k016"
-   ],
-   "itemType": "physics.exam_choice",
-   "difficulty": 2,
-   "stem": {
-    "text": "下列哪种温度计常用于测量很高的温度，如炼钢炉内的温度？"
-   },
-   "options": [
-    {
-     "text": "体温计"
-    },
-    {
-     "text": "热电偶"
-    },
-    {
-     "text": "酒精温度计"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "热电偶可用于测量高温。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第 3 章 物态变化（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "physics.g8.v1.ch03.e021",
    "subject": "physics",
    "stage": "junior",
@@ -1343,18 +1299,18 @@
    },
    "options": [
     {
-     "text": "使海波受热均匀，温度变化较慢"
+     "text": "使海波温度升得更高，便于熔化"
     },
     {
-     "text": "使海波更快燃烧"
+     "text": "使海波受热更快，缩短实验时间"
     },
     {
-     "text": "减少温度计示数"
+     "text": "使海波受热均匀，升温较慢，便于记录"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -1431,18 +1387,18 @@
    },
    "options": [
     {
-     "text": "温度一直匀速上升"
-    },
-    {
-     "text": "温度一直下降"
+     "text": "温度继续上升，只是升得较慢"
     },
     {
      "text": "温度保持不变，直到全部熔化"
+    },
+    {
+     "text": "温度先上升，随后缓慢下降"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 2
+    "index": 1
    },
    "params": {
     "examPool": true
@@ -1827,18 +1783,18 @@
    },
    "options": [
     {
-     "text": "钨很便宜"
+     "text": "钨的硬度大，通电时不易断裂"
     },
     {
-     "text": "钨是液态"
+     "text": "钨的熔点高，高温下不易熔化"
     },
     {
-     "text": "钨熔点高，高温下不易熔化"
+     "text": "钨的导电性最好，通电时不发热"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 2
+    "index": 1
    },
    "params": {
     "examPool": true
@@ -2263,22 +2219,22 @@
    "itemType": "physics.exam_choice",
    "difficulty": 1,
    "stem": {
-    "text": "沸腾是在液体内部和表面同时发生的什么汽化现象？"
+    "text": "关于沸腾，下列说法正确的是？"
    },
    "options": [
     {
-     "text": "剧烈的"
+     "text": "在一定温度下，只在液体内部发生的剧烈汽化"
     },
     {
-     "text": "缓慢的"
+     "text": "在任何温度下，只在液体表面发生的缓慢汽化"
     },
     {
-     "text": "无规则的凝固"
+     "text": "在一定温度下，内部和表面同时发生的剧烈汽化"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -2619,18 +2575,18 @@
    },
    "options": [
     {
-     "text": "继续升高"
+     "text": "升高到 100 ℃ 以上并继续上升"
     },
     {
-     "text": "逐渐降低"
+     "text": "仍为 100 ℃，保持不变"
     },
     {
-     "text": "仍是 100 ℃，保持不变"
+     "text": "先小幅升高，然后保持不变"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 2
+    "index": 1
    },
    "params": {
     "examPool": true
@@ -2927,18 +2883,18 @@
    },
    "options": [
     {
+     "text": "纸锅很薄，吸收的热量被空气全部带走"
+    },
+    {
+     "text": "水汽化吸热，使纸的着火点升高"
+    },
+    {
      "text": "水沸腾时温度保持 100 ℃，低于纸的着火点"
-    },
-    {
-     "text": "纸不能燃烧"
-    },
-    {
-     "text": "水能灭火"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -5215,18 +5171,18 @@
    },
    "options": [
     {
-     "text": "上方温度反而更低"
+     "text": "上方的水蒸气遇冷液化放热，容易烫伤"
     },
     {
-     "text": "上方水蒸气液化放热，容易烫伤"
+     "text": "上方的水蒸气遇冷凝华放热，容易烫伤"
     },
     {
-     "text": "锅盖会飞出"
+     "text": "锅盖上的水滴汽化放热，容易烫伤"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 1
+    "index": 0
    },
    "params": {
     "examPool": true
@@ -5391,13 +5347,13 @@
    },
    "options": [
     {
-     "text": "只说结论"
+     "text": "只展示现象和照片，不解释原因"
     },
     {
-     "text": "只展示厨房的照片"
+     "text": "只给出最后结论，不说明过程和依据"
     },
     {
-     "text": "说明现象、物态变化及依据，并给出建议"
+     "text": "说明现象、物态变化及依据，并提出改进建议"
     }
    ],
    "answer": {

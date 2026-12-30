@@ -3,7 +3,7 @@
   "format": "question-model v1（章测试专用题）",
   "subject": "physics",
   "unit": "第 2 章 声现象",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 110 题"
  },
  "items": [
   {
@@ -2795,18 +2795,18 @@
    },
    "options": [
     {
-     "text": "能穿透金属，遇裂缝会反射"
+     "text": "穿透能力强，遇到裂缝会被金属吸收"
     },
     {
-     "text": "能发光"
+     "text": "穿透能力强，遇到裂缝会发生反射"
     },
     {
-     "text": "能加热金属"
+     "text": "频率低于人耳听觉，能绕过裂缝传播"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 1
    },
    "params": {
     "examPool": true
@@ -3103,18 +3103,18 @@
    },
    "options": [
     {
-     "text": "发出光"
+     "text": "产生高温，使污垢熔化脱落"
     },
     {
-     "text": "传递能量，使液体剧烈振动"
+     "text": "产生强光，使污垢被照射脱落"
     },
     {
-     "text": "产生热量烧掉污垢"
+     "text": "传递能量，使清洗液剧烈振动"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 1
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -3323,18 +3323,18 @@
    },
    "options": [
     {
-     "text": "反射"
+     "text": "声音的折射"
     },
     {
-     "text": "折射成光"
+     "text": "声音的共振"
     },
     {
-     "text": "衰减为零"
+     "text": "声音的反射"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -3367,18 +3367,18 @@
    },
    "options": [
     {
-     "text": "那里没有空气"
-    },
-    {
      "text": "反射回来的声音与原声几乎同时到达，叠加使声音加强"
     },
     {
-     "text": "声音速度变得更快"
+     "text": "那里空气密度较大，声音传播速度变快，响度增大"
+    },
+    {
+     "text": "石头随声音振动，使声音的音调明显升高"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 1
+    "index": 0
    },
    "params": {
     "examPool": true
@@ -4495,50 +4495,6 @@
    "status": "draft"
   },
   {
-   "id": "physics.g8.v1.ch02.e103",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "ch02",
-   "knowledgePoints": [
-    "physics.g8.v1.u02.k044"
-   ],
-   "itemType": "physics.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "模型中闹钟的声音可以传到房间外面，是因为声音可以通过什么传出？"
-   },
-   "options": [
-    {
-     "text": "墙壁、缝隙等"
-    },
-    {
-     "text": "真空"
-    },
-    {
-     "text": "光线"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "声音通过房间的墙壁、门窗缝隙等传出。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "physics.g8.v1.ch02.e104",
    "subject": "physics",
    "stage": "junior",
@@ -4555,18 +4511,18 @@
    },
    "options": [
     {
-     "text": "只放在房间外的地面"
+     "text": "只铺在房间的地面上"
     },
     {
-     "text": "房间的内壁（包住声源周围）"
+     "text": "只贴在房间的一面墙上"
     },
     {
-     "text": "只放在门口一小块"
+     "text": "包住声源周围的墙壁、门窗等各个方向"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 1
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -4819,13 +4775,13 @@
    },
    "options": [
     {
-     "text": "把闹钟声音调大"
+     "text": "把松软材料换成光滑的硬质板材"
     },
     {
      "text": "堵住缝隙并增加松软材料的厚度"
     },
     {
-     "text": "拆掉所有隔音材料"
+     "text": "在盒盖上多开几个透气小孔"
     }
    ],
    "answer": {
@@ -4863,18 +4819,18 @@
    },
    "options": [
     {
-     "text": "只说隔音好就行"
+     "text": "只比较隔音性能，选隔音最好的"
     },
     {
-     "text": "只看哪个更便宜"
+     "text": "综合隔音性能与空间占用等多方面评价"
     },
     {
-     "text": "综合隔音性能与空间占用等多方面说明"
+     "text": "只比较空间占用，选占用最小的"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 2
+    "index": 1
    },
    "params": {
     "examPool": true

@@ -3,7 +3,7 @@
   "format": "question-model v1（章测试专用题）",
   "subject": "physics",
   "unit": "第 4 章 光现象",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 96 题"
  },
  "items": [
   {
@@ -2091,18 +2091,18 @@
    },
    "options": [
     {
-     "text": "移动玻璃板"
+     "text": "在玻璃板后移动另一支点燃的蜡烛，直到与像重合"
     },
     {
-     "text": "把前面蜡烛吹灭"
+     "text": "在玻璃板后移动未点燃的蜡烛，直到与像重合"
     },
     {
-     "text": "在玻璃板后移动未点燃的蜡烛"
+     "text": "把玻璃板换成平面镜，再移动后面的蜡烛"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 2
+    "index": 1
    },
    "params": {
     "examPool": true
@@ -2619,10 +2619,10 @@
    },
    "options": [
     {
-     "text": "把光分散"
+     "text": "把灯泡发出的光折射成平行光束射向远处"
     },
     {
-     "text": "使光变成虹"
+     "text": "把灯泡发出的光会聚到一点照亮近处"
     },
     {
      "text": "把灯泡发出的光反射成平行光束射向远处"
@@ -3763,13 +3763,13 @@
    },
    "options": [
     {
-     "text": "全反射成光"
+     "text": "光的直线传播"
     },
     {
-     "text": "色散"
+     "text": "光的色散"
     },
     {
-     "text": "直线传播"
+     "text": "小孔成像"
     }
    ],
    "answer": {
