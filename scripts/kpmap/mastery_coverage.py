@@ -14,7 +14,7 @@ import glob, json, os, re, sys, collections
 MIN_PRACTICE = {'A': 3, 'B': 2}      # 首轮至少几次作答（标准 v2）
 SPARE = {'A': 5, 'B': 3}             # 含备用题池：A 3+2、B 2+1
 SEC_PER_Q = 25                       # 15 分钟 / 36 题 ≈ 25 秒
-KEYS = re.compile(r'^(knowledgePoints?|knowledge_points?|kpIds?|kp_ids?|kp|knowledgePointIds?)$')
+KEYS = re.compile(r'^(knowledgePoints?|knowledgePointsV1|knowledge_points?|kpIds?|kp_ids?|kp|knowledgePointIds?)$')
 
 def load(p):
     # 在途 PR 的同名相对路径文件优先（它是更新版）；后一个 --overlay 覆盖前一个
