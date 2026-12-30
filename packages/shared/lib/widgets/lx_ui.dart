@@ -1302,8 +1302,8 @@ class LessonScaffold extends StatelessWidget {
                   children: [
                     LxIconButton(
                       key: const Key('lesson-close'),
-                      icon: Icons.close_rounded,
-                      tooltip: '退出',
+                      icon: Icons.arrow_back_rounded,
+                      tooltip: '返回',
                       onPressed: onClose,
                     ),
                     Expanded(
