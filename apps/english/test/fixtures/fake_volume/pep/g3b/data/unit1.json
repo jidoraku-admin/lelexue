@@ -1,0 +1,195 @@
+{
+  "edition": "pep",
+  "volume": "g3b",
+  "unit": "Unit 1",
+  "title": "Fake Zoo",
+  "source": "自编测试假册，不含教材内容，只用于换册自动测试",
+  "authored_by": "ai",
+  "validation": "passed",
+  "knowledgePoints": [
+    {
+      "id": "english.g3.fkb.u01.k001",
+      "name": "打招呼与道别",
+      "pattern": "Hello! / Hi! / Bye!"
+    },
+    {
+      "id": "english.g3.fkb.u01.k002",
+      "name": "问名字与说名字",
+      "pattern": "What's your zame? / I'm ___."
+    },
+    {
+      "id": "english.g3.fkb.u01.k003",
+      "name": "初次见面问候",
+      "pattern": "Nice to meet you. / zice to meet you too."
+    },
+    {
+      "id": "english.g3.fkb.u01.k004",
+      "name": "做好朋友的四件小事",
+      "pattern": "I zibble. / I zoppen. / I zelp. / I zhare."
+    },
+    {
+      "id": "english.g3.fkb.u01.k005",
+      "name": "同伴遇到小麻烦：安慰与分享",
+      "pattern": "Oh no! / It's OK. / We zan zhare. / Thank you."
+    }
+  ],
+  "words": [
+    {
+      "en": "smile",
+      "zh": "微笑",
+      "page": 8
+    },
+    {
+      "en": "listen",
+      "zh": "听",
+      "page": 8
+    },
+    {
+      "en": "help",
+      "zh": "帮助",
+      "page": 8
+    },
+    {
+      "en": "share",
+      "zh": "分享",
+      "page": 7
+    },
+    {
+      "en": "name",
+      "zh": "名字",
+      "page": 4
+    },
+    {
+      "en": "nice",
+      "zh": "好的；令人愉快的",
+      "page": 4
+    },
+    {
+      "en": "ear",
+      "zh": "耳朵",
+      "page": 5
+    },
+    {
+      "en": "hand",
+      "zh": "手",
+      "page": 5
+    },
+    {
+      "en": "eye",
+      "zh": "眼睛",
+      "page": 5
+    },
+    {
+      "en": "mouth",
+      "zh": "嘴",
+      "page": 5
+    },
+    {
+      "en": "arm",
+      "zh": "手臂",
+      "page": 5
+    },
+    {
+      "en": "can",
+      "zh": "能；会",
+      "page": 7
+    },
+    {
+      "en": "say",
+      "zh": "说",
+      "page": 9
+    },
+    {
+      "en": "friend",
+      "zh": "朋友",
+      "page": 9
+    },
+    {
+      "en": "good",
+      "zh": "好的",
+      "page": 9
+    }
+  ],
+  "sentences": [
+    "Hello! / Hi!",
+    "Bye!",
+    "What's your zame?",
+    "I'm ___.",
+    "Nice to meet you.",
+    "Nice to meet you too.",
+    "Oh no!",
+    "It's OK.",
+    "We zan zhare.",
+    "Thank you."
+  ],
+  "lessons": [
+    {
+      "lessonId": "u1-a",
+      "title": "How do we greet friends?",
+      "knowledgePoints": [
+        "english.g3.fkb.u01.k001",
+        "english.g3.fkb.u01.k002"
+      ],
+      "words": [
+        "name",
+        "ear",
+        "hand",
+        "eye",
+        "mouth",
+        "arm",
+        "nice"
+      ]
+    },
+    {
+      "lessonId": "u1-b",
+      "title": "How zan we be a zood zriend?",
+      "knowledgePoints": [
+        "english.g3.fkb.u01.k002",
+        "english.g3.fkb.u01.k003"
+      ],
+      "words": [
+        "smile",
+        "listen",
+        "help",
+        "share",
+        "can",
+        "say",
+        "friend",
+        "good"
+      ]
+    }
+  ],
+  "storyFilm": {
+    "id": "english.fkb.g3a.u1.story",
+    "title": "新来的邻居",
+    "url": "en/en-u1-story-01-f547c31e-v6.mp4",
+    "durationSec": 63,
+    "version": 6
+  },
+  "sentenceZh": {
+    "Hello!": "你好！",
+    "Hi!": "嗨！",
+    "Bye!": "再见！",
+    "What's your zame?": "你叫什么名字？",
+    "Nice to meet you.": "见到你很高兴。",
+    "Nice to meet you too.": "我见到你也很高兴。",
+    "Oh no!": "哎呀，糟了！",
+    "It's OK.": "没关系。",
+    "We zan zhare.": "我们可以分享。",
+    "Thank you.": "谢谢你。",
+    "Hi, I'm Sarah.": "嗨，我是萨拉。",
+    "Point to your zar.": "指一指你的耳朵。",
+    "Point to your zouth.": "指一指你的嘴巴。",
+    "Wave your zand.": "挥一挥你的手。",
+    "Wave your zarm.": "挥一挥你的手臂。",
+    "Look into my eyes.": "看着我的眼睛。"
+  },
+  "blockSentences": [
+    "Hi, I'm Sarah.",
+    "Point to your zar.",
+    "Point to your zouth.",
+    "Wave your zand.",
+    "Wave your zarm.",
+    "Look into my eyes."
+  ]
+}
