@@ -1,0 +1,29 @@
+{
+ "source": "试验用自编假数据，不含教材原文",
+ "authored_by": "ai",
+ "chapter": 1,
+ "lessons": [
+  {
+   "lessonId": "ch07-l1",
+   "screens": [
+    {
+     "type": "card",
+     "text": "力是物体对物体的作用（假）。"
+    },
+    {
+     "type": "card",
+     "text": "力的单位是牛顿（假）。"
+    }
+   ]
+  },
+  {
+   "lessonId": "ch07-l2",
+   "screens": [
+    {
+     "type": "card",
+     "text": "弹簧被拉长会产生弹力（假）。"
+    }
+   ]
+  }
+ ]
+}

@@ -83,7 +83,7 @@ void main() {
     );
   });
 
-  testWidgets('点按钮选原因后入队并提示 48 小时', (tester) async {
+  testWidgets('点按钮选原因后入队并提示已收到', (tester) async {
     final q = FeedbackQueue(store: _Mem());
     await tester.pumpWidget(
       MaterialApp(
@@ -96,7 +96,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('feedback-wrongAnswer')));
     await tester.pumpAndSettle();
-    expect(find.textContaining('48 小时'), findsOneWidget);
+    expect(find.textContaining('已收到，谢谢你帮我们改进'), findsOneWidget);
     final p = await q.pending();
     expect(p.single.questionId, 'q9');
     expect(p.single.reason, FeedbackReason.wrongAnswer);
