@@ -10,8 +10,8 @@ import 'textbook_point_items.dart';
 List<String> afterClassAssetKeys({
   String edition = defaultChineseEdition,
   String volume = defaultChineseVolume,
-}) => chineseAssetKeys(
-  'chinese-g3a-after-class-items.json',
+}) => chineseVolumeFileKeys(
+  'after-class-items',
   edition: edition,
   volume: volume,
 );
