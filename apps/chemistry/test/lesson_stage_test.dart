@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 const _cases = {
   'u04l2': ('u04.l2', 'electrolysis'),
   'u06l3': ('u06.l3', 'co2Prep'),
+  'u02a1': ('u02.a1', 'heatSolidWaterCollect'),
   'u07a4': ('u07.a4', 'burnBlocks'),
   'u07l1': ('u07.l1', 'burnCopper'),
   'u03l1': ('u03.l1', 'microHcl'),
@@ -36,6 +37,11 @@ void main() {
             ),
           ),
         );
+        // 情景图异步解码：给真实时间再刷新一帧
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 400)),
+        );
+        await t.pump();
         expect(
           find.byKey(Key('chem-stage-apparatus-${c.value.$2}')),
           findsOneWidget,
@@ -101,6 +107,11 @@ void _oldMain() {
           ),
         ),
       );
+      // 情景图异步解码：给真实时间再刷新一帧
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 400)),
+      );
+      await t.pump();
       expect(
         find.byKey(const Key('chem-stage-apparatus-heatSolidWaterCollect')),
         findsOneWidget,

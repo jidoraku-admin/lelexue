@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../content/atom_palette.dart';
+import '../chem_svg.dart';
 import 'micro_models.dart';
 
 /// 舞台设计宽高（像素），叠加物按它换算比例，与数学舞台同尺寸。
@@ -16,6 +17,13 @@ const double kStageH = 400;
 /// 手机：装置几乎占满卡片宽度。
 const Rect kApparatusAreaNarrow = Rect.fromLTRB(0.03, 0.04, 0.97, 0.97);
 const Rect kApparatusArea = Rect.fromLTRB(0.40, 0.14, 0.98, 0.97);
+
+/// 有情景图的课（课 id → assets/rj/g9a/images/stage/ 下的文件）及装置落脚的台面上沿比例。
+/// 图里台面横贯底部；装置的底座和水槽落在台面上沿，不悬空。图到位的课在这里加一行。
+const Map<String, ({String file, double tableTop})> kStageScene = {
+  'u02.l3': (file: 'chem_u02_l3.jpg', tableTop: 0.82),
+  'u02.a1': (file: 'chem_u02_a1.jpg', tableTop: 0.835),
+};
 
 /// 哪些课要叠装置（课 id 如 u02.l3）。新增课只需在这里加一行并写对应的 painter。
 const Map<String, ApparatusKind> kStageApparatus = {
@@ -56,7 +64,22 @@ class ChemLessonStage extends StatelessWidget {
         // 手机（窄屏）：卡片加高，装置占满卡片宽度，场景图只作淡背景
         final narrow = box.maxWidth < 600;
         final ratio = narrow ? 1.25 : kStageW / kStageH;
-        final area = narrow ? kApparatusAreaNarrow : kApparatusArea;
+        final scene = kStageScene[lessonId];
+        final Rect area;
+        if (narrow) {
+          area = kApparatusAreaNarrow;
+        } else if (scene != null) {
+          // 装置底座落在台面上：painter 的地面线在区域高度的约 97% 处
+          const top = 0.10;
+          area = Rect.fromLTRB(
+            0.42,
+            top,
+            0.98,
+            top + (scene.tableTop - top) / 0.97,
+          );
+        } else {
+          area = kApparatusArea;
+        }
         final maxH = box.hasBoundedHeight ? box.maxHeight : double.infinity;
         final sw = math.min(box.maxWidth, maxH * ratio);
         return Align(
@@ -73,6 +96,7 @@ class ChemLessonStage extends StatelessWidget {
                     opacity: narrow ? 0.45 : 1,
                     child:
                         background ??
+                        _sceneImage(context, scene) ??
                         const DecoratedBox(
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
@@ -163,6 +187,30 @@ Widget _withLegend(ApparatusKind kind, Widget painter) {
         ],
       ),
     ],
+  );
+}
+
+Widget? _sceneImage(
+  BuildContext context,
+  ({String file, double tableTop})? scene,
+) {
+  if (scene == null) return null;
+  return Image(
+    image: AssetImage(
+      'assets/rj/g9a/images/stage/${scene.file}',
+      bundle: ChemSvg.bundleFor(DefaultAssetBundle.of(context)),
+    ),
+    fit: BoxFit.cover,
+    alignment: Alignment.bottomCenter,
+    errorBuilder: (_, _, _) => const DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFD9F2E3), Color(0xFFB9E4CF)],
+        ),
+      ),
+    ),
   );
 }
 
