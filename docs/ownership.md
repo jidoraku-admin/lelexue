@@ -21,6 +21,7 @@ GitHub 的 CODEOWNERS 只能指定 GitHub 账号，无法指定 AI 岗位，所�
 | `scripts/wbs/` | 共享能力架构师（#23） | 项目总监 | WBS 认领与审核派发脚本（claimable.py、review_dispatch.py、pr_review_queue.py）；依据 S-44-01、决定 0070，本条为补登记 |
 | `scripts/kpmap/` | 共享能力架构师（#23） | 项目总监 | 知识点编码映射检查脚本（check_kp_idmap.py）；依据 docs/architecture/shared/kp-idmap.md（总监 2026-12-30） |
 | `scripts/progress_probe/`、`apps/hub/tool/progress_probe/` | 共享能力架构师（#23） | 项目总监 | 旧进度验证脚本（旧版写进度、新旧两版读、回滚检查、浏览器实构建版）；发版前比对旧进度不丢（总监 2026-12-30） |
+| `scripts/recheck/`、`docs/planning/final-recheck/` | 共享能力架构师（#23） | 项目总监 | 最后一轮复查：全站浏览器扫描脚本与页面/按钮总清单、学页朗读逐课复查（总监 2026-12-30）；问题按科发给对应线程，复查者不改学科代码 |
 | `services/ai-gateway/` | 共享能力架构师（#23） | 项目总监 | AI 网关核心（学生数据判定、通道路由、限流、审计）；依据 S-25-b、决定 0076、ai-gateway.md |
 | `services/data-platform/` | 数据平台（实现负责人，#92） | 项目总监 | 掌握度计算、MasteryChanged 发件箱与消费端去重；新增目录，见 PR |
 | `services/identity/` | 共享能力架构师（#23） | 项目总监 | 身份与权益服务（家长、学生、席位、权益查询）；内网使用，上线前须法务复核（0006）。与 `services/data-platform/` 同样登记，依据 #23 项目总监 2026-11-22 14:23 留言 |

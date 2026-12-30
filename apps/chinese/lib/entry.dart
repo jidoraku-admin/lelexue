@@ -408,6 +408,12 @@ class ChineseEntry extends StatefulWidget {
 class _ChineseEntryState extends State<ChineseEntry> {
   final CharVoice _charVoice = CharVoice();
 
+  /// CH-256：单元页与课页共用这一个列表；切换单元或进出某课时回到顶部，
+  /// 否则从单元页底部点进末几课，课页会停在中间，看不到课名、返回键和「学」。
+  final ScrollController _listScroll = ScrollController();
+  Object? _listScrollTarget;
+  final GlobalKey _lessonTopKey = GlobalKey();
+
   /// 未成年人模式提示是否已被关闭（一次性提示，CH-64-b）。
   bool _noticeDismissed = false;
 
@@ -656,6 +662,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
   void dispose() {
     if (_phaseNav != null) LessonPhaseNav.remove(_phaseNav!);
     _charVoice.dispose();
+    _listScroll.dispose();
     super.dispose();
   }
 
@@ -2323,12 +2330,36 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 );
               }
               final m = _m;
+              final scrollTarget = (_unit, _lesson);
+              if (_listScrollTarget != scrollTarget) {
+                final prev = _listScrollTarget as (int, int?)?;
+                _listScrollTarget = scrollTarget;
+                final enterLesson = _lesson != null;
+                final unitChanged = prev == null || prev.$1 != _unit;
+                if (enterLesson || unitChanged) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (!mounted || !_listScroll.hasClients) return;
+                    final top = _lessonTopKey.currentContext;
+                    if (enterLesson && top != null) {
+                      // 课页：把「回到课列表」和课名放到屏幕顶部（单元条在它上面，小屏上会占满一屏）。
+                      Scrollable.ensureVisible(top, alignment: 0);
+                    } else {
+                      _listScroll.jumpTo(0);
+                    }
+                  });
+                }
+              }
               return Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
                   key: const ValueKey('content-width'),
                   constraints: const BoxConstraints(maxWidth: 840),
                   child: ListView(
+                    controller: _listScroll,
+                    // 课页内容在单元条之下，多建一些，才能在打开时直接定位到课名。
+                    scrollCacheExtent: _lesson != null
+                        ? const ScrollCacheExtent.pixels(3000)
+                        : null,
                     padding: const EdgeInsets.all(16),
                     children: [
                       _unitBar(),
@@ -2425,11 +2456,14 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         ..._unitPlayEntries(),
                         ..._examEntries(unit),
                       ] else ...[
-                        LxButton.secondary(
-                          key: const ValueKey('lesson-back'),
-                          label: '‹ 回到课列表',
-                          expand: false,
-                          onPressed: () => setState(() => _lesson = null),
+                        KeyedSubtree(
+                          key: _lessonTopKey,
+                          child: LxButton.secondary(
+                            key: const ValueKey('lesson-back'),
+                            label: '‹ 回到课列表',
+                            expand: false,
+                            onPressed: () => setState(() => _lesson = null),
+                          ),
                         ),
                         Text(
                           _lessonLabel(unit, _lesson!),
