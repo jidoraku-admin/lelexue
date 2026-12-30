@@ -19,7 +19,8 @@ KEYS = re.compile(r'^(knowledgePoints?|knowledge_points?|kpIds?|kp_ids?|kp|knowl
 def load(p):
     return json.load(open(p, encoding='utf-8'))
 
-OVERLAYS = []   # --overlay DIR：把在途 PR 的 apps/<科>/assets/**/exam/*.json 一起算（只取考试文件）
+RETAGGED = {'math', 'chemistry'}   # 题库已全部按服务端码标注的科
+OVERLAYS = []   # --overlay DIR：把在途 PR 的 apps/<科>/assets、docs/data（映射、tiers）按相对路径覆盖/新增后一起算
 
 def bank_counts(sub):
     """服务端码/kp-map 码 -> (练习题数, 考试题数)，按字段名 knowledgePoints 等逐题计数。"""
@@ -36,18 +37,32 @@ def bank_counts(sub):
             for x in o: walk(x, target)
     files = glob.glob(f'apps/{sub}/assets/**/*.json', recursive=True)
     seen = {os.path.basename(f) for f in files}
-    for ov in OVERLAYS:   # 同名文件以在途 PR 的为准（它是更新版）
-        for f in glob.glob(f'{ov}/apps/{sub}/assets/**/exam/*.json', recursive=True):
-            files = [x for x in files if os.path.basename(x) != os.path.basename(f)] + [f]
+    for ov in OVERLAYS:   # 在途 PR 的文件按相对路径覆盖或新增（它是更新版）
+        for f in glob.glob(f'{ov}/apps/{sub}/assets/**/*.json', recursive=True):
+            rel = os.path.relpath(f, ov)
+            files = [x for x in files if x != rel] + [f]
     for p in files:
         try: d = load(p)
         except Exception: continue
         walk(d, exam if '/exam/' in p else prac)
+
     return prac, exam
+
+def data_files(pattern):
+    fs = {os.path.basename(f): f for f in glob.glob(pattern)}
+    for ov in OVERLAYS:
+        for f in glob.glob(f'{ov}/{pattern}'): fs[os.path.basename(f)] = f
+    return list(fs.values())
+
+def idmap(sub):
+    m = {}
+    for p in data_files(f'docs/data/{sub}-*-kp-idmap.json'):
+        for e in load(p)['map']: m[e['mapId']] = e['serviceId']
+    return m
 
 def tiers(sub):
     aware, groups = set(), {}
-    for p in glob.glob(f'docs/data/{sub}-*-kp-tiers.json'):
+    for p in data_files(f'docs/data/{sub}-*-kp-tiers.json'):
         d = load(p)
         aware |= set(d.get('aware', []))
         for g, v in d.get('groups', {}).items(): groups[g] = v['members']
@@ -107,8 +122,15 @@ def run(sub):
     pts = points(sub)
     prac, exam = bank_counts(sub)
     aware, groups = tiers(sub)
+    imap = idmap(sub)   # 有映射：kp-map 号换成服务端码，练习题数按题库里该服务端码数
     rows, lessons = [], collections.OrderedDict()
     for (les, pid, name, cls, learn, q, ekeys) in pts:
+        sid = imap.get(pid)
+        if sid:
+            ekeys = ekeys + [sid]
+            # 题库已按服务端码重标的科（数学、化学）只数题库；其余科题库还没重标，取题库与 kp-map 一侧较大者
+            q = prac.get(sid, 0) if sub in RETAGGED else max(prac.get(sid, 0), q or 0)
+            pid = sid
         if q is None: q = prac.get(pid, 0)
         e = exam_key(sub, ekeys, exam)
         if pid in aware: cls = 'C'

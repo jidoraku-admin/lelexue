@@ -433,12 +433,6 @@
      "kpClass": "A"
     },
     {
-     "kpId": "chemistry.g9.v1.u03.k012",
-     "name": "探究：分子运动现象(酚酞与浓氨水)",
-     "lessonId": "chemistry.g9.v1.u03.l1",
-     "kpClass": "A"
-    },
-    {
      "kpId": "chemistry.g9.v1.u03.k013",
      "name": "分子之间有间隔(压缩、热胀冷缩、三态体积差异)",
      "lessonId": "chemistry.g9.v1.u03.l1",
@@ -913,18 +907,6 @@
      "kpClass": "A"
     },
     {
-     "kpId": "chemistry.g9.v1.u06.k004",
-     "name": "实验6-3 倾倒二氧化碳(蜡烛熄灭)",
-     "lessonId": "chemistry.g9.v1.u06.l2",
-     "kpClass": "A"
-    },
-    {
-     "kpId": "chemistry.g9.v1.u06.k020",
-     "name": "实验6-4 CO2溶于水(塑料瓶变瘪)",
-     "lessonId": "chemistry.g9.v1.u06.l2",
-     "kpClass": "A"
-    },
-    {
      "kpId": "chemistry.g9.v1.u06.k021",
      "name": "CO2的物理性质(无色无味、密度比空气大、能溶于水)",
      "lessonId": "chemistry.g9.v1.u06.l2",
@@ -1149,12 +1131,6 @@
     {
      "kpId": "chemistry.g9.v1.u07.k016",
      "name": "液化石油气",
-     "lessonId": "chemistry.g9.v1.u07.l2",
-     "kpClass": "A"
-    },
-    {
-     "kpId": "chemistry.g9.v1.u07.k017",
-     "name": "天然气与甲烷；实验7-2 甲烷燃烧(点燃前检验纯度)",
      "lessonId": "chemistry.g9.v1.u07.l2",
      "kpClass": "A"
     },
