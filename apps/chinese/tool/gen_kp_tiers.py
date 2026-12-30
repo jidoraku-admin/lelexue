@@ -6,6 +6,8 @@ apps/chinese/assets/tongbian/g3a/kp-tiers.json（逐字节一致），并写覆�
 - 古诗课后点（朗读、背诵、默写）：朗读、背诵不考，默写考（补字、选字、补句、排句，出题线程按此形式出）；
 - 「找/画出语句」类：找的一步答案明确的考，答案开放的不考；
 - 朗读、背诵、开放表达（说、交流、讲、谈、选做）、习作与仿写、口语交际不考，只在学/练里出现，列入 untested 并写原因；
+- 不考的点同时列入了解（只在学、练里出现，不要求练习题数）；
+- 同课「词句」「概括」同属读懂课文，并成一组；
 - 了解类（阅读链接、资料袋、选做、查资料、快乐读书吧）列入 aware。
 - 单元级：习作、口语交际、例文任务不考；快乐读书吧与书目为了解；古诗要考（注释说诗意、判断季节），背诵部分不考。
 - 字词、考试点（zh.g3a.uNN.lNN.pinyin/word/sentence/extend/element）全部要考，不在此文件分组（字词按字词组另做，见 CH-231）。
@@ -62,8 +64,8 @@ for k in sorted(L,key=lkey):
         t,sk,why=R[(k,i)]
         mid='zh.g3a.u%02d.%s.ac%d'%(L[k]['unit'],tag,i); sid=idm[mid]
         if 'A' in t: aware.add(sid)
-        if 'N' in t: untested[sid]=why
-        if t=='T': bylesson.setdefault((tag,sk),[]).append(sid)
+        if 'N' in t: untested[sid]=why; aware.add(sid)
+        if t=='T': bylesson.setdefault((tag,{'词句':'读懂课文','概括':'读懂课文'}.get(sk,sk)),[]).append(sid)
         rows.append((k,i,a['textbook'],'考' if t=='T' else '不考'+('、了解' if 'A' in t else '') if 'N' in t else '考',sk,why,sid))
 for (tag,sk),mem in sorted(bylesson.items()):
     if len(mem)>=2:
@@ -74,7 +76,7 @@ urows=[]
 for mid,sid in idm.items():
     if '.unit.' in mid:
         kind=mid.split('.')[-1]; t,why=UNIT[kind]
-        if t=='N': untested[sid]=why
+        if t=='N': untested[sid]=why; aware.add(sid)
         if t=='A': aware.add(sid)
         urows.append((mid,kind,t,why,sid))
 note='语文三上分层与掌握分组（协调者 12-30 决定）：aware＝了解类；untested＝不考（朗读、背诵、开放表达、习作、口语交际，只在学/练里出现，原因见 untestedReason）；groups＝课后点按同课同技能并组，每组 ≤3 点，按组考。编码不动。由 apps/chinese/tool/gen_kp_tiers.py 生成。'
