@@ -1,3 +1,4 @@
+import 'en_content_width.dart';
 import '../feedback_entry.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -155,7 +156,11 @@ class _QuestionTypeRunPageState extends State<QuestionTypeRunPage> {
         title: Text(widget.title),
         actions: [englishReportButton(gameId: 'question_type')],
       ),
-      body: SafeArea(child: page ?? const LxEmptyState(message: '这类题暂时打不开')),
+      body: SafeArea(
+        child: EnContentWidth(
+          child: page ?? const LxEmptyState(message: '这类题暂时打不开'),
+        ),
+      ),
     );
   }
 }

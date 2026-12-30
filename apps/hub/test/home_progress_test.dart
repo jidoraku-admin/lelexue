@@ -72,19 +72,19 @@ void main() {
               ],
             }));
     expect(find.text('已学 2 / 4 课'), findsOneWidget);
-    expect(find.text('还没开始'), findsWidgets);
+    expect(find.text('从这里开始'), findsWidgets);
   });
 
   testWidgets('读取失败时显示还没开始且首页正常', (t) async {
     await _pump(t, _Src(() async => throw Exception('boom')));
-    expect(find.text('还没开始'), findsWidgets);
+    expect(find.text('从这里开始'), findsWidgets);
     expect(find.textContaining('已学'), findsNothing);
     expect(find.text('我的科目'), findsOneWidget);
   });
 
   testWidgets('未登录显示还没开始', (t) async {
     await _pump(t, _Src(() async => {}), login: false);
-    expect(find.text('还没开始'), findsWidgets);
+    expect(find.text('从这里开始'), findsWidgets);
     expect(find.textContaining('已学'), findsNothing);
   });
 
@@ -179,7 +179,7 @@ void main() {
       ),
     );
     expect(find.textContaining('已学'), findsNothing);
-    expect(find.text('还没开始'), findsWidgets);
+    expect(find.text('从这里开始'), findsWidgets);
     expect(find.text('我的科目'), findsOneWidget);
   });
 }

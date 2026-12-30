@@ -93,4 +93,33 @@ void main() {
     await tester.pump();
     expect(find.textContaining('再算一下'), findsOneWidget);
   });
+
+  testWidgets('不用键盘：点按钮调数值和单位也能作答', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(360, 1600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(MaterialApp(home: P2SlopeLabPage(texts: _texts)));
+    await measureP2(tester);
+    await measureP2(tester);
+    await tester.tap(find.text('去算速度'));
+    await tester.pump();
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.byKey(const Key('slope-step-p0.1')));
+      await tester.pump();
+    }
+    final tf = tester.widget<TextField>(
+      find.descendant(
+        of: find.byKey(const Key('slope-answer')),
+        matching: find.byType(TextField),
+      ),
+    );
+    expect(tf.controller!.text, '0.30 m/s');
+    await tester.tap(find.byKey(const Key('slope-unit-km/h')));
+    await tester.pump();
+    expect(tf.controller!.text, '0.30 km/h');
+    await tester.tap(find.byKey(const Key('slope-unit-m/s')));
+    await tester.pump();
+    await tester.tap(find.text('确认'));
+    await tester.pump();
+    expect(find.textContaining('回答正确'), findsOneWidget);
+  });
 }
