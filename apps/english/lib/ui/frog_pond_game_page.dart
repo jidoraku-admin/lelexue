@@ -179,7 +179,7 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
               ),
               const SizedBox(height: 4),
               Text(
-                '分数 ${round.points}   进度 ${round.score}/${round.goal}   ${List.filled(round.lives.clamp(0, 3), '❤').join()}',
+                '分数 ${round.points}   进度 ${round.score}/${round.goal}   生命 ${round.lives.clamp(0, 3)}/3',
                 style: theme.textTheme.titleMedium,
                 textAlign: TextAlign.center,
               ),
@@ -212,7 +212,8 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
                 ),
               const SizedBox(height: 16),
               Center(
-                child: SvgPicture.asset(bundle: englishBundle, 
+                child: SvgPicture.asset(
+                  bundle: englishBundle,
                   'assets/art/frog.svg',
                   width: 84,
                   height: 84,

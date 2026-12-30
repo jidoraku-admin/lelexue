@@ -1,7 +1,7 @@
 {
   "unit": "chemistry.g9.v1.u01",
   "game": "drop",
-  "knowledgePointId": "chemistry.g9.v1.u01.k001",
+  "knowledgePointId": "chemistry.g9.v1.u01.k008",
   "level": 1,
   "source": "原创题干与解释；依据 docs/product/chemistry.md 第 4.0 节与第 2 节；不引用教材原文",
   "reviewStatus": "pending-human-review",

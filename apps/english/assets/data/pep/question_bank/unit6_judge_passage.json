@@ -1,304 +1,328 @@
 {
-  "edition": "pep",
-  "volume": "g3a",
-  "unit": "u06",
-  "itemType": "judge_passage",
-  "validation": "passed",
-  "questions": [
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u06",
+ "itemType": "judge_passage",
+ "validation": "passed",
+ "questions": [
+  {
+   "id": "english.g3.pep.u06.jp001",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k005"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Sarah: How old are you?\nWu Binbin: I'm eight years old.\nWu Binbin 几岁？"
+   },
+   "options": [
     {
-      "id": "english.g3.pep.u06.jp001",
-      "itemType": "judge_passage",
-      "knowledgePoints": [
-        "english.g3.pep.u06.k005"
-      ],
-      "level": 3,
-      "difficulty": 4,
-      "stem": {
-        "text": "Sarah: How old are you?\nWu Binbin: I'm eight years old.\nWu Binbin 几岁？"
-      },
-      "options": [
-        {
-          "text": "8"
-        },
-        {
-          "text": "5"
-        },
-        {
-          "text": "10"
-        },
-        {
-          "text": "6"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "explanation": {
-        "text": "eight 是 8。"
-      },
-      "source": {
-        "origin": "original",
-        "generator": "manual",
-        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
-      },
-      "version": 1,
-      "status": "draft",
-      "validation": "passed",
-      "lesson": 1
+     "text": "8"
     },
     {
-      "id": "english.g3.pep.u06.jp002",
-      "itemType": "judge_passage",
-      "knowledgePoints": [
-        "english.g3.pep.u06.k001",
-        "english.g3.pep.u06.k002"
-      ],
-      "level": 3,
-      "difficulty": 4,
-      "stem": {
-        "text": "Sarah: How many bananas?\nWu Binbin: Three.\n有几根香蕉？"
-      },
-      "options": [
-        {
-          "text": "3"
-        },
-        {
-          "text": "2"
-        },
-        {
-          "text": "5"
-        },
-        {
-          "text": "7"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "explanation": {
-        "text": "Three 是 3。"
-      },
-      "source": {
-        "origin": "original",
-        "generator": "manual",
-        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
-      },
-      "version": 1,
-      "status": "draft",
-      "validation": "passed",
-      "lesson": 2
+     "text": "5"
     },
     {
-      "id": "english.g3.pep.u06.jp003",
-      "itemType": "judge_passage",
-      "knowledgePoints": [
-        "english.g3.pep.u06.k006"
-      ],
-      "level": 3,
-      "difficulty": 4,
-      "stem": {
-        "text": "Shop: That's ten yuan, please.\nMike: Here you are.\n一共多少钱？"
-      },
-      "options": [
-        {
-          "text": "10 元"
-        },
-        {
-          "text": "7 元"
-        },
-        {
-          "text": "5 元"
-        },
-        {
-          "text": "9 元"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "explanation": {
-        "text": "ten yuan 是十元。"
-      },
-      "source": {
-        "origin": "original",
-        "generator": "manual",
-        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
-      },
-      "version": 1,
-      "status": "draft",
-      "validation": "passed",
-      "lesson": 2
+     "text": "10"
     },
     {
-      "id": "english.g3.pep.u06.jp004",
-      "itemType": "judge_passage",
-      "knowledgePoints": [
-        "english.g3.pep.u06.k007"
-      ],
-      "level": 3,
-      "difficulty": 4,
-      "stem": {
-        "text": "Mum: It's seven o'clock.\nChen Jie: Happy birthday, Mum!\n现在几点？"
-      },
-      "options": [
-        {
-          "text": "7 点"
-        },
-        {
-          "text": "5 点"
-        },
-        {
-          "text": "10 点"
-        },
-        {
-          "text": "8 点"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "explanation": {
-        "text": "seven o'clock 是七点。"
-      },
-      "source": {
-        "origin": "original",
-        "generator": "manual",
-        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
-      },
-      "version": 1,
-      "status": "draft",
-      "validation": "passed",
-      "lesson": 3
-    },
-    {
-      "id": "english.g3.pep.u06.jp005",
-      "itemType": "judge_passage",
-      "knowledgePoints": [
-        "english.g3.pep.u06.k007"
-      ],
-      "level": 3,
-      "difficulty": 4,
-      "stem": {
-        "text": "Wu Binbin: Let's cut the cake!\nChen Jie: Yes! I like cake.\n他们要做什么？"
-      },
-      "options": [
-        {
-          "text": "切蛋糕"
-        },
-        {
-          "text": "数数"
-        },
-        {
-          "text": "付钱"
-        },
-        {
-          "text": "问年龄"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "explanation": {
-        "text": "cut the cake 是切蛋糕。"
-      },
-      "source": {
-        "origin": "original",
-        "generator": "manual",
-        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
-      },
-      "version": 1,
-      "status": "draft",
-      "validation": "passed",
-      "lesson": 3
-    },
-    {
-      "id": "english.g3.pep.u06.jp006",
-      "itemType": "judge_passage",
-      "knowledgePoints": [
-        "english.g3.pep.u06.k003"
-      ],
-      "level": 3,
-      "difficulty": 4,
-      "stem": {
-        "text": "Sarah: One, two, three, four, five.\nWu Binbin: Yes, five!\nSarah 数到了几？"
-      },
-      "options": [
-        {
-          "text": "5"
-        },
-        {
-          "text": "3"
-        },
-        {
-          "text": "4"
-        },
-        {
-          "text": "10"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "explanation": {
-        "text": "five 是 5。"
-      },
-      "source": {
-        "origin": "original",
-        "generator": "manual",
-        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
-      },
-      "version": 1,
-      "status": "draft",
-      "validation": "passed",
-      "lesson": 1
-    },
-    {
-      "id": "english.g3.pep.u06.jp007",
-      "itemType": "judge_passage",
-      "knowledgePoints": [
-        "english.g3.pep.u06.k004"
-      ],
-      "level": 3,
-      "difficulty": 4,
-      "stem": {
-        "text": "Mike: I have six apples.\nChen Jie: I have nine apples.\n谁的苹果多？"
-      },
-      "options": [
-        {
-          "text": "Chen Jie"
-        },
-        {
-          "text": "Mike"
-        },
-        {
-          "text": "一样多"
-        },
-        {
-          "text": "不知道"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "explanation": {
-        "text": "nine 是 9，six 是 6，9 比 6 大，所以 Chen Jie 的苹果多。"
-      },
-      "source": {
-        "origin": "original",
-        "generator": "manual",
-        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
-      },
-      "version": 1,
-      "status": "draft",
-      "validation": "passed",
-      "lesson": 2
+     "text": "6"
     }
-  ]
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "eight 是 8。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k005"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.jp002",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k001",
+    "english.g3.pep.u06.k002"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Sarah: How many bananas?\nWu Binbin: Three.\n有几根香蕉？"
+   },
+   "options": [
+    {
+     "text": "3"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "5"
+    },
+    {
+     "text": "7"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Three 是 3。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k001"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.jp003",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Shop: That's ten yuan, please.\nMike: Here you are.\n一共多少钱？"
+   },
+   "options": [
+    {
+     "text": "10 元"
+    },
+    {
+     "text": "7 元"
+    },
+    {
+     "text": "5 元"
+    },
+    {
+     "text": "9 元"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "ten yuan 是十元。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k006"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.jp004",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k007"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Mum: It's seven o'clock.\nChen Jie: Happy birthday, Mum!\n现在几点？"
+   },
+   "options": [
+    {
+     "text": "7 点"
+    },
+    {
+     "text": "5 点"
+    },
+    {
+     "text": "10 点"
+    },
+    {
+     "text": "8 点"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "seven o'clock 是七点。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k007"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.jp005",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k007"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Wu Binbin: Let's cut the cake!\nChen Jie: Yes! I like cake.\n他们要做什么？"
+   },
+   "options": [
+    {
+     "text": "切蛋糕"
+    },
+    {
+     "text": "数数"
+    },
+    {
+     "text": "付钱"
+    },
+    {
+     "text": "问年龄"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "cut the cake 是切蛋糕。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k007",
+    "english.g3.v1.u06.k018"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.jp006",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k003"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Sarah: One, two, three, four, five.\nWu Binbin: Yes, five!\nSarah 数到了几？"
+   },
+   "options": [
+    {
+     "text": "5"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "10"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "five 是 5。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k004",
+    "english.g3.v1.u06.k018"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.jp007",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k004"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Mike: I have six apples.\nChen Jie: I have nine apples.\n谁的苹果多？"
+   },
+   "options": [
+    {
+     "text": "Chen Jie"
+    },
+    {
+     "text": "Mike"
+    },
+    {
+     "text": "一样多"
+    },
+    {
+     "text": "不知道"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "nine 是 9，six 是 6，9 比 6 大，所以 Chen Jie 的苹果多。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k009",
+    "english.g3.v1.u06.k017"
+   ]
+  }
+ ]
 }

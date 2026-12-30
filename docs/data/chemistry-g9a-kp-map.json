@@ -543,15 +543,22 @@
           "text": "闻气体气味的正确方法(用手扇闻，注意栏)",
           "kp_class": "A",
           "product": {
-            "learn": false,
-            "quiz": false,
+            "learn": true,
+            "quiz": true,
             "game": false,
             "explain": false
           },
-          "gap": true,
-          "gap_note": "新增点，产品暂无对应学页与题，待补；未伪造命中",
-          "content_ids": [],
-          "kw": []
+          "content_ids": [
+            "learn:u01.l1#9",
+            "quiz:lq-u01-l1-f11",
+            "quiz:lq-u01-l1-f12",
+            "quiz:lq-u01-l1-f15",
+            "quiz:lq-u01-l1-f22",
+            "quiz:lq-u01-l1-f23"
+          ],
+          "kw": [
+            "扇闻"
+          ]
         }
       ]
     },
@@ -1234,15 +1241,19 @@
           "text": "STS：氩氦刀",
           "kp_class": "C",
           "product": {
-            "learn": false,
-            "quiz": false,
+            "learn": true,
+            "quiz": true,
             "game": false,
             "explain": false
           },
-          "gap": true,
-          "gap_note": "新增点，产品暂无对应学页与题，待补；未伪造命中",
-          "content_ids": [],
-          "kw": []
+          "content_ids": [
+            "learn:u02.l1#7",
+            "quiz:lq-u02-l1-f01",
+            "quiz:lq-u02-l1-f02"
+          ],
+          "kw": [
+            "氩氦刀"
+          ]
         }
       ]
     },
@@ -1443,15 +1454,22 @@
           "text": "碳、硫、铁与氧气反应的文字表达式及三个反应的共同特点(思考与讨论)",
           "kp_class": "A",
           "product": {
-            "learn": false,
-            "quiz": false,
+            "learn": true,
+            "quiz": true,
             "game": false,
             "explain": false
           },
-          "gap": true,
-          "gap_note": "新增点，产品暂无对应学页与题，待补；未伪造命中",
-          "content_ids": [],
-          "kw": []
+          "content_ids": [
+            "learn:u02.l2#6",
+            "quiz:lq-u02-a1-c48-01",
+            "quiz:lq-u02-l2-f04",
+            "quiz:lq-u02-l2-f05",
+            "quiz:lq-u02-l2-f06",
+            "quiz:lq-u02-l2-f07"
+          ],
+          "kw": [
+            "四氧化三铁"
+          ]
         }
       ]
     },
@@ -1682,15 +1700,22 @@
           "text": "过氧化氢(二氧化锰)制氧的反应与文字表达式；两种实验室制氧法比较",
           "kp_class": "A",
           "product": {
-            "learn": false,
-            "quiz": false,
+            "learn": true,
+            "quiz": true,
             "game": false,
             "explain": false
           },
-          "gap": true,
-          "gap_note": "新增点，产品暂无对应学页与题，待补；未伪造命中",
-          "content_ids": [],
-          "kw": []
+          "content_ids": [
+            "learn:u02.l3#7",
+            "quiz:lq-u02-l3-f01",
+            "quiz:lq-u02-l3-f02",
+            "quiz:lq-u02-l3-f03",
+            "quiz:lq-u02-l3-f04",
+            "quiz:lq-u02-l3-f05"
+          ],
+          "kw": [
+            "过氧化氢"
+          ]
         }
       ]
     },
@@ -2293,15 +2318,19 @@
           "text": "资料卡片：张青莲与相对原子质量的测定(化学家故事)",
           "kp_class": "C",
           "product": {
-            "learn": false,
-            "quiz": false,
+            "learn": true,
+            "quiz": true,
             "game": false,
             "explain": false
           },
-          "gap": true,
-          "gap_note": "新增点，产品暂无对应学页与题，待补；未伪造命中",
-          "content_ids": [],
-          "kw": []
+          "content_ids": [
+            "learn:u03.l2#7",
+            "quiz:lq-u03-l2-f04",
+            "quiz:lq-u03-l2-f05"
+          ],
+          "kw": [
+            "张青莲"
+          ]
         }
       ]
     },
@@ -2474,15 +2503,21 @@
           "text": "常见元素名称、符号与相对原子质量表(资料卡片)；元素符号由来、道尔顿符号",
           "kp_class": "B",
           "product": {
-            "learn": false,
-            "quiz": false,
+            "learn": true,
+            "quiz": true,
             "game": false,
             "explain": false
           },
-          "gap": true,
-          "gap_note": "新增点，产品暂无对应学页与题，待补；未伪造命中",
-          "content_ids": [],
-          "kw": []
+          "content_ids": [
+            "learn:u03.l3#7",
+            "quiz:lq-u03-l3-03",
+            "quiz:lq-u03-l3-f01",
+            "quiz:lq-u03-l3-f02",
+            "quiz:lq-u03-l3-f03"
+          ],
+          "kw": [
+            "元素符号"
+          ]
         }
       ]
     },
@@ -3212,15 +3247,22 @@
           "text": "化合价规则：金属正非金属负、同一元素可显不同价、单质中为0",
           "kp_class": "A",
           "product": {
-            "learn": false,
-            "quiz": false,
+            "learn": true,
+            "quiz": true,
             "game": false,
             "explain": false
           },
-          "gap": true,
-          "gap_note": "新增点，产品暂无对应学页与题，待补；未伪造命中",
-          "content_ids": [],
-          "kw": []
+          "content_ids": [
+            "learn:u04.l3#7",
+            "quiz:lq-u04-l3-f06",
+            "quiz:lq-u04-l3-f07",
+            "quiz:lq-u04-l3-f08",
+            "quiz:lq-u04-l3-f09",
+            "quiz:lq-u04-l3-f10"
+          ],
+          "kw": [
+            "化合价"
+          ]
         }
       ]
     },
@@ -3570,15 +3612,22 @@
           "text": "配平方法：最小公倍数法(资料卡片)",
           "kp_class": "A",
           "product": {
-            "learn": false,
-            "quiz": false,
+            "learn": true,
+            "quiz": true,
             "game": false,
             "explain": false
           },
-          "gap": true,
-          "gap_note": "新增点，产品暂无对应学页与题，待补；未伪造命中",
-          "content_ids": [],
-          "kw": []
+          "content_ids": [
+            "learn:u05.l2#7",
+            "quiz:lq-u05-l2-f01",
+            "quiz:lq-u05-l2-f02",
+            "quiz:lq-u05-l2-f03",
+            "quiz:lq-u05-l2-f04",
+            "quiz:lq-u05-l2-f05"
+          ],
+          "kw": [
+            "最小公倍数"
+          ]
         }
       ]
     },
@@ -3802,15 +3851,22 @@
           "text": "金刚石的性质与用途(最硬、透明；裁玻璃、钻头、光学涂层与散热)",
           "kp_class": "A",
           "product": {
-            "learn": false,
-            "quiz": false,
+            "learn": true,
+            "quiz": true,
             "game": false,
             "explain": false
           },
-          "gap": true,
-          "gap_note": "新增点，产品暂无对应学页与题，待补；未伪造命中",
-          "content_ids": [],
-          "kw": []
+          "content_ids": [
+            "learn:u06.l1#7",
+            "quiz:lq-u06-l1-f01",
+            "quiz:lq-u06-l1-f02",
+            "quiz:lq-u06-l1-f06",
+            "quiz:lq-u06-l1-f07",
+            "quiz:lq-u06-l1-f08"
+          ],
+          "kw": [
+            "金刚石"
+          ]
         },
         {
           "id": "KP-195",
@@ -3818,15 +3874,22 @@
           "text": "石墨的性质与用途(软、滑腻、导电、熔点高；铅笔芯、电极、受电弓滑板)",
           "kp_class": "A",
           "product": {
-            "learn": false,
-            "quiz": false,
+            "learn": true,
+            "quiz": true,
             "game": false,
             "explain": false
           },
-          "gap": true,
-          "gap_note": "新增点，产品暂无对应学页与题，待补；未伪造命中",
-          "content_ids": [],
-          "kw": []
+          "content_ids": [
+            "learn:u06.l1#7",
+            "quiz:lq-u06-l1-f03",
+            "quiz:lq-u06-l1-f04",
+            "quiz:lq-u06-l1-f05",
+            "quiz:lq-u06-l1-f09",
+            "quiz:lq-u06-l1-f10"
+          ],
+          "kw": [
+            "石墨"
+          ]
         }
       ]
     },
@@ -4976,15 +5039,19 @@
           "text": "STS：我国可燃冰试采",
           "kp_class": "C",
           "product": {
-            "learn": false,
-            "quiz": false,
+            "learn": true,
+            "quiz": true,
             "game": false,
             "explain": false
           },
-          "gap": true,
-          "gap_note": "新增点，产品暂无对应学页与题，待补；未伪造命中",
-          "content_ids": [],
-          "kw": []
+          "content_ids": [
+            "learn:u07.l2#7",
+            "quiz:lq-u07-l2-f01",
+            "quiz:lq-u07-l2-f02"
+          ],
+          "kw": [
+            "可燃冰"
+          ]
         }
       ]
     }

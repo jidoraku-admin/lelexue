@@ -2,27 +2,50 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
-/// 词句 → 知识点编码（EN-T-802，映射在数据文件 assets/data/pep/kp_codes.json，随册走，换册只换文件）。
+/// 词句 → 知识点编码（EN-T-802，映射在数据文件 assets/data/pep/kp-idmap.json + kp-terms.json，随册走，换册只换文件）。
 class KpCodes {
-  KpCodes(this.points);
+  KpCodes(this.points, {this.names = const {}});
+
+  /// 知识点编码 → 中文名（结算页小结用）。
+  final Map<String, String> names;
 
   final List<KpPoint> points;
 
+  /// 读 kp-idmap.json（统一格式：mapId→serviceId）与 kp-terms.json（点对应的词句），都在 assets，随册走。
   static Future<KpCodes> load(AssetBundle bundle) async {
-    final raw = jsonDecode(
-      await bundle.loadString('assets/data/pep/kp_codes.json'),
+    final idmap = jsonDecode(
+      await bundle.loadString('assets/data/pep/kp-idmap.json'),
     ) as Map<String, dynamic>;
-    return KpCodes.fromJson(raw);
+    final terms = jsonDecode(
+      await bundle.loadString('assets/data/pep/kp-terms.json'),
+    ) as Map<String, dynamic>;
+    return KpCodes.fromJson(idmap, terms);
   }
 
-  factory KpCodes.fromJson(Map<String, dynamic> raw) => KpCodes([
-    for (final p in raw['points'] as List)
-      KpPoint(
-        point: p['point'] as String,
-        code: p['code'] as String,
-        terms: [for (final t in p['terms'] as List) t as String],
-      ),
-  ]);
+  factory KpCodes.fromJson(
+    Map<String, dynamic> idmap,
+    Map<String, dynamic> terms,
+  ) {
+    final t = terms['terms'] as Map<String, dynamic>;
+    final names = (terms['names'] as Map<String, dynamic>? ?? const {});
+    return KpCodes(
+      names: {
+        for (final e in idmap['map'] as List)
+          if (names[e['mapId']] != null)
+            e['serviceId'] as String: names[e['mapId']] as String,
+      },
+      [
+        for (final e in idmap['map'] as List)
+          KpPoint(
+            point: e['mapId'] as String,
+            code: e['serviceId'] as String,
+            terms: [
+              for (final x in (t[e['mapId']] as List? ?? [])) x as String,
+            ],
+          ),
+      ],
+    );
+  }
 
   static String _norm(String s) => s
       .toLowerCase()

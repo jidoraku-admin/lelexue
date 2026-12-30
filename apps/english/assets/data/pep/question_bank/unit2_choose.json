@@ -42,7 +42,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k001"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch002",
@@ -81,7 +84,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k001"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch003",
@@ -120,7 +126,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k001"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch004",
@@ -159,7 +168,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k004"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch005",
@@ -198,7 +210,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k002"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch006",
@@ -237,7 +252,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k002"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch007",
@@ -276,7 +294,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k002"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch008",
@@ -315,7 +336,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k003"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch009",
@@ -354,7 +378,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k007"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch010",
@@ -393,7 +420,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k001"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch011",
@@ -432,7 +462,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k002"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch012",
@@ -471,7 +504,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k002"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch013",
@@ -510,7 +546,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k001"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch014",
@@ -549,7 +588,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k005"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch015",
@@ -588,7 +630,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k007"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch016",
@@ -627,7 +672,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k009"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch017",
@@ -666,7 +714,11 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k008",
+    "english.g3.v1.u02.k012"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch018",
@@ -705,7 +757,11 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k008",
+    "english.g3.v1.u02.k012"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch019",
@@ -744,7 +800,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k008"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch020",
@@ -783,7 +842,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k008"
+   ]
   },
   {
    "id": "english.g3.pep.u02.ch021",
@@ -822,7 +884,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u02.k004"
+   ]
   }
  ]
 }
