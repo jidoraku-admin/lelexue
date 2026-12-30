@@ -12,7 +12,7 @@ import 'fig_geom.dart';
 /// bat 蝙蝠回声、sonar 声呐测深、sonar_ask 声呐小检查、noise 马路噪声、db 分贝刻度、
 /// routes 控制噪声三途径、route_scene 隔音板场景、box 隔音盒。
 class SoundPainter extends FigurePainter {
-  const SoundPainter({super.focus = 'drum'});
+  const SoundPainter({super.focus = 'drum', super.value, super.value2});
 
   @override
   void draw(Canvas canvas) {
@@ -32,6 +32,8 @@ class SoundPainter extends FigurePainter {
       case 'both':
         _wavePair(canvas, byFreq: true, top: 0, height: 90, title: false);
         _wavePair(canvas, byFreq: false, top: 90, height: 90, title: false);
+      case 'wave_drag':
+        _waveDrag(canvas, hz: value ?? 3, amp: value2 ?? 20);
       case 'bat':
         _bat(canvas);
       case 'sonar':
@@ -216,6 +218,30 @@ class SoundPainter extends FigurePainter {
         drawText(canvas, label.split('：').first, Offset(272, cy), size: 13, bold: true, color: FigColors.hi);
       }
     }
+  }
+
+  // 可拖：一列 1 秒的波形，频率 hz（每秒振动次数）与振幅 amp（图上单位）都由滑块给。
+  void _waveDrag(Canvas canvas, {required double hz, required double amp}) {
+    const x0 = 28.0, x1 = 300.0, cy = 90.0;
+    canvas.drawLine(const Offset(x0, cy), const Offset(x1, cy), stroke(FigColors.soft, 0.8));
+    for (var s = 0; s <= 4; s++) {
+      final x = x0 + (x1 - x0) * s / 4;
+      canvas.drawLine(Offset(x, cy - 3), Offset(x, cy + 3), stroke(FigColors.soft, 0.8));
+    }
+    drawText(canvas, '0', const Offset(x0, 172), size: 12);
+    drawText(canvas, '1 秒', const Offset(x1, 172), size: 12);
+    final p = Path();
+    for (var k = 0; k <= 400; k++) {
+      final tt = k / 400;
+      final y = cy - waveY(tt, amp: amp, hz: hz);
+      final x = x0 + (x1 - x0) * tt;
+      k == 0 ? p.moveTo(x, y) : p.lineTo(x, y);
+    }
+    canvas.drawPath(p, stroke(FigColors.sound, 2.2));
+    final peakX = x0 + (x1 - x0) * (0.25 / hz);
+    drawArrow(canvas, Offset(peakX, cy), Offset(peakX, cy - amp), color: FigColors.hi, width: 1.4, head: 4);
+    drawText(canvas, '振幅', Offset(peakX + 4, cy - amp - 9), size: 12, bold: true, color: FigColors.hi, anchor: const Offset(0, 0.5));
+    drawText(canvas, '横轴是时间，纵轴是振动的位移', const Offset(160, 14), size: 12);
   }
 
   // 蝙蝠：发出超声，遇到墙反射回来，靠回声判断位置。

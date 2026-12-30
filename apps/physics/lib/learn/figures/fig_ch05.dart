@@ -260,7 +260,7 @@ class LensConceptPainter extends FigurePainter {
 /// 凸透镜成像光路。focus：far（u>2f）、mid（f<u<2f）、near（u<f）、equal2（u=2f）；
 /// 加后缀 `_ask` 只画物、透镜与焦点，不画光线和像（用于小检查，不泄露答案）。
 class LensImagePainter extends FigurePainter {
-  const LensImagePainter({super.focus = 'far'});
+  const LensImagePainter({super.focus = 'far', super.value});
 
   @override
   void draw(Canvas canvas) {
@@ -272,6 +272,7 @@ class LensImagePainter extends FigurePainter {
       'mid' => 15.0,
       'near' => 6.0,
       'equal2' => 20.0,
+      'drag' => value ?? 30.0,
       _ => 30.0,
     };
     if (ask) {

@@ -68,10 +68,14 @@ class FigureCanvas extends StatelessWidget {
 
 /// 在 320×180 逻辑画布上画图的基类。子类实现 [draw]。
 abstract class FigurePainter extends CustomPainter {
-  const FigurePainter({this.focus = ''});
+  const FigurePainter({this.focus = '', this.value, this.value2});
 
   /// 高亮哪个部位（各图自己约定，空串=不特别高亮）。
   final String focus;
+
+  /// 可拖版的数值（入射角、物距、频率等，各图自己约定）；静态版为 null。
+  final double? value;
+  final double? value2;
 
   void draw(Canvas canvas);
 
@@ -90,7 +94,10 @@ abstract class FigurePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant FigurePainter old) =>
-      old.runtimeType != runtimeType || old.focus != focus;
+      old.runtimeType != runtimeType ||
+      old.focus != focus ||
+      old.value != value ||
+      old.value2 != value2;
 }
 
 Paint stroke(Color c, [double w = 1.5]) => Paint()
