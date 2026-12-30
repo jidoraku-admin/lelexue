@@ -12,6 +12,8 @@ import 'package:lelexue_chemistry/content/practice_lab_model.dart';
 import 'package:lelexue_chemistry/slices/practice_lab/air_station_page.dart';
 import 'package:lelexue_chemistry/slices/practice_lab/atom_model_page.dart';
 import 'package:lelexue_chemistry/slices/sim_trial/sim_trial_page.dart';
+import 'package:lelexue_chemistry/content/lab_bench_model.dart';
+import 'package:lelexue_chemistry/slices/lab_bench/lab_bench_page.dart';
 import 'package:lelexue_chemistry/content/water_filter_model.dart';
 import 'package:lelexue_chemistry/slices/water_filter/water_filter_page.dart';
 import 'package:lelexue_chemistry/content/oxygen_maker_model.dart';
@@ -79,6 +81,9 @@ void main() {
               .readAsStringSync(),
         ),
   ];
+  final benchQs = parseLabBenchQuestions(
+    File('assets/rj/g9a/data/chemistry_lab_bench.json').readAsStringSync(),
+  );
   final spots = [for (final x in sets) ...x.spotErrors];
   final dials = [for (final x in sets) ...x.variableControls];
   final preds = <PredictionExperiment>[
@@ -450,6 +455,45 @@ void main() {
         expect(find.byKey(const Key('am-final-msg')), findsOneWidget);
         await _tapKey(t, const Key('am-final-rutherford'));
         expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+      });
+
+      testWidgets('实验台：${benchQs.length} 组，每组先做错一步看提示，再按步骤做完', (t) async {
+        t.view.physicalSize = e.value;
+        t.view.devicePixelRatio = 1.0;
+        addTearDown(t.view.reset);
+        Future<void> run(String app, String act) async {
+          for (final k in ['lab-app-$app', 'lab-act-$act', 'lab-run']) {
+            await _tapKey(t, Key(k));
+          }
+        }
+
+        for (final q in benchQs) {
+          await t.pumpWidget(
+            MaterialApp(
+              key: UniqueKey(),
+              home: LabBenchPage(
+                scoring: ChemistryScoring(userId: UserId('u')),
+                question: q,
+              ),
+            ),
+          );
+          await _readSafety(t);
+          final wrongAct = q.actions.firstWhere((a) => a != q.steps[0].action);
+          await run(q.steps[0].apparatus, wrongAct);
+          expect(
+            find.byKey(const Key('lab-hint')),
+            findsOneWidget,
+            reason: q.id,
+          );
+          for (final st in q.steps) {
+            await run(st.apparatus, st.action);
+          }
+          expect(
+            find.byKey(const Key('chem-settlement')),
+            findsOneWidget,
+            reason: q.id,
+          );
+        }
       });
 
       testWidgets('仪器配对：${unit.rounds.length} 轮，第一件先配错看讲解', (t) async {
