@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_chinese/domain/chinese_progress.dart';
 import 'package:lelexue_chinese/domain/lesson_learn.dart';
 import 'package:lelexue_chinese/domain/mastery.dart';
 import 'package:lelexue_chinese/domain/textbook_toc.dart';
