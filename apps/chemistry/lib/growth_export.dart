@@ -1,9 +1,11 @@
 import 'package:shared/core/core.dart';
+import 'package:shared/growth/lesson_index.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'config.dart';
 import 'content/chemistry_catalog.dart';
+import 'learn/learn_progress.dart';
 import 'scoring/chemistry_scoring.dart';
 import 'scoring/progress_repository.dart';
 import 'scoring/review_schedule.dart';
@@ -63,4 +65,49 @@ Future<int> dueCount(
     if (isReviewDue(twoStarAt: twoStarAt, interval: effective, now: at)) n++;
   }
   return n;
+}
+
+/// 本册课表：目录里的每一项课（课题、实验活动、跨学科实践），单元号取自课 id（u03.l2 → 3），
+/// 课序号按目录里在本单元内的先后排；每课挂目录里写的知识点（完整编号）。
+List<LessonRef> chemistryLessonRefs({ChemistryCatalog? catalog}) {
+  final c = catalog ?? chemistryCatalog;
+  final perUnit = <int, int>{};
+  return [
+    for (final l in c.lessons)
+      () {
+        final u = ChemistryCatalog.unitOf(l.id);
+        final n = (perUnit[u] ?? 0) + 1;
+        perUnit[u] = n;
+        return LessonRef(
+          unitNo: u,
+          lessonNo: n,
+          name: l.title,
+          kpIds: [for (final k in l.points) c.fullId(k)],
+        );
+      }(),
+  ];
+}
+
+/// 本机已「学」完的课（键 `单元-课`）：与课页「学」同源（学习关进度里的已学课）。
+Future<Set<String>> chemistryLearnedLessonKeys(
+  String userId, {
+  ProgressStorage? storage,
+  ChemistryCatalog? catalog,
+}) async {
+  if (userId.trim().isEmpty) return const {};
+  final c = catalog ?? chemistryCatalog;
+  final progress = LearnProgress(
+    storage: storage ?? ProgressStorageHolder.current,
+    userId: UserId(userId),
+  );
+  await progress.load();
+  final perUnit = <int, int>{};
+  final out = <String>{};
+  for (final l in c.lessons) {
+    final u = ChemistryCatalog.unitOf(l.id);
+    final n = (perUnit[u] ?? 0) + 1;
+    perUnit[u] = n;
+    if (progress.isLearned(l.id)) out.add(LessonRef.lessonKey(u, n));
+  }
+  return out;
 }

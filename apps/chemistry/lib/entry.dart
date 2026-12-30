@@ -15,6 +15,7 @@ import 'package:shared/core/core.dart';
 import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/progress/resume_target.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'config.dart';
@@ -946,7 +947,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               // 进科目页时直接停在当前要学的单元（第 1 单元不用动）。
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 if (!mounted) return;
-                final cur = _currentUnit();
+                // 首页「继续学」带来的单元优先；没有就停在当前要学的单元。
+                final resume = ResumeRequest.take('chemistry');
+                final cur = resume?.unitNo ?? _currentUnit();
                 if (cur > 1) _jumpToUnit(cur, animate: false);
               });
             }

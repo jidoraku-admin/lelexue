@@ -1,6 +1,9 @@
 import 'dart:convert';
 
 import 'package:lelexue_math/catalog/math_catalog.dart' show loadMathCatalog;
+import 'package:lelexue_physics/core/catalog.dart' show PhysicsCatalog;
+import 'package:lelexue_physics/core/chapter_progress.dart'
+    show ChapterProgressRepository;
 import 'package:lelexue_math/progress/math_progress.dart' show MathProgress;
 import 'package:lelexue_math/unit01/unit01_loader.dart' show loadMathAsset;
 import 'package:lelexue_math/units/lesson_pages.dart' show learnLessonId;
@@ -71,4 +74,18 @@ Future<void> seedDemoMathProgress(String userId) async {
     ProgressKey(subject: SubjectCode.math, userId: uid, scope: 'progress'),
     MathProgress(xp: 140, awarded: awarded).toJson(),
   );
+}
+
+/// 演示用：给物理页写入本机进度（第一章前两节「学」已完成），与首页演示数据一致。
+Future<void> seedDemoPhysicsProgress(String userId) async {
+  if (!hubDemoProgress) return;
+  final cat = await PhysicsCatalog.ensureLoaded();
+  final repo = ChapterProgressRepository(
+    ProgressStorageHolder.current,
+    userId: UserId(userId),
+    scopeSuffix: cat.scopeSuffix,
+    legacy: cat.legacyProgress,
+  );
+  final p = await repo.load();
+  await repo.save(p.withLessonStep(1, 1, 'learn').withLessonStep(1, 2, 'learn'));
 }

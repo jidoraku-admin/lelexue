@@ -1,5 +1,7 @@
 // 数学课页「学」第一屏的情境舞台：图来自共用 SceneAssets（按单元、课取图），
 // 算式与价签用 Text 按比例叠在图上（不烤进图里）；没有图的课返回 null，页面退回主题色 + 角色。
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/scene_assets.dart';
 
@@ -27,14 +29,16 @@ enum StageLabelKind { board, tag, plain }
 const double kStageW = 960;
 const double kStageH = 400;
 
-/// 第 2 单元第 1 课：文具店。图里没有黑板，在墙面上挂一块小黑板写算式；
-/// 价签位置按图实际坐标（空白价签在书堆左侧，存钱罐在中间，旧书在右）。
+/// 第 2 单元第 1 课：文具店，存钱罐故事（存钱罐 36 元 → 买本子花 12 元 → 卖旧书得 8 元）。
+/// 图里没有黑板，在墙面空白处挂一块小黑板写算式；价签各飘在自己的物件正上方：
+/// 存钱罐（图宽 0.67）36 元、柜台上的本子（0.52）12 元、右边书堆（0.86）8 元。
+/// 书堆左边那张空白价签不写字；各块之间留出间距，窄屏字号有下限时也不互相压住。
 const Map<(int, int), List<StageLabel>> kStageLabels = {
   (2, 1): [
-    StageLabel('36 − 12 + 8', 0.575, 0.39, 0.33, 40, StageLabelKind.board),
-    StageLabel('12 元', 0.776, 0.765, 0.085, 22, StageLabelKind.plain),
-    StageLabel('36 元', 0.515, 0.635, 0.105, 28, StageLabelKind.tag),
-    StageLabel('8 元', 0.865, 0.585, 0.09, 28, StageLabelKind.tag),
+    StageLabel('36 − 12 + 8', 0.50, 0.36, 0.26, 36, StageLabelKind.board),
+    StageLabel('36 元', 0.70, 0.44, 0.105, 28, StageLabelKind.tag),
+    StageLabel('12 元', 0.52, 0.64, 0.105, 28, StageLabelKind.tag),
+    StageLabel('8 元', 0.865, 0.57, 0.09, 28, StageLabelKind.tag),
   ],
 };
 
@@ -58,6 +62,26 @@ class MathLessonStageArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 舞台按「可用宽、可用高」里放得下的最大等比尺寸画：父级给了有限高度（课页同屏不滚动）
+    // 就按高度缩小并居中；没限高时按宽度铺满。
+    return LayoutBuilder(
+      builder: (context, box) {
+        const ratio = kStageW / kStageH;
+        final maxH = box.hasBoundedHeight ? box.maxHeight : double.infinity;
+        final sw = math.min(box.maxWidth, maxH * ratio);
+        return Align(
+          child: SizedBox(
+            key: const Key('math-stage-box'),
+            width: sw,
+            height: sw / ratio,
+            child: _art(),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _art() {
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
       child: AspectRatio(

@@ -453,6 +453,22 @@ class ProgressRing extends StatelessWidget {
   }
 }
 
+/// 成长卡里「最近学的」一条：科目·课名，点了进入那一课。
+class GrowthRecentItem {
+  const GrowthRecentItem({
+    required this.label,
+    required this.onTap,
+    this.subject,
+  });
+
+  /// 如「数学 · 只有加减或只有乘除」。
+  final String label;
+  final VoidCallback onTap;
+
+  /// 科目 wireName，用来给小圆点上科目色；可空。
+  final String? subject;
+}
+
 /// 成长卡：星星、已学课数、已掌握知识点三项。数据由调用方传入；
 /// [stars]、[learnedLessons]、[masteredPoints] 全为 null 或 0 时显示空状态。
 class GrowthCard extends StatelessWidget {
@@ -473,7 +489,17 @@ class GrowthCard extends StatelessWidget {
     this.onTap,
     this.minHeight = 0,
     this.compact = false,
+    this.recent = const [],
+    this.recentTitle = '最近学的',
+    this.reviewDue,
   });
+
+  /// 最近学的两三条（有记录时在三项数字下面显示）；空则不显示这一块。
+  final List<GrowthRecentItem> recent;
+  final String recentTitle;
+
+  /// 今天该复习的个数；null 或 0 不显示这一行（没有数据不造数）。
+  final int? reviewDue;
 
   final int? stars;
   final int? learnedLessons;
@@ -601,6 +627,69 @@ class GrowthCard extends StatelessWidget {
                   masteredPoints ?? 0, masteredLabel, const Color(0xFF157A3C)),
             ],
           ));
+    final due = reviewDue ?? 0;
+    final extras = <Widget>[
+      if (!isEmpty && recent.isNotEmpty) ...[
+        const SizedBox(height: 16),
+        Text(recentTitle,
+            style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+                color: LxColors.textSecondary)),
+        const SizedBox(height: 4),
+        for (final r in recent)
+          InkWell(
+            key: Key('growth-recent-${recent.indexOf(r)}'),
+            borderRadius: BorderRadius.circular(10),
+            onTap: r.onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+              child: Row(
+                children: [
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: r.subject == null
+                          ? accent
+                          : LxColors.subjectColor(r.subject!),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(r.label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: LxColors.text)),
+                  ),
+                  const Icon(Icons.chevron_right_rounded,
+                      size: 20, color: LxColors.textSecondary),
+                ],
+              ),
+            ),
+          ),
+      ],
+      if (!isEmpty && due > 0) ...[
+        const SizedBox(height: 8),
+        Row(
+          key: const Key('growth-review-due'),
+          children: [
+            const Icon(Icons.replay_rounded,
+                size: 18, color: LxColors.textSecondary),
+            const SizedBox(width: 8),
+            Text('今天该复习 $due 个',
+                style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: LxColors.text)),
+          ],
+        ),
+      ],
+    ];
     return LxCard(
       large: true,
       onTap: onTap,
@@ -610,12 +699,15 @@ class GrowthCard extends StatelessWidget {
               BoxConstraints(minHeight: (minHeight - 40).clamp(0, 9999)),
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
+            // 有记录时内容从顶部排起；空状态才垂直居中。
+            mainAxisAlignment:
+                isEmpty ? MainAxisAlignment.center : MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               head,
               const SizedBox(height: 14),
               if (isEmpty) Center(child: body) else body,
+              ...extras,
             ],
           )),
     );

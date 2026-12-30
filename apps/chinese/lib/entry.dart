@@ -11,6 +11,7 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/progress/resume_target.dart';
 import 'package:shared/widgets/widgets.dart'
     show
         ChoiceState,
@@ -769,6 +770,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
         }
         if (_growth.totalXp == 0 && _growth.states.isEmpty) _growth = g;
       });
+      _applyResume(toc);
       // CH-67：从服务端取回进度，与本地取并集后写回并刷新单元地图；失败不影响进入。
       final sync = widget.progressSync;
       if (sync == null) return;
@@ -791,6 +793,21 @@ class _ChineseEntryState extends State<ChineseEntry> {
         }
       });
     }();
+  }
+
+  /// 首页「继续学」直达：切到目标单元，有课号时直接选中这一课；目录里没有或单元未开放就留在起始单元。
+  void _applyResume(TextbookToc toc) {
+    final t = ResumeRequest.take('chinese');
+    if (t == null || !mounted) return;
+    if (!toc.unitNumbers.contains(t.unitNo)) return;
+    if (t.unitNo != _unit) {
+      if (!_unlocked(t.unitNo)) return;
+      _selectUnit(t.unitNo);
+    }
+    final n = t.lessonNo;
+    if (n != null && toc.lessonsOf(t.unitNo).any((l) => l.no == n)) {
+      setState(() => _lesson = n);
+    }
   }
 
   /// 单元完成：旧口径（七步全通）或按课口径（每课至少一步 + 单元阅读）；两者取并，已完成的用户不回退。

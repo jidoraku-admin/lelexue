@@ -11,6 +11,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/progress/resume_target.dart';
 import 'package:shared/progress/persistent_progress_storage.dart'
     show ProgressStorageHolder;
 
@@ -339,9 +340,46 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     }
   }
 
+  /// 首页「继续学」带来的位置；进度与学习数据都读完后打开那一课（取一次）。
+  ResumeTarget? _resume;
+  bool _progressLoaded = false;
+
+  void _tryResume() {
+    final t = _resume;
+    if (t == null ||
+        !mounted ||
+        !_progressLoaded ||
+        !_catalogReady ||
+        _learn.isEmpty) {
+      return;
+    }
+    _resume = null;
+    final ch = t.unitNo;
+    if (ch < 1 || ch > physicsChapterCount || !_chapterOpen(ch)) return;
+    var lesson = t.lessonNo;
+    if (lesson == null) {
+      // 物理的知识点按章不按课：落到本章第一节还没学的课，都学过就回第一节。
+      final lessons = physicsLessons[ch]!.length;
+      int? firstWithData;
+      for (var l = 1; l <= lessons; l++) {
+        final k = lessonKey(ch, l);
+        if (!_learn.containsKey(k)) continue;
+        firstWithData ??= l;
+        if (!_learned(k)) {
+          lesson = l;
+          break;
+        }
+      }
+      lesson ??= firstWithData;
+    }
+    if (lesson == null || !_learn.containsKey(lessonKey(ch, lesson))) return;
+    _openLearn(ch, lesson);
+  }
+
   @override
   void initState() {
     super.initState();
+    _resume = ResumeRequest.take('physics');
     PhysicsCatalog.ensureLoaded(edition: widget.edition, volume: widget.volume)
         .then((_) {
           _initRepos();
@@ -357,6 +395,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         })
         .then((d) {
           if (mounted) setState(() => _learn = d);
+          _tryResume();
           loadExplainScripts().then((m) {
             if (mounted) setState(() => _explain = m);
           });
@@ -401,6 +440,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         _repo.save(pulled);
       }
       widget.progressSync?.sync(_progress.toJson());
+    }).whenComplete(() {
+      _progressLoaded = true;
+      _tryResume();
     });
   }
 

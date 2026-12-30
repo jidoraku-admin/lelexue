@@ -149,7 +149,11 @@ class LessonListPage extends StatefulWidget {
     this.onRecycle,
     this.storyFilm,
     this.storyBackendFactory,
+    this.initialLesson,
   });
+
+  /// 首页「继续学」直达：单元页一加载完就打开这一课（课序号，从 1 起）；找不到这一课就停在课列表。
+  final int? initialLesson;
 
   /// 本单元故事片（MA-53）；为空不显示「看故事」卡片。
   final StoryFilm? storyFilm;
@@ -196,7 +200,22 @@ class _LessonListPageState extends State<LessonListPage> {
   @override
   void initState() {
     super.initState();
-    _loadLearn();
+    _loadLearn().then((_) => _openInitialLesson());
+  }
+
+  Future<void> _openInitialLesson() async {
+    final n = widget.initialLesson;
+    if (n == null) return;
+    try {
+      final catalog = await _catalog;
+      if (!mounted) return;
+      final lesson = lessonsOfUnit(widget.unitNo)
+          .where((l) => l.lessonNo == n)
+          .firstOrNull;
+      if (lesson != null) _openLesson(catalog, lesson);
+    } catch (_) {
+      // 读不到就停在课列表。
+    }
   }
 
   Future<void> _loadLearn() async {
@@ -630,7 +649,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
         .push(
           MaterialPageRoute(
             builder: (_) => LearnPage(
-              title: '学：${widget.lesson.name}',
+              title: widget.lesson.name,
               lesson: learn,
               goal: lessonGoal(widget.lesson.unitNo, widget.lesson.lessonNo),
               unitNo: widget.lesson.unitNo,

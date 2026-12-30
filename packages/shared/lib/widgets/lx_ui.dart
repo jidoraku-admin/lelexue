@@ -1197,7 +1197,19 @@ class LessonPhaseStrip extends StatefulWidget {
     this.onSelect,
     this.showHints = false,
     this.lockedSlots = const {},
+    this.unlockAll = lessonStripUnlockAllBuild,
   });
+
+  /// 构建时 `--dart-define=LELEXUE_UNLOCK_ALL=true`（测试站）：学练闯一律不画锁、不弹「先学完再练」。
+  static const lessonStripUnlockAllBuild = bool.fromEnvironment(
+    'LELEXUE_UNLOCK_ALL',
+  );
+
+  /// 全开：不画任何锁（含 [lockedSlots] 与 [showHints] 的灰锁）。
+  final bool unlockAll;
+
+  bool _showLock(int i) =>
+      !unlockAll && ((showHints && i > phase) || lockedSlots.contains(i));
 
   /// 带小锁的药丸序号（0 学、1 练、2 闯）；只画锁，点击由 [onSelect] 自行处理。
   final Set<int> lockedSlots;
@@ -1246,7 +1258,7 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
       widget.onSelect!(i);
       return;
     }
-    if (!widget.showHints) return;
+    if (!widget.showHints || widget.unlockAll) return;
     final hint = LessonScaffold.phaseHint(i, widget.phase.clamp(0, 2));
     if (hint == null) return;
     _entry?.remove();
@@ -1317,7 +1329,7 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
                       ? "，当前"
                       : i < phase
                       ? "，已完成"
-                      : (widget.showHints || widget.lockedSlots.contains(i))
+                      : widget._showLock(i)
                       ? "，未解锁"
                       : ""}',
               excludeSemantics: true,
@@ -1352,8 +1364,7 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if ((widget.showHints && i > phase) ||
-                            widget.lockedSlots.contains(i))
+                        if (widget._showLock(i))
                           Padding(
                             padding: const EdgeInsets.only(right: 4),
                             child: Icon(

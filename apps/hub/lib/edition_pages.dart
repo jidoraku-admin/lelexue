@@ -60,6 +60,17 @@ Future<String?> loadVolumeLabelFromAssets(SubjectModule module) async {
   }
 }
 
+/// 册次统一写成「人教版 三年级 上册」（版本 年级 册，空格分隔，册带「册」字）。
+/// 各科数据里写法不一（「人教版三年级上」「人教版 八年级上册」…）：能拆出版本、年级、上/下册就重排，
+/// 拆不出来原样返回，不丢字。
+String normalizeVolumeLabel(String raw) {
+  final m = RegExp(
+    r'^\s*(\S*?版)\s*([一二三四五六七八九十]+年级|[七八九]年级)\s*([上下全])\s*册?\s*$',
+  ).firstMatch(raw);
+  if (m == null) return raw.trim();
+  return '${m.group(1)} ${m.group(2)} ${m.group(3)}册';
+}
+
 /// 目录里一共有几个已发布的册；只有一个时没有可改选的内容，页头不显示。
 int volumeCount(EditionCatalog catalog) => [
       for (final e in catalog.editions)

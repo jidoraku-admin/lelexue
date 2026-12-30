@@ -17,6 +17,8 @@ import 'package:shared/daily_task/daily_task.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/growth/growth_summary.dart';
 import 'package:shared/growth/learned_overview.dart';
+import 'package:shared/growth/lesson_index.dart';
+import 'package:shared/progress/resume_target.dart';
 
 import 'auth.dart';
 import 'demo_progress.dart';
@@ -50,7 +52,10 @@ Future<void> main() async {
   // 仅演示构建（--dart-define=HUB_DEMO_PROGRESS=true）：给数学页写入演示进度；正式构建不传即无影响。
   if (hubDemoProgress) {
     final demoUser = currentDevUserId()?.value;
-    if (demoUser != null) await seedDemoMathProgress(demoUser);
+    if (demoUser != null) {
+      await seedDemoMathProgress(demoUser);
+      await seedDemoPhysicsProgress(demoUser);
+    }
   }
   // S-61-a：读五科名称表、已上线总数，并组成待复习数来源；某科读不到只让该科缺席。
   final growth = await loadGrowthWiring();
@@ -152,6 +157,7 @@ class HubApp extends StatelessWidget {
                           tokenProvider: () => auth.session?.sessionToken,
                         )),
               growthCatalog: growthCatalog,
+              reviewDue: growthReviewDue,
               volumeLabelLoader: volumeLabelLoader,
             ),
           );
@@ -231,6 +237,26 @@ String? _arg(RouteSettings settings, String key) {
   return null;
 }
 
+/// 首页「最近学的」一条：科目 + 单元（+ 课）。按科目、单元、课判重。
+class _RecentLesson {
+  const _RecentLesson({
+    required this.subject,
+    required this.unitNo,
+    this.lessonNo,
+    this.lessonName,
+    required this.at,
+  });
+
+  final SubjectCode subject;
+  final int unitNo;
+  final int? lessonNo;
+  final String? lessonName;
+  final DateTime at;
+
+  bool sameSpot(_RecentLesson o) =>
+      subject == o.subject && unitNo == o.unitNo && lessonNo == o.lessonNo;
+}
+
 /// 入口页：顶栏账号区 + 今日任务卡 + 五张学科卡片（契约第 1 节、daily-task.md）。
 class HubHomePage extends StatefulWidget {
   const HubHomePage({
@@ -239,10 +265,14 @@ class HubHomePage extends StatefulWidget {
     this.taskController,
     this.growthSource,
     this.growthCatalog = const GrowthCatalog(),
+    this.reviewDue,
     this.volumeLabelLoader = loadVolumeLabelFromAssets,
   });
 
   final AuthController auth;
+
+  /// 各科今日待复习数来源（成长卡「今天该复习 N 个」）；null 或读不到时不显示这一行。
+  final ReviewDueSource? reviewDue;
 
   /// 读各科版本册次（学科卡显示）；测试可替换。
   final Future<String?> Function(SubjectModule) volumeLabelLoader;
@@ -282,6 +312,12 @@ class _HubHomePageState extends State<HubHomePage> {
   /// 各科「最后学到的一课」所在单元序号；没有记录或取不到为空（卡片退回第一单元）。
   Map<SubjectCode, int> _lastUnit = const {};
 
+  /// 最近学的几处（新的在前，最多 3 条，按科目+单元+课去重）；第一条也是「继续学」的目的地。
+  List<_RecentLesson> _recent = const [];
+
+  /// 今天该复习的个数（各科合计）；没有数据为 null，成长卡不显示这一行。
+  int? _reviewDue;
+
   /// 各科版本册次，如「人教版 三年级上册」；editions.json 读不到的科缺席（卡片省略）。
   Map<SubjectCode, String> _volumeLabels = const {};
   final GlobalKey _gridKey = GlobalKey();
@@ -301,7 +337,9 @@ class _HubHomePageState extends State<HubHomePage> {
         () async {
           try {
             final label = await widget.volumeLabelLoader(m);
-            if (label != null && label.isNotEmpty) out[m.code] = label;
+            if (label != null && label.isNotEmpty) {
+              out[m.code] = normalizeVolumeLabel(label);
+            }
           } catch (_) {}
         }(),
     ]);
@@ -337,16 +375,22 @@ class _HubHomePageState extends State<HubHomePage> {
           _starsBy = const {};
           _masteredBy = const {};
           _lastUnit = const {};
+          _recent = const [];
+          _reviewDue = null;
         });
       }
       return;
     }
-    var learned = <SubjectCode, int>{};
+    final index = widget.growthCatalog.lessons;
+    var kpLearned = <SubjectCode, int>{};
     int? stars;
     int? mastered;
     var starsBy = <SubjectCode, int>{};
     var masteredBy = <SubjectCode, int>{};
     var lastUnit = <SubjectCode, int>{};
+    // 每个已学知识点的时间与所在位置，用来找「最近学的一课」。
+    final stamped = <_RecentLesson>[];
+    final kpsBy = <SubjectCode, Set<String>>{};
     try {
       final records = await src.fetch(userId);
       if (!mounted || _progressUser != userId) return;
@@ -356,7 +400,7 @@ class _HubHomePageState extends State<HubHomePage> {
         totalOnline: widget.growthCatalog.totalOnline,
         now: DateTime.now().toUtc(),
       );
-      learned = {for (final s in summary.subjects) s.subject: s.learnedCount};
+      kpLearned = {for (final s in summary.subjects) s.subject: s.learnedCount};
       final points = [for (final s in summary.subjects) ...s.learned];
       stars = points.fold<int>(0, (a, p) => a + p.level.clamp(1, 3));
       mastered = points.where((p) => p.level >= 3).length;
@@ -366,20 +410,94 @@ class _HubHomePageState extends State<HubHomePage> {
         masteredBy[sub.subject] = sub.learned.where((p) => p.level >= 3).length;
         final u = _unitOfLatest(sub.learned);
         if (u != null) lastUnit[sub.subject] = u;
+        kpsBy[sub.subject] = {for (final p in sub.learned) p.knowledgePointId};
+        for (final p in sub.learned) {
+          final r = _recentOf(sub.subject, p, index);
+          if (r != null) stamped.add(r);
+        }
       }
     } catch (_) {
       // 进度只是展示，读取失败不阻塞首页；服务端读不到时仍可用本机进度补上。
     }
-    // 学科本机已开始学的知识点数（S-81-m）：取两者较大值，读不到就只用服务端数。
+    // 各科已学课数：挂的知识点全部学会的课，加上学科本机报的已学课（数课，不数知识点）。
+    final lessonsLearned = <SubjectCode, int>{};
+    final localLatest = <_RecentLesson>[];
+    for (final m in subjectRegistry) {
+      final s = m.code;
+      final all = index.of(s);
+      if (all.isEmpty) continue;
+      var local = <String>{};
+      final reader = widget.growthCatalog.learnedLessons[s];
+      if (reader != null) {
+        try {
+          local = await reader(userId);
+          if (!mounted || _progressUser != userId) return;
+        } catch (_) {}
+      }
+      final keys = index.learnedKeys(
+        s,
+        kpsBy[s] ?? const {},
+        extra: {for (final l in all) if (local.contains(l.key)) l.key},
+      );
+      lessonsLearned[s] = keys.length;
+      // 本机已学课里序号最靠后的一课，当作没有时间戳时「最近学的」的候补。
+      LessonRef? last;
+      for (final l in all) {
+        if (keys.contains(l.key)) last = l;
+      }
+      if (last != null) {
+        localLatest.add(
+          _RecentLesson(
+            subject: s,
+            unitNo: last.unitNo,
+            lessonNo: last.lessonNo,
+            lessonName: last.name,
+            at: DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+          ),
+        );
+      }
+    }
+    // 学科本机已开始学的知识点数（S-81-m）：没有课表的科回落到它；有课表的科不再用知识点数冒充课。
+    final learned = <SubjectCode, int>{};
+    for (final m in subjectRegistry) {
+      final s = m.code;
+      if (index.total(s) > 0) {
+        final n = lessonsLearned[s] ?? 0;
+        // 有掌握记录但还没学完整课：至少让卡片进入「已开始」（已学 0 / M 课）。
+        learned[s] = n;
+      } else if ((kpLearned[s] ?? 0) > 0) {
+        learned[s] = kpLearned[s]!;
+      }
+    }
     for (final e in widget.growthCatalog.localStarted.entries) {
+      if (index.total(e.key) > 0) continue;
       try {
         final local = await e.value(userId);
         if (!mounted || _progressUser != userId) return;
         if (local > (learned[e.key] ?? 0)) learned[e.key] = local;
       } catch (_) {}
     }
+    stamped.sort((a, b) => b.at.compareTo(a.at));
+    final recent = <_RecentLesson>[];
+    for (final r in [...stamped, ...localLatest]) {
+      if (recent.length >= 3) break;
+      if (recent.any((x) => x.sameSpot(r))) continue;
+      recent.add(r);
+    }
+    int? due;
+    final dueSrc = widget.reviewDue;
+    if (dueSrc != null) {
+      try {
+        final m = await dueSrc.dueCounts(userId);
+        if (!mounted || _progressUser != userId) return;
+        if (m.isNotEmpty) due = m.values.fold<int>(0, (a, b) => a + b);
+      } catch (_) {}
+    }
     if (!mounted || _progressUser != userId) return;
-    if (learned.isNotEmpty || _learned.isNotEmpty || stars != null) {
+    if (learned.isNotEmpty ||
+        _learned.isNotEmpty ||
+        stars != null ||
+        recent.isNotEmpty) {
       setState(() {
         _learned = learned;
         _stars = stars;
@@ -387,8 +505,36 @@ class _HubHomePageState extends State<HubHomePage> {
         _starsBy = starsBy;
         _masteredBy = masteredBy;
         _lastUnit = lastUnit;
+        _recent = recent;
+        _reviewDue = due;
       });
     }
+  }
+
+  /// 一个已学知识点对应的位置：有课表且知识点挂在某一课上就落到那一课，
+  /// 否则只取知识点编号里的单元（物理的知识点按章不按课）。
+  _RecentLesson? _recentOf(
+    SubjectCode subject,
+    LearnedPoint p,
+    LessonIndex index,
+  ) {
+    final lesson = index.lessonOfKp(subject, p.knowledgePointId);
+    if (lesson != null) {
+      return _RecentLesson(
+        subject: subject,
+        unitNo: lesson.unitNo,
+        lessonNo: lesson.lessonNo,
+        lessonName: lesson.name,
+        at: p.achievedAt,
+      );
+    }
+    final m = _unitOfKp.firstMatch(p.knowledgePointId);
+    if (m == null) return null;
+    return _RecentLesson(
+      subject: subject,
+      unitNo: int.parse(m.group(1)!),
+      at: p.achievedAt,
+    );
   }
 
   @override
@@ -508,6 +654,15 @@ class _HubHomePageState extends State<HubHomePage> {
     ],
   );
 
+  Widget? _homeBannerArt(bool wide) {
+    final img = SceneAssets.banner(
+      'home',
+      alignment: wide ? const Alignment(0, -0.35) : const Alignment(0.85, 0),
+    );
+    if (img == null || !wide) return img;
+    return Transform.flip(flipX: true, child: img);
+  }
+
   /// §5.1-2 问候横幅：共用 [SceneBanner]（首页横幅图 + 乐乐挥手；无图退回暖橙渐变 + 乐乐），内嵌今日小任务。
   Widget _greetingBanner(BuildContext context, bool wide) {
     final loggedOut = _tasks.view == DailyTaskView.loggedOut;
@@ -518,10 +673,9 @@ class _HubHomePageState extends State<HubHomePage> {
       title: title,
       subtitle: sub,
       // 首页背景图（太阳在左上、校舍在右）：窄屏高而窄，裁图靠右保住校舍；宽屏居中偏上保住太阳。
-      background: SceneAssets.banner(
-        'home',
-        alignment: wide ? const Alignment(0, -0.35) : const Alignment(0.85, 0),
-      ),
+      // 宽屏把图左右翻转：太阳到右上、校舍到左边，乐乐站左边时头和叶子不再压在太阳上；
+      // 窄屏不翻，仍裁右侧保住校舍（太阳被裁出画面，乐乐只有 80 高，也不重叠）。
+      background: _homeBannerArt(wide),
       textBackdrop: const Color(0xC7FFFFFF),
       character:
           SceneAssets.character('lele_wave') ??
@@ -548,62 +702,114 @@ class _HubHomePageState extends State<HubHomePage> {
     );
   }
 
-  /// 今天没有可派的小任务时：横幅里仍放一个主按钮，带孩子到下面的科目卡。
-  Widget _pickSubjectCard() => LxCard(
-    padding: const EdgeInsets.all(16),
-    child: LayoutBuilder(
-      builder: (context, c) {
-        final button = LxButton.primary(
-          key: const Key('home-pick-subject'),
-          label: '选一科开始',
-          onPressed: () {
-            final ctx = _gridKey.currentContext;
-            if (ctx != null) {
-              Scrollable.ensureVisible(
-                ctx,
-                duration: UiTokens.transition(context),
-                alignment: 0.05,
-              );
-            }
-          },
-        );
-        const text = Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              '挑一科，学一点',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w800,
-                color: LxColors.text,
-              ),
-            ),
-            Text(
-              '每天一点点，就会越来越棒',
-              style: TextStyle(fontSize: 14, color: LxColors.textSecondary),
-            ),
-          ],
-        );
-        if (c.maxWidth >= 440) {
-          return Row(
+  /// 今天没有可派的小任务时：横幅里仍放一个主按钮。
+  /// 有学习记录：「继续学 数学 · 第2单元 混合运算」，点了直接进到最近学的那一课；
+  /// 没有记录：「选一科开始」，带孩子到下面的科目卡。
+  Widget _pickSubjectCard() {
+    final last = _recent.isEmpty ? null : _recent.first;
+    return LxCard(
+      padding: const EdgeInsets.all(16),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final Widget button;
+          final String heading;
+          final String? sub;
+          if (last != null) {
+            heading = '接着上次学';
+            sub = last.lessonName == null ? null : '上次学到：${last.lessonName}';
+            button = LxButton.primary(
+              key: const Key('home-continue'),
+              label:
+                  '继续学 ${_subjectName(last.subject)} · ${_unitLabel(last.subject, last.unitNo)}',
+              onPressed: () => _resumeAt(last),
+            );
+          } else {
+            heading = '挑一科，学一点';
+            sub = '每天一点点，就会越来越棒';
+            button = LxButton.primary(
+              key: const Key('home-pick-subject'),
+              label: '选一科开始',
+              onPressed: () {
+                final ctx = _gridKey.currentContext;
+                if (ctx != null) {
+                  Scrollable.ensureVisible(
+                    ctx,
+                    duration: UiTokens.transition(context),
+                    alignment: 0.05,
+                  );
+                }
+              },
+            );
+          }
+          final text = Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              const Expanded(child: text),
-              const SizedBox(width: 16),
-              SizedBox(
-                width: 160 * MediaQuery.textScalerOf(context).scale(1),
-                child: button,
+              Text(
+                heading,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: LxColors.text,
+                ),
               ),
+              if (sub != null)
+                Text(
+                  sub,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: LxColors.textSecondary,
+                  ),
+                ),
             ],
           );
-        }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [text, const SizedBox(height: 12), button],
-        );
-      },
-    ),
-  );
+          // 继续学的按钮字多（科目 · 单元名），单独占一行铺满；选一科开始的按钮短，与文字并排。
+          if (last == null && c.maxWidth >= 440) {
+            return Row(
+              children: [
+                Expanded(child: text),
+                const SizedBox(width: 16),
+                SizedBox(
+                  width: 160 * MediaQuery.textScalerOf(context).scale(1),
+                  child: button,
+                ),
+              ],
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [text, const SizedBox(height: 12), button],
+          );
+        },
+      ),
+    );
+  }
+
+  String _subjectName(SubjectCode c) => findSubject(c.wireName)?.displayName ?? '';
+
+  /// 单元名（课本目录里的叫法，如「第2单元 混合运算」）；取不到退回「第 N 单元」。
+  String _unitLabel(SubjectCode c, int unitNo) =>
+      widget.growthCatalog.unitTitles[c]?[unitNo] ?? '第 $unitNo 单元';
+
+  /// 「数学 · 只有加减或只有乘除」：有课名用课名，没有（只知道单元）用单元名。
+  String _recentLabel(_RecentLesson r) =>
+      '${_subjectName(r.subject)} · ${r.lessonName ?? _unitLabel(r.subject, r.unitNo)}';
+
+  /// 直接进入这一课：先记下位置，再走科目入口（登录、册次照常处理），科目加载完成后打开该单元、该课。
+  void _resumeAt(_RecentLesson r) {
+    ResumeRequest.set(
+      ResumeTarget(
+        subject: r.subject.wireName,
+        unitNo: r.unitNo,
+        lessonNo: r.lessonNo,
+      ),
+    );
+    Navigator.of(context)
+        .pushNamed<void>('/subjects/${r.subject.wireName}')
+        .then((_) => ResumeRequest.clear());
+  }
 
   /// 右侧成长卡：星星、已学课数、已掌握知识点；没有数据时显示空状态。
   Widget _growthCard(BuildContext context, bool wide) {
@@ -615,6 +821,15 @@ class _HubHomePageState extends State<HubHomePage> {
       stars: _stars,
       learnedLessons: _stars == null && lessons == 0 ? null : lessons,
       masteredPoints: _mastered,
+      recent: [
+        for (final r in _recent.take(wide ? 3 : 2))
+          GrowthRecentItem(
+            subject: r.subject.wireName,
+            label: _recentLabel(r),
+            onTap: () => _resumeAt(r),
+          ),
+      ],
+      reviewDue: _reviewDue,
       onTap: () => Navigator.of(context).pushNamed('/growth'),
     );
   }
@@ -636,25 +851,36 @@ class _HubHomePageState extends State<HubHomePage> {
           _tasks.view == DailyTaskView.hasTask &&
           _tasks.offer?.subject == m.code;
       final n = _learned[m.code] ?? 0;
+      // 已开始：学完过课，或有掌握记录（星星）；否则卡片显示「从这里开始」。
+      final started = n > 0 || (_starsBy[m.code] ?? 0) > 0;
       // 当前单元：进度里最后学到的一课所在单元；没有记录或取不到 → 第一单元。
       final titles = widget.growthCatalog.unitTitles[m.code] ?? const {};
       final firstNo = titles.keys.isEmpty
           ? null
           : (titles.keys.toList()..sort()).first;
-      final unitNo = (n > 0 ? _lastUnit[m.code] : null) ?? firstNo;
+      final unitNo = (started ? _lastUnit[m.code] : null) ?? firstNo;
       return _subjectCard(
         context,
         m,
         illustrationSize: illu,
         showDot: isTask,
-        volumeLabel: _volumeLabels[m.code] ?? widget.growthCatalog.volumeLabels[m.code],
+        volumeLabel: switch (_volumeLabels[m.code] ??
+            widget.growthCatalog.volumeLabels[m.code]) {
+          final String l => normalizeVolumeLabel(l),
+          _ => null,
+        },
         unitNo: unitNo,
         unitName: unitNo == null ? null : titles[unitNo],
         learned: n,
         stars: _starsBy[m.code] ?? 0,
         mastered: _masteredBy[m.code] ?? 0,
-        // 没学过时不传总数，卡片显示「还没开始」。
-        total: n > 0 ? (widget.growthCatalog.totalOnline[m.code] ?? 0) : 0,
+        // 总数＝本册课数（课表里的课，与学科页同口径）；没有课表的科才退回知识点总数。
+        // 没学过时不传总数，卡片显示「从这里开始」。
+        total: started
+            ? (widget.growthCatalog.lessons.total(m.code) > 0
+                  ? widget.growthCatalog.lessons.total(m.code)
+                  : (widget.growthCatalog.totalOnline[m.code] ?? 0))
+            : 0,
       );
     }
 

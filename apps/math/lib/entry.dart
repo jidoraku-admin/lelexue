@@ -19,6 +19,7 @@ import 'unit01/items_loader.dart';
 import 'unit01/unit01_page.dart';
 
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/progress/resume_target.dart';
 
 import 'build/math_settlement.dart';
 import 'build/angle_page.dart';
@@ -262,10 +263,13 @@ class _MathEntryState extends State<MathEntry> {
     posRepo.load().then((m) {
       if (mounted) setState(() => _positions = {...m, ..._positions});
     });
-    learnRepo.load().then((s) {
+    final learnLoaded = learnRepo.load().then((s) {
       if (mounted) setState(() => _learned = {..._learned, ...s});
     });
-    repo.load().then((p) async {
+    final repoLoaded = repo.load();
+    // 首页「继续学」直达：等级、已学课读完后再打开目标单元与课。
+    Future.wait([learnLoaded, repoLoaded]).then((_) => _applyResume());
+    repoLoaded.then((p) async {
       // 读取期间若已有新经验，以内存为准，避免覆盖。
       if (mounted && _ledger.xp <= 0) {
         setState(() => _ledger = p.toLedger());
@@ -302,7 +306,7 @@ class _MathEntryState extends State<MathEntry> {
       jsonDecode(p.toJson()) as Map<String, Object?>;
 
   // MA-43-c：单元 → 课 → 该课掌握步骤。单元页是课列表，题目按课所挂知识点筛选。
-  void _openUnit(UnitSpec spec) {
+  void _openUnit(UnitSpec spec, {int? initialLesson}) {
     final nav = Navigator.of(context);
     void openUnit() => nav.push(
       MaterialPageRoute(
@@ -313,6 +317,7 @@ class _MathEntryState extends State<MathEntry> {
           ),
           body: LessonListPage(
             unitNo: spec.unitNo,
+            initialLesson: initialLesson,
             read: _readLessonSource,
             awardedKeys: () => _ledger.awardedKeys,
             openStep: _openLessonStep,
@@ -525,7 +530,7 @@ class _MathEntryState extends State<MathEntry> {
               : (screen) => Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) => LearnPage(
-                      title: '学：${lesson.name}',
+                      title: lesson.name,
                       lesson: learn!,
                       jumpTo: screen,
                       goal: lessonGoal(lesson.unitNo, lesson.lessonNo),
@@ -722,6 +727,17 @@ class _MathEntryState extends State<MathEntry> {
 
   // 已开放且有题目数据的岛直接进入关卡（MA-22 二：第 2 岛按数据解锁并可进入）；
   // 未开放时显示锁定页（升到 N 级开放）。
+  /// 首页「继续学」带来的位置：直接打开该单元、该课；没有这一单元或未开放就留在数学首页。
+  void _applyResume() {
+    if (!mounted) return;
+    final t = ResumeRequest.take('math');
+    if (t == null) return;
+    final u = unitSpecFor(t.unitNo);
+    if (u == null || !u.hasData) return;
+    if (u.unitNo != 1 && !_unlocks.isUnlocked(u.unitNo, _ledger.level)) return;
+    _openUnit(u, initialLesson: t.lessonNo);
+  }
+
   void _openIsland(UnitSpec u) {
     if (_unlocks.isUnlocked(u.unitNo, _ledger.level) && u.hasData) {
       _openUnit(u);
@@ -824,7 +840,7 @@ class _MathEntryState extends State<MathEntry> {
       key: const Key('math-banner'),
       minHeight: 220,
       colors: LxColors.gradientOf('math'),
-      title: cur.entryText,
+      title: cur.displayTitle,
       subtitle: total > 0 ? '已学 $done / $total 课' : null,
       // 横幅图底色偏浅（薄荷绿），标题用深色字并加浅色底衬（对比度 ≥ 4.5）。
       background: bg,
@@ -864,7 +880,7 @@ class _MathEntryState extends State<MathEntry> {
               constraints: const BoxConstraints(maxWidth: 360),
               child: LxButton.secondary(
                 key: const Key('math-continue'),
-                label: '继续学习',
+                label: done > 0 || _learned.isNotEmpty ? '继续学习' : '开始学习',
                 onPressed: _openContinue,
               ),
             ),
@@ -989,7 +1005,8 @@ class _MathEntryState extends State<MathEntry> {
         leading: Icons.menu_book,
         thumb: _unitThumb(unitSpecFor(1)!),
         thumbFallback: MathCatalogRegistry.current.subjectArt,
-        title: unitSpecFor(1)!.entryText,
+        title: unitSpecFor(1)!.displayTitle,
+        subtitle: unitSpecFor(1)!.knowledgePointNote,
         onTap: () => _openUnit(unitSpecFor(1)!),
       ),
       for (final u in mathUnitManifest.where((u) => u.unitNo > 1))
@@ -1001,10 +1018,13 @@ class _MathEntryState extends State<MathEntry> {
           thumb: _unitThumb(u),
           thumbFallback: MathCatalogRegistry.current.subjectArt,
           locked: !_unlocks.isUnlocked(u.unitNo, _ledger.level),
-          // 已开放的单元和第 1 单元一样带「（N 个知识点，M 题）」；未开放的写升级条件。
+          // 已开放的单元只写标题，知识点数放小字（不给孩子看题量）；未开放的写升级条件。
           title: _unlocks.isUnlocked(u.unitNo, _ledger.level)
-              ? u.entryText
+              ? u.displayTitle
               : '${mathUnitLabel(u.unitNo)} ${u.title}（升到 ${_unlocks.levelFor(u.unitNo)} 级开放）',
+          subtitle: _unlocks.isUnlocked(u.unitNo, _ledger.level)
+              ? u.knowledgePointNote
+              : null,
           onTap: () => _openIsland(u),
         ),
     ],

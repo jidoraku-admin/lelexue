@@ -184,6 +184,83 @@ class _LearnPageState extends State<LearnPage> {
     return true;
   }
 
+  /// 第一屏（情景 + 舞台图）同屏版：不滚动，舞台图占满情景卡里剩下的高度（等比缩放、居中），
+  /// 题目气泡在上，「下一屏」在页底，三者同屏。
+  Widget _fitMain(Widget stage, LearnScreen s, {required bool wide}) {
+    return Padding(
+      key: const Key('learn-screen'),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            _typeLabels[s.type] ?? '',
+            key: const Key('learn-progress'),
+            style: const TextStyle(fontSize: 14),
+          ),
+          const SizedBox(height: 8),
+          if (!wide && (widget.goal ?? '').isNotEmpty) ...[
+            Row(
+              key: const Key('learn-goal'),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.only(top: 2, right: 6),
+                  child: Icon(
+                    Icons.flag_rounded,
+                    key: Key('learn-goal-icon'),
+                    size: 20,
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    '${widget.goal}',
+                    style: const TextStyle(fontSize: 16, height: 1.5),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+          ],
+          Expanded(
+            child: StageCard(
+              key: const Key('learn-stage'),
+              bubble: s.text,
+              bubbleBeside: true,
+              characterSize: 72,
+              colors: const [Color(0xFFFFF1DC), Color(0xFFFFE3BC)],
+              scene:
+                  SceneAssets.character('shishi_explain') ??
+                  const Mascot(MascotPose.think),
+              contentPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: IconButton(
+                      visualDensity: VisualDensity.compact,
+                      key: const Key('learn-speaker'),
+                      tooltip: '朗读这一屏',
+                      icon: const Icon(Icons.volume_up),
+                      onPressed: _readAloud,
+                    ),
+                  ),
+                  if (_speakerHint)
+                    const Text(
+                      '这台设备暂时不能朗读，请自己读一读。',
+                      key: Key('learn-speaker-hint'),
+                    ),
+                  Expanded(child: stage),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   /// 宽屏右栏：本课目标、本课 N 屏路线、本单元课表（高亮当前课）。
   Widget _sidePanel(int total) {
     final color = LxColors.subjectColor('math');
@@ -379,7 +456,13 @@ class _LearnPageState extends State<LearnPage> {
                 // 并常显滚动条，孩子知道往下还有内容（选项、按钮提示不再藏在底栏下面）。
                 final compact = box.maxHeight < 470;
                 final wide = box.maxWidth >= 960;
-                final main = Scrollbar(
+                // 第一屏有情景舞台图：高度够就「题目、图、按钮」同屏不滚动，图按剩余高度等比缩放；
+                // 矮屏（360×640）退回可滚动，图按宽度铺。
+                final stage = (_i == 0 && s.type == 'scene') ? _stageArt() : null;
+                final fit = stage != null && !compact;
+                final main = fit
+                    ? _fitMain(stage, s, wide: wide)
+                    : Scrollbar(
                   controller: _scroll,
                   thumbVisibility: true,
                   child: SingleChildScrollView(
@@ -464,8 +547,8 @@ class _LearnPageState extends State<LearnPage> {
                                         onPressed: _readAloud,
                                       ),
                                     ),
-                                    if (_i == 0 && _stageArt() != null) ...[
-                                      _stageArt()!,
+                                    if (stage != null) ...[
+                                      stage,
                                       const SizedBox(height: 12),
                                     ],
                                     if (_speakerHint)
@@ -492,7 +575,10 @@ class _LearnPageState extends State<LearnPage> {
                                         LearnVisual(id: s.visual!),
                                       SizedBox(height: compact ? 8 : 16),
                                     ],
-                                    if (_i == 0 && _explain != null)
+                                    if (_i == 0 &&
+                                        _explain != null &&
+                                        (stage == null ||
+                                            _explain!.playableClip != null))
                                       SizedBox(
                                         key: const Key('learn-explain'),
                                         height: 420,
