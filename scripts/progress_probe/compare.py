@@ -25,7 +25,7 @@ for s, zh in names.items():
     print(f'| {zh} | 入口页文字 | {len(ot)} 条 | {len(nt)} 条 | '
           f'{"一致" if not lost and not added else f"旧有新无 {len(lost)} 条，新有旧无 {len(added)} 条"} |')
     for t in lost[:12]: print(f'|  |  旧有新无 | {t!r} | | 请核对 |')
-    for t in added[:12]: print(f'|  |  新有旧无 | | {t!r} | 请核对 |')
+    for t in added[:12]: print(f'|  |  新增（新版多出） | | {t!r} | 允许 |')
 ok_, nk = old.get('_keysNeverRead', []), new.get('_keysNeverRead', [])
 newly = [k for k in nk if k not in ok_]
 print(f"\n旧版写下、旧版代码也没读到的键：{len(ok_)} 个；新版代码没读到而旧版读到的键：{len(newly)} 个")

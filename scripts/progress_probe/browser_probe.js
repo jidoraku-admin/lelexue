@@ -1,12 +1,14 @@
 // 浏览器实构建版探针：注入自造 localStorage，打开 hub，读首页与各科入口语义文字。
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
-const [,, dir, fixture, out] = process.argv;
+const [,, dirArg, fixture, out] = process.argv;
+const dir = path.resolve(dirArg);
 const mime = {'.html':'text/html','.js':'text/javascript','.json':'application/json','.wasm':'application/wasm','.png':'image/png','.otf':'font/otf','.ttf':'font/ttf'};
 const srv = http.createServer((q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
-  const f = path.join(dir, p);
-  if (!f.startsWith(dir) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
+  const f = path.resolve(path.join(dir, p));
+  const rel = path.relative(dir, f);   // Windows 盘符/斜杠不同时 startsWith 会全部误判 404，改用相对路径判断
+  if (rel.startsWith('..') || path.isAbsolute(rel) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
   r.writeHead(200, {'content-type': mime[path.extname(f)] || 'application/octet-stream'}); fs.createReadStream(f).pipe(r);
 });
 (async () => {
@@ -44,7 +46,10 @@ const srv = http.createServer((q, r) => {
     await page.screenshot({path: out.replace(/\.json$/, `_${name}.png`)});
   }
   res.errors = errors;
+  res.opened = res.home.length >= 3 && Object.values(res.subjects).every(v => v.texts.length >= 1) && res.localStorageKeys.length > 0;
+  if (!res.opened) console.error('页面没有正常打开（首页没有「我的科目」或某科入口页无内容），结果无效');
   fs.writeFileSync(out, JSON.stringify(res, null, 1));
   await page.screenshot({path: out.replace(/\.json$/, '.png')});
   await browser.close(); srv.close();
+  if (!res.opened) process.exit(1);
 })();
