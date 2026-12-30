@@ -536,14 +536,20 @@ class _MathEntryState extends State<MathEntry> {
     bool correct, [
     String? kpId,
   ]) {
-    _wrongBook = recordWrongBook(
+    final next = recordWrongBook(
       _wrongBook,
       learnLessonId(lesson),
       itemId,
       correct,
       legacyKpId: kpId,
     );
-    _wrongRepo?.save(_wrongBook);
+    // MA-191：答错后课页要当场出现「错题回收小关」，故走 setState（原先只改字段，列表不重绘）。
+    if (mounted) {
+      setState(() => _wrongBook = next);
+    } else {
+      _wrongBook = next;
+    }
+    _wrongRepo?.save(next);
   }
 
   // 错题回收小关：本课仍答错的基础练习题，最多 3 道。
