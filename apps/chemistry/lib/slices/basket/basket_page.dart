@@ -306,10 +306,16 @@ class _BasketPageState extends State<BasketPage> {
                     child: Row(
                       key: Key('basket-in-${i.id}'),
                       children: [
-                        ?_art(i, 28),
+                        // 手机窄屏：放进篮子的物品只留一行字，篮子不再越放越高，
+                        // 否则篮子被推出屏幕，下一张卡拖不到。
+                        if (!_narrow(context)) ?_art(i, 28),
                         Expanded(
                           child: Text(
                             '✓ ${i.label}',
+                            maxLines: _narrow(context) ? 1 : null,
+                            overflow: _narrow(context)
+                                ? TextOverflow.ellipsis
+                                : null,
                             style: const TextStyle(color: LxColors.text),
                           ),
                         ),
