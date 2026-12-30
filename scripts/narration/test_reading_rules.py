@@ -33,6 +33,9 @@ CASES = {
     "旋转 30°": "旋转 三十度",
     "（m₁ − m₂）/ V": "括号 m 一 减 m 二 括号 除以 V",
     "m-V 图像": "m V 图像",
+    "同种物质的 m-V 图像": "同种物质的 m V 图像",
+    "画 m−V 图像": "画 m V 图像",
+    "（课本 P30）：先": "课本 第三十页：先",
     "Al₂O₃ 中 Al 为 +3、O 为 −2": "A L 二 O 三 中 A L 为正三价、O 为负二价",
     "NaCl": "N A C L",
     "含量 × 100%": "含量 乘 百分之百",
@@ -53,7 +56,7 @@ for n, w in {12: "十二", 110: "一百一十", 2000: "两千", 20000: "两万",
     if R.cn_int(n, True) != w:
         bad += 1
         print("数字：%d → %s，期望 %s" % (n, R.cn_int(n, True), w))
-for src in ["v = s / t", "ρ = m / V", "m = ρV", "（m₁ − m₂）/ V", "已知 s = 6 m，t = 2 s，求 v = s / t"]:
+for src in ["同种物质的 m-V 图像", "画 m−V 图像", "v = s / t", "ρ = m / V", "m = ρV", "（m₁ − m₂）/ V", "已知 s = 6 m，t = 2 s，求 v = s / t"]:
     got = E.Reader().spoken(src)
     v = E.variable_unit_violations(got)
     if v:
@@ -62,6 +65,7 @@ for src in ["v = s / t", "ρ = m / V", "m = ρV", "（m₁ − m₂）/ V", "已
 # 反例：检查本身要能抓到错误读法
 assert E.variable_unit_violations("v 等于 秒 除以 t"), "检查没抓到 s 被读成秒"
 assert E.variable_unit_violations("柔 等于 米 除以 伏"), "检查没抓到 m、V 被读成单位"
+assert E.variable_unit_violations("同种物质的 米 V 图像"), "检查没抓到 m-V 写成米 V"
 assert not E.variable_unit_violations("v 等于 六米 除以 两秒")
 assert E.fingerprint("a") == E.fingerprint("a") and E.fingerprint("a") != E.fingerprint("b")
 sys.exit(1 if bad else 0)

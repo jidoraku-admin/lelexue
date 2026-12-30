@@ -107,7 +107,7 @@ class Reader:
         if "ρ" in text:
             self._hit("密度符号 ρ → 柔", "ρ")
             text = re.sub(r"ρ(?=[A-Za-z])", "柔 ", text).replace("ρ", "柔")
-        text = re.sub(r"(?<=[A-Za-z])-(?=[A-Za-z])", " ", text)  # m-V 图像：不读「减」
+        text = re.sub(r"(?<=[A-Za-z])[-−–‑](?=[A-Za-z])", " ", text)  # m-V 图像：不读「减」
         return text
 
     def _is_formula_var(self, text, m):
@@ -121,7 +121,7 @@ class Reader:
             j += 1
         prev = text[i] if i >= 0 else ""
         nxt = text[j] if j < len(text) else ""
-        if prev in OPS or prev == "柔" or (prev.isascii() and prev.isalpha()) or nxt in OPS_AFTER or (b < len(text) and text[b] in _sub):
+        if prev in OPS or prev == "柔" or (prev.isascii() and prev.isalpha()) or (nxt.isascii() and nxt.isalpha()) or nxt in OPS_AFTER or (b < len(text) and text[b] in _sub):
             return True
         before = text[max(0, a - 4):a].rstrip(" （(")
         return before.endswith(R.QUANTITY_WORDS)
@@ -203,7 +203,11 @@ class Reader:
         # 数字与后面的汉字之间不留空格（避免被当成停顿）
         unit_words = "|".join(sorted(set(R.UNITS.values()), key=len, reverse=True)) + "|" + "|".join(MEASURE_AFTER_TWO)
         out = re.sub(r"(?<=[零一二三四五六七八九十百千万亿点两])[ \t]+(?=(?:%s))" % unit_words, "", out)
-        return re.sub(r"[ \t]{2,}", " ", out).strip()
+        out = re.sub(r"[ \t]{2,}", " ", out).strip()
+        # 括号读成逗号后紧挨着别的标点：「，。」「，，」「；，」只留一个
+        out = re.sub(r"，+(?=[。；：！？、])", "", out)
+        out = re.sub(r"(?<=[。；：！？、])，+", "", out)
+        return re.sub(r"，{2,}", "，", out).lstrip("，")
 
     def _latin(self, t, text, m):
         if len(t) == 1 and self._is_formula_var(text, m):
@@ -276,12 +280,17 @@ def items_of(subject):
 _UNIT_WORDS_RE = "|".join(sorted(set(R.UNITS.values()), key=len, reverse=True))
 # 运算符号后面直接跟单位词（中间没有数字）：公式里的变量被读成了单位，例如「v 等于 秒 除以 t」
 _VAR_AS_UNIT = re.compile(r"(?:等于|除以|乘|加|减|括号|大于|小于)\s*(?:%s)(?![一-鿿])" % _UNIT_WORDS_RE)
+_UNIT_THEN_LETTER = re.compile(r"(?:千米|厘米|毫米|分米|纳米|微米|千克|毫克|毫升|分钟|小时|赫兹|分贝|米|秒|伏|克)\s+[A-Za-z](?![A-Za-z])")
 _VAR_AS_UNIT_TAIL = re.compile(r"(?:%s)\s*(?:等于|除以|乘)\s*[A-Za-z柔]" % _UNIT_WORDS_RE)
 
 
 def variable_unit_violations(spoken: str):
     """公式里的变量不能读成单位。返回出问题的片段（没有就是空列表）。"""
-    return [m.group(0) for m in _VAR_AS_UNIT.finditer(spoken)] + [m.group(0) for m in _VAR_AS_UNIT_TAIL.finditer(spoken)]
+    return (
+        [m.group(0) for m in _VAR_AS_UNIT.finditer(spoken)]
+        + [m.group(0) for m in _VAR_AS_UNIT_TAIL.finditer(spoken)]
+        + [m.group(0) for m in _UNIT_THEN_LETTER.finditer(spoken)]  # 「米 V 图像」：m-V 的 m 被读成了米
+    )
 
 
 def build(subject):
