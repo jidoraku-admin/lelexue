@@ -47,7 +47,7 @@ void main() {
     expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);
   });
 
-  testWidgets('学页 1280 宽走共通版心（居中、最大宽 1040）', (t) async {
+  testWidgets('学页 1280 宽走共通版心（居中、最大宽 1200）', (t) async {
     t.view.physicalSize = const Size(1280, 900);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
@@ -65,7 +65,7 @@ void main() {
       ),
     );
     final w = t.getSize(find.byKey(const Key('lx-content-frame'))).width;
-    expect(w, 1040);
+    expect(w, 1200);
     expect(find.byKey(const Key('learn-explain')), findsOneWidget);
   });
 }

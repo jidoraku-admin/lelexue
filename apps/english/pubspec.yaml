@@ -18,7 +18,6 @@ dependencies:
     path: ../../packages/shared
   record: ^7.2.0
   path_provider: ^2.1.6
-  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:
@@ -35,6 +34,8 @@ flutter:
         - asset: assets/fonts/Roboto-Bold-latin.ttf
           weight: 700
   assets:
+    - assets/editions.json
+    - assets/pep/g3a/
     - assets/data/exam/
     - assets/data/
     - assets/data/pep/
