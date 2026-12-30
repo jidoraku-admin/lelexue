@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/domain/item_result.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 import 'package:lelexue_english/domain/word_drag_adapter.dart';
 import 'package:lelexue_english/domain/word_drag_round.dart';
@@ -74,6 +75,22 @@ void main() {
     _fill(r);
     expect(r.submit(), isTrue);
     expect(r.filledCorrect, 3);
+  });
+
+  test('EN-T-802：每个词的首答结果被记下（答错过的词记为未首答对）', () {
+    final r = WordDragRound(items: [_item('bus'), _item('pen')]);
+    _fillWrong(r);
+    expect(r.submit(), isFalse);
+    r.engine.clear();
+    _fill(r);
+    expect(r.submit(), isTrue);
+    r.next();
+    _fill(r);
+    expect(r.submit(), isTrue);
+    expect(r.itemResults, [
+      const ItemResult('bus', firstTry: false),
+      const ItemResult('pen', firstTry: true),
+    ]);
   });
 
   test('同一词连续答错 2 次降档：先给第一块，且后面的词也先给', () {
