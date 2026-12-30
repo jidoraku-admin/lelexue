@@ -208,6 +208,8 @@ class _ScreenCardState extends State<_ScreenCard> {
       await f(t);
     } else {
       _player ??= SpeechPlayer();
+      // 没有录音的词（图标上的半截词）点了不出声也不弹错误提示
+      if (!await _player!.hasAudio(t)) return;
       await _player!.speak(t);
     }
   }
