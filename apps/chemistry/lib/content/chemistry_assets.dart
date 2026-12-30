@@ -17,8 +17,34 @@ class ChemistryAssetBundle extends AssetBundle {
   /// 测试用：恢复默认顺序。
   static void resetOrder() => _packagedFirst = false;
 
+  /// 打包清单里的全部资源名。有清单就直接选对路径，不再先读一个不存在的路径（网络里会留下 404）。
+  /// 只缓存读完的结果（不缓存进行中的 Future），避免测试里跨用例复用别的用例的 Future。
+  Set<String>? _keys;
+  bool _manifestTried = false;
+
+  Future<Set<String>?> _assetKeys() async {
+    if (_keys != null || _manifestTried) return _keys;
+    try {
+      final m = await AssetManifest.loadFromAssetBundle(_parent);
+      _keys = m.listAssets().toSet();
+    } catch (_) {
+      // 读不到清单（测试用的假资源包等）：回到先试再退的老办法。
+    }
+    _manifestTried = true;
+    return _keys;
+  }
+
   Future<T> _either<T>(String key, Future<T> Function(String k) read) async {
     if (key.startsWith('packages/')) return read(key);
+    final keys = await _assetKeys();
+    if (keys != null) {
+      final packaged = chemistryPackagedKey(key);
+      if (!keys.contains(key) && keys.contains(packaged)) {
+        _packagedFirst = true;
+        return read(packaged);
+      }
+      if (keys.contains(key)) return read(key);
+    }
     if (_packagedFirst) {
       try {
         return await read(chemistryPackagedKey(key));
