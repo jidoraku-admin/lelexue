@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "chemistry",
   "unit": "第 3 单元 物质构成的奥秘",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 79 题"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 79 题；盲核后 79 题；盲核后 78 题"
  },
  "items": [
   {
@@ -525,50 +525,6 @@
    },
    "explanation": {
     "text": "灰尘是宏观小颗粒，不是分子。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u03.e013",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u03.k012"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "大烧杯内放盛有酚酞溶液的小烧杯 A 和盛浓氨水的小烧杯 B，一段时间后看到？"
-   },
-   "options": [
-    {
-     "text": "B 烧杯中浓氨水变无色"
-    },
-    {
-     "text": "A 烧杯中酚酞溶液变红"
-    },
-    {
-     "text": "A 烧杯中没有任何变化"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "氨分子运动到 A 中，使酚酞变红。"
    },
    "source": {
     "origin": "original",
@@ -3341,50 +3297,6 @@
    },
    "explanation": {
     "text": "每次新发现都修正旧模型。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u03.e079",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u03.k018"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "分子探针的主要作用是？"
-   },
-   "options": [
-    {
-     "text": "识别任何种类分子"
-    },
-    {
-     "text": "合成各种新分子"
-    },
-    {
-     "text": "识别特定目标分子"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "分子探针能与特定目标分子结合并识别它。"
    },
    "source": {
     "origin": "original",

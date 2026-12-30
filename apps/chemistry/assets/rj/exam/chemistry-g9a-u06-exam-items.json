@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "chemistry",
   "unit": "第 6 单元 碳和碳的氧化物",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 94 题"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 94 题；盲核后 94 题；盲核后 92 题"
  },
  "items": [
   {
@@ -843,50 +843,6 @@
    "status": "draft"
   },
   {
-   "id": "chemistry.g9.v1.u06.e021",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k015"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "实验结束时，应先？"
-   },
-   "options": [
-    {
-     "text": "先停止加热，再撤出导管"
-    },
-    {
-     "text": "先用冷水冷却试管，再停止加热"
-    },
-    {
-     "text": "先把导管从石灰水中撤出，再停止加热"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "先撤导管防止石灰水倒吸。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "chemistry.g9.v1.u06.e022",
    "subject": "chemistry",
    "stage": "junior",
@@ -1141,138 +1097,6 @@
    },
    "explanation": {
     "text": "结构决定性质。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u06.e028",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k004"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "向放有高低两支燃着蜡烛的烧杯中倾倒二氧化碳，现象是？"
-   },
-   "options": [
-    {
-     "text": "上层蜡烛先熄灭，下层后熄灭"
-    },
-    {
-     "text": "下层蜡烛先熄灭，上层后熄灭"
-    },
-    {
-     "text": "两支蜡烛同时熄灭"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "二氧化碳密度比空气大，先下沉。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u06.e031",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k020"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "向集满二氧化碳的软塑料瓶中倒入约 1/3 的水，旋紧瓶盖振荡，瓶子？"
-   },
-   "options": [
-    {
-     "text": "变鼓"
-    },
-    {
-     "text": "变瘪"
-    },
-    {
-     "text": "不变"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "二氧化碳溶于水，瓶内气压减小。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u06.e033",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k020"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 2,
-   "stem": {
-    "text": "塑料瓶变瘪的直接原因是？"
-   },
-   "options": [
-    {
-     "text": "瓶内气体增多，压强变大"
-    },
-    {
-     "text": "瓶内温度升高，压强变小"
-    },
-    {
-     "text": "瓶内气体减少，压强变小"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "气体溶解使瓶内压强减小。"
    },
    "source": {
     "origin": "original",
