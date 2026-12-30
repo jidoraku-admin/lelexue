@@ -42,13 +42,13 @@ void main() {
     expect(j['wrong_kind'], 'wrong_answer');
     expect(j['subject'], 'english');
     expect((j['target_id'] as String), isNotEmpty);
-    expect(find.text('已收到，我们会在 48 小时内处理'), findsOneWidget);
+    expect(find.text('已收到，谢谢你帮我们改进'), findsOneWidget);
   });
 
   testWidgets('服务端没收到时不说已收到', (t) async {
     await pick(t, FeedbackResult.failed);
     expect(find.text('没发出去，请稍后再试'), findsOneWidget);
-    expect(find.text('已收到，我们会在 48 小时内处理'), findsNothing);
+    expect(find.text('已收到，谢谢你帮我们改进'), findsNothing);
   });
 }
 

@@ -6,7 +6,7 @@ import '../data/feedback_queue.dart';
 import '../feedback_entry.dart' show englishFeedbackClient;
 import '../domain/question_feedback.dart';
 
-/// 错题反馈入口（WBS 2.6）：选一个原因即提交，进入抽检队列，48 小时内处理。
+/// 错题反馈入口（WBS 2.6）：选一个原因即提交，进入抽检队列。
 class FeedbackButton extends StatelessWidget {
   const FeedbackButton({
     super.key,
@@ -77,7 +77,7 @@ class FeedbackButton extends StatelessWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(switch (result) {
-          FeedbackResult.ok => '已收到，我们会在 48 小时内处理',
+          FeedbackResult.ok => '已收到，谢谢你帮我们改进',
           FeedbackResult.rateLimited => '今天提交得够多啦，明天再来吧。',
           _ => '没发出去，请稍后再试',
         }),
