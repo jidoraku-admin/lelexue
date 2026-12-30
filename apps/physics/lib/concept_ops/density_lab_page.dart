@@ -256,7 +256,12 @@ class _DensityLabPageState extends State<DensityLabPage> {
       Text(_d.text('orderHint')),
       const SizedBox(height: 8),
       BuildButtonTheme(
-        child: DragBuildView(engine: _engine, onSubmitted: _onSubmitted),
+        child: DragBuildView(
+          engine: _engine,
+          onSubmitted: _onSubmitted,
+          // 手机上步骤托盘与第 1 格可能隔着一屏：写明点选办法，免得边拖边滚。
+          tapHint: '手机上不用拖：先点一个步骤，再点要放的格子，就能放进去。',
+        ),
       ),
       if (_orderMsg != null)
         Padding(
