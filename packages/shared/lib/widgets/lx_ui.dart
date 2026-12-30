@@ -1196,7 +1196,8 @@ class LessonScaffold extends StatelessWidget {
       current: phase.clamp(0, 2),
       states: nav.states(),
       unlockAll: nav.unlockAll,
-      isMidPlay: () => total > 0 && step > 0 && step < total,
+      // 有题数的按进度判断；没传题数的玩法页无法得知，玩法环节（练、闯）一律当作进行中。
+      isMidPlay: () => total > 0 ? step > 0 && step < total : phase >= 1,
       onSelect: (slot) => nav.select(context, slot),
     );
   }

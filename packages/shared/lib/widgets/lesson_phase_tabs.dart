@@ -129,7 +129,11 @@ class LessonPhaseNav {
     required this.open,
     this.unlockAll = LessonPhaseTabs.lessonUnlockAllBuild,
     this.route,
+    this.enabled,
   });
+
+  /// 现在是否在某一节课里；返回 false 时本登记不生效（如科目入口里没点开课时）。null＝一直生效。
+  final bool Function()? enabled;
 
   /// 当前这一课的三灯判定。
   final LessonLampState Function() states;
@@ -145,7 +149,12 @@ class LessonPhaseNav {
   static final List<LessonPhaseNav> _stack = [];
 
   /// 当前生效的登记（最后一个）。
-  static LessonPhaseNav? get active => _stack.isEmpty ? null : _stack.last;
+  static LessonPhaseNav? get active {
+    for (final n in _stack.reversed) {
+      if (n.enabled?.call() ?? true) return n;
+    }
+    return null;
+  }
 
   static void install(LessonPhaseNav nav) => _stack.add(nav);
 
