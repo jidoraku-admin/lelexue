@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           CH=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "$SHA")
           ALL="apps/hub apps/chinese apps/english apps/math apps/physics apps/chemistry packages/shared"
-          if echo "$CH" | grep -q '^packages/shared/'; then PKGS="$ALL"; else
+          if echo "$CH" | grep -qE '^(packages/shared/|\.github/workflows/pr-flutter-checks\.yml$)'; then PKGS="$ALL"; else
             PKGS=""
             for d in $ALL; do echo "$CH" | grep -q "^$d/" && PKGS="$PKGS $d" || true; done
           fi
