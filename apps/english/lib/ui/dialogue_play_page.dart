@@ -169,6 +169,7 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
             key: const ValueKey('dialogue-play-result'),
             firstTryCorrect: r.firstTryCorrect,
             total: r.total,
+            items: r.itemResults,
             learned: [
               for (var i = 0; i < r.learned.length; i++)
                 SettlementLearnedItem(

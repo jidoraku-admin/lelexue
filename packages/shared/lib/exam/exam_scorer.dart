@@ -3,7 +3,8 @@ library exam_scorer;
 
 import 'exam_models.dart';
 
-String _norm(String s) => s.trim().replaceAll(RegExp(r'\s+'), ' ').toLowerCase();
+String _norm(String s) =>
+    s.trim().replaceAll(RegExp(r'\s+'), ' ').toLowerCase();
 
 /// 答案是否正确：多答案按集合比较，忽略首尾空白、大小写、重复空白。
 bool isAnswerCorrect(ExamQuestion q, List<String> given) {
@@ -13,7 +14,12 @@ bool isAnswerCorrect(ExamQuestion q, List<String> given) {
 }
 
 class ExamItemResult {
-  const ExamItemResult({required this.question, required this.given, required this.correct, required this.points});
+  const ExamItemResult({
+    required this.question,
+    required this.given,
+    required this.correct,
+    required this.points,
+  });
   final ExamQuestion question;
   final List<String> given;
   final bool correct;
@@ -21,7 +27,12 @@ class ExamItemResult {
 }
 
 class ExamKpResult {
-  const ExamKpResult({required this.kpId, required this.correct, required this.total, required this.mastered});
+  const ExamKpResult({
+    required this.kpId,
+    required this.correct,
+    required this.total,
+    required this.mastered,
+  });
   final String kpId;
   final int correct, total;
   final bool mastered;
@@ -29,21 +40,34 @@ class ExamKpResult {
 }
 
 class ExamResult {
-  const ExamResult({required this.score, required this.level, required this.items, required this.perKp});
+  const ExamResult({
+    required this.score,
+    required this.level,
+    required this.items,
+    required this.perKp,
+  });
   final int score;
   final ExamLevel level;
   final List<ExamItemResult> items;
   final List<ExamKpResult> perKp;
 
-  List<String> get unmasteredKpIds => [for (final k in perKp) if (!k.mastered) k.kpId];
+  List<String> get unmasteredKpIds => [
+        for (final k in perKp)
+          if (!k.mastered) k.kpId,
+      ];
   int get answered => items.where((i) => i.given.isNotEmpty).length;
 }
 
-ExamLevel levelOf(int score, ExamDefaults d) =>
-    score < d.passScore ? ExamLevel.again : (score < d.masterScore ? ExamLevel.pass : ExamLevel.mastered);
+ExamLevel levelOf(int score, ExamDefaults d) => score < d.passScore
+    ? ExamLevel.again
+    : (score < d.masterScore ? ExamLevel.pass : ExamLevel.mastered);
 
 /// [answers]：题 id → 所选答案。没作答按错。
-ExamResult scoreExam(ExamPaper paper, Map<String, List<String>> answers, ExamDefaults d) {
+ExamResult scoreExam(
+  ExamPaper paper,
+  Map<String, List<String>> answers,
+  ExamDefaults d,
+) {
   var score = 0;
   final items = <ExamItemResult>[];
   final kpOrder = <String>[];
@@ -53,10 +77,20 @@ ExamResult scoreExam(ExamPaper paper, Map<String, List<String>> answers, ExamDef
     final given = answers[q.id] ?? const <String>[];
     final ok = isAnswerCorrect(q, given);
     if (ok) score += paper.points[i];
-    items.add(ExamItemResult(question: q, given: given, correct: ok, points: ok ? paper.points[i] : 0));
-    if (!total.containsKey(q.kpId)) kpOrder.add(q.kpId);
-    total[q.kpId] = (total[q.kpId] ?? 0) + 1;
-    correct[q.kpId] = (correct[q.kpId] ?? 0) + (ok ? 1 : 0);
+    items.add(
+      ExamItemResult(
+        question: q,
+        given: given,
+        correct: ok,
+        points: ok ? paper.points[i] : 0,
+      ),
+    );
+    // 一题考到几个知识点，每个点各记一次结果（决定 0097）。
+    for (final k in q.kpIds.toSet()) {
+      if (!total.containsKey(k)) kpOrder.add(k);
+      total[k] = (total[k] ?? 0) + 1;
+      correct[k] = (correct[k] ?? 0) + (ok ? 1 : 0);
+    }
   }
   final perKp = [
     for (final k in kpOrder)
@@ -68,5 +102,17 @@ ExamResult scoreExam(ExamPaper paper, Map<String, List<String>> answers, ExamDef
         mastered: correct[k]! * 100 >= d.masterScore * total[k]!,
       ),
   ];
-  return ExamResult(score: score, level: levelOf(score, d), items: items, perKp: perKp);
+  return ExamResult(
+    score: score,
+    level: levelOf(score, d),
+    items: items,
+    perKp: perKp,
+  );
+}
+
+/// 合成单元成绩：各部分分数取平均（四舍五入）。没考满所有部分返回 null，不给总成绩。
+int? combinePartScores(List<int?> partScores) {
+  if (partScores.isEmpty || partScores.contains(null)) return null;
+  final sum = partScores.fold<int>(0, (a, b) => a + b!);
+  return (sum / partScores.length).round();
 }

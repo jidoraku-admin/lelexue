@@ -489,11 +489,14 @@ class _LessonListPageState extends State<LessonListPage> {
     }
     final pct = (unitLessonProgress(d.progress, lessons, unit: d.unit) * 100)
         .round();
+    _scrollToCurrentLesson(d, lessons);
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 840),
         child: ListView(
+          // 课卡不多，多挂一些在屏外，才能找到「当前课」滚过去。
+          scrollCacheExtent: const ScrollCacheExtent.pixels(4000),
           padding: const EdgeInsets.all(16),
           children: [
             if (d.unit.storyFilm != null)
@@ -558,6 +561,28 @@ class _LessonListPageState extends State<LessonListPage> {
     );
   }
 
+  final Map<int, GlobalKey> _lessonKeys = {};
+  bool _scrolledToCurrent = false;
+
+  /// 打开单元页时，把「该做的那一课」滚到可见处，手机上不用自己往下找「下一步」。
+  /// 第一课本来就在首屏，不动；只在前面的课都学完了、当前课落在折线下面时才滚。
+  void _scrollToCurrentLesson(_Loaded d, List<Lesson> lessons) {
+    if (_scrolledToCurrent) return;
+    _scrolledToCurrent = true;
+    final hasLearn = learnContentForUnit(d.unit.code) != null;
+    final cur = lessons.indexWhere(
+      (l) =>
+          lessonNext(d.progress, l, unit: d.unit, hasLearnContent: hasLearn) !=
+          LessonNext.done,
+    );
+    if (cur <= 0) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _lessonKeys[cur]?.currentContext;
+      if (ctx == null || !mounted) return;
+      Scrollable.ensureVisible(ctx, alignment: 0.05);
+    });
+  }
+
   /// 一课算「学了」：学、练两盏灯都亮（与课卡上的灯一致）。
   bool _lessonDone(_Loaded d, Lesson l) {
     final x = lessonLights(d.progress, l, unit: d.unit);
@@ -601,81 +626,84 @@ class _LessonListPageState extends State<LessonListPage> {
     final stars = lessonStars(d.progress, lesson, unit: d.unit);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: LxCard(
-        key: ValueKey<String>('lesson-${lesson.number}'),
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Text(
-                  lesson.title,
-                  style: Theme.of(context).textTheme.titleMedium
-                      ?.copyWith(fontSize: 18),
+      child: KeyedSubtree(
+        key: _lessonKeys.putIfAbsent(i, GlobalKey.new),
+        child: LxCard(
+          key: ValueKey<String>('lesson-${lesson.number}'),
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    lesson.title,
+                    style: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(fontSize: 18),
+                  ),
+                  const Spacer(),
+                  for (var s = 1; s <= 3; s++)
+                    Icon(
+                      Icons.star,
+                      size: 18,
+                      color: s <= stars ? LxColors.sun : LxColors.starOff,
+                    ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              _lights(d, lesson),
+              ..._partialHint(d, lesson, stars),
+              ..._retryHint(d, lesson),
+              const SizedBox(height: 8),
+              _primaryButton(d, lessons, i),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: LxButton.secondary(
+                  key: ValueKey<String>('more-${lesson.number}'),
+                  label: _moreOpen.contains(lesson.number) ? '收起更多玩法' : '更多玩法',
+                  expand: false,
+                  onPressed: () => setState(() {
+                    if (!_moreOpen.remove(lesson.number)) {
+                      _moreOpen.add(lesson.number);
+                    }
+                  }),
                 ),
-                const Spacer(),
-                for (var s = 1; s <= 3; s++)
-                  Icon(
-                    Icons.star,
-                    size: 18,
-                    color: s <= stars ? LxColors.sun : LxColors.starOff,
+              ),
+              if (_moreOpen.contains(lesson.number)) ...[
+                const SizedBox(height: 8),
+                if (learnContentForUnit(d.unit.code) != null) ...[
+                  LxButton.subject(
+                    'english',
+                    key: ValueKey<String>('learn-${lesson.number}'),
+                    label: lessonLearned(d.progress, lesson, unit: d.unit)
+                        ? '✓ 学'
+                        : '学',
+                    expand: false,
+                    onPressed: () => _openLearn(d, lesson),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                ..._practiceRow(d, lessons, i),
+                ..._playRow(d, lesson),
+                if (lesson.steps.isEmpty)
+                  const Text('本课题目待补充')
+                else
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (var j = 0; j < lesson.steps.length; j++)
+                        if (!_practiceStages(
+                          d,
+                          lesson,
+                        ).any((p) => p.step.kind == lesson.steps[j].kind))
+                          _stepButton(d, lessons, i, j),
+                    ],
                   ),
               ],
-            ),
-            const SizedBox(height: 4),
-            _lights(d, lesson),
-            ..._partialHint(d, lesson, stars),
-            ..._retryHint(d, lesson),
-            const SizedBox(height: 8),
-            _primaryButton(d, lessons, i),
-            const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: LxButton.secondary(
-                key: ValueKey<String>('more-${lesson.number}'),
-                label: _moreOpen.contains(lesson.number) ? '收起更多玩法' : '更多玩法',
-                expand: false,
-                onPressed: () => setState(() {
-                  if (!_moreOpen.remove(lesson.number)) {
-                    _moreOpen.add(lesson.number);
-                  }
-                }),
-              ),
-            ),
-            if (_moreOpen.contains(lesson.number)) ...[
-              const SizedBox(height: 8),
-              if (learnContentForUnit(d.unit.code) != null) ...[
-                LxButton.subject(
-                  'english',
-                  key: ValueKey<String>('learn-${lesson.number}'),
-                  label: lessonLearned(d.progress, lesson, unit: d.unit)
-                      ? '✓ 学'
-                      : '学',
-                  expand: false,
-                  onPressed: () => _openLearn(d, lesson),
-                ),
-                const SizedBox(height: 8),
-              ],
-              ..._practiceRow(d, lessons, i),
-              ..._playRow(d, lesson),
-              if (lesson.steps.isEmpty)
-                const Text('本课题目待补充')
-              else
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (var j = 0; j < lesson.steps.length; j++)
-                      if (!_practiceStages(
-                        d,
-                        lesson,
-                      ).any((p) => p.step.kind == lesson.steps[j].kind))
-                        _stepButton(d, lessons, i, j),
-                  ],
-                ),
             ],
-          ],
+          ),
         ),
       ),
     );
