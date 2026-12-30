@@ -1,228 +1,177 @@
-/// 组卷：纯函数，同种子同卷（S-82-a）。依据 unit-exam.md 第 1、3、4 节。
+/// 组卷（S-82-a）：纯函数，同种子同卷，不同种子换题。依据 unit-exam.md 第 1、4 节。
 library exam_composer;
 
-import 'exam_history_store.dart';
-import 'exam_question.dart';
-import 'exam_scorer.dart';
-import 'exam_spec.dart';
+import 'dart:math';
 
-/// 错过的知识点权重倍数。
-const double kMissedKpWeightFactor = 1.5;
+import 'exam_models.dart';
 
-/// 无依赖的 xorshift32，保证各平台同种子同序列。
-class _Rng {
-  _Rng(int seed) : _s = ((seed ^ 0x9E3779B9) & 0xFFFFFFFF) == 0 ? 1 : ((seed ^ 0x9E3779B9) & 0xFFFFFFFF);
-  int _s;
-  int next() {
-    var x = _s;
-    x ^= (x << 13) & 0xFFFFFFFF;
-    x ^= x >> 17;
-    x ^= (x << 5) & 0xFFFFFFFF;
-    _s = x & 0xFFFFFFFF;
-    return _s;
-  }
-
-  void shuffle<T>(List<T> list) {
-    for (var i = list.length - 1; i > 0; i--) {
-      final j = next() % (i + 1);
-      final t = list[i];
-      list[i] = list[j];
-      list[j] = t;
-    }
-  }
+/// 组卷用的历史：最近出过的题与错过的知识点。
+class ExamComposeHistory {
+  const ExamComposeHistory({this.recentQuestionIds = const {}, this.wrongKpIds = const {}});
+  final Set<String> recentQuestionIds;
+  final Set<String> wrongKpIds;
 }
 
-class ExamComposer {
-  const ExamComposer();
+/// 稳定哈希（不依赖平台整数宽度）。
+int stableHash(String s) {
+  var h = 7;
+  for (final c in s.codeUnits) {
+    h = (h * 31 + c) % 1000003;
+  }
+  return h;
+}
 
-  /// 组卷。[history] 新到旧（与 [ExamHistoryStore.records] 一致）。
-  ///
-  /// 规则：
-  /// - 单元测试每个有题的知识点至少 1 题；期中期末每个单元至少 1 题。
-  /// - 余量按「知识点权重 × 题库量」分配；期末后半册合计占 [ExamDefaults.finalLaterHalfShare]；
-  ///   上一次没掌握的知识点权重 ×1.5。
-  /// - 重考排除最近 [ExamDefaults.retakeExcludeRuns] 次出过的题；题池不足时才允许重复。
-  /// - 整卷至少 [ExamDefaults.priorityPoolRatio] 来自考试优先池（池内题够时），并优先选没练习过的题。
-  /// - 题库没有的知识点跳过（缺口由校验器报告）。
-  ExamPaper compose(
-    ExamSpec spec,
-    ExamScope scope,
-    ExamBank bank,
-    List<ExamRecord> history,
-    int seed,
-  ) {
-    final rng = _Rng(seed);
-    final kps = spec.kpsIn(scope);
-    final inScope = {for (final k in kps) k.kpId};
-    final candidates = <String, List<ExamQuestion>>{
-      for (final k in kps)
-        if (bank.forKp(k.kpId).isNotEmpty) k.kpId: bank.forKp(k.kpId),
-    };
-    final usable = [for (final k in kps) if (candidates.containsKey(k.kpId)) k];
-    if (usable.isEmpty) {
-      return ExamPaper(examId: scope.examId, seed: seed, questions: const [], points: const [], priorityCount: 0);
-    }
+bool inExamPool(ExamQuestion q, double fraction) =>
+    q.examPool ?? (stableHash(q.id) % 100 < (fraction * 100).round());
 
-    final cfg = spec.configFor(scope);
-    final missed = history.isEmpty ? <String>{} : history.first.missedKpIds().toSet();
-    final excluded = <String>{
-      for (final r in history.take(spec.defaults.retakeExcludeRuns)) ...r.questionIds,
-    };
-
-    final eff = _effectiveWeights(spec, scope, usable, candidates, missed);
-
-    // 最少配额。
-    final minQuota = <String, int>{};
-    if (scope.kind == ExamKind.unit) {
-      for (final k in usable) {
-        minQuota[k.kpId] = 1;
+/// 把 [total] 分给各项：最大余数法。[minOne] 时每项至少 1（total<n 时按权重随机抽 total 项各 1）。
+List<int> allocate(int total, List<double> weights, {bool minOne = false, Random? rnd}) {
+  final n = weights.length;
+  if (n == 0 || total <= 0) return List.filled(n, 0);
+  final out = List<int>.filled(n, 0);
+  var rest = total;
+  if (minOne) {
+    if (total < n) {
+      final order = _weightedOrder(weights, rnd ?? Random(0));
+      for (var i = 0; i < total; i++) {
+        out[order[i]] = 1;
       }
-    } else {
-      for (final u in spec.unitsIn(scope)) {
-        ExamKp? best;
-        for (final k in u.kps) {
-          if (!candidates.containsKey(k.kpId) || !inScope.contains(k.kpId)) continue;
-          if (best == null || eff[k.kpId]! > eff[best.kpId]!) best = k;
-        }
-        if (best != null) minQuota[best.kpId] = 1;
-      }
+      return out;
     }
-    final capacity = {for (final k in usable) k.kpId: candidates[k.kpId]!.length};
-    final minTotal = minQuota.values.fold<int>(0, (a, b) => a + b);
-    final availTotal = capacity.values.fold<int>(0, (a, b) => a + b);
-    var n = cfg.questionCount;
-    if (n < minTotal) n = minTotal;
-    if (n > availTotal) n = availTotal;
+    out.fillRange(0, n, 1);
+    rest -= n;
+  }
+  final sum = weights.fold<double>(0, (a, b) => a + b);
+  final exact = [for (final w in weights) rest * w / sum];
+  for (var i = 0; i < n; i++) {
+    out[i] += exact[i].floor();
+  }
+  var left = rest - exact.fold<int>(0, (a, b) => a + b.floor());
+  final idx = List.generate(n, (i) => i)
+    ..sort((a, b) {
+      final c = (exact[b] - exact[b].floor()).compareTo(exact[a] - exact[a].floor());
+      return c != 0 ? c : a.compareTo(b);
+    });
+  for (var k = 0; left > 0; k++, left--) {
+    out[idx[k % n]]++;
+  }
+  return out;
+}
 
-    // 分配：先给最少配额，再逐个给「理想份额缺口」最大的知识点。
-    final quota = <String, int>{for (final k in usable) k.kpId: minQuota[k.kpId] ?? 0};
-    final effSum = eff.values.fold<double>(0, (a, b) => a + b);
-    var assigned = minTotal;
-    while (assigned < n) {
-      String? pick;
-      var bestGap = double.negativeInfinity;
-      for (final k in usable) {
-        final id = k.kpId;
-        if (quota[id]! >= capacity[id]!) continue;
-        final gap = n * eff[id]! / effSum - quota[id]!;
-        if (gap > bestGap + 1e-12) {
-          bestGap = gap;
-          pick = id;
-        }
-      }
-      if (pick == null) break;
-      quota[pick] = quota[pick]! + 1;
-      assigned++;
-    }
+List<int> _weightedOrder(List<double> w, Random rnd) {
+  final keyed = [
+    for (var i = 0; i < w.length; i++) MapEntry(i, pow(rnd.nextDouble(), 1 / w[i]).toDouble()),
+  ]..sort((a, b) => b.value.compareTo(a.value));
+  return [for (final e in keyed) e.key];
+}
 
-    // 选题：没出过 > 优先池 > 没练过 > 随机。
-    final picks = <String, List<ExamQuestion>>{};
-    final rest = <String, List<ExamQuestion>>{};
-    for (final k in usable) {
-      final list = List<ExamQuestion>.of(candidates[k.kpId]!);
-      rng.shuffle(list);
-      int rank(ExamQuestion q) =>
-          (excluded.contains(q.id) ? 4 : 0) + (bank.isPriority(q.id) ? 0 : 2) + (bank.practicedIds.contains(q.id) ? 1 : 0);
-      final indexed = [for (var i = 0; i < list.length; i++) (i, list[i])]
-        ..sort((a, b) {
-          final c = rank(a.$2).compareTo(rank(b.$2));
-          return c != 0 ? c : a.$1.compareTo(b.$1);
-        });
-      final sorted = [for (final e in indexed) e.$2];
-      final q = quota[k.kpId]!;
-      picks[k.kpId] = sorted.take(q).toList();
-      rest[k.kpId] = sorted.skip(q).toList();
-    }
+/// 每题分值：总和恒 100（最大余数法，题数 > 100 时也成立）。
+List<int> splitPoints(int n) => n == 0 ? [] : allocate(100, List.filled(n, 1.0));
 
-    // 优先池占比修正：用别的知识点多余配额的非池题，换成未选的池内题（不破坏重考排除）。
-    final need = (spec.defaults.priorityPoolRatio * n).ceil();
-    int poolCount() => picks.values.fold<int>(0, (a, l) => a + l.where((q) => bank.isPriority(q.id)).length);
-    for (var guard = 0; guard < n && poolCount() < need; guard++) {
-      String? from;
-      ExamQuestion? drop;
-      for (final k in usable) {
-        if (picks[k.kpId]!.length <= (minQuota[k.kpId] ?? 0)) continue;
-        for (final q in picks[k.kpId]!.reversed) {
-          if (!bank.isPriority(q.id)) {
-            from = k.kpId;
-            drop = q;
-            break;
-          }
-        }
-        if (drop != null) break;
-      }
-      String? to;
-      ExamQuestion? add;
-      for (final k in usable) {
-        for (final q in rest[k.kpId]!) {
-          if (bank.isPriority(q.id) && !excluded.contains(q.id)) {
-            to = k.kpId;
-            add = q;
-            break;
-          }
-        }
-        if (add != null) break;
-      }
-      if (from == null || to == null || drop == null || add == null) break;
-      picks[from]!.remove(drop);
-      rest[from]!.add(drop);
-      rest[to]!.remove(add);
-      picks[to]!.add(add);
-    }
+ExamPaper composeExam({
+  required ExamSpec spec,
+  required ExamScope scope,
+  required List<ExamQuestion> bank,
+  required int seed,
+  ExamComposeHistory history = const ExamComposeHistory(),
 
-    final questions = <ExamQuestion>[for (final k in usable) ...picks[k.kpId]!];
-    final pool = questions.where((q) => bank.isPriority(q.id)).length;
-    return ExamPaper(
-      examId: scope.examId,
-      seed: seed,
-      questions: questions,
-      points: ExamScorer.allocatePoints(questions.length),
-      priorityCount: pool,
-    );
+  /// 只考这些知识点（「只考没掌握的」重考）。null 表示全范围。
+  Set<String>? onlyKpIds,
+}) {
+  final d = spec.defaults;
+  final rnd = Random(seed);
+  final units = spec.unitsIn(scope);
+  if (units.isEmpty) throw ArgumentError('范围内没有单元：$scope');
+
+  // 1. 题量。
+  var total = d.count(scope.kind);
+  final kpCountAll = units.fold<int>(0, (a, u) => a + u.points.length);
+  if (onlyKpIds != null) {
+    final n = units.fold<int>(0, (a, u) => a + u.points.where((p) => onlyKpIds.contains(p.kpId)).length);
+    if (n == 0) throw ArgumentError('onlyKpIds 不在范围内');
+    total = min(total, n * 2);
+  } else if (scope.kind == ExamKind.unit) {
+    total = max(total, kpCountAll);
   }
 
-  /// 知识点有效权重：期中按单元占比（单元内按知识点权重）；期末后半册合计占 finalLaterHalfShare；
-  /// 上次没掌握的 ×1.5；再乘题库量（题多的知识点多分配）。
-  Map<String, double> _effectiveWeights(
-    ExamSpec spec,
-    ExamScope scope,
-    List<ExamKp> usable,
-    Map<String, List<ExamQuestion>> candidates,
-    Set<String> missed,
-  ) {
-    final usableIds = {for (final k in usable) k.kpId};
-    final unitShare = <String, double>{};
-    final units = spec.unitsIn(scope);
-    double kpSum(ExamUnit u) =>
-        u.kps.where((k) => usableIds.contains(k.kpId)).fold<double>(0, (a, k) => a + k.weight);
-    if (scope.kind == ExamKind.finalExam) {
-      final firstHalf = units.where((u) => spec.midtermUnitIds.contains(u.unitId) && kpSum(u) > 0).toList();
-      final later = units.where((u) => !spec.midtermUnitIds.contains(u.unitId) && kpSum(u) > 0).toList();
-      final laterShare = firstHalf.isEmpty ? 1.0 : (later.isEmpty ? 0.0 : spec.defaults.finalLaterHalfShare);
-      final firstShare = 1 - laterShare;
-      for (final u in firstHalf) {
-        unitShare[u.unitId] = firstShare / firstHalf.length;
-      }
-      for (final u in later) {
-        unitShare[u.unitId] = laterShare / later.length;
-      }
-    } else {
-      final total = units.fold<double>(0, (a, u) => a + kpSum(u));
-      for (final u in units) {
-        unitShare[u.unitId] = total == 0 ? 0 : kpSum(u) / total;
-      }
-    }
-    final out = <String, double>{};
-    for (final u in units) {
-      final s = kpSum(u);
-      for (final k in u.kps) {
-        if (!usableIds.contains(k.kpId)) continue;
-        var w = (unitShare[u.unitId] ?? 0) * (s == 0 ? 0 : k.weight / s);
-        if (missed.contains(k.kpId)) w *= kMissedKpWeightFactor;
-        w *= candidates[k.kpId]!.length;
-        out[k.kpId] = w <= 0 ? 1e-9 : w;
-      }
-    }
-    return out;
+  // 2. 单元配额。
+  final List<ExamUnit> useUnits = onlyKpIds == null
+      ? units
+      : units.where((u) => u.points.any((p) => onlyKpIds.contains(p.kpId))).toList();
+  final unitWeights = _unitWeights(spec, scope, useUnits);
+  final unitQuota = allocate(total, unitWeights, minOne: true, rnd: rnd);
+
+  // 3. 单元内各知识点配额，再按配额选题。
+  final byKp = <String, List<ExamQuestion>>{};
+  for (final q in bank) {
+    (byKp[q.kpId] ??= []).add(q);
   }
+  final picked = <ExamQuestion>[];
+  final shortfalls = <String, int>{};
+  for (var ui = 0; ui < useUnits.length; ui++) {
+    final u = useUnits[ui];
+    final pts = onlyKpIds == null ? u.points : u.points.where((p) => onlyKpIds.contains(p.kpId)).toList();
+    final w = [for (final p in pts) p.weight * (history.wrongKpIds.contains(p.kpId) ? d.wrongBoost : 1.0)];
+    final quota = allocate(unitQuota[ui], w, minOne: true, rnd: rnd);
+    final unitPicked = <ExamQuestion>[];
+    var carry = 0;
+    for (var pi = 0; pi < pts.length; pi++) {
+      final want = quota[pi];
+      final chosen = _pick(byKp[pts[pi].kpId] ?? const [], want, rnd, history, d);
+      unitPicked.addAll(chosen);
+      if (chosen.length < want) {
+        shortfalls[pts[pi].kpId] = want - chosen.length;
+        carry += want - chosen.length;
+      }
+    }
+    // 缺的题让同单元其他知识点有余量的补上。
+    while (carry > 0) {
+      var filled = false;
+      for (final p in pts) {
+        if (carry == 0) break;
+        final used = unitPicked.map((q) => q.id).toSet();
+        final more = _pick((byKp[p.kpId] ?? const []).where((q) => !used.contains(q.id)).toList(), 1, rnd, history, d);
+        if (more.isNotEmpty) {
+          unitPicked.addAll(more);
+          carry--;
+          filled = true;
+        }
+      }
+      if (!filled) break;
+    }
+    // 保持知识点顺序，便于学生按课程顺序答。
+    final order = {for (var i = 0; i < pts.length; i++) pts[i].kpId: i};
+    unitPicked.sort((a, b) => order[a.kpId]!.compareTo(order[b.kpId]!));
+    picked.addAll(unitPicked);
+  }
+
+  final pool = picked.isEmpty ? 0.0 : picked.where((q) => inExamPool(q, d.poolFraction)).length / picked.length;
+  return ExamPaper(
+    scope: scope, seed: seed, questions: picked, points: splitPoints(picked.length),
+    shortfalls: shortfalls, poolShare: pool,
+  );
+}
+
+List<double> _unitWeights(ExamSpec spec, ExamScope scope, List<ExamUnit> units) {
+  if (scope.kind != ExamKind.final_ || units.length < 2) return List.filled(units.length, 1.0);
+  // 期末：后半册占 finalSecondHalfShare，前半册（期中范围）占其余，半册内平分。
+  final first = [for (final u in units) spec.midtermUnitIds.contains(u.unitId)];
+  final nFirst = first.where((b) => b).length, nSecond = units.length - nFirst;
+  if (nFirst == 0 || nSecond == 0) return List.filled(units.length, 1.0);
+  final s = spec.defaults.finalSecondHalfShare;
+  return [for (final f in first) f ? (1 - s) / nFirst : s / nSecond];
+}
+
+/// 先避开最近出过的题，再优先考试优先池，种子打乱。
+List<ExamQuestion> _pick(List<ExamQuestion> cands, int want, Random rnd, ExamComposeHistory h, ExamDefaults d) {
+  if (want <= 0 || cands.isEmpty) return [];
+  final shuffled = [...cands]..shuffle(rnd);
+  int tier(ExamQuestion q) => (h.recentQuestionIds.contains(q.id) ? 2 : 0) + (inExamPool(q, d.poolFraction) ? 0 : 1);
+  // sort 不稳定，给原打乱位置做次序键。
+  final idx = {for (var i = 0; i < shuffled.length; i++) shuffled[i].id: i};
+  shuffled.sort((a, b) {
+    final c = tier(a).compareTo(tier(b));
+    return c != 0 ? c : idx[a.id]!.compareTo(idx[b.id]!);
+  });
+  return shuffled.take(want).toList();
 }

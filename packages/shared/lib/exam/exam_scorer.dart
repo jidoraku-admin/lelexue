@@ -1,118 +1,72 @@
-/// 评分：分值最大余数法、评级、分知识点得分（S-82-a）。
+/// 评分（S-82-a）：整卷、分知识点、评级、没掌握列表。依据 unit-exam.md 第 1、3 节。
 library exam_scorer;
 
-import 'exam_question.dart';
+import 'exam_models.dart';
 
-/// 评级只用这三档；不排名、不比较。
-enum ExamGrade {
-  /// <60
-  reinforce,
+String _norm(String s) => s.trim().replaceAll(RegExp(r'\s+'), ' ').toLowerCase();
 
-  /// 60–79
-  pass,
-
-  /// ≥80（与间隔复习 passRate 0.8 一致）
-  mastered;
-
-  static ExamGrade of(int score) {
-    if (score >= 80) return mastered;
-    if (score >= 60) return pass;
-    return reinforce;
-  }
+/// 答案是否正确：多答案按集合比较，忽略首尾空白、大小写、重复空白。
+bool isAnswerCorrect(ExamQuestion q, List<String> given) {
+  final a = {for (final x in q.answers) _norm(x)};
+  final g = {for (final x in given) _norm(x)}..remove('');
+  return g.isNotEmpty && a.length == g.length && a.containsAll(g);
 }
 
-/// 某知识点得分率低于此值算「没掌握」。
-const double kExamMasteryRate = 0.8;
+class ExamItemResult {
+  const ExamItemResult({required this.question, required this.given, required this.correct, required this.points});
+  final ExamQuestion question;
+  final List<String> given;
+  final bool correct;
+  final int points;
+}
 
-class ExamKpScore {
-  const ExamKpScore({required this.kpId, required this.earned, required this.total});
+class ExamKpResult {
+  const ExamKpResult({required this.kpId, required this.correct, required this.total, required this.mastered});
   final String kpId;
-  final int earned;
-  final int total;
-  double get rate => total == 0 ? 0 : earned / total;
-  bool get mastered => rate >= kExamMasteryRate;
+  final int correct, total;
+  final bool mastered;
+  double get rate => total == 0 ? 0 : correct / total;
 }
 
 class ExamResult {
-  const ExamResult({
-    required this.score,
-    required this.grade,
-    required this.perKp,
-    required this.correct,
-  });
-
+  const ExamResult({required this.score, required this.level, required this.items, required this.perKp});
   final int score;
-  final ExamGrade grade;
+  final ExamLevel level;
+  final List<ExamItemResult> items;
+  final List<ExamKpResult> perKp;
 
-  /// 按首次出现顺序。
-  final List<ExamKpScore> perKp;
-
-  /// 题 id → 是否答对。
-  final Map<String, bool> correct;
-
-  List<String> get unmasteredKpIds => [
-        for (final k in perKp)
-          if (!k.mastered) k.kpId,
-      ];
-  List<String> get masteredKpIds => [
-        for (final k in perKp)
-          if (k.mastered) k.kpId,
-      ];
-  Map<String, double> get kpRates => {for (final k in perKp) k.kpId: k.rate};
+  List<String> get unmasteredKpIds => [for (final k in perKp) if (!k.mastered) k.kpId];
+  int get answered => items.where((i) => i.given.isNotEmpty).length;
 }
 
-class ExamScorer {
-  const ExamScorer();
+ExamLevel levelOf(int score, ExamDefaults d) =>
+    score < d.passScore ? ExamLevel.again : (score < d.masterScore ? ExamLevel.pass : ExamLevel.mastered);
 
-  /// 分值分配：总和恒为 [total]（默认 100），最大余数法；余数相同先到先得。
-  /// [weights] 缺省每题等权。
-  static List<int> allocatePoints(int count, {List<double>? weights, int total = 100}) {
-    if (count <= 0) return const [];
-    final w = weights ?? List<double>.filled(count, 1);
-    assert(w.length == count);
-    final sum = w.fold<double>(0, (a, b) => a + b);
-    final base = <int>[];
-    final rem = <double>[];
-    for (final x in w) {
-      final exact = total * x / sum;
-      final f = exact.floor();
-      base.add(f);
-      rem.add(exact - f);
-    }
-    var left = total - base.fold<int>(0, (a, b) => a + b);
-    final order = List<int>.generate(count, (i) => i)
-      ..sort((a, b) {
-        final c = rem[b].compareTo(rem[a]);
-        return c != 0 ? c : a.compareTo(b);
-      });
-    for (var i = 0; left > 0; i = (i + 1) % count, left--) {
-      base[order[i]]++;
-    }
-    return base;
+/// [answers]：题 id → 所选答案。没作答按错。
+ExamResult scoreExam(ExamPaper paper, Map<String, List<String>> answers, ExamDefaults d) {
+  var score = 0;
+  final items = <ExamItemResult>[];
+  final kpOrder = <String>[];
+  final correct = <String, int>{}, total = <String, int>{};
+  for (var i = 0; i < paper.questions.length; i++) {
+    final q = paper.questions[i];
+    final given = answers[q.id] ?? const <String>[];
+    final ok = isAnswerCorrect(q, given);
+    if (ok) score += paper.points[i];
+    items.add(ExamItemResult(question: q, given: given, correct: ok, points: ok ? paper.points[i] : 0));
+    if (!total.containsKey(q.kpId)) kpOrder.add(q.kpId);
+    total[q.kpId] = (total[q.kpId] ?? 0) + 1;
+    correct[q.kpId] = (correct[q.kpId] ?? 0) + (ok ? 1 : 0);
   }
-
-  /// 评分。[answers]：题 id → 学生答案（缺省或空为未答，记错）。
-  ExamResult score(ExamPaper paper, Map<String, String?> answers) {
-    final correct = <String, bool>{};
-    final earned = <String, int>{};
-    final total = <String, int>{};
-    final order = <String>[];
-    var score = 0;
-    for (var i = 0; i < paper.questions.length; i++) {
-      final q = paper.questions[i];
-      final ok = q.isCorrect(answers[q.id]);
-      correct[q.id] = ok;
-      final p = paper.points[i];
-      if (!total.containsKey(q.kpId)) order.add(q.kpId);
-      total[q.kpId] = (total[q.kpId] ?? 0) + p;
-      earned[q.kpId] = (earned[q.kpId] ?? 0) + (ok ? p : 0);
-      if (ok) score += p;
-    }
-    return ExamResult(
-      score: score,
-      grade: ExamGrade.of(score),
-      perKp: [for (final k in order) ExamKpScore(kpId: k, earned: earned[k]!, total: total[k]!)],
-      correct: correct,
-    );
-  }
+  final perKp = [
+    for (final k in kpOrder)
+      ExamKpResult(
+        kpId: k,
+        correct: correct[k]!,
+        total: total[k]!,
+        // 掌握线 = masterScore%（与间隔复习通过率一致）；用整数比较避免浮点误差。
+        mastered: correct[k]! * 100 >= d.masterScore * total[k]!,
+      ),
+  ];
+  return ExamResult(score: score, level: levelOf(score, d), items: items, perKp: perKp);
 }
