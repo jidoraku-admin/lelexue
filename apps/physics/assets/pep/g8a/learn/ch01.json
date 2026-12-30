@@ -9,32 +9,9 @@
       "screens": [
         {
           "type": "phenomenon",
-          "figure": "art/ch01.svg",
+          "figure": "code:ch01_ruler_read",
           "shotKey": "K1",
-          "text": "小灯想量一量课桌多长。同一把尺，有人读 60.1 厘米，有人读 60.3 厘米。到底谁对？先看看尺子上的格子，再看看尺是怎么放的。",
-          "visual": {
-            "template": "drag_param",
-            "data": {
-              "label": "木块右端对着的刻线",
-              "unit": "cm",
-              "min": 0,
-              "max": 10,
-              "step": 0.1,
-              "initial": 5.2,
-              "readouts": [
-                {
-                  "label": "读数（左端对零刻线）",
-                  "expr": "x",
-                  "unit": "cm"
-                },
-                {
-                  "label": "换算成毫米",
-                  "expr": "x*10",
-                  "unit": "mm"
-                }
-              ]
-            }
-          }
+          "text": "灯灯想量一量课桌多长。同一把尺，有人读 60.1 厘米，有人读 60.3 厘米。到底谁对？先看看尺子上的格子，再看看尺是怎么放的。"
         },
         {
           "type": "sim",
@@ -219,7 +196,7 @@
           "type": "phenomenon",
           "figure": "art/ch01.svg",
           "shotKey": "K3",
-          "text": "小灯坐在行驶的列车里，看着旁边的列车，觉得自己在后退，可站台明明没动。是谁在动？",
+          "text": "灯灯坐在行驶的列车里，看着旁边的列车，觉得自己在后退，可站台明明没动。是谁在动？",
           "visual": {
             "template": "compare",
             "data": {

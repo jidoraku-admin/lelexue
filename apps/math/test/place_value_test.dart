@@ -118,4 +118,33 @@ void main() {
     expect(find.byKey(const Key('place-value-rest')), findsOneWidget);
     expect(find.textContaining('休息'), findsOneWidget);
   });
+
+  testWidgets('MA-302 360×640：合成区与「拿十块去换」同屏，真拖能合成；文案与可拖对象一致', (t) async {
+    t.view.physicalSize = const Size(360, 640);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: PlaceValuePracticePage(items: [items.first])),
+      ),
+    );
+    for (var i = 0; i < 3; i++) {
+      await t.ensureVisible(find.byKey(const Key('pv-group-0')));
+      await t.tap(find.byKey(const Key('pv-group-0')));
+      await t.pump();
+    }
+    await t.ensureVisible(find.byKey(const Key('pv-ten-0')));
+    await t.pumpAndSettle();
+    final zone = t.getRect(find.byKey(const Key('pv-merge-zone')));
+    final chip = t.getRect(find.byKey(const Key('pv-ten-0')));
+    expect(zone.bottom, lessThanOrEqualTo(640 - 60), reason: '合成区在底栏之上');
+    expect(chip.bottom, lessThanOrEqualTo(640 - 60), reason: '拿十块去换在底栏之上');
+    expect(chip.top, greaterThan(zone.bottom), reason: '合成区在上，往上拖');
+    expect(find.textContaining('拿十块去换'), findsWidgets);
+    expect(find.textContaining('往下拖'), findsNothing);
+    final from = chip.center;
+    await t.dragFrom(from, t.getCenter(find.byKey(const Key('pv-merge-zone'))) - from);
+    await t.pumpAndSettle();
+    expect(find.text('8 块'), findsOneWidget);
+  });
 }

@@ -12,6 +12,7 @@ class ReadingQuestion {
     required this.options,
     required this.answerIndex,
     this.answerSentence,
+    this.why,
   });
 
   final String id;
@@ -21,6 +22,9 @@ class ReadingQuestion {
 
   /// 答案句在短文中的句序号（0 起，按 splitSentences 切分）；为空则走选择题。
   final int? answerSentence;
+
+  /// 一句讲解：为什么是这个答案、依据在短文哪一句（答错时给学生看）。
+  final String? why;
 }
 
 /// 一篇短文及其题目。解析自 chinese-unit1.json 的 stepD_reading。
@@ -70,7 +74,12 @@ class ReadingData {
       // CH-123：各单元题 id 都是 r1～r7，种子带单元号才不会洗出同一排列。
       final seed = unit == null ? id : 'u$unit-$id';
       final sh = shuffleOptions(seed, options.cast<String>(), answerIndex);
+      final why = m['why'];
+      if (why != null && (why is! String || why.isEmpty)) {
+        throw FormatException('题目 $id 的 why 不合法');
+      }
       return ReadingQuestion(
+        why: why as String?,
         answerSentence: sentence as int?,
         id: id,
         question: question,
