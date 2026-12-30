@@ -21,7 +21,6 @@ class CharVoice {
     'liao4',
     'ou3',
     'pin2',
-    'pu2',
     'wa1',
     'wang1',
   };

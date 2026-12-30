@@ -205,7 +205,7 @@ piao1	cmn-piao1.mp3	0	T1	识别未命中，曲线相符，待真人确认
 piao4	cmn-piao4.mp3	2	T4	通过
 pin2	cmn-pin2.mp3	0	T3	停用喇叭（未通过核对，待真人听）
 po1	cmn-po1.mp3	0	T1	识别未命中，曲线相符，待真人确认
-pu2	cmn-pu2.mp3	0	T3	停用喇叭（未通过核对，待真人听）
+pu2	cmn-pu2.mp3	0	T2	曲线核对相符（先降到约 220 Hz 再升到约 360 Hz，T2 形），已启用，待真人听
 pu3	cmn-pu3.mp3	1	T2	通过
 qi1	cmn-qi1.mp3	2	T1	通过
 qi4	cmn-qi4.mp3	2	T3	通过
