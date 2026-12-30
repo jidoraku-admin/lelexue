@@ -14,7 +14,15 @@ class ChineseUnitCard extends StatelessWidget {
     this.selected = false,
     this.locked = false,
     this.compact = false,
+    this.theme,
+    this.progress,
   });
+
+  /// 单元主题名（目录数据有才传）；没有就只显示单元名。
+  final String? theme;
+
+  /// 进度文字，如「已完成 1 / 3 课」；卡很窄时自动缩成「1/3 课」。
+  final String? progress;
 
   /// 紧凑：进课后顶部单元条用，小图更扁、留白更小，少占首屏。
   final bool compact;
@@ -97,6 +105,39 @@ class ChineseUnitCard extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (theme != null && !compact)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(
+                        theme!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: LxColors.textSecondary,
+                        ),
+                      ),
+                    ),
+                  if (progress != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          progress!,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: locked
+                                ? LxColors.textSecondary
+                                : LxColors.subjectColor('chinese'),
+                          ),
+                        ),
+                      ),
+                    ),
                   const SizedBox(height: 2),
                 ],
               ),
@@ -129,7 +170,16 @@ class ChineseUnitGrid extends StatelessWidget {
       builder: (context, c) {
         final w = c.hasBoundedWidth ? c.maxWidth : 600.0;
         final gap = w >= 600 ? 12.0 : 8.0;
-        final cols = w >= 600 ? (compactWideColumns ?? columns) : columns;
+        // 手机固定 4 列；宽屏按版心宽自适应（每张卡至少 minCard 宽），行数均衡（8 张：1 行 8 列或 2 行 4 列）。
+        final minCard = compactWideColumns != null ? 110.0 : 170.0;
+        final maxCols = ((w + gap) / (minCard + gap)).floor().clamp(1, 99);
+        final cols = w < 600
+            ? columns
+            : () {
+                final n = cards.isEmpty ? 1 : cards.length;
+                final rows = (n / maxCols).ceil();
+                return (n / rows).ceil();
+              }();
         final cardW = ((w - gap * (cols - 1)) / cols).floorToDouble();
         return Wrap(
           spacing: gap,

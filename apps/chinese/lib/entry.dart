@@ -1025,6 +1025,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
         child: StoryFilmCard(
           key: const ValueKey('unit-story-film'),
           film: film,
+          // 没有封面（或读不到）：用本单元场景图，没图用主题渐变 + 小雅。
+          fallbackCover:
+              SceneAssets.unit('chinese', _unit) ??
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LxColors.subjectGradient('chinese'),
+                ),
+                child:
+                    SceneAssets.character('zh_xiaoya_happy') ??
+                    const Mascot(MascotPose.cheer),
+              ),
           onOpen: () => _push(
             UnitStoryFilmPage(
               film: film,
@@ -1562,16 +1573,32 @@ class _ChineseEntryState extends State<ChineseEntry> {
     );
   }
 
-  /// CH-163：单元页顶部「这个单元学了 N / M 课」。
+  /// CH-163：单元页顶部「已完成 N / M 课」。
+  /// 某单元「已完成」的课数：学完且练到 1 星。当前单元按真实星级；
+  /// 别的单元没有题目数据，以「练过任一步」近似（选中该单元后会按星级校正）。
+  int _completedIn(int unit, ChineseUnitData? data) {
+    final done = _done[unit] ?? const <String>{};
+    var n = 0;
+    for (final l in _toc!.lessonsOf(unit)) {
+      final practiced = unit == _unit && data != null
+          ? _lessonLamps(data, l.no).practiced
+          : lessonPracticeDone(done, l.no);
+      if (lessonCompleted(
+        learned: lessonLearned(done, l.no),
+        practiced: practiced,
+      )) {
+        n++;
+      }
+    }
+    return n;
+  }
+
   Widget _unitLearnedLine(ChineseUnitData data) {
     final lessons = _toc!.lessonsOf(data.unit);
     return Padding(
-      padding: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.only(top: 4, bottom: 4),
       child: Text(
-        unitLearnedLabel(
-          lessons.where((l) => _lessonFinished(data, l.no)).length,
-          lessons.length,
-        ),
+        unitLearnedLabel(_completedIn(data.unit, data), lessons.length),
         key: const ValueKey('unit-learned-count'),
         style: const TextStyle(fontSize: 16, color: LxColors.text),
       ),
@@ -1980,22 +2007,28 @@ class _ChineseEntryState extends State<ChineseEntry> {
     required String label,
     required VoidCallback? onPressed,
   }) {
-    return Row(
-      children: [
-        Icon(
-          done ? Icons.check_circle : Icons.radio_button_unchecked,
-          color: done ? LxColors.correct : LxColors.textSecondary,
-          key: iconKey,
+    // 宽屏按钮宽度有上限且居中：图标与按钮成组居中，不把图标留在整行最左边。
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 440),
+        child: Row(
+          children: [
+            Icon(
+              done ? Icons.check_circle : Icons.radio_button_unchecked,
+              color: done ? LxColors.correct : LxColors.textSecondary,
+              key: iconKey,
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: LxButton.secondary(
+                key: key,
+                label: label,
+                onPressed: onPressed,
+              ),
+            ),
+          ],
         ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: LxButton.secondary(
-            key: key,
-            label: label,
-            onPressed: onPressed,
-          ),
-        ),
-      ],
+      ),
     );
   }
 
@@ -2236,7 +2269,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ];
   }
 
-  Widget _unitBar({bool compact = false}) {
+  Widget _unitBar(ChineseUnitData? data, {bool compact = false}) {
     return ChineseUnitGrid(
       key: const ValueKey('unit-bar'),
       compactWideColumns: compact ? 8 : null,
@@ -2247,6 +2280,16 @@ class _ChineseEntryState extends State<ChineseEntry> {
             label: _unlocked(u) && _unitComplete(u)
                 ? '${chineseUnitLabel(u)} ✓'
                 : chineseUnitLabel(u),
+            // 主题名（目录数据有 name，或单元性质如「习作单元」）；手机卡窄不显示。同行卡高度对齐：有任一则其余留空行。
+            theme: MediaQuery.sizeOf(context).width < 600
+                ? null
+                : (_toc!.unit(u)?.name ?? _toc!.unit(u)?.kind) ??
+                      (_toc!.units.any((x) => x.name != null || x.kind != null)
+                          ? '\u00A0'
+                          : null),
+            progress: !_unlocked(u)
+                ? '未开放'
+                : '已完成 ${_completedIn(u, data)} / ${_toc!.lessonsOf(u).length} 课',
             thumb: !_unlocked(u) || SceneAssets.unit('chinese', u) == null
                 ? null
                 : SizedBox(
@@ -2319,6 +2362,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
         child: LessonScaffold(
           subject: 'chinese',
           title: '乐乐学·语文',
+          // 学科总览页不画学练闯环节条（与数学学科页一致）；进课后才有。
+          showPhases: _lesson != null,
           onClose: widget.onExit,
           body: FutureBuilder<ChineseUnitData>(
             key: ValueKey('unit-body-$unit'),
@@ -2340,35 +2385,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   ),
                 );
               }
-              final m = _m;
               final overview = _lesson == null;
+              // 未成年人提示：不占布局，浮在页面底部的轻量小条（见下方 Stack），点「知道了」后记住不再弹。
+              final noticeText = MinorModeScope.of(context).noticeText;
+              final showNotice = !_noticeDismissed && noticeText != null;
               final notice = <Widget>[
-                if (!_noticeDismissed &&
-                    MinorModeScope.of(context).noticeText != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: LxCard(
-                      key: const ValueKey('minor-notice-banner'),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              MinorModeScope.of(context).noticeText!,
-                              key: const ValueKey('minor-notice'),
-                              style: const TextStyle(color: LxColors.text),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          LxButton.secondary(
-                            key: const ValueKey('minor-notice-dismiss'),
-                            label: '知道了',
-                            expand: false,
-                            onPressed: _dismissNotice,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
                 if (_book
                     .planToday(widget.clock())
                     .knowledgePointIds
@@ -2392,21 +2413,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
               );
               // 总览（学科页）：横幅 + 双栏（左单元、课列表，右进度卡）；进课后仍是原来的单栏步骤页。
               final overviewMain = <Widget>[
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Text(
-                    MediaQuery.sizeOf(context).width < 640
-                        ? '${_toc!.volumeName} · 单元目录'
-                        : '单元目录',
-                    style: const TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800,
-                      color: LxColors.text,
-                    ),
-                  ),
-                ),
-                _unitBar(),
-                const SizedBox(height: 12),
                 ..._storyFilmEntry(),
                 _unitLearnedLine(data),
                 const SizedBox(height: 4),
@@ -2441,91 +2447,172 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 ),
                 ..._unitPlayEntries(),
               ];
-              return Align(
-                alignment: Alignment.topCenter,
-                child: ConstrainedBox(
-                  key: const ValueKey('content-width'),
-                  constraints: BoxConstraints(
-                    maxWidth: overview ? double.infinity : 840,
+              final unitHeading = Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  MediaQuery.sizeOf(context).width < 640
+                      ? '${_toc!.volumeName} · 单元目录'
+                      : '单元目录',
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
                   ),
-                  child: ListView(
-                    // 总览与课内步骤是两种页面：切换时从顶部开始，不沿用上一页滚动位置。
-                    key: ValueKey(
-                      overview ? 'chinese-overview' : 'chinese-lesson',
-                    ),
-                    padding: const EdgeInsets.all(16),
-                    children: [
-                      if (overview) ...[
-                        ...notice,
-                        _subjectBanner(data),
-                        const SizedBox(height: 16),
-                        TwoColumnLayout(
-                          sideOnTopWhenNarrow: false,
-                          gap: 20,
-                          main: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: overviewMain,
-                          ),
-                          side: _progressCard(data),
-                        ),
-                      ] else ...[
-                        _unitBar(),
-                        const SizedBox(height: 12),
-                        ...notice,
-                        _navDataSet(data),
-                        const SizedBox(height: 8),
-                        progressText,
-                        const SizedBox(height: 12),
-                        // 成长面板（CH-IN-1）：经验来自本入口的作答（按单元·步骤判定星级）。
-                        if (m != null)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: GrowthPanel(
-                              key: const ValueKey('growth-panel'),
-                              mastery: m,
-                              totalXp: _growth.totalXp,
-                            ),
-                          ),
+                ),
+              );
+              // 课内步骤页：与学科页同风格——全宽版心、紧凑单元条、左步骤右进度卡。
+              final lessonMain = Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (!overview) ...[
+                    Row(
+                      children: [
                         LxButton.secondary(
                           key: const ValueKey('lesson-back'),
                           label: '‹ 回到课列表',
                           expand: false,
                           onPressed: () => setState(() => _lesson = null),
                         ),
-                        Text(
-                          _lessonLabel(unit, _lesson!),
-                          key: const ValueKey('lesson-title'),
-                          style: const TextStyle(color: LxColors.text),
-                        ),
-                        const SizedBox(height: 12),
-                        for (final c in _storiesOfLesson(unit, _lesson!))
-                          _storyButton(
-                            context,
-                            c,
-                            _lesson!,
-                            tiles: _storyTiles(data, _lesson!),
-                          ),
-                        ..._learnEntries(_lesson!),
-                        ..._lessonSteps(data, _lesson!),
-                        ..._dictationEntry(_lesson!),
-                        ..._workshopEntry(data, _lesson!),
                       ],
-                      if (_noticeDismissed &&
-                          MinorModeScope.of(context).noticeText != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 16),
-                          child: Text(
-                            MinorModeScope.of(context).noticeText!,
-                            key: const ValueKey('minor-notice-line'),
-                            style: const TextStyle(
-                              color: LxColors.text,
-                              fontSize: 12,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      _lessonLabel(unit, _lesson!),
+                      key: const ValueKey('lesson-title'),
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                        color: LxColors.text,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    progressText,
+                    const SizedBox(height: 12),
+                    for (final c in _storiesOfLesson(unit, _lesson!))
+                      _storyButton(
+                        context,
+                        c,
+                        _lesson!,
+                        tiles: _storyTiles(data, _lesson!),
+                      ),
+                    ..._learnEntries(_lesson!),
+                    ..._lessonSteps(data, _lesson!),
+                    ..._dictationEntry(_lesson!),
+                    ..._workshopEntry(data, _lesson!),
+                  ],
+                ],
+              );
+              return Stack(
+                children: [
+                  Align(
+                    alignment: Alignment.topCenter,
+                    child: ConstrainedBox(
+                      key: const ValueKey('content-width'),
+                      constraints: const BoxConstraints(
+                        maxWidth: double.infinity,
+                      ),
+                      child: ListView(
+                        // 总览与课内步骤是两种页面：切换时从顶部开始，不沿用上一页滚动位置。
+                        key: ValueKey(
+                          overview ? 'chinese-overview' : 'chinese-lesson',
+                        ),
+                        // 提示小条浮在底部时，列表底部多留一截，滚到底最后一项不被盖住。
+                        padding: EdgeInsets.fromLTRB(
+                          16,
+                          16,
+                          16,
+                          showNotice ? 96 : 16,
+                        ),
+                        children: [
+                          if (!overview) _navDataSet(data),
+                          ...notice,
+                          if (overview) ...[
+                            _subjectBanner(data),
+                            const SizedBox(height: 16),
+                          ],
+                          unitHeading,
+                          _unitBar(data, compact: !overview),
+                          const SizedBox(height: 16),
+                          TwoColumnLayout(
+                            sideOnTopWhenNarrow: false,
+                            gap: 20,
+                            main: overview
+                                ? Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: overviewMain,
+                                  )
+                                : lessonMain,
+                            side: _progressCard(data),
+                          ),
+                          if (_noticeDismissed && noticeText != null)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 16),
+                              child: Text(
+                                noticeText,
+                                key: const ValueKey('minor-notice-line'),
+                                style: const TextStyle(
+                                  color: LxColors.text,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (showNotice)
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 720),
+                          child: Material(
+                            key: const ValueKey('minor-notice-banner'),
+                            elevation: 6,
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      noticeText,
+                                      key: const ValueKey('minor-notice'),
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        color: LxColors.text,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  FilledButton(
+                                    key: const ValueKey('minor-notice-dismiss'),
+                                    onPressed: _dismissNotice,
+                                    style: FilledButton.styleFrom(
+                                      minimumSize: const Size(80, 44),
+                                      backgroundColor: LxColors.subjectColor(
+                                        'chinese',
+                                      ),
+                                      foregroundColor: Colors.white,
+                                      textStyle: const TextStyle(
+                                        fontFamily: LxTheme.fontFamily,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                    child: const Text('知道了'),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                    ],
-                  ),
-                ),
+                      ),
+                    ),
+                ],
               );
             },
           ),

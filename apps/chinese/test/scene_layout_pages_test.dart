@@ -94,6 +94,23 @@ void main() {
     });
   }
 
+  testWidgets('学科页 1905 宽：单元卡铺满版心，一行排下，卡内有场景小图与进度', (t) async {
+    await _size(t, 1905, 840);
+    await t.pumpWidget(_app());
+    await t.pumpAndSettle();
+    final bar = t.getRect(find.byKey(const ValueKey('unit-bar')));
+    final banner = t.getRect(find.byType(SceneBanner));
+    expect(bar.width, closeTo(banner.width, 1), reason: '单元条与横幅同宽');
+    final n = _toc.unitNumbers.length;
+    final tops = {
+      for (final u in _toc.unitNumbers)
+        t.getTopLeft(find.byKey(ValueKey('unit-$u'))).dy.round(),
+    };
+    expect(tops.length, 1, reason: '$n 张卡一行排下');
+    expect(find.byKey(const ValueKey('unit-scene-1')), findsOneWidget);
+    expect(find.text('已完成 0 / ${_toc.lessonsOf(1).length} 课'), findsWidgets);
+  });
+
   testWidgets('学科页 360 宽：单列，横幅、单元条、课列表依次排；进度卡在课后', (t) async {
     await _size(t, 360, 800);
     await t.pumpWidget(_app());
@@ -105,9 +122,6 @@ void main() {
     final ring = find.byKey(const ValueKey('chinese-ring'));
     expect(u1.top, greaterThan(banner.bottom));
     expect(lesson1.top, greaterThan(u1.bottom));
-    await t.ensureVisible(ring);
-    await t.pumpAndSettle();
-    expect(ring, findsOneWidget);
     // 4 列单元卡：360 宽也放得下「第一单元」，不折行。
     final label = find.descendant(
       of: find.byKey(const ValueKey('unit-1')),
@@ -118,6 +132,10 @@ void main() {
       t.getSize(find.byKey(const ValueKey('unit-1'))).height,
       greaterThanOrEqualTo(64),
     );
+    expect(find.text('已完成 0 / ${_toc.lessonsOf(1).length} 课'), findsWidgets);
+    await t.ensureVisible(ring);
+    await t.pumpAndSettle();
+    expect(ring, findsOneWidget);
   });
 
   testWidgets('学科页：所有可点项（单元卡、课卡、三盏灯）点击区 ≥ 44 高', (t) async {

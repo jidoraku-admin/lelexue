@@ -269,6 +269,9 @@ void main() {
     await s.clearUnit(1);
     debugPrint('[playtest] 第 1 单元作答 ${s.answers} 次');
     expect(find.textContaining('单元阅读已完成'), findsOneWidget);
+    // 单元条在页面顶部：先滑回顶部（列表懒加载，滑出屏的卡不在树里）。
+    await t.drag(find.byType(ListView).first, const Offset(0, 5000));
+    await t.pumpAndSettle();
     expect(
       find.text('${chineseUnitLabel(_toc.unitNumbers[0])} ✓'),
       findsOneWidget,

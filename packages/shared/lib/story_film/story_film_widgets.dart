@@ -17,7 +17,15 @@ const Widget _coverFallback = ColoredBox(
 /// 单元页最上方的「看故事」卡片：封面、片名、时长。点开才播放（0043：不自动播放）。
 /// [film] 为 null 时不占位、不显示。
 class StoryFilmCard extends StatelessWidget {
-  const StoryFilmCard({super.key, required this.film, required this.onOpen});
+  const StoryFilmCard({
+    super.key,
+    required this.film,
+    required this.onOpen,
+    this.fallbackCover,
+  });
+
+  /// 没有封面或封面读不到时显示的图（如单元场景图）；缺省为灰底播放图标。
+  final Widget? fallbackCover;
 
   final StoryFilm? film;
   final VoidCallback onOpen;
@@ -26,6 +34,7 @@ class StoryFilmCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final f = film;
     if (f == null) return const SizedBox.shrink();
+    final fallback = fallbackCover ?? _coverFallback;
     final coverPath = f.effectiveCoverUrl;
     final cover = coverPath == null ? null : StoryFilmConfig.resolve(coverPath);
     return Semantics(
@@ -48,10 +57,10 @@ class StoryFilmCard extends StatelessWidget {
                 width: 96,
                 height: 60,
                 child: cover == null
-                    ? _coverFallback
+                    ? fallback
                     : Image.network(cover.toString(),
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => _coverFallback),
+                        errorBuilder: (_, __, ___) => fallback),
               ),
             ),
             const SizedBox(width: 12),
