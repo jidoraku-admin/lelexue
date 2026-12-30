@@ -431,7 +431,7 @@ class _MathEntryState extends State<MathEntry> {
             openChallengeStep: (l, k, s, n) =>
                 _openLessonStep(l, k, s, n, dare: true),
             openChallenge: (l, k, s, finish) {
-              // 闯关里「过没过」看这一关的结算成绩：首次答对至少拿 1 星才算过。
+              // 闯关里「过没过」看这一关的结算成绩：首次答对至少拿 1 星才算过；1～2 题的小关不按比例（见 mathDarePassed）。
               var passed = false;
               _openLessonStep(
                 l,
@@ -439,7 +439,7 @@ class _MathEntryState extends State<MathEntry> {
                 s,
                 () => finish(passed),
                 dare: true,
-                onResult: (c, t) => passed = t > 0 && settlementStars(c, t) > 0,
+                onResult: (c, t) => passed = mathDarePassed(c, t),
               );
             },
             onSettled: _markSettled,
@@ -672,14 +672,14 @@ class _MathEntryState extends State<MathEntry> {
     final rawLearn = await _readLearnSource(lesson.unitNo);
     if (rawLearn != null) learn = parseLearnUnit(rawLearn)[learnLessonId(lesson)];
     if (!mounted) return;
-    // 答错回到学习（MA-204）：玩法步骤没有逐题知识点，回到本课第一个知识点讲的那一屏。
+    // 答错回到学习（MA-204 / MA-303）：回到讲这种玩法的「动一动」屏；没有就回本课知识点的方法屏。
     final LearnLesson? lessonLearn = learn;
     final VoidCallback? backToLearn = lessonLearn == null
         ? null
         : () => _openLearnAt(
             lesson,
             lessonLearn,
-            lesson.kpIds.isEmpty ? 0 : lessonLearn.screenFor(lesson.kpIds.first),
+            lessonLearn.screenForGame(kind.name, lesson.kpIds),
           );
     Future<String> src() => Future.value(source);
     final Widget body;
@@ -716,6 +716,7 @@ class _MathEntryState extends State<MathEntry> {
       case LessonStepKind.length:
         body = LengthPracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.ruler:
@@ -739,6 +740,7 @@ class _MathEntryState extends State<MathEntry> {
       case LessonStepKind.fraction:
         body = FractionPracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.fractionOps:
@@ -768,6 +770,7 @@ class _MathEntryState extends State<MathEntry> {
       case LessonStepKind.angle:
         body = AnglePracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.placeValue:
@@ -779,16 +782,19 @@ class _MathEntryState extends State<MathEntry> {
       case LessonStepKind.sumPick:
         body = SumPickPracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.tilePlace:
         body = TilePracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.lineClear:
         body = LineClearPracticeLoader(
           loadSource: src,
+          onBackToLearn: backToLearn,
           onMasteryDrafts: _onMasteryDrafts,
         );
     }
