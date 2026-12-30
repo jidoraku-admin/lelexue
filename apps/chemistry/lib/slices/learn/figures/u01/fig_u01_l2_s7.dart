@@ -134,6 +134,14 @@ class TightnessPainter extends CustomPainter {
         ..strokeWidth = 4
         ..color = const Color(0xFFF4FAFD),
     );
+    // 导管浸在水里的一段，管内与杯中水面相连，用水的颜色
+    canvas.drawLine(
+      Offset(dx, waterY),
+      Offset(dx, endY),
+      Paint()
+        ..strokeWidth = 4
+        ..color = const Color(0xFF6FB6E8),
+    );
     switch (stage) {
       case TightnessStage.start:
         break;
@@ -188,6 +196,13 @@ class TightnessPainter extends CustomPainter {
         );
     }
     drawLabel(canvas, '试管', Offset(tx - tw * 1.3, h * .45), 13);
+    drawLabel(
+      canvas,
+      '水',
+      Offset(bx + bw / 2 - 14, bBottom - 12),
+      13,
+      color: const Color(0xFF2870B0),
+    );
     drawLabel(canvas, '导管', Offset(w * .5, topY - 10), 13);
   }
 

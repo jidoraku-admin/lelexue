@@ -104,8 +104,8 @@ class BurnPainter extends CustomPainter {
         ..color = (oxygen ? const Color(0xFFBFE3F5) : const Color(0xFFE8F4FA))
             .withValues(alpha: .6),
     );
-    // 铁丝实验：瓶底少量水
-    if (sub == BurnSubstance.iron) {
+    // 硫、铁丝实验：瓶底放少量水
+    if (sub != BurnSubstance.charcoal) {
       canvas.drawRect(
         Rect.fromLTRB(
           jar.left + 2,
@@ -114,6 +114,15 @@ class BurnPainter extends CustomPainter {
           jarBottom - 2,
         ),
         Paint()..color = const Color(0xFF6FB6E8).withValues(alpha: .7),
+      );
+    }
+    if (sub != BurnSubstance.charcoal) {
+      drawLabel(
+        canvas,
+        '少量水',
+        Offset(jar.right + h * .2, jarBottom - h * .05),
+        13,
+        color: const Color(0xFF2870B0),
       );
     }
     canvas.drawRRect(
@@ -209,7 +218,7 @@ class BurnPainter extends CustomPainter {
         const Radius.circular(4),
       ),
       Paint()
-        ..color = oxygen ? const Color(0xFF3A3A3A) : const Color(0xFFD9381E),
+        ..color = oxygen ? const Color(0xFFFF8A1E) : const Color(0xFFD9381E),
     );
   }
 
@@ -228,7 +237,7 @@ class BurnPainter extends CustomPainter {
     final big = oxygen;
     final fh = big ? h * .3 : h * .1;
     final fw = big ? h * .14 : h * .05;
-    final color = big ? const Color(0xFF6A3FD6) : const Color(0xFF7FC3F0);
+    final color = big ? const Color(0xFF3F4FE0) : const Color(0xFF7FC3F0);
     final path = Path()
       ..moveTo(p.dx, p.dy - fh)
       ..quadraticBezierTo(p.dx + fw, p.dy - fh * .35, p.dx + fw * .6, p.dy)
@@ -280,7 +289,7 @@ class BurnPainter extends CustomPainter {
     // 掉在瓶底的黑色固体
     for (var i = 0; i < 3; i++) {
       canvas.drawCircle(
-        Offset(p.dx + (i - 1) * 14, h * .8),
+        Offset(p.dx + (i - 1) * 14, h * .86),
         5,
         Paint()..color = const Color(0xFF222222),
       );
