@@ -1,0 +1,4850 @@
+{
+ "_meta": {
+  "format": "question-model v1（章测试专用题）",
+  "subject": "physics",
+  "unit": "第 2 章 声现象",
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 110 题；盲核后 110 题"
+ },
+ "items": [
+  {
+   "id": "physics.g8.v1.ch02.e001",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列现象中，能说明声音是由物体振动产生的是？"
+   },
+   "options": [
+    {
+     "text": "说话时用手摸喉咙，感觉到喉咙在颤动"
+    },
+    {
+     "text": "听到广播里传来的歌声"
+    },
+    {
+     "text": "夜里听到远处的雷声"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "发声的物体都在振动，摸喉咙感到颤动，说明声带在振动发声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e002",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "敲响音叉后，把正在发声的音叉轻轻接触水面，水面溅起水花。这说明？"
+   },
+   "options": [
+    {
+     "text": "音叉的温度升高了"
+    },
+    {
+     "text": "发声的音叉在振动"
+    },
+    {
+     "text": "水能把声音放大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "音叉接触水面后溅起水花，说明发声的音叉在振动。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e003",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用手按住正在发声的鼓面，鼓声马上消失。原因是？"
+   },
+   "options": [
+    {
+     "text": "鼓面变得更硬了"
+    },
+    {
+     "text": "手把声音吸走了"
+    },
+    {
+     "text": "鼓面停止了振动"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "振动停止，发声也就停止。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e004",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列设备中，属于用来记录和重现声音的是？"
+   },
+   "options": [
+    {
+     "text": "存储卡中的录音文件"
+    },
+    {
+     "text": "放大镜"
+    },
+    {
+     "text": "温度计"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "存储卡、磁带、唱片等都可以记录声音并重新播放出来。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e005",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "老式唱片能“记住”声音，主要是因为唱片上刻有什么？"
+   },
+   "options": [
+    {
+     "text": "一层很厚的颜料"
+    },
+    {
+     "text": "随声音变化的纹路（刻痕）"
+    },
+    {
+     "text": "许多小灯泡"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声音的振动被刻成纹路，唱针沿纹路运动又使声音重现。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e006",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下面关于声音记录与重现的说法，正确的是？"
+   },
+   "options": [
+    {
+     "text": "声音一旦发出就无法保存"
+    },
+    {
+     "text": "只有磁带能记录声音，存储卡不能"
+    },
+    {
+     "text": "声音可以被记录下来，之后还能再播放"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "磁带、唱片、存储卡等都能记录声音并重现。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e007",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "把正在响铃的闹钟放进玻璃罩里，再用抽气机逐渐抽走罩内空气，听到的铃声会？"
+   },
+   "options": [
+    {
+     "text": "越来越小"
+    },
+    {
+     "text": "越来越大"
+    },
+    {
+     "text": "保持不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声音传播需要介质，空气越少，传到罩外的声音越弱。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e008",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "宇航员在月球表面（几乎没有空气）交谈，必须借助无线电，这是因为？"
+   },
+   "options": [
+    {
+     "text": "月球上没有人说话"
+    },
+    {
+     "text": "真空不能传声"
+    },
+    {
+     "text": "月球上声音传播太快"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声音不能在真空中传播，所以要靠电磁波通信。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e009",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "关于声音的传播，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "声音可以在真空中传播"
+    },
+    {
+     "text": "声音只能在空气中传播"
+    },
+    {
+     "text": "声音的传播需要介质"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "没有介质（真空）就不能传声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e010",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "潜水员在水下能听到岸上传来的呼喊声，这说明？"
+   },
+   "options": [
+    {
+     "text": "液体也能传声"
+    },
+    {
+     "text": "只有气体能传声"
+    },
+    {
+     "text": "水下没有声音"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声音可以通过空气、水等介质传播，说明液体能传声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e011",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "把耳朵贴在长铁管的一端，能听到另一端敲击的声音，传播声音的介质是？"
+   },
+   "options": [
+    {
+     "text": "空气（气体）"
+    },
+    {
+     "text": "铁（固体）"
+    },
+    {
+     "text": "水（液体）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声音通过金属管这一固体传到耳朵，说明固体能传声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e012",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列事例中，能说明固体可以传声的是？"
+   },
+   "options": [
+    {
+     "text": "在空旷的操场上听到远处同学的喊声"
+    },
+    {
+     "text": "潜水员在水下听到船的马达声"
+    },
+    {
+     "text": "把耳朵贴在桌面上，听到另一端敲桌子的声音"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "桌面是固体，声音通过桌面传到耳朵；其余两项分别是气体、液体传声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e013",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列物理现象与声音的传播方式最相似的是？"
+   },
+   "options": [
+    {
+     "text": "水面上一个水波向四周扩散"
+    },
+    {
+     "text": "一颗子弹飞向靶心"
+    },
+    {
+     "text": "一辆汽车沿公路行驶"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声音以声波的形式向四周传播，类似水波向外扩散。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e014",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "声音在介质中是以什么形式传播的？"
+   },
+   "options": [
+    {
+     "text": "光线"
+    },
+    {
+     "text": "声波"
+    },
+    {
+     "text": "电流"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声音靠介质的振动以波的形式向外传播，叫声波。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e015",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "说话时空气没有被“吹”到对方耳朵里，对方却能听到，这是因为？"
+   },
+   "options": [
+    {
+     "text": "空气整体搬运了声音"
+    },
+    {
+     "text": "声音自己飞了过去"
+    },
+    {
+     "text": "声波把振动传了过去"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声以声波形式传播，传递的是振动而不是介质本身的整体移动。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e016",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "在 15 ℃ 的空气中，声音的传播速度约为？"
+   },
+   "options": [
+    {
+     "text": "340 m/s"
+    },
+    {
+     "text": "340 km/h"
+    },
+    {
+     "text": "3×10^8 m/s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "15 ℃ 空气中声速约为 340 m/s。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e017",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列关于声速的说法，正确的是？"
+   },
+   "options": [
+    {
+     "text": "声速只与声音大小有关"
+    },
+    {
+     "text": "声速与介质种类和温度有关"
+    },
+    {
+     "text": "声速在任何介质中都一样"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声速由介质种类和温度决定，不同介质声速一般不同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e018",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一般情况下，声音在下列哪种介质中传播得最快？"
+   },
+   "options": [
+    {
+     "text": "水"
+    },
+    {
+     "text": "空气"
+    },
+    {
+     "text": "钢铁"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声速一般是固体＞液体＞气体，钢铁是固体，声速最大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e019",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "要使人听到的回声与原声能够区分开，回声到达人耳比原声至少要晚？"
+   },
+   "options": [
+    {
+     "text": "0.1 s"
+    },
+    {
+     "text": "0.01 s"
+    },
+    {
+     "text": "1 s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "回声与原声到达人耳的时间间隔大于 0.1 s 才能区分。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e020",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "在很小的房间里说话，听不到明显的回声，原因是？"
+   },
+   "options": [
+    {
+     "text": "房间里没有空气"
+    },
+    {
+     "text": "回声与原声间隔太短，混在一起"
+    },
+    {
+     "text": "小房间的墙不反射声音"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "距离太近时回声与原声混在一起，使原声加强而听不出回声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e021",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "小明对着远处的山崖喊话，若声速取 340 m/s，要听到清晰回声，他离山崖至少约多远？"
+   },
+   "options": [
+    {
+     "text": "34 m"
+    },
+    {
+     "text": "170 m"
+    },
+    {
+     "text": "17 m"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "回声至少要晚 0.1 s，声音往返时间 t=0.1 s，s=vt/2=340 m/s×0.1 s÷2=17 m。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e022",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "有些人戴上骨传导耳机也能听到声音，这是因为声音可以通过什么传到听觉神经？"
+   },
+   "options": [
+    {
+     "text": "头骨"
+    },
+    {
+     "text": "头发"
+    },
+    {
+     "text": "皮肤表面的汗水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "骨传导指声音经头骨、颌骨等传到听觉神经。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e023",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列关于骨传导的说法，正确的是？"
+   },
+   "options": [
+    {
+     "text": "必须要有空气才能听到声音"
+    },
+    {
+     "text": "声音可通过骨骼传到听觉神经"
+    },
+    {
+     "text": "骨头不能传声"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "骨传导说明固体（骨骼）可以传声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e024",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "堵住耳朵，把正在发声的音叉柄抵在牙齿上，仍能听到声音，是因为？"
+   },
+   "options": [
+    {
+     "text": "音叉不再振动"
+    },
+    {
+     "text": "声音靠真空传播"
+    },
+    {
+     "text": "声音通过骨头传到听觉神经"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声音经颌骨、头骨传至听觉神经，这就是骨传导。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e025",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "音调由发声体振动的什么决定？"
+   },
+   "options": [
+    {
+     "text": "频率（振动快慢）"
+    },
+    {
+     "text": "振幅"
+    },
+    {
+     "text": "材料颜色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "音调由频率决定，频率越高音调越高。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e026",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "拨动绷紧的橡皮筋，使它振动得越来越快，听到的声音音调会？"
+   },
+   "options": [
+    {
+     "text": "变低"
+    },
+    {
+     "text": "变高"
+    },
+    {
+     "text": "不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "振动越快，频率越高，音调越高。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e027",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用筷子敲击几个装有不同水量的相同玻璃瓶，水最多的瓶子音调最低，原因是它振动得？"
+   },
+   "options": [
+    {
+     "text": "最弱（振幅最小）"
+    },
+    {
+     "text": "最快（频率最高）"
+    },
+    {
+     "text": "最慢（频率最低）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水越多，瓶和水一起振动越慢，频率越低，音调越低。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e028",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "频率的单位是？"
+   },
+   "options": [
+    {
+     "text": "赫兹（Hz）"
+    },
+    {
+     "text": "秒（s）"
+    },
+    {
+     "text": "米每秒（m/s）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "频率的单位是赫兹，简称赫，符号 Hz。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e029",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "某物体在 1 s 内振动 200 次，它的振动频率是？"
+   },
+   "options": [
+    {
+     "text": "0.005 Hz"
+    },
+    {
+     "text": "200 Hz"
+    },
+    {
+     "text": "200 s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "频率是物体每秒振动的次数，1 s 振动 200 次即 200 Hz。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e030",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "一只蜜蜂的翅膀在 5 s 内振动 1500 次，其频率为？"
+   },
+   "options": [
+    {
+     "text": "7500 Hz"
+    },
+    {
+     "text": "0.0033 Hz"
+    },
+    {
+     "text": "300 Hz"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "f=1500÷5 s=300 Hz。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e031",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "同一示波器显示的两个声音波形，甲的波形比乙的更密，则？"
+   },
+   "options": [
+    {
+     "text": "甲的音调比乙高"
+    },
+    {
+     "text": "甲的音调比乙低"
+    },
+    {
+     "text": "甲的响度一定比乙大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "波形越密表示相同时间内振动次数越多，频率越高，音调越高。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e032",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用示波器观察时，两个波形的疏密相同但高度（幅度）不同，说明它们的？"
+   },
+   "options": [
+    {
+     "text": "音调不同、响度相同"
+    },
+    {
+     "text": "音调相同、响度不同"
+    },
+    {
+     "text": "音调、响度都相同"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "疏密相同，频率相同，音调相同；高度不同，振幅不同，响度不同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e033",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "示波器上显示某声音波形，若波形变得更稀疏，则该声音的？"
+   },
+   "options": [
+    {
+     "text": "音调变高"
+    },
+    {
+     "text": "音色一定不变且响度变大"
+    },
+    {
+     "text": "音调变低"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "波形更稀疏表示频率降低，音调变低。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e034",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "人耳能听到的声音频率范围大约是？"
+   },
+   "options": [
+    {
+     "text": "20 Hz～20000 Hz"
+    },
+    {
+     "text": "2 Hz～200 Hz"
+    },
+    {
+     "text": "2000 Hz～200000 Hz"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "人耳听觉范围约 20 Hz～20000 Hz。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e035",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "频率高于 20000 Hz 的声波叫？"
+   },
+   "options": [
+    {
+     "text": "次声波"
+    },
+    {
+     "text": "超声波"
+    },
+    {
+     "text": "可听声"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "高于 20000 Hz 的叫超声波，低于 20 Hz 的叫次声波。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e036",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "某声音的频率是 10 Hz，人耳听不到它，它属于？"
+   },
+   "options": [
+    {
+     "text": "超声波"
+    },
+    {
+     "text": "乐音"
+    },
+    {
+     "text": "次声波"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "10 Hz 低于 20 Hz，属于次声波，人耳听不到。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e037",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "与人相比，狗的听觉频率范围？"
+   },
+   "options": [
+    {
+     "text": "上限更高，能听到人听不到的超声"
+    },
+    {
+     "text": "上限更低，只能听到很低的声音"
+    },
+    {
+     "text": "完全相同"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "人的听觉范围约 20～20000 Hz，狗的约 15～50000 Hz，上限更高。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e038",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一个频率为 30000 Hz 的声音，人和狗能否听到？"
+   },
+   "options": [
+    {
+     "text": "人能听到，狗听不到"
+    },
+    {
+     "text": "人听不到，狗能听到"
+    },
+    {
+     "text": "人和狗都听不到"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "人的听觉上限约 20000 Hz，狗可到约 50000 Hz，30000 Hz 对狗是可听的。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e039",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "训练狗的哨子能发出人听不到的声音，狗却能听到，这说明？"
+   },
+   "options": [
+    {
+     "text": "哨声没有振动"
+    },
+    {
+     "text": "狗听觉范围比人窄"
+    },
+    {
+     "text": "狗的听觉范围比人更宽"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "哨声频率高于 20000 Hz，人听不到，狗能听到。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e040",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "响度由发声体的什么决定？"
+   },
+   "options": [
+    {
+     "text": "振幅"
+    },
+    {
+     "text": "频率"
+    },
+    {
+     "text": "材料"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "振幅越大，响度越大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e041",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "用力敲鼓比轻轻敲鼓时，鼓声的？"
+   },
+   "options": [
+    {
+     "text": "音调更高"
+    },
+    {
+     "text": "响度更大"
+    },
+    {
+     "text": "音色改变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "用力敲，鼓面振幅更大，响度更大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e042",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "同一把小提琴，同一根琴弦，轻拉和重拉，不同的是？"
+   },
+   "options": [
+    {
+     "text": "音调"
+    },
+    {
+     "text": "音色"
+    },
+    {
+     "text": "响度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "拉弦力度不同，振幅不同，响度不同；弦长、松紧不变，音调不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e043",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "同一个人说话，离听者越远，听者感觉声音越小，说明响度还与什么有关？"
+   },
+   "options": [
+    {
+     "text": "距发声体的远近"
+    },
+    {
+     "text": "发声体的颜色"
+    },
+    {
+     "text": "听者的年龄"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "距离发声体越远，响度越小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e044",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "为了让教室后排同学听得更清楚，老师提高音量。这是在增大声音的？"
+   },
+   "options": [
+    {
+     "text": "音调"
+    },
+    {
+     "text": "响度"
+    },
+    {
+     "text": "音色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "提高音量使响度增大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e045",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "在同一位置听两个相同的喇叭，距离近的喇叭显得更响，原因是？"
+   },
+   "options": [
+    {
+     "text": "近的喇叭音调更高"
+    },
+    {
+     "text": "近的喇叭音色更好"
+    },
+    {
+     "text": "响度与距发声体的远近有关"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "距离越近，听到的响度越大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e046",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“闻其声而知其人”，我们能区分不同的人的声音，主要依据是？"
+   },
+   "options": [
+    {
+     "text": "音色"
+    },
+    {
+     "text": "音调"
+    },
+    {
+     "text": "响度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "不同发声体的材料、结构不同，音色不同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e047",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "钢琴和小提琴演奏同一个音，我们仍能分辨它们，是因为它们的？"
+   },
+   "options": [
+    {
+     "text": "音调不同"
+    },
+    {
+     "text": "音色不同"
+    },
+    {
+     "text": "频率不同"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "即使音调、响度相同，音色不同也能区分。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e048",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "观察不同乐器发出声音的波形，波形形状不同，说明它们的？"
+   },
+   "options": [
+    {
+     "text": "响度一定不同"
+    },
+    {
+     "text": "声速不同"
+    },
+    {
+     "text": "音色不同"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "波形的形状不同，音色就不同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e049",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列声音中，属于乐音的是？"
+   },
+   "options": [
+    {
+     "text": "悦耳动听的钢琴声"
+    },
+    {
+     "text": "杂乱的敲打声"
+    },
+    {
+     "text": "施工的电钻声"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "乐音是物体做有规则振动时发出的、听起来悦耳的声音。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e050",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "弦乐器演奏时，把琴弦拧得更紧，会使弦的音调？"
+   },
+   "options": [
+    {
+     "text": "变低"
+    },
+    {
+     "text": "变高"
+    },
+    {
+     "text": "不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "弦越紧，振动越快，频率越高，音调越高。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e051",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "吹奏笛子时，按住的气孔越多（空气柱越长），发出声音的音调越？"
+   },
+   "options": [
+    {
+     "text": "高"
+    },
+    {
+     "text": "响"
+    },
+    {
+     "text": "低"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "空气柱越长，振动越慢，音调越低。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e052",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "地震、海啸来临前，常伴有哪种人耳听不到的声波？"
+   },
+   "options": [
+    {
+     "text": "次声波"
+    },
+    {
+     "text": "超声波"
+    },
+    {
+     "text": "可听声"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "地震、海啸等会产生次声波，传递相关信息。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e053",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "大象之间能在很远的距离交流，是因为它们利用了？"
+   },
+   "options": [
+    {
+     "text": "超声波"
+    },
+    {
+     "text": "次声波"
+    },
+    {
+     "text": "电磁波"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "大象可发出次声波进行远距离交流。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e054",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下面事例中，属于“声传递信息”的是？"
+   },
+   "options": [
+    {
+     "text": "用超声波清洗眼镜"
+    },
+    {
+     "text": "用超声波击碎肾结石"
+    },
+    {
+     "text": "医生用听诊器诊断病情"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "听诊器让医生获取人体内部的信息；其余两项是声传递能量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e055",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "蝙蝠在黑夜里飞行不会撞上障碍物，是因为它利用了？"
+   },
+   "options": [
+    {
+     "text": "回声定位"
+    },
+    {
+     "text": "夜视眼睛"
+    },
+    {
+     "text": "次声波"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "蝙蝠发出超声波，根据回声判断障碍物位置。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e056",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "汽车倒车雷达是利用什么来探测障碍物的？"
+   },
+   "options": [
+    {
+     "text": "红外线"
+    },
+    {
+     "text": "超声波"
+    },
+    {
+     "text": "次声波"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "倒车雷达发射超声波，通过回声判断距离。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e057",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "超声导盲仪帮助盲人避开障碍，所利用的原理与下列哪种动物最相似？"
+   },
+   "options": [
+    {
+     "text": "蜜蜂"
+    },
+    {
+     "text": "金鱼"
+    },
+    {
+     "text": "蝙蝠"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "蝙蝠的回声定位与超声导盲仪原理相同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e058",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "利用声呐可以测海洋的深度，所用的声波是？"
+   },
+   "options": [
+    {
+     "text": "超声波"
+    },
+    {
+     "text": "次声波"
+    },
+    {
+     "text": "可听声中的低音"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声呐一般用超声波，传播方向性好，在水中衰减小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e059",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "渔船利用声呐探测鱼群，它依据的是？"
+   },
+   "options": [
+    {
+     "text": "鱼发出的光"
+    },
+    {
+     "text": "超声波遇到鱼群反射回来"
+    },
+    {
+     "text": "鱼群的温度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "发射超声波，遇鱼群反射，根据回声判断鱼群位置。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e060",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列设备中，工作原理与声呐相同的是？"
+   },
+   "options": [
+    {
+     "text": "手电筒"
+    },
+    {
+     "text": "望远镜"
+    },
+    {
+     "text": "倒车雷达"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "倒车雷达与声呐都是利用超声波回声测距。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e061",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "医生用听诊器检查病人，利用了声音可以传递？"
+   },
+   "options": [
+    {
+     "text": "信息"
+    },
+    {
+     "text": "能量"
+    },
+    {
+     "text": "热量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "听诊器让医生听到体内声音，获得病情信息。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e062",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "B 超检查人体内部器官，利用的是？"
+   },
+   "options": [
+    {
+     "text": "次声波"
+    },
+    {
+     "text": "超声波"
+    },
+    {
+     "text": "可见光"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "B 超利用超声波成像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e063",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列检查手段中，主要是利用声传递信息获得人体内部情况的是？"
+   },
+   "options": [
+    {
+     "text": "用体温计量体温"
+    },
+    {
+     "text": "用刻度尺量身高"
+    },
+    {
+     "text": "B 超"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "B 超利用超声波回声获得体内信息。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e064",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "工厂用超声波检测锅炉有无裂纹，利用了超声波具有的什么特点？"
+   },
+   "options": [
+    {
+     "text": "穿透能力强，遇到裂缝会被金属吸收"
+    },
+    {
+     "text": "穿透能力强，遇到裂缝会发生反射"
+    },
+    {
+     "text": "频率低于人耳听觉，能绕过裂缝传播"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "超声波遇到裂缝等缺陷会反射，据此探伤。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e065",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "利用超声波探伤，属于声的哪种利用？"
+   },
+   "options": [
+    {
+     "text": "传递能量"
+    },
+    {
+     "text": "传递信息"
+    },
+    {
+     "text": "改变物质颜色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "通过反射波判断内部是否有缺陷，是传递信息。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e066",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "要检查一块大钢板内部有没有看不见的缝隙，可以采用？"
+   },
+   "options": [
+    {
+     "text": "直接用肉眼观察"
+    },
+    {
+     "text": "用温度计测量"
+    },
+    {
+     "text": "超声波检测"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "超声波能进入金属内部，遇裂缝反射。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e067",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "把扬声器靠近点燃的蜡烛，播放较强的声音，烛焰会跟着颤动。这说明声可以传递？"
+   },
+   "options": [
+    {
+     "text": "能量"
+    },
+    {
+     "text": "信息"
+    },
+    {
+     "text": "电荷"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "烛焰受声波作用颤动，说明声能传递能量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e068",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列事例中，利用声传递能量的是？"
+   },
+   "options": [
+    {
+     "text": "倒车雷达"
+    },
+    {
+     "text": "超声波清洗精密零件"
+    },
+    {
+     "text": "听诊器听心跳"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "超声波清洗是让液体振动产生冲击来除去污垢，是声传递能量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e069",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "强烈的爆炸声会把窗玻璃震碎，这说明声音可以传递？"
+   },
+   "options": [
+    {
+     "text": "信息"
+    },
+    {
+     "text": "颜色"
+    },
+    {
+     "text": "能量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声音把能量传给玻璃使其振碎。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e070",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "医生用超声波击碎人体内的结石，利用了声可以传递？"
+   },
+   "options": [
+    {
+     "text": "能量"
+    },
+    {
+     "text": "信息"
+    },
+    {
+     "text": "电流"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "超声碎石是利用超声波的能量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e071",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "超声波清洗眼镜，是利用超声波的什么作用？"
+   },
+   "options": [
+    {
+     "text": "产生高温，使污垢熔化脱落"
+    },
+    {
+     "text": "产生强光，使污垢被照射脱落"
+    },
+    {
+     "text": "传递能量，使清洗液剧烈振动"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "超声波使清洗液剧烈振动，把污垢振落。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e072",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列属于声传递信息的是？"
+   },
+   "options": [
+    {
+     "text": "用超声波清洗钟表"
+    },
+    {
+     "text": "用超声波击碎结石"
+    },
+    {
+     "text": "用超声波测海深"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "测海深靠回声获得距离信息；其余两项传递能量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e073",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "对着山崖喊话，2 s 后听到回声（声速取 340 m/s），人与山崖距离是？"
+   },
+   "options": [
+    {
+     "text": "340 m"
+    },
+    {
+     "text": "680 m"
+    },
+    {
+     "text": "170 m"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声音往返共 2 s，单程 1 s，s=340 m/s×1 s=340 m。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e074",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "某渔船用声呐向海底发射超声波，经 0.4 s 收到回波，海水中声速取 1500 m/s，海底深度为？"
+   },
+   "options": [
+    {
+     "text": "600 m"
+    },
+    {
+     "text": "300 m"
+    },
+    {
+     "text": "150 m"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "单程时间 0.2 s，深度 s=1500 m/s×0.2 s=300 m。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e075",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "人在山谷中大喊，1.5 s 后听到第一次回声（声速 340 m/s），他与反射处的距离是？"
+   },
+   "options": [
+    {
+     "text": "510 m"
+    },
+    {
+     "text": "340 m"
+    },
+    {
+     "text": "255 m"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "单程 0.75 s，s=340 m/s×0.75 s=255 m。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e076",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k035"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "北京天坛回音壁等建筑利用声音的什么现象，使人能清晰听到远处的说话声？"
+   },
+   "options": [
+    {
+     "text": "声音的折射"
+    },
+    {
+     "text": "声音的共振"
+    },
+    {
+     "text": "声音的反射"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "天坛的建筑设计巧妙利用了声的反射。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e077",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k035"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "天坛圜丘中央站在“天心石”上说话，感觉声音格外洪亮，主要是因为？"
+   },
+   "options": [
+    {
+     "text": "反射回来的声音与原声几乎同时到达，叠加使声音加强"
+    },
+    {
+     "text": "那里空气密度较大，声音传播速度变快，响度增大"
+    },
+    {
+     "text": "石头随声音振动，使声音的音调明显升高"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "回声与原声间隔很短，混在一起，使原声加强。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e078",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k035"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "音乐厅的墙壁设计常使用特殊材料和形状，主要考虑声音的？"
+   },
+   "options": [
+    {
+     "text": "颜色"
+    },
+    {
+     "text": "温度"
+    },
+    {
+     "text": "反射与吸收"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "建筑声学要控制声音的反射、吸收，以获得好的听音效果。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e079",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k036"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "从环保角度看，下列哪种声音属于噪声？"
+   },
+   "options": [
+    {
+     "text": "妨碍人们正常休息的声音"
+    },
+    {
+     "text": "悦耳的音乐"
+    },
+    {
+     "text": "老师讲课的声音（学生正在听）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "环保角度：凡是妨碍人们正常学习、休息、工作的声音，以及对想听的声音起干扰作用的声音都是噪声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e080",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k036"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "从物理学角度看，噪声是发声体做怎样的振动时发出的声音？"
+   },
+   "options": [
+    {
+     "text": "有规则振动"
+    },
+    {
+     "text": "无规则振动"
+    },
+    {
+     "text": "不振动"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "噪声是发声体无规则振动发出的声音。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e081",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k036"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "夜晚正在复习的同学，觉得下面哪种声音是噪声？"
+   },
+   "options": [
+    {
+     "text": "自己轻声朗读的声音"
+    },
+    {
+     "text": "窗外微弱的风声（并不妨碍他）"
+    },
+    {
+     "text": "楼下传来的广场舞音乐声"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "妨碍学习休息的声音从环保角度看就是噪声，即使它本来悦耳。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e082",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k037"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "与音叉的波形相比，噪声的波形特点是？"
+   },
+   "options": [
+    {
+     "text": "杂乱无章，没有规则"
+    },
+    {
+     "text": "整齐有规律"
+    },
+    {
+     "text": "是一条直线"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "噪声由无规则振动产生，波形杂乱。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e083",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k037"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "示波器上看到某声音波形杂乱无规律，这个声音可能是？"
+   },
+   "options": [
+    {
+     "text": "音叉发出的声音"
+    },
+    {
+     "text": "机器的噪声"
+    },
+    {
+     "text": "长笛的单音"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "杂乱波形对应无规则振动，是噪声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e084",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k037"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "下列对波形的描述，与“乐音”一致的是？"
+   },
+   "options": [
+    {
+     "text": "波形杂乱无章"
+    },
+    {
+     "text": "波形是一条水平直线"
+    },
+    {
+     "text": "波形有规则、周期性重复"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "乐音由有规则振动产生，波形有规律。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e085",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k038"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "声音强弱的等级用什么单位表示？"
+   },
+   "options": [
+    {
+     "text": "分贝（dB）"
+    },
+    {
+     "text": "赫兹（Hz）"
+    },
+    {
+     "text": "米（m）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "声音强弱等级的单位是分贝，符号 dB。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e086",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k038"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "分贝数越大，声音越弱"
+    },
+    {
+     "text": "分贝数越大，声音越强"
+    },
+    {
+     "text": "分贝数只表示声音的音调"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "分贝（dB）数值越大，声音越强。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e087",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k038"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用噪声监测仪测得某处噪声为 65 dB，数字 65 表示该处声音的？"
+   },
+   "options": [
+    {
+     "text": "频率"
+    },
+    {
+     "text": "传播速度"
+    },
+    {
+     "text": "强弱等级"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "dB 是声音强弱等级的单位。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e088",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k039"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "为保护听力，声音强度不能超过？"
+   },
+   "options": [
+    {
+     "text": "90 dB"
+    },
+    {
+     "text": "150 dB"
+    },
+    {
+     "text": "200 dB"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "为保护听力，声音不超过 90 dB。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e089",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k039"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "为保证工作和学习，声音不应超过？"
+   },
+   "options": [
+    {
+     "text": "90 dB"
+    },
+    {
+     "text": "70 dB"
+    },
+    {
+     "text": "110 dB"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "为保证学习和工作，声音不超过 70 dB。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e090",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k039"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "为保证休息和睡眠，声音不应超过？"
+   },
+   "options": [
+    {
+     "text": "70 dB"
+    },
+    {
+     "text": "90 dB"
+    },
+    {
+     "text": "50 dB"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "为保证休息和睡眠，声音不超过 50 dB。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e091",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k040"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "长期处在强噪声环境中，最可能造成？"
+   },
+   "options": [
+    {
+     "text": "听力下降"
+    },
+    {
+     "text": "视力提高"
+    },
+    {
+     "text": "身高增加"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "噪声会损伤听力。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e092",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k040"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列哪一项不是噪声的危害？"
+   },
+   "options": [
+    {
+     "text": "影响睡眠"
+    },
+    {
+     "text": "使人的听觉灵敏度提高"
+    },
+    {
+     "text": "使人烦躁、注意力不集中"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "噪声会影响睡眠和学习，损害听力，而不是提高灵敏度。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e093",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k040"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "飞机场附近居民常感到不适，说明强噪声会对人的什么产生影响？"
+   },
+   "options": [
+    {
+     "text": "视力"
+    },
+    {
+     "text": "身高"
+    },
+    {
+     "text": "身心健康"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "强噪声会损害听力，也会影响身心健康。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e094",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k041"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列做法属于“在声源处减弱噪声”的是？"
+   },
+   "options": [
+    {
+     "text": "给摩托车安装消声器"
+    },
+    {
+     "text": "在公路旁修建隔音墙"
+    },
+    {
+     "text": "戴上耳罩"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "消声器在发声处减小噪声；隔音墙是阻断传播，耳罩是在人耳处。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e095",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k041"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "在公路两旁种植树木，可以减弱噪声，这属于？"
+   },
+   "options": [
+    {
+     "text": "在声源处减弱"
+    },
+    {
+     "text": "在传播过程中减弱"
+    },
+    {
+     "text": "在人耳处减弱"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "树木阻挡并吸收声音，属于阻断传播。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e096",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k041"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "工人戴上防噪声耳罩，属于？"
+   },
+   "options": [
+    {
+     "text": "在声源处减弱噪声"
+    },
+    {
+     "text": "在传播途中减弱噪声"
+    },
+    {
+     "text": "在人耳处减弱噪声"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "耳罩防止噪声进入耳朵。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e097",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k042"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "城市中“禁止鸣笛”标志，是通过什么途径控制噪声？"
+   },
+   "options": [
+    {
+     "text": "防止噪声产生"
+    },
+    {
+     "text": "阻断噪声传播"
+    },
+    {
+     "text": "防止噪声进入耳朵"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "禁鸣是在声源处防止噪声产生。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e098",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k042"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "高架桥两侧安装隔音墙，是为了？"
+   },
+   "options": [
+    {
+     "text": "防止噪声产生"
+    },
+    {
+     "text": "阻断噪声传播"
+    },
+    {
+     "text": "保护人耳"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "隔音墙使噪声在传播中被阻隔。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e099",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k042"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列措施中，哪一项是在声源处控制噪声？"
+   },
+   "options": [
+    {
+     "text": "教室窗户装双层玻璃"
+    },
+    {
+     "text": "听摇滚乐时戴耳塞"
+    },
+    {
+     "text": "汽车排气管安装消声器"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "消声器直接减小发声处的噪声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e100",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k043"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "制作隔音房间模型时，用闹钟作为？"
+   },
+   "options": [
+    {
+     "text": "声源"
+    },
+    {
+     "text": "隔音材料"
+    },
+    {
+     "text": "接收器"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "项目中以闹钟作声源，包装盒作房间。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e101",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k043"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "选择隔音材料时，较合适的是？"
+   },
+   "options": [
+    {
+     "text": "光滑坚硬的金属板"
+    },
+    {
+     "text": "松软多孔的材料（如海绵、棉布）"
+    },
+    {
+     "text": "透明玻璃片"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "松软多孔的材料吸收声音较多，隔音效果较好。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e102",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k043"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "制作隔音房间模型时，下面哪个要求最合理？"
+   },
+   "options": [
+    {
+     "text": "材料越贵越好"
+    },
+    {
+     "text": "只要重就行，不管是否安全"
+    },
+    {
+     "text": "材料易得、安全、环保"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "评价材料时要考虑隔音效果、易得性、安全与环保。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e104",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k044"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "要使隔音效果更好，隔音材料应放在？"
+   },
+   "options": [
+    {
+     "text": "只铺在房间的地面上"
+    },
+    {
+     "text": "只贴在房间的一面墙上"
+    },
+    {
+     "text": "包住声源周围的墙壁、门窗等各个方向"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "材料应覆盖声音传出的各个途径，如墙壁内外和缝隙。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e105",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k044"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "房间门窗留有缝隙，会使隔音效果？"
+   },
+   "options": [
+    {
+     "text": "变好"
+    },
+    {
+     "text": "没有影响"
+    },
+    {
+     "text": "变差"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "缝隙是声音传出的途径，会使隔音变差。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e106",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k045"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "测试隔音效果时，应先后比较的两种情况是？"
+   },
+   "options": [
+    {
+     "text": "隔音前和隔音后"
+    },
+    {
+     "text": "白天和黑夜"
+    },
+    {
+     "text": "闹钟快和闹钟慢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "要在隔音前后分别测量闹钟声的强弱并比较。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e107",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k045"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "比较隔音效果时，下列做法中，应保持不变的是？"
+   },
+   "options": [
+    {
+     "text": "隔音材料的种类"
+    },
+    {
+     "text": "闹钟的声音和测量位置"
+    },
+    {
+     "text": "是否放入隔音材料"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "要控制变量：同一闹钟、同一位置，只改变是否隔音。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e108",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k045"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "某次测试，隔音前测得 60 dB，隔音后测得 40 dB，说明？"
+   },
+   "options": [
+    {
+     "text": "隔音材料没有作用"
+    },
+    {
+     "text": "闹钟的音调变高了"
+    },
+    {
+     "text": "隔音材料起到了作用"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "隔音后声音强度明显下降，说明隔音有效。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e109",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k046"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "评价隔音房间模型时，不需要考虑的是？"
+   },
+   "options": [
+    {
+     "text": "材料的颜色是否好看"
+    },
+    {
+     "text": "隔音性能"
+    },
+    {
+     "text": "材料是否安全环保"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "主要评价隔音性能、空间占用、材料的易得、安全、环保。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e110",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k046"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "发现模型隔音效果不理想，下列改进方向合理的是？"
+   },
+   "options": [
+    {
+     "text": "把松软材料换成光滑的硬质板材"
+    },
+    {
+     "text": "堵住缝隙并增加松软材料的厚度"
+    },
+    {
+     "text": "在盒盖上多开几个透气小孔"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "堵漏并增加吸声材料能减少声音传出。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch02.e111",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k046"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "比较两个隔音方案：方案甲隔音好但占用空间很大，方案乙隔音稍差但占用小。展示评价时应？"
+   },
+   "options": [
+    {
+     "text": "只比较隔音性能，选隔音最好的"
+    },
+    {
+     "text": "综合隔音性能与空间占用等多方面评价"
+    },
+    {
+     "text": "只比较空间占用，选占用最小的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "评价要从隔音性能、空间占用、易得安全环保等多方面综合考虑。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 2 章 声现象（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
