@@ -10,6 +10,10 @@ const String englishExamSpecPath = 'assets/data/exam/english-pep-g3a-exam-spec.j
 String englishExamItemsPath(int unitNo) =>
     'assets/data/exam/en-pep-g3a-unit${unitNo.toString().padLeft(2, '0')}-exam-items.json';
 
+/// 单元听音题文件（听录音选词，题干配播放键；可没有）。
+String englishExamListeningPath(int unitNo) =>
+    'assets/data/exam/en-pep-g3a-unit${unitNo.toString().padLeft(2, '0')}-exam-listening-items.json';
+
 /// 单元代码（unit1）→ 考试规则里的单元号（u01）。认不出返回 null。
 String? englishExamUnitId(String unitCode) {
   final m = RegExp(r'(\d+)$').firstMatch(unitCode);
@@ -25,8 +29,7 @@ String? englishExamUnitId(String unitCode) {
 }
 
 /// 把题库 JSON（question-model v1，items 数组）转成考题。
-/// 只取能自动判分的文字选择题（answer.kind=choice）；听音题要播放录音，共通考试页还没有播放口，暂不放进卷里
-/// （题和录音数据留着，等共通提供音频口后再接）。题坏了（缺选项、答案下标越界）跳过，不抛异常。
+/// 只取能自动判分的选择题（answer.kind=choice）；听音题带 params.audioLabel，由整场流程的 figureBuilder 画播放键。题坏了（缺选项、答案下标越界）跳过，不抛异常。
 List<ExamQuestion> parseEnglishExamItems(String json) {
   final Object? root;
   try {
@@ -51,7 +54,7 @@ ExamQuestion? _toQuestion(Map item) {
   final kps = item['knowledgePoints'];
   final params = item['params'];
   if (item['id'] is! String || item['unit'] is! String) return null;
-  if (item['itemType'] == 'english.exam_listen_choice' || (params is Map && params['audio'] != null)) return null;
+  if (item['itemType'] == 'english.exam_listen_choice' && !(params is Map && params['audioLabel'] is String)) return null;
   if (answer is! Map || answer['kind'] != 'choice' || answer['index'] is! int) return null;
   if (options is! List || options.length < 2 || stem is! Map || stem['text'] is! String) return null;
   if (kps is! List || kps.isEmpty || kps.any((k) => k is! String)) return null;
@@ -74,6 +77,7 @@ ExamQuestion? _toQuestion(Map item) {
     answers: [texts[idx]],
     explanation: explanation is Map && explanation['text'] is String ? explanation['text'] as String : '',
     examPool: params is Map && params['examPool'] == true ? true : null,
+    params: params is Map ? {for (final e in params.entries) e.key.toString(): e.value} : const {},
   );
 }
 
@@ -92,6 +96,11 @@ Future<List<ExamQuestion>> loadEnglishExamBank(
       out.addAll(parseEnglishExamItems(await read(englishExamItemsPath(n))).where((q) => inSpec.contains(q.kpId)));
     } catch (_) {
       // 该单元没有考试题文件时跳过。
+    }
+    try {
+      out.addAll(parseEnglishExamItems(await read(englishExamListeningPath(n))).where((q) => inSpec.contains(q.kpId)));
+    } catch (_) {
+      // 该单元没有听音题文件时跳过。
     }
   }
   return out;
