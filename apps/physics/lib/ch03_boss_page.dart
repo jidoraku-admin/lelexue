@@ -79,6 +79,7 @@ class _Ch03BossPageState extends State<Ch03BossPage> {
             segments: story,
             service: frostServiceFor(),
             animationKey: frostAnimationKey,
+            voiceDir: 'ch3',
             onFinished: (_) => Navigator.of(ctx).pop(),
           ),
         ),

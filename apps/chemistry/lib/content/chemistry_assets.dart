@@ -1,6 +1,7 @@
 // 化学资源读取（全面自评 2026-12-13）：hub 以 path 依赖引用化学包时，
 // 化学的资源只在 `packages/lelexue_chemistry/` 前缀下；独立运行与测试时不带前缀。
 // 两种路径依次尝试，数据文件路径继续写 `assets/...` 即可。
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
 
 String chemistryPackagedKey(String key) => 'packages/lelexue_chemistry/$key';
@@ -84,5 +85,18 @@ class ChemistryAssetBundle extends AssetBundle {
   void clear() => _parent.clear();
 }
 
+final AssetBundle _defaultChemistryBundle = ChemistryAssetBundle();
+AssetBundle? _chemistryBundleOverride;
+
 /// 化学页面默认使用的资源包（代替 rootBundle）。
-final AssetBundle chemistryBundle = ChemistryAssetBundle();
+AssetBundle get chemistryBundle =>
+    _chemistryBundleOverride ?? _defaultChemistryBundle;
+
+/// 仅测试用：换上一个叠加了假册数据的资源包；传 null 恢复。
+@visibleForTesting
+void setChemistryBundleForTest(AssetBundle? bundle) =>
+    _chemistryBundleOverride = bundle;
+
+/// 仅测试用：真实的默认资源包（叠加假册时作为兜底）。
+@visibleForTesting
+AssetBundle get defaultChemistryBundleForTest => _defaultChemistryBundle;
