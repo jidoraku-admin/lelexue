@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'en_content_width.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -143,13 +145,18 @@ class _TreasureMatchPageState extends State<TreasureMatchPage> {
         title: const Text('寻宝配对'),
         actions: [englishReportButton(gameId: 'treasure')],
       ),
-      body: !_loaded
-          ? const LxLoadingView()
-          : r == null
-          ? const Center(key: Key('treasure-empty'), child: Text('这个单元暂时没有宝藏'))
-          : r.finished
-          ? _result(r)
-          : _map(r),
+      body: EnContentWidth(
+        child: !_loaded
+            ? const LxLoadingView()
+            : r == null
+            ? const Center(
+                key: Key('treasure-empty'),
+                child: Text('这个单元暂时没有宝藏'),
+              )
+            : r.finished
+            ? _result(r)
+            : _map(r),
+      ),
     );
   }
 
