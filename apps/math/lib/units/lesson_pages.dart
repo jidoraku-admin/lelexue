@@ -540,6 +540,23 @@ LessonLampState lessonLampState(
   ),
 );
 
+/// 整册学完（MA-300）：本册每一课的灯（学、练、闯）都亮。没有可亮的灯的课不拦。
+/// [lessons] 默认全册；[starsOf] 取课的星级；[done] 是已学/练/闯完成的事实键集合。
+/// 首页用它决定是否显示「本册学完啦」。
+bool isVolumeDone({
+  Iterable<LessonSpec>? lessons,
+  required int Function(LessonSpec) starsOf,
+  required Set<String> done,
+}) {
+  final all = (lessons ?? mathLessonManifest).toList();
+  if (all.isEmpty) return false;
+  for (final l in all) {
+    final lamps = lessonLampState(l, starsOf(l), done);
+    if (lamps.applicableCount > 0 && !lamps.allDone) return false;
+  }
+  return true;
+}
+
 /// 学习数据里的课编号，对齐 [LessonSpec]：`<目录 kpPrefix>.uNN.lNN`。
 String learnLessonId(LessonSpec l) {
   final u = l.unitNo.toString().padLeft(2, '0');
