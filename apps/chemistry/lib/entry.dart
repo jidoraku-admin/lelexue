@@ -10,6 +10,7 @@ import 'content/triple_match_model.dart';
 
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -236,6 +237,12 @@ class _ChemistryEntry extends StatefulWidget {
 }
 
 class _ChemistryEntryState extends State<_ChemistryEntry> {
+  @override
+  void initState() {
+    super.initState();
+    LearningLocation.enterSubject('chemistry');
+  }
+
   // 复习间隔由后台配置下发（lib/config.dart）；未配置时 3★ 不启用。
   // 进度按 UserId 键读写（C1-10-b）：每次作答后保存，进入时先读取，读完前不显示练习入口。
   late final ChemistryProgressRepository _repo = ChemistryProgressRepository(
@@ -317,6 +324,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           .catchError((_) {});
 
   late final Future<bool> _progressLoaded = _editionReady
+      .then((_) => loadLegacyKpSplit(widget.learnBundle ?? chemistryBundle))
       .then((_) => _repo.load(_scoring))
       .then((r) async {
         // 目录装入后才知道有几个单元（学习数据按单元数读）。
@@ -1110,9 +1118,17 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final lesson in lessons)
-                  ..._lessonSection(context, unit, lesson, data, gate, d, lq),
+                  _lessonAt(
+                    n,
+                    lesson,
+                    _lessonSection(context, unit, lesson, data, gate, d, lq),
+                  ),
                 if (strayPoints.isNotEmpty || strayPlay)
-                  ..._lessonSection(context, unit, stray, data, gate, d, lq),
+                  _lessonAt(
+                    n,
+                    stray,
+                    _lessonSection(context, unit, stray, data, gate, d, lq),
+                  ),
               ],
             );
           },
@@ -1157,6 +1173,19 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       ),
     );
   }
+
+  /// 这一课的整块入口：手指按下时先写好当前学习位置（单元、课），
+  /// 之后点开的任何页面里的反馈入口都据此补单元、课。
+  Widget _lessonAt(int n, ChemistryLesson lesson, List<Widget> children) =>
+      Listener(
+        behavior: HitTestBehavior.translucent,
+        onPointerDown: (_) =>
+            LearningLocation.enterLesson('chemistry', '$n', lesson.id),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
+        ),
+      );
 
   /// 一节课：标题与星级，下面列出该课的掌握步骤按钮（题组按课筛选）。
   List<Widget> _lessonSection(

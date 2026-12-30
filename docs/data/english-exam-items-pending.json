@@ -1,0 +1,1019 @@
+{
+ "_meta": {
+  "note": "暂不入正式试卷：这些知识点现在没有学习内容（kp-map status=gap），有学习内容后再移入各单元题库"
+ },
+ "items": [
+  {
+   "id": "en.g3a.v1.u03.e015",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "老师说：“Sing!”你应该做什么？"
+   },
+   "options": [
+    {
+     "text": "游泳"
+    },
+    {
+     "text": "睡觉"
+    },
+    {
+     "text": "唱歌"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Sing! 的意思是“唱歌”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e016",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“睡觉”？"
+   },
+   "options": [
+    {
+     "text": "sleep"
+    },
+    {
+     "text": "sing"
+    },
+    {
+     "text": "swim"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "sleep 是睡觉，swim 是游泳，sing 是唱歌。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e017",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "填空：A fish can ___."
+   },
+   "options": [
+    {
+     "text": "sing"
+    },
+    {
+     "text": "swim"
+    },
+    {
+     "text": "run"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "鱼会游泳（swim），不会跑也不会唱歌。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e018",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“Hop!” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "跳"
+    },
+    {
+     "text": "游泳"
+    },
+    {
+     "text": "跑"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "hop 是跳（像小兔子那样跳）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e019",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "老师说：“Run!”你应该做什么？"
+   },
+   "options": [
+    {
+     "text": "唱歌"
+    },
+    {
+     "text": "跑"
+    },
+    {
+     "text": "睡觉"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "run 是跑。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Our animal friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e031",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“Plants can give us many things.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "植物想和我们做朋友。"
+    },
+    {
+     "text": "植物需要我们的帮助。"
+    },
+    {
+     "text": "植物能给我们很多东西。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "give us 是“给我们”，many things 是很多东西。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e032",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“give us” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "帮助我们"
+    },
+    {
+     "text": "给我们"
+    },
+    {
+     "text": "告诉我们"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "give 是给，us 是我们。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e033",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "填空：Apple trees give us ___."
+   },
+   "options": [
+    {
+     "text": "apples"
+    },
+    {
+     "text": "dogs"
+    },
+    {
+     "text": "arms"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "苹果树给我们苹果（apples）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e028",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "legs 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "腿"
+    },
+    {
+     "text": "翅膀"
+    },
+    {
+     "text": "眼睛"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "legs 是腿。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e029",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "wings 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "脚趾"
+    },
+    {
+     "text": "翅膀"
+    },
+    {
+     "text": "腿"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "wings 是翅膀。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e030",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "toes 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "耳朵"
+    },
+    {
+     "text": "手"
+    },
+    {
+     "text": "脚趾"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "toes 是脚趾。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e031",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "bee 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "熊"
+    },
+    {
+     "text": "蜜蜂"
+    },
+    {
+     "text": "鸭子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "bee 是蜜蜂。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e032",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "How many eyes do you have? 应该回答："
+   },
+   "options": [
+    {
+     "text": "Five."
+    },
+    {
+     "text": "Ten."
+    },
+    {
+     "text": "Two."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "人有两只眼睛，所以回答 Two.。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e033",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k011"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "odd number 是什么数？"
+   },
+   "options": [
+    {
+     "text": "单数（奇数）"
+    },
+    {
+     "text": "十"
+    },
+    {
+     "text": "双数（偶数）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "odd 表示单数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e034",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k011"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "even number 是什么数？"
+   },
+   "options": [
+    {
+     "text": "单数（奇数）"
+    },
+    {
+     "text": "双数（偶数）"
+    },
+    {
+     "text": "一"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "even 表示双数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e035",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k011"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "哪个是双数（even）？"
+   },
+   "options": [
+    {
+     "text": "seven"
+    },
+    {
+     "text": "three"
+    },
+    {
+     "text": "four"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "4 是双数；3 和 7 是单数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e036",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k011"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "哪个是单数（odd）？"
+   },
+   "options": [
+    {
+     "text": "six"
+    },
+    {
+     "text": "five"
+    },
+    {
+     "text": "four"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "5 是单数；4 和 6 是双数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e037",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“It's seven o'clock.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "我七岁了。"
+    },
+    {
+     "text": "我有七块钱。"
+    },
+    {
+     "text": "现在七点钟。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "o'clock 表示“……点钟”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e038",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "朋友过生日，你应该对他说："
+   },
+   "options": [
+    {
+     "text": "Nice to meet you!"
+    },
+    {
+     "text": "Happy birthday!"
+    },
+    {
+     "text": "Oh no!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Happy birthday! 是“生日快乐”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e039",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "朋友对你说：“Happy birthday!”你应该回答："
+   },
+   "options": [
+    {
+     "text": "Thank you!"
+    },
+    {
+     "text": "Oh no!"
+    },
+    {
+     "text": "Sit down."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "别人祝福你，要说 Thank you!。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e040",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "cake 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "蛋糕"
+    },
+    {
+     "text": "香蕉"
+    },
+    {
+     "text": "苹果"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "cake 是蛋糕。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e041",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“Cut the cake.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "画蛋糕。"
+    },
+    {
+     "text": "吃蛋糕。"
+    },
+    {
+     "text": "切蛋糕。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "cut 是切，eat 是吃，draw 是画。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e042",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "eat 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "画"
+    },
+    {
+     "text": "吃"
+    },
+    {
+     "text": "切"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "eat 是吃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

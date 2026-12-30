@@ -8,7 +8,7 @@
     {
       "id": "chemistry.g9.v1.u01.sort.001",
       "unit": 1,
-      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "knowledgePointId": "chemistry.g9.v1.u01.k026",
       "itemType": "sequence",
       "level": 1,
       "title": "S1-1 给试管中液体加热的基本操作",
@@ -28,7 +28,7 @@
     {
       "id": "chemistry.g9.v1.u02.sort.002",
       "unit": 2,
-      "knowledgePointId": "chemistry.g9.v1.u02.k003",
+      "knowledgePointId": "chemistry.g9.v1.u02.k033",
       "itemType": "sequence",
       "level": 2,
       "title": "S2-2 对比二氧化锰对过氧化氢分解的影响",
@@ -47,7 +47,7 @@
     {
       "id": "chemistry.g9.v1.u04.sort.002",
       "unit": 4,
-      "knowledgePointId": "chemistry.g9.v1.u04.k001",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
       "itemType": "sequence",
       "level": 2,
       "title": "S4-1 过滤的操作顺序",
@@ -85,7 +85,7 @@
     {
       "id": "chemistry.g9.v1.u05.sort.001",
       "unit": 5,
-      "knowledgePointId": "chemistry.g9.v1.u05.k007",
+      "knowledgePointId": "chemistry.g9.v1.u05.k014",
       "itemType": "sequence",
       "level": 2,
       "title": "S5-1 根据化学方程式计算的 5 步格式",
@@ -123,7 +123,7 @@
     {
       "id": "chemistry.g9.v1.u06.sort.002",
       "unit": 6,
-      "knowledgePointId": "chemistry.g9.v1.u06.k003",
+      "knowledgePointId": "chemistry.g9.v1.u06.k015",
       "itemType": "sequence",
       "level": 2,
       "title": "S6-2 木炭还原氧化铜（实验 6-2）的操作顺序",
@@ -142,7 +142,7 @@
     {
       "id": "chemistry.g9.v1.u07.sort.001",
       "unit": 7,
-      "knowledgePointId": "chemistry.g9.v1.u07.k002",
+      "knowledgePointId": "chemistry.g9.v1.u07.k011",
       "itemType": "sequence",
       "level": 3,
       "title": "S7-1 火势较大时怎么自救",

@@ -43,9 +43,10 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const Key('learn-done-dialog')), findsOneWidget);
     expect(find.text('这一课学完啦！'), findsOneWidget);
-    await t.tap(find.byKey(const Key('learn-done-back')));
+    await t.tap(find.byKey(const Key('learn-done-practice')));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('learn-done')), findsNothing);
     expect(find.byKey(const Key('open')), findsOneWidget);
+    // 「去练习」让学页带着 true 回到上一页，入口据此直接打开本课练习（PH-IN-212）。
   });
 }

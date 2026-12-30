@@ -42,7 +42,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k002"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch002",
@@ -81,7 +84,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k002"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch003",
@@ -120,7 +126,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k013"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch004",
@@ -159,7 +168,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k003"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch005",
@@ -198,7 +210,11 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k007",
+    "english.g3.v1.u03.k001"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch006",
@@ -237,7 +253,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k001"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch007",
@@ -276,7 +295,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k007"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch008",
@@ -315,7 +337,11 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k008",
+    "english.g3.v1.u03.k015"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch009",
@@ -354,7 +380,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k002"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch010",
@@ -393,7 +422,12 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k008",
+    "english.g3.v1.u03.k015",
+    "english.g3.v1.u03.k004"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch011",
@@ -432,7 +466,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k013"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch012",
@@ -471,7 +508,11 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k007",
+    "english.g3.v1.u03.k001"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch013",
@@ -510,7 +551,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k002"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch014",
@@ -549,7 +593,11 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k002",
+    "english.g3.v1.u03.k013"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch015",
@@ -588,7 +636,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k005"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch016",
@@ -627,7 +678,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 1
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k005"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch017",
@@ -666,7 +720,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k007"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch018",
@@ -705,7 +762,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k008"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch019",
@@ -744,7 +804,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k007"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch020",
@@ -783,7 +846,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k007"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch021",
@@ -822,7 +888,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k009"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch022",
@@ -861,7 +930,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k009"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch023",
@@ -900,7 +972,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k009"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch024",
@@ -939,7 +1014,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k009"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch025",
@@ -978,7 +1056,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k007"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch026",
@@ -1017,7 +1098,11 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k007",
+    "english.g3.v1.u03.k001"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch027",
@@ -1056,7 +1141,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k010"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch028",
@@ -1095,7 +1183,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k010"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch029",
@@ -1134,7 +1225,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k004"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch033",
@@ -1173,7 +1267,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k008"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch034",
@@ -1212,7 +1309,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k008"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch035",
@@ -1251,7 +1351,10 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k009"
+   ]
   },
   {
    "id": "english.g3.pep.u03.ch036",
@@ -1290,7 +1393,262 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 2
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k003"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u03.ch037",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "老师说：“Sleep!”你应该做什么？"
+   },
+   "options": [
+    {
+     "text": "唱歌"
+    },
+    {
+     "text": "睡觉"
+    },
+    {
+     "text": "游泳"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Sleep 是睡觉。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k005"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u03.ch038",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“唱歌”？"
+   },
+   "options": [
+    {
+     "text": "swim"
+    },
+    {
+     "text": "hop"
+    },
+    {
+     "text": "sing"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "sing 是唱歌。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k005"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u03.ch039",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“Swim!” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "跑"
+    },
+    {
+     "text": "游泳"
+    },
+    {
+     "text": "跳"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Swim 是游泳。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k005"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u03.ch040",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "听到指令 Hop! 你应该："
+   },
+   "options": [
+    {
+     "text": "跳一跳"
+    },
+    {
+     "text": "睡一觉"
+    },
+    {
+     "text": "唱首歌"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "hop 是蹦跳。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k005"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u03.ch041",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "Run, sleep, sing, hop, swim 里，哪个是“跑”？"
+   },
+   "options": [
+    {
+     "text": "run"
+    },
+    {
+     "text": "sleep"
+    },
+    {
+     "text": "swim"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "run 是跑。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep 学习页（补点 EN-T-830/832/834）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k005"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u03.ch100",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "Let's ___ to the zoo! 空格里填："
+   },
+   "options": [
+    {
+     "text": "go"
+    },
+    {
+     "text": "am"
+    },
+    {
+     "text": "is"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "go 是去，Let's go to the zoo! 是“我们去动物园吧！”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k017"
+   ]
   }
  ]
 }
