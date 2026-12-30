@@ -28,6 +28,13 @@ List<FigureScenario> figureScenarios() => [
 ];
 
 List<FigureScenario> extraScenarios() => [
+  for (final i in [1, 2, 3])
+    FigureScenario('ext_$i', () => Builder(builder: kFiguresU4to7['u07.l1#3']!), act: (t) => _tap(t, 'ext-m-$i')),
+  FigureScenario('burn_hot', () => Builder(builder: kFiguresU4to7['u07.l1#2']!), act: (t) => _tap(t, 'burn-hot-1')),
+  FigureScenario('burn_hot_o2', () => Builder(builder: kFiguresU4to7['u07.l1#2']!), act: (t) async {
+    await _tap(t, 'burn-hot-1');
+    await _tap(t, 'burn-o2-1');
+  }),
   FigureScenario('gas_down', () => Builder(builder: kFiguresU4to7['u06.l3#3']!), act: (t) => _tap(t, 'gas-col-1')),
   FigureScenario('gas_water', () => Builder(builder: kFiguresU4to7['u06.l3#3']!), act: (t) => _tap(t, 'gas-col-2')),
   FigureScenario('gas_h2', () => Builder(builder: kFiguresU4to7['u06.l3#5']!), act: (t) => _tap(t, 'gas-gas-3')),

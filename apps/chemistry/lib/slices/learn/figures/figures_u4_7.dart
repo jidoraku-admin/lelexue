@@ -6,6 +6,8 @@ import 'u06/fig_u06_l3_s3.dart';
 import 'u06/fig_u06_l3_s4.dart';
 import 'u06/fig_u06_l3_s5.dart';
 import 'u06/fig_u06_l3_s6.dart';
+import 'u07/fig_u07_l1_s2.dart';
+import 'u07/fig_u07_l1_s3.dart';
 import 'u05/fig_u05_l1_s2.dart';
 import 'u05/fig_u05_l1_s3.dart';
 import 'u05/fig_u05_l1_s4.dart';
@@ -39,4 +41,6 @@ final Map<String, ScreenFigureBuilder> kFiguresU4to7 = {
   'u06.l3#4': figU06L3S4,
   'u06.l3#5': figU06L3S5,
   'u06.l3#6': figU06L3S6,
+  'u07.l1#2': figU07L1S2,
+  'u07.l1#3': figU07L1S3,
 };
