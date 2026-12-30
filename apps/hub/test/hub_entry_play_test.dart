@@ -285,7 +285,11 @@ void main() {
     await t.tap(find.text('学').at(1));
     await _settle(t);
     await _finishLearn(t);
-    await _tapKey(t, 'learn-done-back');
+    // 学完弹窗只留「去练习」，点后直接打开本课第一个练习（PH-IN-212）；
+    // 先从那个练习退回课表，再进量具读数台。
+    await _tapKey(t, 'learn-done-practice');
+    await _settle(t);
+    await _tapKey(t, 'lesson-close');
     await _settle(t);
     await _tapKey(t, 'entry-ch01-gauge');
     await _settle(t);
