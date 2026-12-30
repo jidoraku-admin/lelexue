@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'support/unlocked_storage.dart';
 import 'package:lelexue_chemistry/entry.dart';
 import 'package:lelexue_chemistry/learn/learn_data.dart';
 import 'package:lelexue_chemistry/learn/learn_progress.dart';
@@ -78,8 +79,8 @@ void main() {
         // 单列：没有横向溢出，三个入口在一排。
         expect(tester.takeException(), isNull);
       }
-      // 单元卡带 64 的场景小图。
-      expect(tester.getSize(find.byKey(const Key('chem-unit-1-thumb'))), const Size(64, 64));
+      // 单元卡带场景小图（共用 LessonCard.thumb：88×52）。
+      expect(tester.getSize(find.byKey(const Key('chem-unit-1-thumb'))), const Size(88, 52));
     });
 
     testWidgets('课页 $w：舞台 + 目标，页头只一处「第 N / M 屏」', (tester) async {
@@ -135,6 +136,8 @@ void main() {
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
+    // 灯在课页上（科目页 → 单元页 → 课页）。
+    await openLessonPage(tester, 'u01.l1');
     final taps = find.byKey(const Key('chem-lesson-u01.l1-light-learn-tap'));
     await tester.scrollUntilVisible(taps, 300, scrollable: find.byType(Scrollable).first);
     expect(tester.getSize(taps).height, greaterThanOrEqualTo(44));

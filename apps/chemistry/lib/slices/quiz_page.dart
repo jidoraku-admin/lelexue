@@ -88,6 +88,31 @@ class _QuizPageState extends State<QuizPage> {
     });
   }
 
+  final GlobalKey _optionsKey = GlobalKey();
+
+  /// 答完后把选项滚到可见：手机上讲解框占下半屏，也能一眼看到自己选的和正确的。
+  void _revealOptions() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final c = _optionsKey.currentContext;
+      if (!mounted || c == null) return;
+      Scrollable.ensureVisible(
+        c,
+        duration: const Duration(milliseconds: 120),
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      );
+    });
+  }
+
+  /// 学生看的课题名：有课名用课名＋档位，没有就去掉内部编号（如 U1）。
+  String get _shownTitle {
+    final ln = widget.lessonName;
+    final t = widget.title.replaceFirst(RegExp(r'^U\d+\s*'), '');
+    if (ln == null) return t;
+    final lv = widget.questions.isEmpty ? null : widget.questions.first.level;
+    const names = {1: '认识', 2: '应用', 3: '迁移'};
+    return lv == null ? ln : '$ln · ${names[lv] ?? ''} $lv★';
+  }
+
   bool get _linked => widget.onBackToLearn != null;
   Question get _current => _queue[_index];
 
@@ -117,7 +142,11 @@ class _QuizPageState extends State<QuizPage> {
       }
       if (reached) _newMasteryCount++;
     });
-    if (_linked && correct) _next();
+    if (_linked && correct) {
+      _next();
+    } else {
+      _revealOptions();
+    }
   }
 
   /// 分类作答：[placed] 为每个说法是否被放进「对的」。全部放对才算答对，
@@ -182,7 +211,7 @@ class _QuizPageState extends State<QuizPage> {
     if (_finished) {
       return LessonScaffold(
         subject: 'chemistry',
-        title: widget.title,
+        title: _shownTitle,
         report: ChemReportButton(targetId: widget.title),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
@@ -196,7 +225,7 @@ class _QuizPageState extends State<QuizPage> {
     }
     return LessonScaffold(
       subject: 'chemistry',
-      title: widget.title,
+      title: _shownTitle,
       report: ChemReportButton(targetId: widget.title),
       phase: 1,
       step: _index + 1,
@@ -212,9 +241,8 @@ class _QuizPageState extends State<QuizPage> {
     final q = _current;
     final answered = _selected != null;
     final right = answered && _selected == q.answerIndex;
-    final wrongNow = answered && !right;
     final wide = practiceIsWide(context);
-    final tight = !wide && answered && !(_linked && right);
+    final tight = answered && !(_linked && right);
     final base = widget.questions.length;
     final inRetry = _index >= base;
     final done = _index.clamp(0, base);
@@ -279,31 +307,31 @@ class _QuizPageState extends State<QuizPage> {
     }
 
     // 作答前不说方法（先把方法说了等于说了答案）；答错之后才出现开场台词里的方法提示。
-    final opening = wrongNow
-        ? (widget.guideOpening ?? guideOpeningLine)
-        : '慢慢看题，选一个你觉得对的答案。';
+    const opening = '慢慢看题，选一个你觉得对的答案。';
     Widget cardOf(double minHeight) => PracticeQuestionCard(
       wide: wide,
       tight: tight,
       minHeight: minHeight,
       onPause: () => Navigator.of(context).maybePop(),
-      strip: PracticeSceneStrip(
-        subject: 'chemistry',
-        image: widget.scene,
-        height: wide ? (answered ? 56 : 96) : (tight ? 36 : 56),
-        guide: const Mascot(MascotPose.think),
-        opening: Text(
-          '向导：$opening',
-          key: const Key('guide-opening'),
-          maxLines: tight ? 1 : 2,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: tight ? 13 : 15,
-            fontWeight: FontWeight.w600,
-            color: LxColors.text,
-          ),
-        ),
-      ),
+      strip: answered
+          ? null
+          : PracticeSceneStrip(
+              subject: 'chemistry',
+              image: widget.scene,
+              height: wide ? (answered ? 56 : 96) : (tight ? 36 : 56),
+              guide: const Mascot(MascotPose.think),
+              opening: Text(
+                '向导：$opening',
+                key: const Key('guide-opening'),
+                maxLines: tight ? 1 : 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: tight ? 13 : 15,
+                  fontWeight: FontWeight.w600,
+                  color: LxColors.text,
+                ),
+              ),
+            ),
       stem: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -333,7 +361,7 @@ class _QuizPageState extends State<QuizPage> {
           ),
         ],
       ),
-      options: options,
+      options: KeyedSubtree(key: _optionsKey, child: options),
     );
     final feedback = answered && !(_linked && right) ? _buildFeedback(q) : null;
     return PracticeCardLayout(
@@ -341,22 +369,23 @@ class _QuizPageState extends State<QuizPage> {
       feedback: feedback,
       tight: tight,
       tightTop: streakText,
-      narrowInfo: Row(
-        children: [
-          Expanded(
-            child: Text(
-              retryNo > 0
-                  ? '再练 $retryNo 题'
-                  : '第 ${done + 1} / $base 题',
-              style: const TextStyle(
-                fontSize: 13,
-                color: LxColors.textSecondary,
-              ),
-            ),
-          ),
-          ?streakText,
-        ],
-      ),
+      // 页头已经写了「第 N / M 题」，手机上题卡上方不再重复；只在重做或有连击时放一行。
+      narrowInfo: retryNo > 0 || streakText != null
+          ? Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    retryNo > 0 ? '再练 $retryNo 题' : '',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: LxColors.textSecondary,
+                    ),
+                  ),
+                ),
+                ?streakText,
+              ],
+            )
+          : null,
       sideCards: [
         PracticeSideCard(
           title: '本课进度',
@@ -371,7 +400,7 @@ class _QuizPageState extends State<QuizPage> {
         PracticeSideCard(
           title: '本题考的知识点',
           child: PracticeKnowledgeBody(
-            unitTitle: widget.title,
+            unitTitle: widget.title.replaceFirst(RegExp(r'^U\d+\s*'), ''),
             lessonName: widget.lessonName,
           ),
         ),
@@ -379,78 +408,58 @@ class _QuizPageState extends State<QuizPage> {
     );
   }
 
+  /// 讲解框：放在题卡正下方、与题卡同宽；文字过长时只在框内滚动，按钮永远完整可见。
   Widget _buildFeedback(Question q) {
     final right = _selected == q.answerIndex;
     final last = _index + 1 >= _queue.length;
-    final extra = Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (!right)
-            Text(
-              '向导：${widget.experiment ? guideWrongLine : '看看上面的解释，找到这道题的关键，下次就能答对。'}',
-              key: const Key('guide-wrong'),
-              style: const TextStyle(color: LxColors.text),
-            ),
-          if (_linked && !right && _wrongRun >= 2)
-            const Text(
-              '连续两题没答对，先回到学习看一遍再练，不扣分。',
-              key: Key('quiz-step-down-hint'),
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-          if (_linked && !right)
-            LxButton.secondary(
-              key: const Key('quiz-back-to-learn'),
-              expand: false,
-              onPressed: () => widget.onBackToLearn!(q),
-              label: '回到学习',
-            ),
-          LxButton.primary(
-            key: const Key('quiz-next'),
-            label: last ? '查看结果' : '下一题',
-            onPressed: _next,
-          ),
-        ],
-      ),
+    final narrow = !practiceIsWide(context);
+    final maxText = narrow ? MediaQuery.sizeOf(context).height * 0.26 : 220.0;
+    final opening = widget.guideOpening ?? guideOpeningLine;
+    final next = LxButton.primary(
+      key: const Key('quiz-next'),
+      label: last ? '查看结果' : '下一题',
+      onPressed: _next,
     );
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (right)
-          FeedbackSheet.correct(
-            message: q.explanation,
-            mascot: const Mascot(MascotPose.happy),
+    final back = (_linked && !right)
+        ? LxButton.secondary(
+            key: const Key('quiz-back-to-learn'),
+            expand: false,
+            onPressed: () => widget.onBackToLearn!(q),
+            label: '回到学习',
           )
-        else
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-            decoration: const BoxDecoration(
-              color: LxColors.explainBg,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-            ),
-            child: Row(
+        : null;
+    final text = ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: maxText),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Mascot(MascotPose.think, size: 56),
-                const SizedBox(width: 12),
+                Mascot(
+                  right ? MascotPose.happy : MascotPose.think,
+                  size: narrow ? 36 : 52,
+                ),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '再想想。正确答案是：${q.options[q.answerIndex]}',
-                        style: const TextStyle(
-                          fontSize: 18,
+                        right
+                            ? '答对了！'
+                            : '再想想。正确答案是：${q.options[q.answerIndex]}',
+                        style: TextStyle(
+                          fontSize: narrow ? 16 : 18,
                           fontWeight: FontWeight.w800,
                           color: LxColors.text,
                         ),
                       ),
                       Text(
                         q.explanation,
-                        style: const TextStyle(
-                          fontSize: 16,
+                        style: TextStyle(
+                          fontSize: narrow ? 14 : 16,
                           color: LxColors.text,
                         ),
                       ),
@@ -459,12 +468,87 @@ class _QuizPageState extends State<QuizPage> {
                 ),
               ],
             ),
-          ),
-        ColoredBox(
-          color: right ? LxColors.correctBg : LxColors.explainBg,
-          child: extra,
+            if (!right) ...[
+              const SizedBox(height: 4),
+              // 方法提示放在答错之后（作答前不提示）。
+              Wrap(
+                spacing: 16,
+                children: [
+                  Text(
+                    '向导：$opening',
+                    key: const Key('guide-opening'),
+                    style: TextStyle(
+                      fontSize: narrow ? 13 : 14,
+                      color: LxColors.text,
+                    ),
+                  ),
+                  Text(
+                    '向导：${widget.experiment ? guideWrongLine : '看看上面的解释，找到这道题的关键，下次就能答对。'}',
+                    key: const Key('guide-wrong'),
+                    style: TextStyle(
+                      fontSize: narrow ? 13 : 14,
+                      color: LxColors.text,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+            if (_linked && !right && _wrongRun >= 2)
+              const Text(
+                '连续两题没答对，先回到学习看一遍再练，不扣分。',
+                key: Key('quiz-step-down-hint'),
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+          ],
         ),
-      ],
+      ),
+    );
+    return Container(
+      key: const Key('quiz-feedback'),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        color: right ? LxColors.correctBg : LxColors.explainBg,
+        borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+      ),
+      child: narrow
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                text,
+                const SizedBox(height: 8),
+                if (back != null)
+                  Row(
+                    children: [
+                      Expanded(child: back),
+                      const SizedBox(width: 8),
+                      Expanded(child: next),
+                    ],
+                  )
+                else
+                  next,
+              ],
+            )
+          // 电脑：按钮放在讲解右边，不另占一行，矮屏（1280×800）也完整露出。
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(child: text),
+                const SizedBox(width: 16),
+                SizedBox(
+                  width: 200,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (back != null) ...[back, const SizedBox(height: 8)],
+                      next,
+                    ],
+                  ),
+                ),
+              ],
+            ),
     );
   }
 
@@ -543,26 +627,35 @@ class _ClassifyOptions extends StatelessWidget {
                   Expanded(
                     child: Text(
                       options[i],
-                      style: const TextStyle(fontSize: 18, color: LxColors.text),
+                      style: const TextStyle(
+                        fontSize: 18,
+                        color: LxColors.text,
+                      ),
                     ),
                   ),
                   if (answered && i == answerIndex)
                     const Padding(
                       padding: EdgeInsets.only(right: 8),
-                      child: Text('✓',
-                          style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w900,
-                              color: LxColors.correct)),
+                      child: Text(
+                        '✓',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          color: LxColors.correct,
+                        ),
+                      ),
                     )
                   else if (answered && i == selected)
                     const Padding(
                       padding: EdgeInsets.only(right: 8),
-                      child: Text('✗',
-                          style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w900,
-                              color: Color(0xFFD64545))),
+                      child: Text(
+                        '✗',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          color: Color(0xFFD64545),
+                        ),
+                      ),
                     ),
                   LxButton.secondary(
                     key: Key('classify-yes-$i'),
@@ -643,23 +736,30 @@ class _EliminateOptionsState extends State<_EliminateOptions> {
                         style: TextStyle(
                           fontSize: 18,
                           color: LxColors.text,
-                          decoration:
-                              _out[i] ? TextDecoration.lineThrough : null,
+                          decoration: _out[i]
+                              ? TextDecoration.lineThrough
+                              : null,
                         ),
                       ),
                     ),
                     if (widget.answered && i == widget.answerIndex)
-                      const Text('✓',
-                          style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w900,
-                              color: LxColors.correct))
+                      const Text(
+                        '✓',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          color: LxColors.correct,
+                        ),
+                      )
                     else if (widget.answered && i == widget.selected)
-                      const Text('✗',
-                          style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w900,
-                              color: Color(0xFFD64545))),
+                      const Text(
+                        '✗',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          color: Color(0xFFD64545),
+                        ),
+                      ),
                   ],
                 ),
               ),

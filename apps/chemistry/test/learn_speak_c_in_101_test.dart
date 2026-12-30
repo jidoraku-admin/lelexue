@@ -101,7 +101,7 @@ void main() {
         ),
       );
       await tester.pump();
-      await tester.tap(find.byKey(const Key('learn-explain-toggle')));
+      // 讲解卡默认就是展开的（产品规则：课页第一屏讲解默认展开），不用再点。
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('丙一句描述'), findsNothing);
       expect(find.textContaining('点下面的演示'), findsWidgets);

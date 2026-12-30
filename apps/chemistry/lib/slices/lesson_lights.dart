@@ -43,7 +43,7 @@ class LessonLights extends StatelessWidget {
   ) {
     final text = on ? '$label 已亮' : '$label 未亮';
     return Padding(
-      padding: const EdgeInsets.only(right: 12),
+      padding: const EdgeInsets.only(right: 2),
       child: InkWell(
         key: Key('chem-lesson-$lessonId-light-$key-tap'),
         onTap: () {
@@ -70,14 +70,14 @@ class LessonLights extends StatelessWidget {
             children: [
               Icon(
                 on ? Icons.lightbulb_rounded : Icons.lightbulb_outline_rounded,
-                size: 18,
+                size: 16,
                 color: on ? LxColors.sun : LxColors.textSecondary,
               ),
               const SizedBox(width: 2),
               Text(
                 text,
                 style: const TextStyle(
-                  fontSize: 13,
+                  fontSize: 12,
                   color: LxColors.textSecondary,
                 ),
               ),
@@ -91,20 +91,25 @@ class LessonLights extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 4),
-    child: Wrap(
-      children: [
-        _light(context, 'learn', '学', learned, onLearn, learnHint),
-        _light(context, 'practice', '练', practiced, onPractice, practiceHint),
-        if (challengeOpen)
-          _light(
-            context,
-            'challenge',
-            '闯',
-            challenged,
-            onChallenge,
-            challengeHint,
-          ),
-      ],
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: Alignment.centerLeft,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _light(context, 'learn', '学', learned, onLearn, learnHint),
+          _light(context, 'practice', '练', practiced, onPractice, practiceHint),
+          if (challengeOpen)
+            _light(
+              context,
+              'challenge',
+              '闯',
+              challenged,
+              onChallenge,
+              challengeHint,
+            ),
+        ],
+      ),
     ),
   );
 }

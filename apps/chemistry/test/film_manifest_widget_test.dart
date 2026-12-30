@@ -92,7 +92,7 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.byKey(const Key('learn-explain-toggle')));
+    // 讲解卡默认就是展开的（产品规则：课页第一屏讲解默认展开），不用再点。
     for (var i = 0; i < 5; i++) {
       await tester.pump(const Duration(milliseconds: 300));
     }

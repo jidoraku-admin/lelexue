@@ -112,26 +112,83 @@ class ChemSettlementScaffold extends StatelessWidget {
   final SettlementAction forward;
   final List<Widget> note;
 
-  @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      Expanded(
-        child: SettlementLayout(
-          firstTryCorrect: firstTryCorrect,
-          total: total,
-          rewardText: rewardText,
-          learned: learned,
-          learnedTitle: learnedTitle,
-          learnedCardKey: const Key('chem-settlement-learned-card'),
+  /// 宽屏：左边乐乐＋星级，右边错题卡；两块垂直居中，错题卡高度随内容（一两条不留大片空白）。
+  /// 窄屏或没有错题：沿用共用 [SettlementLayout]。
+  Widget _body(BuildContext context) {
+    final wide = MediaQuery.sizeOf(context).width >= kTemplateWideBreakpoint;
+    if (!wide || learned.isEmpty) {
+      return SettlementLayout(
+        firstTryCorrect: firstTryCorrect,
+        total: total,
+        rewardText: rewardText,
+        learned: learned,
+        learnedTitle: learnedTitle,
+        learnedCardKey: const Key('chem-settlement-learned-card'),
+      );
+    }
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1100),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              flex: 5,
+              child: SettlementPanel(
+                firstTryCorrect: firstTryCorrect,
+                total: total,
+                rewardText: rewardText,
+                completed: true,
+              ),
+            ),
+            const SizedBox(width: 20),
+            Expanded(
+              flex: 6,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(context).height * 0.6,
+                ),
+                child: LxCard(
+                  key: const Key('chem-settlement-learned-card'),
+                  padding: EdgeInsets.zero,
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(20),
+                    child: SettlementLearnedList(
+                      items: learned,
+                      title: learnedTitle,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
-      if (note.isNotEmpty)
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-          child: Column(mainAxisSize: MainAxisSize.min, children: note),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, c) {
+      // 有的玩法把结算页放在可滚动容器里（高度无界）：给一个有限高度，底栏仍在页底。
+      final h = c.hasBoundedHeight
+          ? c.maxHeight
+          : MediaQuery.sizeOf(context).height;
+      return SizedBox(
+        height: h,
+        child: Column(
+          children: [
+            Expanded(child: _body(context)),
+            if (note.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+                child: Column(mainAxisSize: MainAxisSize.min, children: note),
+              ),
+            LessonBottomBar(reached: reached, replay: replay, forward: forward),
+          ],
         ),
-      LessonBottomBar(reached: reached, replay: replay, forward: forward),
-    ],
+      );
+    },
   );
 }
 

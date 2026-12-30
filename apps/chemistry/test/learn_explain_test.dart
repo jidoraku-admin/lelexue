@@ -49,15 +49,19 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 300));
-    // 讲解卡默认折成「展开讲解」条，点开才出现。
-    expect(find.byKey(const Key('learn-explain')), findsNothing);
-    await tester.tap(find.byKey(const Key('learn-explain-toggle')));
-    await tester.pump(const Duration(milliseconds: 300));
+    // 讲解卡默认展开（产品规则）；点「收起讲解」条才折起来。
     expect(find.byKey(const Key('learn-explain')), findsOneWidget);
     expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);
     final box = tester.getRect(find.byKey(const Key('learn-explain')));
     expect(box.left, greaterThan(50));
     expect(box.width, lessThanOrEqualTo(1200));
+    // 点开关可以收起，再点又展开。
+    await tester.tap(find.byKey(const Key('learn-explain-toggle')));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('learn-explain')), findsNothing);
+    await tester.tap(find.byKey(const Key('learn-explain-toggle')));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('learn-explain')), findsOneWidget);
     await tester.tap(find.byKey(const Key('learn-next')));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byKey(const Key('learn-explain')), findsNothing);

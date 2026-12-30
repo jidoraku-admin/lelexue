@@ -541,8 +541,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   final ValueNotifier<int> _rev = ValueNotifier<int>(0);
 
   /// 单元页、课页共用的外壳：顶栏返回 + 标题，内容随 [_rev] 刷新。
-  Widget _screen(String title, Widget Function(BuildContext) body,
-      {Key? key}) {
+  Widget _screen(String title, Widget Function(BuildContext) body, {Key? key}) {
     return Scaffold(
       key: key,
       backgroundColor: LxColors.background,
@@ -552,7 +551,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
-              fontWeight: FontWeight.w800, color: LxColors.text, fontSize: 18),
+            fontWeight: FontWeight.w800,
+            color: LxColors.text,
+            fontSize: 18,
+          ),
         ),
         backgroundColor: LxColors.background,
         surfaceTintColor: LxColors.background,
@@ -1359,17 +1361,18 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   ) {
     final n = unit.unit;
     final unlocked = gate.unitUnlocked(n);
-    final title = unit.title.startsWith('第') ? unit.title : '第 $n 单元 · ${unit.title}';
-    final thumb =
-        SceneAssets.unitThumb(
-          'chemistry',
-          n,
-          fallback: ChemSvg(
-            unit.thumbnailAssetPath,
-            key: Key('chem-unit-$n-thumb'),
-            size: 40,
-          ),
-        );
+    final title = unit.title.startsWith('第')
+        ? unit.title
+        : '第 $n 单元 · ${unit.title}';
+    final thumb = SceneAssets.unitThumb(
+      'chemistry',
+      n,
+      fallback: ChemSvg(
+        unit.thumbnailAssetPath,
+        key: Key('chem-unit-$n-thumb'),
+        size: 40,
+      ),
+    );
     if (!unlocked) {
       return [
         KeyedSubtree(
@@ -1426,7 +1429,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     ChemistryUnitGate gate,
   ) {
     final n = unit.unit;
-    final title = unit.title.startsWith('第') ? unit.title : '第 $n 单元 · ${unit.title}';
+    final title = unit.title.startsWith('第')
+        ? unit.title
+        : '第 $n 单元 · ${unit.title}';
     _open(
       () => _screen(
         title,
@@ -1447,12 +1452,23 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final questions = data.questions[n]!;
     final unitLessons = lessonsOfUnit(n);
     final done = _unitDoneCount(n, data);
-    final title = unit.title.startsWith('第') ? unit.title : '第 $n 单元 · ${unit.title}';
-    final bg = SceneAssets.unit('chemistry', n, alignment: const Alignment(0.7, 0));
+    final title = unit.title.startsWith('第')
+        ? unit.title
+        : '第 $n 单元 · ${unit.title}';
+    // 电脑上头图高一些、取景偏下，试管和蜡烛完整露出；手机保持矮横幅。
+    final wideScreen =
+        MediaQuery.sizeOf(context).width >= kTemplateWideBreakpoint;
+    final bg = SceneAssets.unit(
+      'chemistry',
+      n,
+      alignment: wideScreen
+          ? const Alignment(0.75, 0.7)
+          : const Alignment(0.7, 0),
+    );
     final ink = bg == null ? Colors.white : _bannerInk;
     final banner = SceneBanner(
       key: Key('chem-unit-$n-banner'),
-      minHeight: 150,
+      minHeight: wideScreen ? 320 : 150,
       colors: LxColors.gradientOf('chemistry'),
       title: title,
       subtitle: unitLessonsDoneText(done, unitLessons.length),
@@ -1500,7 +1516,15 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           final lq = qsSnap.data ?? const <String, List<Question>>{};
           final strayPlay = d != null && _hasStrayPlay(n, d);
           Widget tile(ChemistryLesson lesson) {
-            final parts = _lessonParts(context, unit, lesson, data, gate, d, lq);
+            final parts = _lessonParts(
+              context,
+              unit,
+              lesson,
+              data,
+              gate,
+              d,
+              lq,
+            );
             if (parts.locked) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1556,7 +1580,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 LessonCard(
                   key: Key('chem-unit-$n-animation'),
                   subject: 'chemistry',
-                  lead: LessonCard.iconBlock('chemistry', Icons.play_circle_rounded),
+                  lead: LessonCard.iconBlock(
+                    'chemistry',
+                    Icons.play_circle_rounded,
+                  ),
                   title: '看动画 · ${spec.title}',
                   onTap: () => _open(() => UnitAnimationPage(spec: spec)),
                 ),
@@ -1578,13 +1605,20 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         SceneAssets.unit('chemistry', u, alignment: const Alignment(0.7, 0));
   }
 
+  /// 课卡左图：本课图，没有就用本单元场景图；电脑上放大。都没有才用图标块。
   Widget _lessonThumb(int n, ChemistryLesson lesson) {
+    final wide = MediaQuery.sizeOf(context).width >= kTemplateWideBreakpoint;
     final m = RegExp(r'\.l(\d+)$').firstMatch(lesson.id);
-    final img = m == null
-        ? null
-        : SceneAssets.lesson('chemistry', n, int.parse(m.group(1)!));
-    return img == null
-        ? LessonCard.iconBlock('chemistry', Icons.science_rounded)
+    final img =
+        (m == null
+            ? null
+            : SceneAssets.lesson('chemistry', n, int.parse(m.group(1)!))) ??
+        SceneAssets.unit('chemistry', n, alignment: const Alignment(0.75, 0.7));
+    if (img == null) {
+      return LessonCard.iconBlock('chemistry', Icons.science_rounded);
+    }
+    return wide
+        ? LessonCard.thumb(img, width: 300, height: 180)
         : LessonCard.thumb(img);
   }
 
@@ -1643,7 +1677,47 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               ),
               steps: [
                 if (parts.lights != null) parts.lights!,
-                ...parts.steps,
+                for (final g in parts.groups)
+                  if (g.$2.isNotEmpty) ...[
+                    Padding(
+                      key: Key('chem-lesson-${lesson.id}-group-${g.$1}'),
+                      padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 28,
+                            height: 28,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: LxColors.subjectColor('chemistry'),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Text(
+                              g.$1,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            switch (g.$1) {
+                              '学' => '先学一学',
+                              '练' => '练一练',
+                              _ => '闯一闯',
+                            },
+                            style: const TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w800,
+                              color: LxColors.text,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    ...g.$2,
+                  ],
               ],
             ),
           );
@@ -2215,33 +2289,35 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final Widget? lights = isStray
         ? null
         : LessonLights(
-          lessonId: lesson.id,
-          learned: learned,
-          practiced: stars >= 1,
-          challenged: _challenge.isCleared(
-            recipeIn(_recipes, lesson.id)?.lessonShortId ?? lesson.id,
-          ),
-          challengeOpen: recipeIn(_recipes, lesson.id) != null,
-          onLearn: learnLesson == null
-              ? null
-              : () => _open(
-                  () => LearnPage(
-                    lesson: learnLesson,
-                    title: learnTitle,
-                    progress: _learn,
-                    explain: _explainLib[lesson.id],
+            lessonId: lesson.id,
+            learned: learned,
+            practiced: stars >= 1,
+            challenged: _challenge.isCleared(
+              recipeIn(_recipes, lesson.id)?.lessonShortId ?? lesson.id,
+            ),
+            challengeOpen: recipeIn(_recipes, lesson.id) != null,
+            onLearn: learnLesson == null
+                ? null
+                : () => _open(
+                    () => LearnPage(
+                      lesson: learnLesson,
+                      title: learnTitle,
+                      progress: _learn,
+                      explain: _explainLib[lesson.id],
+                    ),
                   ),
-                ),
-          onPractice: practiceGated
-              ? null
-              : _firstEntryTap([...buttons, ...practiceButtons]),
-          practiceHint: practiceGated ? '先学完再练' : '本课练习准备中',
-          onChallenge: _firstEntryTap(challengeButtons),
-          challengeHint: '先学完本单元知识卡再闯',
-        );
-    final section = <Widget>[
+            onPractice: practiceGated
+                ? null
+                : _firstEntryTap([...buttons, ...practiceButtons]),
+            practiceHint: practiceGated ? '先学完再练' : '本课练习准备中',
+            onChallenge: _firstEntryTap(challengeButtons),
+            challengeHint: '先学完本单元知识卡再闯',
+          );
+    final learnGroup = <Widget>[
       if (learnLesson != null)
         learnButton(learned ? '学 · 重看本课（已学完）' : '学 · 先看本课'),
+    ];
+    final practiceGroup = <Widget>[
       if (practiceGated)
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
@@ -2294,22 +2370,26 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           ..._foldPractice(lesson.id, _dedupeEntries(practiceButtons)),
         ],
       ],
-      ...challengeButtons,
     ];
     // 手指按在本课任何入口上，就记下「现在在这一课」，进玩法页后胶囊据此判定。
+    List<Widget> wrap(List<Widget> ws) => [
+      for (final w in ws)
+        Listener(
+          // 沿用子项的键身份，折叠、展开等状态不因多包一层而丢。
+          key: w.key == null ? null : ValueKey(('nav', w.key)),
+          behavior: HitTestBehavior.translucent,
+          onPointerDown: (_) => _navLesson = lesson.id,
+          child: w,
+        ),
+    ];
     return _LessonParts(
       locked: false,
       stars: stars,
       lights: lights,
-      steps: [
-        for (final w in section)
-          Listener(
-            // 沿用子项的键身份，折叠、展开等状态不因多包一层而丢。
-            key: w.key == null ? null : ValueKey(('nav', w.key)),
-            behavior: HitTestBehavior.translucent,
-            onPointerDown: (_) => _navLesson = lesson.id,
-            child: w,
-          ),
+      groups: [
+        ('学', wrap(learnGroup)),
+        ('练', wrap(practiceGroup)),
+        ('闯', wrap(challengeButtons)),
       ],
     );
   }
@@ -2321,12 +2401,15 @@ class _LessonParts {
     required this.locked,
     this.stars = 0,
     this.lights,
-    this.steps = const [],
+    this.groups = const [],
   });
   final bool locked;
   final int stars;
   final Widget? lights;
-  final List<Widget> steps;
+  /// 按「学 / 练 / 闯」分好组的入口（组名，入口们）；空组不显示。
+  final List<(String, List<Widget>)> groups;
+
+  List<Widget> get steps => [for (final g in groups) ...g.$2];
 }
 
 /// C-IN-170：入口列表里第一个能点的入口，供「练」「闯」灯跳转；没有则为 null。
@@ -2368,7 +2451,7 @@ String? _entryLabel(Widget w) {
 }
 
 /// 入口多于 [_foldAfter] 个时，前面的直接显示，其余折叠到「更多练习」，并写出推荐下一步。
-const _foldAfter = 6;
+const _foldAfter = 3;
 
 List<Widget> _foldEntries(String lessonId, List<Widget> items) {
   if (items.length <= _foldAfter + 1) return items;
