@@ -25,10 +25,11 @@ class VideoPlayerStoryFilmBackend
     return Builder(
       builder: (context) {
         // 宽屏下 16:9 的画面会比屏幕还高，把下面的播放按钮顶出屏幕，看起来「只有画面、不播放」：
-        // 画面高度最多取屏幕高的 45%（160～420），居中显示。
-        final maxH = (MediaQuery.of(context).size.height * 0.45).clamp(
+        // 画面占满标题栏和控制条（反馈、字幕开关、进度、按钮，约 300）之外的剩余高度，等比居中；
+        // 太矮的窗口至少给 160，其余内容可向下滚动。
+        final maxH = (MediaQuery.of(context).size.height - 300).clamp(
           160.0,
-          420.0,
+          double.infinity,
         );
         return Center(
           child: ConstrainedBox(
