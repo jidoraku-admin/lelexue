@@ -13,6 +13,7 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/shop_stall_adapter.dart';
 import '../domain/shop_stall_round.dart';
+import 'en_sentence_build_view.dart';
 import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
@@ -185,7 +186,7 @@ class _ShopStallPageState extends State<ShopStallPage> {
                 textAlign: TextAlign.center,
               ),
               EnDragScope(
-                child: DragBuildView(
+                child: EnSentenceBuildView(
                   key: ValueKey('shop-stall-${r.index}-${r.engine.hashCode}'),
                   engine: r.engine,
                   submitLabel: '检查',

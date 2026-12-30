@@ -1,8 +1,9 @@
+import 'package:lelexue_english/ui/en_sentence_build_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/ui/sentence_blocks_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show DragBuildView, Mascot;
+import 'package:shared/widgets/widgets.dart' show Mascot;
 
 /// EN-T-325：句子积木冒烟——390、1280 宽能打开、不空白，
 /// 按正确顺序把词块放进槽位，逐句拼对，玩到结算页并显示结果。
@@ -23,7 +24,7 @@ void main() {
           ),
         ),
       );
-      final view = find.byType(DragBuildView);
+      final view = find.byType(EnSentenceBuildView);
       for (var i = 0; i < 40 && view.evaluate().isEmpty; i++) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 200)),
@@ -35,7 +36,7 @@ void main() {
       final result = find.byKey(const ValueKey('sentence-blocks-result'));
       var guard = 0;
       while (result.evaluate().isEmpty && guard++ < 30) {
-        final engine = tester.widget<DragBuildView>(view).engine;
+        final engine = tester.widget<EnSentenceBuildView>(view).engine;
         // 块 id 为 p<下标>，槽位 id 为 s<下标>；按下标一一放入即为正确顺序。
         final n = engine.config.slots.length;
         for (var k = 0; k < n; k++) {
