@@ -20,6 +20,8 @@ class Unit01Item {
     this.seq,
   });
 
+  /// 知识点 id（掌握度、概念动画、课内筛选按它聚合）。同一知识点的多道题 id 相同；
+  /// 按「题」记的地方（补做去重、错题本、错题回收、「本次答对」）一律用 [itemId]（MA-203）。
   final String id;
   final String game;
   final String prompt;
@@ -42,6 +44,13 @@ class Unit01Item {
 
   /// 这道题在数据文件里的先后序号（从 0 起，MA-136 按它分块均衡答案位置）。
   final int? seq;
+
+  /// 知识点 id，等同 [id]；新代码写 [kpId] 以免和题号混用。
+  String get kpId => id;
+
+  /// 这道题自己的稳定题号：数据文件里的 id（[sourceId]）；数据没写时用「知识点｜题干」，
+  /// 同一份数据每次加载都一样，换版本只换数据即可。
+  String get itemId => sourceId ?? '$id|$prompt';
 
   bool get isFill => blanks != null;
 
@@ -81,9 +90,7 @@ bool judgeChoice(Unit01Item item, String choice) {
 /// 同一道题每次顺序相同，便于复现；不同题答案位置分散。
 List<String> displayOptions(Unit01Item item) {
   final answerIndex = item.options.indexOf(item.answer);
-  if (item.options.length < 2 ||
-      item.options.length > 6 ||
-      answerIndex < 0) {
+  if (item.options.length < 2 || item.options.length > 6 || answerIndex < 0) {
     return item.options.toList();
   }
   // MA-93：改用共通 shuffleChoiceOptions（Web 与 VM 序列一致）。
@@ -95,7 +102,11 @@ List<String> displayOptions(Unit01Item item) {
   // MA-136：纯随机在 500 题量级上位置占比会偏出 18%～32%。
   // 按题号尾数分块，每块 n 题内答案位置各出现一次（块内顺序由共通洗牌决定），
   // 答案与目标位置上的选项对调，其余顺序保持洗牌结果。
-  final target = _balancedAnswerSlot(item.sourceId, item.seq, item.options.length);
+  final target = _balancedAnswerSlot(
+    item.sourceId,
+    item.seq,
+    item.options.length,
+  );
   final shown = shuffled.options.toList();
   if (target != null) {
     final at = shuffled.answerIndex;
