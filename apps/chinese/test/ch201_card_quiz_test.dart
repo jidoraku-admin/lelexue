@@ -13,7 +13,7 @@ import 'volume_paths.dart';
 /// CH-201：知识卡册改为答题领卡。
 final _after = parseAfterClassItems(
   jsonDecode(
-    File('$testVolumeDir/chinese-g3a-after-class-items.json')
+    File('$testVolumeDir/chinese-after-class-items.json')
         .readAsStringSync(),
   ) as Map<String, dynamic>,
 );
@@ -47,8 +47,17 @@ int _rightIdx(int lesson) {
 }
 
 Future<void> _toSummary(WidgetTester t) async {
-  await t.tap(find.byKey(const ValueKey('learn-skip')));
-  await t.pumpAndSettle();
+  final skip = find.byKey(const ValueKey('learn-skip'));
+  if (skip.evaluate().isNotEmpty) {
+    await t.tap(skip);
+    await t.pumpAndSettle();
+  }
+  // 舞台卡（小雅 + 气泡）占了顶部，课后题选项可能在屏外：先滑到可见再点。
+  final q = find.byKey(const ValueKey('card-quiz-option-0'));
+  if (q.evaluate().isNotEmpty) {
+    await t.ensureVisible(q);
+    await t.pumpAndSettle();
+  }
 }
 
 void main() {

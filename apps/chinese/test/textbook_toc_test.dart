@@ -206,8 +206,11 @@ void main() {
     await t.tap(find.byKey(const ValueKey('lesson-1')));
     await t.pumpAndSettle();
     expect(find.text(_toc.storyLabel(1)), findsOneWidget);
-    // 宽屏内容区最大宽 840 居中。
-    expect(t.getSize(find.byKey(const ValueKey('content-width'))).width, 840);
+    // 内容区随版心铺满（不再限 840 挤在中间）。
+    expect(
+      t.getSize(find.byKey(const ValueKey('content-width'))).width,
+      greaterThanOrEqualTo(840),
+    );
   });
 
   testWidgets('测试环境全部解锁：第二单元可直接进入', (t) async {

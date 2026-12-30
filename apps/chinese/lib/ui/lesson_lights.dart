@@ -66,9 +66,13 @@ class LessonLights extends StatelessWidget {
               key: ValueKey('lamp-tap-$label'),
               borderRadius: BorderRadius.circular(12),
               onTap: () => tap(label),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-                child: lamp,
+              // 点击区 ≥ 44 高、44 宽（视觉不变，只加大可点范围）。
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: Center(widthFactor: 1, child: lamp),
+                ),
               ),
             ),
     );

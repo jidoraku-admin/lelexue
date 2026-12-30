@@ -1,0 +1,404 @@
+{
+ "editionId": "pep",
+ "volume": "g3a",
+ "midtermUnitIds": [
+  "u01",
+  "u02",
+  "u03",
+  "u04"
+ ],
+ "units": [
+  {
+   "unitId": "u01",
+   "title": "观察物体",
+   "points": [
+    {
+     "kpId": "math.g3.v1.u01.k001",
+     "name": "从上面看正方体的形状",
+     "lessonId": "math.g3.v1.u01.l01"
+    },
+    {
+     "kpId": "math.g3.v1.u01.k003",
+     "name": "从上面看圆柱的形状",
+     "lessonId": "math.g3.v1.u01.l02"
+    },
+    {
+     "kpId": "math.g3.v1.u01.k004",
+     "name": "从上面看平放长方体的形状",
+     "lessonId": "math.g3.v1.u01.l02"
+    },
+    {
+     "kpId": "math.g3.v1.u01.k006",
+     "name": "正方体的面的形状",
+     "lessonId": "math.g3.v1.u01.l03"
+    }
+   ]
+  },
+  {
+   "unitId": "u02",
+   "title": "混合运算",
+   "points": [
+    {
+     "kpId": "math.g3.v1.u02.k001",
+     "name": "只有加减或只有乘除，从左往右依次算",
+     "lessonId": "math.g3.v1.u02.l01"
+    },
+    {
+     "kpId": "math.g3.v1.u02.k002",
+     "name": "既有乘除又有加减：先算乘除，再算加减",
+     "lessonId": "math.g3.v1.u02.l02"
+    },
+    {
+     "kpId": "math.g3.v1.u02.k003",
+     "name": "小括号：先算括号里面的，括号改变运算顺序",
+     "lessonId": "math.g3.v1.u02.l03"
+    },
+    {
+     "kpId": "math.g3.v1.u02.k004",
+     "name": "比一比：有无括号时顺序与结果的不同",
+     "lessonId": "math.g3.v1.u02.l03"
+    },
+    {
+     "kpId": "math.g3.v1.u02.k007",
+     "name": "用混合运算解决两步实际问题（同级）",
+     "lessonId": "math.g3.v1.u02.l04"
+    },
+    {
+     "kpId": "math.g3.v1.u02.k008",
+     "name": "用混合运算解决两步实际问题（两级，含倍数关系）",
+     "lessonId": "math.g3.v1.u02.l05"
+    },
+    {
+     "kpId": "math.g3.v1.u02.k009",
+     "name": "同一问题的两种思路与综合算式比较",
+     "lessonId": "math.g3.v1.u02.l06"
+    },
+    {
+     "kpId": "math.g3.v1.u02.k011",
+     "name": "线段图分析数量关系",
+     "lessonId": "math.g3.v1.u02.l05"
+    },
+    {
+     "kpId": "math.g3.v1.u02.k005",
+     "name": "把分步算式合并成综合算式",
+     "lessonId": "math.g3.v1.u02.l07"
+    },
+    {
+     "kpId": "math.g3.v1.u02.k006",
+     "name": "判断运算过程是否正确并改错",
+     "lessonId": "math.g3.v1.u02.l07"
+    },
+    {
+     "kpId": "math.g3.v1.u02.k010",
+     "name": "运算顺序与大小比较（填 >、<、=）",
+     "lessonId": "math.g3.v1.u02.l07"
+    }
+   ]
+  },
+  {
+   "unitId": "u03",
+   "title": "毫米、分米和千米",
+   "points": [
+    {
+     "kpId": "math.g3.v1.u03.k001",
+     "name": "毫米：1 厘米 = 10 毫米，认识毫米",
+     "lessonId": "math.g3.v1.u03.l01"
+    },
+    {
+     "kpId": "math.g3.v1.u03.k002",
+     "name": "分米：1 分米 = 10 厘米，1 米 = 10 分米",
+     "lessonId": "math.g3.v1.u03.l02"
+    },
+    {
+     "kpId": "math.g3.v1.u03.k003",
+     "name": "长度单位换算：毫米、厘米、分米、米之间互化",
+     "lessonId": "math.g3.v1.u03.l02"
+    },
+    {
+     "kpId": "math.g3.v1.u03.k004",
+     "name": "选择合适的长度单位",
+     "lessonId": "math.g3.v1.u03.l02"
+    },
+    {
+     "kpId": "math.g3.v1.u03.k005",
+     "name": "长度大小比较（含不同单位）",
+     "lessonId": "math.g3.v1.u03.l02"
+    },
+    {
+     "kpId": "math.g3.v1.u03.k006",
+     "name": "千米：1 千米 = 1000 米，认识千米",
+     "lessonId": "math.g3.v1.u03.l03"
+    },
+    {
+     "kpId": "math.g3.v1.u03.k007",
+     "name": "用千米和米解决生活问题",
+     "lessonId": "math.g3.v1.u03.l03"
+    },
+    {
+     "kpId": "math.g3.v1.u03.k008",
+     "name": "质量单位：克和千克，1 千克 = 1000 克",
+     "lessonId": "math.g3.v1.u03.l05"
+    },
+    {
+     "kpId": "math.g3.v1.u03.k009",
+     "name": "质量单位：吨，1 吨 = 1000 千克",
+     "lessonId": "math.g3.v1.u03.l05"
+    },
+    {
+     "kpId": "math.g3.v1.u03.k010",
+     "name": "质量换算与生活中的质量单位（斤、两、公斤）",
+     "lessonId": "math.g3.v1.u03.l05"
+    },
+    {
+     "kpId": "math.g3.v1.u03.k011",
+     "name": "曹冲称象：等量替换，总量等于各部分之和（综合与实践）",
+     "lessonId": "math.g3.v1.u03.l06"
+    }
+   ]
+  },
+  {
+   "unitId": "u04",
+   "title": "多位数乘一位数",
+   "points": [
+    {
+     "kpId": "math.g3.v1.u04.k001",
+     "name": "整十、整百、整千数乘一位数的口算",
+     "lessonId": "math.g3.v1.u04.l01"
+    },
+    {
+     "kpId": "math.g3.v1.u04.k002",
+     "name": "两位数乘一位数的口算（拆成整十数和一位数）",
+     "lessonId": "math.g3.v1.u04.l01"
+    },
+    {
+     "kpId": "math.g3.v1.u04.k003",
+     "name": "笔算乘法：不进位",
+     "lessonId": "math.g3.v1.u04.l02"
+    },
+    {
+     "kpId": "math.g3.v1.u04.k004",
+     "name": "笔算乘法：有进位",
+     "lessonId": "math.g3.v1.u04.l03"
+    },
+    {
+     "kpId": "math.g3.v1.u04.k005",
+     "name": "笔算乘法：连续进位与多位数乘一位数的算法",
+     "lessonId": "math.g3.v1.u04.l04"
+    },
+    {
+     "kpId": "math.g3.v1.u04.k006",
+     "name": "0 和任何数相乘都得 0",
+     "lessonId": "math.g3.v1.u04.l05"
+    },
+    {
+     "kpId": "math.g3.v1.u04.k007",
+     "name": "因数中间或末尾有 0 的乘法",
+     "lessonId": "math.g3.v1.u04.l05"
+    },
+    {
+     "kpId": "math.g3.v1.u04.k008",
+     "name": "乘法估算：够不够",
+     "lessonId": "math.g3.v1.u04.l06"
+    },
+    {
+     "kpId": "math.g3.v1.u04.k009",
+     "name": "用乘法解决实际问题（含倍数问题）",
+     "lessonId": "math.g3.v1.u04.l07"
+    },
+    {
+     "kpId": "math.g3.v1.u04.k010",
+     "name": "判断乘法计算对错",
+     "lessonId": "math.g3.v1.u04.l07"
+    },
+    {
+     "kpId": "math.g3.v1.u04.k011",
+     "name": "认识数字编码：身份证号码与邮政编码",
+     "lessonId": "math.g3.v1.u04.l08"
+    },
+    {
+     "kpId": "math.g3.v1.u04.k012",
+     "name": "编制学号：设计简单的数字编码",
+     "lessonId": "math.g3.v1.u04.l08"
+    }
+   ]
+  },
+  {
+   "unitId": "u05",
+   "title": "线和角",
+   "points": [
+    {
+     "kpId": "math.g3.v1.u05.k001",
+     "name": "线段、射线、直线的特征：端点个数与能否度量",
+     "lessonId": "math.g3.v1.u05.l01"
+    },
+    {
+     "kpId": "math.g3.v1.u05.k002",
+     "name": "线段、射线、直线的表示与辨认",
+     "lessonId": "math.g3.v1.u05.l01"
+    },
+    {
+     "kpId": "math.g3.v1.u05.k003",
+     "name": "两点之间线段最短，两点间的距离",
+     "lessonId": "math.g3.v1.u05.l01"
+    },
+    {
+     "kpId": "math.g3.v1.u05.k004",
+     "name": "比较线段的长短：圆规与「>、<、=」",
+     "lessonId": "math.g3.v1.u05.l02"
+    },
+    {
+     "kpId": "math.g3.v1.u05.k005",
+     "name": "角的认识：顶点、两条边与符号 ∠",
+     "lessonId": "math.g3.v1.u05.l03"
+    },
+    {
+     "kpId": "math.g3.v1.u05.k006",
+     "name": "直角及其辨认（三角尺比一比）",
+     "lessonId": "math.g3.v1.u05.l04"
+    },
+    {
+     "kpId": "math.g3.v1.u05.k007",
+     "name": "锐角与钝角：与直角比大小",
+     "lessonId": "math.g3.v1.u05.l04"
+    },
+    {
+     "kpId": "math.g3.v1.u05.k008",
+     "name": "数一数：射线、线段的条数与规律",
+     "lessonId": "math.g3.v1.u05.l05"
+    },
+    {
+     "kpId": "math.g3.v1.u05.k009",
+     "name": "数一数：图形中的角与直角",
+     "lessonId": "math.g3.v1.u05.l05"
+    }
+   ]
+  },
+  {
+   "unitId": "u06",
+   "title": "分数的初步认识",
+   "points": [
+    {
+     "kpId": "math.g3.v1.u06.k001",
+     "name": "认识几分之一：把整体平均分，取其中一份",
+     "lessonId": "math.g3.v1.u06.l01"
+    },
+    {
+     "kpId": "math.g3.v1.u06.k002",
+     "name": "分数的读法与各部分名称：分子、分母、分数线",
+     "lessonId": "math.g3.v1.u06.l02"
+    },
+    {
+     "kpId": "math.g3.v1.u06.k003",
+     "name": "几分之几：几个几分之一",
+     "lessonId": "math.g3.v1.u06.l02"
+    },
+    {
+     "kpId": "math.g3.v1.u06.k004",
+     "name": "同分母分数比较大小",
+     "lessonId": "math.g3.v1.u06.l03"
+    },
+    {
+     "kpId": "math.g3.v1.u06.k005",
+     "name": "分子是 1 的分数比较大小",
+     "lessonId": "math.g3.v1.u06.l03"
+    },
+    {
+     "kpId": "math.g3.v1.u06.k006",
+     "name": "同分母分数的加减法",
+     "lessonId": "math.g3.v1.u06.l04"
+    },
+    {
+     "kpId": "math.g3.v1.u06.k007",
+     "name": "1 减几分之几",
+     "lessonId": "math.g3.v1.u06.l04"
+    },
+    {
+     "kpId": "math.g3.v1.u06.k008",
+     "name": "分数的简单应用：剩余部分、比多少",
+     "lessonId": "math.g3.v1.u06.l05"
+    },
+    {
+     "kpId": "math.g3.v1.u06.k009",
+     "name": "一些物体的几分之一与几分之几",
+     "lessonId": "math.g3.v1.u06.l06"
+    },
+    {
+     "kpId": "math.g3.v1.u06.k010",
+     "name": "求一个数的几分之几（问题解决）",
+     "lessonId": "math.g3.v1.u06.l06"
+    }
+   ]
+  },
+  {
+   "unitId": "u07",
+   "title": "复习与关联",
+   "points": [
+    {
+     "kpId": "math.g3.v1.u07.k001",
+     "name": "多位数乘一位数的口算与笔算（复习）",
+     "lessonId": "math.g3.v1.u07.l01"
+    },
+    {
+     "kpId": "math.g3.v1.u07.k002",
+     "name": "数位理解：几个千、几个百、几个十、几个一",
+     "lessonId": "math.g3.v1.u07.l01"
+    },
+    {
+     "kpId": "math.g3.v1.u07.k003",
+     "name": "同级混合运算：从左往右依次计算",
+     "lessonId": "math.g3.v1.u07.l01"
+    },
+    {
+     "kpId": "math.g3.v1.u07.k004",
+     "name": "先乘除后加减",
+     "lessonId": "math.g3.v1.u07.l01"
+    },
+    {
+     "kpId": "math.g3.v1.u07.k005",
+     "name": "带括号的混合运算：先算括号里面的",
+     "lessonId": "math.g3.v1.u07.l01"
+    },
+    {
+     "kpId": "math.g3.v1.u07.k013",
+     "name": "数量关系与应用：比多少、几倍多几、估算",
+     "lessonId": "math.g3.v1.u07.l01"
+    },
+    {
+     "kpId": "math.g3.v1.u07.k006",
+     "name": "分数的认识：几分之几",
+     "lessonId": "math.g3.v1.u07.l02"
+    },
+    {
+     "kpId": "math.g3.v1.u07.k007",
+     "name": "同分母分数的加减",
+     "lessonId": "math.g3.v1.u07.l02"
+    },
+    {
+     "kpId": "math.g3.v1.u07.k008",
+     "name": "长度单位换算：千米、米、分米、厘米、毫米",
+     "lessonId": "math.g3.v1.u07.l03"
+    },
+    {
+     "kpId": "math.g3.v1.u07.k009",
+     "name": "质量单位：克、千克、吨及换算，合适的单位",
+     "lessonId": "math.g3.v1.u07.l03"
+    },
+    {
+     "kpId": "math.g3.v1.u07.k010",
+     "name": "线段、射线、直线，以及直角、锐角、钝角",
+     "lessonId": "math.g3.v1.u07.l04"
+    },
+    {
+     "kpId": "math.g3.v1.u07.k011",
+     "name": "搭配问题：每步选择数相乘",
+     "lessonId": "math.g3.v1.u07.l05"
+    },
+    {
+     "kpId": "math.g3.v1.u07.k012",
+     "name": "两两比赛的场次（有序配对不重复）",
+     "lessonId": "math.g3.v1.u07.l05"
+    }
+   ]
+  }
+ ]
+}

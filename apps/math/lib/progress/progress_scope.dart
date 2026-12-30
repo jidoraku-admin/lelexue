@@ -6,8 +6,9 @@ import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
 
 /// 旧键所属的册（升级前只有这一册）。
-const String kLegacyProgressEdition = 'pep';
-const String kLegacyProgressVolume = 'g3a';
+const String kLegacyProgressEdition =
+    'pep'; // edition-contract: legacy 升级前旧键固定属于人教版三上
+const String kLegacyProgressVolume = 'g3a'; // edition-contract: legacy
 
 final RegExp _codePattern = RegExp(r'^[a-z0-9]+$');
 

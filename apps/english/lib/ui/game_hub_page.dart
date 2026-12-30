@@ -7,6 +7,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../data/caption_store.dart';
 import '../data/english_assets.dart';
+import '../data/english_edition.dart';
 import '../domain/gate_round.dart';
 import '../domain/word_art_index.dart' show wordArtAssetFor;
 import '../domain/dialogue_question.dart';
@@ -211,7 +212,13 @@ class _GameHubPageState extends State<GameHubPage> {
     var offline = const <String>{};
     try {
       offline = parseHubOffline(
-        await englishBundle.loadString('assets/data/lesson_play.json'),
+        await englishBundle.loadString(
+          englishVolumeFile(
+            'assets/data/lesson_play.json',
+            'data',
+            'lesson_play.json',
+          ),
+        ),
       );
     } catch (_) {}
     if (!mounted) return;

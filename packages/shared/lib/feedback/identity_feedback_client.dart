@@ -25,6 +25,27 @@ class IdentityFeedbackClient implements FeedbackClient {
   final String? Function() sessionToken;
   final Map<String, String> extraHeaders;
 
+  /// 服务端只收 [A-Za-z0-9_.:-]（标识 ≤64、单元/课 ≤32）。把不合规字符换成 _、截断；
+  /// 全是汉字等无法保留的标识，用其内容的稳定哈希代替，避免整条反馈被 400 拒收。
+  static String? wireToken(Object? v, {int max = 64, bool allowSpace = false}) {
+    if (v == null) return null;
+    final raw = v.toString();
+    final ok = allowSpace ? RegExp(r'^[A-Za-z0-9_.:\- ]+$') : RegExp(r'^[A-Za-z0-9_.:\-]+$');
+    if (raw.isNotEmpty && raw.length <= max && ok.hasMatch(raw)) return raw;
+    final bad = allowSpace ? RegExp(r'[^A-Za-z0-9_.:\- ]') : RegExp(r'[^A-Za-z0-9_.:\-]');
+    var t = raw.replaceAll(bad, '_');
+    if (!RegExp(r'[A-Za-z0-9]').hasMatch(t)) {
+      var h = 0x811c9dc5;
+      for (final c in raw.codeUnits) {
+        h = ((h ^ c) * 0x01000193) & 0xffffffff;
+      }
+      t = 'x${h.toRadixString(16)}';
+    } else {
+      t = t.replaceAll(RegExp(r'_+'), '_');
+    }
+    return t.length > max ? t.substring(0, max) : t;
+  }
+
   /// 客户端字段到服务端小驼峰 JSON（recentOps 为 {type,option}，role 不上传）。
   static Map<String, Object?> toWire(FeedbackSubmission s) {
     final j = s.toJson();
@@ -38,9 +59,9 @@ class IdentityFeedbackClient implements FeedbackClient {
     final m = <String, Object?>{
       'targetKind': j['target_kind'],
       'subject': j['subject'],
-      'unit': j['unit'],
-      'lesson': j['lesson'],
-      'targetId': j['target_id'],
+      'unit': wireToken(j['unit'], max: 32, allowSpace: true),
+      'lesson': wireToken(j['lesson'], max: 32, allowSpace: true),
+      'targetId': wireToken(j['target_id']),
       'positionSec': j['position_sec'],
       'kind': j['kind'],
       'wrongTarget': j['wrong_target'],
@@ -49,7 +70,7 @@ class IdentityFeedbackClient implements FeedbackClient {
       'textbookPage': j['textbook_page'],
       'reasons': j['reasons'],
       'rating': j['rating'],
-      'sceneId': j['scene_id'],
+      'sceneId': wireToken(j['scene_id']),
       'recentOps': ops,
       'text': j['text'],
       'appVersion': j['app_version'],

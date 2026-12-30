@@ -1,4 +1,5 @@
 import '../data/english_assets.dart';
+import '../data/english_edition.dart';
 
 import 'dart:async';
 
@@ -572,8 +573,10 @@ class _UnitMapPageState extends State<UnitMapPage> {
                               ),
                             ),
                           ),
-                          // 知识点动画讲解目前只有 Unit 1（EN-T-209）。
-                          if (widget.assetPath.endsWith('unit1.json')) ...[
+                          // 知识点动画讲解：只有当前册 index.json 声明了 concepts 的单元才有（EN-T-209）。
+                          if (englishConceptUnitAssets.contains(
+                            widget.assetPath,
+                          )) ...[
                             entry(
                               child: LxButton.secondary(
                                 key: const ValueKey<String>('concept-entry'),

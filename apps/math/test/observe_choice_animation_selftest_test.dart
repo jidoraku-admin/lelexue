@@ -61,10 +61,10 @@ void main() {
       // 答错后提示，再答对。
       await tester.tap(find.byKey(Key('option-${item.distractors.first}')));
       await tester.pump();
-      expect(find.text(item.hint!), findsOneWidget);
+      expect(find.textContaining(item.hint!), findsOneWidget);
       await tester.tap(find.byKey(Key('option-${item.answer}')));
       await tester.pump();
-      expect(find.text(item.hint!), findsNothing);
+      expect(find.textContaining(item.hint!), findsNothing);
       expect(find.byKey(const Key('feedback')), findsOneWidget);
     });
   }

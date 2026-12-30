@@ -3,7 +3,7 @@
     "format": "question-model v1（MA-34；2★ 应用题，规则见 docs/product/math-2star-3star-draft.md）",
     "subject": "math",
     "unit": "第 6 单元 分数的初步认识（人教版三年级上册）",
-    "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；10 个知识点各 6 题共 60 题；status=draft，发布需真人题库审核（0016）；MA-34 第 5 批（第 6 单元），第 1 单元与第 7 单元后续批次导入"
+    "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；10 个知识点各 6 题共 60 题；status=draft，发布需真人题库审核（0016）；MA-34 第 5 批（第 6 单元），第 1 单元与第 7 单元后续批次导入；MA-222 补 k011 3 题（共 63 题）"
   },
   "items": [
     {
@@ -2697,6 +2697,141 @@
       },
       "explanation": {
         "text": "30 ÷ 5 = 6（个），30 − 6 = 24（个）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a061",
+      "legacyId": "math.g3.v1.u06.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k011"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "半小时是 1 小时的几分之几？"
+      },
+      "options": [
+        {
+          "text": "1/2"
+        },
+        {
+          "text": "1/30"
+        },
+        {
+          "text": "2/1"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：1 小时平均分成 2 份，每份是半小时。"
+      },
+      "explanation": {
+        "text": "半小时是 1 小时平均分成 2 份中的 1 份，是 1/2 小时。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a062",
+      "legacyId": "math.g3.v1.u06.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k011"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "1 小时的 1/12 是多少分钟？"
+      },
+      "options": [
+        {
+          "text": "12 分钟"
+        },
+        {
+          "text": "60 分钟"
+        },
+        {
+          "text": "5 分钟"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：1 小时是 60 分钟，平均分成 12 份。"
+      },
+      "explanation": {
+        "text": "60 分钟平均分成 12 份，每份 5 分钟，所以 1/12 小时是 5 分钟。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a063",
+      "legacyId": "math.g3.v1.u06.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k011"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "1 米的 3/10 是几分米？"
+      },
+      "options": [
+        {
+          "text": "3 分米"
+        },
+        {
+          "text": "10 分米"
+        },
+        {
+          "text": "30 分米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：1 米是 10 分米，把它平均分成 10 份。"
+      },
+      "explanation": {
+        "text": "1 米是 10 分米，平均分成 10 份，每份 1 分米，3 份是 3 分米。"
       },
       "source": {
         "origin": "original",

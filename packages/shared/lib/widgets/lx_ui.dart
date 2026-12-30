@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../feedback/feedback_sound.dart';
 import '../feedback/feedback_tones.dart';
+import '../progress/lesson_lamps.dart' show lessonUnlockAllBuild;
 import 'lesson_phase_tabs.dart';
 import 'lx_frame.dart';
 import 'mascot.dart' show brandAssetPath;
@@ -76,10 +77,10 @@ class LxColors {
   }
 
   static LinearGradient subjectGradient(String subject) => LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: gradientOf(subject),
-  );
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: gradientOf(subject),
+      );
 
   static const LinearGradient brandGradient = LinearGradient(
     begin: Alignment.topCenter,
@@ -143,17 +144,16 @@ class LxTheme {
   static const String fontFamily = 'packages/shared/NotoSansSC';
 
   static ThemeData theme() {
-    final scheme =
-        ColorScheme.fromSeed(
-          seedColor: LxColors.brandStart,
-          brightness: Brightness.light,
-        ).copyWith(
-          primary: LxColors.brandEdge,
-          onPrimary: Colors.white,
-          surface: Colors.white,
-          onSurface: LxColors.text,
-          error: LxColors.error,
-        );
+    final scheme = ColorScheme.fromSeed(
+      seedColor: LxColors.brandStart,
+      brightness: Brightness.light,
+    ).copyWith(
+      primary: LxColors.brandEdge,
+      onPrimary: Colors.white,
+      surface: Colors.white,
+      onSurface: LxColors.text,
+      error: LxColors.error,
+    );
     return ThemeData(
       fontFamily: fontFamily,
       colorScheme: scheme,
@@ -356,13 +356,13 @@ class LxButton extends StatefulWidget {
     bool expand = true,
     bool shrinkLabel = false,
   }) : this._(
-         key: key,
-         label: label,
-         onPressed: onPressed,
-         kind: _LxButtonKind.primary,
-         expand: expand,
-         shrinkLabel: shrinkLabel,
-       );
+          key: key,
+          label: label,
+          onPressed: onPressed,
+          kind: _LxButtonKind.primary,
+          expand: expand,
+          shrinkLabel: shrinkLabel,
+        );
 
   const LxButton.secondary({
     Key? key,
@@ -370,12 +370,12 @@ class LxButton extends StatefulWidget {
     required VoidCallback? onPressed,
     bool expand = true,
   }) : this._(
-         key: key,
-         label: label,
-         onPressed: onPressed,
-         kind: _LxButtonKind.secondary,
-         expand: expand,
-       );
+          key: key,
+          label: label,
+          onPressed: onPressed,
+          kind: _LxButtonKind.secondary,
+          expand: expand,
+        );
 
   const LxButton.subject(
     String code, {
@@ -384,13 +384,13 @@ class LxButton extends StatefulWidget {
     required VoidCallback? onPressed,
     bool expand = true,
   }) : this._(
-         key: key,
-         label: label,
-         onPressed: onPressed,
-         kind: _LxButtonKind.subject,
-         subject: code,
-         expand: expand,
-       );
+          key: key,
+          label: label,
+          onPressed: onPressed,
+          kind: _LxButtonKind.subject,
+          subject: code,
+          expand: expand,
+        );
 
   final String label;
   final VoidCallback? onPressed;
@@ -426,9 +426,9 @@ class _LxButtonState extends State<LxButton> {
     final edge = switch (widget.kind) {
       _LxButtonKind.primary => LxColors.brandEdge,
       _LxButtonKind.subject => Color.alphaBlend(
-        const Color(0x55000000),
-        LxColors.gradientOf(widget.subject!).last,
-      ),
+          const Color(0x55000000),
+          LxColors.gradientOf(widget.subject!).last,
+        ),
       _LxButtonKind.secondary => LxColors.outline,
     };
     final depth = _down ? LxTheme.pressedDepth : LxTheme.edgeDepth;
@@ -455,9 +455,8 @@ class _LxButtonState extends State<LxButton> {
         color: secondary ? Colors.white : null,
         gradient: gradient,
         borderRadius: BorderRadius.circular(LxTheme.buttonRadius),
-        border: secondary
-            ? Border.all(color: LxColors.outline, width: 2)
-            : null,
+        border:
+            secondary ? Border.all(color: LxColors.outline, width: 2) : null,
       ),
       child: widget.expand ? shrunk : Center(widthFactor: 1, child: shrunk),
     );
@@ -472,8 +471,7 @@ class _LxButtonState extends State<LxButton> {
       child: face,
     );
     final screenW = MediaQuery.maybeOf(context)?.size.width ?? 0;
-    final capWide = widget.expand &&
-        screenW >= LxTheme.desktopBreakpoint;
+    final capWide = widget.expand && screenW >= LxTheme.desktopBreakpoint;
     final button = Semantics(
       button: true,
       enabled: enabled,
@@ -533,27 +531,27 @@ class LxIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Tooltip(
-    message: tooltip,
-    child: _Pressable(
-      onTap: onPressed,
-      semanticLabel: tooltip,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-        child: Center(
-          child: Container(
-            width: LxTheme.iconButtonSize,
-            height: LxTheme.iconButtonSize,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
-              boxShadow: LxColors.cardShadow,
+        message: tooltip,
+        child: _Pressable(
+          onTap: onPressed,
+          semanticLabel: tooltip,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            child: Center(
+              child: Container(
+                width: LxTheme.iconButtonSize,
+                height: LxTheme.iconButtonSize,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(14),
+                  boxShadow: LxColors.cardShadow,
+                ),
+                child: Icon(icon, color: color, size: 24),
+              ),
             ),
-            child: Icon(icon, color: color, size: 24),
           ),
         ),
-      ),
-    ),
-  );
+      );
 }
 
 /// 进度显示用：已学 N / M（不出现「落后」「未完成」，§8）。
@@ -702,22 +700,22 @@ class SubjectGradientCard extends StatelessWidget {
       ],
     );
     Widget starBadge() => Semantics(
-      label: '星星 $stars',
-      child: ExcludeSemantics(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.star_rounded, size: 16, color: Colors.white),
-            const SizedBox(width: 2),
-            Text('$stars',
-                style: const TextStyle(
-                    fontSize: 14,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800)),
-          ],
-        ),
-      ),
-    );
+          label: '星星 $stars',
+          child: ExcludeSemantics(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.star_rounded, size: 16, color: Colors.white),
+                const SizedBox(width: 2),
+                Text('$stars',
+                    style: const TextStyle(
+                        fontSize: 14,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800)),
+              ],
+            ),
+          ),
+        );
     final showStars = started && stars > 0;
     final showMastered = started && mastered > 0;
     final foot = Column(
@@ -999,7 +997,16 @@ class UnitTile extends StatelessWidget {
     this.stars,
     this.current = false,
     this.lights,
+    this.lightsApplicable,
+    this.unlockAll = lessonUnlockAllBuild,
   });
+
+  /// [学, 练, 闯] 三盏灯各自是否存在（来自 LessonLampState.applicableFlags）；
+  /// 不存在的灯整个不画（如没有闯的课只显示学、练两盏）。null＝全部存在。
+  final List<bool>? lightsApplicable;
+
+  /// 测试站（LELEXUE_UNLOCK_ALL）：不显示锁，未开放的单元也可点。
+  final bool unlockAll;
 
   final String subject;
   final String title;
@@ -1016,16 +1023,16 @@ class UnitTile extends StatelessWidget {
   final List<bool>? lights;
 
   String get _statusText => switch (status) {
-    UnitStatus.notStarted => '未开始',
-    UnitStatus.inProgress => '进行中',
-    UnitStatus.done => '已完成',
-    UnitStatus.locked => '未开放',
-  };
+        UnitStatus.notStarted => '未开始',
+        UnitStatus.inProgress => '进行中',
+        UnitStatus.done => '已完成',
+        UnitStatus.locked => '未开放',
+      };
 
   @override
   Widget build(BuildContext context) {
     final color = LxColors.subjectColor(subject);
-    final locked = status == UnitStatus.locked;
+    final locked = status == UnitStatus.locked && !unlockAll;
     final tag = switch (status) {
       UnitStatus.done => (LxColors.correctBg, LxColors.correct),
       UnitStatus.inProgress => (LxColors.subjectTint(subject), color),
@@ -1073,7 +1080,12 @@ class UnitTile extends StatelessWidget {
                   ),
                 ),
                 if (stars != null) LxStars(count: stars!),
-                if (lights != null) _Lights(on: lights!, color: color),
+                if (lights != null)
+                  _Lights(
+                    on: lights!,
+                    applicable: lightsApplicable,
+                    color: color,
+                  ),
               ],
             ),
           ),
@@ -1139,59 +1151,63 @@ class LxStars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: '$count 星',
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (var i = 0; i < total; i++)
-          Icon(
-            Icons.star_rounded,
-            size: size,
-            color: i < count ? LxColors.sun : LxColors.starOff,
-          ),
-      ],
-    ),
-  );
+        label: '$count 星',
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = 0; i < total; i++)
+              Icon(
+                Icons.star_rounded,
+                size: size,
+                color: i < count ? LxColors.sun : LxColors.starOff,
+              ),
+          ],
+        ),
+      );
 }
 
 class _Lights extends StatelessWidget {
-  const _Lights({required this.on, required this.color});
+  const _Lights({required this.on, required this.color, this.applicable});
 
   final List<bool> on;
+  final List<bool>? applicable;
   final Color color;
 
   static const _names = ['学', '练', '闯'];
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 4),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (var i = 0; i < on.length && i < 3; i++)
-          Padding(
-            padding: const EdgeInsets.only(right: 6),
-            child: Container(
-              width: 20,
-              height: 20,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: on[i] ? color : LxColors.starOff,
-              ),
-              child: Text(
-                _names[i],
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                  color: Colors.white,
+        padding: const EdgeInsets.only(top: 4),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = 0; i < on.length && i < 3; i++)
+              if (applicable == null ||
+                  i >= applicable!.length ||
+                  applicable![i])
+                Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: Container(
+                    width: 20,
+                    height: 20,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: on[i] ? color : LxColors.starOff,
+                    ),
+                    child: Text(
+                      _names[i],
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          ),
-      ],
-    ),
-  );
+          ],
+        ),
+      );
 }
 
 /// 学→练→闯环节指示条（S-76-c）：默认只是指示（不可点，读屏播报「第几步，共三步」）；
@@ -1206,19 +1222,15 @@ class LessonPhaseStrip extends StatefulWidget {
     this.onSelect,
     this.showHints = false,
     this.lockedSlots = const {},
-    this.unlockAll = lessonStripUnlockAllBuild,
+    this.hiddenSlots = const {},
+    this.unlockAll = lessonUnlockAllBuild,
   });
 
-  /// 构建时 `--dart-define=LELEXUE_UNLOCK_ALL=true`（测试站）：学练闯一律不画锁、不弹「先学完再练」。
-  static const lessonStripUnlockAllBuild = bool.fromEnvironment(
-    'LELEXUE_UNLOCK_ALL',
-  );
+  /// 本课不存在的环节（如没有闯）：药丸整个不出现，不是灰色或锁住。
+  final Set<int> hiddenSlots;
 
-  /// 全开：不画任何锁（含 [lockedSlots] 与 [showHints] 的灰锁）。
+  /// 测试站：不画锁、不弹锁提示。
   final bool unlockAll;
-
-  bool _showLock(int i) =>
-      !unlockAll && ((showHints && i > phase) || lockedSlots.contains(i));
 
   /// 带小锁的药丸序号（0 学、1 练、2 闯）；只画锁，点击由 [onSelect] 自行处理。
   final Set<int> lockedSlots;
@@ -1230,6 +1242,9 @@ class LessonPhaseStrip extends StatefulWidget {
   final int phase;
   final ValueChanged<int>? onSelect;
   final bool showHints;
+
+  bool _showLock(int i) =>
+      !unlockAll && ((showHints && i > phase) || lockedSlots.contains(i));
 
   @override
   State<LessonPhaseStrip> createState() => _LessonPhaseStripState();
@@ -1325,22 +1340,20 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
     final color = LxColors.subjectColor(subject);
     final interactive = widget.onSelect != null || widget.showHints;
     final hinting = _entry != null;
+    final shown = [
+      for (var i = 0; i < 3; i++)
+        if (!widget.hiddenSlots.contains(i)) i,
+    ];
     return Row(
       children: [
-        for (var i = 0; i < 3; i++)
+        for (final i in shown)
           Expanded(
             child: Semantics(
               button: interactive,
               selected: i == phase,
               label:
-                  '第 ${i + 1} 步，共 3 步：${LessonScaffold.phases[i]}'
-                  '${i == phase
-                      ? "，当前"
-                      : i < phase
-                      ? "，已完成"
-                      : widget._showLock(i)
-                      ? "，未解锁"
-                      : ""}',
+                  '第 ${shown.indexOf(i) + 1} 步，共 ${shown.length} 步：${LessonScaffold.phases[i]}'
+                  '${i == phase ? "，当前" : i < phase ? "，已完成" : widget._showLock(i) ? "，未解锁" : ""}',
               excludeSemantics: true,
               child: CompositedTransformTarget(
                 link: _links[i],
@@ -1352,14 +1365,14 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
                     builder: (context, child) => Container(
                       key: Key('lesson-phase-$i'),
                       height: 32,
-                      margin: EdgeInsets.only(right: i < 2 ? 8 : 0),
+                      margin: EdgeInsets.only(right: i != shown.last ? 8 : 0),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: i == phase
                             ? color
                             : i < phase
-                            ? LxColors.subjectTint(subject)
-                            : Colors.white,
+                                ? LxColors.subjectTint(subject)
+                                : Colors.white,
                         borderRadius: BorderRadius.circular(16),
                         border: hinting && i == phase
                             ? Border.all(
@@ -1421,7 +1434,15 @@ class LessonScaffold extends StatelessWidget {
     this.feedback,
     this.report,
     this.onPhaseSelect,
+    this.hiddenPhases = const {},
+    this.showPhases = true,
   });
+
+  /// false 时不画「学、练、闯」环节条（学科总览页用，与数学学科页一致）。
+  final bool showPhases;
+
+  /// 本课不存在的环节序号（如没有闯：{2}）。登记了 [LessonPhaseNav] 时以其 states 为准。
+  final Set<int> hiddenPhases;
 
   /// 页头进度「第 N / M ▢」里的量词（题、屏、组、关…）。进度只在页头画一处，页内不再重复。
   final String stepUnit;
@@ -1462,11 +1483,17 @@ class LessonScaffold extends StatelessWidget {
         subject: subject,
         phase: phase,
         onSelect: onPhaseSelect,
+        hiddenSlots: hiddenPhases,
       );
     }
     final nav = LessonPhaseNav.active;
     if (nav == null) {
-      return LessonPhaseStrip(subject: subject, phase: phase, showHints: true);
+      return LessonPhaseStrip(
+        subject: subject,
+        phase: phase,
+        showHints: true,
+        hiddenSlots: hiddenPhases,
+      );
     }
     return LessonPhaseTabs(
       subject: subject,
@@ -1495,8 +1522,8 @@ class LessonScaffold extends StatelessWidget {
                   children: [
                     LxIconButton(
                       key: const Key('lesson-close'),
-                      icon: Icons.close_rounded,
-                      tooltip: '退出',
+                      icon: Icons.arrow_back_rounded,
+                      tooltip: '返回',
                       onPressed: onClose,
                     ),
                     Expanded(
@@ -1510,10 +1537,11 @@ class LessonScaffold extends StatelessWidget {
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: _phaseBar(context),
-              ),
+              if (showPhases)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: _phaseBar(context),
+                ),
               if (total > 0)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -1693,13 +1721,13 @@ class FeedbackSheet extends StatelessWidget {
   });
 
   const FeedbackSheet.correct({Key? key, String message = '', Widget? mascot})
-    : this._(
-        key: key,
-        correctAnswer: true,
-        title: '✓ 答对了！',
-        message: message,
-        mascot: mascot,
-      );
+      : this._(
+          key: key,
+          correctAnswer: true,
+          title: '✓ 答对了！',
+          message: message,
+          mascot: mascot,
+        );
 
   const FeedbackSheet.explain({
     Key? key,
@@ -1708,13 +1736,13 @@ class FeedbackSheet extends StatelessWidget {
     String title = '我们一起看看',
     Widget? mascot,
   }) : this._(
-         key: key,
-         correctAnswer: false,
-         title: title,
-         message: message,
-         mascot: mascot,
-         onContinue: onContinue,
-       );
+          key: key,
+          correctAnswer: false,
+          title: title,
+          message: message,
+          mascot: mascot,
+          onContinue: onContinue,
+        );
 
   final bool correctAnswer;
   final String title;
@@ -1724,68 +1752,68 @@ class FeedbackSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-    decoration: BoxDecoration(
-      color: correctAnswer ? LxColors.correctBg : LxColors.explainBg,
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-    ),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+        decoration: BoxDecoration(
+          color: correctAnswer ? LxColors.correctBg : LxColors.explainBg,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (mascot != null) ...[
-              SizedBox(width: 56, height: 56, child: mascot),
-              const SizedBox(width: 12),
-            ],
-            Expanded(
-              // S-76-d：反馈标题与讲解合成一条 liveRegion，读屏弹出即读。
-              child: Semantics(
-                liveRegion: true,
-                container: true,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _SheetCue(
-                      correct: correctAnswer,
-                      child: Text(
-                        title,
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
-                          color: correctAnswer
-                              ? LxColors.correct
-                              : LxColors.text,
+            Row(
+              children: [
+                if (mascot != null) ...[
+                  SizedBox(width: 56, height: 56, child: mascot),
+                  const SizedBox(width: 12),
+                ],
+                Expanded(
+                  // S-76-d：反馈标题与讲解合成一条 liveRegion，读屏弹出即读。
+                  child: Semantics(
+                    liveRegion: true,
+                    container: true,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _SheetCue(
+                          correct: correctAnswer,
+                          child: Text(
+                            title,
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              color: correctAnswer
+                                  ? LxColors.correct
+                                  : LxColors.text,
+                            ),
+                          ),
                         ),
-                      ),
+                        if (message.isNotEmpty)
+                          Text(
+                            message,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              color: LxColors.text,
+                            ),
+                          ),
+                      ],
                     ),
-                    if (message.isNotEmpty)
-                      Text(
-                        message,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          color: LxColors.text,
-                        ),
-                      ),
-                  ],
+                  ),
                 ),
-              ),
+              ],
             ),
+            if (onContinue != null) ...[
+              const SizedBox(height: 12),
+              LxButton.primary(
+                key: const Key('feedback-continue'),
+                label: '我知道了',
+                onPressed: onContinue,
+              ),
+            ],
           ],
         ),
-        if (onContinue != null) ...[
-          const SizedBox(height: 12),
-          LxButton.primary(
-            key: const Key('feedback-continue'),
-            label: '我知道了',
-            onPressed: onContinue,
-          ),
-        ],
-      ],
-    ),
-  );
+      );
 }
 
 /// 反馈面板的视听提示（S-73-b）：标题弹跳（答对）或抖动（答错）、播放默认音效，
@@ -1921,66 +1949,68 @@ class ResultScaffold extends StatelessWidget {
           constraints: BoxConstraints(
             maxWidth: LxTheme.contentWidthFor(MediaQuery.sizeOf(context).width),
           ),
-          child: LxTheme.ultraScaled(context, SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottomBarHeight),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (mascot != null) SizedBox(height: 140, child: mascot),
-                const SizedBox(height: 8),
-                Text(
-                  headline,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w800,
-                    color: LxColors.text,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                const Center(child: LxStars(count: 3, size: 40)),
-                const SizedBox(height: 16),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 8,
-                  runSpacing: 8,
+          child: LxTheme.ultraScaled(
+              context,
+              SingleChildScrollView(
+                padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottomBarHeight),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (final name in shown) _Pill(text: name, star: true),
-                    if (rest > 0) _Pill(text: '还有 $rest 个'),
-                  ],
-                ),
-                if (principle != null && principle!.isNotEmpty) ...[
-                  const SizedBox(height: 16),
-                  LxCard(
-                    color: LxColors.explainBg,
-                    child: Text(
-                      '你刚才用到的道理：$principle',
+                    if (mascot != null) SizedBox(height: 140, child: mascot),
+                    const SizedBox(height: 8),
+                    Text(
+                      headline,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
-                        fontSize: 16,
+                        fontSize: 26,
+                        fontWeight: FontWeight.w800,
                         color: LxColors.text,
                       ),
                     ),
-                  ),
-                ],
-                if (rewardLine != null && rewardLine!.isNotEmpty) ...[
-                  const SizedBox(height: 16),
-                  Text(
-                    rewardLine!,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      color: LxColors.textSecondary,
+                    const SizedBox(height: 12),
+                    const Center(child: LxStars(count: 3, size: 40)),
+                    const SizedBox(height: 16),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final name in shown) _Pill(text: name, star: true),
+                        if (rest > 0) _Pill(text: '还有 $rest 个'),
+                      ],
                     ),
-                  ),
-                ],
-                const SizedBox(height: 24),
-                LxButton.primary(label: primaryLabel, onPressed: onPrimary),
-                const SizedBox(height: 12),
-                LxButton.secondary(label: '看看成长', onPressed: onGrowth),
-              ],
-            ),
-          )),
+                    if (principle != null && principle!.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      LxCard(
+                        color: LxColors.explainBg,
+                        child: Text(
+                          '你刚才用到的道理：$principle',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            color: LxColors.text,
+                          ),
+                        ),
+                      ),
+                    ],
+                    if (rewardLine != null && rewardLine!.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      Text(
+                        rewardLine!,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: LxColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 24),
+                    LxButton.primary(label: primaryLabel, onPressed: onPrimary),
+                    const SizedBox(height: 12),
+                    LxButton.secondary(label: '看看成长', onPressed: onGrowth),
+                  ],
+                ),
+              )),
         ),
       ),
     );
@@ -1995,21 +2025,23 @@ class _Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(16),
-      boxShadow: LxColors.cardShadow,
-    ),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (star) const Icon(Icons.star_rounded, size: 18, color: LxColors.sun),
-        if (star) const SizedBox(width: 4),
-        Text(text, style: const TextStyle(fontSize: 16, color: LxColors.text)),
-      ],
-    ),
-  );
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: LxColors.cardShadow,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (star)
+              const Icon(Icons.star_rounded, size: 18, color: LxColors.sun),
+            if (star) const SizedBox(width: 4),
+            Text(text,
+                style: const TextStyle(fontSize: 16, color: LxColors.text)),
+          ],
+        ),
+      );
 }
 
 /// 空状态、出错：插画槽（吉祥物对应姿势）＋一句话＋可选一个按钮。
@@ -2029,30 +2061,32 @@ class LxEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (illustration != null)
-            SizedBox(width: 160, height: 160, child: illustration),
-          const SizedBox(height: 16),
-          Text(
-            message,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 18, color: LxColors.textSecondary),
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (illustration != null)
+                SizedBox(width: 160, height: 160, child: illustration),
+              const SizedBox(height: 16),
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    fontSize: 18, color: LxColors.textSecondary),
+              ),
+              if (actionLabel != null) ...[
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: 240,
+                  child: LxButton.primary(
+                      label: actionLabel!, onPressed: onAction),
+                ),
+              ],
+            ],
           ),
-          if (actionLabel != null) ...[
-            const SizedBox(height: 24),
-            SizedBox(
-              width: 240,
-              child: LxButton.primary(label: actionLabel!, onPressed: onAction),
-            ),
-          ],
-        ],
-      ),
-    ),
-  );
+        ),
+      );
 }
 
 /// 静态骨架灰块（不闪烁）；超过 1 秒才显示，之前为空。
@@ -2096,17 +2130,17 @@ class _LxSkeletonState extends State<LxSkeleton> {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: widget.width,
-    height: widget.height,
-    child: _show
-        ? DecoratedBox(
-            decoration: BoxDecoration(
-              color: const Color(0xFFE6EAF4),
-              borderRadius: BorderRadius.circular(LxTheme.cardRadius),
-            ),
-          )
-        : null,
-  );
+        width: widget.width,
+        height: widget.height,
+        child: _show
+            ? DecoratedBox(
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE6EAF4),
+                  borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+                ),
+              )
+            : null,
+      );
 }
 
 /// 圆角 16 填充输入框：浅灰底、无下划线、左侧图标；错误提示在框下方一行红褐字，不弹窗。
@@ -2132,43 +2166,43 @@ class LxTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      TextField(
-        controller: controller,
-        obscureText: obscureText,
-        keyboardType: keyboardType,
-        onChanged: onChanged,
-        style: const TextStyle(fontSize: 18, color: LxColors.text),
-        decoration: InputDecoration(
-          hintText: hint,
-          hintStyle: const TextStyle(color: LxColors.textSecondary),
-          prefixIcon: icon == null
-              ? null
-              : Icon(icon, color: LxColors.textSecondary),
-          filled: true,
-          fillColor: const Color(0xFFEEF1F8),
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 16,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: controller,
+            obscureText: obscureText,
+            keyboardType: keyboardType,
+            onChanged: onChanged,
+            style: const TextStyle(fontSize: 18, color: LxColors.text),
+            decoration: InputDecoration(
+              hintText: hint,
+              hintStyle: const TextStyle(color: LxColors.textSecondary),
+              prefixIcon: icon == null
+                  ? null
+                  : Icon(icon, color: LxColors.textSecondary),
+              filled: true,
+              fillColor: const Color(0xFFEEF1F8),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 16,
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
+              ),
+            ),
           ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
-            borderSide: BorderSide.none,
-          ),
-        ),
-      ),
-      if (errorText != null && errorText!.isNotEmpty)
-        Padding(
-          padding: const EdgeInsets.only(top: 6, left: 4),
-          child: Text(
-            errorText!,
-            key: const Key('lx-field-error'),
-            style: const TextStyle(fontSize: 14, color: LxColors.error),
-          ),
-        ),
-    ],
-  );
+          if (errorText != null && errorText!.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 6, left: 4),
+              child: Text(
+                errorText!,
+                key: const Key('lx-field-error'),
+                style: const TextStyle(fontSize: 14, color: LxColors.error),
+              ),
+            ),
+        ],
+      );
 }
 
 /// 课内进度条：吉祥物头像游标（S-58-e）。
@@ -2242,15 +2276,15 @@ class LessonProgressBar extends StatelessWidget {
   }
 
   Widget _cursorDot(String subject) => Center(
-    child: Container(
-      key: const Key('lesson-cursor-dot'),
-      width: 16,
-      height: 16,
-      decoration: BoxDecoration(
-        color: LxColors.subjectColor(subject),
-        shape: BoxShape.circle,
-        border: Border.all(color: Colors.white, width: 2),
-      ),
-    ),
-  );
+        child: Container(
+          key: const Key('lesson-cursor-dot'),
+          width: 16,
+          height: 16,
+          decoration: BoxDecoration(
+            color: LxColors.subjectColor(subject),
+            shape: BoxShape.circle,
+            border: Border.all(color: Colors.white, width: 2),
+          ),
+        ),
+      );
 }
