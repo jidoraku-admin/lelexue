@@ -445,6 +445,9 @@ class _LearnPageState extends State<LearnPage> {
       report: chineseReportButton(
         targetId: 'learn',
         kind: FeedbackTargetKind.game,
+        // 带上课和第几屏：反馈收到后能对到具体哪一屏（单元由学习位置补）。
+        lesson: '${widget.lesson.lesson}',
+        sceneId: () => 'learn:s${_i + 1}',
       ),
       phase: 0,
       step: _i + 1,
@@ -678,6 +681,7 @@ class KnowledgeCardBookPage extends StatelessWidget {
       report: chineseReportButton(
         targetId: 'learn',
         kind: FeedbackTargetKind.game,
+        sceneId: () => 'learn:cards',
       ),
       phase: 0,
       onClose: () => Navigator.maybeOf(context)?.maybePop(),

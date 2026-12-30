@@ -149,7 +149,7 @@ class _RuinPuzzlePageState extends State<RuinPuzzlePage> {
           step: r.index,
           total: r.total,
           onClose: close,
-          report: englishReportButton(gameId: 'ruin_puzzle'),
+          report: englishReportButton(gameId: 'ruin_puzzle', questionId: r.current.id),
           body: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
