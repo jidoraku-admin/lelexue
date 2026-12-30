@@ -85,9 +85,12 @@ class _ReadingPageState extends State<ReadingPage> {
           final ans = q.answerIndex >= 0 && q.answerIndex < q.options.length
               ? q.options[q.answerIndex]
               : null;
+          final why = q.why;
           _feedback = ans == null
               ? '再读一读短文，点「我知道了」，这题稍后再来一次'
-              : '这题的答案是「$ans」。再读一读短文，点「我知道了」，这题稍后再来一次';
+              : why == null
+              ? '这题的答案是「$ans」。再读一读短文，点「我知道了」，这题稍后再来一次'
+              : '这题的答案是「$ans」。$why点「我知道了」，这题稍后再来一次';
       }
     });
   }

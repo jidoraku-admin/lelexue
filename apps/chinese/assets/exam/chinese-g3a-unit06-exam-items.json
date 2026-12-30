@@ -3,7 +3,7 @@
     "format": "question-model v1（单元测试专用题）",
     "subject": "chinese",
     "unit": "第 6 单元",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；每个知识点 3 题，共 42 题"
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；共 52 题，每个知识点至少 3 题（CH-225 补课后练习知识点题）"
   },
   "items": [
     {
@@ -1845,6 +1845,446 @@
       },
       "explanation": {
         "text": "关键语句常出现在一段话的开头或结尾。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e043",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "chinese.g3.v1.u06.k215"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "从课文中找“物产丰富”的依据，应当找哪类句子？"
+      },
+      "options": [
+        {
+          "text": "写作者几点钟从家里出发、几点钟到达的句子"
+        },
+        {
+          "text": "写课文里一共有几个生字、几个新词的句子"
+        },
+        {
+          "text": "写海里有很多种类的鱼和其他生物的句子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "物产丰富要找写出东西又多又多种的句子。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e044",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "chinese.g3.v1.u06.k215"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用“从……看出……”说明风景优美，下面哪一句合适？"
+      },
+      "options": [
+        {
+          "text": "从课文写得很长很长，可以看出风景特别优美"
+        },
+        {
+          "text": "从描写海水颜色、岛屿样子的句子，可以看出风景优美"
+        },
+        {
+          "text": "从课文里的生字特别多，就可以看出风景优美"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "说明风景优美，要找写景色的句子，再用“从……看出……”说。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e045",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "chinese.g3.v1.u06.k218"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "说海滨小城写了哪些景象，较好的办法是？"
+      },
+      "options": [
+        {
+          "text": "边读边列出海边、街道、庭院等不同地方的景象"
+        },
+        {
+          "text": "只读开头的一句话，就把全文都说完整、说清楚"
+        },
+        {
+          "text": "把课文里所有的生字都抄一遍，再来说有哪些景象"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "边读边列不同地方的景象，说起来才有条理。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e046",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "chinese.g3.v1.u06.k218"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "下面哪一组词语最适合用来说海滨小城的景象？"
+      },
+      "options": [
+        {
+          "text": "戈壁、骆驼、帐篷"
+        },
+        {
+          "text": "雪山、冰川、企鹅"
+        },
+        {
+          "text": "沙滩、渔船、庭院"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "海滨小城里有沙滩、渔船和人们生活的庭院。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e047",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "chinese.g3.v1.u06.k219"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "想很快找到一段话里最重要的句子，先看哪里？"
+      },
+      "options": [
+        {
+          "text": "这段话中间的所有标点符号和标点符号旁边"
+        },
+        {
+          "text": "这段话的开头和结尾"
+        },
+        {
+          "text": "这段话里最长的那个字和最长的那个词语"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "概括的句子常在段首或段尾，找到它就抓住了这段话的意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e048",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "chinese.g3.v1.u06.k221"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "说小兴安岭像“宝库”，应抓住课文中的哪类内容？"
+      },
+      "options": [
+        {
+          "text": "作者的名字、年龄和他是在哪一年写文章的"
+        },
+        {
+          "text": "课文有多少个段落、每个段落有多少句话"
+        },
+        {
+          "text": "药材、野兔等丰富的物产"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“宝库”指东西多，要抓写物产丰富的句子。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e049",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "chinese.g3.v1.u06.k221"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "说小兴安岭像“大花园”，应抓住哪类句子？"
+      },
+      "options": [
+        {
+          "text": "写四季景色又多又美的句子"
+        },
+        {
+          "text": "写作者自己姓什么、住在哪里的那一些句子"
+        },
+        {
+          "text": "写生字怎么写、笔顺是什么的那一些句子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“大花园”指景色多又美，要找写景色的句子。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e050",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "chinese.g3.v1.u06.k222"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 3,
+      "stem": {
+        "text": "“春天，柳树抽出了嫩绿的新芽。”把“抽出”换成“长出”，比一比，下面哪种说法对？"
+      },
+      "options": [
+        {
+          "text": "“长出”更好，因为字更少，读起来更简单省事"
+        },
+        {
+          "text": "两个词一点区别也没有，换一换意思完全一样"
+        },
+        {
+          "text": "“抽出”写出新芽一点点向外长的样子，更生动"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "换词比较时，“抽出”更有动感，更准确生动。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e051",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "chinese.g3.v1.u06.k225"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "默读时给每段找一句最能概括的话，把这些话连起来就是？"
+      },
+      "options": [
+        {
+          "text": "这篇课文介绍的主要内容"
+        },
+        {
+          "text": "这篇课文的生字表和这些生字的各种组词"
+        },
+        {
+          "text": "作者写这篇文章的时间和写文章时的天气"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "每段的关键语句连起来，就是课文介绍的内容。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 6 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u06.e052",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "chinese.g3.v1.u06.k225"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "要说明香港为什么被称作“璀璨的明珠”，应该联系？"
+      },
+      "options": [
+        {
+          "text": "课文的页码、字数，还有每一段的段落数"
+        },
+        {
+          "text": "各段介绍的香港的特别之处"
+        },
+        {
+          "text": "作者的姓名、住处，还有他平时爱做的事"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "称“明珠”的理由，要联系课文各段介绍的内容和特点。"
       },
       "source": {
         "origin": "original",

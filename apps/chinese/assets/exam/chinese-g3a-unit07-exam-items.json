@@ -3,7 +3,7 @@
     "format": "question-model v1（单元测试专用题）",
     "subject": "chinese",
     "unit": "第 7 单元",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；每个知识点 3 题，共 33 题"
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；共 46 题（CH-225 补课后练习与古诗默写知识点题）"
   },
   "items": [
     {
@@ -1321,6 +1321,714 @@
       "source": {
         "origin": "original",
         "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e034",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k212",
+        "chinese.g3.v1.u07.k225"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "默写《望天门山》，“碧水东流至此____”，空里应填哪个字？"
+      },
+      "options": [
+        {
+          "text": "回"
+        },
+        {
+          "text": "因"
+        },
+        {
+          "text": "团"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“至此回”指江水到此处回旋；因、团是形近字。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e035",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k212",
+        "chinese.g3.v1.u07.k225"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“孤____一片日边来”，下面哪个字才是《望天门山》里的字？"
+      },
+      "options": [
+        {
+          "text": "凡"
+        },
+        {
+          "text": "帆"
+        },
+        {
+          "text": "帜"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“孤帆”指一只孤单的船帆；凡、帜不是这句里的字。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e036",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k212",
+        "chinese.g3.v1.u07.k225"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“两岸青山相对出”的下一句，是下面哪一句？"
+      },
+      "options": [
+        {
+          "text": "返景入深林"
+        },
+        {
+          "text": "淡妆浓抹总相宜"
+        },
+        {
+          "text": "孤帆一片日边来"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "《望天门山》里接在后面的是“孤帆一片日边来”；另两句出自本课别的诗。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e037",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k212",
+        "chinese.g3.v1.u07.k225"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 3,
+      "stem": {
+        "text": "把词语排成《望天门山》中的一句：①楚江  ②天门  ③中断  ④开。顺序正确的是？"
+      },
+      "options": [
+        {
+          "text": "②①③④"
+        },
+        {
+          "text": "②③①④"
+        },
+        {
+          "text": "①②③④"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "排好就是“天门中断楚江开”，顺序是②③①④。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e038",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k213"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "《鹿柴》“返景入深林”中的“返景”，结合注释，指的是？"
+      },
+      "options": [
+        {
+          "text": "夕阳返照的光"
+        },
+        {
+          "text": "清晨升起的月亮"
+        },
+        {
+          "text": "山里传来的人声"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“返景”指傍晚返照的阳光。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e039",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k213"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "《望天门山》“两岸青山相对出”，想象画面，写出了？"
+      },
+      "options": [
+        {
+          "text": "青山背对着背，一座一座向远处慢慢走去了"
+        },
+        {
+          "text": "两岸只有孤零零的一座青山，立在江的中间"
+        },
+        {
+          "text": "两岸的青山相对着从两边冒出来"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“相对出”是两岸青山相对着出现，想象时抓住山、水、船。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e040",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k215"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用表格理清《大自然的声音》写了哪些声音，下面哪一行填得合理？"
+      },
+      "options": [
+        {
+          "text": "声音：小溪；来源：水声，也就是流水声音"
+        },
+        {
+          "text": "声音：水声；来源：小溪、河流"
+        },
+        {
+          "text": "声音：音乐家；来源：风声，也就是大风的声音"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "填表要写清“什么声音”和“从哪里来”，不能把两栏填反。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e041",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k215"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“鸟叫声”和“流水声”在表里要分开填，是因为它们的什么不同？"
+      },
+      "options": [
+        {
+          "text": "字数的多少，也就是名称里字数不同"
+        },
+        {
+          "text": "笔画的多少，也就是名称里笔画不同"
+        },
+        {
+          "text": "声音的来源"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "填表时每种声音要写清来源，来源不同就要分开写。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e042",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k216"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“波澜壮阔的海洋大合唱”，最适合形容哪种声音？"
+      },
+      "options": [
+        {
+          "text": "海浪汹涌起伏的声音"
+        },
+        {
+          "text": "小鸟轻轻鸣叫的声音"
+        },
+        {
+          "text": "树叶沙沙摩擦的声音"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“波澜壮阔”形容海面辽阔、浪大声势壮，用来形容海浪的声音。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e043",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k216"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“轻轻柔柔的呢喃细语”，最适合形容哪种声音？"
+      },
+      "options": [
+        {
+          "text": "雷声在天空中一阵一阵地滚过、轰隆作响"
+        },
+        {
+          "text": "大海在狂风中发出的阵阵怒吼和浪涛声"
+        },
+        {
+          "text": "微风轻轻吹过的声音"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“轻轻柔柔”“细语”说明声音很轻柔，适合形容微风。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e044",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k220"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "要说清《读不完的大书》写了哪些好玩的东西，较好的做法是？"
+      },
+      "options": [
+        {
+          "text": "按段找出来，并列出每样东西好玩在哪"
+        },
+        {
+          "text": "只读最后一段，就把全文写了什么都说清楚"
+        },
+        {
+          "text": "只数一数课文里一共有多少个词语和句子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "按段找出写了哪些东西，再说好玩在哪。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e045",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k221"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“小溪唱着歌，慢慢跑远了。”这句话生动的地方在哪里？"
+      },
+      "options": [
+        {
+          "text": "写出了小溪有多长、有多宽、有多深的样子"
+        },
+        {
+          "text": "把小溪当成人来写，说得很形象"
+        },
+        {
+          "text": "写出了小溪一共有几个名字和几种叫法"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“唱着歌”“跑远”把小溪写得像人，语言生动形象。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e046",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k221"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "想在课文里再找一句和“小溪唱着歌”写法类似的话，应选？"
+      },
+      "options": [
+        {
+          "text": "“风儿跟着树叶跳起了舞。”"
+        },
+        {
+          "text": "“今天的风很大，把树叶吹得到处都是。”"
+        },
+        {
+          "text": "“树叶是绿色的，长在高高的大树的枝头。”"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "类似的句子也把事物当成人来写，“风儿跳舞”就是。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e047",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k225"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "默写《采莲曲》，“荷叶罗裙一色____”，空里应填哪个字？"
+      },
+      "options": [
+        {
+          "text": "栽"
+        },
+        {
+          "text": "载"
+        },
+        {
+          "text": "裁"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“一色裁”是说荷叶像罗裙一样裁成同一种颜色；栽、载是形近字，不能填。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元语文园地日积月累（古诗，公有领域）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e048",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k225"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“乱入池中看不见，闻歌始觉有____来”，空里应填哪个字？"
+      },
+      "options": [
+        {
+          "text": "人"
+        },
+        {
+          "text": "入"
+        },
+        {
+          "text": "八"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“有人来”指听到歌声才知道有采莲的姑娘来了；入、八是形近字。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元语文园地日积月累（古诗，公有领域）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e049",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k225"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "下面哪一句《采莲曲》诗句没有错别字？"
+      },
+      "options": [
+        {
+          "text": "芙容向脸两边开"
+        },
+        {
+          "text": "芙蓉向脸两边开"
+        },
+        {
+          "text": "芙蓉向险两边开"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“芙蓉”是荷花，“脸”是指姑娘的脸，两个字都不能写错。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元语文园地日积月累（古诗，公有领域）",
         "generator": "manual"
       },
       "version": 1,

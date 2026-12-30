@@ -229,6 +229,11 @@
           "kpId": "math.g3.v1.u04.k012",
           "name": "编制学号：设计简单的数字编码",
           "lessonId": "math.g3.v1.u04.l08"
+        },
+        {
+          "kpId": "math.g3.v1.u04.k013",
+          "name": "用估算检验笔算结果是否合理",
+          "lessonId": "math.g3.v1.u04.l04"
         }
       ]
     },
@@ -279,6 +284,16 @@
         {
           "kpId": "math.g3.v1.u05.k009",
           "name": "数一数：图形中的角与直角",
+          "lessonId": "math.g3.v1.u05.l05"
+        },
+        {
+          "kpId": "math.g3.v1.u05.k010",
+          "name": "角的大小与张口大小有关，与边的长短无关",
+          "lessonId": "math.g3.v1.u05.l03"
+        },
+        {
+          "kpId": "math.g3.v1.u05.k011",
+          "name": "两条直线相交组成 4 个角",
           "lessonId": "math.g3.v1.u05.l05"
         }
       ]
@@ -336,6 +351,11 @@
           "kpId": "math.g3.v1.u06.k010",
           "name": "求一个数的几分之几（问题解决）",
           "lessonId": "math.g3.v1.u06.l06"
+        },
+        {
+          "kpId": "math.g3.v1.u06.k011",
+          "name": "分数表示长度和时间：分米、米尺、小时的几分之几",
+          "lessonId": "math.g3.v1.u06.l02"
         }
       ]
     },
@@ -406,6 +426,16 @@
         {
           "kpId": "math.g3.v1.u07.k012",
           "name": "两两比赛的场次（有序配对不重复）",
+          "lessonId": "math.g3.v1.u07.l05"
+        },
+        {
+          "kpId": "math.g3.v1.u07.k014",
+          "name": "用 2、5、7 组成没有重复数字的两位数",
+          "lessonId": "math.g3.v1.u07.l05"
+        },
+        {
+          "kpId": "math.g3.v1.u07.k015",
+          "name": "搭配两种方式对比：只选一种用加法，分两步用乘法",
           "lessonId": "math.g3.v1.u07.l05"
         }
       ]

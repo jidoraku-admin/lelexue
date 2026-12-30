@@ -315,23 +315,27 @@ class _LineClearPageState extends State<LineClearPage> {
             },
             builder: (context, v, _) => Opacity(
               opacity: v,
-              child: Row(
-                key: const Key('lc-ghost'),
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (var i = 0; i < cap; i++)
-                    Container(
-                      width: 28,
-                      height: 28,
-                      margin: const EdgeInsets.all(1),
-                      color: const Color(0xFF81C784),
+              // MA-302：格子多、屏幕窄（360 宽）时整体缩小，不再横向溢出。
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  key: const Key('lc-ghost'),
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < cap; i++)
+                      Container(
+                        width: 28,
+                        height: 28,
+                        margin: const EdgeInsets.all(1),
+                        color: const Color(0xFF81C784),
+                      ),
+                    const Icon(
+                      Icons.auto_awesome,
+                      size: 20,
+                      color: Color(0xFF2E7D32),
                     ),
-                  const Icon(
-                    Icons.auto_awesome,
-                    size: 20,
-                    color: Color(0xFF2E7D32),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -467,7 +471,7 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
         Padding(
           padding: const EdgeInsets.only(top: 12),
           child: Text(
-            '第 ${_index + 1} / ${widget.items.length} 关',
+            '第 ${_index + 1} / ${widget.items.length} 题',
             key: const Key('lc-progress'),
           ),
         ),
@@ -503,7 +507,7 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
                       _solved = false;
                     }),
                     child: Text(
-                      _index + 1 >= widget.items.length ? '完成' : '下一关',
+                      _index + 1 >= widget.items.length ? '完成' : '下一题',
                     ),
                   ),
                 )
