@@ -781,7 +781,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                 subtitle: practiceOpen
                     ? (steps.any((k) => !_isChoiceStep(k))
                           ? '把这一课的玩法连起来闯一闯'
-                          : '闯＝应用挑战（2★）同一关，做完两处一起打勾')
+                          : '和上面的「应用挑战」是同一关，做完一起打勾')
                     : '学完这一课再来闯',
                 onTap: () {
                   if (!practiceOpen) {
