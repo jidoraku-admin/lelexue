@@ -28,7 +28,7 @@ const CFG = {
       const ns = await s.nodes();
       for (const n of ns) if (n.click && (n.x < -1 || n.x + n.w > +W + 1)) rec.bad.push('横向出屏:' + n.t.slice(0, 12));
       const f0 = s.log.http404.length;
-      const cnt0 = await counter();
+      const cnt0 = (await counter()) + '|' + ns.filter(n => n.t && !NAV.test(n.t) && !SOUND.test(n.t)).map(n => n.t.slice(0, 14)).join(',').slice(0, 120);
       const labs = soundDone.has(cnt0) ? [] : [...new Set(ns.filter(n => n.click && SOUND.test(n.t)).map(n => n.t.split('\n')[0]))];
       if (labs.length) soundDone.add(cnt0);
       for (const lab of labs) {
