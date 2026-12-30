@@ -4,11 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/speech_player.dart';
+
 import 'package:flutter_svg/flutter_svg.dart';
+
 import '../data/english_assets.dart';
 import '../domain/learn_pictures.dart';
 import '../domain/learn_script.dart';
 import '../domain/phonics_split.dart';
+import 'lesson_scene_image.dart';
 import 'phonics_split_view.dart';
 
 /// 学习关分屏播放（EN-T-244，设计 §1）：一屏只做一件事，可上一屏、下一屏、跳过。
@@ -240,6 +243,20 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
 
   /// 每屏一排图（EN-T-702）：词图或本单元插图，没有只剩文字的屏。
   Widget _pictures(LearnScreen s) {
+    // 第 1 屏是场景屏：用本课的课图（有就不再放抽象的单元小图）。
+    if (_index == 0 &&
+        s.type == LearnScreenType.scene &&
+        lessonSceneAsset(widget.script.lessonId) != null) {
+      return Padding(
+        key: const Key('learn-pictures'),
+        padding: const EdgeInsets.only(bottom: 12),
+        child: LessonSceneImage(
+          key: const Key('learn-scene-image'),
+          lessonId: widget.script.lessonId,
+          learn: true,
+        ),
+      );
+    }
     final assets = learnPictureAssets(s, widget.script.lessonId);
     final size = assets.length == 1 ? 160.0 : 96.0;
     return Padding(
