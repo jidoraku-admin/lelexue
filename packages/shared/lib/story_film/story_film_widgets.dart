@@ -56,24 +56,25 @@ class StoryFilmCard extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child:
-                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('看故事',
-                    style: TextStyle(
-                        fontSize: UiTokens.bodyFont,
-                        color: LxColors.textSecondary)),
-                Text(f.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: LxColors.text)),
-                Text(_fmt(f.duration),
-                    style: const TextStyle(
-                        fontSize: UiTokens.bodyFont,
-                        color: LxColors.textSecondary)),
-              ]),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('看故事',
+                        style: TextStyle(
+                            fontSize: UiTokens.bodyFont,
+                            color: LxColors.textSecondary)),
+                    Text(f.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: LxColors.text)),
+                    Text(_fmt(f.duration),
+                        style: const TextStyle(
+                            fontSize: UiTokens.bodyFont,
+                            color: LxColors.textSecondary)),
+                  ]),
             ),
             const Icon(Icons.play_circle_fill,
                 color: LxColors.brandStart, size: 40),

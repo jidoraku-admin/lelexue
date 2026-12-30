@@ -191,7 +191,10 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
       if (view != null)
         Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxHeight: 200),
+            // 画面占满标题、进度条、按钮之外的剩余高度（至少 200），等比居中
+            constraints: BoxConstraints(
+                maxHeight: (MediaQuery.of(context).size.height - 330)
+                    .clamp(200.0, 640.0)),
             child: AspectRatio(
               aspectRatio: 16 / 9,
               child: Stack(fit: StackFit.expand, children: [
@@ -211,16 +214,15 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
                         _guard(b.play);
                       },
                       child: const Center(
-                        child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.play_circle_fill,
-                                  size: 64, color: LxColors.brandStart),
-                              SizedBox(height: 6),
-                              Text('点这里开始看',
-                                  style: TextStyle(
-                                      fontSize: 18, color: LxColors.text)),
-                            ]),
+                        child:
+                            Column(mainAxisSize: MainAxisSize.min, children: [
+                          Icon(Icons.play_circle_fill,
+                              size: 64, color: LxColors.brandStart),
+                          SizedBox(height: 6),
+                          Text('点这里开始看',
+                              style: TextStyle(
+                                  fontSize: 18, color: LxColors.text)),
+                        ]),
                       ),
                     ),
                   ),
