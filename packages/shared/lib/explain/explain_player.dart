@@ -89,7 +89,7 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
     try {
       final b = widget.backendFactory();
       _backend = b;
-      await b.open(uri); // 只打开，不自动播放
+      await b.open(uri).timeout(kFilmOpenTimeout); // 只打开，不自动播放
       if (_start > Duration.zero) await b.seekTo(_start); // 本课这段的起点
       if (!mounted) return;
       b.addListener(_tick);
