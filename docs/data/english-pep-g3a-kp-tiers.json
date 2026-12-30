@@ -1,52 +1,52 @@
 {
- "idSpace": "kpmap",
- "note": "草稿（总监 2026-12-30）：了解类=kp-map 里 class C；字词类 B 按同一课内（Part）并成一组。号现在是 kp-map 一侧；EN-T-840 写好 kp-idmap 后改成服务端码 english.g3.v1.uNN.kNNN。待英语线程确认。",
- "subject": "english",
- "edition": "pep-g3a",
- "aware": [
-  "en.g3a.back.app1-songs",
-  "en.g3a.back.app2-chants",
-  "en.g3a.back.app3-unit-words",
-  "en.g3a.back.app4-vocabulary",
-  "en.g3a.back.app5-expressions",
-  "en.g3a.back.app6-alphabet",
-  "en.g3a.back.revision",
-  "en.g3a.u01.a.open",
-  "en.g3a.u01.a.role-play",
-  "en.g3a.u01.b.activities",
-  "en.g3a.u02.a.open",
-  "en.g3a.u02.a.sing-play",
-  "en.g3a.u02.b.activities",
-  "en.g3a.u03.a.listen-do",
-  "en.g3a.u03.a.open",
-  "en.g3a.u03.a.survey",
-  "en.g3a.u03.b.activities",
-  "en.g3a.u04.a.activities",
-  "en.g3a.u04.a.open",
-  "en.g3a.u04.b.activities",
-  "en.g3a.u05.a.activities",
-  "en.g3a.u05.a.open",
-  "en.g3a.u05.b.activities",
-  "en.g3a.u06.a.activities",
-  "en.g3a.u06.a.open",
-  "en.g3a.u06.b.activities",
-  "en.g3a.u06.b.chant-body",
-  "en.g3a.u06.b.odd-even"
- ],
- "groups": {
-  "en-unit1-a-words": {
-   "name": "Unit 1 A 词汇组",
-   "members": [
-    "en.g3a.u01.a.words-name-nice",
-    "en.g3a.u01.a.letters-sounds"
-   ]
-  },
-  "en-unit6-a-words": {
-   "name": "Unit 6 A 词汇组",
-   "members": [
-    "en.g3a.u06.a.words-old-year",
-    "en.g3a.u06.a.letters-sounds"
-   ]
+  "idSpace": "service",
+  "note": "英语线程 2026-12-30 确认：了解类 28 点 = kp-idmap 里 class C 的全部点（开篇页、角色扮演、活动页、歌曲/chant 复习、附录等，教材只要求听、说、唱、做，不考）；字词类并组 2 组（Unit 1 A、Unit 6 A 的词汇与 Letters and sounds，同一 Part 内合计练习≥5 且每点≥1，页内练习计入）。号已换成服务端码 english.g3.v1.uNN.kNNN。",
+  "subject": "english",
+  "edition": "pep-g3a",
+  "aware": [
+    "english.g3.v1.u01.k013",
+    "english.g3.v1.u01.k016",
+    "english.g3.v1.u01.k020",
+    "english.g3.v1.u02.k011",
+    "english.g3.v1.u02.k013",
+    "english.g3.v1.u02.k017",
+    "english.g3.v1.u03.k005",
+    "english.g3.v1.u03.k012",
+    "english.g3.v1.u03.k014",
+    "english.g3.v1.u03.k018",
+    "english.g3.v1.u04.k011",
+    "english.g3.v1.u04.k012",
+    "english.g3.v1.u04.k016",
+    "english.g3.v1.u05.k011",
+    "english.g3.v1.u05.k012",
+    "english.g3.v1.u05.k016",
+    "english.g3.v1.u06.k010",
+    "english.g3.v1.u06.k011",
+    "english.g3.v1.u06.k014",
+    "english.g3.v1.u06.k016",
+    "english.g3.v1.u06.k020",
+    "english.g3.v1.u06.k021",
+    "english.g3.v1.u06.k022",
+    "english.g3.v1.u06.k023",
+    "english.g3.v1.u06.k024",
+    "english.g3.v1.u06.k025",
+    "english.g3.v1.u06.k026",
+    "english.g3.v1.u06.k027"
+  ],
+  "groups": {
+    "en-unit1-a-words": {
+      "name": "Unit 1 A 词汇组",
+      "members": [
+        "english.g3.v1.u01.k015",
+        "english.g3.v1.u01.k017"
+      ]
+    },
+    "en-unit6-a-words": {
+      "name": "Unit 6 A 词汇组",
+      "members": [
+        "english.g3.v1.u06.k015",
+        "english.g3.v1.u06.k017"
+      ]
+    }
   }
- }
 }

@@ -13,6 +13,8 @@ import 'package:lelexue_chinese/domain/radical_pick_adapter.dart';
 import 'package:lelexue_chinese/domain/textbook_toc.dart';
 import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:lelexue_chinese/entry.dart';
+import 'package:lelexue_chinese/ui/story_page.dart';
+import 'package:lelexue_chinese/data/story_loader.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -45,7 +47,8 @@ Widget _app(ProgressStorage storage, {String user = 'lesson-u'}) => MaterialApp(
     onExit: () {},
     loader: () async => _unit(1),
     onAnswer: (_) {},
-    storyLoader: (_) async => throw UnimplementedError(),
+    storyLoader: (c) async =>
+        StoryChapter(chapter: c, lesson: 'x', lines: const ['第一句', '第二句']),
     wordChainLoader: () async => _chain(1),
     masteryLoader: () async => _mastery(),
     unitLoader: (n) async => _unit(n),
@@ -185,15 +188,18 @@ void main() {
       expect(find.byKey(const ValueKey('step-match')), findsNothing);
       expect(find.byKey(const ValueKey('step-reading')), findsOneWidget);
 
-      // CH-203：本课没学完时点「闯」灯提示「先练再闯」不进课页（「先学完再练」在有学数据时出现）。
+      // 闯＝本课剧情：点「闯」灯直接打开本课剧情章，不进课页（有学数据时「练」灯才会提示「先学完再练」）。
       Finder lamp(String n) => find.descendant(
         of: find.byKey(const ValueKey('lesson-lights-2')),
         matching: find.byKey(ValueKey('lamp-tap-$n')),
       );
       await t.tap(lamp('闯'));
       await t.pump();
-      expect(find.textContaining('先练再闯'), findsOneWidget);
+      await t.pumpAndSettle();
+      expect(find.byType(StoryPage), findsOneWidget);
       expect(find.byKey(const ValueKey('lesson-title')), findsNothing);
+      t.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await t.pumpAndSettle();
       await t.pumpAndSettle(const Duration(seconds: 6));
       // 本测试没有「学」数据，练不被「先学」拦住：点「练」灯直接进课页。
       await t.tap(lamp('练'));

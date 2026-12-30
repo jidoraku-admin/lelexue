@@ -24,9 +24,8 @@ Iterable<String> _strs(Object? o) sync* {
   }
 }
 
-Iterable<String> _tokens(String s) => RegExp(
-  r"[A-Za-z']+",
-).allMatches(s).map((m) => m.group(0)!.toLowerCase());
+Iterable<String> _tokens(String s) =>
+    RegExp(r"[A-Za-z']+").allMatches(s).map((m) => m.group(0)!.toLowerCase());
 
 final _notes = RegExp(r'片\s?V\d|保留|TODO|EN-T-|复用|待片|占位|（片');
 
@@ -38,6 +37,24 @@ const _ok = <String>{
   'chant', 'project', 'self', "let's", 'mike', 'friends', 'tree', 'trees',
   'eyes', 'fresh', 'grapes', 'oranges', 'things', 'animals', 'thanks',
   'picture', 'book', 'white', 'qq', 'uu', 'vv', 'zz', 'make', //
+  // Listen and do（Unit 3 p29）的五个动作词，只做听指令，不考拼写（EN-T-830）。
+  'run', 'sleep', 'sing', 'hop', 'swim', //
+  // Unit 4 Start to read、Unit 6 Start to read / chant / odd-even（EN-T-832/834）。
+  'give',
+  'legs',
+  'wings',
+  'toes',
+  'bee',
+  'odd',
+  'even',
+  'hurry',
+  'cake',
+  'head',
+  'spider',
+  'child',
+  'shop',
+  'cut',
+  'eat', //
 };
 
 void main() {
@@ -53,11 +70,7 @@ void main() {
           {...(l as Map)}..remove('clips'),
       ];
       for (final s in _strs(o)) {
-        expect(
-          _notes.hasMatch(s),
-          isFalse,
-          reason: '$f 含内部备注：$s',
-        );
+        expect(_notes.hasMatch(s), isFalse, reason: '$f 含内部备注：$s');
       }
     }
   });
@@ -94,8 +107,11 @@ void main() {
     for (var n = 1; n <= 6; n++) {
       for (final s in _strs(_json('assets/data/pep/cards/unit$n.json'))) {
         if (s.startsWith('assets/') && s.endsWith('.svg')) {
-          expect(File(s.replaceFirst('assets/', 'assets/')).existsSync(), isTrue,
-              reason: s);
+          expect(
+            File(s.replaceFirst('assets/', 'assets/')).existsSync(),
+            isTrue,
+            reason: s,
+          );
         }
       }
     }

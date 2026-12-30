@@ -447,6 +447,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
 
   /// 各单元已通关的步骤。
   final Map<int, Set<String>> _done = {};
+
+  /// 登录后的取回完成前不上传：上传是整份替换，本机少于服务端时会盖掉另一台设备学完的步骤。
+  bool _pullDone = false;
   ChineseGrowth _growth = ChineseGrowth();
   ChineseProgressRepository? _progressRepo;
   ChineseGrowthRepository? _growthRepo;
@@ -707,9 +710,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
         done[u] = (await pr.load(u)).completedSteps;
       }
       final g = await gr.load();
-      for (final e in done.entries) {
-        if (e.value.isNotEmpty) widget.progressSync?.sync(e.key, e.value);
-      }
       if (!mounted) return;
       setState(() {
         for (final e in done.entries) {
@@ -717,27 +717,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
         }
         if (_growth.totalXp == 0 && _growth.states.isEmpty) _growth = g;
       });
-      // CH-67：从服务端取回进度，与本地取并集后写回并刷新单元地图；失败不影响进入。
-      final sync = widget.progressSync;
-      if (sync == null) return;
-      Map<int, Set<String>> remote;
-      try {
-        remote = await sync.pull(toc.unitNumbers);
-      } catch (_) {
-        return;
-      }
-      for (final e in remote.entries) {
-        final known = _done[e.key] ?? const <String>{};
-        for (final step in e.value.difference(known)) {
-          await pr.completeStep(e.key, step);
-        }
-      }
-      if (!mounted) return;
-      setState(() {
-        for (final e in remote.entries) {
-          (_done[e.key] ??= {}).addAll(e.value);
-        }
-      });
+      await _pullMerge();
     }();
   }
 
@@ -807,6 +787,47 @@ class _ChineseEntryState extends State<ChineseEntry> {
         r(GameAnswer(itemId: 'dictation-$ch', correct: ok, durationMs: 0));
   }
 
+  Future<bool>? _pulling;
+
+  /// CH-67：从服务端取回进度，与本地取并集后写回并刷新单元地图；成功后才上传（整份替换）。
+  /// 失败（断网、401…）返回 false 且不上传；之后完成一步时会再试，网络恢复后本次进度即补传。
+  Future<bool> _pullMerge() => _pulling ??= _doPullMerge().whenComplete(
+    () => _pulling = null,
+  );
+
+  Future<bool> _doPullMerge() async {
+    final pr = _progressRepo;
+    final toc = _toc;
+    final sync = widget.progressSync;
+    if (sync == null || pr == null || toc == null) return false;
+    Map<int, Set<String>>? remote;
+    try {
+      remote = await sync.pull(toc.unitNumbers);
+    } catch (_) {
+      return false;
+    }
+    final got = remote;
+    if (got == null) return false; // 取回失败：不上传
+    for (final e in got.entries) {
+      final known = _done[e.key] ?? const <String>{};
+      for (final step in e.value.difference(known)) {
+        await pr.completeStep(e.key, step);
+      }
+    }
+    if (!mounted) return true;
+    setState(() {
+      for (final e in got.entries) {
+        (_done[e.key] ??= {}).addAll(e.value);
+      }
+    });
+    // 取回合并之后才上传（整份替换）。
+    _pullDone = true;
+    for (final e in _done.entries) {
+      if (e.value.isNotEmpty) sync.sync(e.key, e.value);
+    }
+    return true;
+  }
+
   /// 完成一步：按课的步骤写 `lesson<N>.<step>`；单元阅读（[lesson] 为空）写原步骤名。
   void _complete(int unit, String step, {int? lesson, List<String>? kps}) {
     final key = lesson == null ? step : lessonStepKey(lesson, step);
@@ -814,7 +835,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
     if (!steps.add(key)) return;
     if (kps != null) _grantFirstStar(kps);
     _progressRepo?.completeStep(unit, key);
-    widget.progressSync?.sync(unit, steps);
+    if (_pullDone) {
+      widget.progressSync?.sync(unit, steps);
+    } else if (widget.progressSync != null) {
+      _pullMerge(); // 启动取回没成功：重试，成功后连同本次进度一起上传
+    }
     if (!mounted) return;
     setState(() {});
     if (_unitComplete(unit) && unit < _toc!.units.last.no) {
@@ -937,55 +962,76 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ];
   }
 
+  /// 本课剧情读完后接的词卡拖拼用的词。
+  List<WordTileItem> _storyTiles(ChineseUnitData data, int lesson) =>
+      wordTileFromUnitRecords(data.forLesson(lesson).sentenceFills)
+          .take(6)
+          .toList();
+
+  /// 打开剧情章节；读到最后一句即算「闯」通关（点亮本课的闯灯）。
+  void _openStory(int chapter, int lesson, List<WordTileItem> tiles) {
+    final unit = _unit;
+    _push(
+      FutureBuilder<StoryChapter>(
+        future: widget.storyLoader(chapter),
+        builder: (context, snap) {
+          final c = snap.data;
+          if (c != null) {
+            return StoryPage(
+              chapter: c,
+              title: _toc!.storyLabel(chapter),
+              edition: widget.edition,
+              volume: widget.volume,
+              onFinished: () =>
+                  _complete(unit, chineseDareStep, lesson: lesson),
+              // 读完故事接一局词卡拖拼：用本课的词把句子补完整。
+              then: tiles.length < 2
+                  ? null
+                  : () => WordTilePage(
+                      title: '故事里的词 · 词卡拖拼',
+                      items: tiles,
+                      onAnswer: _reporter(unit, 'sentence'),
+                    ),
+            );
+          }
+          return LessonScaffold(
+            subject: 'chinese',
+            title: _toc!.storyLabel(chapter),
+            onClose: () => Navigator.of(context).maybePop(),
+            body: snap.hasError
+                ? const LxEmptyState(
+                    message: '剧情加载失败，请稍后再试',
+                    illustration: Mascot(MascotPose.think),
+                  )
+                : const Center(
+                    child: LxSkeleton(
+                      height: 120,
+                      width: 240,
+                      delay: Duration.zero,
+                    ),
+                  ),
+          );
+        },
+      ),
+    );
+  }
+
   Widget _storyButton(
     BuildContext context,
-    int chapter, {
+    int chapter,
+    int lesson, {
     List<WordTileItem> tiles = const [],
   }) {
+    final cleared = lessonStepDone(
+      _done[_unit] ?? const <String>{},
+      lesson,
+      chineseDareStep,
+    );
     return _entryCard(
       key: ValueKey('story-ch$chapter'),
       title: _toc!.storyLabel(chapter),
-      onTap: () => _push(
-        FutureBuilder<StoryChapter>(
-          future: widget.storyLoader(chapter),
-          builder: (context, snap) {
-            final c = snap.data;
-            if (c != null) {
-              return StoryPage(
-                chapter: c,
-                title: _toc!.storyLabel(chapter),
-                edition: widget.edition,
-                volume: widget.volume,
-                // 读完故事接一局词卡拖拼：用本课的词把句子补完整。
-                then: tiles.length < 2
-                    ? null
-                    : () => WordTilePage(
-                        title: '故事里的词 · 词卡拖拼',
-                        items: tiles,
-                        onAnswer: _reporter(_unit, 'sentence'),
-                      ),
-              );
-            }
-            return LessonScaffold(
-              subject: 'chinese',
-              title: _toc!.storyLabel(chapter),
-              onClose: () => Navigator.of(context).maybePop(),
-              body: snap.hasError
-                  ? const LxEmptyState(
-                      message: '剧情加载失败，请稍后再试',
-                      illustration: Mascot(MascotPose.think),
-                    )
-                  : const Center(
-                      child: LxSkeleton(
-                        height: 120,
-                        width: 240,
-                        delay: Duration.zero,
-                      ),
-                    ),
-            );
-          },
-        ),
-      ),
+      subtitle: cleared ? '闯：已通关' : '闯：读完这一章，点亮「闯」灯',
+      onTap: () => _openStory(chapter, lesson, tiles),
     );
   }
 
@@ -1178,11 +1224,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
   }
 
   /// 课卡（视觉 v2 §5.3 第 4 条）：共通 UnitTile，右侧状态标签，学、练、闯三盏灯，星级。
-  /// 课的三盏灯状态（学、练、闯）。CH-136 ⑧：汉字工坊入口关闭时没有「闯」可玩。
-  ({bool learned, bool practiced, bool challenged}) _lessonLamps(
-    ChineseUnitData data,
-    int lesson,
-  ) {
+  /// 课的三盏灯状态（学、练、闯）。「闯」＝本课挂的剧情读完；没挂剧情的课没有「闯」（hasChallenge=false）。
+  ({bool learned, bool practiced, bool challenged, bool hasChallenge})
+  _lessonLamps(ChineseUnitData data, int lesson) {
     final done = _done[_unit] ?? const <String>{};
     return (
       learned: lessonLearned(done, lesson),
@@ -1193,20 +1237,21 @@ class _ChineseEntryState extends State<ChineseEntry> {
             (s) => _lessonStepStars(data, lesson, s) >= 1,
           ) ||
           lessonPracticeDone(done, lesson),
+      hasChallenge: _storiesOfLesson(_unit, lesson).isNotEmpty,
       challenged:
-          _workshopEntryEnabled &&
-          lessonStepDone(done, lesson, chineseWorkshopStep),
+          _storiesOfLesson(_unit, lesson).isNotEmpty &&
+          lessonStepDone(done, lesson, chineseDareStep),
     );
   }
 
-  /// CH-163：课学完＝学、练、闯都过（闯关入口关闭时，学且练过即算）。
+  /// CH-163：课学完＝学且练过。「闯」只点灯，不计入课与单元完成（已完成的课不会因新增的闯而退回）。
   bool _lessonFinished(ChineseUnitData data, int lesson) {
     final k = _lessonLamps(data, lesson);
     return lessonFinished(
       learned: k.learned,
       practiced: k.practiced,
       challenged: k.challenged,
-      workshopEnabled: _workshopEntryEnabled,
+      workshopEnabled: false,
     );
   }
 
@@ -1245,6 +1290,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
             learned: learned,
             practiced: practiced,
             challenged: challenged,
+            hasChallenge: lamps.hasChallenge,
             onTap: (lamp) => _onLampTap(lamp, l.no, learned, practiced),
           ),
         ),
@@ -1274,12 +1320,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
           setState(() => _lesson = lesson);
         }
       default:
-        if (!practiced && !widget.unlockAll) {
-          _lampHint('先练再闯：本课的练做到 1 星，闯就开了');
-        } else if (!_workshopEntryEnabled) {
-          _lampHint('闯关还没开放：先把本课的学和练做完，闯关开放后这里会亮');
-        } else {
+        // 闯＝本课剧情：直接打开第一章，读完点亮；没有剧情的课没有这盏灯。
+        final stories = _storiesOfLesson(_unit, lesson);
+        if (stories.isEmpty) {
           setState(() => _lesson = lesson);
+        } else {
+          final unit = _unit;
+          _data?.then((d) {
+            if (mounted && _unit == unit) {
+              _openStory(stories.first, lesson, _storyTiles(d, lesson));
+            }
+          });
         }
     }
   }
@@ -2216,9 +2267,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
                           _storyButton(
                             context,
                             c,
-                            tiles: wordTileFromUnitRecords(
-                              data.forLesson(_lesson!).sentenceFills,
-                            ).take(6).toList(),
+                            _lesson!,
+                            tiles: _storyTiles(data, _lesson!),
                           ),
                         ..._learnEntries(_lesson!),
                         ..._lessonSteps(data, _lesson!),
