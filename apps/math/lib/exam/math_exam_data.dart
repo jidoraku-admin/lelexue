@@ -63,18 +63,23 @@ ExamQuestion? _toQuestion(Map item) {
 }
 
 /// 单元 [unitNo] 的考题库：平时练习题库 + 考试专用题。读不到的文件跳过。
+/// 只收考试规则里列出的知识点的题：缺口点、待核点（题已备好但学页未上）不进正式卷。
 Future<List<ExamQuestion>> loadMathExamBank(
   Iterable<int> unitNos,
   Future<String> Function(String dataFile) read,
   String? Function(int unitNo) practiceFileOf,
 ) async {
   final out = <ExamQuestion>[];
+  final inSpec = {
+    for (final u in parseExamSpec(await read(mathExamSpecPath)).units)
+      for (final p in u.points) p.kpId,
+  };
   for (final n in unitNos) {
     final files = [practiceFileOf(n), mathExamItemsPath(n)];
     for (final f in files) {
       if (f == null) continue;
       try {
-        out.addAll(parseMathExamItems(await read(f)));
+        out.addAll(parseMathExamItems(await read(f)).where((q) => inSpec.contains(q.kpId)));
       } catch (_) {
         // 该单元没有这类数据时跳过。
       }

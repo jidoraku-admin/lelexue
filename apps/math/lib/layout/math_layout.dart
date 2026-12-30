@@ -162,7 +162,7 @@ class _MathEnsureVisibleState extends State<MathEnsureVisible> {
   Widget build(BuildContext context) => widget.child;
 }
 
-class MathPinnedActions extends StatelessWidget {
+class MathPinnedActions extends StatefulWidget {
   const MathPinnedActions({
     super.key,
     required this.content,
@@ -192,39 +192,74 @@ class MathPinnedActions extends StatelessWidget {
   /// 内容区左右留白；窄屏上并排多列时可调小。
   final double horizontal;
 
-  Widget _maybeScrollbar(Widget child) => controller == null
+  @override
+  State<MathPinnedActions> createState() => _MathPinnedActionsState();
+}
+
+class _MathPinnedActionsState extends State<MathPinnedActions> {
+  // MA-301：内容缩短（反馈消失、重新排）而滚动位置被回弹时，读屏语义矩形会停在旧位置
+  // （偏差 −55～+104px，点读屏会点偏）。检测到「滚动区变短」就换滚动区的 key，整个重建。
+  int _epoch = 0;
+  double _lastMax = 0;
+
+  bool _onMetrics(ScrollMetricsNotification n) {
+    final max = n.metrics.maxScrollExtent;
+    final shrunk = max < _lastMax - 0.5;
+    _lastMax = max;
+    if (shrunk) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() => _epoch++);
+      });
+    }
+    return false;
+  }
+
+  Widget _maybeScrollbar(Widget child) => widget.controller == null
       ? child
-      : Scrollbar(controller: controller, thumbVisibility: true, child: child);
+      : Scrollbar(
+          controller: widget.controller,
+          thumbVisibility: true,
+          child: child,
+        );
 
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      if (header != null)
+      if (widget.header != null)
         // 不透明底：内容滚到题干下面时不和题干文字叠在一起。
         ColoredBox(
           color: Theme.of(context).scaffoldBackgroundColor,
           child: Padding(
-            padding: EdgeInsets.fromLTRB(horizontal, 16, horizontal, 8),
-            child: header,
+            padding: EdgeInsets.fromLTRB(
+              widget.horizontal,
+              16,
+              widget.horizontal,
+              8,
+            ),
+            child: widget.header,
           ),
         ),
       Expanded(
-        child: _maybeScrollbar(
-          SingleChildScrollView(
-            controller: controller,
-            padding: EdgeInsets.fromLTRB(
-              horizontal,
-              topPadding ?? (header == null ? 24 : 12),
-              horizontal,
-              bottomPadding,
+        child: NotificationListener<ScrollMetricsNotification>(
+          onNotification: _onMetrics,
+          child: _maybeScrollbar(
+            SingleChildScrollView(
+              key: ValueKey('math-pinned-scroll-$_epoch'),
+              controller: widget.controller,
+              padding: EdgeInsets.fromLTRB(
+                widget.horizontal,
+                widget.topPadding ?? (widget.header == null ? 24 : 12),
+                widget.horizontal,
+                widget.bottomPadding,
+              ),
+              child: widget.content,
             ),
-            child: content,
           ),
         ),
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
-        child: actions,
+        child: widget.actions,
       ),
     ],
   );

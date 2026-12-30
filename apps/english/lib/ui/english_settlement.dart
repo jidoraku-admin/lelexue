@@ -1,4 +1,5 @@
 import '../domain/item_result.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -97,7 +98,13 @@ class EnglishSettlement extends StatelessWidget {
     child: Scaffold(
       body: LayoutBuilder(
         builder: (context, box) {
-          final short = box.maxHeight.isFinite && box.maxHeight < _shortScreen;
+          final short =
+              box.maxHeight.isFinite &&
+              (box.maxHeight < _shortScreen ||
+                  // 1905×840 这类不算矮的屏，学到的内容多（≥6 条）时面板内按钮也会叠，同样固定底栏
+                  (box.maxWidth >= 1200 &&
+                      box.maxHeight < 900 &&
+                      learned.length >= 6));
           return Column(
             children: [
               Expanded(

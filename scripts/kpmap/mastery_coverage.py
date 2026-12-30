@@ -92,6 +92,9 @@ def chinese_points():
     for p in data_files('docs/data/chinese-*-kp-idmap.json'):
         for e in load(p)['map']: cls_of[e['mapId']] = e.get('class', 'A')
     m = load('docs/data/chinese-g3a-lesson-kp-map.json')
+    after_cards = {}
+    for les_ in load('apps/chinese/assets/tongbian/g3a/chinese-after-class-items.json')['lessons']:
+        after_cards[les_['lesson']] = les_.get('cards', [])
     unit_status = {}
     for u, its in m['unitItems'].items():
         for it in its: unit_status.setdefault((int(u), chinese_kp.UNIT_KIND.get(it['kind'])), it['status'])
@@ -102,7 +105,17 @@ def chinese_points():
         learn = True
         if tail.startswith('ac') and tail[2:].isdigit():
             key = str(int(les[1:])) if les[0] == 'l' else 'g' + str(int(les[1:]))
-            try: learn = m['lessons'][key]['afterClassItems'][int(tail[2:]) - 1]['status'] == 'covered'
+            try:
+                it = m['lessons'][key]['afterClassItems'][int(tail[2:]) - 1]
+                learn = it['status'] == 'covered'
+                # 不能只信 kp-map 自己写的「已覆盖」：productIds 指向的课后题卡片要在 App 数据里真有，且讲法非空
+                for pid_ in it.get('productIds', []):
+                    mm = re.match(r'after-class-l(\d+)#card(\d+)$', pid_)
+                    if mm:
+                        cards = after_cards.get(int(mm.group(1)), [])
+                        k = int(mm.group(2)) - 1
+                        if k >= len(cards) or not str(cards[k].get('method', '')).strip():
+                            learn = False
             except Exception: learn = False
         elif les == 'unit':
             learn = unit_status.get((unit, tail), 'covered') == 'covered'
