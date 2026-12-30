@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import 'content/game_shuffle.dart';
 import 'content/play_coverage.dart';
 import 'content/chemistry_assets.dart';
 import 'content/fragment_words_model.dart';
@@ -566,35 +569,42 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         f.knowledgePointId,
         f.level,
         f.title,
-        (back) =>
-            FragmentWordsPage(scoring: _scoring, level: f, onBackToLearn: back),
+        (back, r) => FragmentWordsPage(
+          scoring: _scoring,
+          level: r == null ? f : shuffledFragments(f, r),
+          onBackToLearn: back,
+        ),
       ),
     for (final p in [..._pours, ..._pourTwins])
-      _GameRef(
-        p.id,
-        p.knowledgePointId,
-        p.level,
-        p.title,
-        (back) => p.mode == 'balance'
-            ? BalanceLevelPage(scoring: _scoring, level: p)
+      _GameRef(p.id, p.knowledgePointId, p.level, p.title, (back, r) {
+        final lv = r == null ? p : shuffledPour(p, r);
+        return p.mode == 'balance'
+            ? BalanceLevelPage(scoring: _scoring, level: lv)
             : p.mode == 'invariant'
             ? InvariantLevelPage(
                 scoring: _scoring,
-                level: p,
+                level: lv,
                 onBackToLearn: back,
               )
             : p.mode == 'collect'
-            ? CollectLevelPage(scoring: _scoring, level: p, onBackToLearn: back)
-            : PourSortPage(scoring: _scoring, level: p, onBackToLearn: back),
-      ),
+            ? CollectLevelPage(
+                scoring: _scoring,
+                level: lv,
+                onBackToLearn: back,
+              )
+            : PourSortPage(scoring: _scoring, level: lv, onBackToLearn: back);
+      }),
     for (final t in [..._triples, ..._tripleTwins])
       _GameRef(
         t.id,
         t.knowledgePointId,
         t.level,
         t.title,
-        (back) =>
-            TripleMatchPage(scoring: _scoring, level: t, onBackToLearn: back),
+        (back, r) => TripleMatchPage(
+          scoring: _scoring,
+          level: r == null ? t : shuffledTriple(t, r),
+          onBackToLearn: back,
+        ),
       ),
     for (final b in _baskets)
       _GameRef(
@@ -602,8 +612,11 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         b.knowledgePointId,
         b.level,
         '${b.title}${b.items.map((i) => i.label).join()}',
-        (back) =>
-            BasketPage(scoring: _scoring, question: b, onBackToLearn: back),
+        (back, r) => BasketPage(
+          scoring: _scoring,
+          question: r == null ? b : shuffledBasket(b, r),
+          onBackToLearn: back,
+        ),
       ),
   ];
 
@@ -634,7 +647,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       await _backToLearnText(lesson, title, text);
       if (!mounted) return;
       _gamesSeen.add(id);
-      final next = _twinGame(id, kp, level);
+      // 有同考点另一关就换它；没有就重玩同一关，题目和选项顺序打乱（协调者 12/30 定）。
+      final next =
+          _twinGame(id, kp, level) ??
+          _gameRefs.where((g) => g.id == id).firstOrNull;
       if (next == null) return;
       _gamesSeen.add(next.id);
       await Navigator.of(context).pushReplacement(
@@ -648,6 +664,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               next.level,
               next.text,
             ),
+            math.Random(),
           ),
         ),
       );
@@ -1800,6 +1817,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       _gamesSeen.add(g.id);
       return g.page(
         _gameBackFor(learnLesson, learnTitle, g.id, g.kp, g.level, g.text),
+        null,
       );
     }
 
@@ -2338,5 +2356,5 @@ class _GameRef {
 
   /// 用来在学页里找落点的文字（关名，分类篮再加物品名）。
   final String text;
-  final Widget Function(VoidCallback? back) page;
+  final Widget Function(VoidCallback? back, math.Random? shuffle) page;
 }

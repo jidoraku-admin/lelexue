@@ -91,6 +91,73 @@ void main() {
       reason: '回来后应换成同考点的另一关，而不是原来的碎片拼词',
     );
   });
+
+  testWidgets('没有备用关：回到学习后重玩同一关，题目顺序打乱、答错记录清空', (t) async {
+    const kp = 'chemistry.g9.v1.u01.k012'; // 碎片拼词 fw-u01-k001 是这个考点星级唯一的关
+    final lesson = chemistryLessons.firstWhere((l) => l.ownsPoint(kp));
+    t.view.physicalSize = const Size(1905, 840);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final storage = await unlockedStorage(UserId('u-shuffle'));
+    useUnitsWithoutStoryFilms(t);
+    await t.pumpWidget(
+      MaterialApp(
+        home: buildSubjectEntry(
+          userId: UserId('u-shuffle'),
+          storage: storage,
+          subject: SubjectCode.chemistry,
+          onExit: () {},
+        ),
+      ),
+    );
+    final entry = find.byKey(
+      Key('chem-lesson-${lesson.id}-fragment-fw-u01-k001'),
+    );
+    await findInEntry(t, entry);
+    await t.tap(entry);
+    for (var i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 300));
+    }
+    final lv = t
+        .widget<FragmentWordsPage>(find.byType(FragmentWordsPage))
+        .level;
+    final target = lv.targets.first;
+    Future<void> spellWrong() async {
+      final used = <int>{};
+      for (final f in target.answer.reversed) {
+        final i = [
+          for (var k = 0; k < lv.pool.length; k++)
+            if (lv.pool[k] == f && !used.contains(k)) k,
+        ].first;
+        used.add(i);
+        await t.ensureVisible(find.byKey(Key('fw-frag-$i')));
+        await t.tap(find.byKey(Key('fw-frag-$i')));
+        await t.pump();
+      }
+    }
+
+    await spellWrong();
+    await spellWrong();
+    expect(find.byKey(const Key('fw-note')), findsOneWidget);
+    await t.ensureVisible(find.byKey(const Key('game-back-to-learn')));
+    await t.tap(find.byKey(const Key('game-back-to-learn')));
+    for (var i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 300));
+    }
+    t.state<NavigatorState>(find.byType(Navigator).first).pop();
+    for (var i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 300));
+    }
+    // 还是这一关（同 id、同一批题），但是新开的一页：答错提示和「回到学习」都没了。
+    final again = t.widget<FragmentWordsPage>(find.byType(FragmentWordsPage));
+    expect(again.level.id, lv.id);
+    expect(
+      {for (final x in again.level.targets) x.id},
+      {for (final x in lv.targets) x.id},
+    );
+    expect(find.byKey(const Key('fw-note')), findsNothing);
+    expect(find.byKey(const Key('game-step-down-hint')), findsNothing);
+  });
 }
 
 // 备用关（twinOnly）只给「答错回到学习后换一关」用：每个备用关都挂在某个正式关的同考点、同星级上，
