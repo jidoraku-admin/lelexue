@@ -9,11 +9,19 @@ import 'dart:convert';
 import 'package:shared/growth/lesson_index.dart';
 
 import 'data/english_assets.dart';
+import 'data/english_edition.dart';
+import 'data/english_editions.dart';
 import 'data/progress_store.dart';
 import 'data/unit_index.dart';
 
+/// hub 成长页不经入口读取：还没选定册时用缺省册。
+Future<void> _ensureVolume() async {
+  if (!englishVolumeSelected) await ensureEnglishVolume();
+}
+
 /// 知识点名称表：knowledgePointId → 名称。名称为空或缺失的知识点不导出。
 Future<Map<String, String>> englishKnowledgePointNames() async {
+  await _ensureVolume();
   final names = <String, String>{};
   for (final unit in await const UnitIndex().load()) {
     final raw = await englishBundle.loadString(unit.assetPath);
@@ -43,6 +51,7 @@ Future<int> englishKnowledgePointTotal() async =>
 /// 本科暂无调度记录时返回 0。本科进度存于设备本地、不分账号，[userId] 仅为与 hub 接口一致。
 /// [now] 供测试注入，缺省取系统时间。
 Future<int> englishDueCount(String userId, {DateTime? now}) async {
+  await _ensureVolume();
   final today = now ?? DateTime.now();
   final due = <String>{};
   for (final unit in await const UnitIndex().load()) {
