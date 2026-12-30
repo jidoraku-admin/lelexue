@@ -186,10 +186,23 @@ class _LearnPageState extends State<LearnPage> {
 
   /// 第一屏（情景 + 舞台图）同屏版：不滚动，舞台图占满情景卡里剩下的高度（等比缩放、居中），
   /// 题目气泡在上，「下一屏」在页底，三者同屏。
-  Widget _fitMain(Widget stage, LearnScreen s, {required bool wide}) {
+  Widget _fitMain(
+    Widget stage,
+    LearnScreen s, {
+    required bool wide,
+    bool compact = false,
+  }) {
+    // 矮窄屏（360×640）：头像缩小排在气泡上方、朗读钮放同一行，文字占满宽度，图按剩余高度缩放。
+    final speaker = IconButton(
+      visualDensity: VisualDensity.compact,
+      key: const Key('learn-speaker'),
+      tooltip: '朗读这一屏',
+      icon: const Icon(Icons.volume_up),
+      onPressed: _readAloud,
+    );
     return Padding(
       key: const Key('learn-screen'),
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(compact ? 12 : 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -227,25 +240,18 @@ class _LearnPageState extends State<LearnPage> {
               key: const Key('learn-stage'),
               bubble: s.text,
               bubbleBeside: true,
-              characterSize: 72,
+              characterAbove: compact,
+              sceneAction: compact ? speaker : null,
+              characterSize: compact ? 40 : 72,
               colors: const [Color(0xFFFFF1DC), Color(0xFFFFE3BC)],
               scene:
                   SceneAssets.character('shishi_explain') ??
                   const Mascot(MascotPose.think),
-              contentPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              contentPadding: EdgeInsets.fromLTRB(16, compact ? 8 : 0, 16, 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: IconButton(
-                      visualDensity: VisualDensity.compact,
-                      key: const Key('learn-speaker'),
-                      tooltip: '朗读这一屏',
-                      icon: const Icon(Icons.volume_up),
-                      onPressed: _readAloud,
-                    ),
-                  ),
+                  if (!compact) Align(alignment: Alignment.centerLeft, child: speaker),
                   if (_speakerHint)
                     const Text(
                       '这台设备暂时不能朗读，请自己读一读。',
@@ -457,11 +463,11 @@ class _LearnPageState extends State<LearnPage> {
                 final compact = box.maxHeight < 470;
                 final wide = box.maxWidth >= 960;
                 // 第一屏有情景舞台图：高度够就「题目、图、按钮」同屏不滚动，图按剩余高度等比缩放；
-                // 矮屏（360×640）退回可滚动，图按宽度铺。
+                // 矮屏（360×640）头像缩小放到气泡上方，文字占满宽度，图按剩余高度缩放。
                 final stage = (_i == 0 && s.type == 'scene') ? _stageArt() : null;
-                final fit = stage != null && !compact;
+                final fit = stage != null;
                 final main = fit
-                    ? _fitMain(stage, s, wide: wide)
+                    ? _fitMain(stage, s, wide: wide, compact: compact)
                     : Scrollbar(
                   controller: _scroll,
                   thumbVisibility: true,

@@ -3,6 +3,7 @@ import 'back_helper.dart';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/entry.dart';
 import 'package:lelexue_math/unit01/items_loader.dart';
@@ -97,6 +98,10 @@ void main() {
   });
 
   testWidgets('hub 入口按包路径读取第 1 单元资源（#191 修正）', (tester) async {
+    // 入口启动时就会读各单元题目数据（算「完成」要看 1★），前面的用例已把它缓存进 rootBundle；
+    // 这里清掉缓存，才能看到本用例真正发出的请求。
+    rootBundle.evict(unit01PackageAssetPath);
+    rootBundle.evict(unit01AssetPath);
     final requested = <String>[];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMessageHandler('flutter/assets', (message) async {
