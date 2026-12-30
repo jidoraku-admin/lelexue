@@ -6,6 +6,7 @@
 import 'dart:convert';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/services.dart' show AssetManifest, rootBundle;
 
 import 'narration_fingerprint.dart';
 import 'narration_speaker.dart';
@@ -17,12 +18,21 @@ abstract class NarrationClipPlayer {
   Future<void> stop();
 }
 
+AssetManifest? _bundleManifest;
+
+/// 包里登记了这个资源吗（查资源清单，不发请求——没有配音的科目不会在网络里多出 404）。
+Future<bool> bundleHasAsset(String key) async {
+  _bundleManifest ??= await AssetManifest.loadFromAssetBundle(rootBundle);
+  return _bundleManifest!.listAssets().contains(key);
+}
+
 class AssetNarrationClips implements NarrationClips {
   AssetNarrationClips({
     required this.subject,
     required this.loadString,
     required NarrationClipPlayer player,
     this.prefixes = const [''],
+    this.exists,
   }) : _player = player;
 
   final String subject;
@@ -34,6 +44,9 @@ class AssetNarrationClips implements NarrationClips {
   final List<String> prefixes;
   final NarrationClipPlayer _player;
 
+  /// 先问这个资源登记了没有，登记了才去读（默认不问，直接读，读不到就换下一个前缀）。
+  final Future<bool> Function(String key)? exists;
+
   Map<String, String>? _manifest;
   String _prefix = '';
   Future<void>? _loading;
@@ -41,7 +54,9 @@ class AssetNarrationClips implements NarrationClips {
   Future<void> _load() async {
     for (final p in prefixes) {
       try {
-        final raw = await loadString('${p}assets/narration/$subject/manifest.json');
+        final key = '${p}assets/narration/$subject/manifest.json';
+        if (exists != null && !await exists!(key)) continue;
+        final raw = await loadString(key);
         _manifest = (jsonDecode(raw) as Map<String, dynamic>).cast<String, String>();
         _prefix = p;
         return;

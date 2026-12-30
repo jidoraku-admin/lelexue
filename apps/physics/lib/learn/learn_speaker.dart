@@ -15,7 +15,8 @@ class _SharedLearnSpeaker implements LearnSpeaker {
   final NarrationSpeaker _s = NarrationSpeaker(
     clips: AssetNarrationClips(
       subject: 'physics',
-      prefixes: const ['', 'packages/lelexue_physics/'],
+      prefixes: const ['packages/lelexue_physics/', ''],
+      exists: bundleHasAsset,
       loadString: rootBundle.loadString,
       player: AudioplayersClipPlayer(),
     ),

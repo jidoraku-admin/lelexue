@@ -75,4 +75,21 @@ void main() {
     );
     expect(await c.play('x'), isFalse);
   });
+
+  test('先问资源登记没有：没登记的前缀不读（不产生 404 请求）', () async {
+    final fp = narrationFingerprint('一句话');
+    final loaded = <String>[];
+    final c = AssetNarrationClips(
+      subject: 'math',
+      prefixes: const ['packages/lelexue_math/', ''],
+      player: _Player(),
+      exists: (k) async => k == 'assets/narration/math/manifest.json',
+      loadString: (k) async {
+        loaded.add(k);
+        return jsonEncode({fp: 'a.mp3'});
+      },
+    );
+    expect(await c.play('一句话'), isTrue);
+    expect(loaded, ['assets/narration/math/manifest.json']);
+  });
 }
