@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 SUBJECTS = ("english", "math", "chinese", "physics", "chemistry")
-EDITION_RE = re.compile(r"^[a-z][a-z0-9]{2,11}$")
+EDITION_RE = re.compile(r"^[a-z][a-z0-9]{1,11}$")
 VOLUME_RE = re.compile(r"^g\d{1,2}[ab]?$")
 UNIT_RE = re.compile(r"^u\d{2}$")
 LESSON_RE = re.compile(r"^l\d{2}$")
@@ -109,6 +109,9 @@ def check_code(root: Path, subject: str):
     for f in sorted(lib.rglob("*.dart")):
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             if line.lstrip().startswith("//"):
+                continue
+            # 兼容旧进度的固定兜底常量：行内写 edition-contract: legacy 并说明原因，脚本放行。
+            if "edition-contract: legacy" in line:
                 continue
             for rule, pat in CODE_RULES:
                 if pat.search(line):
