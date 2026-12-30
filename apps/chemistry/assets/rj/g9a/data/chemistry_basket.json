@@ -3,7 +3,7 @@
   "questions": [
     {
       "id": "basket-u01-change",
-      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "knowledgePointId": "chemistry.g9.v1.u01.k008",
       "level": 1,
       "title": "分类篮：物理变化与化学变化",
       "groupSize": 6,
@@ -62,7 +62,7 @@
     },
     {
       "id": "basket-u01-change-2",
-      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "knowledgePointId": "chemistry.g9.v1.u01.k008",
       "level": 2,
       "title": "分类篮 应用：物理变化与化学变化",
       "groupSize": 6,
@@ -121,7 +121,7 @@
     },
     {
       "id": "basket-u01-instrument",
-      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "knowledgePointId": "chemistry.g9.v1.u01.k023",
       "level": 1,
       "title": "归位：仪器按用途放好",
       "groupSize": 6,
@@ -191,7 +191,7 @@
     },
     {
       "id": "basket-u01-property",
-      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "knowledgePointId": "chemistry.g9.v1.u01.k011",
       "level": 2,
       "title": "分类篮 应用：物理性质与化学性质",
       "groupSize": 6,
@@ -309,7 +309,7 @@
     },
     {
       "id": "basket-u04-number",
-      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "knowledgePointId": "chemistry.g9.v1.u04.k022",
       "level": 1,
       "title": "分类篮：化学式里数字的意思",
       "groupSize": 6,
@@ -368,7 +368,7 @@
     },
     {
       "id": "basket-u04-valence",
-      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "knowledgePointId": "chemistry.g9.v1.u04.k023",
       "level": 1,
       "title": "分类篮：元素在化合物中显正价还是负价",
       "groupSize": 6,
@@ -427,7 +427,7 @@
     },
     {
       "id": "basket-u04-purify",
-      "knowledgePointId": "chemistry.g9.v1.u04.k002",
+      "knowledgePointId": "chemistry.g9.v1.u04.k012",
       "level": 1,
       "title": "分类篮：自来水净化的每一步解决什么问题",
       "groupSize": 6,
