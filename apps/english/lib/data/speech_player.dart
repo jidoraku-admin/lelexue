@@ -4,6 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:shared/audio/audio_failure.dart';
 
 import 'english_assets.dart';
+import 'english_edition.dart';
 
 /// 播放英语语音。语音由 Piper TTS 预先生成，索引见 assets/audio/audio_index.json。
 class SpeechPlayer {
@@ -18,7 +19,7 @@ class SpeechPlayer {
 
   Future<Map<String, String>> _load() async {
     if (_index != null) return _index!;
-    final raw = await englishBundle.loadString('assets/audio/audio_index.json');
+    final raw = await englishBundle.loadString(englishAudioIndexPath());
     _index = (jsonDecode(raw) as Map<String, dynamic>).cast<String, String>();
     return _index!;
   }
@@ -54,7 +55,7 @@ class SpeechPlayer {
           .timeout(const Duration(seconds: 4));
       // play 自己抛错时这个 future 不会被 await，超时异常要吞掉免得变成未处理错误。
       started.ignore();
-      await playEnglishAsset(_player!, 'audio/$file');
+      await playEnglishAsset(_player!, englishAudioAssetPath(file));
       await started;
     } catch (e) {
       AudioFailureReporter.report('播放失败「$text」（$file）', e);

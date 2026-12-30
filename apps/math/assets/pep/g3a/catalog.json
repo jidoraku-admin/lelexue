@@ -9,6 +9,7 @@
   "units": [
     {
       "no": 1,
+      "code": "u01",
       "thumb": "assets/pep/g3a/art/unit01.svg",
       "title": "观察物体",
       "dataFile": "assets/pep/g3a/data/math-g3-unit01-items.json",
@@ -26,6 +27,7 @@
       "lessons": [
         {
           "no": 1,
+          "code": "l01",
           "title": "观察简单的立体图形",
           "goal": "学完你能从不同的位置观察一个立体图形，说出它的样子。",
           "kps": [
@@ -36,6 +38,7 @@
         },
         {
           "no": 2,
+          "code": "l02",
           "title": "根据看到的面猜物体",
           "goal": "学完你能根据看到的面，猜出物体可能是什么。",
           "kps": [
@@ -47,6 +50,7 @@
         },
         {
           "no": 3,
+          "code": "l03",
           "mainGame": "net",
           "title": "长方体纸盒的展开",
           "goal": "学完你能说出长方体纸盒展开后是什么样。",
@@ -135,6 +139,7 @@
     },
     {
       "no": 2,
+      "code": "u02",
       "thumb": "assets/pep/g3a/art/unit02.svg",
       "title": "混合运算",
       "dataFile": "assets/pep/g3a/data/math-g3-unit02-items.json",
@@ -158,6 +163,7 @@
       "lessons": [
         {
           "no": 1,
+          "code": "l01",
           "mainGame": "expr",
           "title": "只有加减或只有乘除",
           "kps": [
@@ -167,6 +173,7 @@
         },
         {
           "no": 2,
+          "code": "l02",
           "mainGame": "expr",
           "title": "既有乘除又有加减",
           "kps": [
@@ -176,6 +183,7 @@
         },
         {
           "no": 3,
+          "code": "l03",
           "mainGame": "expr",
           "title": "含小括号的混合运算",
           "kps": [
@@ -186,6 +194,7 @@
         },
         {
           "no": 4,
+          "code": "l04",
           "mainGame": "expr",
           "title": "解决问题（两步计算）",
           "kps": [
@@ -195,6 +204,7 @@
         },
         {
           "no": 5,
+          "code": "l05",
           "mainGame": "expr",
           "title": "解决问题（连续计算）",
           "kps": [
@@ -204,6 +214,7 @@
         },
         {
           "no": 6,
+          "code": "l06",
           "mainGame": "expr",
           "title": "解决问题（两种思路）",
           "kps": [
@@ -214,6 +225,7 @@
         },
         {
           "no": 7,
+          "code": "l07",
           "mainGame": "expr",
           "title": "整理和复习",
           "kps": [
@@ -301,6 +313,7 @@
     },
     {
       "no": 3,
+      "code": "u03",
       "thumb": "assets/pep/g3a/art/unit03.svg",
       "title": "毫米、分米和千米",
       "dataFile": "assets/pep/g3a/data/math-g3-unit03-items.json",
@@ -324,6 +337,7 @@
       "lessons": [
         {
           "no": 1,
+          "code": "l01",
           "mainGame": "length",
           "title": "毫米的认识",
           "kps": [
@@ -333,6 +347,7 @@
         },
         {
           "no": 2,
+          "code": "l02",
           "mainGame": "length",
           "title": "分米的认识与单位换算",
           "kps": [
@@ -345,6 +360,7 @@
         },
         {
           "no": 3,
+          "code": "l03",
           "title": "千米的认识与单位换算",
           "kps": [
             "k006"
@@ -354,6 +370,7 @@
         },
         {
           "no": 4,
+          "code": "l04",
           "title": "问题解决（估测距离）",
           "kps": [
             "k007"
@@ -363,6 +380,7 @@
         },
         {
           "no": 5,
+          "code": "l05",
           "mainGame": "measure",
           "title": "质量单位（克、千克、吨）",
           "kps": [
@@ -374,6 +392,7 @@
         },
         {
           "no": 6,
+          "code": "l06",
           "title": "综合与实践 曹冲称象的故事",
           "kps": [
             "k011"
@@ -462,6 +481,7 @@
     },
     {
       "no": 4,
+      "code": "u04",
       "thumb": "assets/pep/g3a/art/unit04.svg",
       "title": "多位数乘一位数",
       "dataFile": "assets/pep/g3a/data/math-g3-unit04-items.json",
@@ -486,6 +506,7 @@
       "lessons": [
         {
           "no": 1,
+          "code": "l01",
           "mainGame": "placeValue",
           "title": "口算乘法",
           "kps": [
@@ -496,6 +517,7 @@
         },
         {
           "no": 2,
+          "code": "l02",
           "mainGame": "placeValue",
           "title": "笔算乘法（不进位）",
           "kps": [
@@ -505,6 +527,7 @@
         },
         {
           "no": 3,
+          "code": "l03",
           "mainGame": "placeValue",
           "title": "笔算乘法（进位）",
           "kps": [
@@ -514,6 +537,7 @@
         },
         {
           "no": 4,
+          "code": "l04",
           "mainGame": "placeValue",
           "title": "笔算乘法（连续进位）",
           "kps": [
@@ -523,6 +547,7 @@
         },
         {
           "no": 5,
+          "code": "l05",
           "mainGame": "placeValue",
           "title": "笔算乘法（0 的乘法）",
           "kps": [
@@ -533,6 +558,7 @@
         },
         {
           "no": 6,
+          "code": "l06",
           "title": "乘法估算",
           "kps": [
             "k008"
@@ -542,6 +568,7 @@
         },
         {
           "no": 7,
+          "code": "l07",
           "mainGame": "placeValue",
           "title": "整理和复习",
           "kps": [
@@ -552,6 +579,7 @@
         },
         {
           "no": 8,
+          "code": "l08",
           "title": "综合与实践 数字编码",
           "kps": [
             "k011",
@@ -641,6 +669,7 @@
     },
     {
       "no": 5,
+      "code": "u05",
       "thumb": "assets/pep/g3a/art/unit05.svg",
       "title": "线和角",
       "dataFile": "assets/pep/g3a/data/math-g3-unit05-items.json",
@@ -664,6 +693,7 @@
       "lessons": [
         {
           "no": 1,
+          "code": "l01",
           "mainGame": "geometry",
           "title": "线段、射线、直线",
           "kps": [
@@ -675,6 +705,7 @@
         },
         {
           "no": 2,
+          "code": "l02",
           "title": "用圆规比较线段长短",
           "kps": [
             "k004"
@@ -684,6 +715,7 @@
         },
         {
           "no": 3,
+          "code": "l03",
           "mainGame": "angle",
           "title": "角的认识",
           "kps": [
@@ -693,6 +725,7 @@
         },
         {
           "no": 4,
+          "code": "l04",
           "mainGame": "angle",
           "title": "直角、锐角、钝角",
           "kps": [
@@ -703,6 +736,7 @@
         },
         {
           "no": 5,
+          "code": "l05",
           "title": "整理和复习",
           "kps": [
             "k008",
@@ -790,6 +824,7 @@
     },
     {
       "no": 6,
+      "code": "u06",
       "thumb": "assets/pep/g3a/art/unit06.svg",
       "title": "分数的初步认识",
       "dataFile": "assets/pep/g3a/data/math-g3-unit06-items.json",
@@ -813,6 +848,7 @@
       "lessons": [
         {
           "no": 1,
+          "code": "l01",
           "mainGame": "fraction",
           "title": "认识几分之一",
           "kps": [
@@ -822,6 +858,7 @@
         },
         {
           "no": 2,
+          "code": "l02",
           "mainGame": "fraction",
           "title": "认识几分之几",
           "kps": [
@@ -832,6 +869,7 @@
         },
         {
           "no": 3,
+          "code": "l03",
           "mainGame": "fraction",
           "title": "简单的分数大小比较",
           "kps": [
@@ -842,6 +880,7 @@
         },
         {
           "no": 4,
+          "code": "l04",
           "mainGame": "fraction",
           "title": "同分母分数的加减法",
           "kps": [
@@ -852,6 +891,7 @@
         },
         {
           "no": 5,
+          "code": "l05",
           "title": "问题解决",
           "kps": [
             "k008"
@@ -861,6 +901,7 @@
         },
         {
           "no": 6,
+          "code": "l06",
           "title": "进一步认识分数",
           "kps": [
             "k009",
@@ -955,6 +996,7 @@
     },
     {
       "no": 7,
+      "code": "u07",
       "thumb": "assets/pep/g3a/art/unit07.svg",
       "title": "复习与关联",
       "dataFile": "assets/pep/g3a/data/math-g3-unit07-items.json",
@@ -977,6 +1019,7 @@
       "lessons": [
         {
           "no": 1,
+          "code": "l01",
           "title": "数与运算",
           "kps": [
             "k001",
@@ -991,6 +1034,7 @@
         },
         {
           "no": 2,
+          "code": "l02",
           "title": "分数",
           "kps": [
             "k006",
@@ -1001,6 +1045,7 @@
         },
         {
           "no": 3,
+          "code": "l03",
           "title": "量与计量",
           "kps": [
             "k008",
@@ -1011,6 +1056,7 @@
         },
         {
           "no": 4,
+          "code": "l04",
           "title": "图形与几何",
           "kps": [
             "k010"
@@ -1020,6 +1066,7 @@
         },
         {
           "no": 5,
+          "code": "l05",
           "mainGame": "pairing",
           "title": "数学广角（搭配、比赛场次）",
           "kps": [
