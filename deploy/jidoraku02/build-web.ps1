@@ -24,6 +24,9 @@ $defines = @(
 if ($FilmBaseUrl) { $defines += "--dart-define=LELEXUE_FILM_BASE_URL=$FilmBaseUrl" }
 # 测试环境默认五科全部解锁，便于真人测试（S-45-z；PR #3158 的 LELEXUE_UNLOCK_ALL）。正式环境用 -NoUnlockAll。
 if (-not $NoUnlockAll) { $defines += '--dart-define=LELEXUE_UNLOCK_ALL=true' }
+# 反馈里带上网站版本（hub 的 VersionedFeedbackClient 读 LELEXUE_APP_VERSION）；取不到 git 时不传，应用里记为 dev。
+$ver = (& git -C $root rev-parse --short=9 HEAD 2>$null)
+if ($LASTEXITCODE -eq 0 -and $ver) { $defines += "--dart-define=LELEXUE_APP_VERSION=$ver" }
 $subjects = 'english', 'math', 'chinese', 'physics', 'chemistry'
 
 function Build-App([string]$app, [string]$base, [string]$sub) {

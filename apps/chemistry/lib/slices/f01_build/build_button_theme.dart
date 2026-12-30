@@ -45,6 +45,10 @@ class BuildButtonTheme extends StatelessWidget {
           style: TextButton.styleFrom(
             foregroundColor: LxColors.text,
             disabledForegroundColor: const Color(0xFF6B7280),
+            // 「撤回／清空」与「试运行」同一套胶囊形态（描边），按钮一排看着一致。
+            side: const BorderSide(color: LxColors.brandEdge, width: 1.5),
+            shape: const StadiumBorder(),
+            minimumSize: const Size(72, 48),
             textStyle: const TextStyle(
               fontFamily: LxTheme.fontFamily,
               fontSize: 18,

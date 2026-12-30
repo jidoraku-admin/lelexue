@@ -86,6 +86,42 @@ void main() {
   test('installFeedbackClients 把客户端装进五科', () {
     final fake = FakeFeedbackClient();
     installFeedbackClients(fake);
-    expect(identical(en.englishFeedbackClient, fake), isTrue);
+    expect(en.englishFeedbackClient, isA<VersionedFeedbackClient>());
+    expect(identical((en.englishFeedbackClient as VersionedFeedbackClient).inner, fake),
+        isTrue);
+  });
+
+  test('提交时补上网站版本，其余字段不变；已带版本的不覆盖', () async {
+    final fake = FakeFeedbackClient();
+    final v = VersionedFeedbackClient(fake, version: 'abc123');
+    await v.submit(FeedbackSubmission(
+      role: FeedbackRole.student,
+      context: FeedbackContext(
+          subject: 'math',
+          targetKind: FeedbackTargetKind.game,
+          targetId: 'g9',
+          unit: '1',
+          lesson: '2',
+          sceneId: 's1',
+          recentOps: const ['a', 'b']),
+      type: FeedbackType.correction,
+      wrongTarget: '答案',
+      wrongKind: FeedbackWrongKind.values.first,
+      expected: '5',
+    ));
+    final s = fake.submitted.single;
+    expect(s.context.appVersion, 'abc123');
+    expect(
+        [s.context.subject, s.context.targetId, s.context.unit, s.context.lesson,
+         s.context.sceneId, s.context.recentOps.join(), s.expected],
+        ['math', 'g9', '1', '2', 's1', 'ab', '5']);
+    await v.submit(FeedbackSubmission(
+      role: FeedbackRole.student,
+      context: FeedbackContext(
+          subject: 'math', targetKind: FeedbackTargetKind.game, targetId: 'g',
+          appVersion: 'old'),
+      type: FeedbackType.rating,
+    ));
+    expect(fake.submitted.last.context.appVersion, 'old');
   });
 }
