@@ -1,7 +1,6 @@
 {
   "chapter": 9,
   "lesson": "大自然的声音",
-  "voiceStale": true,
   "note": "CH-50（语文-157，#4）第 9 章（第 7 单元）剧情正文，取自 chinese-story-u2-u8.json（CH-50-d 定稿，CH-RV-76），原创。正文用字属 chinese-g3a-char-lists.json 或豁免名单。章名为界面标签。 2026-12-15（CH-64-a）重写为通顺的三年级口吻，正文可使用 docs/data/chinese-story-common-chars.json 中的常用字（决定 0080）。",
   "exempt": [
     "鹿柴",
@@ -18,5 +17,6 @@
     "大自然笑着说：“你很安静，看得仔细，也看得准！”",
     "小芽很欢喜，大自然里更热闹了。"
   ],
-  "commonChars": "里极了小鸟在叫泉水演像是说我们下心来仔细看的风池有笑着你很安得也欢更"
+  "commonChars": "里极了小鸟在叫泉水演像是说我们下心来仔细看的风池有笑着你很安得也欢更",
+  "voiceNote": "2026-12-30 配音按现行文本重配（做片线程，讲解片同一音色）并经两种识别按拼音核对；voicePending 里的句号未通过核对，暂不播放。"
 }
