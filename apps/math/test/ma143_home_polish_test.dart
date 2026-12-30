@@ -81,7 +81,11 @@ void main() {
     );
     await t.pumpAndSettle();
     for (final n in [1, 2, 3]) {
-      expect(find.text(unitSpecFor(n)!.entryText), findsWidgets, reason: '$n');
+      expect(
+        find.text(unitSpecFor(n)!.entryText.split('（').first.trim()),
+        findsWidgets,
+        reason: '$n',
+      );
     }
     expect(find.textContaining('升到'), findsWidgets);
   });

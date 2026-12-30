@@ -534,6 +534,7 @@ class _MathEntryState extends State<MathEntry> {
     bool dare = false,
     void Function(int firstTryCorrect, int total)? onResult,
   }) async {
+    final nextName = LessonStepHint.take();
     LearnLesson? learn;
     final rawLearn = await _readLearnSource(lesson.unitNo);
     if (rawLearn != null) learn = parseLearnUnit(rawLearn)[learnLessonId(lesson)];
@@ -668,6 +669,7 @@ class _MathEntryState extends State<MathEntry> {
           phase: dare ? 2 : 1,
           body: MathStepFlow(
             isLast: openNext == null,
+            nextName: nextName,
             onResult: onResult,
             onSettled:
                 kind == LessonStepKind.observe || kind == LessonStepKind.apply
@@ -718,6 +720,16 @@ class _MathEntryState extends State<MathEntry> {
     return parseLearnUnit(raw)[learnLessonId(lesson)];
   }
 
+  // 单元卡：标题一行放单元名，「（N 个知识点，M 题）」放到副标题，免得整串折三行。
+  (String, String?) _unitCardParts(String entryText) {
+    final i = entryText.indexOf('（');
+    if (i <= 0 || !entryText.endsWith('）')) return (entryText, null);
+    return (
+      entryText.substring(0, i).trim(),
+      entryText.substring(i + 1, entryText.length - 1),
+    );
+  }
+
   // MA-66：单元自己的缩略图；缺图用学科主插画。
   String? _unitThumb(UnitSpec u) =>
       u.thumbFile ?? MathCatalogRegistry.current.subjectArt;
@@ -728,10 +740,11 @@ class _MathEntryState extends State<MathEntry> {
     final tool = spec.tool!;
     final st = table.statusFor(spec.unitNo, _ledger.level);
     final open = st == null || st.unlocked;
-    return IconButton(
+    // 图标旁写上工具名，不只一个图标（三年级看不懂图标）。
+    return TextButton.icon(
       key: Key('tool-button-${spec.unitNo}'),
-      tooltip: open ? tool.name : st.lockedHint,
-      icon: Icon(open ? Icons.handyman : Icons.lock),
+      icon: Icon(open ? Icons.handyman : Icons.lock, size: 20),
+      label: Text(tool.name),
       onPressed: () {
         final cur = table.statusFor(spec.unitNo, _ledger.level);
         if (cur != null && !cur.unlocked) {
@@ -874,6 +887,7 @@ class _MathEntryState extends State<MathEntry> {
         title: const Text('乐乐学·数学'),
         leading: IconButton(
           key: const Key('math-exit'),
+          tooltip: UxLabels.back,
           icon: const Icon(Icons.arrow_back),
           onPressed: onExit,
         ),
@@ -907,7 +921,8 @@ class _MathEntryState extends State<MathEntry> {
               leading: Icons.menu_book,
               thumb: _unitThumb(unitSpecFor(1)!),
               thumbFallback: MathCatalogRegistry.current.subjectArt,
-              title: unitSpecFor(1)!.entryText,
+              title: _unitCardParts(unitSpecFor(1)!.entryText).$1,
+              subtitle: _unitCardParts(unitSpecFor(1)!.entryText).$2,
               onTap: () => _openUnit(unitSpecFor(1)!),
             ),
             for (final u in mathUnitManifest.where((u) => u.unitNo > 1))
@@ -921,8 +936,11 @@ class _MathEntryState extends State<MathEntry> {
                 locked: !_unlocks.isUnlocked(u.unitNo, _ledger.level),
                 // 已开放的单元和第 1 单元一样带「（N 个知识点，M 题）」；未开放的写升级条件。
                 title: _unlocks.isUnlocked(u.unitNo, _ledger.level)
-                    ? u.entryText
-                    : '${mathUnitLabel(u.unitNo)} ${u.title}（升到 ${_unlocks.levelFor(u.unitNo)} 级开放）',
+                    ? _unitCardParts(u.entryText).$1
+                    : '${mathUnitLabel(u.unitNo)} ${u.title}',
+                subtitle: _unlocks.isUnlocked(u.unitNo, _ledger.level)
+                    ? _unitCardParts(u.entryText).$2
+                    : '升到 ${_unlocks.levelFor(u.unitNo)} 级开放',
                 onTap: () => _openIsland(u),
               ),
           ],
