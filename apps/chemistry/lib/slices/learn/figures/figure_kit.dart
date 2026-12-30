@@ -1,7 +1,7 @@
 // 「学」页每屏配图的共用件：渐变底面板、滑块、说明字。
 // 各单元的图各建独立文件（figures_u1_3.dart / figures_u4_7.dart），只在 figure_registry.dart 登记。
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/lx_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 /// 每屏配图的构造函数。
 typedef ScreenFigureBuilder = Widget Function(BuildContext context);
@@ -57,7 +57,7 @@ class FigurePanel extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontFamily: LxTheme.fontFamily,
-                  fontSize: 12,
+                  fontSize: 13,
                   color: Color(0xFF5B6B7F),
                 ),
               ),
@@ -118,6 +118,50 @@ class FigureSlider extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// 配图控件（滑块、选择标签、按钮）统一用化学端的品牌色，不用默认紫色。
+class FigureTheme extends StatelessWidget {
+  const FigureTheme({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final base = Theme.of(context);
+    return Theme(
+      data: base.copyWith(
+        sliderTheme: base.sliderTheme.copyWith(
+          activeTrackColor: LxColors.brandEdge,
+          inactiveTrackColor: LxColors.outline,
+          thumbColor: LxColors.brandEdge,
+          overlayColor: LxColors.brandAccent.withValues(alpha: .2),
+        ),
+        chipTheme: base.chipTheme.copyWith(
+          selectedColor: LxColors.brandAccent.withValues(alpha: .35),
+          checkmarkColor: LxColors.brandEdge,
+          backgroundColor: Colors.white,
+          side: const BorderSide(color: LxColors.outline),
+          labelStyle: const TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            fontSize: 14,
+            color: LxColors.text,
+          ),
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            backgroundColor: LxColors.brandEdge,
+            foregroundColor: Colors.white,
+            textStyle: const TextStyle(
+              fontFamily: LxTheme.fontFamily,
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ),
+      child: child,
     );
   }
 }
