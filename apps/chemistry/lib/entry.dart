@@ -1019,11 +1019,30 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         child: Row(
           children: [
             // 每个单元用自己的缩略图（路径来自单元清单，缺图回退学科主插画）。
-            ChemSvg(
-              unit.thumbnailAssetPath,
-              key: Key('chem-unit-$n-thumb'),
-              size: 44,
-            ),
+            SceneAssets.unitThumb(
+                  'chemistry',
+                  n,
+                  alignment: const Alignment(0.7, 0),
+                ) !=
+                null
+                ? ClipRRect(
+                    key: Key('chem-unit-$n-thumb'),
+                    borderRadius: BorderRadius.circular(10),
+                    child: SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: SceneAssets.unit(
+                        'chemistry',
+                        n,
+                        alignment: const Alignment(0.7, 0),
+                      ),
+                    ),
+                  )
+                : ChemSvg(
+                    unit.thumbnailAssetPath,
+                    key: Key('chem-unit-$n-thumb'),
+                    size: 44,
+                  ),
             const SizedBox(width: 10),
             // 开放后不显示锁标；只有未开放的单元显示锁（C-IN-8）。
             if (!unlocked) ...[
@@ -1070,10 +1089,14 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                   ? unit.title
                   : '第 $n 单元 · ${unit.title}',
               status: UnitStatus.locked,
-              thumbnail: ChemSvg(
-                unit.thumbnailAssetPath,
-                key: Key('chem-unit-$n-thumb'),
-                size: 40,
+              thumbnail: SceneAssets.unitThumb(
+                'chemistry',
+                n,
+                fallback: ChemSvg(
+                  unit.thumbnailAssetPath,
+                  key: Key('chem-unit-$n-thumb'),
+                  size: 40,
+                ),
               ),
               onTap: null,
             ),

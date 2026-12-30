@@ -933,7 +933,7 @@ Widget _subjectCard(
 }) {
   final code = module.code.wireName;
   // 单元小图：该科有这一单元的插画才画，没有就不画（不放占位图）。
-  final thumb = unitNo == null ? null : SceneAssets.unit(code, unitNo);
+  final thumb = SceneAssets.unitThumb(code, unitNo);
   return SubjectGradientCard(
     subject: code,
     name: module.displayName,

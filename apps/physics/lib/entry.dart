@@ -980,10 +980,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       key: Key('lesson-$ch-$l'),
       subject: 'physics',
       title: _lessonHeading(ch, l),
-      thumbnail: SvgPicture.asset(
-        PhysicsCatalog.current.thumbAsset(ch),
-        fit: BoxFit.cover,
-        placeholderBuilder: (_) => const SizedBox.shrink(),
+      thumbnail: SceneAssets.unitThumb(
+        'physics',
+        ch,
+        fallback: SvgPicture.asset(
+          PhysicsCatalog.current.thumbAsset(ch),
+          fit: BoxFit.cover,
+          placeholderBuilder: (_) => const SizedBox.shrink(),
+        ),
       ),
       status: switch (lamps.status) {
         LessonLampStatus.done => UnitStatus.done,

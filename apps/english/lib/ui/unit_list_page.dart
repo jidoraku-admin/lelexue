@@ -601,7 +601,11 @@ class _UnitTile extends StatelessWidget {
               child: UnitTile(
                 subject: 'english',
                 title: '${entry.code} ${entry.title}',
-                thumbnail: UnitThumb(asset: entry.thumb, size: 64),
+                thumbnail: SceneAssets.unitThumb(
+                  'english',
+                  int.tryParse(entry.code.replaceAll(RegExp(r'\D'), '')),
+                  fallback: UnitThumb(asset: entry.thumb, size: 64),
+                ),
                 status: firstLevelLocked ? UnitStatus.locked : unitStatusOf(s),
                 stars: s == null ? null : unitStarsOf(s),
                 onTap: () => Navigator.of(context)

@@ -25,18 +25,43 @@ class SceneAssets {
     'scenes/math/banner.webp',
     'scenes/math/unit01.webp',
     'scenes/math/unit02.webp',
+    'scenes/math/unit03.webp',
+    'scenes/math/unit04.webp',
+    'scenes/math/unit05.webp',
+    'scenes/math/unit06.webp',
+    'scenes/math/unit07.webp',
     'scenes/math/lesson_u02_l1.webp',
     'scenes/english/banner.webp',
     'scenes/english/unit01.webp',
     'scenes/english/unit02.webp',
+    'scenes/english/unit03.webp',
+    'scenes/english/unit04.webp',
+    'scenes/english/unit05.webp',
+    'scenes/english/unit06.webp',
     'scenes/chinese/banner.webp',
+    'scenes/chinese/unit01.webp',
     'scenes/chinese/unit02.webp',
+    'scenes/chinese/unit03.webp',
+    'scenes/chinese/unit04.webp',
+    'scenes/chinese/unit05.webp',
+    'scenes/chinese/unit06.webp',
+    'scenes/chinese/unit07.webp',
+    'scenes/chinese/unit08.webp',
     'scenes/physics/banner.webp',
     'scenes/physics/unit01.webp',
     'scenes/physics/unit02.webp',
+    'scenes/physics/unit03.webp',
+    'scenes/physics/unit04.webp',
+    'scenes/physics/unit05.webp',
+    'scenes/physics/unit06.webp',
     'scenes/chemistry/banner.webp',
     'scenes/chemistry/unit01.webp',
     'scenes/chemistry/unit02.webp',
+    'scenes/chemistry/unit03.webp',
+    'scenes/chemistry/unit04.webp',
+    'scenes/chemistry/unit05.webp',
+    'scenes/chemistry/unit06.webp',
+    'scenes/chemistry/unit07.webp',
     'characters/lele_wave.webp',
     'characters/shishi_pencil.webp',
     'characters/shishi_explain.webp',
@@ -104,6 +129,18 @@ class SceneAssets {
     AlignmentGeometry alignment = Alignment.center,
   }) =>
       _image(unitPath(subject, unitIndex), fit: fit, alignment: alignment);
+
+  /// 单元小图缩略（单元卡/单元条用）：场景图一般主体偏右，裁切时靠右取；
+  /// 有图返回缩略图，没有登记返回 [fallback]（可为 null，此时不占位）。
+  static Widget? unitThumb(
+    String subject,
+    int? unitIndex, {
+    Widget? fallback,
+    AlignmentGeometry alignment = const Alignment(0.7, 0),
+  }) {
+    if (unitIndex == null) return fallback;
+    return unit(subject, unitIndex, alignment: alignment) ?? fallback;
+  }
 
   /// 某一课的情境舞台。无图 null。
   static Widget? lesson(

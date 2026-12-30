@@ -3,7 +3,7 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
-    show LessonScaffold, LxCard, LxColors, LxTheme;
+    show LessonScaffold, LxCard, LxColors, LxTheme, SceneAssets;
 
 /// 视觉 v2 顶栏：v2 底色、无阴影与滚动着色、标题加粗用 v2 文字色。
 AppBar mathAppBar(String title, {List<Widget>? actions}) => AppBar(
@@ -177,6 +177,7 @@ class MathEntryCard extends StatelessWidget {
     this.leading,
     this.thumb,
     this.thumbFallback,
+    this.sceneUnit,
     this.trailingKey,
     this.bottom,
     this.onTap,
@@ -191,6 +192,9 @@ class MathEntryCard extends StatelessWidget {
   /// 单元缩略图（SVG 资源路径，MA-66）；有则替代 [leading] 图标块，读不到回退 [thumbFallback]。
   final String? thumb;
   final String? thumbFallback;
+
+  /// 单元序号：登记了该单元场景图时，缩略图改用场景图（SceneAssets.unit）。
+  final int? sceneUnit;
   final Key? trailingKey;
 
   /// 标题与副标题下方的附加内容（如课站点的三盏灯）。
@@ -219,15 +223,19 @@ class MathEntryCard extends StatelessWidget {
                     key: const Key('entry-thumb'),
                     width: 48,
                     height: 48,
-                    child: MathSvg(
-                      thumb!,
-                      width: 48,
-                      height: 48,
-                      errorBuilder: (context, error, stack) =>
-                          thumbFallback == null
-                          ? Icon(leading ?? Icons.menu_book, color: color)
-                          : MathSvg(thumbFallback!),
-                    ),
+                    child: SceneAssets.unitThumb(
+                          'math',
+                          sceneUnit,
+                        ) ??
+                        MathSvg(
+                          thumb!,
+                          width: 48,
+                          height: 48,
+                          errorBuilder: (context, error, stack) =>
+                              thumbFallback == null
+                              ? Icon(leading ?? Icons.menu_book, color: color)
+                              : MathSvg(thumbFallback!),
+                        ),
                   ),
                 ),
                 const SizedBox(width: 12),

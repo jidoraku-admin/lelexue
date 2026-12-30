@@ -38,13 +38,22 @@ void main() {
       expect(SceneAssets.bannerPath(s), 'scenes/$s/banner.webp');
     }
     expect(SceneAssets.banner('home'), isNotNull);
-    for (final s in ['math', 'english', 'physics', 'chemistry']) {
-      expect(SceneAssets.unit(s, 1), isNotNull, reason: s);
-      expect(SceneAssets.unit(s, 2), isNotNull, reason: s);
-    }
-    expect(SceneAssets.unit('chinese', 2), isNotNull);
-    expect(SceneAssets.unit('chinese', 1), isNull, reason: '语文 U1 待重出');
-    expect(SceneAssets.unit('math', 3), isNull);
+    const counts = {
+      'math': 7,
+      'english': 6,
+      'chinese': 8,
+      'physics': 6,
+      'chemistry': 7,
+    };
+    counts.forEach((s, n) {
+      for (var u = 1; u <= n; u++) {
+        expect(SceneAssets.unit(s, u), isNotNull, reason: '$s U$u');
+      }
+      expect(SceneAssets.unit(s, n + 1), isNull, reason: '$s 超出单元数');
+    });
+    expect(SceneAssets.unitThumb('math', 99), isNull);
+    expect(SceneAssets.unitThumb('math', null, fallback: const SizedBox()),
+        isA<SizedBox>());
     expect(SceneAssets.lesson('math', 2, 1), isNotNull);
     expect(SceneAssets.lesson('math', 2, 2), isNull);
     expect(SceneAssets.banner('nope'), isNull);

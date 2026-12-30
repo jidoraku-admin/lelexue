@@ -26,6 +26,7 @@ import 'package:shared/widgets/widgets.dart'
         LxTheme,
         Mascot,
         MascotPose,
+        SceneAssets,
         SubjectBanner,
         UnitStatus,
         UnitTile;
@@ -1295,10 +1296,14 @@ class _ChineseEntryState extends State<ChineseEntry> {
       key: ValueKey('lesson-${l.no}'),
       subject: 'chinese',
       title: l.label,
-      thumbnail: UnitThumb(
-        unit: _toc!.unit(data.unit),
-        edition: widget.edition,
-        volume: widget.volume,
+      thumbnail: SceneAssets.unitThumb(
+        'chinese',
+        data.unit,
+        fallback: UnitThumb(
+          unit: _toc!.unit(data.unit),
+          edition: widget.edition,
+          volume: widget.volume,
+        ),
       ),
       status: _lessonFinished(data, l.no)
           ? UnitStatus.done
@@ -2081,7 +2086,20 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         : chineseUnitLabel(u))
                   : chineseUnitLabel(u),
               image: _unlocked(u)
-                  ? null
+                  ? (SceneAssets.unit('chinese', u) == null
+                        ? null
+                        : ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: SizedBox(
+                              key: ValueKey('unit-scene-$u'),
+                              width: double.infinity,
+                              child: SceneAssets.unit(
+                                'chinese',
+                                u,
+                                alignment: const Alignment(0.7, 0),
+                              ),
+                            ),
+                          ))
                   : const Icon(
                       Icons.lock_rounded,
                       key: ValueKey('unit-lock'),

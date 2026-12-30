@@ -1005,6 +1005,7 @@ class _MathEntryState extends State<MathEntry> {
         leading: Icons.menu_book,
         thumb: _unitThumb(unitSpecFor(1)!),
         thumbFallback: MathCatalogRegistry.current.subjectArt,
+        sceneUnit: 1,
         title: unitSpecFor(1)!.displayTitle,
         subtitle: unitSpecFor(1)!.knowledgePointNote,
         onTap: () => _openUnit(unitSpecFor(1)!),
@@ -1017,6 +1018,7 @@ class _MathEntryState extends State<MathEntry> {
               : Icons.lock,
           thumb: _unitThumb(u),
           thumbFallback: MathCatalogRegistry.current.subjectArt,
+          sceneUnit: u.unitNo,
           locked: !_unlocks.isUnlocked(u.unitNo, _ledger.level),
           // 已开放的单元只写标题，知识点数放小字（不给孩子看题量）；未开放的写升级条件。
           title: _unlocks.isUnlocked(u.unitNo, _ledger.level)
