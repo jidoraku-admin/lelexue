@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/user_scope.dart';
 import 'account_lifecycle.dart';
 import 'student_accounts.dart';
 
@@ -37,11 +37,6 @@ LifecycleTransport httpLifecycleTransport({
 }
 
 /// 清除本机全部英语学习数据（进度、错题反馈、埋点、每日计划、收集等，键前缀 `english.`）。
-/// 本机一次只保存一名学生的数据，故按前缀整体清除。
-Future<void> wipeLocalEnglishData(String studentId) async {
-  final prefs = await SharedPreferences.getInstance();
-  final keys = prefs.getKeys().where((k) => k.startsWith('english.')).toList();
-  for (final k in keys) {
-    await prefs.remove(k);
-  }
-}
+/// 本机的英语数据按学生分开保存（见 data/user_scope.dart），只清这名学生的。
+Future<void> wipeLocalEnglishData(String studentId) =>
+    wipeEnglishUserData(studentId);

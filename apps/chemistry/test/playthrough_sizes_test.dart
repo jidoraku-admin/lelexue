@@ -352,21 +352,16 @@ void main() {
             }
           }
           final fin = find.byKey(const Key('recipe-finish'));
+          // 宽屏台面放大后，「看总结」在首屏下方：像真人一样往下滚到它。
           if (fin.evaluate().isEmpty &&
               find
-                  .byKey(const Key('recipe-bench'))
+                  .byKey(const Key('recipe-finish-title'))
                   .evaluate()
                   .isNotEmpty) {
-            // 页头变高后按钮落在 ListView 缓存区外未构建：先滚到它出现
             await t.scrollUntilVisible(
               fin,
-              200,
-              scrollable: find
-                  .ancestor(
-                    of: find.byKey(const Key('recipe-bench')),
-                    matching: find.byType(Scrollable),
-                  )
-                  .first,
+              300,
+              scrollable: find.byType(Scrollable).first,
             );
           }
           if (fin.evaluate().isNotEmpty) {
@@ -442,6 +437,7 @@ void main() {
         }
         // ignore: avoid_print
         print('分类篮 ${qs.length} 题；放不进同一屏改点选 ${needTap.length} 次 $needTap');
+        expect(needTap, isEmpty, reason: '篮子与卡片应能同屏拖放');
       });
 
       testWidgets('粒子台·配平：5 个方程式点 + 配平，先少放一个看提示', (t) async {
