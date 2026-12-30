@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' hide XpBar;
 import 'package:shared/core/core.dart';
+import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_pull.dart' show ProgressPullClient;
 
@@ -271,6 +272,7 @@ class _MathEntryState extends State<MathEntry> {
   @override
   void initState() {
     super.initState();
+    LearningLocation.enterSubject('math');
     var sender = widget.masterySender;
     final tokenFn = widget.sessionToken;
     if (tokenFn != null) {
@@ -388,6 +390,7 @@ class _MathEntryState extends State<MathEntry> {
 
   // MA-43-c：单元 → 课 → 该课掌握步骤。单元页是课列表，题目按课所挂知识点筛选。
   void _openUnit(UnitSpec spec) {
+    LearningLocation.enterUnit('math', '${spec.unitNo}');
     final nav = Navigator.of(context);
     void openUnit() => nav.push(
       MaterialPageRoute(
@@ -403,6 +406,18 @@ class _MathEntryState extends State<MathEntry> {
             openStep: _openLessonStep,
             openChallengeStep: (l, k, s, n) =>
                 _openLessonStep(l, k, s, n, dare: true),
+            openChallenge: (l, k, s, finish) {
+              // 闯关里「过没过」看这一关的结算成绩：首次答对至少拿 1 星才算过。
+              var passed = false;
+              _openLessonStep(
+                l,
+                k,
+                s,
+                () => finish(passed),
+                dare: true,
+                onResult: (c, t) => passed = t > 0 && settlementStars(c, t) > 0,
+              );
+            },
             onSettled: _markSettled,
             unlockAll: widget.unlockAllLessons,
             readLearn: _readLearnSource,
@@ -579,6 +594,7 @@ class _MathEntryState extends State<MathEntry> {
     String source,
     VoidCallback? openNext, {
     bool dare = false,
+    void Function(int firstTryCorrect, int total)? onResult,
   }) async {
     LearnLesson? learn;
     if (kind == LessonStepKind.observe || kind == LessonStepKind.apply) {
@@ -706,6 +722,7 @@ class _MathEntryState extends State<MathEntry> {
           phase: dare ? 2 : 1,
           body: MathStepFlow(
             isLast: openNext == null,
+            onResult: onResult,
             onSettled:
                 kind == LessonStepKind.observe || kind == LessonStepKind.apply
                 ? null
