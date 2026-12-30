@@ -23,6 +23,33 @@ List<T> scopeByLesson<T>(
   return [for (final k in keys) ...(groups[k]!..shuffle(rnd))];
 }
 
+/// 课内首轮减量（EN-T-806）：本课的项全取，前面课的项最多补 [maxPrior] 个；
+/// 本课项太少时再多补几个，凑到至少 [minTotal] 个（不拿后面课的项凑数）。
+/// 第 1 课没有「前面课」时行为与 [scopeByLesson] 相同。
+List<T> scopeByLessonCapped<T>(
+  List<T> items,
+  int? lesson,
+  int? Function(T) lessonOf, {
+  int seed = 0,
+  int maxPrior = 3,
+  int minTotal = 4,
+}) {
+  final all = scopeByLesson<T>(items, lesson, lessonOf, seed: seed);
+  if (lesson == null) return all;
+  final cur = [
+    for (final it in all)
+      if ((lessonOf(it) ?? 0) == lesson) it,
+  ];
+  final prior = [
+    for (final it in all)
+      if ((lessonOf(it) ?? 0) != lesson) it,
+  ];
+  final room = maxPrior > minTotal - cur.length
+      ? maxPrior
+      : minTotal - cur.length;
+  return [...cur, ...prior.take(room < 0 ? 0 : room)];
+}
+
 /// 读数据里的 `lesson` 字段；缺失或不是正整数返回 null。
 int? lessonTagOf(Object? raw) {
   final v = raw is Map ? raw['lesson'] : null;
@@ -48,6 +75,7 @@ List<({String en, String zh})> unitWordsForLesson(Unit unit, int? lesson) {
   ];
   // 本课词在前，其后是越近的前面课；同一课内保持词表原顺序（轮转由玩法自己做）。
   final order = {for (final w in scoped) w.en: lessonOf(w)!};
-  final sorted = [...scoped]..sort((a, b) => order[b.en]!.compareTo(order[a.en]!));
+  final sorted = [...scoped]
+    ..sort((a, b) => order[b.en]!.compareTo(order[a.en]!));
   return sorted;
 }
