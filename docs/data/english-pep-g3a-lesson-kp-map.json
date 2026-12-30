@@ -483,9 +483,14 @@
          "english.g3.pep.u01.ch202"
         ],
         "apple": [
-         "letters:u1-letters",
-         "letters:u1-letters",
-         "letters:u1-letters"
+         "page:u1-letters:sounds0",
+         "page:u1-letters:sounds1",
+         "page:u1-letters:sounds2",
+         "page:u1-letters:sounds3",
+         "page:u1-letters:sounds4",
+         "page:u1-letters:sounds5",
+         "page:u1-letters:sounds6",
+         "page:u1-letters:sounds7"
         ]
        },
        "status": "covered",
@@ -515,9 +520,11 @@
        },
        "practice": {
         "bad": [
-         "letters:u1-letters",
-         "letters:u1-letters",
-         "letters:u1-letters"
+         "page:u1-letters:read0",
+         "page:u1-letters:read1",
+         "page:u1-letters:read2",
+         "page:u1-letters:read3",
+         "page:u1-letters:read4"
         ]
        },
        "status": "covered",
@@ -1185,9 +1192,14 @@
        },
        "practice": {
         "egg": [
-         "letters:u2-letters",
-         "letters:u2-letters",
-         "letters:u2-letters"
+         "page:u2-letters:sounds0",
+         "page:u2-letters:sounds1",
+         "page:u2-letters:sounds2",
+         "page:u2-letters:sounds3",
+         "page:u2-letters:sounds4",
+         "page:u2-letters:sounds5",
+         "page:u2-letters:sounds6",
+         "page:u2-letters:sounds7"
         ]
        },
        "status": "covered",
@@ -1217,9 +1229,11 @@
        },
        "practice": {
         "fed": [
-         "letters:u2-letters",
-         "letters:u2-letters",
-         "letters:u2-letters"
+         "page:u2-letters:read0",
+         "page:u2-letters:read1",
+         "page:u2-letters:read2",
+         "page:u2-letters:read3",
+         "page:u2-letters:read4"
         ]
        },
        "status": "covered",
@@ -1988,9 +2002,14 @@
          "english.g3.pep.u03.jp005"
         ],
         "ill": [
-         "letters:u3-letters",
-         "letters:u3-letters",
-         "letters:u3-letters"
+         "page:u3-letters:sounds0",
+         "page:u3-letters:sounds1",
+         "page:u3-letters:sounds2",
+         "page:u3-letters:sounds3",
+         "page:u3-letters:sounds4",
+         "page:u3-letters:sounds5",
+         "page:u3-letters:sounds6",
+         "page:u3-letters:sounds7"
         ]
        },
        "status": "covered",
@@ -2024,9 +2043,11 @@
        },
        "practice": {
         "dig": [
-         "letters:u3-letters",
-         "letters:u3-letters",
-         "letters:u3-letters"
+         "page:u3-letters:read0",
+         "page:u3-letters:read1",
+         "page:u3-letters:read2",
+         "page:u3-letters:read3",
+         "page:u3-letters:read4"
         ]
        },
        "status": "covered",
@@ -2732,9 +2753,14 @@
          "english.g3.pep.u04.ch202"
         ],
         "map": [
-         "letters:u4-letters",
-         "letters:u4-letters",
-         "letters:u4-letters"
+         "page:u4-letters:sounds0",
+         "page:u4-letters:sounds1",
+         "page:u4-letters:sounds2",
+         "page:u4-letters:sounds3",
+         "page:u4-letters:sounds4",
+         "page:u4-letters:sounds5",
+         "page:u4-letters:sounds6",
+         "page:u4-letters:sounds7"
         ]
        },
        "status": "covered",
@@ -2768,9 +2794,11 @@
        },
        "practice": {
         "hop": [
-         "letters:u4-letters",
-         "letters:u4-letters",
-         "letters:u4-letters"
+         "page:u4-letters:read0",
+         "page:u4-letters:read1",
+         "page:u4-letters:read2",
+         "page:u4-letters:read3",
+         "page:u4-letters:read4"
         ]
        },
        "status": "covered",
@@ -3519,9 +3547,16 @@
          "english.g3.pep.u05.lc009"
         ],
         "quiet": [
-         "letters:u5-letters",
-         "letters:u5-letters",
-         "letters:u5-letters"
+         "page:u5-letters:sounds0",
+         "page:u5-letters:sounds1",
+         "page:u5-letters:sounds2",
+         "page:u5-letters:sounds3",
+         "page:u5-letters:sounds4",
+         "page:u5-letters:sounds5",
+         "page:u5-letters:sounds6",
+         "page:u5-letters:sounds7",
+         "page:u5-letters:sounds8",
+         "page:u5-letters:sounds9"
         ]
        },
        "status": "covered",
@@ -3559,9 +3594,11 @@
        },
        "practice": {
         "quit": [
-         "letters:u5-letters",
-         "letters:u5-letters",
-         "letters:u5-letters"
+         "page:u5-letters:read0",
+         "page:u5-letters:read1",
+         "page:u5-letters:read2",
+         "page:u5-letters:read3",
+         "page:u5-letters:read4"
         ]
        },
        "status": "covered",
@@ -4254,9 +4291,15 @@
          "english.g3.pep.u06.ch041"
         ],
         "van": [
-         "letters:u6-letters",
-         "letters:u6-letters",
-         "letters:u6-letters"
+         "page:u6-letters:sounds0",
+         "page:u6-letters:sounds1",
+         "page:u6-letters:sounds2",
+         "page:u6-letters:sounds3",
+         "page:u6-letters:sounds4",
+         "page:u6-letters:sounds5",
+         "page:u6-letters:sounds6",
+         "page:u6-letters:sounds7",
+         "page:u6-letters:sounds8"
         ]
        },
        "status": "covered",
@@ -4298,9 +4341,11 @@
          "english.g3.pep.u06.jp006"
         ],
         "vat": [
-         "letters:u6-letters",
-         "letters:u6-letters",
-         "letters:u6-letters"
+         "page:u6-letters:read0",
+         "page:u6-letters:read1",
+         "page:u6-letters:read2",
+         "page:u6-letters:read3",
+         "page:u6-letters:read4"
         ]
        },
        "status": "covered",

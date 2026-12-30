@@ -498,8 +498,8 @@ def main():
                     for t in terms:
                         if t in on_page:
                             study[t] = [pg["pageId"]]
-                    for q in qs[:3]:
-                        prac.setdefault(terms[0], []).append("letters:%s" % pg["pageId"])
+                    for i, q in enumerate(qs):  # 页内每题首答都记 v1，全部计入
+                        prac.setdefault(terms[0], []).append("page:%s:%s%d" % (pg["pageId"], want, i))
                     ex = (all(t in on_page for t in terms), len(qs) if len(qs) >= need else 0)
                 if ex:
                     ok = ex[0] and ex[1] >= 2
