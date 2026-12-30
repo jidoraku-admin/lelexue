@@ -147,6 +147,16 @@ class _ExamFlowState extends State<ExamFlow> {
     });
   }
 
+  /// 范围内题库的题型分布，给入口页展示。
+  Map<String, int> _kindCounts() {
+    final unitIds = {for (final u in widget.spec.unitsIn(widget.scope)) u.unitId};
+    final out = <String, int>{};
+    for (final q in widget.bank) {
+      if (unitIds.contains(q.unitId)) out[q.kind] = (out[q.kind] ?? 0) + 1;
+    }
+    return out;
+  }
+
   @override
   Widget build(BuildContext context) {
     switch (_stage) {
@@ -161,6 +171,7 @@ class _ExamFlowState extends State<ExamFlow> {
           lastAttempt: _history.latest,
           hasDraft: _history.draft != null,
           subjectCode: widget.subject.wireName,
+          kindCounts: _kindCounts(),
           onResumeDraft: _resume,
           onStart: () async {
             if (_history.draft != null) await _store.clearDraft(widget.scope);

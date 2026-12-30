@@ -5,7 +5,9 @@ import 'package:lelexue_chemistry/content/chemistry_edition.dart'
 import 'package:lelexue_chemistry/content/chemistry_catalog.dart'
     show loadChemistryCatalog;
 import 'package:lelexue_chemistry/growth_export.dart' as chemistry;
+import 'package:lelexue_chinese/domain/textbook_toc.dart' show loadTextbookToc;
 import 'package:lelexue_chinese/growth_export.dart' as chinese;
+import 'package:lelexue_english/data/unit_index.dart' show UnitIndex;
 import 'package:lelexue_english/growth_export.dart' as english;
 import 'package:lelexue_math/catalog/math_catalog.dart' show loadMathCatalog;
 import 'package:lelexue_math/growth_export.dart' as math;
@@ -17,6 +19,7 @@ import 'package:lelexue_physics/data/knowledge_points.dart'
     show KnowledgePointRepository;
 import 'package:lelexue_physics/growth_export.dart' as physics;
 import 'package:shared/core/subject_code.dart';
+import 'package:shared/growth/lesson_index.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 
 import 'growth_page.dart';
@@ -28,7 +31,23 @@ class SubjectGrowthData {
     required this.total,
     required this.dueCount,
     this.startedCount,
+    this.unitTitles = const {},
+    this.volumeLabel,
+    this.lessons = const [],
+    this.learnedLessons,
   });
+
+  /// 本册课表（课的总数与课名，首页「已学 N / M 课」用；「课」按课表里的课，不是知识点）。
+  final List<LessonRef> lessons;
+
+  /// 本机已学完的课（键 `单元-课`，可选）；与按知识点推出的已学课取并集。
+  final Future<Set<String>> Function(String userId)? learnedLessons;
+
+  /// 本科自带的版本册次（无 editions.json 的科用）。
+  final String? volumeLabel;
+
+  /// 单元序号（从 1 起，与知识点编号里的 uNN 一致）→ 课本目录里的单元名；取不到为空。
+  final Map<int, String> unitTitles;
 
   final Map<String, String> names;
   final int total;
@@ -48,20 +67,52 @@ class GrowthWiring {
 
 typedef SubjectGrowthLoader = Future<SubjectGrowthData> Function();
 
+/// 单元名只是展示用：读不到返回空表，不拖累该科其他导出。
+Future<Map<int, String>> _guard(Future<Map<int, String>> Function() f) async {
+  try {
+    return await f();
+  } catch (_) {
+    return const {};
+  }
+}
+
+Future<List<LessonRef>> _guardLessons(Future<List<LessonRef>> Function() f) async {
+  try {
+    return await f();
+  } catch (_) {
+    return const [];
+  }
+}
+
 /// 五科导出的默认读取方式（S-61-a）。各科内容包由各科自己的加载函数读取，hub 不硬编码名称。
 final Map<SubjectCode, SubjectGrowthLoader> defaultGrowthLoaders = {
   SubjectCode.english: () async => SubjectGrowthData(
-    names: await english.englishKnowledgePointNames(),
-    total: await english.englishKnowledgePointTotal(),
-    dueCount: english.dueCount,
-    startedCount: english.englishStartedCount,
-  ),
+        names: await english.englishKnowledgePointNames(),
+        total: await english.englishKnowledgePointTotal(),
+        dueCount: english.dueCount,
+        startedCount: english.englishStartedCount,
+        volumeLabel: await const UnitIndex().editionTitle(),
+        lessons: await _guardLessons(english.englishLessonRefs),
+        learnedLessons: english.englishLearnedLessonKeys,
+        unitTitles: await _guard(() async {
+          final units = await const UnitIndex().load();
+          return {
+            for (var i = 0; i < units.length; i++)
+              i + 1: '${units[i].code} ${units[i].title}',
+          };
+        }),
+      ),
   SubjectCode.math: () async {
     final c = await loadMathCatalog(loadMathAsset);
     return SubjectGrowthData(
       names: math.mathKnowledgePointNames(c),
       total: math.mathOnlineKnowledgePointCount(c),
       dueCount: math.dueCount,
+      lessons: math.mathLessonRefs(c),
+      learnedLessons: (userId) => math.mathLearnedLessonKeys(userId, catalog: c),
+      unitTitles: {
+        for (final u in c.units) u.unitNo: '第${u.unitNo}单元 ${u.title}',
+      },
     );
   },
   SubjectCode.chinese: () async {
@@ -70,6 +121,12 @@ final Map<SubjectCode, SubjectGrowthLoader> defaultGrowthLoaders = {
       names: e.knowledgePointNames,
       total: e.publishedCount,
       dueCount: e.dueCount,
+      lessons: e.lessons,
+      // 统编版目录没有单元主题名，只用「第 N 单元」。
+      unitTitles: await _guard(() async {
+        final toc = await loadTextbookToc();
+        return {for (final u in toc.units) u.no: '第${u.no}单元'};
+      }),
     );
   },
   SubjectCode.physics: () async {
@@ -83,6 +140,12 @@ final Map<SubjectCode, SubjectGrowthLoader> defaultGrowthLoaders = {
       names: e.names,
       total: e.totalKnowledgePoints,
       dueCount: e.dueCount,
+      lessons: e.lessons,
+      learnedLessons: e.learnedLessonKeys,
+      unitTitles: {
+        for (var i = 0; i < PhysicsCatalog.current.units.length; i++)
+          i + 1: PhysicsCatalog.current.units[i].title,
+      },
     );
   },
   SubjectCode.chemistry: () async {
@@ -95,6 +158,10 @@ final Map<SubjectCode, SubjectGrowthLoader> defaultGrowthLoaders = {
       names: chemistry.chemistryKnowledgePointNames(catalog: c),
       total: chemistry.chemistryPublishedKnowledgePointCount(catalog: c),
       dueCount: (userId) => chemistry.dueCount(userId, catalog: c),
+      lessons: chemistry.chemistryLessonRefs(catalog: c),
+      learnedLessons: (userId) =>
+          chemistry.chemistryLearnedLessonKeys(userId, catalog: c),
+      unitTitles: Map.of(c.unitTitles),
     );
   },
 };
@@ -126,6 +193,22 @@ Future<GrowthWiring> loadGrowthWiring({
       totalOnline: {
         for (final e in data.entries)
           if (e.value.total > 0) e.key: e.value.total,
+      },
+      unitTitles: {
+        for (final e in data.entries)
+          if (e.value.unitTitles.isNotEmpty) e.key: e.value.unitTitles,
+      },
+      volumeLabels: {
+        for (final e in data.entries)
+          if ((e.value.volumeLabel ?? '').isNotEmpty) e.key: e.value.volumeLabel!,
+      },
+      lessons: LessonIndex({
+        for (final e in data.entries)
+          if (e.value.lessons.isNotEmpty) e.key: e.value.lessons,
+      }),
+      learnedLessons: {
+        for (final e in data.entries)
+          if (e.value.learnedLessons != null) e.key: e.value.learnedLessons!,
       },
       localStarted: {
         for (final e in data.entries)
