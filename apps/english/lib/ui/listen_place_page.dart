@@ -143,6 +143,11 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
 
   void _afterSubmit(BuildResult result) {
     final r = _round!;
+    // 一张牌都没放进格子就点检查：提示怎么摆，不算答错。
+    if (!result.completed && r.engine.placements.isEmpty) {
+      setState(() => _message = '先把牌放进格子，再点检查。');
+      return;
+    }
     final ok = r.noteResult(result.completed, usedText: _peeked);
     setState(() {
       if (!ok) _hintPictures = true;
@@ -298,6 +303,11 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                             ? wordArtPicture(slot.id, size: 38)
                             : const SizedBox(height: 38),
                         onSubmitted: _afterSubmit,
+                        onChanged: () {
+                          if (_message != null && !r.itemDone) {
+                            setState(() => _message = null);
+                          }
+                        },
                       ),
                     ),
                   ),

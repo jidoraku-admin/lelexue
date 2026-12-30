@@ -10,6 +10,9 @@ import 'figures/ch05_figures.dart';
 import 'figures/ch06_figures.dart';
 import 'learn_sim_ch01.dart';
 
+/// 物理主题蓝：所有代码配图里的滑块、选中的小按钮统一用它。
+const Color kPhysicsBlue = Color(0xFF1A66C8);
+
 const String kCodeFigurePrefix = 'code:';
 
 bool isCodeFigure(String? figure) =>
@@ -28,5 +31,30 @@ final Map<String, Widget Function()> _all = {
 
 Widget learnCodeFigure(String figure) {
   final f = _all[figure.substring(kCodeFigurePrefix.length)];
-  return f == null ? const SizedBox.shrink() : f();
+  return f == null ? const SizedBox.shrink() : _BlueTheme(child: f());
+}
+
+class _BlueTheme extends StatelessWidget {
+  const _BlueTheme({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    return Theme(
+      data: t.copyWith(
+        sliderTheme: t.sliderTheme.copyWith(
+          activeTrackColor: kPhysicsBlue,
+          thumbColor: kPhysicsBlue,
+          overlayColor: kPhysicsBlue.withValues(alpha: 0.12),
+          valueIndicatorColor: kPhysicsBlue,
+        ),
+        chipTheme: t.chipTheme.copyWith(
+          selectedColor: kPhysicsBlue.withValues(alpha: 0.18),
+          checkmarkColor: kPhysicsBlue,
+        ),
+      ),
+      child: child,
+    );
+  }
 }

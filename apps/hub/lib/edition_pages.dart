@@ -28,6 +28,49 @@ Future<EditionCatalog?> loadEditionCatalogFromAssets(
   }
 }
 
+/// 首页学科卡用的版本册次，如「人教版 三年级 上册」：读各科 editions.json 的默认册。
+/// 路径取注册表登记的，没登记按 `packages/lelexue_<学科>/assets/editions.json` 约定；读不到返回 null。
+Future<String?> loadVolumeLabelFromAssets(SubjectModule module) async {
+  final asset = module.editionsAsset ??
+      'packages/lelexue_${module.code.wireName}/assets/editions.json';
+  try {
+    final json = jsonDecode(await rootBundle.loadString(asset, cache: false));
+    final c = EditionCatalog.parse(json);
+    final d = c.defaultChoice;
+    if (d != null) {
+      final label = choiceLabel(c, d);
+      if (label.isNotEmpty) return label;
+    }
+    // 物理的 editions.json 没有年级层（版本 → 册，册名已含年级）：按默认版本册取「版本名 册名」。
+    if (json is Map && json['editions'] is List) {
+      for (final e in json['editions'] as List) {
+        if (e is! Map || e['code'] != json['defaultEdition']) continue;
+        for (final v in (e['volumes'] as List? ?? const [])) {
+          if (v is Map &&
+              v['code'] == json['defaultVolume'] &&
+              v['status'] == 'published') {
+            return '${e['name']} ${v['name']}';
+          }
+        }
+      }
+    }
+    return null;
+  } catch (_) {
+    return null;
+  }
+}
+
+/// 册次统一写成「人教版 三年级 上册」（版本 年级 册，空格分隔，册带「册」字）。
+/// 各科数据里写法不一（「人教版三年级上」「人教版 八年级上册」…）：能拆出版本、年级、上/下册就重排，
+/// 拆不出来原样返回，不丢字。
+String normalizeVolumeLabel(String raw) {
+  final m = RegExp(
+    r'^\s*(\S*?版)\s*([一二三四五六七八九十]+年级|[七八九]年级)\s*([上下全])\s*册?\s*$',
+  ).firstMatch(raw);
+  if (m == null) return raw.trim();
+  return '${m.group(1)} ${m.group(2)} ${m.group(3)}册';
+}
+
 /// 目录里一共有几个已发布的册；只有一个时没有可改选的内容，页头不显示。
 int volumeCount(EditionCatalog catalog) => [
       for (final e in catalog.editions)
