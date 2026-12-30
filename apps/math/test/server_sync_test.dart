@@ -18,7 +18,8 @@ const _base = 'https://dp.example.com';
 MockClient _mock(List<http.Request> log, {int status = 200}) =>
     MockClient((req) async {
       log.add(req);
-      return http.Response('{}', status);
+      // 取回接口：服务端还没有进度时返回空列表（其余请求回 {}）。
+      return http.Response(req.method == 'GET' ? '[]' : '{}', status);
     });
 
 void main() {

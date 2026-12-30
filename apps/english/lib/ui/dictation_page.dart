@@ -11,6 +11,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../data/caption_store.dart';
 import '../data/dictation_store.dart';
 import '../data/english_assets.dart';
+import '../data/english_edition.dart';
 import '../data/speech_player.dart';
 import '../domain/dictation.dart';
 import 'english_settlement.dart';
@@ -20,12 +21,14 @@ class DictationPage extends StatefulWidget {
   const DictationPage({
     super.key,
     required this.unitCode,
-    this.unitAsset = 'assets/data/pep/unit1.json',
+    this.unitAsset,
     this.wrongWords = const {},
   });
 
   final String unitCode;
-  final String unitAsset;
+
+  /// 单元数据文件；缺省取当前册的第一个单元（独立入口与测试用）。
+  final String? unitAsset;
 
   /// 本单元「练」中答错过的词，优先入组。
   final Set<String> wrongWords;
@@ -52,10 +55,10 @@ class _DictationPageState extends State<DictationPage> {
 
   Future<void> _init() async {
     final unit = jsonDecode(
-      await englishBundle.loadString(widget.unitAsset),
+      await englishBundle.loadString(widget.unitAsset ?? firstUnitAssetPath()),
     ) as Map<String, dynamic>;
     final audio = jsonDecode(
-      await englishBundle.loadString('assets/audio/audio_index.json'),
+      await englishBundle.loadString(englishAudioIndexPath()),
     ) as Map<String, dynamic>;
     final pool = buildDictationPool(unit, audio.keys.toSet());
     if (pool.isEmpty) {
@@ -110,10 +113,10 @@ class _DictationPageState extends State<DictationPage> {
 
   Future<void> _replay() async {
     final unit = jsonDecode(
-      await englishBundle.loadString(widget.unitAsset),
+      await englishBundle.loadString(widget.unitAsset ?? firstUnitAssetPath()),
     ) as Map<String, dynamic>;
     final audio = jsonDecode(
-      await englishBundle.loadString('assets/audio/audio_index.json'),
+      await englishBundle.loadString(englishAudioIndexPath()),
     ) as Map<String, dynamic>;
     final pool = buildDictationPool(unit, audio.keys.toSet());
     if (pool.isEmpty || !mounted) return;
@@ -185,7 +188,8 @@ class _DictationPageState extends State<DictationPage> {
             ),
             const SizedBox(height: 24),
             if (!_flipped) ...[
-              if (englishCaptions.enabled && !englishCaptions.canReveal(_played))
+              if (englishCaptions.enabled &&
+                  !englishCaptions.canReveal(_played))
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(
@@ -196,13 +200,13 @@ class _DictationPageState extends State<DictationPage> {
               LxButton.primary(
                 key: const Key('dictation-flip'),
                 label: '翻卡',
-                onPressed: englishCaptions.enabled &&
+                onPressed:
+                    englishCaptions.enabled &&
                         !englishCaptions.canReveal(_played)
                     ? null
                     : () => setState(() => _flipped = true),
               ),
-            ]
-            else ...[
+            ] else ...[
               LxCard(
                 key: const Key('dictation-card'),
                 child: Padding(

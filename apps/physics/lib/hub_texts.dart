@@ -21,6 +21,8 @@ const hubTextKeys = [
   'learnFirstSuffix',
   'reviewLabel',
   'reviewSection',
+  'trySimTitle',
+  'trySimDone',
   'lampLearn',
   'lampPractice',
   'lampDare',

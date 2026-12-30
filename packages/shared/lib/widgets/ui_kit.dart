@@ -14,6 +14,10 @@ class UiTokens {
   static const double pagePadding = 16;
   static const double wideBreakpoint = 720;
   static const double maxContentWidth = 960;
+
+  /// 宽屏（≥1000）版心。
+  static const double desktopBreakpoint = 1000;
+  static const double desktopMaxContentWidth = 1200;
   static const double minTouch = 48;
   static const double primaryButtonHeight = 56;
   static const double bodyFont = 16;
@@ -49,7 +53,7 @@ class UiTokens {
   static ThemeData theme() => LxTheme.theme();
 }
 
-/// 页面内容居中限宽 960（§2）。
+/// 页面内容居中限宽 960（§2）；宽屏 ≥1000 为 1200。
 class UiContentFrame extends StatelessWidget {
   const UiContentFrame({super.key, required this.child});
 
@@ -59,8 +63,11 @@ class UiContentFrame extends StatelessWidget {
   Widget build(BuildContext context) => Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
-          constraints:
-              const BoxConstraints(maxWidth: UiTokens.maxContentWidth),
+          constraints: BoxConstraints(
+              maxWidth: MediaQuery.sizeOf(context).width >=
+                      UiTokens.desktopBreakpoint
+                  ? UiTokens.desktopMaxContentWidth
+                  : UiTokens.maxContentWidth),
           child: child,
         ),
       );
@@ -80,7 +87,10 @@ class PrimaryActionButton extends StatelessWidget {
   final Color? color;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
+  Widget build(BuildContext context) {
+    final wide =
+        MediaQuery.sizeOf(context).width >= UiTokens.desktopBreakpoint;
+    final btn = SizedBox(
         width: double.infinity,
         height: UiTokens.primaryButtonHeight,
         child: FilledButton(
@@ -95,6 +105,15 @@ class PrimaryActionButton extends StatelessWidget {
           child: Text(label),
         ),
       );
+    if (!wide) return btn;
+    return Align(
+      heightFactor: 1,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: LxTheme.wideButtonMaxWidth),
+        child: btn,
+      ),
+    );
+  }
 }
 
 /// 次按钮：描边样式，不与主按钮同色填充（§5）。
@@ -403,19 +422,41 @@ class SettlementFrame extends StatelessWidget {
   }
 }
 
+/// 顶栏右侧附加动作（影片、家长、学习……）。
+class TopBarAction {
+  const TopBarAction({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+}
+
 /// 学科内顶栏（§4）：左上固定「返回」，右上固定「回首页」，五科位置一致。
-/// 点击区 ≥ 48×48；退出不弹确认窗，进度由调用方静默保存。
+/// 点击区 ≥ 44×44；图标与返回箭头间距 ≥ 12；退出不弹确认窗，进度由调用方静默保存。
+/// [actions] 为额外图标：宽度够（≥520）时依次排在「回首页」前，间距 12；
+/// 窄屏收进「更多」菜单，避免一排图标挤在返回箭头旁。
 class SubjectTopBar extends StatelessWidget implements PreferredSizeWidget {
   const SubjectTopBar({
     super.key,
     required this.title,
     required this.onBack,
     required this.onHome,
+    this.actions = const [],
   });
 
   final String title;
   final VoidCallback onBack;
   final VoidCallback onHome;
+  final List<TopBarAction> actions;
+
+  /// 图标间最小间距。
+  static const double iconGap = 12;
+
+  /// 窄于此宽度，附加动作收进「更多」。
+  static const double inlineActionsMinWidth = 520;
 
   @override
   Size get preferredSize => const Size.fromHeight(UiTokens.minTouch + 8);
@@ -424,6 +465,8 @@ class SubjectTopBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     const touch = BoxConstraints(
         minWidth: UiTokens.minTouch, minHeight: UiTokens.minTouch);
+    final inline =
+        MediaQuery.sizeOf(context).width >= inlineActionsMinWidth;
     return SafeArea(
       bottom: false,
       child: Padding(
@@ -437,6 +480,7 @@ class SubjectTopBar extends StatelessWidget implements PreferredSizeWidget {
               icon: const Icon(Icons.arrow_back),
               onPressed: onBack,
             ),
+            const SizedBox(width: iconGap),
             Expanded(
               child: Text(title,
                   textAlign: TextAlign.center,
@@ -444,6 +488,39 @@ class SubjectTopBar extends StatelessWidget implements PreferredSizeWidget {
                   style: const TextStyle(
                       fontSize: 22, fontWeight: FontWeight.w600)),
             ),
+            const SizedBox(width: iconGap),
+            if (actions.isNotEmpty && inline)
+              for (final a in actions) ...[
+                IconButton(
+                  key: Key('top-bar-action-${a.label}'),
+                  tooltip: a.label,
+                  constraints: touch,
+                  icon: Icon(a.icon),
+                  onPressed: a.onTap,
+                ),
+                const SizedBox(width: iconGap),
+              ],
+            if (actions.isNotEmpty && !inline)
+              PopupMenuButton<TopBarAction>(
+                key: const Key('top-bar-more'),
+                tooltip: '更多',
+                constraints: const BoxConstraints(minWidth: 160),
+                icon: const Icon(Icons.more_horiz),
+                onSelected: (a) => a.onTap(),
+                itemBuilder: (_) => [
+                  for (final a in actions)
+                    PopupMenuItem<TopBarAction>(
+                      value: a,
+                      height: UiTokens.minTouch,
+                      child: Row(children: [
+                        Icon(a.icon, size: 20),
+                        const SizedBox(width: iconGap),
+                        Text(a.label),
+                      ]),
+                    ),
+                ],
+              ),
+            if (actions.isNotEmpty && !inline) const SizedBox(width: iconGap),
             IconButton(
               key: const Key('top-bar-home'),
               tooltip: '回首页',

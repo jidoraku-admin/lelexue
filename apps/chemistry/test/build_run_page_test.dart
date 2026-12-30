@@ -414,6 +414,7 @@ void main() {
     );
     await tester.tap(find.text('我读完了'));
     await tester.pump();
+    await tester.ensureVisible(find.text('试运行'));
     await tester.tap(find.text('试运行'));
     await tester.pump();
     expect(find.byKey(const Key('run-stage-still')), findsOneWidget);
@@ -421,6 +422,7 @@ void main() {
     expect(find.textContaining('装置运行正常'), findsNothing);
     expect(find.byKey(const Key('run-reason-sl2')), findsNothing);
     // 再点一次仍可试运行（无限重试）。
+    await tester.ensureVisible(find.text('试运行'));
     await tester.tap(find.text('试运行'));
     await tester.pump();
     expect(find.textContaining('再试试'), findsOneWidget);

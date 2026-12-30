@@ -1649,6 +1649,216 @@
    "knowledgePointsV1": [
     "english.g3.v1.u03.k017"
    ]
+  },
+  {
+   "id": "english.g3.pep.u03.ch201",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "动物图画书可以用来："
+   },
+   "options": [
+    {
+     "text": "介绍自己喜欢的动物"
+    },
+    {
+     "text": "数数字"
+    },
+    {
+     "text": "比赛跑步"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "图画书把喜欢的动物画出来、说出来。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k010"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u03.ch202",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "在图画书里介绍自己喜欢的熊猫，可以说："
+   },
+   "options": [
+    {
+     "text": "I like pandas."
+    },
+    {
+     "text": "It is a big family."
+    },
+    {
+     "text": "Is this your uncle?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "说喜欢某种动物用 I like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k010"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u03.ch203",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Self-check 里，某一条选了「我会了」，说明："
+   },
+   "options": [
+    {
+     "text": "这条你已经会了"
+    },
+    {
+     "text": "这条你还不会"
+    },
+    {
+     "text": "这条不用学"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "选「我会了」说明这条已经学会。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k010"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u03.ch204",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "go 的意思是："
+   },
+   "options": [
+    {
+     "text": "去"
+    },
+    {
+     "text": "来"
+    },
+    {
+     "text": "坐"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "go 是去。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k017"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u03.ch205",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Let's go to the zoo! 的意思是："
+   },
+   "options": [
+    {
+     "text": "我们去动物园吧！"
+    },
+    {
+     "text": "我们回家吧！"
+    },
+    {
+     "text": "我们吃饭吧！"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Let's go to ... 是我们去……吧。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u03.k017"
+   ]
   }
  ]
 }

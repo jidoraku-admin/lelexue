@@ -26,8 +26,8 @@ void main() {
   testWidgets('课后题要点做完：练灯亮，且经验、课进度写入本课键', (t) async {
     await t.runAsync(() async {
       for (final k in [
-        'packages/lelexue_chinese/$testVolumeDir/chinese-g3a-after-class-items.json',
-        '$testVolumeDir/chinese-g3a-after-class-items.json',
+        'packages/lelexue_chinese/$testVolumeDir/chinese-after-class-items.json',
+        '$testVolumeDir/chinese-after-class-items.json',
       ]) {
         try {
           await rootBundle.loadString(k);

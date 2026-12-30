@@ -35,6 +35,8 @@ flutter:
         - asset: assets/fonts/Roboto-Bold-latin.ttf
           weight: 700
   assets:
+    - assets/editions.json
+    - assets/pep/g3a/
     - assets/data/exam/
     - assets/data/
     - assets/data/pep/
