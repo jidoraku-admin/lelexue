@@ -97,9 +97,9 @@ class DensityLabData {
           id: steps[i].id,
           acceptsKind: {'step'},
           x: (i % 2) * 160.0,
-          y: (i ~/ 2) * 74.0,
+          y: (i ~/ 2) * 104.0,
           w: 150,
-          h: 66,
+          h: 96,
           label: '第 ${i + 1} 步',
         ),
     ],
@@ -256,7 +256,13 @@ class _DensityLabPageState extends State<DensityLabPage> {
       Text(_d.text('orderHint')),
       const SizedBox(height: 8),
       BuildButtonTheme(
-        child: DragBuildView(engine: _engine, onSubmitted: _onSubmitted),
+        child: DragBuildView(
+          engine: _engine,
+          onSubmitted: _onSubmitted,
+          fixedSlotHeight: true, // 长步骤缩小，不撑高压住下一格（实测 360/1905 都曾互相压住）
+          // 手机上步骤托盘与第 1 格可能隔着一屏：写明点选办法，免得边拖边滚。
+          tapHint: '手机上不用拖：先点一个步骤，再点要放的格子，就能放进去。',
+        ),
       ),
       if (_orderMsg != null)
         Padding(

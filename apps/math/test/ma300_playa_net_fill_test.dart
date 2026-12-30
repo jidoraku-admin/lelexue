@@ -141,6 +141,12 @@ Future<void> _applyWalk(WidgetTester t, {required bool wrong}) async {
   var wrongChoice = !wrong, wrongFill = !wrong;
   for (var guard = 0; guard < 40; guard++) {
     if (find.byKey(const Key('apply-summary')).evaluate().isNotEmpty) break;
+    // MA-302：应用挑战一局≤10 题，局间点「下一局」。
+    final nextRound = find.byKey(const Key('apply-next-round'));
+    if (nextRound.evaluate().isNotEmpty) {
+      await _tap(t, nextRound, '下一局');
+      continue;
+    }
     final promptTxt =
         t.widget<Text>(find.byKey(const Key('prompt'))).data ?? '';
     final it = items.firstWhere(
