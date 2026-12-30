@@ -61,24 +61,28 @@ class LessonLights extends StatelessWidget {
             ),
           );
         },
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          key: Key('chem-lesson-$lessonId-light-$key'),
-          children: [
-            Icon(
-              on ? Icons.lightbulb_rounded : Icons.lightbulb_outline_rounded,
-              size: 18,
-              color: on ? LxColors.sun : LxColors.textSecondary,
-            ),
-            const SizedBox(width: 2),
-            Text(
-              text,
-              style: const TextStyle(
-                fontSize: 13,
-                color: LxColors.textSecondary,
+        // 点击热区至少 44 高（灯与字本身仍小）。
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            key: Key('chem-lesson-$lessonId-light-$key'),
+            children: [
+              Icon(
+                on ? Icons.lightbulb_rounded : Icons.lightbulb_outline_rounded,
+                size: 18,
+                color: on ? LxColors.sun : LxColors.textSecondary,
               ),
-            ),
-          ],
+              const SizedBox(width: 2),
+              Text(
+                text,
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: LxColors.textSecondary,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -86,7 +90,7 @@ class LessonLights extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
+    padding: const EdgeInsets.only(bottom: 4),
     child: Wrap(
       children: [
         _light(context, 'learn', '学', learned, onLearn, learnHint),

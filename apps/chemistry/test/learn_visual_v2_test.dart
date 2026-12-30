@@ -46,10 +46,10 @@ void main() {
       await _open(tester, size);
       expect(find.byType(LessonProgressBar), findsOneWidget);
       expect(find.byKey(const Key('learn-illustration')), findsOneWidget);
-      expect(find.text('第 1 / 2 题'), findsOneWidget);
+      expect(find.text('第 1 / 2 屏'), findsOneWidget);
       await tester.tap(find.byKey(const Key('learn-next')));
       await tester.pumpAndSettle();
-      expect(find.text('第 2 / 2 题'), findsOneWidget);
+      expect(find.text('第 2 / 2 屏'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

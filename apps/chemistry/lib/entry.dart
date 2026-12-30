@@ -153,8 +153,15 @@ Widget buildSubjectEntry({
 /// 目录、课与关卡入口的统一样式（视觉 v2，C-IN-25）：白卡柔阴影，行高≥56，标题字号≥16，右侧箭头；
 /// [onTap] 为空表示未开放（降低不透明度）。
 class _EntryCard extends StatelessWidget {
-  const _EntryCard({required this.label, required this.onTap, this.cardKey});
+  const _EntryCard({
+    required this.label,
+    required this.onTap,
+    this.cardKey,
+    this.compact = false,
+  });
 
+  /// 紧凑版（手机顶部三个入口并排）：字号 14、不带右箭头。
+  final bool compact;
   final String label;
   final VoidCallback? onTap;
   final Key? cardKey;
@@ -174,25 +181,32 @@ class _EntryCard extends StatelessWidget {
     return LxCard(
       key: cardKey,
       onTap: onTap,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      padding: compact
+          ? const EdgeInsets.symmetric(horizontal: 6, vertical: 8)
+          : const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 28),
+        constraints: BoxConstraints(minHeight: compact ? 44 : 28),
         child: Row(
+          mainAxisAlignment: compact
+              ? MainAxisAlignment.center
+              : MainAxisAlignment.start,
           children: [
             Expanded(
               child: Text(
                 label,
-                style: const TextStyle(
-                  fontSize: 16,
+                textAlign: compact ? TextAlign.center : TextAlign.start,
+                style: TextStyle(
+                  fontSize: compact ? 14 : 16,
                   fontWeight: FontWeight.w800,
                   color: LxColors.text,
                 ),
               ),
             ),
-            const Icon(
-              Icons.chevron_right_rounded,
-              color: LxColors.textSecondary,
-            ),
+            if (!compact)
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: LxColors.textSecondary,
+              ),
           ],
         ),
       ),
@@ -756,10 +770,16 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       );
 
   Widget _buildBody(BuildContext context) {
-    return Center(
+    // 版心分档：<1000 沿用 840；1000–1599 为 1200，≥1600 为 1580 且文字 ×1.15（LxTheme）。
+    final w = LxTheme.contentWidthFor(
+      MediaQuery.sizeOf(context).width,
+      narrow: _contentMaxWidth,
+    );
+    return Align(
+      alignment: Alignment.topCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
-        child: _buildList(context),
+        constraints: BoxConstraints(maxWidth: w),
+        child: LxTheme.ultraScaled(context, _buildList(context)),
       ),
     );
   }
@@ -805,14 +825,23 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 ? null
                 : const Icon(Icons.lock_rounded, size: 16),
             selected: u.unit == cur,
+            // 点击区高 ≥44（默认芯片只有 32 + 内边距）。
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+            materialTapTargetSize: MaterialTapTargetSize.padded,
             onSelected: (_) => _jumpToUnit(u.unit),
           ),
       ],
     );
   }
 
-  /// 教材横幅（§5.3）：当前要学的一课与「继续学习」；学习数据未到位或全部学完时不显示。
-  Widget? _banner() {
+  /// 化学横幅上的深色字（浅薄荷底 + 白色底衬上 ≥ 4.5:1，约 11:1）。
+  static const Color _bannerInk = Color(0xFF0F3D2E);
+
+  int get _learnedCount =>
+      chemistryLessons.where((l) => _learn.isLearned(l.id)).length;
+
+  /// 当前要学的一课（第一节有学习数据且没学完的）与上一节学完的课。
+  (ChemistryLesson?, ChemistryLesson?) _nextAndLast() {
     ChemistryLesson? next;
     ChemistryLesson? last;
     for (final l in chemistryLessons) {
@@ -823,107 +852,300 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         next ??= l;
       }
     }
-    final target = next;
-    if (target == null) return null;
-    return SubjectBanner(
+    return (next, last);
+  }
+
+  /// 场景横幅（SceneBanner）：化学横幅图 + 陈老师；没有图退回主题色渐变 + 乐乐。
+  /// 只写课名、已学课数、进度条与「继续学习/开始学习」，不给孩子看题量。
+  Widget _banner() {
+    final (next, _) = _nextAndLast();
+    final total = chemistryLessons.length;
+    final done = _learnedCount;
+    final wide = MediaQuery.sizeOf(context).width >= 700;
+    final bg = SceneAssets.banner(
+      'chemistry',
+      alignment: wide ? Alignment.centerRight : Alignment.centerLeft,
+    );
+    final ink = bg == null ? Colors.white : _bannerInk;
+    final title = next?.title ?? (_learnLib.isEmpty ? '乐乐学 · 化学' : '本册的课都学完了');
+    return SceneBanner(
       key: const Key('chem-banner'),
-      subject: 'chemistry',
-      textbookLabel: ChemistryEdition.current.label,
-      unitTitle: target.title,
-      lastLearned: last?.title,
-      mascot: const Mascot(MascotPose.cheer),
-      onContinue: () => _open(
-        () => LearnPage(
-          lesson: _learnLib[target.id]!,
-          explain: _explainLib[target.id],
-          title: target.title,
-          progress: _learn,
+      minHeight: 220,
+      colors: LxColors.gradientOf('chemistry'),
+      title: title,
+      subtitle: '${ChemistryEdition.current.label} · 已学 $done / $total 课',
+      background: bg,
+      textBackdrop: bg == null ? null : const Color(0xCCFFFFFF),
+      titleColor: ink,
+      subtitleColor: ink,
+      character:
+          SceneAssets.character('ch_chen_beaker') ??
+          const Mascot(MascotPose.cheer, size: 200),
+      characterSize: 176,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(5),
+              child: Stack(
+                children: [
+                  Container(
+                    height: 10,
+                    color: bg == null
+                        ? const Color(0x4DFFFFFF)
+                        : const Color(0x330F3D2E),
+                  ),
+                  FractionallySizedBox(
+                    widthFactor: total == 0
+                        ? 0
+                        : (done / total).clamp(0.0, 1.0),
+                    child: Container(height: 10, color: ink),
+                  ),
+                ],
+              ),
+            ),
+            if (next != null) ...[
+              const SizedBox(height: 14),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 360),
+                  child: LxButton.secondary(
+                    key: const Key('chem-continue'),
+                    label: done > 0 ? '继续学习' : '开始学习',
+                    onPressed: () => _open(
+                      () => LearnPage(
+                        lesson: _learnLib[next.id]!,
+                        explain: _explainLib[next.id],
+                        title: next.title,
+                        progress: _learn,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
         ),
       ),
     );
+  }
+
+  /// 右侧进度卡：进度环（已学 N / 28 课）+ 当前单元各课（对勾＝已学）。
+  Widget _progressCard() {
+    final total = chemistryLessons.length;
+    final done = _learnedCount;
+    final cur = _currentUnit();
+    final lessons = lessonsOfUnit(cur);
+    final color = LxColors.subjectColor('chemistry');
+    return LxCard(
+      key: const Key('chem-progress-card'),
+      large: true,
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              ProgressRing(
+                done: done,
+                total: total,
+                size: 88,
+                color: color,
+                trackColor: LxColors.subjectTint('chemistry'),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text(
+                  '已学 $done / $total 课',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (lessons.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text(
+              '第 $cur 单元 · ${lessons.length} 课',
+              style: const TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+                color: LxColors.text,
+              ),
+            ),
+            const SizedBox(height: 6),
+            for (final l in lessons)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    Icon(
+                      _learn.isLearned(l.id)
+                          ? Icons.check_circle_rounded
+                          : Icons.radio_button_unchecked_rounded,
+                      size: 20,
+                      color: _learn.isLearned(l.id)
+                          ? color
+                          : LxColors.textSecondary,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          color: LxColors.text,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  /// 三个入口：学习进度、知识卡册、复习与提高。[compact] 为手机一排三个。
+  List<Widget> _entryCards(BuildContext context, {required bool compact}) {
+    Future<void> openProgress() async {
+      var events = const <MasteryChanged>[];
+      try {
+        events = await widget.masteryEvents?.call() ?? events;
+      } catch (_) {
+        // 平台出口不可用时退回本地计分，不影响进度页。
+      }
+      if (!context.mounted) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => ProgressPage(
+            scoring: _scoring,
+            masteryEvents: events,
+            persistent:
+                widget.storage != null || ProgressStorageHolder.isPersistent,
+          ),
+        ),
+      );
+    }
+
+    Future<void> openReview() async {
+      // 本册没有「复习与提高」数据时不崩，给出提示。
+      final messenger = ScaffoldMessenger.of(context);
+      List<UnitReview> reviews;
+      List<AppendixInstrument> instruments;
+      try {
+        reviews = parseUnitReviews(
+          await chemistryBundle.loadString(unitReviewsAssetPath),
+        );
+        instruments = parseAppendixInstruments(
+          await chemistryBundle.loadString(appendixInstrumentsAssetPath),
+        );
+      } catch (_) {
+        if (!mounted) return;
+        messenger.showSnackBar(const SnackBar(content: Text('这一册的复习与提高还没准备好')));
+        return;
+      }
+      if (!mounted) return;
+      await _open(
+        () => ReviewAppendixPage(reviews: reviews, instruments: instruments),
+      );
+    }
+
+    void openAlbum() => _open(
+      () => KnowledgeAlbumPage(
+        lessons: _learnLib.values.toList(),
+        progress: _learn,
+        titleOf: (id) => chemistryLessons
+            .firstWhere(
+              (l) => l.id == id,
+              orElse: () => ChemistryLesson(id, id, LessonKind.lesson),
+            )
+            .title,
+      ),
+    );
+    final cards = <Widget>[
+      _EntryCard(label: '学习进度', compact: compact, onTap: openProgress),
+      if (_learnLib.isNotEmpty)
+        _EntryCard(
+          cardKey: const Key('chem-album'),
+          label: '知识卡册',
+          compact: compact,
+          onTap: openAlbum,
+        ),
+      _EntryCard(
+        cardKey: const Key('chem-review'),
+        label: '复习与提高',
+        compact: compact,
+        onTap: openReview,
+      ),
+    ];
+    if (compact) {
+      return [
+        Row(
+          children: [
+            for (var i = 0; i < cards.length; i++) ...[
+              if (i > 0) const SizedBox(width: 8),
+              Expanded(child: cards[i]),
+            ],
+          ],
+        ),
+      ];
+    }
+    return [
+      for (var i = 0; i < cards.length; i++) ...[
+        if (i > 0) const SizedBox(height: 12),
+        cards[i],
+      ],
+    ];
   }
 
   Widget _buildList(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        ?_banner(),
-        const SizedBox(height: 12),
-        _EntryCard(
-          label: '学习进度',
-          onTap: () async {
-            var events = const <MasteryChanged>[];
-            try {
-              events = await widget.masteryEvents?.call() ?? events;
-            } catch (_) {
-              // 平台出口不可用时退回本地计分，不影响进度页。
-            }
-            if (!context.mounted) return;
-            await Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => ProgressPage(
-                  scoring: _scoring,
-                  masteryEvents: events,
-                  persistent:
-                      widget.storage != null ||
-                      ProgressStorageHolder.isPersistent,
-                ),
-              ),
-            );
-          },
-        ),
-        if (_learnLib.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          _EntryCard(
-            cardKey: const Key('chem-album'),
-            label: '知识卡册',
-            onTap: () => _open(
-              () => KnowledgeAlbumPage(
-                lessons: _learnLib.values.toList(),
-                progress: _learn,
-                titleOf: (id) => chemistryLessons
-                    .firstWhere(
-                      (l) => l.id == id,
-                      orElse: () => ChemistryLesson(id, id, LessonKind.lesson),
-                    )
-                    .title,
-              ),
-            ),
-          ),
-        ],
-        const SizedBox(height: 12),
-        _EntryCard(
-          cardKey: const Key('chem-review'),
-          label: '复习与提高',
-          onTap: () async {
-            // 本册没有「复习与提高」数据时不崩，给出提示。
-            final messenger = ScaffoldMessenger.of(context);
-            List<UnitReview> reviews;
-            List<AppendixInstrument> instruments;
-            try {
-              reviews = parseUnitReviews(
-                await chemistryBundle.loadString(unitReviewsAssetPath),
-              );
-              instruments = parseAppendixInstruments(
-                await chemistryBundle.loadString(appendixInstrumentsAssetPath),
-              );
-            } catch (_) {
-              if (!mounted) return;
-              messenger.showSnackBar(
-                const SnackBar(content: Text('这一册的复习与提高还没准备好')),
-              );
-              return;
-            }
-            if (!mounted) return;
-            await _open(
-              () => ReviewAppendixPage(
-                reviews: reviews,
-                instruments: instruments,
-              ),
-            );
-          },
-        ),
+        _banner(),
         const SizedBox(height: 16),
+        // 宽屏：左单元/课列表，右进度环 + 三个入口；窄屏单列，三个入口并排放在列表上方。
+        LayoutBuilder(
+          builder: (context, c) {
+            final wide = c.maxWidth >= 1000;
+            return TwoColumnLayout(
+              gap: 20,
+              main: _unitsColumn(context),
+              side: wide
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _progressCard(),
+                        const SizedBox(height: 12),
+                        ..._entryCards(context, compact: false),
+                      ],
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: _entryCards(context, compact: true),
+                    ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _unitsColumn(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
         // 按单元分组，按教材顺序开放（全面自评 2026-12-13，见 content/unit_gate.dart）。
         FutureBuilder<_UnitsData>(
           future: _units,
@@ -1016,62 +1238,56 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       key: _unitKey(n),
       child: Padding(
         padding: const EdgeInsets.only(top: 12, bottom: 8),
-        child: Row(
-          children: [
-            // 每个单元用自己的缩略图（路径来自单元清单，缺图回退学科主插画）。
-            SceneAssets.unitThumb(
-                  'chemistry',
-                  n,
-                  alignment: const Alignment(0.7, 0),
-                ) !=
-                null
-                ? ClipRRect(
-                    key: Key('chem-unit-$n-thumb'),
-                    borderRadius: BorderRadius.circular(10),
-                    child: SizedBox(
-                      width: 44,
-                      height: 44,
-                      child: SceneAssets.unit(
+        // 单元卡：64 的场景小图（SceneAssets.unitThumb，缺图回退单元清单的缩略图）+ 单元名 + 1★ 进度。
+        child: LxCard(
+          padding: const EdgeInsets.all(10),
+          child: Row(
+            children: [
+              ClipRRect(
+                key: Key('chem-unit-$n-thumb'),
+                borderRadius: BorderRadius.circular(12),
+                child: SizedBox(
+                  width: 64,
+                  height: 64,
+                  child:
+                      SceneAssets.unit(
                         'chemistry',
                         n,
                         alignment: const Alignment(0.7, 0),
-                      ),
-                    ),
-                  )
-                : ChemSvg(
-                    unit.thumbnailAssetPath,
-                    key: Key('chem-unit-$n-thumb'),
-                    size: 44,
-                  ),
-            const SizedBox(width: 10),
-            // 开放后不显示锁标；只有未开放的单元显示锁（C-IN-8）。
-            if (!unlocked) ...[
-              Icon(
-                Icons.lock_rounded,
-                key: Key('chem-unit-$n-locked'),
-                color: LxColors.textSecondary,
-              ),
-              const SizedBox(width: 8),
-            ],
-            Expanded(
-              child: Text(
-                unit.title.startsWith('第')
-                    ? unit.title
-                    : '第 $n 单元 · ${unit.title}',
-                key: Key('chem-unit-$n'),
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  color: LxColors.text,
+                      ) ??
+                      ChemSvg(unit.thumbnailAssetPath, size: 64),
                 ),
               ),
-            ),
-            if (unlocked && points.isNotEmpty)
-              Text(
-                '1★ ${gate.oneStarDone(n)} / ${points.length}',
-                style: const TextStyle(color: LxColors.text),
+              const SizedBox(width: 12),
+              // 开放后不显示锁标；只有未开放的单元显示锁（C-IN-8）。
+              if (!unlocked) ...[
+                Icon(
+                  Icons.lock_rounded,
+                  key: Key('chem-unit-$n-locked'),
+                  color: LxColors.textSecondary,
+                ),
+                const SizedBox(width: 8),
+              ],
+              Expanded(
+                child: Text(
+                  unit.title.startsWith('第')
+                      ? unit.title
+                      : '第 $n 单元 · ${unit.title}',
+                  key: Key('chem-unit-$n'),
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
+                ),
               ),
-          ],
+              if (unlocked && points.isNotEmpty)
+                Text(
+                  '1★ ${gate.oneStarDone(n)} / ${points.length}',
+                  style: const TextStyle(color: LxColors.text),
+                ),
+            ],
+          ),
         ),
       ),
     );

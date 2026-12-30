@@ -6,6 +6,7 @@ import 'package:shared/story_film/story_film_video_backend.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../../content/chemistry_catalog.dart';
+import '../../content/lessons.dart';
 import '../../learn/learn_data.dart';
 import '../../learn/learn_progress.dart';
 import '../../learn/learn_speaker.dart';
@@ -65,6 +66,7 @@ class LearnPage extends StatefulWidget {
 class _LearnPageState extends State<LearnPage> {
   late int _index;
   int? _picked;
+
   /// 第一次就答对的小检查数。
   int _checksRight = 0;
   final Set<int> _checked = {};
@@ -180,9 +182,235 @@ class _LearnPageState extends State<LearnPage> {
     ];
   }
 
+  static const _typeLabels = {
+    LearnScreenType.phenomenon: '看现象',
+    LearnScreenType.labdemo: '动手试',
+    LearnScreenType.card: '讲一讲',
+    LearnScreenType.check: '小检查',
+    LearnScreenType.keypoints: '本课题要点',
+  };
+
+  /// 本课所在单元序号（shortId 形如 u02.l2）。
+  int? get _unitNo {
+    final m = RegExp(r'^u0?(\d+)\.').firstMatch(widget.lesson.shortId);
+    return m == null ? null : int.parse(m.group(1)!);
+  }
+
+  /// 宽屏右栏：本课目标、本课路线（N 屏）、本单元课表（高亮当前课）。
+  Widget _sidePanel() {
+    final color = LxColors.subjectColor('chemistry');
+    final goal = widget.lesson.goal ?? '';
+    final unit = _unitNo;
+    final lessons = unit == null
+        ? const <ChemistryLesson>[]
+        : lessonsOfUnit(unit);
+    final total = _screens.length;
+    return Column(
+      key: const Key('learn-side'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (goal.isNotEmpty) ...[
+          Container(
+            key: const Key('learn-goal-side'),
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LxColors.subjectGradient('chemistry'),
+              borderRadius: BorderRadius.circular(LxTheme.largeCardRadius),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  '本课学习目标',
+                  style: TextStyle(fontSize: 14, color: Colors.white),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  goal,
+                  style: const TextStyle(
+                    fontSize: 17,
+                    height: 1.45,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+        ],
+        LxCard(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      '这一课怎么学',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                        color: LxColors.text,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '共 $total 屏',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: LxColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              if (total > 8) ...[
+                // 屏数多时只画一排小圆点，当前屏写出名称，右栏不被撑长。
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (var k = 0; k < total; k++)
+                      Container(
+                        width: 26,
+                        height: 26,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: k == _index
+                              ? color
+                              : (k < _index
+                                    ? LxColors.subjectTint('chemistry')
+                                    : const Color(0xFFEEF1F8)),
+                        ),
+                        child: Text(
+                          '${k + 1}',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: k == _index ? Colors.white : color,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  '现在：${_typeLabels[_screen.type] ?? ''}',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
+                ),
+              ] else
+                for (var k = 0; k < total; k++)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 22,
+                          height: 22,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: k == _index
+                                ? color
+                                : (k < _index
+                                      ? LxColors.subjectTint('chemistry')
+                                      : const Color(0xFFEEF1F8)),
+                          ),
+                          child: Text(
+                            '${k + 1}',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w800,
+                              color: k == _index ? Colors.white : color,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          _typeLabels[_screens[k].type] ?? '',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: k == _index
+                                ? FontWeight.w800
+                                : FontWeight.w500,
+                            color: LxColors.text,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+            ],
+          ),
+        ),
+        if (lessons.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          LxCard(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '第 $unit 单元 · ${lessons.length} 课',
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                for (final l in lessons)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Row(
+                      children: [
+                        Icon(
+                          l.id == widget.lesson.shortId
+                              ? Icons.play_circle_fill_rounded
+                              : (widget.progress.isLearned(l.id)
+                                    ? Icons.check_circle_rounded
+                                    : Icons.circle_outlined),
+                          size: 20,
+                          color: l.id == widget.lesson.shortId
+                              ? color
+                              : (widget.progress.isLearned(l.id)
+                                    ? color
+                                    : LxColors.textSecondary),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            l.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: l.id == widget.lesson.shortId
+                                  ? FontWeight.w800
+                                  : FontWeight.w500,
+                              color: LxColors.text,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final explain = widget.explain;
     return LessonScaffold(
       subject: 'chemistry',
       title: widget.title,
@@ -194,49 +422,115 @@ class _LearnPageState extends State<LearnPage> {
       phase: 0,
       step: _index + 1,
       total: _screens.length,
+      // 进度只在页头画一处「第 N / M 屏」（C-IN-120 ④），正文不再重复。
+      stepUnit: '屏',
       onClose: () => Navigator.of(context).maybePop(),
       // 版心由 LessonScaffold 提供（S-65-a）。
-      body: Column(
-        children: [
-          Expanded(
-            child: ListView(
-              children: [
-                if (_index == 0 && explain != null) _explainCard(explain),
-                // 进度只在头部显示一处（C-IN-120 ④），正文不再重复写「第 N / M 屏」。
-                if (_index == 0 && widget.lesson.goal != null) ...[
-                  LxCard(
-                    key: const Key('learn-goal'),
-                    color: LxColors.correctBg,
-                    padding: const EdgeInsets.all(12),
-                    child: Text(
-                      widget.lesson.goal!,
-                      style: const TextStyle(color: LxColors.text),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                ],
-                if (_screen.safety != null) ...[
-                  LxCard(
-                    key: const Key('learn-safety'),
-                    color: LxColors.explainBg,
-                    padding: const EdgeInsets.all(12),
-                    child: Text(
-                      '安全提示：${_screen.safety}',
-                      style: const TextStyle(color: LxColors.text),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                ],
-                ..._body(),
-                const SizedBox(height: 16),
-              ],
+      body: LayoutBuilder(
+        builder: (context, box) {
+          final wide = box.maxWidth >= 960;
+          final main = _mainList(wide: wide);
+          return Column(
+            children: [
+              Expanded(
+                child: wide
+                    ? Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: main),
+                          const SizedBox(width: 24),
+                          SizedBox(
+                            width: 340,
+                            child: SingleChildScrollView(child: _sidePanel()),
+                          ),
+                        ],
+                      )
+                    : main,
+              ),
+              // 导航固定在底部，不随讲解内容滚出屏幕（C-IN-100）。
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: _nav(centered: wide),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _mainList({required bool wide}) {
+    final explain = widget.explain;
+    return ListView(
+      children: [
+        // 先放情景舞台（题目、图、按钮同屏），讲解卡排在舞台下面。
+
+        // 窄屏目标放在上面；宽屏放右栏。
+        if (!wide && _index == 0 && widget.lesson.goal != null) ...[
+          LxCard(
+            key: const Key('learn-goal'),
+            color: LxColors.correctBg,
+            padding: const EdgeInsets.all(12),
+            child: Text(
+              widget.lesson.goal!,
+              style: const TextStyle(color: LxColors.text),
             ),
           ),
-          // 导航固定在底部，不随讲解内容滚出屏幕（C-IN-100）。
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: _nav(),
+          const SizedBox(height: 12),
+        ],
+        if (_screen.safety != null) ...[
+          LxCard(
+            key: const Key('learn-safety'),
+            color: LxColors.explainBg,
+            padding: const EdgeInsets.all(12),
+            child: Text(
+              '安全提示：${_screen.safety}',
+              style: const TextStyle(color: LxColors.text),
+            ),
           ),
+          const SizedBox(height: 12),
+        ],
+        _stage(wide: wide),
+        const SizedBox(height: 16),
+        if (_index == 0 && explain != null) _explainCard(explain),
+      ],
+    );
+  }
+
+  /// 情景舞台：陈老师/若晴（SceneAssets 角色）与气泡并排，下面是动画、配图、选项。
+  Widget _stage({required bool wide}) {
+    final s = _screen;
+    final isCheck = s.type == LearnScreenType.check;
+    final isKey = s.type == LearnScreenType.keypoints;
+    final bubble = isCheck
+        ? s.check!.stem
+        : isKey
+        ? '本课题要点'
+        : s.text;
+    final speakText = isCheck
+        ? s.check!.stem
+        : isKey
+        ? '本课题要点。${s.keyPoints.join('。')}'
+        : s.text;
+    return StageCard(
+      key: const Key('learn-stage'),
+      bubble: bubble,
+      bubbleKey: (isCheck || isKey) ? null : const Key('learn-text'),
+      bubbleBeside: true,
+      characterSize: wide ? 128 : 72,
+      colors: const [Color(0xFFE3F6E8), Color(0xFFCDEFD6)],
+      scene:
+          SceneAssets.character(isCheck ? 'ch_ruoqing' : 'ch_chen_beaker') ??
+          const Mascot(MascotPose.think),
+      contentPadding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: _speak(speakText, key: const Key('learn-speak')),
+          ),
+          ..._body(),
         ],
       ),
     );
@@ -278,21 +572,6 @@ class _LearnPageState extends State<LearnPage> {
             size: 120,
           ),
         ),
-      if (s.type != LearnScreenType.keypoints &&
-          s.type != LearnScreenType.check)
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Text(
-                s.text,
-                key: const Key('learn-text'),
-                style: const TextStyle(fontSize: 20, color: LxColors.text),
-              ),
-            ),
-            _speak(s.text, key: const Key('learn-speak')),
-          ],
-        ),
       if (s.type == LearnScreenType.labdemo && s.labId == 'u1_safety') ...[
         const SizedBox(height: 12),
         LxButton.secondary(
@@ -305,25 +584,6 @@ class _LearnPageState extends State<LearnPage> {
       ],
       if (s.type == LearnScreenType.check) ..._check(s.check!),
       if (s.type == LearnScreenType.keypoints) ...[
-        Row(
-          children: [
-            const Expanded(
-              child: Text(
-                '本课题要点',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: LxColors.text,
-                ),
-              ),
-            ),
-            _speak(
-              '本课题要点。${s.keyPoints.join('。')}',
-              key: const Key('learn-speak'),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
         for (var i = 0; i < s.keyPoints.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
@@ -347,18 +607,6 @@ class _LearnPageState extends State<LearnPage> {
 
   List<Widget> _check(LearnCheck c) {
     return [
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Text(
-              c.stem,
-              style: const TextStyle(fontSize: 20, color: LxColors.text),
-            ),
-          ),
-          _speak(c.stem, key: const Key('learn-speak')),
-        ],
-      ),
       const SizedBox(height: 12),
       for (var i = 0; i < c.options.length; i++)
         Padding(
@@ -413,12 +661,15 @@ class _LearnPageState extends State<LearnPage> {
     });
   }
 
-  Widget _nav() {
+  Widget _nav({bool centered = false}) {
     final last = _index == _screens.length - 1;
     final needAnswer =
         _screen.type == LearnScreenType.check &&
         _picked != _screen.check!.answer;
     return Row(
+      mainAxisAlignment: centered
+          ? MainAxisAlignment.center
+          : MainAxisAlignment.start,
       children: [
         if (_index > 0)
           LxButton.secondary(
@@ -427,7 +678,7 @@ class _LearnPageState extends State<LearnPage> {
             expand: false,
             onPressed: () => _go(_index - 1),
           ),
-        const Spacer(),
+        if (centered) const SizedBox(width: 16) else const Spacer(),
         if (last)
           LxButton.primary(
             key: const Key('learn-finish'),
