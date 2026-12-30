@@ -1,3 +1,4 @@
+import 'content/play_coverage.dart';
 import 'content/chemistry_assets.dart';
 import 'content/fragment_words_model.dart';
 import 'content/pour_sort_model.dart';
@@ -10,6 +11,7 @@ import 'content/triple_match_model.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -424,6 +426,52 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         },
       ),
     );
+  }
+
+  // 课内玩法页顶部「学练闯」胶囊的登记（共用 LessonPhaseTabs）。
+  LessonPhaseNav? _phaseNav;
+  String? _navLesson;
+  final Map<String, LessonLampState> _navStates = {};
+  final Map<String, bool> _navDareOpen = {};
+  final Map<String, Map<LessonLampSlot, VoidCallback?>> _navOpen = {};
+
+  LessonLampState _navStatesNow() =>
+      _navStates[_navLesson] ??
+      judgeLessonLamps(
+        const LessonLampFacts(learned: false, practiced: false, dared: false),
+      );
+
+  void _navOpenSlot(LessonLampSlot slot) {
+    if (!mounted) return;
+    _navOpen[_navLesson]?[slot]?.call();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_phaseNav == null) {
+      final route = ModalRoute.of(context);
+      _phaseNav = LessonPhaseNav(
+        states: _navStatesNow,
+        open: _navOpenSlot,
+        unlockAll: chemistryUnlockAll,
+        route: route,
+        enabled: () =>
+            _navStates.containsKey(_navLesson) && !(route?.isCurrent ?? true),
+        // 闯：集齐本单元知识卡才开放（与课页入口同一规则）。
+        extraLock: (slot) =>
+            slot == LessonLampSlot.dare && !(_navDareOpen[_navLesson] ?? true)
+            ? '先学完本单元知识卡，闯关就开了'
+            : null,
+      );
+      LessonPhaseNav.install(_phaseNav!);
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_phaseNav != null) LessonPhaseNav.remove(_phaseNav!);
+    super.dispose();
   }
 
   /// 打开页面，返回后刷新（作答可能开放了新的单元或星级）。
@@ -1145,13 +1193,16 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     ChemistryLesson? lesson,
   ]) {
     if (qs.isEmpty) return false;
-    return qs.every((q) {
-      final kp = q.knowledgePointId;
-      if (lesson?.coversPlay(kp, level) ?? false) return true;
-      return _pours.any((p) => p.knowledgePointId == kp && p.level == level) ||
-          _fragments.any((f) => f.knowledgePointId == kp && f.level == level) ||
-          _triples.any((t) => t.knowledgePointId == kp && t.level == level);
-    });
+    // C-IN-281：玩法累计计分作答 ≥5 次才隐藏同点同星级的三选一，不足就恢复入口。
+    return qs.every(
+      (q) => playCovers(
+        q.knowledgePointId,
+        level,
+        pours: _pours,
+        fragments: _fragments,
+        triples: _triples,
+      ),
+    );
   }
 
   /// 一节课：标题与星级，下面列出该课的掌握步骤按钮（题组按课筛选）。
@@ -1230,16 +1281,28 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
 
     // C-IN-109：1★「认识」三选一已被本课动手玩法覆盖的知识点不再单列入口，
     // 题库仍留在数据里（掌握度由动手玩法按同一知识点记录）。
+    // C-IN-281：三类玩法按累计计分作答 ≥5 次才算覆盖；分类篮等整课型入口仍整体覆盖。
+    final entryCovered = lesson.entries.any(
+      (e) => const {'basket', 'labbench', 'match', 'drop'}.contains(e.kind),
+    );
     final opsCovered = <String>{
-      for (final f in _fragments)
-        if (f.level == 1) f.knowledgePointId,
-      for (final p in _pours)
-        if (p.level == 1) p.knowledgePointId,
-      for (final t in _triples)
-        if (t.level == 1) t.knowledgePointId,
-      if (lesson.entries.any(
-        (e) => const {'basket', 'labbench', 'match', 'drop'}.contains(e.kind),
-      ))
+      for (final id in {
+        for (final f in _fragments)
+          if (f.level == 1) f.knowledgePointId,
+        for (final p in _pours)
+          if (p.level == 1) p.knowledgePointId,
+        for (final t in _triples)
+          if (t.level == 1) t.knowledgePointId,
+      })
+        if (playCovers(
+          id,
+          1,
+          pours: _pours,
+          fragments: _fragments,
+          triples: _triples,
+        ))
+          id,
+      if (entryCovered)
         for (final p in lesson.points) chemistryCatalog.fullId(p),
     };
     bool level1Covered(List<Question> qs) =>
@@ -1605,7 +1668,46 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       LessonKind.activity => '（实验活动）',
       LessonKind.practice => '（实践活动）',
     };
-    return [
+    // 课内玩法页顶部「学练闯」胶囊要用的本课事实与去向（共用 LessonPhaseTabs）。
+    final dareOpen =
+        recipe != null &&
+        (chemistryUnlockAll ||
+            gate.unlockAll ||
+            (lessonsOfUnit(
+              n,
+            ).every((l) => _learnLib[l.id] == null || _learn.isLearned(l.id))));
+    if (!isStray) {
+      _navStates[lesson.id] = judgeLessonLamps(
+        LessonLampFacts(
+          learned: learned,
+          practiced: stars >= 1,
+          dared: _challenge.isCleared(
+            recipeIn(_recipes, lesson.id)?.lessonShortId ?? lesson.id,
+          ),
+          hasLearn: learnLesson != null,
+          hasDare: recipe != null,
+        ),
+      );
+      _navDareOpen[lesson.id] = dareOpen;
+      _navOpen[lesson.id] = {
+        LessonLampSlot.learn: learnLesson == null
+            ? null
+            : () => _open(
+                () => LearnPage(
+                  lesson: learnLesson,
+                  title: learnTitle,
+                  progress: _learn,
+                  explain: _explainLib[lesson.id],
+                ),
+              ),
+        LessonLampSlot.practice: _firstEntryTap([
+          ...buttons,
+          ...practiceButtons,
+        ]),
+        LessonLampSlot.dare: _firstEntryTap(challengeButtons),
+      };
+    }
+    final section = <Widget>[
       Padding(
         padding: const EdgeInsets.only(top: 8, bottom: 8),
         child: Row(
@@ -1711,6 +1813,17 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         ],
       ],
       ...challengeButtons,
+    ];
+    // 手指按在本课任何入口上，就记下「现在在这一课」，进玩法页后胶囊据此判定。
+    return [
+      for (final w in section)
+        Listener(
+          // 沿用子项的键身份，折叠、展开等状态不因多包一层而丢。
+          key: w.key == null ? null : ValueKey(('nav', w.key)),
+          behavior: HitTestBehavior.translucent,
+          onPointerDown: (_) => _navLesson = lesson.id,
+          child: w,
+        ),
     ];
   }
 }

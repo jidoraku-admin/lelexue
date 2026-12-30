@@ -7,11 +7,12 @@ import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/widgets/widgets.dart'
     show LessonScaffold, LxButton, LxColors;
 
+import '../audio/guarded_play.dart';
 import '../data/asset_paths.dart';
 import '../data/story_loader.dart';
 import '../feedback_entry.dart';
 
-/// 剧情配音播放（CH-03-f）：播放失败（无插件、静音、文件缺失）一律静默。
+/// 剧情配音播放（CH-03-f）：播放失败走 AudioFailureReporter（日志加提示），不再静默。
 class StoryVoice {
   /// 测试环境没有音频插件时可关闭。
   static bool enabled = true;
@@ -29,16 +30,8 @@ class StoryVoice {
     final dir = chineseVolumeDir(edition: edition, volume: volume);
     final file =
         '$dir/voice/ch$chapter/ch$chapter-${(line + 1).toString().padLeft(2, '0')}.mp3';
-    try {
-      final p = _player ??= AudioPlayer()..audioCache = AudioCache(prefix: '');
-      await p.stop();
-      // hub 引用时资源在包路径下，独立运行与测试时不带包前缀。
-      try {
-        await p.play(AssetSource('packages/lelexue_chinese/$file'));
-      } catch (_) {
-        await p.play(AssetSource(file));
-      }
-    } catch (_) {}
+    final p = _player ??= AudioPlayer()..audioCache = AudioCache(prefix: '');
+    await playGuarded(p, '剧情配音 第$chapter章第${line + 1}句', file);
   }
 
   void dispose() => _player?.dispose();
@@ -146,12 +139,6 @@ class _StoryPageState extends State<StoryPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              '${_index + 1} / ${lines.length}',
-              key: const ValueKey('story-progress'),
-              style: const TextStyle(color: LxColors.text),
-            ),
-            const SizedBox(height: 12),
             // 配图（CH-03-e、CH-50）：第 N 章第 k 句对应 art/story/chN/N-k.svg。
             Expanded(
               flex: 3,

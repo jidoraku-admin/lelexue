@@ -12,6 +12,7 @@ export 'feedback_settings_panel.dart';
 export 'game_submit_button.dart';
 export 'growth_avatar.dart';
 export 'learned_overview_card.dart';
+export 'lesson_phase_tabs.dart';
 export 'level_badge.dart';
 export 'lunxue_shell.dart';
 export 'lx_frame.dart';
