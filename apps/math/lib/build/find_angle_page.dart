@@ -149,7 +149,7 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
       setState(() {
         _checked = false;
         _feedback =
-            '先拖一拖活动角，拼出一个${_goalText(_toolGoals[_index % _toolGoals.length])}的角，再点「找好了」。';
+            '拖一拖活动角，拼出一个${_goalText(_toolGoals[_index % _toolGoals.length])}的角，点「找好了」。';
       });
       return;
     }

@@ -168,7 +168,7 @@ class _LineClearPageState extends State<LineClearPage> {
       widget.item.preAt(i) > 0 ? <int>[widget.item.preAt(i)] : <int>[],
   ];
 
-  static const _stuckMsg = '这样摆，剩下的块凑不满剩下的行了。点「撤一步」或「重摆这关」再试，不扣星。';
+  static const _stuckMsg = '剩下的块凑不满行了。点「撤一步」或「重摆这关」再试，不扣星。';
 
   // 每放一块前存一份快照，「撤一步」回到上一份；撤销和重摆都不扣星、不算答错。
   final List<_Snap> _history = [];
