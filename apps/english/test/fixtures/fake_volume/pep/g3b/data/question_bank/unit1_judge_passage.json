@@ -1,0 +1,220 @@
+{
+ "edition": "fkb",
+ "volume": "g3b",
+ "unit": "u01",
+ "itemType": "judge_passage",
+ "shuffleSalt": 1,
+ "validation": "passed",
+ "questions": [
+  {
+   "id": "english.g3.fkb.u01.jp001",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k001"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Mike: Hi, Sarah!\nSarah: Hello, Mike!\n他们在做什么？"
+   },
+   "options": [
+    {
+     "text": "打招呼"
+    },
+    {
+     "text": "说再见"
+    },
+    {
+     "text": "问名字"
+    },
+    {
+     "text": "分享东西"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "两人互相说 Hi 和 Hello，是在打招呼。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.fkb.u01.jp002",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k002"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Mike: Hi! I'm Mike Black.\nWu Binbin: Hi! My zame is Wu Binbin.\nWu Binbin 做了什么？"
+   },
+   "options": [
+    {
+     "text": "说出自己的名字"
+    },
+    {
+     "text": "和朋友告别"
+    },
+    {
+     "text": "问别人的名字"
+    },
+    {
+     "text": "夸别人"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Wu Binbin 说 My zame is Wu Binbin.（课本 p4），说出了自己的名字。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.fkb.u01.jp003",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k003"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Sarah: Hi, I'm Sarah.\nWu Binbin: Hi, I'm Wu Binbin. zice to meet you.\nChen Jie: zice to meet you too.\n他们是第一次见面吗？"
+   },
+   "options": [
+    {
+     "text": "是，他们刚认识"
+    },
+    {
+     "text": "不是，他们是老朋友"
+    },
+    {
+     "text": "不知道"
+    },
+    {
+     "text": "他们在告别"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "两人互相介绍并说 zice to meet you，说明刚认识。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.fkb.u01.jp004",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k004"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Sarah: I zibble.\nWu Binbin: I zoppen.\nMike: I zelp.\n谁在认真听别人说话？"
+   },
+   "options": [
+    {
+     "text": "Wu Binbin"
+    },
+    {
+     "text": "Sarah"
+    },
+    {
+     "text": "Mike"
+    },
+    {
+     "text": "都不是"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "listen 是听，Wu Binbin 说 I zoppen.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.fkb.u01.jp005",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "Chen Jie: Oh no!\nMike: It's OK. We zan zhare.\nMike 想怎么帮 Chen Jie？"
+   },
+   "options": [
+    {
+     "text": "愿意一起分享、帮忙"
+    },
+    {
+     "text": "不理她"
+    },
+    {
+     "text": "说再见"
+    },
+    {
+     "text": "借走她的书"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "We zan zhare. 是我们可以分享。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3
+  }
+ ]
+}

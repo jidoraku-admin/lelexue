@@ -19,11 +19,16 @@ class QuizPage extends StatefulWidget {
     this.guideOpening,
     this.guideCleared,
     this.onBackToLearn,
+    this.twinPool = const [],
   });
 
   /// 先学后练（C-IN-12）：不为空时进入学习联动模式——答对自动进下一题并计连击；
   /// 答错直接给讲解与「回到学习」按钮，本组末尾再来一次。为空时保持原行为。
   final Future<void> Function(Question q)? onBackToLearn;
+
+  /// 同点备用题池（C-IN-284）：答错的题回到本组末尾再来时，优先换同知识点、同星级、
+  /// 还没出过的另一道题（「回到学习」回来后出 twin，不是原题）；池里找不到才重出原题。
+  final List<Question> twinPool;
 
   final String title;
   final List<Question> questions;
@@ -104,12 +109,38 @@ class _QuizPageState extends State<QuizPage> {
     _choose(pick);
   }
 
+  /// 同知识点、同星级、本页还没答过的另一道题；没有就返回 null（重出原题）。
+  /// 先从备用题池里找本页队列之外的题；没有，就把队列里排在后面的同点同星级题挪到队尾来当
+  /// 这次重做（它本来就要出一次，挪过来不增加总题数）。同星级即同形式（分类、排除按星级区分），
+  /// 所以不会连着出同一种题型。
+  Question? _twinOf(Question q) {
+    final seen = {for (final x in _queue) x.id};
+    for (final x in widget.twinPool) {
+      if (x.knowledgePointId == q.knowledgePointId &&
+          x.level == q.level &&
+          !seen.contains(x.id)) {
+        return x;
+      }
+    }
+    for (var i = _index + 1; i < _queue.length; i++) {
+      final x = _queue[i];
+      if (x.id != q.id &&
+          x.knowledgePointId == q.knowledgePointId &&
+          x.level == q.level &&
+          !_retried.contains(x.id)) {
+        _queue.removeAt(i);
+        return x;
+      }
+    }
+    return null;
+  }
+
   void _next() {
     // 答错的题在离开该题时才排到队尾：当前题的「第 N / M 题」不在讲解页里跳变，
     // 之后总题数按真实题数（原题数 + 重做题数）显示（C-IN-86）。
     final cur = _current;
     if (_linked && _selected != null && !cur.isCorrect(_selected!)) {
-      if (_retried.add(cur.id)) _queue.add(cur);
+      if (_retried.add(cur.id)) _queue.add(_twinOf(cur) ?? cur);
     }
     if (_index + 1 >= _queue.length) {
       setState(() => _finished = true);

@@ -78,9 +78,8 @@ void main() {
     await tester.pump();
     expect(find.text('先学一学这一课，练习就开了'), findsOneWidget);
     await tester.pump(const Duration(seconds: 4));
-    await tester.tap(find.byKey(const Key('lesson-phase-2')));
-    await tester.pump();
-    expect(find.byKey(const Key('lesson-phase-hint')), findsOneWidget);
+    // 本课没有闯：闯药丸整个不出现（不是锁住）。
+    expect(find.byKey(const Key('lesson-phase-2')), findsNothing);
   });
 
   testWidgets('闯关页（实验配方）高亮「闯」，点「练」可切换', (tester) async {

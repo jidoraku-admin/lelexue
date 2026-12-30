@@ -32,6 +32,7 @@ class LettersPage {
     this.pageId = '',
     this.kpSounds,
     this.kpRead,
+    this.kpNames,
     this.practice = const [],
     required this.unit,
     required this.title,
@@ -41,7 +42,7 @@ class LettersPage {
     required this.readWords,
   });
   final String pageId;
-  final String? kpSounds, kpRead;
+  final String? kpSounds, kpRead, kpNames;
   final List<PageQ> practice;
   final String unit, title, goal;
   final List<LetterItem> letters;
@@ -58,12 +59,16 @@ class ReadingQ {
 
 class ReadingPassage {
   const ReadingPassage({
+    this.passageId = '',
+    this.kp,
     required this.unit,
     required this.title,
     required this.sentences,
     required this.keyWords,
     required this.questions,
   });
+  final String passageId;
+  final String? kp;
   final String unit, title;
   final List<String> sentences, keyWords;
   final List<ReadingQ> questions;
@@ -83,6 +88,7 @@ LettersPage? parseLettersPage(String source, String unitCode) {
       pageId: p['pageId'] as String? ?? '',
       kpSounds: kp?['sounds'] as String?,
       kpRead: kp?['read'] as String?,
+      kpNames: kp?['names'] as String?,
       practice: [
         for (final q in (p['practice'] as List? ?? const []))
           _pageQ(q as Map<String, dynamic>, p['pageId'] as String? ?? ''),
@@ -115,6 +121,8 @@ ReadingPassage? parseReadingPassage(String source, String unitCode) {
     final p = raw as Map<String, dynamic>;
     if (!_sameUnit(p['unit'], unitCode)) continue;
     return ReadingPassage(
+      passageId: p['passageId'] as String? ?? '',
+      kp: p['kp'] as String?,
       unit: p['unit'] as String,
       title: p['title'] as String,
       sentences: (p['sentences'] as List).cast<String>(),

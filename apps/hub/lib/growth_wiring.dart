@@ -1,9 +1,9 @@
 import 'package:lelexue_chemistry/content/chemistry_assets.dart'
     show chemistryBundle;
-import 'package:lelexue_chemistry/content/chemistry_edition.dart'
-    show loadChemistryEditions;
 import 'package:lelexue_chemistry/content/chemistry_catalog.dart'
     show loadChemistryCatalog;
+import 'package:lelexue_chemistry/content/chemistry_edition.dart'
+    show ChemistryEdition, loadChemistryEditions;
 import 'package:lelexue_chemistry/growth_export.dart' as chemistry;
 import 'package:lelexue_chinese/domain/textbook_toc.dart' show loadTextbookToc;
 import 'package:lelexue_chinese/growth_export.dart' as chinese;
@@ -149,8 +149,10 @@ final Map<SubjectCode, SubjectGrowthLoader> defaultGrowthLoaders = {
     );
   },
   SubjectCode.chemistry: () async {
-    // 化学的资源路径带版本与册：先按 editions.json 装入缺省册，再读目录（否则路径是「assets///…」读不到）。
-    (await loadChemistryEditions(chemistryBundle)).install(null, null);
+    // 化学资源路径带版本与册（#8749）：还没进过化学入口时当前册为空，先装入缺省册。
+    if (ChemistryEdition.current.edition.isEmpty) {
+      (await loadChemistryEditions(chemistryBundle)).install(null, null);
+    }
     final c = await loadChemistryCatalog(chemistryBundle);
     return SubjectGrowthData(
       names: chemistry.chemistryKnowledgePointNames(catalog: c),

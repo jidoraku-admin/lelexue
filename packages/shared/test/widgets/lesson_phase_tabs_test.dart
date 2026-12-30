@@ -83,7 +83,7 @@ void main() {
     expect(got, [LessonLampSlot.dare]);
   });
 
-  testWidgets('本课没有闯关：提示没有，不切换', (tester) async {
+  testWidgets('本课没有闯关：闯药丸与锁整个不出现，只剩学、练', (tester) async {
     final got = <LessonLampSlot>[];
     await tester.pumpWidget(_wrap(LessonPhaseTabs(
       subject: 'english',
@@ -92,10 +92,39 @@ void main() {
           learned: true, practiced: true, dared: false, hasDare: false)),
       onSelect: got.add,
     )));
-    await tester.tap(find.byKey(const Key('lesson-phase-2')));
-    await tester.pump();
-    expect(find.text('这一课暂时没有闯'), findsOneWidget);
+    expect(find.byKey(const Key('lesson-phase-2')), findsNothing);
+    expect(find.text('闯'), findsNothing);
+    expect(find.byIcon(Icons.lock_rounded), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('共 2 步')), findsWidgets);
     expect(got, isEmpty);
+  });
+
+  testWidgets('没有闯：练锁住时点一下仍给原因', (tester) async {
+    await tester.pumpWidget(_wrap(LessonPhaseTabs(
+      subject: 'english',
+      current: 0,
+      states: judgeLessonLamps(const LessonLampFacts(
+          learned: false, practiced: false, dared: false, hasDare: false)),
+      onSelect: (_) {},
+    )));
+    expect(find.byKey(const Key('lesson-phase-lock-1')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('lesson-phase-1')));
+    await tester.pump();
+    expect(find.text('先学一学这一课，练习就开了'), findsOneWidget);
+  });
+
+  testWidgets('默认 LessonPhaseStrip(showHints)：unlockAll 无锁无提示；hiddenSlots 隐藏闯',
+      (tester) async {
+    await tester.pumpWidget(_wrap(const LessonPhaseStrip(
+        subject: 'math', phase: 0, showHints: true, unlockAll: true)));
+    expect(find.byIcon(Icons.lock_rounded), findsNothing);
+    await tester.tap(find.byKey(const Key('lesson-phase-1')));
+    await tester.pump();
+    expect(find.byKey(const Key('lesson-phase-hint')), findsNothing);
+    await tester.pumpWidget(_wrap(const LessonPhaseStrip(
+        subject: 'math', phase: 0, showHints: true, hiddenSlots: {2})));
+    expect(find.byKey(const Key('lesson-phase-2')), findsNothing);
+    expect(find.byIcon(Icons.lock_rounded), findsOneWidget);
   });
 
   testWidgets('LessonScaffold：登记后可点切换；闯关页高亮「闯」', (tester) async {

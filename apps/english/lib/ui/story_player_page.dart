@@ -29,7 +29,7 @@ class StoryPlayerPage extends StatefulWidget {
     this.artPathOf = StoryRepository.artPath,
     this.voiceOf,
     this.hookState,
-    this.storyPath = StoryRepository.u1Path,
+    this.storyPath,
   });
 
   final String playerName;
@@ -45,7 +45,7 @@ class StoryPlayerPage extends StatefulWidget {
   final StoryHookState? hookState;
 
   /// 没有传入 [segments] 时读取的故事数据路径，默认 Unit 1。
-  final String storyPath;
+  final String? storyPath;
 
   /// 测试可直接传入；为空则读取 [storyPath]。
   final List<StorySegment>? segments;
@@ -169,7 +169,8 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
       child: Column(
         children: [
           Expanded(
-            child: SvgPicture.asset(bundle: englishBundle, 
+            child: SvgPicture.asset(
+              bundle: englishBundle,
               widget.artPathOf(cue.shot),
               key: ValueKey(cue.shot),
               fit: BoxFit.contain,

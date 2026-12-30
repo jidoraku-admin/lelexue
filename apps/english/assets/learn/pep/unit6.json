@@ -48,6 +48,7 @@
             "year"
           ]
         },
+        {"type": "pattern", "text": "课本开头的几个小活动：开篇页看图想一想，跟着 chant 和数字歌说一说。是热身，不考，会跟着说就行。"},
         {
           "type": "check",
           "text": "小检查：选一选。",
@@ -135,6 +136,7 @@
           "type": "pattern",
           "text": "想说“我们去商店吧”，用 Let's go to the shop.（go to 是去，shop 是商店。）到了商店，可以问 How many apples? 数一数。"
         },
+        {"type": "pattern", "text": "这一课的小活动：数一数、说一说；再读一读，圈出数字并分组说数。用到的数字都学过，边玩边说，不考。"},
         {
           "type": "check",
           "text": "小检查：选一选。",

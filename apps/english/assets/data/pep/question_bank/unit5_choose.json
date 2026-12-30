@@ -1650,6 +1650,426 @@
    "knowledgePointsV1": [
     "english.g3.v1.u05.k015"
    ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch201",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Yellow and blue make ___.（黄和蓝混在一起）"
+   },
+   "options": [
+    {
+     "text": "green"
+    },
+    {
+     "text": "black"
+    },
+    {
+     "text": "white"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "黄色加蓝色变成绿色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k003"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch202",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Red and yellow make ___.（红和黄混在一起）"
+   },
+   "options": [
+    {
+     "text": "orange"
+    },
+    {
+     "text": "blue"
+    },
+    {
+     "text": "green"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "红色加黄色变成橙色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k003"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch203",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Red and blue make purple. 的意思是："
+   },
+   "options": [
+    {
+     "text": "红色和蓝色混在一起变成紫色。"
+    },
+    {
+     "text": "我喜欢红色和蓝色。"
+    },
+    {
+     "text": "紫色在哪里？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "make 是变出、做成。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k003"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch204",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "颜色书可以用来："
+   },
+   "options": [
+    {
+     "text": "记下并说出自己看到和喜欢的颜色"
+    },
+    {
+     "text": "算数学题"
+    },
+    {
+     "text": "做早饭"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "颜色书是记录和说出颜色的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k009"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch205",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "颜色书里写 I like green. 的意思是："
+   },
+   "options": [
+    {
+     "text": "我喜欢绿色。"
+    },
+    {
+     "text": "这是什么颜色？"
+    },
+    {
+     "text": "绿色在哪里？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I like ___. 是我喜欢……。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k009"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch206",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "做完 Self-check，有一条是「还要帮忙」，下一步最好："
+   },
+   "options": [
+    {
+     "text": "回去再练，或请老师同学帮忙"
+    },
+    {
+     "text": "不管它"
+    },
+    {
+     "text": "把它擦掉"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "没学会的再练一练。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k009"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch301",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Go! 的意思是："
+   },
+   "options": [
+    {
+     "text": "走！（可以通过）"
+    },
+    {
+     "text": "停！"
+    },
+    {
+     "text": "小心！"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Go! 是走、可以通过。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k008"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch302",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Be careful! 的意思是："
+   },
+   "options": [
+    {
+     "text": "小心！"
+    },
+    {
+     "text": "再用一次！"
+    },
+    {
+     "text": "快走！"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Be careful! 是小心。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k008"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch303",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Use again! 的意思是："
+   },
+   "options": [
+    {
+     "text": "再用一次！"
+    },
+    {
+     "text": "别用了！"
+    },
+    {
+     "text": "小心用！"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Use again! 是再用一次。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k008"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch304",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "绿灯亮了，可以说："
+   },
+   "options": [
+    {
+     "text": "Go!"
+    },
+    {
+     "text": "No!"
+    },
+    {
+     "text": "Use again!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "绿灯表示可以走：Go!"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k008"
+   ]
   }
  ]
 }

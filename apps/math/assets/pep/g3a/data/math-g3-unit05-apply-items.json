@@ -20,7 +20,7 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "小明把一根橡皮筋拉直，绷成一条线段，这条线段有几个端点？"
+        "text": "小明把一根橡皮筋拉得直直的，它像一条线段。这条线段有几个端点？"
       },
       "options": [
         {
@@ -1014,7 +1014,7 @@
       },
       "options": [
         {
-          "text": "凭感觉猜"
+          "text": "靠感觉猜"
         },
         {
           "text": "用胶水粘一粘"
@@ -2427,6 +2427,276 @@
       },
       "explanation": {
         "text": "桌面是长方形，有 4 条边、4 个角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a057",
+      "legacyId": "math.g3.v1.u05.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k010"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪句话对？"
+      },
+      "options": [
+        {
+          "text": "角的大小看张口大小"
+        },
+        {
+          "text": "角的边越长，角越大"
+        },
+        {
+          "text": "角的边越短，角越大"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：比的是张口。"
+      },
+      "explanation": {
+        "text": "角的大小只看两条边张开的大小，和边画多长没有关系。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a055",
+      "legacyId": "math.g3.v1.u05.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k010"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小红画的角边很长，小明画的角边较短，但小明的角张口更大。谁的角更大？"
+      },
+      "options": [
+        {
+          "text": "小明"
+        },
+        {
+          "text": "小红"
+        },
+        {
+          "text": "一样大"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：比的是张口，不是边的长短。"
+      },
+      "explanation": {
+        "text": "角的大小看张口，小明的张口大，所以他的角大。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a056",
+      "legacyId": "math.g3.v1.u05.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k010"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用放大镜看一个角，角的边看起来变长了，这个角的大小怎样？"
+      },
+      "options": [
+        {
+          "text": "没有变"
+        },
+        {
+          "text": "变大了"
+        },
+        {
+          "text": "变小了"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：放大镜只让边看起来更长。"
+      },
+      "explanation": {
+        "text": "张口大小没有变，所以角的大小没有变。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a058",
+      "legacyId": "math.g3.v1.u05.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k011"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用两根筷子在桌上摆成十字交叉，把筷子看作两条相交的线，交点处有几个角？"
+      },
+      "options": [
+        {
+          "text": "4 个"
+        },
+        {
+          "text": "2 个"
+        },
+        {
+          "text": "1 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：十字路口有几个“角落”？"
+      },
+      "explanation": {
+        "text": "两条线相交，交点处有 4 个角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a059",
+      "legacyId": "math.g3.v1.u05.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k011"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小亮数两条相交线交点处的角，只数出了 3 个，他漏数了几个？"
+      },
+      "options": [
+        {
+          "text": "1 个"
+        },
+        {
+          "text": "2 个"
+        },
+        {
+          "text": "0 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：一共应该有几个？"
+      },
+      "explanation": {
+        "text": "交点处一共有 4 个角，他数了 3 个，漏数了 1 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a060",
+      "legacyId": "math.g3.v1.u05.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k011"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "两条直线相交，交点处有 4 个角。把其中一条直线转一转，交点处的角的个数怎样？"
+      },
+      "options": [
+        {
+          "text": "还是 4 个"
+        },
+        {
+          "text": "变成 3 个"
+        },
+        {
+          "text": "变成 5 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：两条线相交，总是 4 个角。"
+      },
+      "explanation": {
+        "text": "只要两条直线相交，交点处总是 4 个角，转动只改变角的大小。"
       },
       "source": {
         "origin": "original",

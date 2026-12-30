@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import '../data/caption_store.dart';
 import '../data/english_assets.dart';
+import '../data/english_edition.dart';
 import '../data/speech_player.dart';
 import '../domain/word_art_index.dart' show wordArtAssetFor;
 import '../feedback_entry.dart';
@@ -310,11 +311,13 @@ class _ShopPageState extends State<ShopPage> {
   }
 }
 
-/// 本单元店里真能买到的商品（assets/data/pep/shop_goods.json）；没列出的单元为空，不出商店交易。
+/// 本单元店里真能买到的商品（当前册数据目录下的 shop_goods.json）；没列出的单元为空，不出商店交易。
 Future<Set<String>> sellableGoods(String unitKey) async {
   try {
     final j = jsonDecode(
-      await englishBundle.loadString('assets/data/pep/shop_goods.json'),
+      await englishBundle.loadString(
+        '${englishEditionBase('assets/data')}/shop_goods.json',
+      ),
     ) as Map<String, dynamic>;
     final u = (j['units'] as Map?)?[unitKey] as Map?;
     return {

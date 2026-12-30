@@ -42,10 +42,8 @@ void main() {
     await _openPractice(tester);
     expect(find.byType(WordDragPage), findsOneWidget);
     expect(_phase(tester), 1);
-    await tester.tap(find.byKey(const Key('lesson-phase-2')));
-    await tester.pump();
-    expect(find.text('这一课暂时没有闯'), findsOneWidget);
-    await tester.pump(const Duration(seconds: 4));
+    // 本课没有闯：闯药丸整个不出现。
+    expect(find.byKey(const Key('lesson-phase-2')), findsNothing);
     await tester.tap(find.byKey(const Key('lesson-phase-0')));
     await tester.pumpAndSettle();
     expect(find.text('要离开吗？'), findsOneWidget);

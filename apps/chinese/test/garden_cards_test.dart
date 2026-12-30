@@ -14,7 +14,7 @@ void main() {
   ) as Map<String, dynamic>;
   final units = parseGardenCards(
     jsonDecode(
-      File('$testVolumeDir/chinese-g3a-garden-cards.json').readAsStringSync(),
+      File('$testVolumeDir/chinese-garden-cards.json').readAsStringSync(),
     ) as Map<String, dynamic>,
   );
 

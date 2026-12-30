@@ -29,6 +29,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    // 真实资源读取不走假时钟：给它一点真实时间，再继续排帧（题库加了知识点字段后文件更大，时序更紧）。
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 800)),
+    );
+    await tester.pumpAndSettle();
     expect(find.byType(GrowthPanel), findsOneWidget);
     expect(tester.widget<LevelBadge>(find.byType(LevelBadge)).level, 1);
   });
