@@ -3,7 +3,7 @@
     "format": "question-model v1（单元测试专用题）",
     "subject": "chinese",
     "unit": "第 8 单元",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；每个知识点 3 题，共 42 题"
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；共 59 题（CH-225 补课后练习与古诗默写知识点题）"
   },
   "items": [
     {
@@ -1845,6 +1845,754 @@
       },
       "explanation": {
         "text": "圈画后联系上下文或查字典是好办法。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e043",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k218"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "学《司马光》这篇文言文，发现它和平时读的课文相比，语言有什么不同？"
+      },
+      "options": [
+        {
+          "text": "句子更长，用的字更多"
+        },
+        {
+          "text": "句子简短，用的字很少"
+        },
+        {
+          "text": "全部由拼音组成"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "文言文的语言比较简练，句子短、用字少。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e044",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k218"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“众皆弃去”里的“皆”“弃去”在平时说话中很少这样说，这说明文言文的用词？"
+      },
+      "options": [
+        {
+          "text": "和平时说话完全一样，一点也没有不同的地方"
+        },
+        {
+          "text": "比平时说话更加啰嗦，句子又长字又多"
+        },
+        {
+          "text": "和平时说话不同，比较古老简练"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "比一比句子长短和用词，就能看出文言文与现代文的不同。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e045",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k219"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "默读找童第周“一定要争气”的有关内容，较好的做法是？"
+      },
+      "options": [
+        {
+          "text": "把每一句话都原样抄在本子上，再慢慢去想它"
+        },
+        {
+          "text": "画出他的想法和做法，分成“什么情况”和“怎么做”两组"
+        },
+        {
+          "text": "只记住他的名字和他是哪里人，其他的不管"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "先找情况，再找他是怎样做的，这样才能说清怎样争气。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e046",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k220"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "读加点词句体会人物品质，应该先想？"
+      },
+      "options": [
+        {
+          "text": "人物为什么这样做"
+        },
+        {
+          "text": "课文有几个自然段"
+        },
+        {
+          "text": "加点词有多少画"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "体会品质要先想人物为什么这样做，再说体会到了什么。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e047",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k220"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“他每天很早起床背书，从不叫苦。”从“从不叫苦”可以体会到他？"
+      },
+      "options": [
+        {
+          "text": "十分贪玩、爱偷懒，总是想着办法不去做事情"
+        },
+        {
+          "text": "很喜欢睡懒觉，每天都要睡到很晚才起床呢"
+        },
+        {
+          "text": "刻苦努力，不怕困难"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“每天很早起床”“从不叫苦”，体会到人物刻苦、不怕苦。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e048",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k225"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "带着问题默读，读之前应该先做什么？"
+      },
+      "options": [
+        {
+          "text": "把课文整篇都背下来，再去想要弄清什么问题"
+        },
+        {
+          "text": "想好一个要弄清的问题"
+        },
+        {
+          "text": "先把生字抄三遍，再去想要弄清什么问题吧"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "带着问题读，是先有问题，再边读边找答案。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e049",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k225"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小军读完课文后向同学说自己的答案，怎样说更有说服力？"
+      },
+      "options": [
+        {
+          "text": "只说“我知道答案”，其他的什么也不再说了"
+        },
+        {
+          "text": "只说这篇课文很长很难，所以自己没有读懂"
+        },
+        {
+          "text": "说出答案，并说出是课文里哪句话告诉他的"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "交流要说出答案，还要说出课文里的依据。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e050",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k222"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "体会战斗有多激烈，应重点抓住课文中的哪类描写？"
+      },
+      "options": [
+        {
+          "text": "环境和人物动作的描写"
+        },
+        {
+          "text": "书名和作者姓名，还有出版这本书的单位名称"
+        },
+        {
+          "text": "页码和插图的序号，还有每页上面的小标题"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "环境和动作的描写最能让人感受到战斗的紧张激烈。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e051",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k222"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 3,
+      "stem": {
+        "text": "对“手术台就是阵地”这句话的理解，下面哪种说法最恰当？"
+      },
+      "options": [
+        {
+          "text": "手术台是一块专门用来打仗、挖战壕的土地"
+        },
+        {
+          "text": "医生把手术台搬到了前线的阵地上，在那里摆放"
+        },
+        {
+          "text": "医生在手术台前像战士守阵地一样坚守"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "这句话把手术台比作阵地，说医生像战士一样坚守岗位。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e052",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k223"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“伤员一个接一个送来，医生争分夺秒地做手术。”要理解“争分夺秒”，最好的办法是？"
+      },
+      "options": [
+        {
+          "text": "联系上下文，想伤员很紧急，必须抢时间"
+        },
+        {
+          "text": "只看它有多少笔画，再看它是什么偏旁部首"
+        },
+        {
+          "text": "跳过这个词，不去理它，反正读下去也没关系"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "联系上下文，知道伤员紧急，就能懂“争分夺秒”是抓紧每一分每一秒。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e053",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k224"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "想了解白求恩是怎样的人，应该画出写他哪几方面的语句？"
+      },
+      "options": [
+        {
+          "text": "年龄、籍贯和生日"
+        },
+        {
+          "text": "动作、语言和神态"
+        },
+        {
+          "text": "书名、页码和字数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "抓住人物的动作、语言、神态，才能体会人物的品质。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e054",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k215"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "读文言文，要读好停顿，最合适的做法是？"
+      },
+      "options": [
+        {
+          "text": "每读两个字就停一下"
+        },
+        {
+          "text": "按词语和意思分句，在意思完整的地方停顿"
+        },
+        {
+          "text": "一口气读到句末不停"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "文言文要按词语和意思分句停顿，读出节奏；乱停或不停都会读错意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e055",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k215"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "读文言文遇到不认识的字，应该先怎么办？"
+      },
+      "options": [
+        {
+          "text": "借助拼音、注释或字典读准字音"
+        },
+        {
+          "text": "猜一个读音就接着读"
+        },
+        {
+          "text": "跳过去不读"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "先读准字音，再读通句子；猜读和跳读都读不准。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e056",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k215"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "为什么读文言文要多读几遍？"
+      },
+      "options": [
+        {
+          "text": "读一遍就够了，不用再读"
+        },
+        {
+          "text": "读得越快越好"
+        },
+        {
+          "text": "多读几遍才容易找到节奏，慢慢读懂意思"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "文言文要多读，才找得到节奏，也就读得懂意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e057",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k217"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "借助课文下面的注释，主要能帮助我们做什么？"
+      },
+      "options": [
+        {
+          "text": "弄懂难懂词语的意思"
+        },
+        {
+          "text": "把整篇课文背下来"
+        },
+        {
+          "text": "知道作者的生日"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "注释的作用是解释难懂的词语，帮助读懂句子。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e058",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k217"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "用自己的话讲文言文故事，按什么顺序讲最清楚？"
+      },
+      "options": [
+        {
+          "text": "结果、起因、经过"
+        },
+        {
+          "text": "起因、经过、结果"
+        },
+        {
+          "text": "想到哪讲到哪"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "讲故事要说清起因、经过、结果，顺序清楚别人才听得明白。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 8 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u08.e059",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k217"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "讲文言文故事时，“用自己的话”指的是？"
+      },
+      "options": [
+        {
+          "text": "一个字一个字照着原文背"
+        },
+        {
+          "text": "只讲自己编的新故事"
+        },
+        {
+          "text": "把文言的词句换成现在的话来讲"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "用自己的话，就是把文言的意思换成现在的话讲出来，不是背原文，也不是另编。"
       },
       "source": {
         "origin": "original",

@@ -3,7 +3,7 @@
     "format": "question-model v1（单元测试专用题）",
     "subject": "chinese",
     "unit": "第 3 单元",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；每个知识点 3 题，共 33 题"
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；共 42 题，每个知识点至少 3 题（CH-225 补课后练习知识点题）"
   },
   "items": [
     {
@@ -1449,6 +1449,403 @@
       },
       "explanation": {
         "text": "题目说“总也倒不了”，可以据此猜想老屋为什么不倒。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e034",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "chinese.g3.v1.u03.k212",
+        "chinese.g3.v1.u03.k213"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "读故事时，下面哪一组可以帮助我们预测后面的内容？"
+      },
+      "options": [
+        {
+          "text": "作者的年龄、课文的页数和课文用的字体"
+        },
+        {
+          "text": "题目、插图和故事里的线索"
+        },
+        {
+          "text": "封面的颜色、纸张的好坏和书的价钱贵不贵"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "预测的线索有题目、插图和故事内容里的线索。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e035",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "chinese.g3.v1.u03.k212"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小芽读到后面时猜出了故事的发展，同学问她“是怎么猜的”，她应该？"
+      },
+      "options": [
+        {
+          "text": "说“我就是随便猜的，没有什么线索和依据”"
+        },
+        {
+          "text": "说“我现在不记得了，也不知道怎么猜的”"
+        },
+        {
+          "text": "说出自己是根据哪条线索猜的"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "预测要说清依据，也就是怎么猜的。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e036",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "chinese.g3.v1.u03.k213"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "读到题目《总也倒不了的老屋》，下面哪种预测最有依据？"
+      },
+      "options": [
+        {
+          "text": "老屋看着很旧，却一直没有倒，故事会讲它为什么倒不了"
+        },
+        {
+          "text": "故事会讲一群宇航员坐着飞船登上遥远的月球"
+        },
+        {
+          "text": "故事会讲一场热闹的足球比赛和比赛的结果"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "预测要根据题目里的线索：“总也倒不了”的“老屋”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e037",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "chinese.g3.v1.u03.k217"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "读到书名《犟龟》，抓住“犟”字，可以猜故事里的龟可能是怎样的？"
+      },
+      "options": [
+        {
+          "text": "非常胆小，遇到什么事情都害怕，总是躲起来"
+        },
+        {
+          "text": "特别爱说话，一天到晚说个不停，让大家烦恼"
+        },
+        {
+          "text": "认准一件事就不回头、很固执"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“犟”是倔强、认准了不回头的意思，可以由书名猜内容。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e038",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "chinese.g3.v1.u03.k216"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪一种预测是有依据的？"
+      },
+      "options": [
+        {
+          "text": "因为题目写着“犟”，所以我猜它会一直坚持"
+        },
+        {
+          "text": "我猜它会飞起来，不为什么，就是这么想的"
+        },
+        {
+          "text": "我猜它很快会放弃，因为我自己喜欢这样的结局"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "预测要有依据，依据可以来自题目或内容里的线索。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e039",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "chinese.g3.v1.u03.k216"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "读完故事，发现和自己的预测不一样，最好的做法是？"
+      },
+      "options": [
+        {
+          "text": "直接删掉自己的预测，以后再也不去想不去猜"
+        },
+        {
+          "text": "对照原文，想想哪些线索没注意到，再修正"
+        },
+        {
+          "text": "认为作者写错了，故事应该和自己预测的一样"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "读完要和原文对照，并修正自己的预测。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e040",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "chinese.g3.v1.u03.k215"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "边读边预测，下面哪种读法是对的？"
+      },
+      "options": [
+        {
+          "text": "读一段，停一停，猜猜后面会怎样"
+        },
+        {
+          "text": "一口气读完整篇，中间一次也不停下来去想"
+        },
+        {
+          "text": "先翻到最后看结尾，再回过头来猜故事的开头"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "边读边预测，是读到合适的地方停下来猜后面的内容。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e041",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "chinese.g3.v1.u03.k218"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "读到故事结局前停一停，预测故事怎么结束，说理由时应该？"
+      },
+      "options": [
+        {
+          "text": "说“我只是随便说说，没有什么理由可以讲”"
+        },
+        {
+          "text": "说出自己是根据哪些线索猜的"
+        },
+        {
+          "text": "只说自己最喜欢故事里的哪一个角色就行了"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "预测结局要有理由，理由来自前面的线索。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e042",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "chinese.g3.v1.u03.k218"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "听完故事的结局，发现和自己的预测不同，最合适的做法是？"
+      },
+      "options": [
+        {
+          "text": "觉得自己猜得很差，从此再也不预测后面的情节"
+        },
+        {
+          "text": "直接说这个结局不对，应该改成和预测一样的"
+        },
+        {
+          "text": "把结局和预测对照，想想不同的原因"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "听完结局要对照，想想哪里猜得准、哪里没猜准。"
       },
       "source": {
         "origin": "original",
