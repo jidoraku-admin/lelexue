@@ -3523,6 +3523,19 @@
         "knowledgePoints": [
           "chinese.g3.v1.u06.k214"
         ]
+      },
+      {
+        "id": "r5",
+        "question": "清早和傍晚，渔民们各做什么？",
+        "options": [
+          "清早划船出海，傍晚载鱼虾回",
+          "清早回家睡觉，傍晚去出海",
+          "清早在岛上种树，傍晚去休息"
+        ],
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u06.k214"
+        ]
       }
     ]
   }

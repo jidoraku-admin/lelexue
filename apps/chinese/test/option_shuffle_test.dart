@@ -74,7 +74,7 @@ void main() {
         total++;
       }
     }
-    expect(total, 39);
+    expect(total, 45);
     for (final c in counts.values) {
       expect(c / total, lessThanOrEqualTo(0.5));
     }

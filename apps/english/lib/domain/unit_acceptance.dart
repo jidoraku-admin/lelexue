@@ -52,6 +52,10 @@ class AcceptanceResult {
   bool get passed => total > 0 && correct * 10 >= total * 9;
 }
 
+/// 补救题数上限：每个失分知识点最多 3 题，一次补救不超过 10 题。
+const int remediationPerPoint = 3;
+const int remediationMax = 10;
+
 class UnitAcceptance {
   const UnitAcceptance();
 
@@ -140,14 +144,22 @@ class UnitAcceptance {
   List<Question> remediationQuestions(Unit unit, AcceptanceResult result) {
     final failed = result.failedKnowledgePointIds.toSet();
     final seen = <String>{};
-    return [
-      for (final l in unit.levels)
-        for (final q in l.questions)
-          if (q.knowledgePointId != null &&
-              failed.contains(q.knowledgePointId) &&
-              seen.add(q.id))
-            q,
-    ];
+    final perPoint = <String, int>{};
+    final out = <Question>[];
+    for (final l in unit.levels) {
+      for (final q in l.questions) {
+        final kp = q.knowledgePointId;
+        if (kp == null || !failed.contains(kp)) continue;
+        // 每个失分知识点最多 [remediationPerPoint] 题，一次补救最多 [remediationMax] 题：
+        // 只错 2 题不该补 22 题。
+        if ((perPoint[kp] ?? 0) >= remediationPerPoint) continue;
+        if (out.length >= remediationMax) break;
+        if (!seen.add(q.id)) continue;
+        perPoint[kp] = (perPoint[kp] ?? 0) + 1;
+        out.add(q);
+      }
+    }
+    return out;
   }
 
   /// 现在能否开始验收：未完成补救时不可再次验收；每天最多 [acceptanceDailyLimit] 次，

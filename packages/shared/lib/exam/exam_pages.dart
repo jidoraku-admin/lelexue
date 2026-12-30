@@ -5,6 +5,7 @@ library exam_pages;
 import 'package:material_ui/material_ui.dart';
 
 import '../widgets/lx_ui.dart';
+import '../widgets/mascot.dart';
 import '../widgets/ui_kit.dart';
 import 'exam_controller.dart';
 import 'exam_history.dart';
@@ -31,6 +32,48 @@ String examKindLabel(ExamKind k) => switch (k) {
       ExamKind.final_ => '期末考试',
     };
 
+// ───────────────────────── 版面 ─────────────────────────
+
+/// 宽屏（≥1000）用左右两栏。
+bool _isWide(BuildContext c) => MediaQuery.sizeOf(c).width >= 1000;
+
+/// 版心：<800 铺满；800–999 最宽 960；1000–1599 最宽 1200；≥1600 最宽 1580 并整体放大 1.15。
+class _Frame extends StatelessWidget {
+  const _Frame({required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    final w = mq.size.width;
+    final maxW = w >= 1600 ? 1580.0 : w >= 1000 ? 1200.0 : w >= 800 ? 960.0 : double.infinity;
+    final scale = w >= 1600 ? 1.15 : 1.0;
+    Widget c = ConstrainedBox(
+      key: const Key('exam-frame'),
+      constraints: BoxConstraints(maxWidth: maxW),
+      child: child,
+    );
+    if (scale != 1.0) {
+      c = MediaQuery(
+        data: mq.copyWith(textScaler: TextScaler.linear(mq.textScaler.scale(1) * scale)),
+        child: c,
+      );
+    }
+    return Align(alignment: Alignment.topCenter, child: c);
+  }
+}
+
+final ButtonStyle _bigButton = ButtonStyle(
+  minimumSize: WidgetStateProperty.all(
+    const Size.fromHeight(UiTokens.primaryButtonHeight),
+  ),
+);
+
+BoxDecoration _card([Color color = Colors.white]) => BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(UiTokens.cardRadius),
+      border: Border.all(color: LxColors.outline),
+    );
+
 // ───────────────────────── 入口页 ─────────────────────────
 
 class ExamIntroPage extends StatelessWidget {
@@ -45,6 +88,7 @@ class ExamIntroPage extends StatelessWidget {
     this.hasDraft = false,
     this.onResumeDraft,
     this.onBack,
+    this.subjectCode,
   });
 
   final ExamScope scope;
@@ -57,10 +101,99 @@ class ExamIntroPage extends StatelessWidget {
   final VoidCallback? onResumeDraft;
   final VoidCallback? onBack;
 
+  /// 学科插画编码（english/math/chinese/physics/chemistry）；null 不显示。
+  final String? subjectCode;
+
+  String get _range {
+    final us = spec.unitsIn(scope);
+    if (us.isEmpty) return '';
+    if (us.length == 1) return us.first.title;
+    return '${us.first.title} 到 ${us.last.title}（共 ${us.length} 个单元）';
+  }
+
   @override
   Widget build(BuildContext context) {
     final d = spec.defaults;
     final count = d.count(scope.kind), minutes = d.minutes(scope.kind);
+    final wide = _isWide(context);
+    final info = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          examKindLabel(scope.kind),
+          style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 8),
+        if (_range.isNotEmpty)
+          Text(
+            '考试范围：$_range',
+            key: const Key('exam-range'),
+            style: const TextStyle(fontSize: 18, height: 1.5),
+          ),
+        Text(
+          '约 $count 题，满分 100 分。建议 $minutes 分钟，不倒计时，慢慢来。',
+          style: const TextStyle(fontSize: 16, height: 1.5),
+        ),
+        const SizedBox(height: 4),
+        const Text(
+          '考试时不会告诉你对错，交卷后会给分数、每题讲解，还会告诉你哪里要再学一学。',
+          style: TextStyle(fontSize: 16, height: 1.5),
+        ),
+        const SizedBox(height: 16),
+        if (!readiness.ready)
+          Container(
+            key: const Key('exam-not-ready'),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: LxColors.explainBg,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              '还有 ${readiness.remainingLessons} 课没学完，先去学会更稳；也可以先试试。',
+              style: const TextStyle(fontSize: 16, height: 1.5),
+            ),
+          ),
+        const SizedBox(height: 12),
+        Text(
+          lastAttempt == null ? '还没考过，这是第一次。' : '上次成绩：${lastAttempt!.score} 分',
+          key: const Key('exam-last-score'),
+          style: const TextStyle(fontSize: 16),
+        ),
+        const SizedBox(height: 20),
+        if (hasDraft && onResumeDraft != null) ...[
+          FilledButton(
+            key: const Key('exam-resume'),
+            style: _bigButton,
+            onPressed: onResumeDraft,
+            child: const Text('继续上次没做完的'),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton(
+            key: const Key('exam-start'),
+            style: _bigButton,
+            onPressed: onStart,
+            child: const Text('重新开始'),
+          ),
+        ] else
+          FilledButton(
+            key: const Key('exam-start'),
+            style: _bigButton,
+            onPressed: onStart,
+            child: Text(readiness.ready ? '开始考试' : '先试试'),
+          ),
+      ],
+    );
+    final art = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Mascot(MascotPose.cheer, size: 160),
+        if (subjectCode != null && kSubjectIllustrationCodes.contains(subjectCode))
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: SubjectIllustration(subjectCode!, size: 96),
+          ),
+      ],
+    );
     return Scaffold(
       backgroundColor: LxColors.background,
       appBar: AppBar(
@@ -68,71 +201,24 @@ class ExamIntroPage extends StatelessWidget {
         leading: onBack == null ? null : BackButton(onPressed: onBack),
       ),
       body: SafeArea(
-        child: _Narrow(
+        child: _Frame(
           child: ListView(
             padding: const EdgeInsets.all(UiTokens.pagePadding),
             children: [
-              Text(
-                examKindLabel(scope.kind),
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                '约 $count 题，满分 100 分。建议 $minutes 分钟，不倒计时，慢慢来。',
-                style: const TextStyle(fontSize: 16, height: 1.5),
-              ),
-              const SizedBox(height: 4),
-              const Text(
-                '考试时不会告诉你对错，交卷后会给分数、每题讲解，还会告诉你哪里要再学一学。',
-                style: TextStyle(fontSize: 16, height: 1.5),
-              ),
-              const SizedBox(height: 16),
-              if (!readiness.ready)
-                Container(
-                  key: const Key('exam-not-ready'),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: LxColors.explainBg,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(
-                    '还有 ${readiness.remainingLessons} 课没学完，先去学会更稳；也可以先试试。',
-                    style: const TextStyle(fontSize: 16, height: 1.5),
-                  ),
-                ),
-              if (lastAttempt != null) ...[
+              if (wide)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 7, child: info),
+                    const SizedBox(width: 32),
+                    Expanded(flex: 5, child: Center(child: art)),
+                  ],
+                )
+              else ...[
+                Center(child: art),
                 const SizedBox(height: 12),
-                Text(
-                  '上次成绩：${lastAttempt!.score} 分',
-                  key: const Key('exam-last-score'),
-                  style: const TextStyle(fontSize: 16),
-                ),
+                info,
               ],
-              const SizedBox(height: 20),
-              if (hasDraft && onResumeDraft != null) ...[
-                FilledButton(
-                  key: const Key('exam-resume'),
-                  style: _bigButton,
-                  onPressed: onResumeDraft,
-                  child: const Text('继续上次没做完的'),
-                ),
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  key: const Key('exam-start'),
-                  style: _bigButton,
-                  onPressed: onStart,
-                  child: const Text('重新开始'),
-                ),
-              ] else
-                FilledButton(
-                  key: const Key('exam-start'),
-                  style: _bigButton,
-                  onPressed: onStart,
-                  child: Text(readiness.ready ? '开始考试' : '先试试'),
-                ),
             ],
           ),
         ),
@@ -140,26 +226,6 @@ class ExamIntroPage extends StatelessWidget {
     );
   }
 }
-
-/// 宽屏时把内容收窄到便于阅读的宽度并居中（手机不受影响）。
-class _Narrow extends StatelessWidget {
-  const _Narrow({required this.child});
-  final Widget child;
-  @override
-  Widget build(BuildContext context) => Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: child,
-        ),
-      );
-}
-
-final ButtonStyle _bigButton = ButtonStyle(
-  minimumSize: WidgetStateProperty.all(
-    const Size.fromHeight(UiTokens.primaryButtonHeight),
-  ),
-);
 
 // ───────────────────────── 作答页 ─────────────────────────
 
@@ -170,12 +236,17 @@ class ExamPaperPage extends StatefulWidget {
     required this.title,
     required this.onSubmitted,
     this.questionBuilder,
+    this.figureBuilder,
     this.onBack,
   });
   final ExamController controller;
   final String title;
   final void Function(ExamResult result) onSubmitted;
   final ExamQuestionBuilder? questionBuilder;
+
+  /// 题干下方的配图（图形题、线段图等，用代码画）；返回 null 则不显示。
+  final Widget? Function(BuildContext context, ExamQuestion question)?
+      figureBuilder;
   final VoidCallback? onBack;
 
   @override
@@ -230,11 +301,123 @@ class _ExamPaperPageState extends State<ExamPaperPage> {
     if (ok == true) widget.onSubmitted(c.submit());
   }
 
+  /// 答题卡：题号一格一格，已答实心、未答空心、当前加粗边；点了跳到那题。
+  Widget _sheet({VoidCallback? afterJump}) => Column(
+        key: const Key('exam-sheet'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '答题卡 · 已答 ${c.answeredCount}/${c.total}',
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 4),
+          const Text('实心是已答，空心是没答，点题号可以跳过去。', style: TextStyle(fontSize: 13)),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (var i = 0; i < c.total; i++)
+                _SheetDot(
+                  key: Key('exam-sheet-$i'),
+                  number: i + 1,
+                  answered: c.answerOf(c.paper.questions[i].id).isNotEmpty,
+                  current: i == c.index,
+                  onTap: () {
+                    c.goTo(i);
+                    afterJump?.call();
+                  },
+                ),
+            ],
+          ),
+        ],
+      );
+
+  void _openSheet() => showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        builder: (ctx) => AnimatedBuilder(
+          animation: c,
+          builder: (_, __) => SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: SingleChildScrollView(
+                child: _sheet(afterJump: () => Navigator.pop(ctx)),
+              ),
+            ),
+          ),
+        ),
+      );
+
+  Widget _nav(bool last) => Row(
+        children: [
+          Expanded(
+            child: OutlinedButton(
+              key: const Key('exam-prev'),
+              onPressed: c.index == 0 ? null : c.prev,
+              child: const Text('上一题'),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: last
+                ? FilledButton(
+                    key: const Key('exam-submit'),
+                    onPressed: _confirmSubmit,
+                    child: const Text('交卷'),
+                  )
+                : FilledButton(
+                    key: const Key('exam-next'),
+                    onPressed: c.next,
+                    child: const Text('下一题'),
+                  ),
+          ),
+          if (!last) ...[
+            const SizedBox(width: 8),
+            Expanded(
+              child: OutlinedButton(
+                key: const Key('exam-submit'),
+                onPressed: _confirmSubmit,
+                child: const Text('交卷'),
+              ),
+            ),
+          ],
+        ],
+      );
+
   @override
   Widget build(BuildContext context) {
     final q = c.current;
     final given = c.answerOf(q.id);
     final last = c.index == c.total - 1;
+    final wide = _isWide(context);
+    final figure = widget.figureBuilder?.call(context, q);
+    final body = ListView(
+      padding: const EdgeInsets.all(UiTokens.pagePadding),
+      children: [
+        Container(
+          padding: EdgeInsets.all(wide ? 24 : 16),
+          decoration: _card(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                q.prompt,
+                key: const Key('exam-prompt'),
+                style: TextStyle(fontSize: wide ? 22 : 18, height: 1.6),
+              ),
+              if (figure != null) ...[
+                const SizedBox(height: 12),
+                Center(child: figure),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        widget.questionBuilder?.call(context, q, given, (a) => _setAnswer(q, a)) ??
+            _generic(q, given, wide),
+      ],
+    );
     return Scaffold(
       backgroundColor: LxColors.background,
       appBar: AppBar(
@@ -243,87 +426,57 @@ class _ExamPaperPageState extends State<ExamPaperPage> {
             widget.onBack == null ? null : BackButton(onPressed: widget.onBack),
       ),
       body: SafeArea(
-        child: _Narrow(
+        child: _Frame(
           child: Column(
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                 child: Row(
                   children: [
-                    Text(
-                      '第 ${c.index + 1}/${c.total} 题',
-                      key: const Key('exam-progress'),
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                    Expanded(
+                      child: Text(
+                        '第 ${c.index + 1}/${c.total} 题',
+                        key: const Key('exam-progress'),
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                       ),
                     ),
-                    const Spacer(),
                     Text(
                       '已答 ${c.answeredCount}/${c.total}',
                       key: const Key('exam-answered'),
                       style: const TextStyle(fontSize: 14),
                     ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.all(UiTokens.pagePadding),
-                  children: [
-                    Text(
-                      q.prompt,
-                      key: const Key('exam-prompt'),
-                      style: const TextStyle(fontSize: 18, height: 1.5),
-                    ),
-                    const SizedBox(height: 16),
-                    widget.questionBuilder?.call(
-                          context,
-                          q,
-                          given,
-                          (a) => _setAnswer(q, a),
-                        ) ??
-                        _generic(q, given),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        key: const Key('exam-prev'),
-                        onPressed: c.index == 0 ? null : c.prev,
-                        child: const Text('上一题'),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: last
-                          ? FilledButton(
-                              key: const Key('exam-submit'),
-                              onPressed: _confirmSubmit,
-                              child: const Text('交卷'),
-                            )
-                          : FilledButton(
-                              key: const Key('exam-next'),
-                              onPressed: c.next,
-                              child: const Text('下一题'),
-                            ),
-                    ),
-                    if (!last) ...[
+                    if (!wide) ...[
                       const SizedBox(width: 8),
-                      Expanded(
-                        child: OutlinedButton(
-                          key: const Key('exam-submit'),
-                          onPressed: _confirmSubmit,
-                          child: const Text('交卷'),
-                        ),
+                      OutlinedButton(
+                        key: const Key('exam-sheet-open'),
+                        onPressed: _openSheet,
+                        child: const Text('答题卡'),
                       ),
                     ],
                   ],
                 ),
+              ),
+              Expanded(
+                child: wide
+                    ? Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: body),
+                          Container(
+                            width: 360,
+                            margin: const EdgeInsets.fromLTRB(0, 16, 16, 16),
+                            padding: const EdgeInsets.all(16),
+                            decoration: _card(),
+                            child: SingleChildScrollView(child: _sheet()),
+                          ),
+                        ],
+                      )
+                    : body,
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                child: _nav(last),
               ),
             ],
           ),
@@ -339,7 +492,7 @@ class _ExamPaperPageState extends State<ExamPaperPage> {
   }
 
   /// 通用渲染：有选项按选项（选中只变色，不判对错）；没有选项用文字框。
-  Widget _generic(ExamQuestion q, List<String> given) {
+  Widget _generic(ExamQuestion q, List<String> given, bool wide) {
     if (q.options.isEmpty) {
       if (_textFor != q.id) {
         _textFor = q.id;
@@ -371,6 +524,7 @@ class _ExamPaperPageState extends State<ExamPaperPage> {
             child: _OptionTile(
               key: Key('exam-option-$i'),
               label: q.options[i],
+              big: wide,
               selected: given.contains(q.options[i]),
               onTap: () => c.choose(q.id, q.options[i]),
             ),
@@ -380,15 +534,60 @@ class _ExamPaperPageState extends State<ExamPaperPage> {
   }
 }
 
+class _SheetDot extends StatelessWidget {
+  const _SheetDot({
+    super.key,
+    required this.number,
+    required this.answered,
+    required this.current,
+    required this.onTap,
+  });
+  final int number;
+  final bool answered, current;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        label: '第 $number 题${answered ? '，已答' : '，没答'}',
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: Container(
+            width: UiTokens.minTouch,
+            height: UiTokens.minTouch,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: answered ? LxColors.brandStart : Colors.white,
+              border: Border.all(
+                color: current ? LxColors.brandAccent : LxColors.brandStart,
+                width: current ? 3 : 1.5,
+              ),
+            ),
+            child: Text(
+              '$number',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: answered ? Colors.white : LxColors.brandStart,
+              ),
+            ),
+          ),
+        ),
+      );
+}
+
 class _OptionTile extends StatelessWidget {
   const _OptionTile({
     super.key,
     required this.label,
     required this.selected,
     required this.onTap,
+    this.big = false,
   });
   final String label;
   final bool selected;
+  final bool big;
   final VoidCallback onTap;
 
   @override
@@ -400,8 +599,8 @@ class _OptionTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           onTap: onTap,
           child: Container(
-            constraints: const BoxConstraints(minHeight: UiTokens.minTouch),
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            constraints: BoxConstraints(minHeight: big ? 64 : UiTokens.minTouch),
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: big ? 16 : 12),
             decoration: BoxDecoration(
               color: selected ? const Color(0xFFE4EBFF) : Colors.white,
               border: Border.all(
@@ -410,8 +609,7 @@ class _OptionTile extends StatelessWidget {
               ),
               borderRadius: BorderRadius.circular(12),
             ),
-            child:
-                Text(label, style: const TextStyle(fontSize: 17, height: 1.4)),
+            child: Text(label, style: TextStyle(fontSize: big ? 20 : 17, height: 1.4)),
           ),
         ),
       );
@@ -419,7 +617,7 @@ class _OptionTile extends StatelessWidget {
 
 // ───────────────────────── 结果页 ─────────────────────────
 
-class ExamResultPage extends StatelessWidget {
+class ExamResultPage extends StatefulWidget {
   const ExamResultPage({
     super.key,
     required this.title,
@@ -431,6 +629,7 @@ class ExamResultPage extends StatelessWidget {
     required this.onRetakeWeak,
     required this.onExit,
     this.onNextPart,
+    this.figureBuilder,
   });
 
   final String title;
@@ -451,6 +650,19 @@ class ExamResultPage extends StatelessWidget {
   final void Function(Set<String> kpIds) onRetakeWeak;
   final VoidCallback onExit;
 
+  /// 讲解里题干的配图（与作答页同一个）。
+  final Widget? Function(BuildContext context, ExamQuestion question)?
+      figureBuilder;
+
+  @override
+  State<ExamResultPage> createState() => _ExamResultPageState();
+}
+
+class _ExamResultPageState extends State<ExamResultPage> {
+  bool _showAll = false;
+  ExamSpec get spec => widget.spec;
+  ExamResult get result => widget.result;
+
   ExamKnowledgePoint? _kp(String id) {
     for (final u in spec.units) {
       for (final p in u.points) {
@@ -464,140 +676,239 @@ class ExamResultPage extends StatelessWidget {
   List<ExamKnowledgePoint> get notTested {
     final tested = {for (final k in result.perKp) k.kpId};
     return [
-      for (final u in spec.unitsIn(paper.scope))
+      for (final u in spec.unitsIn(widget.paper.scope))
         for (final p in u.points)
           if (!tested.contains(p.kpId)) p,
     ];
   }
 
+  String get _encourage {
+    final s = result.score;
+    if (s >= 80) return '太棒了！这次考得很稳，继续保持。';
+    if (s >= 60) return '不错，已经达标了！把下面几个小地方补一补会更好。';
+    return '没关系，考试就是用来找到要补的地方。先从下面几个开始，补完再来一次。';
+  }
+
   @override
   Widget build(BuildContext context) {
-    final weak = result.unmasteredKpIds;
+    final weakKps = [for (final k in result.perKp) if (!k.mastered) k];
+    final okKps = [for (final k in result.perKp) if (k.mastered) k];
+    final wide = _isWide(context);
+
+    final summary = Container(
+      padding: const EdgeInsets.all(20),
+      decoration: _card(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: Mascot(
+              result.score >= 60 ? MascotPose.happy : MascotPose.cheer,
+              size: 96,
+            ),
+          ),
+          Center(
+            child: Text(
+              '${result.score} 分',
+              key: const Key('exam-score'),
+              style: const TextStyle(fontSize: 48, fontWeight: FontWeight.w800),
+            ),
+          ),
+          Center(
+            child: Text(
+              examLevelLabel(result.level),
+              key: const Key('exam-level'),
+              style: const TextStyle(fontSize: 20),
+            ),
+          ),
+          const SizedBox(height: 4),
+          if (widget.paper.partCount > 1)
+            Center(
+              child: Text(
+                '第 ${widget.paper.part + 1}/${widget.paper.partCount} 部分',
+                key: const Key('exam-part'),
+                style: const TextStyle(fontSize: 16),
+              ),
+            ),
+          Center(
+            child: Text(
+              '答对 ${result.items.where((i) => i.correct).length}/${result.items.length} 题',
+              style: const TextStyle(fontSize: 16),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            _encourage,
+            key: const Key('exam-encourage'),
+            style: const TextStyle(fontSize: 16, height: 1.5),
+          ),
+          if (weakKps.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              '先补这几个：${[
+                for (final k in weakKps.take(3)) _kp(k.kpId)?.name ?? k.kpId,
+              ].join('、')}',
+              key: const Key('exam-first-fix'),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, height: 1.5),
+            ),
+          ],
+          const SizedBox(height: 16),
+          if (weakKps.isNotEmpty) ...[
+            OutlinedButton(
+              key: const Key('exam-retake-weak'),
+              style: _bigButton,
+              onPressed: () => widget.onRetakeWeak(result.unmasteredKpIds.toSet()),
+              child: const Text('只考没掌握的'),
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (widget.onNextPart != null) ...[
+            FilledButton(
+              key: const Key('exam-next-part'),
+              style: _bigButton,
+              onPressed: widget.onNextPart,
+              child: const Text('考下一部分'),
+            ),
+            const SizedBox(height: 12),
+          ],
+          FilledButton(
+            key: const Key('exam-retake'),
+            style: _bigButton,
+            onPressed: widget.onRetake,
+            child: const Text('换一套题再考'),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton(
+            key: const Key('exam-exit'),
+            style: _bigButton,
+            onPressed: widget.onExit,
+            child: const Text('回去'),
+          ),
+        ],
+      ),
+    );
+
     final skipped = notTested;
+    final detail = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Text('各知识点',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 8),
+        for (final k in weakKps) _kpRow(k),
+        if (okKps.isNotEmpty)
+          Theme(
+            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+            child: ExpansionTile(
+              key: const Key('exam-ok-kps'),
+              tilePadding: EdgeInsets.zero,
+              initiallyExpanded: weakKps.isEmpty,
+              title: Text(
+                '这次答对了的知识点（${okKps.length}）',
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              ),
+              children: [for (final k in okKps) _kpRow(k)],
+            ),
+          ),
+        if (skipped.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Container(
+            key: const Key('exam-not-tested'),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: LxColors.explainBg,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('这次没考到',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                const Text('这些知识点这次没出题，不算掌握，也不算没掌握。',
+                    style: TextStyle(fontSize: 14)),
+                const SizedBox(height: 4),
+                for (final p in skipped)
+                  Text('· ${p.name}', style: const TextStyle(fontSize: 14)),
+              ],
+            ),
+          ),
+        ],
+        const SizedBox(height: 20),
+        Row(
+          children: [
+            const Text('每题讲解',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+            const Spacer(),
+            SegmentedButton<bool>(
+              key: const Key('exam-items-filter'),
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(value: false, label: Text('只看错题')),
+                ButtonSegment(value: true, label: Text('全部')),
+              ],
+              selected: {_showAll},
+              onSelectionChanged: (s) => setState(() => _showAll = s.first),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        ..._items(),
+      ],
+    );
+
     return Scaffold(
       backgroundColor: LxColors.background,
-      appBar: AppBar(title: Text(title), automaticallyImplyLeading: false),
+      appBar: AppBar(
+        title: Text(widget.title),
+        leading: BackButton(
+          key: const Key('exam-result-back'),
+          onPressed: widget.onExit,
+        ),
+      ),
       body: SafeArea(
-        child: _Narrow(
-          child: ListView(
-            padding: const EdgeInsets.all(UiTokens.pagePadding),
-            children: [
-              Center(
-                child: Text(
-                  '${result.score} 分',
-                  key: const Key('exam-score'),
-                  style: const TextStyle(
-                    fontSize: 44,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-              Center(
-                child: Text(
-                  examLevelLabel(result.level),
-                  key: const Key('exam-level'),
-                  style: const TextStyle(fontSize: 20),
-                ),
-              ),
-              const SizedBox(height: 4),
-              if (paper.partCount > 1)
-                Center(
-                  child: Text(
-                    '第 ${paper.part + 1}/${paper.partCount} 部分',
-                    key: const Key('exam-part'),
-                    style: const TextStyle(fontSize: 16),
-                  ),
-                ),
-              Center(
-                child: Text(
-                  '答对 ${result.items.where((i) => i.correct).length}/${result.items.length} 题',
-                  style: const TextStyle(fontSize: 16),
-                ),
-              ),
-              const SizedBox(height: 20),
-              const Text(
-                '各知识点',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 8),
-              for (final k in result.perKp) _kpRow(k),
-              if (skipped.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                Container(
-                  key: const Key('exam-not-tested'),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: LxColors.explainBg,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        '这次没考到',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
+        child: _Frame(
+          child: wide
+              ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: 420,
+                      child: ListView(
+                        padding: const EdgeInsets.all(UiTokens.pagePadding),
+                        children: [summary],
                       ),
-                      const Text(
-                        '这些知识点这次没出题，不算掌握，也不算没掌握。',
-                        style: TextStyle(fontSize: 14),
+                    ),
+                    Expanded(
+                      child: ListView(
+                        padding: const EdgeInsets.all(UiTokens.pagePadding),
+                        children: [detail],
                       ),
-                      const SizedBox(height: 4),
-                      for (final p in skipped)
-                        Text(
-                          '· ${p.name}',
-                          style: const TextStyle(fontSize: 14),
-                        ),
-                    ],
-                  ),
+                    ),
+                  ],
+                )
+              : ListView(
+                  padding: const EdgeInsets.all(UiTokens.pagePadding),
+                  children: [summary, const SizedBox(height: 20), detail],
                 ),
-              ],
-              const SizedBox(height: 20),
-              const Text(
-                '每题讲解',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 8),
-              for (var i = 0; i < result.items.length; i++)
-                _itemTile(i, result.items[i]),
-              const SizedBox(height: 20),
-              if (weak.isNotEmpty)
-                OutlinedButton(
-                  key: const Key('exam-retake-weak'),
-                  style: _bigButton,
-                  onPressed: () => onRetakeWeak(weak.toSet()),
-                  child: const Text('只考没掌握的'),
-                ),
-              if (weak.isNotEmpty) const SizedBox(height: 12),
-              if (onNextPart != null) ...[
-                FilledButton(
-                  key: const Key('exam-next-part'),
-                  style: _bigButton,
-                  onPressed: onNextPart,
-                  child: const Text('考下一部分'),
-                ),
-                const SizedBox(height: 12),
-              ],
-              FilledButton(
-                key: const Key('exam-retake'),
-                style: _bigButton,
-                onPressed: onRetake,
-                child: const Text('换一套题再考'),
-              ),
-              const SizedBox(height: 12),
-              OutlinedButton(
-                key: const Key('exam-exit'),
-                style: _bigButton,
-                onPressed: onExit,
-                child: const Text('回去'),
-              ),
-            ],
-          ),
         ),
       ),
     );
+  }
+
+  List<Widget> _items() {
+    final out = <Widget>[];
+    for (var i = 0; i < result.items.length; i++) {
+      if (_showAll || !result.items[i].correct) out.add(_itemTile(i, result.items[i]));
+    }
+    if (out.isEmpty) {
+      out.add(const Padding(
+        key: Key('exam-no-wrong'),
+        padding: EdgeInsets.all(12),
+        child: Text('这次全对，没有错题。想看讲解可以切到「全部」。',
+            style: TextStyle(fontSize: 16)),
+      ));
+    }
+    return out;
   }
 
   Widget _kpRow(ExamKpResult k) {
@@ -617,15 +928,10 @@ class ExamResultPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text(name,
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                 Text(
-                  name,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                Text(
-                  '${k.correct}/${k.total} 题对 · ${k.mastered ? '掌握了' : '还没掌握'}',
+                  '${k.correct}/${k.total} 题对 · ${k.mastered ? '这次答对了' : '这次还需再练'}',
                   style: const TextStyle(fontSize: 14),
                 ),
               ],
@@ -634,7 +940,7 @@ class ExamResultPage extends StatelessWidget {
           if (!k.mastered && kp != null)
             TextButton(
               key: Key('exam-study-${k.kpId}'),
-              onPressed: () => onStudyLesson(kp.lessonId),
+              onPressed: () => widget.onStudyLesson(kp.lessonId),
               child: const Text('回去补学'),
             ),
         ],
@@ -644,6 +950,7 @@ class ExamResultPage extends StatelessWidget {
 
   Widget _itemTile(int i, ExamItemResult it) {
     final q = it.question;
+    final fig = widget.figureBuilder?.call(context, q);
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: ExpansionTile(
@@ -657,21 +964,14 @@ class ExamResultPage extends StatelessWidget {
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(q.prompt, style: const TextStyle(fontSize: 16, height: 1.5)),
+          if (fig != null) Padding(padding: const EdgeInsets.only(top: 8), child: Center(child: fig)),
           const SizedBox(height: 6),
-          Text(
-            '你的答案：${it.given.isEmpty ? '（没答）' : it.given.join('、')}',
-            style: const TextStyle(fontSize: 16),
-          ),
-          Text(
-            '正确答案：${q.answers.join('、')}',
-            style: const TextStyle(fontSize: 16),
-          ),
+          Text('你的答案：${it.given.isEmpty ? '（没答）' : it.given.join('、')}',
+              style: const TextStyle(fontSize: 16)),
+          Text('正确答案：${q.answers.join('、')}', style: const TextStyle(fontSize: 16)),
           if (q.explanation.isNotEmpty) ...[
             const SizedBox(height: 6),
-            Text(
-              q.explanation,
-              style: const TextStyle(fontSize: 16, height: 1.5),
-            ),
+            Text(q.explanation, style: const TextStyle(fontSize: 16, height: 1.5)),
           ],
         ],
       ),
