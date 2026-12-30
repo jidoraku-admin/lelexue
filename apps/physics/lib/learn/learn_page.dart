@@ -39,7 +39,8 @@ const double kLearnContentMaxWidth = 1500;
 String learnSpokenText(LearnScreen s) {
   switch (s.type) {
     case LearnScreenType.check:
-      return '${s.check!.stem}。${s.check!.options.join('；')}';
+      // 只念题干：选项在屏幕上洗过牌，录音按固定顺序念会和屏幕对不上，还会先念出正确答案。
+      return s.check!.stem;
     case LearnScreenType.keypoints:
       return '本节要点。${s.keyPoints.join('；')}';
     default:
