@@ -194,7 +194,10 @@ class _WordShadowViewState extends State<WordShadowView> {
     widget.speech.speak(item.audioId);
     final example = widget.card?.example ?? '';
     _speakTimer = Timer(const Duration(milliseconds: 1200), () {
-      if (example.isNotEmpty) widget.speech.speak(example);
+      if (example.isEmpty) return;
+      widget.speech.hasAudio(example).then((ok) {
+        if (ok && mounted) widget.speech.speak(example);
+      });
     });
     _autoTimer = Timer(widget.autoNextDelay, () {
       if (mounted) widget.onAutoNext();
