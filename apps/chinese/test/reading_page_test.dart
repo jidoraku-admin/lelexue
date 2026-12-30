@@ -32,6 +32,11 @@ void main() {
     await tester.tap(find.byKey(ValueKey('reading-option-$wrong')));
     await tester.pump();
     expect(find.textContaining('点「我知道了」'), findsOneWidget);
+    // CH-262：答错要告诉学生答案。
+    expect(
+      find.textContaining('这题的答案是「${q.options[q.answerIndex]}」'),
+      findsOneWidget,
+    );
     expect(answers.single.correct, isFalse);
     expect(answers.single.itemId, q.id);
 
