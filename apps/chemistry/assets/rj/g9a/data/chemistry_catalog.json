@@ -75,43 +75,43 @@
     {"unit": 2, "title": "U2 应用 木炭、铁丝在氧气中燃烧（2★）", "point": "u02.k004", "safetyNotice": "铁丝燃烧时瓶底放少量水或细沙，不直视强光。"}
   ],
   "animations": {
-    "2": "assets/rj/g9a/data/animations/u2_01.json",
-    "3": "assets/rj/g9a/data/animations/u3_01.json",
-    "4": "assets/rj/g9a/data/animations/u4_01.json",
-    "5": "assets/rj/g9a/data/animations/u5_01.json",
-    "6": "assets/rj/g9a/data/animations/u6_01.json",
-    "7": "assets/rj/g9a/data/animations/u7_01.json"
+    "2": "data/animations/u2_01.json",
+    "3": "data/animations/u3_01.json",
+    "4": "data/animations/u4_01.json",
+    "5": "data/animations/u5_01.json",
+    "6": "data/animations/u6_01.json",
+    "7": "data/animations/u7_01.json"
   },
   "playFiles": {
     "1": {
-      "sorts": ["assets/rj/g9a/data/chemistry_more_sort.json"]
+      "sorts": ["data/chemistry_more_sort.json"]
     },
     "2": {
-      "experiments": "assets/rj/g9a/data/chemistry_unit2_experiments.json",
-      "builds": ["assets/rj/g9a/data/chemistry_unit2_build.json", "assets/rj/g9a/data/chemistry_more_build.json"],
-      "sorts": ["assets/rj/g9a/data/chemistry_unit2_sort.json", "assets/rj/g9a/data/chemistry_more_sort.json"]
+      "experiments": "data/chemistry_unit2_experiments.json",
+      "builds": ["data/chemistry_unit2_build.json", "data/chemistry_more_build.json"],
+      "sorts": ["data/chemistry_unit2_sort.json", "data/chemistry_more_sort.json"]
     },
     "3": {
-      "experiments": "assets/rj/g9a/data/chemistry_unit3_experiments.json"
+      "experiments": "data/chemistry_unit3_experiments.json"
     },
     "4": {
-      "experiments": "assets/rj/g9a/data/chemistry_unit4_experiments.json",
-      "builds": ["assets/rj/g9a/data/chemistry_unit4_build.json", "assets/rj/g9a/data/chemistry_unit4_5_build.json", "assets/rj/g9a/data/chemistry_more_build.json"],
-      "sorts": ["assets/rj/g9a/data/chemistry_unit2_sort.json", "assets/rj/g9a/data/chemistry_more_sort.json"]
+      "experiments": "data/chemistry_unit4_experiments.json",
+      "builds": ["data/chemistry_unit4_build.json", "data/chemistry_unit4_5_build.json", "data/chemistry_more_build.json"],
+      "sorts": ["data/chemistry_unit2_sort.json", "data/chemistry_more_sort.json"]
     },
     "5": {
-      "experiments": "assets/rj/g9a/data/chemistry_unit5_experiments.json",
-      "builds": ["assets/rj/g9a/data/chemistry_unit4_5_build.json"],
-      "sorts": ["assets/rj/g9a/data/chemistry_more_sort.json"]
+      "experiments": "data/chemistry_unit5_experiments.json",
+      "builds": ["data/chemistry_unit4_5_build.json"],
+      "sorts": ["data/chemistry_more_sort.json"]
     },
     "6": {
-      "experiments": "assets/rj/g9a/data/chemistry_unit6_experiments.json",
-      "builds": ["assets/rj/g9a/data/chemistry_more_build.json"],
-      "sorts": ["assets/rj/g9a/data/chemistry_more_sort.json"]
+      "experiments": "data/chemistry_unit6_experiments.json",
+      "builds": ["data/chemistry_more_build.json"],
+      "sorts": ["data/chemistry_more_sort.json"]
     },
     "7": {
-      "experiments": "assets/rj/g9a/data/chemistry_unit7_experiments.json",
-      "sorts": ["assets/rj/g9a/data/chemistry_more_sort.json"]
+      "experiments": "data/chemistry_unit7_experiments.json",
+      "sorts": ["data/chemistry_more_sort.json"]
     }
   },
   "lessons": [

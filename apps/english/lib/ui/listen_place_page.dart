@@ -205,6 +205,9 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
           );
         }
         final item = r.current;
+        // 提示语和声音一致：整句题写「句子」，单词题写「单词」（总监 12-30 定）。
+        final isWord = !item.fullPrompt.trim().contains(' ');
+        final kind = isWord ? '单词' : '句子';
         return LessonScaffold(
           subject: 'english',
           title: '听音摆放',
@@ -220,7 +223,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
               children: [
                 Text(
                   item.also == null
-                      ? '听指令：拿一张牌（牌都一样）放到对应的位置上（只放一张）'
+                      ? '听$kind：拿一张牌（牌都一样）放到对应的位置上（只放一张）'
                       : '听两句指令，拿两张牌（牌都一样），分别放到对应的两个位置上',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -232,7 +235,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                   key: const ValueKey('listen-place-listen'),
                   onPressed: _listen,
                   icon: const Icon(Icons.volume_up),
-                  label: const Text('再听一遍'),
+                  label: Text('再听一遍$kind'),
                 ),
                 if (r.itemDone)
                   Text(
@@ -248,8 +251,10 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                 else
                   // 看字展开时不推动下面的槽位和牌（与考场一致，EN-T-564）。
                   ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minHeight: examCaptionMinHeight,
+                    constraints: BoxConstraints(
+                      minHeight: MediaQuery.sizeOf(context).height < 700
+                          ? 64
+                          : examCaptionMinHeight,
                     ),
                     child: Listener(
                       key: const ValueKey('listen-place-caption-peek'),
@@ -268,7 +273,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                   ),
                 if (!_heard && !r.itemDone)
                   Text(
-                    _listens == 0 ? '先点喇叭听指令，听完再摆' : '正在听……听完就能摆了',
+                    _listens == 0 ? '先点喇叭听$kind，听完再摆' : '正在听……听完就能摆了',
                     key: ValueKey('listen-place-listen-first'),
                     textAlign: TextAlign.center,
                   ),
