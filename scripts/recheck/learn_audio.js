@@ -31,6 +31,7 @@ const CFG = {
       const cnt0 = (await counter()) + '|' + ns.filter(n => n.t && !NAV.test(n.t) && !SOUND.test(n.t)).map(n => n.t.slice(0, 14)).join(',').slice(0, 120);
       const labs = soundDone.has(cnt0) ? [] : [...new Set(ns.filter(n => n.click && SOUND.test(n.t)).map(n => n.t.split('\n')[0]))];
       if (labs.length) soundDone.add(cnt0);
+      if (labs.length && process.env.SETTLE_MS) await w(+process.env.SETTLE_MS);
       for (const lab of labs) {
         await s.media();
         const ok = await s.click(lab); await w(600); const m = await s.media();
@@ -127,7 +128,12 @@ const CFG = {
         rec.lesson += ' ' + title.slice(0, 20);
         await screens(rec);
         await s.shot(`${subj}_${n}_last`);
-        const back = await exactNode(/^退出/); if (back) { await s.page.mouse.click(back[0], back[1]); await w(1800); } else { rec.note.push('找不到退出，改为重新进入'); await open(); lastY = 0; }
+        // 学完点「收入知识卡册」会直接回到列表；还在学页就点「退出」；都不行才重新进入（并从头重数，已点过的不重复算）
+        if ((await learnNodes()).length === 0) {
+          const back = await exactNode(/^退出/);
+          if (back) { await s.page.mouse.click(back[0], back[1]); await w(1800); }
+          else { rec.note.push('回不到列表'); break; }
+        }
       } catch (e) { rec.note.push('异常:' + String(e).slice(0, 60)); }
       report.lessons.push(rec); save();
     }
