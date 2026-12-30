@@ -67,6 +67,9 @@ class _LearnPageState extends State<LearnPage> {
   late int _index;
   int? _picked;
 
+  /// 第一屏的「讲明白」讲解卡：默认折成一条，点开才展开（保证题目/角色/按钮同屏）。
+  bool _explainOpen = false;
+
   /// 第一次就答对的小检查数。
   int _checksRight = 0;
   final Set<int> _checked = {};
@@ -118,6 +121,47 @@ class _LearnPageState extends State<LearnPage> {
     key: key,
     onSpeak: _speaker.supported ? () async => _speaker.speak(text) : null,
   );
+
+  Widget _explainFold(ExplainLesson e) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: LxCard(
+            key: const Key('learn-explain-toggle'),
+            onTap: () => setState(() => _explainOpen = !_explainOpen),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
+              child: Row(
+                children: [
+                  const Icon(Icons.menu_book_rounded, size: 20),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      _explainOpen ? '收起讲解' : '展开讲解',
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                        color: LxColors.text,
+                      ),
+                    ),
+                  ),
+                  Icon(
+                    _explainOpen
+                        ? Icons.expand_less_rounded
+                        : Icons.expand_more_rounded,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        if (_explainOpen) _explainCard(e),
+      ],
+    );
+  }
 
   Widget _explainCard(ExplainLesson e) {
     // 「演示」一段改成对演示的一句操作提示（C-IN-101）。
@@ -492,7 +536,7 @@ class _LearnPageState extends State<LearnPage> {
         ],
         _stage(wide: wide),
         const SizedBox(height: 16),
-        if (_index == 0 && explain != null) _explainCard(explain),
+        if (_index == 0 && explain != null) _explainFold(explain),
       ],
     );
   }
@@ -720,6 +764,7 @@ class KnowledgeAlbumPage extends StatelessWidget {
       title: '知识卡册',
       report: ChemReportButton(targetId: '知识卡册'),
       phase: 0,
+      showPhases: false,
       onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),

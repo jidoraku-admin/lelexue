@@ -40,6 +40,9 @@ void main() {
     final lesson = parseLearnUnit(
       File('assets/rj/g9a/learn/$unit.json').readAsStringSync(),
     )[short]!;
+    tester.view.physicalSize = const Size(800, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
         home: RepaintBoundary(
@@ -55,6 +58,8 @@ void main() {
         ),
       ),
     );
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.byKey(const Key('learn-explain-toggle')));
     await tester.pump(const Duration(milliseconds: 300));
   }
 

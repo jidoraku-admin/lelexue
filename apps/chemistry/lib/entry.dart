@@ -153,15 +153,8 @@ Widget buildSubjectEntry({
 /// 目录、课与关卡入口的统一样式（视觉 v2，C-IN-25）：白卡柔阴影，行高≥56，标题字号≥16，右侧箭头；
 /// [onTap] 为空表示未开放（降低不透明度）。
 class _EntryCard extends StatelessWidget {
-  const _EntryCard({
-    required this.label,
-    required this.onTap,
-    this.cardKey,
-    this.compact = false,
-  });
+  const _EntryCard({required this.label, required this.onTap, this.cardKey});
 
-  /// 紧凑版（手机顶部三个入口并排）：字号 14、不带右箭头。
-  final bool compact;
   final String label;
   final VoidCallback? onTap;
   final Key? cardKey;
@@ -181,32 +174,25 @@ class _EntryCard extends StatelessWidget {
     return LxCard(
       key: cardKey,
       onTap: onTap,
-      padding: compact
-          ? const EdgeInsets.symmetric(horizontal: 6, vertical: 8)
-          : const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: compact ? 44 : 28),
+        constraints: BoxConstraints(minHeight: 28),
         child: Row(
-          mainAxisAlignment: compact
-              ? MainAxisAlignment.center
-              : MainAxisAlignment.start,
           children: [
             Expanded(
               child: Text(
                 label,
-                textAlign: compact ? TextAlign.center : TextAlign.start,
                 style: TextStyle(
-                  fontSize: compact ? 14 : 16,
+                  fontSize: 16,
                   fontWeight: FontWeight.w800,
                   color: LxColors.text,
                 ),
               ),
             ),
-            if (!compact)
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: LxColors.textSecondary,
-              ),
+            const Icon(
+              Icons.chevron_right_rounded,
+              color: LxColors.textSecondary,
+            ),
           ],
         ),
       ),
@@ -257,6 +243,26 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   void initState() {
     super.initState();
     LearningLocation.enterSubject('chemistry');
+    _units.then((d) {
+      if (mounted) setState(() => _unitsData = d);
+    }, onError: (_) {});
+  }
+
+  /// 题目数据（加载完成后才有）；用来按「学完且练到 1★」数已完成的课。
+  _UnitsData? _unitsData;
+
+  /// 本册已完成课数：学完且练习至少 1★（与单元页「已完成 N / M 课」同口径，C-IN-324）。
+  /// 题目数据未到位时只数学完的课。
+  bool _lessonDone(ChemistryLesson l) {
+    final learnLesson = _learnLib[l.id];
+    final learned = learnLesson == null || _learn.isLearned(l.id);
+    final data = _unitsData;
+    if (data == null) return learnLesson != null && _learn.isLearned(l.id);
+    final qs = data.questions[l.unit];
+    if (qs == null) return false;
+    final practiced =
+        lessonStars(l, qs.sets.values.expand((x) => x), _scoring) >= 1;
+    return learned && practiced;
   }
 
   // 复习间隔由后台配置下发（lib/config.dart）；未配置时 3★ 不启用。
@@ -900,8 +906,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   /// 化学横幅上的深色字（浅薄荷底 + 白色底衬上 ≥ 4.5:1，约 11:1）。
   static const Color _bannerInk = Color(0xFF0F3D2E);
 
-  int get _learnedCount =>
-      chemistryLessons.where((l) => _learn.isLearned(l.id)).length;
+  int get _learnedCount => chemistryLessons.where(_lessonDone).length;
 
   /// 当前要学的一课（第一节有学习数据且没学完的）与上一节学完的课。
   (ChemistryLesson?, ChemistryLesson?) _nextAndLast() {
@@ -936,7 +941,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       minHeight: 220,
       colors: LxColors.gradientOf('chemistry'),
       title: title,
-      subtitle: '${ChemistryEdition.current.label} · 已学 $done / $total 课',
+      subtitle: '${ChemistryEdition.current.label} · 已完成 $done / $total 课',
       background: bg,
       textBackdrop: bg == null ? null : const Color(0xCCFFFFFF),
       titleColor: ink,
@@ -1023,7 +1028,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               const SizedBox(width: 16),
               Expanded(
                 child: Text(
-                  '已学 $done / $total 课',
+                  '已完成 $done / $total 课',
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -1050,13 +1055,11 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 child: Row(
                   children: [
                     Icon(
-                      _learn.isLearned(l.id)
+                      _lessonDone(l)
                           ? Icons.check_circle_rounded
                           : Icons.radio_button_unchecked_rounded,
                       size: 20,
-                      color: _learn.isLearned(l.id)
-                          ? color
-                          : LxColors.textSecondary,
+                      color: _lessonDone(l) ? color : LxColors.textSecondary,
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -1079,8 +1082,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     );
   }
 
-  /// 三个入口：学习进度、知识卡册、复习与提高。[compact] 为手机一排三个。
-  List<Widget> _entryCards(BuildContext context, {required bool compact}) {
+  /// 三个入口：学习进度、知识卡册、复习与提高，一行小胶囊（高 44，手机横排一行）。
+  Widget _entryPills(BuildContext context) {
     Future<void> openProgress() async {
       var events = const <MasteryChanged>[];
       try {
@@ -1136,40 +1139,70 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             .title,
       ),
     );
-    final cards = <Widget>[
-      _EntryCard(label: '学习进度', compact: compact, onTap: openProgress),
+    Widget pill(String label, IconData icon, VoidCallback onTap, {Key? key}) =>
+        Expanded(
+          child: Material(
+            key: key,
+            color: Colors.white,
+            shape: const StadiumBorder(
+              side: BorderSide(color: LxColors.outline, width: 1.5),
+            ),
+            child: InkWell(
+              customBorder: const StadiumBorder(),
+              onTap: onTap,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      icon,
+                      size: 18,
+                      color: LxColors.subjectColor('chemistry'),
+                    ),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: LxColors.text,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+    final pills = <Widget>[
+      pill('学习进度', Icons.insights_rounded, openProgress),
       if (_learnLib.isNotEmpty)
-        _EntryCard(
-          cardKey: const Key('chem-album'),
-          label: '知识卡册',
-          compact: compact,
-          onTap: openAlbum,
+        pill(
+          '知识卡册',
+          Icons.collections_bookmark_rounded,
+          openAlbum,
+          key: const Key('chem-album'),
         ),
-      _EntryCard(
-        cardKey: const Key('chem-review'),
-        label: '复习与提高',
-        compact: compact,
-        onTap: openReview,
+      pill(
+        '复习与提高',
+        Icons.replay_rounded,
+        openReview,
+        key: const Key('chem-review'),
       ),
     ];
-    if (compact) {
-      return [
-        Row(
-          children: [
-            for (var i = 0; i < cards.length; i++) ...[
-              if (i > 0) const SizedBox(width: 8),
-              Expanded(child: cards[i]),
-            ],
-          ],
-        ),
-      ];
-    }
-    return [
-      for (var i = 0; i < cards.length; i++) ...[
-        if (i > 0) const SizedBox(height: 12),
-        cards[i],
+    return Row(
+      children: [
+        for (var i = 0; i < pills.length; i++) ...[
+          if (i > 0) const SizedBox(width: 8),
+          pills[i],
+        ],
       ],
-    ];
+    );
   }
 
   Widget _buildList(BuildContext context) {
@@ -1177,7 +1210,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       padding: const EdgeInsets.all(16),
       children: [
         _banner(),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
+        // 三个入口收成一行小胶囊（图标 + 文字），课列表上移。
+        _entryPills(context),
+        const SizedBox(height: 12),
         // 宽屏：左单元/课列表，右进度环 + 三个入口；窄屏单列，三个入口并排放在列表上方。
         LayoutBuilder(
           builder: (context, c) {
@@ -1185,19 +1221,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             return TwoColumnLayout(
               gap: 20,
               main: _unitsColumn(context),
-              side: wide
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _progressCard(),
-                        const SizedBox(height: 12),
-                        ..._entryCards(context, compact: false),
-                      ],
-                    )
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: _entryCards(context, compact: true),
-                    ),
+              // 宽屏右栏只放进度环卡；窄屏单列，不再重复。
+              side: wide ? _progressCard() : const SizedBox.shrink(),
             );
           },
         ),
@@ -1296,7 +1321,6 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   ) {
     final n = unit.unit;
     final unlocked = gate.unitUnlocked(n);
-    final points = gate.oneStarPoints(n);
     final header = KeyedSubtree(
       key: _unitKey(n),
       child: Padding(
@@ -1344,11 +1368,6 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                   ),
                 ),
               ),
-              if (unlocked && points.isNotEmpty)
-                Text(
-                  '1★ ${gate.oneStarDone(n)} / ${points.length}',
-                  style: const TextStyle(color: LxColors.text),
-                ),
             ],
           ),
         ),
@@ -1428,6 +1447,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           child: StoryFilmCard(
             key: Key('chem-unit-$n-story'),
             film: film,
+            // 没有封面时用本单元场景图，不显示灰块。
+            fallbackCover: SceneAssets.unit('chemistry', n),
             onOpen: () => _open(() => UnitStoryPage(film: film)),
           ),
         ),

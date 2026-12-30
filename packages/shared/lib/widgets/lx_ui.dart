@@ -1441,6 +1441,7 @@ class LessonScaffold extends StatelessWidget {
     this.feedback,
     this.report,
     this.onPhaseSelect,
+    this.showPhases = true,
     this.hiddenPhases = const {},
   });
 
@@ -1449,6 +1450,9 @@ class LessonScaffold extends StatelessWidget {
 
   /// 页头进度「第 N / M ▢」里的量词（题、屏、组、关…）。进度只在页头画一处，页内不再重复。
   final String stepUnit;
+
+  /// false 时不画「学、练、闯」环节条（不属于某一课的页面：学习进度、知识卡册等）。
+  final bool showPhases;
 
   static const phases = ['学', '练', '闯'];
 
@@ -1525,8 +1529,8 @@ class LessonScaffold extends StatelessWidget {
                   children: [
                     LxIconButton(
                       key: const Key('lesson-close'),
-                      icon: Icons.close_rounded,
-                      tooltip: '退出',
+                      icon: Icons.arrow_back_rounded,
+                      tooltip: '返回',
                       onPressed: onClose,
                     ),
                     Expanded(
@@ -1540,10 +1544,11 @@ class LessonScaffold extends StatelessWidget {
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: _phaseBar(context),
-              ),
+              if (showPhases)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: _phaseBar(context),
+                ),
               if (total > 0)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),

@@ -60,11 +60,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byType(SceneBanner), findsOneWidget);
       expect(find.byKey(const Key('chem-banner')), findsOneWidget);
-      // 入口三项都在，点击区高 ≥ 44。
+      // 入口三项一行小胶囊，高 44–48。
       for (final t in ['学习进度', '复习与提高']) {
-        final card = find.ancestor(of: find.text(t), matching: find.byType(LxCard));
-        expect(tester.getSize(card.first).height, greaterThanOrEqualTo(44));
+        final card = find.ancestor(of: find.text(t), matching: find.byType(Material));
+        expect(tester.getSize(card.first).height, inInclusiveRange(44, 48));
       }
+      expect(find.textContaining(RegExp(r'\d★ \d+ / \d+')), findsNothing);
       if (w >= 1000) {
         expect(find.byType(ProgressRing), findsOneWidget);
         expect(find.byKey(const Key('chem-progress-card')), findsOneWidget);
