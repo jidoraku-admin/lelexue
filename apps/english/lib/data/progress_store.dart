@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'user_scope.dart';
 
 import '../domain/progress.dart';
+import 'english_edition.dart';
 
 /// 进度的本地存储（Web 使用 localStorage，移动端使用系统存储）。
 ///
@@ -18,8 +19,10 @@ class ProgressStore {
   /// 单元代码，例如 "Unit 1"。每个单元的进度独立保存。
   final String unitCode;
 
+  /// 缺省册沿用旧键 `english.unit1.progress`（旧进度照常可读，不迁移不清空）；
+  /// 其他册加 `<版本>.<册>.` 前缀，与缺省册的同名单元互不串用。
   String get key =>
-      'english.${unitCode.replaceAll(' ', '').toLowerCase()}.progress';
+      'english.${englishProgressScope()}${unitCode.replaceAll(' ', '').toLowerCase()}.progress';
   String get backupKey => '$key.backup';
   String get dirtyKey => '$key.dirty';
 

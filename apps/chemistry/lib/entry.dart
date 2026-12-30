@@ -1064,7 +1064,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final questions = data.questions[n]!;
     final children = <Widget>[header];
 
-    // 单元页顶部「这个单元学了 N / M 课」（C-IN-103）：学、练、闯都过才算一课。
+    // 单元页顶部「已完成 N / M 课」（C-IN-103、C-IN-324）：学完且练到 1★ 算完成，闯是加分项。
     final unitLessons = lessonsOfUnit(n);
     children.add(
       UnitLessonsDone(

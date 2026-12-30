@@ -3,6 +3,7 @@
 /// 全部由学习进度推导或来自固定配置：不付费、不随机获取（宝箱的随机在开启时注入）。
 library;
 
+import '../data/english_edition.dart';
 import 'badges.dart';
 import 'boss_decoration.dart';
 import 'chest.dart';
@@ -20,13 +21,9 @@ const Map<String, String> decorationNames = {
   'deco.chest.fountain': '小喷泉',
 };
 
-/// 单元 Boss 通过后的固定奖励（目前只有 Unit 1 有配置）。
-const List<BossReward> bossRewards = [
-  BossReward(
-    unit: 'Unit 1',
-    decorationIds: ['deco.u1.lantern', 'deco.u1.flowerbed', 'deco.u1.cabin'],
-  ),
-];
+/// 单元 Boss 通过后的固定奖励：由当前册 index.json 里单元的 bossDecorations 声明，
+/// 没声明的单元没有奖励；换册时由 [ensureEnglishVolume] 重新填入，不会带着别的册的奖励。
+List<BossReward> get bossRewards => englishBossRewards;
 
 /// 宝箱池：只含装饰，权重即公开概率。
 const List<ChestEntry> chestPool = [

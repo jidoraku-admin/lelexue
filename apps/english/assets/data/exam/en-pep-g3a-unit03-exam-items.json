@@ -2293,6 +2293,402 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e904",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k016"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "把 l - e - d 拼读出来，是哪个词？"
+   },
+   "options": [
+    {
+     "text": "lab"
+    },
+    {
+     "text": "led"
+    },
+    {
+     "text": "dig"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "l、e、d 依次读 /l/、/e/、/d/，连起来是 led。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e905",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k016"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "Jim 的第一个音是 /dʒ/，对应哪个字母？"
+   },
+   "options": [
+    {
+     "text": "l"
+    },
+    {
+     "text": "k"
+    },
+    {
+     "text": "j"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "/dʒ/ 对应字母 j，所以 Jim 以 j 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e906",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k016"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "dig 和 Jim 中间的字母都是什么？"
+   },
+   "options": [
+    {
+     "text": "i"
+    },
+    {
+     "text": "e"
+    },
+    {
+     "text": "a"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "dig 和 Jim 中间都是 i，读 /ɪ/。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e907",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下面哪个词以字母 j 的音 /dʒ/ 开头？"
+   },
+   "options": [
+    {
+     "text": "leg"
+    },
+    {
+     "text": "kite"
+    },
+    {
+     "text": "jet"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "jet 以 /dʒ/ 开头；leg 以 l，kite 以 k 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e908",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "leg 和 lion 都以哪个字母开头？"
+   },
+   "options": [
+    {
+     "text": "k"
+    },
+    {
+     "text": "l"
+    },
+    {
+     "text": "j"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "leg 和 lion 开头都读 /l/，字母是 l。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e909",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪个词里有字母 i，并且读 /ɪ/？"
+   },
+   "options": [
+    {
+     "text": "kid"
+    },
+    {
+     "text": "job"
+    },
+    {
+     "text": "leg"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "kid 中间的 i 读 /ɪ/；job 里是 o，leg 里是 e。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e910",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k017"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "go 的意思是："
+   },
+   "options": [
+    {
+     "text": "来"
+    },
+    {
+     "text": "去"
+    },
+    {
+     "text": "坐"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "go 是“去”；“来”是 come。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e911",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k017"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "I ___ to school.（我去学校。）空格里填："
+   },
+   "options": [
+    {
+     "text": "am"
+    },
+    {
+     "text": "have"
+    },
+    {
+     "text": "go"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "“去”要用 go；am 是“是”，have 是“有”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u03.e912",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k017"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "朋友说 Let's go! 他的意思是："
+   },
+   "options": [
+    {
+     "text": "我们走吧！"
+    },
+    {
+     "text": "请进！"
+    },
+    {
+     "text": "你好！"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Let's go! 是邀请别人一起出发：“我们走吧！”；“请进”是 Come in."
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 3（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }

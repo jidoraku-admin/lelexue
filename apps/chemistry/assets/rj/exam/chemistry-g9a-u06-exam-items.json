@@ -3877,6 +3877,270 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u06.e100",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u06.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "点燃一高一低两支蜡烛，沿烧杯内壁缓缓倾倒二氧化碳，最先熄灭的是？"
+   },
+   "options": [
+    {
+     "text": "上层蜡烛"
+    },
+    {
+     "text": "两支同时熄灭"
+    },
+    {
+     "text": "下层蜡烛"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "二氧化碳密度比空气大，先下沉聚集在底部，下层蜡烛先熄灭。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 6 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u06.e101",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u06.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "倾倒二氧化碳使蜡烛熄灭的实验，没有直接证明二氧化碳的哪条性质？"
+   },
+   "options": [
+    {
+     "text": "密度比空气大"
+    },
+    {
+     "text": "能使澄清石灰水变浑浊"
+    },
+    {
+     "text": "不能燃烧，也不支持燃烧"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "蜡烛熄灭只说明密度大于空气、不燃烧也不支持燃烧；使石灰水变浑浊需另用石灰水检验。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 6 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u06.e102",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u06.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "进入久未开启的菜窖前先放入燃着的蜡烛，若蜡烛熄灭，说明窖内？"
+   },
+   "options": [
+    {
+     "text": "二氧化碳多、氧气少"
+    },
+    {
+     "text": "氧气过多，可放心进入"
+    },
+    {
+     "text": "窖内温度太低"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "蜡烛熄灭是因为二氧化碳多、缺氧，二氧化碳不支持燃烧也不能供给呼吸，不宜贸然进入。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 6 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u06.e103",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u06.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "收集满二氧化碳的软塑料瓶，倒入约三分之一体积的水，拧紧瓶盖振荡，瓶子会？"
+   },
+   "options": [
+    {
+     "text": "变鼓"
+    },
+    {
+     "text": "变瘪"
+    },
+    {
+     "text": "没有变化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "二氧化碳溶于水，瓶内气体减少、压强变小，大气压把瓶子压瘪。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 6 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u06.e104",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u06.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "二氧化碳塑料瓶加水振荡后变瘪，根本原因是？"
+   },
+   "options": [
+    {
+     "text": "瓶内气压减小"
+    },
+    {
+     "text": "瓶内气体增多"
+    },
+    {
+     "text": "水被瓶壁吸收"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "部分二氧化碳溶解在水中，瓶内气体减少，压强小于外界大气压。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 6 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u06.e105",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u06.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "把软塑料瓶中的二氧化碳换成氧气，其余操作相同，瓶子会怎样？"
+   },
+   "options": [
+    {
+     "text": "同样明显变瘪"
+    },
+    {
+     "text": "迅速变鼓"
+    },
+    {
+     "text": "几乎不变瘪"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧气不易溶于水，瓶内气体几乎不减少，所以瓶子基本不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 6 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
