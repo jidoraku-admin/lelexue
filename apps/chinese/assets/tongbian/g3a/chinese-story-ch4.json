@@ -1,7 +1,6 @@
 {
   "chapter": 4,
   "lesson": "金秋时节",
-  "voiceStale": true,
   "note": "CH-50（语文-157，#4）第 4 章（第 2 单元）剧情正文，取自 chinese-story-u2-u8.json（CH-50-d 定稿，CH-RV-76），原创。正文用字属 chinese-g3a-char-lists.json 或豁免名单。章名为界面标签。 2026-12-15（CH-64-a）重写为通顺的三年级口吻，正文可使用 docs/data/chinese-story-common-chars.json 中的常用字（决定 0080）。",
   "exempt": [
     "秋风谷",
@@ -20,5 +19,6 @@
     "枫婆婆笑着说：“读得很准，朗朗上口，真爽快！”",
     "秋风谷里更热闹了，小芽心里很欢喜。"
   ],
-  "commonChars": "里天气红的叶下来在山上说快一出四个字声接着笑得很口真更了心欢"
+  "commonChars": "里天气红的叶下来在山上说快一出四个字声接着笑得很口真更了心欢",
+  "voiceNote": "2026-12-30 配音按现行文本重配（做片线程，讲解片同一音色）并经两种识别按拼音核对；voicePending 里的句号未通过核对，暂不播放。"
 }

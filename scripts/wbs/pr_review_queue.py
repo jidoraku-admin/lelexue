@@ -85,11 +85,34 @@ def ci_pending(sha):
         return False  # 查不到就按原行为入队，不因接口抖动让 PR 永远没人审
 
 
+RED_FIX_WORDS = ("修 main", "main 上", "红灯", "红测试", "hotfix", "修复 main")
+
+
+def is_red_fix(title):
+    """main 或共用检查红灯的修复 PR：排审核队列最前（它不合并，别的 PR 的检查都跟着红）。"""
+    return any(w in (title or "") for w in RED_FIX_WORDS)
+
+
+def blocked_count(pr, all_open):
+    """挡住几个 PR：以本 PR 分支为底的叠放 PR，加上标题或正文提到 #本PR号 的其他开放 PR。"""
+    n, ref = pr["number"], pr["head"]["ref"]
+    tag = "#%d" % n
+    cnt = 0
+    for o in all_open:
+        if o["number"] == n or o.get("draft"):
+            continue
+        text = (o.get("title") or "") + " " + (o.get("body") or "")
+        if o["base"]["ref"] == ref or any(t == tag for t in text.replace("）", " ").replace("(", " ").replace(")", " ").replace("，", " ").replace(",", " ").split()):
+            cnt += 1
+    return cnt
+
+
 def build_queue(key="all"):
     subs = json.load(open("docs/automation/subjects.json", encoding="utf-8"))["subjects"]
     kp = [(s["key"], s["branch_prefix"]) for s in subs if s.get("enabled")]
     queue = []
-    for pr in gh_list("repos/%s/pulls?state=open&per_page=100" % REPO):
+    all_open = gh_list("repos/%s/pulls?state=open&per_page=100" % REPO)
+    for pr in all_open:
         if pr.get("draft"):
             continue
         n, sha, ref = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
@@ -109,7 +132,10 @@ def build_queue(key="all"):
             continue
         if ci_pending(sha):
             continue
-        queue.append({"pr": n, "subject": subj, "head_sha": sha, "title": pr["title"]})
+        queue.append({"pr": n, "subject": subj, "head_sha": sha, "title": pr["title"],
+                      "red_fix": is_red_fix(pr["title"]), "blocks": blocked_count(pr, all_open)})
+    # 先后顺序：红灯修复最前；其次按「挡住几个 PR」从多到少；同级按 PR 号（旧的先审）
+    queue.sort(key=lambda x: (not x["red_fix"], -x["blocks"], x["pr"]))
     return queue
 
 
