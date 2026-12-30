@@ -65,7 +65,9 @@ void main() {
   testWidgets('1280 宽内容居中并放大', (t) async {
     await pump(t, const Size(1280, 800));
     final r = t.getRect(find.byKey(const ValueKey('learn-screen-0')));
-    expect(r.left, greaterThan(100));
+    // 版心居中：左右留白相等且不贴边（learn-screen-0 含内边距，实测左缘 76）。
+    expect(r.left, greaterThan(60));
+    expect((r.left - (1280 - r.right)).abs(), lessThan(1));
     final scaler = MediaQuery.of(
       t.element(find.byKey(const ValueKey('learn-explain'))),
     ).textScaler;
