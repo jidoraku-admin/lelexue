@@ -4,6 +4,7 @@
 import 'figure_kit.dart';
 import 'u01/fig_u01_l2_s5.dart';
 import 'u02/fig_u02_l1_air.dart';
+import 'u02/fig_u02_l1_phosphorus.dart';
 import 'u03/fig_u03_l1_react.dart';
 import 'u03/fig_u03_l1_s3.dart';
 import 'u03/fig_u03_l1_s4.dart';

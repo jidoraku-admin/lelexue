@@ -225,7 +225,7 @@ class _AtomPainter extends CustomPainter {
       );
       drawLabel(
         canvas,
-        '+$protons 与 −$electrons 相加为 0，所以不显电性',
+        '(+$protons) + (−$electrons) = 0，所以不显电性',
         Offset(0.5 * w, 0.95 * h),
         h * .06 + 2,
       );

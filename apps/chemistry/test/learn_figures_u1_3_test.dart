@@ -7,6 +7,7 @@ import 'package:lelexue_chemistry/slices/learn/figures/figure_registry.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/figures_u1_3.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/u01/fig_u01_l2_s5.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/u02/fig_u02_l1_air.dart';
+import 'package:lelexue_chemistry/slices/learn/figures/u02/fig_u02_l1_phosphorus.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/u03/fig_u03_l1_s3.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/u03/fig_u03_l1_s4.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/u03/fig_u03_l2_atoms.dart';
@@ -32,6 +33,26 @@ Future<void> _show(
 }
 
 void main() {
+  testWidgets('登记表给每张图套上化学品牌色的控件主题', (t) async {
+    t.view.physicalSize = const Size(420, 400);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (c) => screenFigureOf(c, 'u03.l1', 3) ?? const SizedBox(),
+          ),
+        ),
+      ),
+    );
+    final slider = t.widget<Slider>(find.byType(Slider));
+    final theme = SliderTheme.of(t.element(find.byType(Slider)));
+    expect(slider, isNotNull);
+    expect(theme.thumbColor, isNot(Colors.deepPurple));
+    expect(theme.activeTrackColor, const Color(0xFFB94E08));
+  });
+
   test('第一到三单元的键都登记到总表里', () {
     for (final k in kFiguresU1to3.keys) {
       expect(kScreenFigures.containsKey(k), isTrue, reason: k);
@@ -94,7 +115,10 @@ void main() {
       matchesGoldenFile('goldens/fig_u03_l2_ion_na.png'),
     );
     await t.tap(find.text('氯 Cl'));
-    await t.pump();
+    await t.pumpAndSettle();
+    // 选中状态：只有「氯 Cl」被选中，「钠 Na」没有
+    final chips = t.widgetList<ChoiceChip>(find.byType(ChoiceChip)).toList();
+    expect(chips.map((c) => c.selected).toList(), [false, true]);
     await t.tap(find.byKey(const Key('fig-ion-toggle')));
     await t.pump();
     expect(find.textContaining('氯离子：质子 17 个，电子 18 个'), findsOneWidget);
@@ -120,8 +144,15 @@ void main() {
     expect(kAirParts.map((e) => e.parts).fold<int>(0, (a, b) => a + b), 100);
     expect(kAirParts[0].parts, 78);
     expect(kAirParts[1].parts, 21);
-    expect(waterRise(1), closeTo(0.2, 1e-9));
+    // 红磷测氧：止水夹打开前水不动，打开后升到 1/5；火焰只在燃烧阶段
     expect(waterRise(0), 0);
+    expect(waterRise(0.5), 0);
+    expect(waterRise(0.6), 0);
+    expect(waterRise(1), closeTo(0.2, 1e-9));
+    expect(phosphorusStageOf(0), PhosphorusStage.before);
+    expect(phosphorusStageOf(0.2), PhosphorusStage.burning);
+    expect(phosphorusStageOf(0.5), PhosphorusStage.cooling);
+    expect(phosphorusStageOf(0.8), PhosphorusStage.opening);
   });
 
   testWidgets('空气组成与红磷测氧图', (t) async {
@@ -137,6 +168,7 @@ void main() {
     await t.drag(find.byType(Slider), const Offset(400, 0));
     await t.pump();
     expect(find.textContaining('约占瓶内空气体积的 1/5'), findsOneWidget);
+    expect(find.textContaining('止水夹（已打开）'), findsNothing); // 字画在画布上
     await expectLater(
       find.byKey(const Key('shot')),
       matchesGoldenFile('goldens/fig_u02_l1_s3.png'),

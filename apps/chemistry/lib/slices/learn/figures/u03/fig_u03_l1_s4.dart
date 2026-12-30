@@ -58,17 +58,13 @@ class _DiffusionPainter extends CustomPainter {
       final hot = i == 1;
       final cx = (0.27 + i * 0.46) * w;
       final cup = Rect.fromCenter(
-        center: Offset(cx, 0.5 * h),
+        center: Offset(cx, 0.52 * h),
         width: 0.34 * w,
-        height: 0.72 * h,
+        height: 0.62 * h,
       );
       canvas.save();
       canvas.clipRRect(RRect.fromRectAndRadius(cup, const Radius.circular(8)));
-      canvas.drawRect(
-        cup,
-        Paint()
-          ..color = hot ? const Color(0x88F7B8A0) : const Color(0x889ED8F5),
-      );
+      canvas.drawRect(cup, Paint()..color = const Color(0x889ED8F5));
       // 品红：从杯子中心的一滴开始，半径随时间变大，颜色逐渐变淡
       final r = diffusionRadius(t, hot: hot) * cup.width * .75 + 10;
       final alpha = (0.95 - 0.55 * t).clamp(0.3, 0.95);
@@ -91,6 +87,31 @@ class _DiffusionPainter extends CustomPainter {
           ..strokeWidth = 2.4
           ..color = const Color(0xFF7F9ABF),
       );
+      if (hot) {
+        // 热气：杯口上方三道向上的波纹，表示这杯是热水（水的颜色和冷水一样）
+        final steam = Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2
+          ..strokeCap = StrokeCap.round
+          ..color = const Color(0xFF9AA8BA);
+        for (var k = -1; k <= 1; k++) {
+          final x = cup.center.dx + k * 0.07 * w;
+          final y0 = cup.top - 0.02 * h;
+          canvas.drawPath(
+            Path()
+              ..moveTo(x, y0)
+              ..cubicTo(
+                x - 8,
+                y0 - 0.05 * h,
+                x + 8,
+                y0 - 0.08 * h,
+                x,
+                y0 - 0.12 * h,
+              ),
+            steam,
+          );
+        }
+      }
       final tp = TextPainter(
         text: TextSpan(
           text: hot ? '热水' : '冷水',
@@ -102,7 +123,7 @@ class _DiffusionPainter extends CustomPainter {
         ),
         textDirection: TextDirection.ltr,
       )..layout();
-      tp.paint(canvas, Offset(cx - tp.width / 2, cup.top - tp.height - 2));
+      tp.paint(canvas, Offset(cx - tp.width / 2, cup.bottom + 0.03 * h));
     }
   }
 

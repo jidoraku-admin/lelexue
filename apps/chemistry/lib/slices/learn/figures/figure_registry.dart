@@ -20,5 +20,7 @@ Widget? screenFigureOf(
   int screenNo,
 ) {
   final b = kScreenFigures['$lessonShortId#$screenNo'];
-  return b?.call(context);
+  if (b == null) return null;
+  // 统一套上配图主题（滑块、选择标签、按钮的颜色），各图不用自己处理
+  return FigureTheme(child: b(context));
 }
