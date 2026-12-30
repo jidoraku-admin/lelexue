@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "chemistry",
   "unit": "第 3 单元 物质构成的奥秘",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 79 题；盲核后 79 题；盲核后 78 题；盲核后 71 题"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
  },
  "items": [
   {
@@ -67,13 +67,13 @@
    },
    "options": [
     {
-     "text": "品红与水反应生成了新物质"
+     "text": "品红会变成水"
     },
     {
      "text": "构成物质的粒子在不断运动"
     },
     {
-     "text": "品红粒子受重力沉到水底"
+     "text": "水分子会消失"
     }
    ],
    "answer": {
@@ -155,13 +155,13 @@
    },
    "options": [
     {
-     "text": "分子、原子、中子"
+     "text": "只有分子"
     },
     {
      "text": "分子、原子、离子"
     },
     {
-     "text": "分子、质子、电子"
+     "text": "只有电子"
     }
    ],
    "answer": {
@@ -287,13 +287,13 @@
    },
    "options": [
     {
-     "text": "总是在不停运动"
+     "text": "在不断运动"
     },
     {
-     "text": "彼此之间有间隔"
+     "text": "之间有间隔"
     },
     {
-     "text": "质量体积都极小"
+     "text": "质量和体积都很小"
     }
    ],
    "answer": {
@@ -375,13 +375,13 @@
    },
    "options": [
     {
-     "text": "墨水滴入水中会扩散开"
+     "text": "墨水在水中扩散"
     },
     {
-     "text": "一滴水中含有极多水分子"
+     "text": "一滴水中约含 10 的 21 次方个水分子"
     },
     {
-     "text": "气体受压后体积缩小"
+     "text": "气体容易被压缩"
     }
    ],
    "answer": {
@@ -463,13 +463,13 @@
    },
    "options": [
     {
-     "text": "分子受热后体积变大"
+     "text": "分子变大了"
     },
     {
      "text": "温度越高，分子运动越快"
     },
     {
-     "text": "温度升高分子数目增多"
+     "text": "分子数目变多"
     }
    ],
    "answer": {
@@ -535,6 +535,182 @@
    "status": "draft"
   },
   {
+   "id": "chemistry.g9.v1.u03.e013",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "大烧杯内放盛有酚酞溶液的小烧杯 A 和盛浓氨水的小烧杯 B，一段时间后看到？"
+   },
+   "options": [
+    {
+     "text": "B 烧杯中浓氨水变无色"
+    },
+    {
+     "text": "A 烧杯中酚酞溶液变红"
+    },
+    {
+     "text": "A 烧杯中没有任何变化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氨分子运动到 A 中，使酚酞变红。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e014",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "该实验说明？"
+   },
+   "options": [
+    {
+     "text": "酚酞会运动"
+    },
+    {
+     "text": "浓氨水能变成酚酞"
+    },
+    {
+     "text": "氨分子在不断运动"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "A、B 不接触而 A 变红，说明氨分子运动过去。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e015",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "把该装置放入热水中，酚酞变红的速度会？"
+   },
+   "options": [
+    {
+     "text": "变快"
+    },
+    {
+     "text": "变慢"
+    },
+    {
+     "text": "不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "温度升高，分子运动加快。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e016",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k013"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "气体容易被压缩，说明？"
+   },
+   "options": [
+    {
+     "text": "分子很大"
+    },
+    {
+     "text": "分子不运动"
+    },
+    {
+     "text": "分子之间有间隔"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "气体分子间隔大，加压间隔变小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
    "id": "chemistry.g9.v1.u03.e017",
    "subject": "chemistry",
    "stage": "junior",
@@ -554,10 +730,10 @@
      "text": "分子之间的间隔变大"
     },
     {
-     "text": "分子本身的体积变大"
+     "text": "分子体积变大"
     },
     {
-     "text": "分子的数目逐渐增多"
+     "text": "分子数目增多"
     }
    ],
    "answer": {
@@ -755,6 +931,50 @@
    "status": "draft"
   },
   {
+   "id": "chemistry.g9.v1.u03.e022",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "一个水分子由什么构成？"
+   },
+   "options": [
+    {
+     "text": "一个氢分子和一个氧原子"
+    },
+    {
+     "text": "两个氢原子和一个氧原子"
+    },
+    {
+     "text": "两个氢元素和一个氧元素"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水分子由 2 个氢原子和 1 个氧原子构成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
    "id": "chemistry.g9.v1.u03.e023",
    "subject": "chemistry",
    "stage": "junior",
@@ -859,13 +1079,13 @@
    },
    "options": [
     {
-     "text": "原子再分成更小粒子并重新组合"
+     "text": "原子变成别的原子"
     },
     {
-     "text": "分子相互碰撞直接结合成新分子"
+     "text": "分子变小"
     },
     {
-     "text": "分子分成原子，原子重新组合"
+     "text": "分子分成原子，原子重新组合成新分子"
     }
    ],
    "answer": {
@@ -1035,13 +1255,13 @@
    },
    "options": [
     {
-     "text": "氢分子和氯分子"
+     "text": "氢分子"
     },
     {
      "text": "氢原子和氯原子"
     },
     {
-     "text": "氢分子和氯化氢分子"
+     "text": "氯分子"
     }
    ],
    "answer": {
@@ -1255,13 +1475,13 @@
    },
    "options": [
     {
-     "text": "质子与中子两部分"
+     "text": "质子和中子"
     },
     {
-     "text": "中子与核外电子两部分"
+     "text": "分子和电子"
     },
     {
-     "text": "原子核与核外电子两部分"
+     "text": "原子核和核外电子"
     }
    ],
    "answer": {
@@ -1431,13 +1651,13 @@
    },
    "options": [
     {
-     "text": "原子中没有任何带电的粒子"
+     "text": "原子里没有带电的粒子"
     },
     {
-     "text": "质子与电子电量相等、电性相反"
+     "text": "质子所带正电荷与电子所带负电荷数量相等、电性相反"
     },
     {
-     "text": "中子所带负电与质子抵消"
+     "text": "中子带负电荷"
     }
    ],
    "answer": {
@@ -1635,6 +1855,50 @@
    "status": "draft"
   },
   {
+   "id": "chemistry.g9.v1.u03.e043",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k021"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "原子结构示意图中，圆圈内的数字表示？"
+   },
+   "options": [
+    {
+     "text": "中子数"
+    },
+    {
+     "text": "相对原子质量"
+    },
+    {
+     "text": "质子数（核电荷数）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "圆圈内数字是核电荷数，即质子数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
    "id": "chemistry.g9.v1.u03.e044",
    "subject": "chemistry",
    "stage": "junior",
@@ -1651,13 +1915,13 @@
    },
    "options": [
     {
-     "text": "该电子层的电子数"
+     "text": "该电子层上的电子数"
     },
     {
-     "text": "该原子的质子数"
+     "text": "质子数"
     },
     {
-     "text": "该原子的中子数"
+     "text": "中子数"
     }
    ],
    "answer": {
@@ -2047,18 +2311,18 @@
    },
    "options": [
     {
-     "text": "克（g）"
+     "text": "1（通常省略不写）"
     },
     {
-     "text": "千克（kg）"
+     "text": "克"
     },
     {
-     "text": "1（常省略）"
+     "text": "千克"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 2
+    "index": 0
    },
    "params": {
     "examPool": true
@@ -2251,6 +2515,50 @@
    "status": "draft"
   },
   {
+   "id": "chemistry.g9.v1.u03.e058",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k025"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "元素是具有相同什么的一类原子的总称？"
+   },
+   "options": [
+    {
+     "text": "中子数"
+    },
+    {
+     "text": "质子数（核电荷数）"
+    },
+    {
+     "text": "电子数"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "质子数相同的一类原子属于同种元素。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
    "id": "chemistry.g9.v1.u03.e059",
    "subject": "chemistry",
    "stage": "junior",
@@ -2329,6 +2637,50 @@
    },
    "explanation": {
     "text": "质子数相同才是同种元素。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e061",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k007"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "地壳中含量最多的元素是？"
+   },
+   "options": [
+    {
+     "text": "硅"
+    },
+    {
+     "text": "铝"
+    },
+    {
+     "text": "氧"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "地壳中含量最多的是氧元素。"
    },
    "source": {
     "origin": "original",
@@ -2559,6 +2911,50 @@
    "status": "draft"
   },
   {
+   "id": "chemistry.g9.v1.u03.e067",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k027"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列元素符号书写正确的是？"
+   },
+   "options": [
+    {
+     "text": "MG"
+    },
+    {
+     "text": "Mg"
+    },
+    {
+     "text": "mg"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "元素符号第一个字母大写，第二个字母小写。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
    "id": "chemistry.g9.v1.u03.e068",
    "subject": "chemistry",
    "stage": "junior",
@@ -2575,10 +2971,10 @@
    },
    "options": [
     {
-     "text": "氧气和一个氧分子"
+     "text": "氧气"
     },
     {
-     "text": "一个氧原子和氧气"
+     "text": "一个氧分子"
     },
     {
      "text": "氧元素和一个氧原子"
@@ -2839,13 +3235,13 @@
    },
    "options": [
     {
-     "text": "中子数目"
+     "text": "中子数"
     },
     {
-     "text": "质子数目"
+     "text": "核电荷数（质子数）"
     },
     {
-     "text": "电子层数"
+     "text": "相对原子质量"
     }
    ],
    "answer": {
@@ -2974,10 +3370,10 @@
      "text": "代替真实的原子"
     },
     {
-     "text": "证明原子肉眼可见"
+     "text": "证明原子可以看见"
     },
     {
-     "text": "形象表示微粒结构"
+     "text": "直观地表示微观粒子的结构"
     }
    ],
    "answer": {
@@ -3015,13 +3411,13 @@
    },
    "options": [
     {
-     "text": "科学认识会随新证据而修正"
+     "text": "科学认识随新证据不断修正"
     },
     {
-     "text": "科学认识一旦形成就不变"
+     "text": "科学认识永远不变"
     },
     {
-     "text": "科学认识不需要实验证据"
+     "text": "不需要实验证据"
     }
    ],
    "answer": {
@@ -3033,6 +3429,50 @@
    },
    "explanation": {
     "text": "每次新发现都修正旧模型。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e079",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k018"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "分子探针的主要作用是？"
+   },
+   "options": [
+    {
+     "text": "识别所有分子"
+    },
+    {
+     "text": "制造新分子"
+    },
+    {
+     "text": "识别特定的目标分子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "分子探针能与特定目标分子结合并识别它。"
    },
    "source": {
     "origin": "original",
@@ -3059,13 +3499,13 @@
    },
    "options": [
     {
-     "text": "医学上识别疾病相关分子"
+     "text": "医学和科学研究中识别特定分子"
     },
     {
-     "text": "工业上合成各种炸药"
+     "text": "制造炸药"
     },
     {
-     "text": "食品加工中加速变质"
+     "text": "加快食物变质"
     }
    ],
    "answer": {
@@ -3103,18 +3543,18 @@
    },
    "options": [
     {
-     "text": "所有分子的结构完全相同"
+     "text": "所有分子都相同"
     },
     {
-     "text": "分子太小所以无法被识别"
+     "text": "不同分子有不同的结构和性质，可被选择性识别"
     },
     {
-     "text": "不同分子性质不同可被识别"
+     "text": "分子不运动"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 2
+    "index": 1
    },
    "params": {
     "examPool": true

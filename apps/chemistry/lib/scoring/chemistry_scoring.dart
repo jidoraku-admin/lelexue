@@ -195,9 +195,6 @@ class ChemistryScoring {
   /// 已有的星和进度不丢；继承后新编码各自累计，不再回头读旧编码。
   static Map<String, List<String>> legacySplit = const {};
 
-  /// 课 id → (旧编码, 新编码)：旧版整课已掌握的星级，新编码继承（kp-legacy-split.json 的 lessons）。
-  static Map<String, (List<String>, List<String>)> legacyLessons = const {};
-
   /// 从快照恢复。内容不合法时抛 [FormatException]，且不改动当前状态（全部解析成功才替换）。
   void restore(Map<String, Object?> json) {
     try {
@@ -264,24 +261,6 @@ class ChemistryScoring {
     Set<String> reviewPassed,
     Map<String, Set<String>> level2Ids,
   ) {
-    // 课级：旧版整课某星级的旧点都已掌握，则新细点同星级都算掌握，课上的灯和星只升不降。
-    for (final e in legacyLessons.entries) {
-      final olds = e.value.$1;
-      for (var level = 1; level <= 3; level++) {
-        if (olds.isEmpty || !olds.every((o) => mastered.contains(_Key(o, level)))) continue;
-        for (final n in e.value.$2) {
-          final nk = _Key(n, level);
-          if (mastered.contains(nk)) continue;
-          tallies.putIfAbsent(
-            nk,
-            () => _Tally()
-              ..attempts = minAttempts
-              ..correct = minAttempts,
-          );
-          mastered.add(nk);
-        }
-      }
-    }
     for (final e in legacySplit.entries) {
       final old = e.key;
       for (final child in e.value) {
