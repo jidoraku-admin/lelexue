@@ -55,9 +55,10 @@ void main() {
         final u = toc.units[i];
         expect(units[i]['code'], 'u${u.no.toString().padLeft(2, '0')}');
         final ls = (units[i]['lessons'] as List).cast<Map<String, dynamic>>();
-        expect([for (final l in ls) l['title']], [
-          for (final l in u.lessons) l.title,
-        ]);
+        expect(
+          [for (final l in ls) l['title']],
+          [for (final l in u.lessons) l.title],
+        );
       }
     });
 
@@ -73,18 +74,17 @@ void main() {
   });
 
   test('册内数据文件名不带册码也能读到，旧的带册码名仍兼容', () {
-    expect(chineseVolumeFileKeys('spot-items', edition: 'fakeed', volume: 'g4b'), [
-      'packages/lelexue_chinese/assets/fakeed/g4b/chinese-spot-items.json',
-      'assets/fakeed/g4b/chinese-spot-items.json',
-      'packages/lelexue_chinese/assets/fakeed/g4b/chinese-g4b-spot-items.json',
-      'assets/fakeed/g4b/chinese-g4b-spot-items.json',
-    ]);
-    // 缺省册当前文件仍是旧名：靠兼容键读到。
     expect(
-      File('$testVolumeDir/chinese-$defaultChineseVolume-spot-items.json')
-          .existsSync(),
-      isTrue,
+      chineseVolumeFileKeys('spot-items', edition: 'fakeed', volume: 'g4b'),
+      [
+        'packages/lelexue_chinese/assets/fakeed/g4b/chinese-spot-items.json',
+        'assets/fakeed/g4b/chinese-spot-items.json',
+        'packages/lelexue_chinese/assets/fakeed/g4b/chinese-g4b-spot-items.json',
+        'assets/fakeed/g4b/chinese-g4b-spot-items.json',
+      ],
     );
+    // 缺省册文件已是统一名：第一个键就读得到，不再先 404 再回退。
+    expect(File('$testVolumeDir/chinese-spot-items.json').existsSync(), isTrue);
   });
 
   test('单元数取目录：园地题按给定的单元读，不再固定 1–8', () async {
@@ -120,8 +120,9 @@ void main() {
             volume: volume,
             editionsLoader: _fakeEditions,
             tocLoader: _fakeToc,
-            loader: () async =>
-                ChineseUnitData.fromJson(_json('$_fx/fakeed/g4b/chinese-unit1.json')),
+            loader: () async => ChineseUnitData.fromJson(
+              _json('$_fx/fakeed/g4b/chinese-unit1.json'),
+            ),
             wordChainLoader: () async => const [],
             storage: storage,
           ),
@@ -156,7 +157,10 @@ void main() {
         storage: InMemoryProgressStorage(),
       );
       final e = tester.widget<ChineseEntry>(find.byType(ChineseEntry));
-      expect((e.edition, e.volume), (defaultChineseEdition, defaultChineseVolume));
+      expect(
+        (e.edition, e.volume),
+        (defaultChineseEdition, defaultChineseVolume),
+      );
     });
   });
 

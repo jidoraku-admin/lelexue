@@ -73,7 +73,12 @@ class EnglishAssetBundle extends AssetBundle {
 }
 
 /// 英语页面默认使用的资源包（代替 rootBundle）。
-final AssetBundle englishBundle = EnglishAssetBundle();
+AssetBundle englishBundle = EnglishAssetBundle();
+
+/// 测试用：换上带假册夹具的资源包（见 test/fake_volume_test.dart）；传 null 恢复默认。
+@visibleForTesting
+void debugSetEnglishBundle(AssetBundle? bundle) =>
+    englishBundle = bundle ?? EnglishAssetBundle();
 
 /// 给入口包一层资源包，使 DefaultAssetBundle、Image.asset、SvgPicture.asset 在 hub 中也能读到英语资源。
 Widget withEnglishAssets(Widget child) =>

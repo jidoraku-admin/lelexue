@@ -7,6 +7,7 @@ import '../unit01/unit01_loader.dart' show loadMathAsset;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/explain/explain_all.dart';
 
+import '../catalog/math_catalog.dart';
 import '../units/film_manifest.dart';
 
 import 'package:shared/story_film/story_film_all.dart'
@@ -36,6 +37,11 @@ const _typeLabels = {
 };
 
 const mathExplainManifestPath = 'assets/pep/g3a/learn/explain_manifest.json';
+
+/// 当前册的讲解清单路径；目录未装时用默认册（三上）的路径。
+String mathExplainManifestPathFor() => MathCatalogRegistry.isInstalled
+    ? '${MathCatalogRegistry.current.assetBase}/learn/explain_manifest.json'
+    : mathExplainManifestPath;
 
 /// 播放一课的学习屏；学完（到达并确认「本课要点」）时调用 [onLearned]。
 /// [jumpTo] 为从练习答错回链时的起始屏。
@@ -123,13 +129,13 @@ class _LearnPageState extends State<LearnPage> {
   Future<void> _loadExplain() async {
     try {
       Future<String> read(String p) => loadMathAsset(p, bundle: widget.bundle);
-      final raw = await read(mathExplainManifestPath);
+      final raw = await read(mathExplainManifestPathFor());
       final m = ExplainManifest.tryFromJson(jsonDecode(raw));
       var l = m?.lesson(widget.lesson.lessonId);
       if (l != null) {
         try {
           final film = parseFilmExplainEntries(
-            jsonDecode(await read(mathFilmManifestPath)),
+            jsonDecode(await read(mathFilmManifestPathFor())),
           );
           l = applyFilmEntry(l, film[l.lessonId]);
         } catch (_) {

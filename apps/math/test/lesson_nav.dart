@@ -31,6 +31,7 @@ MathEntry mathEntryForTest({
   bool playIsland2Unlock = true,
   bool unlockAllLessons = true,
   Map<String, String> extraAssets = const {},
+  String? fixtureRoot,
 }) {
   return MathEntry(
     userId: userId,
@@ -42,9 +43,18 @@ MathEntry mathEntryForTest({
         // 旧练习测试不走「先学后练」：学习数据默认置空，需要时用 extraAssets 注入。
         (f.startsWith('assets/pep/g3a/learn/')
             ? '{"lessons":[]}'
-            : File(f).readAsStringSync()),
+            : _readFile(f, fixtureRoot)),
     playIsland1Intro: playIsland1Intro,
     playIsland2Unlock: playIsland2Unlock,
     unlockAllLessons: unlockAllLessons,
   );
+}
+
+/// 先读 [fixtureRoot] 下的假册文件，没有再读真实资源。
+String _readFile(String f, String? fixtureRoot) {
+  if (fixtureRoot != null) {
+    final x = File('$fixtureRoot$f');
+    if (x.existsSync()) return x.readAsStringSync();
+  }
+  return File(f).readAsStringSync();
 }

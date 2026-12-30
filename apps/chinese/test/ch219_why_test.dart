@@ -18,7 +18,7 @@ Map<String, dynamic> _read(String name) =>
 void main() {
   final items = <Map<String, dynamic>>[];
   for (final l
-      in _read('chinese-g3a-after-class-items.json')['lessons'] as List) {
+      in _read('chinese-after-class-items.json')['lessons'] as List) {
     for (final it in (l as Map)['items'] as List) {
       items.add(it as Map<String, dynamic>);
     }
@@ -62,7 +62,7 @@ void main() {
 
   test('解析与出题：讲解进入题目', () {
     final lessons = parseAfterClassItems(
-      _read('chinese-g3a-after-class-items.json'),
+      _read('chinese-after-class-items.json'),
     );
     final cfg = buildTextbookPointChoiceConfig(lessons.first.group, (_) {})!;
     for (final q in cfg.questions) {
@@ -72,7 +72,7 @@ void main() {
 
   testWidgets('答错时显示本题讲解，不再是「想想为什么选它」', (tester) async {
     final lessons = parseAfterClassItems(
-      _read('chinese-g3a-after-class-items.json'),
+      _read('chinese-after-class-items.json'),
     );
     final cfg = buildTextbookPointChoiceConfig(lessons.first.group, (_) {})!;
     await tester.pumpWidget(MaterialApp(home: SentenceFillPage(config: cfg)));

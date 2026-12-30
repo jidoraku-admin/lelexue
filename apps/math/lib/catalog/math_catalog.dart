@@ -227,7 +227,7 @@ String catalogPathFromEditions(
   }
 
   final path =
-      find(edition, volume) ??
+      find(edition ?? root['defaultEdition'] as String, volume) ??
       find(root['defaultEdition'] as String, root['defaultVolume'] as String);
   if (path == null) {
     throw const FormatException('editions.json 的默认册不是 published');

@@ -579,9 +579,29 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           explain: _explain[k],
           simBuilder: (id) => id == 'ch01_observation'
               ? const _Ch01ObservationLoader()
-              : Scaffold(
-                  appBar: AppBar(),
-                  body: SafeArea(child: buildLearnSim(id)),
+              // 「动手试一试」页用统一页头：中文标题和关闭按钮，不再是只有英文「Back」的裸页面。
+              : Builder(
+                  builder: (ctx) => LessonScaffold(
+                    subject: 'physics',
+                    title: _h('trySimTitle'),
+                    phase: 0,
+                    onClose: () => Navigator.of(ctx).maybePop(),
+                    body: SafeArea(
+                      child: Column(
+                        children: [
+                          Expanded(child: buildLearnSim(id)),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                            child: LxButton.primary(
+                              key: const Key('try-sim-done'),
+                              label: _h('trySimDone'),
+                              onPressed: () => Navigator.of(ctx).maybePop(),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
           onLearned: () {
             if (mounted && !_learned(k)) {
@@ -595,12 +615,18 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     if (goPractice == true && mounted) {
       final levels = await _dataLevels;
       if (!mounted) return;
-      for (final i in _itemsOf(ch, levels)) {
-        if (i.lesson == lesson && i.onTap != null) {
-          i.onTap!();
-          return;
-        }
-      }
+      // 先找「练」：闯关（P1–P4 切片）排在后面，不能当作「去练习」的第一站。
+      final mine = [
+        for (final i in _itemsOf(ch, levels))
+          if (i.lesson == lesson && i.onTap != null) i,
+      ];
+      final practice = mine.where(
+        (i) => !(i.key.toString().contains('entry-slice-')),
+      );
+      final target = practice.isNotEmpty
+          ? practice.first
+          : (mine.isNotEmpty ? mine.first : null);
+      target?.onTap!();
     }
   }
 

@@ -1985,6 +1985,270 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e907",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "把 f - e - d 拼读出来，是哪个词？"
+   },
+   "options": [
+    {
+     "text": "had"
+    },
+    {
+     "text": "gab"
+    },
+    {
+     "text": "fed"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "f、e、d 依次读 /f/、/e/、/d/，连起来是 fed。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e908",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "gab 的第一个音是 /ɡ/，对应哪个字母？"
+   },
+   "options": [
+    {
+     "text": "h"
+    },
+    {
+     "text": "g"
+    },
+    {
+     "text": "f"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "/ɡ/ 对应字母 g，所以 gab 以 g 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e909",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "fed 和 had 中间的字母分别是什么？"
+   },
+   "options": [
+    {
+     "text": "e 和 a"
+    },
+    {
+     "text": "a 和 e"
+    },
+    {
+     "text": "o 和 a"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "fed 中间是 e，had 中间是 a。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e910",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k014"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下面哪个词以字母 f 的音 /f/ 开头？"
+   },
+   "options": [
+    {
+     "text": "egg"
+    },
+    {
+     "text": "hat"
+    },
+    {
+     "text": "fish"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "fish 以 /f/ 开头；egg 以 e，hat 以 h 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e911",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k014"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "egg 和 nest 里都有哪个字母？"
+   },
+   "options": [
+    {
+     "text": "a"
+    },
+    {
+     "text": "e"
+    },
+    {
+     "text": "o"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "egg 的第一个字母和 nest 的第二个字母都是 e，读 /e/。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.e912",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k014"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "hot 和 hat 开头都读 /h/，对应哪个字母？"
+   },
+   "options": [
+    {
+     "text": "h"
+    },
+    {
+     "text": "g"
+    },
+    {
+     "text": "f"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "/h/ 对应字母 h；g 读 /ɡ/，f 读 /f/。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 2 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
