@@ -1,0 +1,88 @@
+{
+ "_meta": {
+  "subject": "chinese",
+  "grade": 3,
+  "volume": 1,
+  "unit": "u03",
+  "note": "kp id 格式 zh.g3a.u03.lNN.<type>，lNN 为本单元内第 NN 项（l01 起，按课文顺序，园地/习作单元排在课文之后），lesson 字段为教材课号；type: pinyin 字音/word 词语/sentence 句子/extend 积累运用/element 语文要素"
+ },
+ "knowledgePoints": [
+  {
+   "id": "zh.g3a.u03.l01.pinyin",
+   "name": "第8课 总也倒不了的老屋·字音",
+   "lesson": "8",
+   "type": "pinyin",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u03.l01.word",
+   "name": "第8课 总也倒不了的老屋·词语",
+   "lesson": "8",
+   "type": "word",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u03.l01.sentence",
+   "name": "第8课 总也倒不了的老屋·句子",
+   "lesson": "8",
+   "type": "sentence",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u03.l02.pinyin",
+   "name": "第9课 犟龟·字音",
+   "lesson": "9",
+   "type": "pinyin",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u03.l02.word",
+   "name": "第9课 犟龟·词语",
+   "lesson": "9",
+   "type": "word",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u03.l02.sentence",
+   "name": "第9课 犟龟·句子",
+   "lesson": "9",
+   "type": "sentence",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u03.l03.pinyin",
+   "name": "第10课 小狗学叫·字音",
+   "lesson": "10",
+   "type": "pinyin",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u03.l03.word",
+   "name": "第10课 小狗学叫·词语",
+   "lesson": "10",
+   "type": "word",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u03.l03.sentence",
+   "name": "第10课 小狗学叫·句子",
+   "lesson": "10",
+   "type": "sentence",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u03.l04.extend",
+   "name": "语文园地三·积累运用",
+   "lesson": "园地三",
+   "type": "extend",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u03.l04.element",
+   "name": "语文园地三·语文要素（预测）",
+   "lesson": "园地三",
+   "type": "element",
+   "itemCount": 3
+  }
+ ]
+}
