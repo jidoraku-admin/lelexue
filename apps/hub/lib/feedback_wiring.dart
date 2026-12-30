@@ -42,8 +42,50 @@ IdentityFeedbackClient buildFeedbackClient(
   );
 }
 
+/// 构建时写入的网站版本（build-web.ps1 传 git 短哈希）；没传时记为 dev。
+const String kAppVersion = String.fromEnvironment('LELEXUE_APP_VERSION', defaultValue: 'dev');
+
+/// 提交前给每条反馈补上网站版本（各科的上下文都没带，表单又没有文字框，只能靠这些字段定位问题）。
+class VersionedFeedbackClient implements FeedbackClient {
+  VersionedFeedbackClient(this.inner, {this.version = kAppVersion});
+  final FeedbackClient inner;
+  final String version;
+
+  @override
+  Future<FeedbackResult> submit(FeedbackSubmission s) {
+    final c = s.context;
+    if ((c.appVersion ?? '').isNotEmpty) return inner.submit(s);
+    final withVersion = FeedbackContext(
+      subject: c.subject,
+      targetKind: c.targetKind,
+      targetId: c.targetId,
+      unit: c.unit,
+      lesson: c.lesson,
+      positionSec: c.positionSec,
+      sceneId: c.sceneId,
+      recentOps: c.recentOps,
+      elements: c.elements,
+      answerCandidates: c.answerCandidates,
+      appVersion: version,
+    );
+    return inner.submit(FeedbackSubmission(
+      role: s.role,
+      context: withVersion,
+      type: s.type,
+      wrongTarget: s.wrongTarget,
+      wrongKind: s.wrongKind,
+      expected: s.expected,
+      textbookPage: s.textbookPage,
+      reasons: s.reasons,
+      rating: s.rating,
+      text: s.text,
+    ));
+  }
+}
+
 /// 启动时调用一次：五科的「报告问题」「评价」都走同一个客户端。
-void installFeedbackClients(FeedbackClient client) {
+void installFeedbackClients(FeedbackClient raw) {
+  final client = VersionedFeedbackClient(raw);
   englishFeedbackClient = client;
   MathFeedback.client = client;
   chineseFeedbackClient = client;
