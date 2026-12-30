@@ -20,6 +20,8 @@ export 'lx_ui.dart';
 export 'mascot.dart';
 export 'notification_list.dart';
 export 'reward_toast.dart';
+export 'scene_assets.dart';
+export 'scene_layout.dart';
 export 'settlement_panel.dart';
 export 'rest_hint.dart';
 export 'sort_order_view.dart';

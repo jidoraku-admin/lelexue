@@ -1,5 +1,6 @@
 // 配图渲染场景：名字、画面、可选的操作（点按钮切到某个状态）。
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Slider;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/figures_u4_7.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/u05/balance_figure.dart';
@@ -28,6 +29,9 @@ List<FigureScenario> figureScenarios() => [
 ];
 
 List<FigureScenario> extraScenarios() => [
+  FigureScenario('pour_mid', () => Builder(builder: kFiguresU4to7['u06.l2#2']!), act: (t) => t.drag(find.byType(Slider), const Offset(400, 0))),
+  FigureScenario('pour_full', () => Builder(builder: kFiguresU4to7['u06.l2#2']!), act: (t) => t.drag(find.byType(Slider), const Offset(900, 0))),
+  FigureScenario('bottle_full', () => Builder(builder: kFiguresU4to7['u06.l2#5']!), act: (t) => t.drag(find.byType(Slider), const Offset(900, 0))),
   for (final i in [1, 2, 3])
     FigureScenario('ext_$i', () => Builder(builder: kFiguresU4to7['u07.l1#3']!), act: (t) => _tap(t, 'ext-m-$i')),
   FigureScenario('burn_hot', () => Builder(builder: kFiguresU4to7['u07.l1#2']!), act: (t) => _tap(t, 'burn-hot-1')),

@@ -8,6 +8,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch03-l1",
           "text": "手摸冷水和热水，感觉不一样，可手感不准。想知道冷热到底是多少，要靠什么？",
           "visual": {
             "template": "compare",
@@ -128,6 +129,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch03-l2",
           "text": "冰块放在桌上会变成水，蜡烛烧一会儿也会软、会流。它们熔化时一样吗？",
           "visual": {
             "template": "compare",
@@ -262,6 +264,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch03-l3",
           "text": "烧水时，壶底先冒小泡，后来整锅水翻滚。继续加热，水温还会升高吗？",
           "visual": {
             "template": "compare",
@@ -372,6 +375,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch03-l4",
           "text": "冬天的窗玻璃内侧会结上一层冰花，衣柜里的樟脑丸放久了会变小。它们没有变成水，去哪了？",
           "visual": {
             "template": "compare",
@@ -486,6 +490,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch03-l5",
           "text": "厨房里有很多物态变化：冰箱里的冰、锅里冒的白气、结在锅盖上的水珠。",
           "visual": {
             "template": "step_through",

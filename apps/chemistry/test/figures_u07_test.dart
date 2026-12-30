@@ -40,6 +40,8 @@ void main() {
     await t.tap(find.byKey(const Key('ext-m-3')));
     await t.pump();
     expect(find.textContaining('降到可燃物的着火点以下'), findsOneWidget);
+    await show('u07.a4#3');
+    expect(find.textContaining('隔绝氧气'), findsWidgets);
     expect(t.takeException(), isNull);
   });
 }
