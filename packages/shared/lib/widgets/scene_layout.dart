@@ -367,7 +367,11 @@ class StageCard extends StatelessWidget {
     this.characterSize = 96,
     this.characterAbove = false,
     this.sceneAction,
+    this.bubbleFontSize = 18,
   });
+
+  /// 气泡文字字号（矮屏可收到 16，不小于 14）。
+  final double bubbleFontSize;
 
   /// true（与 [bubbleBeside] 一起用）：窄屏矮屏用——小头像排在气泡上方（一行，右侧可放 [sceneAction]），
   /// 气泡占满整行宽度，文字不再被头像挤成窄窄一列。
@@ -404,9 +408,9 @@ class StageCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
         ),
         child: Text(bubble!,
-            style: const TextStyle(
-                fontSize: 18,
-                height: 1.5,
+            style: TextStyle(
+                fontSize: bubbleFontSize,
+                height: 1.45,
                 fontWeight: FontWeight.w700,
                 color: LxColors.text)),
       );

@@ -241,6 +241,7 @@ class _LearnPageState extends State<LearnPage> {
               bubble: s.text,
               bubbleBeside: true,
               characterAbove: compact,
+              bubbleFontSize: compact ? 16 : 18,
               sceneAction: compact ? speaker : null,
               characterSize: compact ? 40 : 72,
               colors: const [Color(0xFFFFF1DC), Color(0xFFFFE3BC)],
@@ -485,13 +486,13 @@ class _LearnPageState extends State<LearnPage> {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            const SizedBox(height: 4),
+                            SizedBox(height: compact ? 0 : 4),
                             Text(
                               _typeLabels[s.type] ?? '',
                               key: const Key('learn-progress'),
                               style: const TextStyle(fontSize: 14),
                             ),
-                            const SizedBox(height: 12),
+                            SizedBox(height: compact ? 4 : 12),
                             if (!wide && _i == 0 && (widget.goal ?? '').isNotEmpty) ...[
                               Row(
                                 key: const Key('learn-goal'),
@@ -508,22 +509,34 @@ class _LearnPageState extends State<LearnPage> {
                                   Expanded(
                                     child: Text(
                                       '${widget.goal}',
-                                      style: const TextStyle(
-                                        fontSize: 16,
-                                        height: 1.5,
+                                      style: TextStyle(
+                                        fontSize: compact ? 14 : 16,
+                                        height: compact ? 1.35 : 1.5,
                                       ),
                                     ),
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 12),
+                              SizedBox(height: compact ? 6 : 12),
                             ],
                             if (s.type == 'scene')
                               StageCard(
                                 key: const Key('learn-stage'),
                                 bubble: s.text,
                                 bubbleBeside: true,
-                                characterSize: compact ? 52 : 96,
+                                // 矮屏：头像缩小排在气泡上方、朗读钮同一行，文字占满宽度。
+                                characterAbove: compact,
+                                bubbleFontSize: compact ? 16 : 18,
+                                sceneAction: compact
+                                    ? IconButton(
+                                        visualDensity: VisualDensity.compact,
+                                        key: const Key('learn-speaker'),
+                                        tooltip: '朗读这一屏',
+                                        icon: const Icon(Icons.volume_up),
+                                        onPressed: _readAloud,
+                                      )
+                                    : null,
+                                characterSize: compact ? 40 : 96,
                                 colors: const [
                                   Color(0xFFFFF1DC),
                                   Color(0xFFFFE3BC),
@@ -541,18 +554,16 @@ class _LearnPageState extends State<LearnPage> {
                                   crossAxisAlignment:
                                       CrossAxisAlignment.stretch,
                                   children: [
-                                    Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: IconButton(
-                                        visualDensity: compact
-                                            ? VisualDensity.compact
-                                            : VisualDensity.standard,
-                                        key: const Key('learn-speaker'),
-                                        tooltip: '朗读这一屏',
-                                        icon: const Icon(Icons.volume_up),
-                                        onPressed: _readAloud,
+                                    if (!compact)
+                                      Align(
+                                        alignment: Alignment.centerLeft,
+                                        child: IconButton(
+                                          key: const Key('learn-speaker'),
+                                          tooltip: '朗读这一屏',
+                                          icon: const Icon(Icons.volume_up),
+                                          onPressed: _readAloud,
+                                        ),
                                       ),
-                                    ),
                                     if (stage != null) ...[
                                       stage,
                                       const SizedBox(height: 12),
