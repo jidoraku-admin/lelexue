@@ -1275,7 +1275,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
         }
       default:
         if (!practiced && !widget.unlockAll) {
-          _lampHint('先练再闯');
+          _lampHint('先练再闯：本课的练做到 1 星，闯就开了');
+        } else if (!_workshopEntryEnabled) {
+          _lampHint('闯关还没开放：先把本课的学和练做完，闯关开放后这里会亮');
         } else {
           setState(() => _lesson = lesson);
         }

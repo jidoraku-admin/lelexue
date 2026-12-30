@@ -192,7 +192,7 @@ void main() {
       );
       await t.tap(lamp('闯'));
       await t.pump();
-      expect(find.text('先练再闯'), findsOneWidget);
+      expect(find.textContaining('先练再闯'), findsOneWidget);
       expect(find.byKey(const ValueKey('lesson-title')), findsNothing);
       await t.pumpAndSettle(const Duration(seconds: 6));
       // 本测试没有「学」数据，练不被「先学」拦住：点「练」灯直接进课页。
