@@ -2689,6 +2689,32 @@
         "knowledgePoints": [
           "chinese.g3.v1.u04.k211"
         ]
+      },
+      {
+        "id": "r4",
+        "question": "荷叶说的话，让我们明白了什么道理？",
+        "options": [
+          "想做成一件事，要自己努力",
+          "遇到困难，只要坐着等别人帮忙",
+          "池塘的对岸一定比这里更漂亮"
+        ],
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k211"
+        ]
+      },
+      {
+        "id": "r5",
+        "question": "小青蛙起初的表现是什么样的？",
+        "options": [
+          "起初很着急，一直大声喊叫",
+          "起初不肯动，后来试着划水",
+          "起初很高兴，马上就划起水来"
+        ],
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u04.k211"
+        ]
       }
     ]
   }

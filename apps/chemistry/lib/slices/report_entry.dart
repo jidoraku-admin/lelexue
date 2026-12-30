@@ -17,6 +17,26 @@ const chemistryFeedbackTemplates = FeedbackTemplatePack(
   ratingExample: '我觉得这一段好懂，因为实验一步一步讲得很清楚。',
 );
 
+/// 课程 id（chemistry.g9.v1.u02.l1）里的单元号（"2"）；认不出返回 null。
+String? chemFeedbackUnit(String? lessonId) {
+  final m = RegExp(r'\.u0*(\d+)\.').firstMatch(lessonId ?? '');
+  return m?.group(1);
+}
+
+/// 反馈用的目标标识：服务端只收字母数字和 _.:-，页面标题是中文，不能直接用。
+/// 有课时用「课编号:页面标题的稳定短码」，没有课时用「chem:短码」；页面本身靠 sceneId 与课定位。
+String chemFeedbackTargetId(String title, String? lessonId) {
+  if (RegExp(r'^[A-Za-z0-9_.:\-]{1,64}$').hasMatch(title)) return title;
+  var h = 0x811c9dc5;
+  for (final c in title.codeUnits) {
+    h = ((h ^ c) * 0x01000193) & 0xffffffff;
+  }
+  final code = 'p${h.toRadixString(16)}';
+  final base = (lessonId != null && lessonId.isNotEmpty) ? lessonId : 'chem';
+  final t = '$base:$code';
+  return t.length > 64 ? t.substring(t.length - 64) : t;
+}
+
 /// 顶栏「报告问题」按钮。[targetId] 为玩法或片名；[sceneId] 为本页状态标识；
 /// [recentOps] 为最近操作（至多 5 步，只记类型与选项编号）。
 class ChemReportButton extends StatelessWidget {
@@ -49,9 +69,9 @@ class ChemReportButton extends StatelessWidget {
     contextBuilder: () => FeedbackContext(
       subject: 'chemistry',
       targetKind: kind,
-      targetId: targetId,
-      unit: unit,
-      lesson: lesson,
+      targetId: chemFeedbackTargetId(targetId, lesson ?? LearningLocation.lesson),
+      unit: unit ?? chemFeedbackUnit(lesson ?? LearningLocation.lesson) ?? LearningLocation.unit,
+      lesson: lesson ?? LearningLocation.lesson,
       sceneId: sceneId,
       recentOps: recentOps,
       elements: elements,
