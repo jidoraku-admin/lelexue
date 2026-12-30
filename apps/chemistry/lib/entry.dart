@@ -20,6 +20,7 @@ import 'package:shared/core/core.dart';
 import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/progress/resume_target.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'config.dart';
@@ -1161,7 +1162,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               // 进科目页时直接停在当前要学的单元（第 1 单元不用动）。
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 if (!mounted) return;
-                final cur = _currentUnit();
+                // 首页「继续学」带来的单元优先；没有就停在当前要学的单元。
+                final resume = ResumeRequest.take('chemistry');
+                final cur = resume?.unitNo ?? _currentUnit();
                 if (cur > 1) _jumpToUnit(cur, animate: false);
               });
             }
@@ -1302,11 +1305,30 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         child: Row(
           children: [
             // 每个单元用自己的缩略图（路径来自单元清单，缺图回退学科主插画）。
-            ChemSvg(
-              unit.thumbnailAssetPath,
-              key: Key('chem-unit-$n-thumb'),
-              size: 44,
-            ),
+            SceneAssets.unitThumb(
+                  'chemistry',
+                  n,
+                  alignment: const Alignment(0.7, 0),
+                ) !=
+                null
+                ? ClipRRect(
+                    key: Key('chem-unit-$n-thumb'),
+                    borderRadius: BorderRadius.circular(10),
+                    child: SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: SceneAssets.unit(
+                        'chemistry',
+                        n,
+                        alignment: const Alignment(0.7, 0),
+                      ),
+                    ),
+                  )
+                : ChemSvg(
+                    unit.thumbnailAssetPath,
+                    key: Key('chem-unit-$n-thumb'),
+                    size: 44,
+                  ),
             const SizedBox(width: 10),
             // 开放后不显示锁标；只有未开放的单元显示锁（C-IN-8）。
             if (!unlocked) ...[
@@ -1353,10 +1375,14 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                   ? unit.title
                   : '第 $n 单元 · ${unit.title}',
               status: UnitStatus.locked,
-              thumbnail: ChemSvg(
-                unit.thumbnailAssetPath,
-                key: Key('chem-unit-$n-thumb'),
-                size: 40,
+              thumbnail: SceneAssets.unitThumb(
+                'chemistry',
+                n,
+                fallback: ChemSvg(
+                  unit.thumbnailAssetPath,
+                  key: Key('chem-unit-$n-thumb'),
+                  size: 40,
+                ),
               ),
               onTap: null,
             ),

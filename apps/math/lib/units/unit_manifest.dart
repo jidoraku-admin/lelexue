@@ -60,8 +60,17 @@ class UnitSpec {
   /// 向导开场白。
   final String guideOpening;
 
-  /// 入口按钮文案。
+  /// 入口按钮文案（数据里带「（N 个知识点，M 题）」后缀；不直接给孩子看，见 [displayTitle]）。
   final String entryText;
+
+  /// 给孩子看的单元标题：去掉「（11 个知识点，74 题）」这类量词，只留「第二单元 混合运算」。
+  String get displayTitle => entryText.split('（').first.trim();
+
+  /// 小字备注「N 个知识点」（不含题量）；数据里没有时为 null。
+  String? get knowledgePointNote {
+    final m = RegExp(r'（(\d+) 个知识点').firstMatch(entryText);
+    return m == null ? null : '${m.group(1)} 个知识点';
+  }
 
   /// 开岛所需等级（占位，后台可配置）。
   final int unlockLevel;
