@@ -3105,6 +3105,98 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i928",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k001"
+   ],
+   "kp": "3.1.9",
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：用小瓶、带颜色的水和细玻璃管自制温度计，把瓶子放进热水里，细管里的液柱会怎样？"
+   },
+   "options": [
+    {
+     "text": "下降"
+    },
+    {
+     "text": "上升"
+    },
+    {
+     "text": "不变"
+    },
+    {
+     "text": "先下降再上升"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "水受热体积变大，细管里的液柱上升，这是液体的热胀冷缩，也是温度计的原理。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 1 节拓展点 3.1.9（p.59，概括，不入库原文）。PH-IN-201 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i929",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k004"
+   ],
+   "kp": "3.4.8",
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：在易拉罐里放碎冰和盐搅一搅，过一会儿罐外壁出现白霜。霜是怎样形成的？"
+   },
+   "options": [
+    {
+     "text": "罐里的冰熔化后渗到罐外再结冰"
+    },
+    {
+     "text": "罐里的盐跑到罐外结晶"
+    },
+    {
+     "text": "空气中的水蒸气遇冷直接变成小冰晶"
+    },
+    {
+     "text": "空气中的水蒸气汽化成冰"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "加盐让罐壁特别冷，空气中的水蒸气碰到冷罐壁直接凝华成小冰晶，这就是霜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 4 节拓展点 3.4.8（p.80，概括，不入库原文）。PH-IN-201 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }

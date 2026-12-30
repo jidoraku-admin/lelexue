@@ -25,19 +25,22 @@ void main() {
   test('第一章应用关：一/2、3、4 各 5 题，均有入口课', () {
     final level = _load('ch01_application.json');
     expect(level.forLesson(lessonKey(1, 2)).questions.length, 5);
-    expect(level.forLesson(lessonKey(1, 3)).questions.length, 9); // PH-IN-49、PH-IN-51
+    expect(level.forLesson(lessonKey(1, 3)).questions.length, 13); // PH-IN-49、PH-IN-51；PH-IN-201 补 1.3.10 共 4 题
     expect(level.forLesson(lessonKey(1, 4)).questions.length, 7); // PH-IN-49
-    expect(level.forLesson(lessonKey(1, 1)).questions.length, 24); // PH-IN-49、PH-IN-51
+    expect(level.forLesson(lessonKey(1, 1)).questions.length, 30); // PH-IN-49、PH-IN-51；PH-IN-201 补 1.1.10、1.1.11 共 6 题
     expect(dataLevelLesson['ch01-application'], 2);
     expect(lessonExtra['ch01-application'], [1, 3, 4]);
   });
 
   test('尚未按课标注的题库：筛选返回全部题目，入口不会变空', () {
-    final level = _load('ch05-lens-application.json');
+    // 第五章应用关已按课标注（PH-IN-204 补 5.3.5 共 5 题到 ch05-l3），改用仍无 lesson 字段的第六章密度应用关。
+    final level = _load('ch06-density-application.json');
     expect(
-      level.forLesson(lessonKey(5, 3)).questions.length,
+      level.forLesson(lessonKey(6, 2)).questions.length,
       level.questions.length,
     );
+    final lens = _load('ch05-lens-application.json');
+    expect(lens.forLesson(lessonKey(5, 3)).questions.length, 5);
   });
 
   test('lesson 字段非法时报错', () {
