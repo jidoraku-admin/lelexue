@@ -28,7 +28,7 @@
       "branch_prefix": "feat/english-",
       "enabled": true,
       "parallel": true,
-      "slots": 0,
+      "slots": 2,
       "review_slots": 1
     },
     {
@@ -39,8 +39,7 @@
       "enabled": true,
       "parallel": true,
       "review_slots": 1,
-      "slots": 0
-    },
+      "slots": 3,
     {
       "key": "chinese",
       "label": "语文",
