@@ -1,4 +1,4 @@
-// MA-109：方块拼放 390×844 下玩到第 3 关，数字选项在屏内可点；「下一关」固定、出现时不位移。
+// MA-109：方块拼放 390×844 下玩到第 3 关，数字选项在屏内可点；「下一题」固定、出现时不位移。
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/build/tile_judge.dart';
 import 'package:lelexue_math/build/tile_page.dart';
@@ -55,7 +55,7 @@ void main() {
       await t.tap(find.byKey(const Key('tile-next')));
       await t.pump();
     }
-    expect(find.text('第 3 / 3 关'), findsOneWidget);
+    expect(find.text('第 3 / 3 题'), findsOneWidget);
     for (final k in ['tile-pick-a', 'tile-pick-b', 'tile-count-8']) {
       final r = t.getRect(find.byKey(Key(k)));
       expect(screen.contains(r.center), isTrue, reason: k);
