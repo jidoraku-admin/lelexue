@@ -13,6 +13,7 @@
         "slots": [
           {
             "id": "sl1",
+            "label": "过滤层",
             "acceptsKind": [
               "filter"
             ],
@@ -23,6 +24,7 @@
           },
           {
             "id": "sl2",
+            "label": "吸附层",
             "acceptsKind": [
               "adsorb"
             ],
@@ -89,6 +91,7 @@
         "slots": [
           {
             "id": "sl1",
+            "label": "反应仓",
             "acceptsKind": [
               "reactor"
             ],
@@ -99,6 +102,7 @@
           },
           {
             "id": "sl2",
+            "label": "出气口",
             "acceptsKind": [
               "bubbler"
             ],
@@ -109,6 +113,7 @@
           },
           {
             "id": "sl3",
+            "label": "连接导管",
             "acceptsKind": [
               "pipe"
             ],
