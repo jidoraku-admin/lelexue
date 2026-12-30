@@ -11,19 +11,11 @@ class CharVoice {
   /// 读音文件已入库，生字卡喇叭可点。
   static const bool ready = true;
 
-  /// 暂未通过核对（两种识别和声调曲线都对不上）的音节：喇叭停用，等真人听过再放开。
-  static const Set<String> unverifiedSyllables = {
-    'ao4',
-    'bei0',
-    'bi4',
-    'er3',
-    'ju4',
-    'liao4',
-    'ou3',
-    'pin2',
-    'wa1',
-    'wang1',
-  };
+  /// 暂未通过核对的音节：喇叭停用，等真人听过再放开。
+  /// 12-31：原 11 个（ao4 bei0 bi4 er3 ju4 liao4 ou3 pin2 pu2 wa1 wang1）已补录音接入，名单暂空；
+  /// 它们都**未经真人听过**，其中 er3、bei0 最需要听（见 docs/data/chinese-syllable-voice/syllables.tsv）。
+  /// 发现读错的音节加回这里即可置灰，学页喇叭按置灰规则处理。
+  static final Set<String> unverifiedSyllables = <String>{};
 
   /// 兼容旧接口：按字停用（现为空）。
   static const Set<String> pendingVoice = {};

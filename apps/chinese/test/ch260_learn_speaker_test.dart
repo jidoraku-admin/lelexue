@@ -45,7 +45,9 @@ void main() {
     expect(said, ['蒲']);
   });
 
-  testWidgets('第 17 课第 1 屏混有「臂」（bei0 还没录音）：喇叭可点，只读有录音的字', (t) async {
+  testWidgets('第 17 课第 1 屏混有被停用音节的字：喇叭可点，只读没停用的字', (t) async {
+    CharVoice.unverifiedSyllables.add('bei0');
+    addTearDown(CharVoice.unverifiedSyllables.clear);
     final lesson = unitOf(17).lessons.firstWhere((l) => l.lesson == 17);
     expect(lesson.screens[0].speak, contains('臂'));
     expect(CharVoice.hasReading(lesson.charCards['臂']!.pinyin), isFalse);

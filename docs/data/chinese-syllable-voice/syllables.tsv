@@ -2,16 +2,16 @@
 ai1	cmn-ai1.mp3	1	T1	通过
 an4	cmn-an4.mp3	2	T3	通过
 ang2	cmn-ang2.mp3	0	T2	识别未命中，曲线相符，待真人确认
-ao4	cmn-ao4.mp3	0	T3	停用喇叭（未通过核对，待真人听）
+ao4	私有库配音 ao4-a（深奥 末字）	无识别	高起全降	已启用（12-31），声调曲线核对，声母韵母未经真人听过
 ba1	cmn-ba1.mp3	2	T1	通过
 ba4	hsk/cmn-罢.mp3（同库另一位朗读者 Yue Tan，替换原音节录音）	0	T3	通过
 ban3	cmn-ban3.mp3	2	T3	通过
 ban4	cmn-ban4.mp3	2	T3	通过
 bang4	cmn-bang4.mp3	2	T4	通过
 bao4	cmn-bao4.mp3	1	T3	通过
-bei0	cmn-bei5.mp3	0	T2	停用喇叭（未通过核对，待真人听）
+bei0	私有库配音 bei0-a（伸伸胳臂 末字）	无识别	短、轻、略降，0.23 秒	已启用（12-31），声调曲线核对，声母韵母未经真人听过；er3、bei0 最需要听
 bei4	cmn-bei4.mp3	2	T3	通过
-bi4	cmn-bi4.mp3	0	T3	停用喇叭（未通过核对，待真人听）
+bi4	私有库配音 bi4-a（臂，臂，臂 取中间）	无识别	高起全降	已启用（12-31），声调曲线核对，声母韵母未经真人听过
 bin1	cmn-bin1.mp3	0	T1	识别未命中，曲线相符，待真人确认
 bu3	cmn-bu3.mp3	2	T2	通过
 bu4	cmn-bu4.mp3	2	T4	通过
@@ -63,7 +63,7 @@ du4	cmn-du4.mp3	1	T4	通过
 duan4	cmn-duan4.mp3	2	T4	通过
 dun4	cmn-dun4.mp3	2	T4	通过
 duo2	cmn-duo2.mp3	0	T2	识别未命中，曲线相符，待真人确认
-er3	cmn-er3.mp3	0	T2	停用喇叭（同库另一录音识别也未命中，待真人听；录音存项目文件夹「语文单字读音/待听录音」）
+er3	私有库配音 er3-a（这个字读尔 末字）	无识别	大致：降到最低后回升（最需要真人听）	已启用（12-31），声调曲线核对，声母韵母未经真人听过；er3、bei0 最需要听
 fa2	cmn-fa2.mp3	0	T2	识别未命中，曲线相符，待真人确认
 fan1	cmn-fan1.mp3	0	T1	识别未命中，曲线相符，待真人确认
 fan2	cmn-fan2.mp3	1	T2	通过
@@ -128,7 +128,7 @@ jing4	cmn-jing4.mp3	1	T4	通过
 jiu4	hsk/cmn-旧.mp3（同库另一位朗读者 Yue Tan，替换原音节录音）	0	T1	识别部分命中/曲线相符，待真人确认
 ju2	cmn-ju2.mp3	0	T2	识别未命中，曲线相符，待真人确认
 ju3	cmn-ju3.mp3	2	T3	通过
-ju4	cmn-jv4.mp3	0	T1	停用喇叭（未通过核对，待真人听）
+ju4	私有库配音 ju4-a（聚，聚，聚 取中间）	无识别	高起全降	已启用（12-31），声调曲线核对，声母韵母未经真人听过
 juan3	cmn-juan3.mp3	1	T3	通过
 jue2	cmn-jue2.mp3	1	T2	通过
 jun1	cmn-jun1.mp3	2	T1	通过
@@ -157,7 +157,7 @@ lian2	cmn-lian2.mp3	2	T2	通过
 lian3	cmn-lian3.mp3	1	T3	通过
 liang2	cmn-liang2.mp3	2	T2	通过
 liao2	cmn-liao2.mp3	2	T2	通过
-liao4	cmn-liao4.mp3	0	T0	停用喇叭（未通过核对，待真人听）
+liao4	私有库配音 liao4-a（料，料，料 取中间）	无识别	高起降，末尾有杂点	已启用（12-31），声调曲线核对，声母韵母未经真人听过
 lie4	cmn-lie4.mp3	1	T1	通过
 ling2	cmn-ling2.mp3	2	T2	通过
 ling4	cmn-ling4.mp3	2	T1	通过
@@ -194,7 +194,7 @@ nu3	cmn-nu3.mp3	1	T3	通过
 nu4	cmn-nu4.mp3	1	T3	通过
 o4	cmn-o4.mp3	0	T4	识别未命中，曲线相符，待真人确认
 ou1	cmn-ou1.mp3	0	T1	识别未命中，曲线相符，待真人确认
-ou3	cmn-ou3.mp3	0	T2	停用喇叭（未通过核对，待真人听）
+ou3	私有库配音 ou3-a（配偶 末字）	无识别	低降后回升	已启用（12-31），声调曲线核对，声母韵母未经真人听过
 pa2	cmn-pa2.mp3	0	T2	识别未命中，曲线相符，待真人确认
 pan2	cmn-pan2.mp3	1	T2	通过
 pang2	cmn-pang2.mp3	1	T2	通过
@@ -203,9 +203,9 @@ peng4	cmn-peng4.mp3	0	T4	识别未命中，曲线相符，待真人确认
 pi1	cmn-pi1.mp3	0	T1	识别未命中，曲线相符，待真人确认
 piao1	cmn-piao1.mp3	0	T1	识别未命中，曲线相符，待真人确认
 piao4	cmn-piao4.mp3	2	T4	通过
-pin2	cmn-pin2.mp3	0	T3	停用喇叭（未通过核对，待真人听）
+pin2	私有库配音 pin2-a（频，频，频 取中间）	无识别	低起上扬	已启用（12-31），声调曲线核对，声母韵母未经真人听过
 po1	cmn-po1.mp3	0	T1	识别未命中，曲线相符，待真人确认
-pu2	cmn-pu2.mp3	0	T2	曲线核对相符（先降到约 220 Hz 再升到约 360 Hz，T2 形），已启用，待真人听
+pu2	cmn-pu2.mp3（原录音，重新按 0098 处理）	0	T2 形（先降约 220 Hz 再升约 360 Hz）	已启用（12-31），识别未命中，未经真人听过；私有库另录备选 pu2-a/b/c 暂未采用
 pu3	cmn-pu3.mp3	1	T2	通过
 qi1	cmn-qi1.mp3	2	T1	通过
 qi4	cmn-qi4.mp3	2	T3	通过
@@ -264,9 +264,9 @@ tu2	cmn-tu2.mp3	2	T2	通过
 tui4	cmn-tui4.mp3	2	T4	通过
 tun1	cmn-tun1.mp3	2	T1	通过
 tuo3	cmn-tuo3.mp3	2	T3	通过
-wa1	cmn-wa1.mp3	0	T2	停用喇叭（同库另一录音识别也未命中，待真人听；录音存项目文件夹「语文单字读音/待听录音」）
+wa1	私有库配音 wa1-a（单字「挖」）	无识别	平	已启用（12-31），声调曲线核对，声母韵母未经真人听过
 wa3	cmn-wa3.mp3	0	T3	识别未命中，曲线相符，待真人确认
-wang1	cmn-wang1.mp3	0	T2	停用喇叭（未通过核对，待真人听）
+wang1	私有库配音 wang1-a（汪，汪，汪 取中间）	无识别	高平	已启用（12-31），声调曲线核对，声母韵母未经真人听过
 wang4	cmn-wang4.mp3	1	T3	通过
 wei1	cmn-wei1.mp3	1	T2	通过
 wei3	cmn-wei3.mp3	1	T3	通过
