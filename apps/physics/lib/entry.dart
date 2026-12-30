@@ -21,6 +21,7 @@ import 'package:shared/explain/explain.dart';
 import 'package:shared/feedback/feedback.dart' show LearningLocation;
 
 import 'learn/learn_explain.dart';
+import 'lesson_lamp_row.dart';
 import 'physics_toast.dart';
 import 'boss/basket_boss.dart';
 import 'story/story_chain.dart' show echoAnimationKey, echoServiceFor;
@@ -97,6 +98,7 @@ import 'package:shared/widgets/widgets.dart'
         LxButton,
         LxCard,
         LxColors,
+        LessonCard,
         LxEmptyState,
         LxTheme,
         Mascot,
@@ -105,8 +107,6 @@ import 'package:shared/widgets/widgets.dart'
         SceneAssets,
         SceneBanner,
         TwoColumnLayout,
-        UnitStatus,
-        UnitTile,
         XpBar;
 
 /// 测试环境全部解锁（S-45-z 真人反馈 2026-12-14：测试阶段先不上锁）。
@@ -604,7 +604,8 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                       );
                     }
                   },
-            onFinished: lesson == null
+            // 本课「练」按首次作答达到 1★ 记（完成＝学完且练到 1★）。
+            onReached: lesson == null
                 ? null
                 : () {
                     if (mounted) {
@@ -613,6 +614,15 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                       );
                     }
                   },
+            unitTitle: _chapterName(chapter),
+            lessonName: lesson == null
+                ? null
+                : PhysicsCatalog.current.unit(chapter).lessons[lesson - 1].title,
+            sceneImage:
+                (lesson == null
+                    ? null
+                    : SceneAssets.lesson('physics', chapter, lesson)) ??
+                SceneAssets.unit('physics', chapter),
             story: story,
           ),
         ),
@@ -1221,28 +1231,44 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   Widget _lessonTile(int ch, int l) {
     final k = lessonKey(ch, l);
     final lamps = _lampsOf(ch, l);
-    return UnitTile(
+    final done = _lessonDone(ch, l);
+    final started =
+        _learned(k) ||
+        _practiced(ch, l) ||
+        lamps.status != LessonLampStatus.notStarted;
+    return LessonCard(
       key: Key('lesson-$ch-$l'),
       subject: 'physics',
       title: _lessonHeading(ch, l),
       // 每节课用自己的序号徽标：章场景图只在章标题处出现一次，不再每节课重复同一张章图。
-      thumbnail: Center(
-        child: Text(
-          '$l',
-          key: Key('lesson-no-$ch-$l'),
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.w800,
-            color: LxColors.subjectTextColor('physics'),
+      lead: Padding(
+        padding: const EdgeInsets.only(right: 12),
+        child: Container(
+          width: 48,
+          height: 48,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: LxColors.subjectTint('physics'),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Text(
+            '$l',
+            key: Key('lesson-no-$ch-$l'),
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.w800,
+              color: LxColors.subjectTextColor('physics'),
+            ),
           ),
         ),
       ),
-      status: _lessonDone(ch, l)
-          ? UnitStatus.done
-          : (_learned(k) || _practiced(ch, l) || lamps.status != LessonLampStatus.notStarted)
-          ? UnitStatus.inProgress
-          : UnitStatus.notStarted,
-      lights: lamps.lights,
+      subtitle: done ? '已完成' : (started ? '进行中' : '未开始'),
+      trailing: done ? '✓' : null,
+      bottom: PhysicsLampRow(
+        keyPrefix: 'lamp-$ch-$l',
+        state: lamps,
+        unlockAll: widget.unlockAll,
+      ),
       onTap: _learn.containsKey(k) ? () => _openLearn(ch, l) : null,
     );
   }
@@ -1369,12 +1395,15 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   Widget _banner(List<LevelIndexEntry> data) {
     final cur = _continueTarget(data);
     final target = cur.target;
-    final total = _totalLessons;
-    final done = _learnedLessons;
+    // 横幅数的是横幅上这一章：已完成 N / M 课（完成＝学完且练到 1★）；全册数字在右侧进度环。
+    final total = physicsLessons[cur.chapter]!.length;
+    final done = _doneIn(cur.chapter);
     final lessonNo = target?.lesson ?? 0;
-    final title = lessonNo > 0
-        ? lessonTitle(cur.chapter, lessonNo)
-        : _chapterName(cur.chapter);
+    // 标题写「第一章 机械运动」，小字写「接着学：第 N 节 …」。
+    final title = _chapterName(cur.chapter);
+    final next = lessonNo > 0
+        ? '接着学：${lessonTitle(cur.chapter, lessonNo)}'
+        : null;
     final art = _sceneArt(cur.chapter);
     final ink = art == null ? Colors.white : _bannerInk;
     final started = done > 0 || _progress.lessonSteps.isNotEmpty;
@@ -1382,20 +1411,38 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         SceneAssets.character('ph_chen_explain') ??
         const Mascot(MascotPose.cheer, size: 200);
 
+    // 进度条上方一行：已完成 N / M 课（完成＝学完且练过）。
     Widget bar(Color track) => total > 0
         ? Padding(
             padding: const EdgeInsets.only(bottom: 14),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(5),
-              child: Stack(
-                children: [
-                  Container(height: 10, color: track),
-                  FractionallySizedBox(
-                    widthFactor: (done / total).clamp(0.0, 1.0),
-                    child: Container(height: 10, color: ink),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Text(
+                    '已完成 $done / $total 课',
+                    key: const Key('physics-done-count'),
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: ink,
+                    ),
                   ),
-                ],
-              ),
+                ),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(5),
+                  child: Stack(
+                    children: [
+                      Container(height: 10, color: track),
+                      FractionallySizedBox(
+                        widthFactor: (done / total).clamp(0.0, 1.0),
+                        child: Container(height: 10, color: ink),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           )
         : const SizedBox.shrink();
@@ -1423,7 +1470,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       ),
     );
 
-    final sub = total > 0 ? '已完成 $done / $total 课' : null;
+    final sub = next;
     if (MediaQuery.sizeOf(context).width < 700) {
       return ClipRRect(
         key: const Key('physics-banner'),

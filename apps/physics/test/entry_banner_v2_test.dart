@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
-import 'package:shared/widgets/widgets.dart';
 
 // PH-IN-28：学科页顶部为教材横幅（SceneBanner 场景横幅），课卡为白卡。
 void main() {

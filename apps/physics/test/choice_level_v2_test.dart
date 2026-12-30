@@ -38,7 +38,7 @@ void main() {
         ),
       );
       expect(find.byType(LessonScaffold), findsOneWidget);
-      expect(find.byType(ChoiceTile), findsNWidgets(2));
+      expect(find.byType(PracticeOption), findsNWidgets(2));
       expect(find.byType(FilledButton), findsNothing);
       await t.tap(find.byKey(const Key('choice-option-1')));
       await t.pump();
@@ -59,7 +59,8 @@ void main() {
       await t.pump();
       await t.tap(find.text('下一题'));
       await t.pump();
-      expect(find.byType(SettlementPanel), findsOneWidget);
+      expect(find.byType(SettlementLayout), findsOneWidget);
+      expect(find.byType(LessonBottomBar), findsOneWidget);
       expect(find.text('一次答对 1 / 1 题'), findsOneWidget);
       expect(find.text('回到课'), findsOneWidget);
     });

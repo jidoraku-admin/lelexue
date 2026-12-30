@@ -6,7 +6,7 @@ import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
-import 'package:shared/widgets/widgets.dart' show LessonScaffold, UnitTile;
+import 'package:shared/widgets/widgets.dart' show LessonCard, LessonScaffold;
 
 Future<void> _pump(WidgetTester t, {required bool unlockAll}) async {
   // 上一个用例没读完的资源会留在缓存里，本用例再读会一直等。
@@ -29,7 +29,7 @@ Future<void> _pump(WidgetTester t, {required bool unlockAll}) async {
   await t.pumpAndSettle();
   // 学习数据是异步读盘的，等它读完。
   for (var i = 0; i < 20; i++) {
-    final tile = t.widgetList<UnitTile>(find.byKey(const Key('lesson-1-1')));
+    final tile = t.widgetList<LessonCard>(find.byKey(const Key('lesson-1-1')));
     if (tile.isNotEmpty && tile.first.onTap != null) break;
     await t.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 500)),

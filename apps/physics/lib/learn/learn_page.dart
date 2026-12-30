@@ -180,9 +180,12 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
   Widget? _figureOf(LearnScreen s) => s.figure == null
       ? null
       : isCodeFigure(s.figure)
-      ? KeyedSubtree(
-          key: ValueKey('learn-figure-$_i'),
-          child: learnCodeFigure(s.figure!),
+      // 代码画的图（尺子、读数台）要自己的高度：框不够高时在框里滚，不溢出。
+      ? SingleChildScrollView(
+          child: KeyedSubtree(
+            key: ValueKey('learn-figure-$_i'),
+            child: learnCodeFigure(s.figure!),
+          ),
         )
       : SvgPicture.asset(
           '${PhysicsCatalog.current.root}${s.figure}',
@@ -398,7 +401,9 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
         children: [
           if (fig != null &&
               !(compact && s.type == LearnScreenType.check)) ...[
-            SizedBox(height: compact ? 104 : 160, child: fig),
+            isCodeFigure(s.figure)
+                ? fig
+                : SizedBox(height: compact ? 104 : 160, child: fig),
             const SizedBox(height: 12),
           ],
           if (_i == 0 && widget.explain != null)

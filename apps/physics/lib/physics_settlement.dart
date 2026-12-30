@@ -17,7 +17,11 @@ class PhysicsSettlement extends StatefulWidget {
     this.onReplay,
     this.onBackToLesson,
     this.completed = true,
+    this.learnedTitle = '这一局学到了什么',
   });
+
+  /// 右栏卡片标题；列错题时传「这一局的错题」。
+  final String learnedTitle;
 
   /// 每题首次作答是否答对。
   final List<bool> results;
@@ -53,16 +57,88 @@ class _PhysicsSettlementState extends State<PhysicsSettlement> {
 
   @override
   Widget build(BuildContext context) {
-    return SettlementPanel(
-      firstTryCorrect: widget.results.where((r) => r).length,
-      total: widget.results.length,
-      rewardText: widget.summaryLine,
-      learned: widget.learned,
-      onNext: widget.onNext,
-      nextLabel: widget.nextLabel,
-      onReplay: widget.onReplay,
-      onBackToLesson: widget.onBackToLesson,
-      completed: widget.completed,
+    final correct = widget.results.where((r) => r).length;
+    final total = widget.results.length;
+    if (total <= 0) {
+      return SettlementPanel(
+        firstTryCorrect: 0,
+        total: 0,
+        rewardText: widget.summaryLine,
+        learned: widget.learned,
+        onNext: widget.onNext,
+        nextLabel: widget.nextLabel,
+        onReplay: widget.onReplay,
+        onBackToLesson: widget.onBackToLesson,
+        completed: widget.completed,
+      );
+    }
+    // 共用结算版面（settlement_templates）：主区左乐乐星级、右错题/要点卡；
+    // 按钮固定在底栏——没到 1★ 主按钮是「再练一组」，到了是「下一步」。
+    final reached = settlementStars(correct, total) >= 1;
+    final forwardTap =
+        widget.onNext ??
+        widget.onBackToLesson ??
+        () => Navigator.of(context).maybePop();
+    final forward = (
+      label: widget.onNext != null ? widget.nextLabel : '回到课',
+      key: const Key('physics-settlement-next'),
+      onTap: forwardTap,
+    );
+    final replayTap = widget.onReplay;
+    final showBackLink = widget.onNext != null && widget.onBackToLesson != null;
+    final body = Column(
+      children: [
+        Expanded(
+          child: SettlementLayout(
+            firstTryCorrect: correct,
+            total: total,
+            rewardText: widget.summaryLine,
+            learned: widget.learned,
+            learnedTitle: widget.learnedTitle,
+          ),
+        ),
+        if (replayTap != null)
+          LessonBottomBar(
+            reached: reached,
+            replay: (
+              label: reached ? '再玩一组' : '再练一组',
+              key: const Key('physics-replay'),
+              onTap: replayTap,
+            ),
+            forward: forward,
+          )
+        else
+          Padding(
+            key: const Key('settlement-bottom-bar'),
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+            child: Center(
+              child: SizedBox(
+                width: 300,
+                child: LxButton.primary(
+                  key: forward.key,
+                  label: forward.label,
+                  onPressed: forward.onTap,
+                ),
+              ),
+            ),
+          ),
+        if (showBackLink)
+          TextButton(
+            key: const Key('physics-back-lesson'),
+            onPressed: widget.onBackToLesson,
+            style: TextButton.styleFrom(minimumSize: const Size(88, 44)),
+            child: const Text('回到课'),
+          ),
+      ],
+    );
+    // 有的页面把结算放在可滚动区里（高度不限）：给一个够高的框，底栏仍在框底。
+    return LayoutBuilder(
+      builder: (context, box) => box.maxHeight.isFinite
+          ? body
+          : SizedBox(
+              height: (MediaQuery.sizeOf(context).height - 140).clamp(520, 900),
+              child: body,
+            ),
     );
   }
 }
