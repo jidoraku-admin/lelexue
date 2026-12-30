@@ -4,8 +4,8 @@ import 'dart:convert';
 
 import 'package:shared/exam.dart';
 
-/// 样板阶段开放单元测试的单元（MA-202 推到第 1–7 单元后删除这个限制）。
-const Set<int> mathExamUnits = {3};
+/// 开放单元测试的单元（MA-202：第 1–7 单元）。
+const Set<int> mathExamUnits = {1, 2, 3, 4, 5, 6, 7};
 
 const String mathExamSpecPath = 'assets/pep/g3a/data/exam/math-g3a-exam-spec.json';
 
