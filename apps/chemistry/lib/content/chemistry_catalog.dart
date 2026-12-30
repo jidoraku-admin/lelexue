@@ -278,6 +278,7 @@ ChemistryCatalog parseChemistryCatalog(
 
 /// 从资源包加载目录与单元清单，并装入 [chemistryCatalog]。
 Future<ChemistryCatalog> loadChemistryCatalog(AssetBundle bundle) async {
+  await ensureChemistryEdition(bundle);
   final manifest = await loadUnitManifest(bundle);
   final raw = await bundle.loadString(chemistryCatalogAssetPath);
   final sources = <String, String>{};
@@ -303,17 +304,26 @@ Future<void> loadLegacyKpSplit(AssetBundle bundle) async {
   // 旧粗编码只存在于缺省册；其他册没有旧进度，不读。
   if (!ChemistryEdition.current.isDefault) {
     ChemistryScoring.legacySplit = const {};
+    ChemistryScoring.legacyLessons = const {};
     return;
   }
   try {
     final m = jsonDecode(
       await bundle.loadString(chemistryAssetPath('data/kp-legacy-split.json')),
     ) as Map<String, dynamic>;
+    ChemistryScoring.legacyLessons = {
+      for (final e in ((m['lessons'] ?? const {}) as Map<String, dynamic>).entries)
+        e.key: (
+          [for (final c in (e.value as Map)['old'] as List) c as String],
+          [for (final c in (e.value as Map)['new'] as List) c as String],
+        ),
+    };
     ChemistryScoring.legacySplit = {
       for (final e in (m['split'] as Map<String, dynamic>).entries)
         e.key: [for (final c in e.value as List) c as String],
     };
   } catch (_) {
     ChemistryScoring.legacySplit = const {};
+    ChemistryScoring.legacyLessons = const {};
   }
 }

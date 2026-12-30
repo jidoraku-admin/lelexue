@@ -433,12 +433,6 @@
      "kpClass": "A"
     },
     {
-     "kpId": "chemistry.g9.v1.u03.k012",
-     "name": "探究：分子运动现象(酚酞与浓氨水)",
-     "lessonId": "chemistry.g9.v1.u03.l1",
-     "kpClass": "A"
-    },
-    {
      "kpId": "chemistry.g9.v1.u03.k013",
      "name": "分子之间有间隔(压缩、热胀冷缩、三态体积差异)",
      "lessonId": "chemistry.g9.v1.u03.l1",
@@ -569,6 +563,18 @@
      "name": "跨学科2 制作模型并展示科学家探索历程",
      "lessonId": "chemistry.g9.v1.u03.x2",
      "kpClass": "A"
+    },
+    {
+     "kpId": "chemistry.g9.v1.u03.k012",
+     "name": "探究：分子运动现象(酚酞与浓氨水)",
+     "lessonId": "chemistry.g9.v1.u03.l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "chemistry.g9.v1.u03.k029",
+     "name": "常见元素名称、符号与相对原子质量表(资料卡片)；元素符号由来",
+     "lessonId": "chemistry.g9.v1.u03.x2",
+     "kpClass": "B"
     }
    ]
   },
@@ -851,6 +857,12 @@
      "name": "跨学科4 简易供氧器的设计和制作",
      "lessonId": "chemistry.g9.v1.u05.x4",
      "kpClass": "A"
+    },
+    {
+     "kpId": "chemistry.g9.v1.u05.k016",
+     "name": "配平方法：最小公倍数法(资料卡片)",
+     "lessonId": "chemistry.g9.v1.u05.x4",
+     "kpClass": "A"
     }
    ]
   },
@@ -910,18 +922,6 @@
      "kpId": "chemistry.g9.v1.u06.k017",
      "name": "物质的性质与结构、用途的关系",
      "lessonId": "chemistry.g9.v1.u06.l1",
-     "kpClass": "A"
-    },
-    {
-     "kpId": "chemistry.g9.v1.u06.k004",
-     "name": "实验6-3 倾倒二氧化碳(蜡烛熄灭)",
-     "lessonId": "chemistry.g9.v1.u06.l2",
-     "kpClass": "A"
-    },
-    {
-     "kpId": "chemistry.g9.v1.u06.k020",
-     "name": "实验6-4 CO2溶于水(塑料瓶变瘪)",
-     "lessonId": "chemistry.g9.v1.u06.l2",
      "kpClass": "A"
     },
     {
@@ -1055,6 +1055,18 @@
      "name": "跨学科5 基于碳中和理念设计低碳行动方案",
      "lessonId": "chemistry.g9.v1.u06.x5",
      "kpClass": "A"
+    },
+    {
+     "kpId": "chemistry.g9.v1.u06.k004",
+     "name": "实验6-3 倾倒二氧化碳(蜡烛熄灭)",
+     "lessonId": "chemistry.g9.v1.u06.l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "chemistry.g9.v1.u06.k020",
+     "name": "实验6-4 CO2溶于水(塑料瓶变瘪)",
+     "lessonId": "chemistry.g9.v1.u06.l2",
+     "kpClass": "A"
     }
    ]
   },
@@ -1153,12 +1165,6 @@
      "kpClass": "A"
     },
     {
-     "kpId": "chemistry.g9.v1.u07.k017",
-     "name": "天然气与甲烷；实验7-2 甲烷燃烧(点燃前检验纯度)",
-     "lessonId": "chemistry.g9.v1.u07.l2",
-     "kpClass": "A"
-    },
-    {
      "kpId": "chemistry.g9.v1.u07.k018",
      "name": "沼气、可燃冰",
      "lessonId": "chemistry.g9.v1.u07.l2",
@@ -1197,6 +1203,12 @@
     {
      "kpId": "chemistry.g9.v1.u07.k023",
      "name": "跨学科6 调查家用燃料变迁与合理使用",
+     "lessonId": "chemistry.g9.v1.u07.l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "chemistry.g9.v1.u07.k017",
+     "name": "天然气与甲烷；实验7-2 甲烷燃烧(点燃前检验纯度)",
      "lessonId": "chemistry.g9.v1.u07.l2",
      "kpClass": "A"
     }

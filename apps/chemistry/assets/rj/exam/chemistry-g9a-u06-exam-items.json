@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "chemistry",
   "unit": "第 6 单元 碳和碳的氧化物",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 94 题；盲核后 94 题；盲核后 92 题；盲核后 88 题"
  },
  "items": [
   {
@@ -155,13 +155,13 @@
    },
    "options": [
     {
-     "text": "质量很大"
+     "text": "颗粒质量很大"
     },
     {
-     "text": "具有疏松多孔的结构"
+     "text": "结构疏松多孔"
     },
     {
-     "text": "硬度很大"
+     "text": "表面特别光滑"
     }
    ],
    "answer": {
@@ -243,13 +243,13 @@
    },
    "options": [
     {
-     "text": "制墨、油墨和橡胶填充剂"
+     "text": "制墨水和橡胶填充剂"
     },
     {
-     "text": "制钻石"
+     "text": "制造钻石和玻璃刀"
     },
     {
-     "text": "制干冰"
+     "text": "制造干冰和灭火器"
     }
    ],
    "answer": {
@@ -287,10 +287,10 @@
    },
    "options": [
     {
-     "text": "变得更红"
+     "text": "颜色变得更深更红"
     },
     {
-     "text": "变成蓝色"
+     "text": "颜色变为淡蓝色"
     },
     {
      "text": "红色褪去或明显变浅"
@@ -305,50 +305,6 @@
    },
    "explanation": {
     "text": "活性炭吸附了色素。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u06.e008",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k002"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "该实验说明活性炭具有？"
-   },
-   "options": [
-    {
-     "text": "吸附性"
-    },
-    {
-     "text": "可燃性"
-    },
-    {
-     "text": "还原性"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "活性炭可吸附色素。"
    },
    "source": {
     "origin": "original",
@@ -463,13 +419,13 @@
    },
    "options": [
     {
-     "text": "不能导电"
+     "text": "不能导电也不导热"
     },
     {
      "text": "导电导热性能良好"
     },
     {
-     "text": "易溶于水"
+     "text": "易溶于水且质软"
     }
    ],
    "answer": {
@@ -595,13 +551,13 @@
    },
    "options": [
     {
-     "text": "碳易燃烧"
+     "text": "碳在常温下易燃烧"
     },
     {
-     "text": "碳易溶于水"
+     "text": "碳在常温下易溶于水"
     },
     {
-     "text": "常温下碳的化学性质不活泼"
+     "text": "常温下碳的化学性质稳定"
     }
    ],
    "answer": {
@@ -642,10 +598,10 @@
      "text": "古代字画年久仍不褪色"
     },
     {
-     "text": "木炭能燃烧"
+     "text": "木炭点燃后能够燃烧"
     },
     {
-     "text": "金刚石硬度大"
+     "text": "金刚石的硬度非常大"
     }
    ],
    "answer": {
@@ -815,18 +771,18 @@
    },
    "options": [
     {
+     "text": "黑色粉末逐渐变红，澄清石灰水无变化"
+    },
+    {
      "text": "黑色粉末逐渐变红，澄清石灰水变浑浊"
     },
     {
-     "text": "黑色粉末变蓝"
-    },
-    {
-     "text": "澄清石灰水变红"
+     "text": "黑色粉末逐渐变白，澄清石灰水变浑浊"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 1
    },
    "params": {
     "examPool": true
@@ -877,50 +833,6 @@
    },
    "explanation": {
     "text": "选项 A 配平且产物正确。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u06.e021",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k015"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "实验结束时，应先？"
-   },
-   "options": [
-    {
-     "text": "先停止加热，再撤导管"
-    },
-    {
-     "text": "同时进行无所谓"
-    },
-    {
-     "text": "把导管从石灰水中撤出，再停止加热"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "先撤导管防止石灰水倒吸。"
    },
    "source": {
     "origin": "original",
@@ -1167,288 +1079,24 @@
    },
    "options": [
     {
-     "text": "元素不同"
+     "text": "碳原子的数目不同"
     },
     {
-     "text": "碳原子排列方式不同"
+     "text": "碳原子的种类不同"
     },
     {
-     "text": "颜色不同"
+     "text": "碳原子的排列方式不同"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 1
+    "index": 2
    },
    "params": {
     "examPool": true
    },
    "explanation": {
     "text": "结构决定性质。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u06.e028",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k004"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "向放有高低两支燃着蜡烛的烧杯中倾倒二氧化碳，现象是？"
-   },
-   "options": [
-    {
-     "text": "下层蜡烛先熄灭，上层后熄灭"
-    },
-    {
-     "text": "上层先熄灭"
-    },
-    {
-     "text": "两支同时更旺"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "二氧化碳密度比空气大，先下沉。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u06.e029",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k004"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "该实验说明二氧化碳的物理性质是？"
-   },
-   "options": [
-    {
-     "text": "能溶于水"
-    },
-    {
-     "text": "密度比空气大"
-    },
-    {
-     "text": "无色无味"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "下层先灭说明密度比空气大。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u06.e030",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k004"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 2,
-   "stem": {
-    "text": "该实验说明二氧化碳的化学性质是？"
-   },
-   "options": [
-    {
-     "text": "能燃烧"
-    },
-    {
-     "text": "能支持燃烧"
-    },
-    {
-     "text": "一般不燃烧也不支持燃烧"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "蜡烛熄灭说明不支持燃烧。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u06.e031",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k020"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "向集满二氧化碳的软塑料瓶中倒入约 1/3 的水，旋紧瓶盖振荡，瓶子？"
-   },
-   "options": [
-    {
-     "text": "变鼓"
-    },
-    {
-     "text": "变瘪"
-    },
-    {
-     "text": "不变"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "二氧化碳溶于水，瓶内气压减小。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u06.e032",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k020"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "该实验说明二氧化碳？"
-   },
-   "options": [
-    {
-     "text": "不溶于水"
-    },
-    {
-     "text": "密度比空气小"
-    },
-    {
-     "text": "能溶于水"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "瓶变瘪说明气体减少。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u06.e033",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k020"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 2,
-   "stem": {
-    "text": "塑料瓶变瘪的直接原因是？"
-   },
-   "options": [
-    {
-     "text": "瓶内气体减少，压强变小"
-    },
-    {
-     "text": "瓶内气体增多"
-    },
-    {
-     "text": "瓶子受热"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "气体溶解使瓶内压强减小。"
    },
    "source": {
     "origin": "original",
@@ -1739,13 +1387,13 @@
    },
    "options": [
     {
-     "text": "很稳定"
+     "text": "很稳定，不易分解"
     },
     {
      "text": "不稳定，易分解"
     },
     {
-     "text": "不能分解"
+     "text": "较稳定，加热才分解"
     }
    ],
    "answer": {
@@ -1783,10 +1431,10 @@
    },
    "options": [
     {
-     "text": "石蕊分解"
+     "text": "石蕊受热分解，颜色复原"
     },
     {
-     "text": "水蒸发"
+     "text": "水受热蒸发，石蕊浓度变大"
     },
     {
      "text": "碳酸受热分解，二氧化碳逸出"
@@ -2047,13 +1695,13 @@
    },
    "options": [
     {
-     "text": "可燃烧"
+     "text": "燃烧时放出大量热"
     },
     {
      "text": "升华时吸收大量热"
     },
     {
-     "text": "能与水反应"
+     "text": "与水反应放出大量热"
     }
    ],
    "answer": {
@@ -2135,18 +1783,18 @@
    },
    "options": [
     {
-     "text": "能与水反应"
+     "text": "密度比空气小，不燃烧也不支持燃烧"
+    },
+    {
+     "text": "密度比空气大，但能支持燃烧"
     },
     {
      "text": "密度比空气大，不燃烧也不支持燃烧"
-    },
-    {
-     "text": "无色无味"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 1
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -2207,50 +1855,6 @@
    "status": "draft"
   },
   {
-   "id": "chemistry.g9.v1.u06.e051",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k025"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "下列属于二氧化碳用途的是？"
-   },
-   "options": [
-    {
-     "text": "制造尿素等化工原料"
-    },
-    {
-     "text": "供给呼吸"
-    },
-    {
-     "text": "作燃料"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "二氧化碳是化工原料。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "chemistry.g9.v1.u06.e052",
    "subject": "chemistry",
    "stage": "junior",
@@ -2267,18 +1871,18 @@
    },
    "options": [
     {
-     "text": "剧毒"
-    },
-    {
-     "text": "能供给呼吸"
+     "text": "有剧毒，少量吸入即可致命"
     },
     {
      "text": "无毒，但浓度过高会使人窒息"
+    },
+    {
+     "text": "无毒，可以代替氧气供给呼吸"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 2
+    "index": 1
    },
    "params": {
     "examPool": true
@@ -2311,18 +1915,18 @@
    },
    "options": [
     {
-     "text": "检验二氧化碳浓度是否过高"
+     "text": "检验是否存在可燃性气体"
     },
     {
-     "text": "检验氧气"
+     "text": "检验二氧化碳含量是否过高"
     },
     {
-     "text": "检验氮气"
+     "text": "检验菜窖里的温度高低"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 1
    },
    "params": {
     "examPool": true
@@ -2443,18 +2047,18 @@
    },
    "options": [
     {
-     "text": "空气更干净"
+     "text": "极地冰川增多，海平面下降"
+    },
+    {
+     "text": "全球降水不变，气候更稳定"
     },
     {
      "text": "冰川融化，海平面上升"
-    },
-    {
-     "text": "降水不变"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 1
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -2531,13 +2135,13 @@
    },
    "options": [
     {
-     "text": "二氧化碳全部消失"
+     "text": "二氧化碳排放量降为零的时刻"
     },
     {
      "text": "二氧化碳排放量达到峰值后逐步下降"
     },
     {
-     "text": "氧气浓度达到最高"
+     "text": "大气中二氧化碳浓度达到最高值"
     }
    ],
    "answer": {
@@ -2575,18 +2179,18 @@
    },
    "options": [
     {
-     "text": "不排放任何物质"
-    },
-    {
-     "text": "只使用煤炭"
+     "text": "完全不排放二氧化碳"
     },
     {
      "text": "二氧化碳排放量与吸收量相互抵消"
+    },
+    {
+     "text": "大气中二氧化碳含量降为零"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 2
+    "index": 1
    },
    "params": {
     "examPool": true
@@ -2795,18 +2399,18 @@
    },
    "options": [
     {
+     "text": "无色无味，难溶于水，无毒"
+    },
+    {
+     "text": "无色无味，易溶于水，有毒"
+    },
+    {
      "text": "无色无味，难溶于水，有毒"
-    },
-    {
-     "text": "有刺激性气味"
-    },
-    {
-     "text": "易溶于水"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -2927,13 +2531,13 @@
    },
    "options": [
     {
-     "text": "使人缺钙"
+     "text": "腐蚀呼吸道，使人无法呼吸"
     },
     {
-     "text": "与血红蛋白结合，使人缺氧"
+     "text": "与血红蛋白结合，使人体缺氧"
     },
     {
-     "text": "有强腐蚀性"
+     "text": "在体内燃烧，使体温过高"
     }
    ],
    "answer": {
@@ -2971,13 +2575,13 @@
    },
    "options": [
     {
-     "text": "紧闭门窗"
+     "text": "紧闭门窗，保持室内温暖"
     },
     {
-     "text": "多放几盆水"
+     "text": "在炉边放一盆水吸收一氧化碳"
     },
     {
-     "text": "保持室内通风，安装烟囱"
+     "text": "保持通风，并安装烟囱排气"
     }
    ],
    "answer": {
@@ -3015,68 +2619,24 @@
    },
    "options": [
     {
-     "text": "迅速转移到空气新鲜处"
+     "text": "关紧门窗让其在室内休息"
     },
     {
-     "text": "立即关闭窗户"
+     "text": "迅速将其转移到空气新鲜处"
     },
     {
-     "text": "继续留在原处"
+     "text": "让其喝大量水并留在原处"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 1
    },
    "params": {
     "examPool": true
    },
    "explanation": {
     "text": "先脱离现场。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u06.e070",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k029"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "实验室制取二氧化碳常用的药品是？"
-   },
-   "options": [
-    {
-     "text": "碳酸钠粉末和浓盐酸"
-    },
-    {
-     "text": "碳酸钙和水"
-    },
-    {
-     "text": "石灰石（或大理石）和稀盐酸"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "常用块状石灰石与稀盐酸。"
    },
    "source": {
     "origin": "original",
@@ -3147,18 +2707,18 @@
    },
    "options": [
     {
-     "text": "反应不产生气体"
+     "text": "反应过慢，需要持续加热"
     },
     {
-     "text": "反应太快，难以控制和收集"
+     "text": "碳酸钠与盐酸不发生反应"
     },
     {
-     "text": "碳酸钠不是固体"
+     "text": "反应过于剧烈，不易控制和收集"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 1
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -3194,10 +2754,10 @@
      "text": "反应物的状态和反应条件"
     },
     {
-     "text": "气体的颜色"
+     "text": "气体的密度和溶解性"
     },
     {
-     "text": "气体的密度"
+     "text": "气体的颜色和气味"
     }
    ],
    "answer": {
@@ -3543,13 +3103,13 @@
    },
    "options": [
     {
-     "text": "能增加气体质量"
+     "text": "能增加生成气体的总质量"
     },
     {
-     "text": "可控制液体滴加速度，从而控制反应速率"
+     "text": "可控制滴加速度，从而控制反应速率"
     },
     {
-     "text": "能降低温度"
+     "text": "能使反应停止后气体不再逸出"
     }
    ],
    "answer": {
@@ -3631,18 +3191,18 @@
    },
    "options": [
     {
-     "text": "将燃着的木条伸入瓶底"
+     "text": "将燃着的木条伸入瓶底，看是否熄灭"
+    },
+    {
+     "text": "将澄清石灰水滴入瓶口，看是否变浑浊"
     },
     {
      "text": "将燃着的木条放在集气瓶口，看是否熄灭"
-    },
-    {
-     "text": "滴入石灰水"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 1
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -3719,13 +3279,13 @@
    },
    "options": [
     {
-     "text": "仪器颜色"
+     "text": "气体的收集方法"
     },
     {
      "text": "反应原理（药品和条件）"
     },
     {
-     "text": "气体价格"
+     "text": "装置的组装顺序"
     }
    ],
    "answer": {
@@ -3763,18 +3323,18 @@
    },
    "options": [
     {
-     "text": "反应条件"
-    },
-    {
-     "text": "气体颜色"
+     "text": "反应物的状态和反应条件"
     },
     {
      "text": "气体的密度和溶解性"
+    },
+    {
+     "text": "气体的颜色和气味"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 2
+    "index": 1
    },
    "params": {
     "examPool": true
@@ -3807,18 +3367,18 @@
    },
    "options": [
     {
+     "text": "发生装置→原理→收集装置→检验验满"
+    },
+    {
+     "text": "原理→收集装置→发生装置→检验验满"
+    },
+    {
      "text": "原理→发生装置→收集装置→检验验满"
-    },
-    {
-     "text": "收集装置→原理→检验"
-    },
-    {
-     "text": "验满→发生装置→原理"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -3851,10 +3411,10 @@
    },
    "options": [
     {
-     "text": "加入稀盐酸"
+     "text": "用燃着的木条检验气体"
     },
     {
-     "text": "收集气体"
+     "text": "将导管插入集气瓶底"
     },
     {
      "text": "检查装置的气密性"
@@ -3939,13 +3499,13 @@
    },
    "options": [
     {
-     "text": "倒放桌面"
+     "text": "盖好玻璃片，倒放在桌面上"
     },
     {
-     "text": "盖好玻璃片，正放在桌面"
+     "text": "盖好玻璃片，正放在桌面上"
     },
     {
-     "text": "不盖玻璃片"
+     "text": "不盖玻璃片，正放在桌面上"
     }
    ],
    "answer": {
@@ -4001,50 +3561,6 @@
    },
    "explanation": {
     "text": "生成碳酸。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "chemistry.g9.v1.u06.e092",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u06",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u06.k035"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "把上述变红的溶液加热后，溶液又变成？"
-   },
-   "options": [
-    {
-     "text": "蓝色"
-    },
-    {
-     "text": "紫色"
-    },
-    {
-     "text": "红色"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "碳酸分解。"
    },
    "source": {
     "origin": "original",
@@ -4159,13 +3675,13 @@
    },
    "options": [
     {
-     "text": "汽水变成了气体"
+     "text": "压强减小，二氧化碳的溶解度增大"
     },
     {
-     "text": "汽水中产生氧气"
+     "text": "瓶内水大量汽化，形成水蒸气气泡"
     },
     {
-     "text": "压强减小，二氧化碳溶解度减小"
+     "text": "压强减小，二氧化碳的溶解度减小"
     }
    ],
    "answer": {
@@ -4357,6 +3873,270 @@
    "source": {
     "origin": "original",
     "reference": "人教版九年级上册第 6 单元 碳和碳的氧化物（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u06.e100",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u06.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "点燃一高一低两支蜡烛，沿烧杯内壁缓缓倾倒二氧化碳，最先熄灭的是？"
+   },
+   "options": [
+    {
+     "text": "上层蜡烛"
+    },
+    {
+     "text": "两支同时熄灭"
+    },
+    {
+     "text": "下层蜡烛"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "二氧化碳密度比空气大，先下沉聚集在底部，下层蜡烛先熄灭。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 6 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u06.e101",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u06.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "倾倒二氧化碳使蜡烛熄灭的实验，没有直接证明二氧化碳的哪条性质？"
+   },
+   "options": [
+    {
+     "text": "密度比空气大"
+    },
+    {
+     "text": "能使澄清石灰水变浑浊"
+    },
+    {
+     "text": "不能燃烧，也不支持燃烧"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "蜡烛熄灭只说明密度大于空气、不燃烧也不支持燃烧；使石灰水变浑浊需另用石灰水检验。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 6 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u06.e102",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u06.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "进入久未开启的菜窖前先放入燃着的蜡烛，若蜡烛熄灭，说明窖内？"
+   },
+   "options": [
+    {
+     "text": "二氧化碳多、氧气少"
+    },
+    {
+     "text": "氧气过多，可放心进入"
+    },
+    {
+     "text": "窖内温度太低"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "蜡烛熄灭是因为二氧化碳多、缺氧，二氧化碳不支持燃烧也不能供给呼吸，不宜贸然进入。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 6 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u06.e103",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u06.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "收集满二氧化碳的软塑料瓶，倒入约三分之一体积的水，拧紧瓶盖振荡，瓶子会？"
+   },
+   "options": [
+    {
+     "text": "变鼓"
+    },
+    {
+     "text": "变瘪"
+    },
+    {
+     "text": "没有变化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "二氧化碳溶于水，瓶内气体减少、压强变小，大气压把瓶子压瘪。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 6 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u06.e104",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u06.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "二氧化碳塑料瓶加水振荡后变瘪，根本原因是？"
+   },
+   "options": [
+    {
+     "text": "瓶内气压减小"
+    },
+    {
+     "text": "瓶内气体增多"
+    },
+    {
+     "text": "水被瓶壁吸收"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "部分二氧化碳溶解在水中，瓶内气体减少，压强小于外界大气压。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 6 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u06.e105",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u06.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "把软塑料瓶中的二氧化碳换成氧气，其余操作相同，瓶子会怎样？"
+   },
+   "options": [
+    {
+     "text": "同样明显变瘪"
+    },
+    {
+     "text": "迅速变鼓"
+    },
+    {
+     "text": "几乎不变瘪"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧气不易溶于水，瓶内气体几乎不减少，所以瓶子基本不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 6 单元（概括，不入库原文）",
     "generator": "manual"
    },
    "version": 1,

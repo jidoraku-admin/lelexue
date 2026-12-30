@@ -1,7 +1,6 @@
 {
   "chapter": 5,
   "lesson": "预测",
-  "voiceStale": true,
   "note": "CH-50（语文-157，#4）第 5 章（第 3 单元）剧情正文，取自 chinese-story-u2-u8.json（CH-50-d 定稿，CH-RV-76），原创。正文用字属 chinese-g3a-char-lists.json 或豁免名单。章名为界面标签。 2026-12-15（CH-64-a）重写为通顺的三年级口吻，正文可使用 docs/data/chinese-story-common-chars.json 中的常用字（决定 0080）。",
   "exempt": [
     "犟龟爷爷",
@@ -20,5 +19,6 @@
     "犟龟爷爷笑着说：“猜对了！你看得很仔细，望得也准。”",
     "预测桥静静的，小芽心里很欢喜。"
   ],
-  "commonChars": "来到地着前面慢说家一仔细看猜它边会高笑对了你得很也的心里欢"
+  "commonChars": "来到地着前面慢说家一仔细看猜它边会高笑对了你得很也的心里欢",
+  "voiceNote": "2026-12-30 配音按现行文本重配（做片线程，讲解片同一音色）并经两种识别按拼音核对；voicePending 里的句号未通过核对，暂不播放。"
 }

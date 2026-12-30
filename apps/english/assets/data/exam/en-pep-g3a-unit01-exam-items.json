@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "english",
   "unit": "Unit 1 Making friends",
-  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；共 43 题"
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；；盲核后 43 题；盲核后 43 题"
  },
  "items": [
   {
@@ -1893,6 +1893,270 @@
    "source": {
     "origin": "original",
     "reference": "人教版三年级上册 Unit 1（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e910",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k018"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "把 c - a - b 拼读出来，是哪个词？"
+   },
+   "options": [
+    {
+     "text": "dad"
+    },
+    {
+     "text": "cab"
+    },
+    {
+     "text": "bad"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "c、a、b 依次读 /k/、/æ/、/b/，连起来是 cab。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e911",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k018"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "哪个词和 bad 只有开头不同（结尾都是 -ad）？"
+   },
+   "options": [
+    {
+     "text": "dad"
+    },
+    {
+     "text": "cab"
+    },
+    {
+     "text": "bed"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "bad 和 dad 都读 -ad，只有开头 b 与 d 不同；cab 结尾是 -ab，bed 中间是 e。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e912",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k018"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "bad 中间的字母 a 读 /æ/，下面哪个词里的 a 读音和它一样？"
+   },
+   "options": [
+    {
+     "text": "egg"
+    },
+    {
+     "text": "dog"
+    },
+    {
+     "text": "apple"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "apple 开头的 a 读 /æ/，和 bad 里的 a 一样；egg 是 /e/，dog 是 /ɒ/。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e913",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k017"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下面哪个词以字母 d 的音 /d/ 开头？"
+   },
+   "options": [
+    {
+     "text": "cat"
+    },
+    {
+     "text": "dog"
+    },
+    {
+     "text": "bag"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "dog 以 /d/ 开头，对应字母 d；cat 以 c、bag 以 b 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e914",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k017"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "bed 和 Bob 都以哪个字母开头？"
+   },
+   "options": [
+    {
+     "text": "d"
+    },
+    {
+     "text": "p"
+    },
+    {
+     "text": "b"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "bed 和 Bob 开头都读 /b/，字母是 b。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e915",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k017"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "cat 的开头读 /k/，下面哪个词开头的音和它一样？"
+   },
+   "options": [
+    {
+     "text": "can"
+    },
+    {
+     "text": "sad"
+    },
+    {
+     "text": "bed"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "can 的 c 也读 /k/；sad 开头是 /s/，bed 开头是 /b/。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Letters and sounds（概括，不入库原文）",
     "generator": "manual"
    },
    "version": 1,

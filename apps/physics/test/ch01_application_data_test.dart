@@ -12,7 +12,7 @@ void main() {
       File('assets/pep/g8a/data/ch01_application.json').readAsStringSync(),
     );
     expect(level.id, 'ch01-application');
-    expect(level.questions.length, 55); // PH-IN-201：补 1.1.10、1.1.11、1.3.10 共 10 题
+    expect(level.questions.length, 64); // PH-IN-195：54 题；PH-IN-201 补 1.1.10、1.1.11、1.3.10 共 10 题（#55–#64）
     for (final q in level.questions) {
       expect(q.options.length, inInclusiveRange(3, 4), reason: q.prompt);
       for (var i = 0; i < q.options.length; i++) {

@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "chemistry",
   "unit": "第 5 单元 化学反应的定量关系",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 41 题；盲核后 41 题；盲核后 41 题；盲核后 40 题"
  },
  "items": [
   {
@@ -111,13 +111,13 @@
    },
    "options": [
     {
-     "text": "只靠观察颜色"
+     "text": "只靠观察现象和颜色"
     },
     {
      "text": "只凭猜想不做实验"
     },
     {
-     "text": "对反应物、生成物的精确称量"
+     "text": "精确称量反应前后物质"
     }
    ],
    "answer": {
@@ -155,13 +155,13 @@
    },
    "options": [
     {
-     "text": "铁钉变成蓝色"
+     "text": "铁钉溶解，溶液变成红色"
     },
     {
-     "text": "铁钉表面出现红色固体，溶液蓝色变浅"
+     "text": "铁钉表面出现红色固体"
     },
     {
-     "text": "产生大量气泡"
+     "text": "铁钉表面有大量气泡冒出"
     }
    ],
    "answer": {
@@ -287,13 +287,13 @@
    },
    "options": [
     {
-     "text": "反应前后物质种类不变"
+     "text": "反应前后各物质的种类与质量都不变"
     },
     {
-     "text": "反应物质量一定大于生成物质量"
+     "text": "反应物的质量总和大于生成物的质量总和"
     },
     {
-     "text": "参加化学反应的各物质的质量总和等于反应后生成的各物质的质量总和"
+     "text": "参加反应各物质质量总和等于生成物质量总和"
     }
    ],
    "answer": {
@@ -447,50 +447,6 @@
    "status": "draft"
   },
   {
-   "id": "chemistry.g9.v1.u05.e011",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u05",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u05.k011"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "上述实验中质量减小的原因是？"
-   },
-   "options": [
-    {
-     "text": "反应物消失了"
-    },
-    {
-     "text": "生成的二氧化碳逸散到空气中"
-    },
-    {
-     "text": "盐酸变成了水"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "气体逸出使剩余物质质量变小。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "chemistry.g9.v1.u05.e012",
    "subject": "chemistry",
    "stage": "junior",
@@ -595,13 +551,13 @@
    },
    "options": [
     {
-     "text": "镁变多了"
+     "text": "镁条在燃烧中质量凭空增加"
     },
     {
-     "text": "反应违背质量守恒定律"
+     "text": "反应不遵守质量守恒定律"
     },
     {
-     "text": "参加反应的氧气质量计入了生成物"
+     "text": "氧气参加反应，质量计入生成物"
     }
    ],
    "answer": {
@@ -639,13 +595,13 @@
    },
    "options": [
     {
-     "text": "部分白烟（氧化镁）散失到空气中"
+     "text": "部分氧化镁白烟散失到空气中"
     },
     {
-     "text": "氧气没有参加反应"
+     "text": "氧气没有参与镁条的反应"
     },
     {
-     "text": "镁条质量变小"
+     "text": "燃烧时镁条质量凭空减少了"
     }
    ],
    "answer": {
@@ -683,13 +639,13 @@
    },
    "options": [
     {
-     "text": "分子的种类"
+     "text": "分子的种类和数目"
     },
     {
-     "text": "物质的种类"
+     "text": "物质的种类和性质"
     },
     {
-     "text": "原子的种类、数目和质量"
+     "text": "原子的种类和数目"
     }
    ],
    "answer": {
@@ -903,13 +859,13 @@
    },
    "options": [
     {
-     "text": "结论可以不凭实验得出"
+     "text": "结论不必依靠实验得出"
     },
     {
-     "text": "实验方法不重要"
+     "text": "精确的实验方法并不重要"
     },
     {
-     "text": "严谨的定量实验对科学发现很重要"
+     "text": "严谨的定量实验十分重要"
     }
    ],
    "answer": {
@@ -1195,50 +1151,6 @@
    "status": "draft"
   },
   {
-   "id": "chemistry.g9.v1.u05.e028",
-   "subject": "chemistry",
-   "stage": "junior",
-   "grade": 9,
-   "volume": 1,
-   "unit": "u05",
-   "knowledgePoints": [
-    "chemistry.g9.v1.u05.k009"
-   ],
-   "itemType": "chemistry.exam_choice",
-   "difficulty": 1,
-   "stem": {
-    "text": "书写化学方程式必须遵守的两个原则是？"
-   },
-   "options": [
-    {
-     "text": "以客观事实为基础，遵守质量守恒定律"
-    },
-    {
-     "text": "反应要剧烈，颜色要明显"
-    },
-    {
-     "text": "条件要多，系数要大"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "params": {
-    "examPool": true
-   },
-   "explanation": {
-    "text": "这是书写化学方程式的两个原则。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "chemistry.g9.v1.u05.e029",
    "subject": "chemistry",
    "stage": "junior",
@@ -1255,13 +1167,13 @@
    },
    "options": [
     {
-     "text": "没有配平"
+     "text": "反应物没有配平"
     },
     {
-     "text": "违背客观事实（氧化镁化学式写错）"
+     "text": "氧化镁的化学式写错"
     },
     {
-     "text": "没有写条件"
+     "text": "漏写了反应条件"
     }
    ],
    "answer": {
@@ -1343,18 +1255,18 @@
    },
    "options": [
     {
-     "text": "配平→写化学式→注条件"
+     "text": "配平→写化学式→注条件和状态"
     },
     {
-     "text": "写化学式→配平→注明条件和状态符号"
+     "text": "注条件和状态→写化学式→配平"
     },
     {
-     "text": "注条件→配平→写化学式"
+     "text": "写化学式→配平→注条件和状态"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 1
+    "index": 2
    },
    "params": {
     "examPool": true
@@ -1783,13 +1695,13 @@
    },
    "options": [
     {
-     "text": "湿润氧气，并通过气泡观察产生速率"
+     "text": "湿润氧气并观察气泡快慢"
     },
     {
-     "text": "产生氧气"
+     "text": "在水中直接产生氧气"
     },
     {
-     "text": "吸收氧气"
+     "text": "吸收反应产生的氧气"
     }
    ],
    "answer": {
@@ -1827,13 +1739,13 @@
    },
    "options": [
     {
-     "text": "必须使用有毒原料"
+     "text": "原料必须有毒才有效"
     },
     {
-     "text": "原料安全易得，反应速率可控"
+     "text": "原料安全易得，速率可控"
     },
     {
-     "text": "反应越剧烈越好"
+     "text": "反应越剧烈效果越好"
     }
    ],
    "answer": {
@@ -1849,6 +1761,138 @@
    "source": {
     "origin": "original",
     "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e046",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k016"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "配平 Al + O₂ → Al₂O₃ 时，最方便先求哪种原子个数的最小公倍数？"
+   },
+   "options": [
+    {
+     "text": "铝"
+    },
+    {
+     "text": "氧"
+    },
+    {
+     "text": "氢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧原子数两边分别为 2 和 3，先求氧原子个数的最小公倍数 6，再配其他。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e047",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k016"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "配平 Al + O₂ → Al₂O₃ 后，Al、O₂、Al₂O₃ 前的系数依次是？"
+   },
+   "options": [
+    {
+     "text": "2、3、1"
+    },
+    {
+     "text": "1、1、1"
+    },
+    {
+     "text": "4、3、2"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧原子最小公倍数为 6：O₂ 前配 3，Al₂O₃ 前配 2，再配铝 4，即 4Al+3O₂=2Al₂O₃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e048",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k016"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "配平 N₂ + H₂ → NH₃，H₂ 与 NH₃ 前的系数依次是？"
+   },
+   "options": [
+    {
+     "text": "3、2"
+    },
+    {
+     "text": "2、3"
+    },
+    {
+     "text": "1、2"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氢原子数 2 和 3 的最小公倍数是 6：H₂ 前配 3，NH₃ 前配 2，N₂ 前系数为 1。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元（概括，不入库原文）",
     "generator": "manual"
    },
    "version": 1,

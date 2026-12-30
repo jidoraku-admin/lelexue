@@ -3,7 +3,7 @@
   "format": "question-model v1（单元测试专用题）",
   "subject": "english",
   "unit": "Unit 4 Plants around us",
-  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；共 36 题"
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；；盲核后 36 题；盲核后 36 题"
  },
  "items": [
   {
@@ -1585,6 +1585,534 @@
    "source": {
     "origin": "original",
     "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e031",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“Plants can give us many things.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "植物想和我们做朋友。"
+    },
+    {
+     "text": "植物需要我们的帮助。"
+    },
+    {
+     "text": "植物能给我们很多东西。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "give us 是“给我们”，many things 是很多东西。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e032",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“give us” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "帮助我们"
+    },
+    {
+     "text": "给我们"
+    },
+    {
+     "text": "告诉我们"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "give 是给，us 是我们。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e033",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "填空：Apple trees give us ___."
+   },
+   "options": [
+    {
+     "text": "apples"
+    },
+    {
+     "text": "dogs"
+    },
+    {
+     "text": "arms"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "苹果树给我们苹果（apples）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e040",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k014"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "把 h - o - p 拼读出来，是哪个词？"
+   },
+   "options": [
+    {
+     "text": "nap"
+    },
+    {
+     "text": "men"
+    },
+    {
+     "text": "hop"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "h、o、p 依次读 /h/、/ɒ/、/p/，连起来是 hop。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e041",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k014"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "nap 中间的字母是哪个？"
+   },
+   "options": [
+    {
+     "text": "o"
+    },
+    {
+     "text": "a"
+    },
+    {
+     "text": "e"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "n-a-p，中间是字母 a，读 /æ/。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e042",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k014"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "hop 和 pig 的第一个字母分别是什么？"
+   },
+   "options": [
+    {
+     "text": "p 和 h"
+    },
+    {
+     "text": "n 和 p"
+    },
+    {
+     "text": "h 和 p"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "hop 以 h 开头，pig 以 p 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e043",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k013"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下面哪个词以字母 m 的音 /m/ 开头？"
+   },
+   "options": [
+    {
+     "text": "map"
+    },
+    {
+     "text": "new"
+    },
+    {
+     "text": "pen"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "map 以 /m/ 开头；new 以 n，pen 以 p 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e044",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k013"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "orange 和 fox 里都有哪个字母？"
+   },
+   "options": [
+    {
+     "text": "a"
+    },
+    {
+     "text": "u"
+    },
+    {
+     "text": "o"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "orange 开头和 fox 中间都是字母 o，读 /ɒ/。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e045",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k013"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪个词以字母 p 的音 /p/ 开头？"
+   },
+   "options": [
+    {
+     "text": "fan"
+    },
+    {
+     "text": "pen"
+    },
+    {
+     "text": "map"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "pen 以 /p/ 开头；fan 以 f，map 以 m 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e046",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "them 的意思是："
+   },
+   "options": [
+    {
+     "text": "我们"
+    },
+    {
+     "text": "你"
+    },
+    {
+     "text": "他们／它们"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "them 指“他们、她们、它们”（做宾语）；“我们”是 us。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e047",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "There are two cats. I like ___.（我喜欢它们。）空格里填："
+   },
+   "options": [
+    {
+     "text": "them"
+    },
+    {
+     "text": "it"
+    },
+    {
+     "text": "us"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "cats 是两只，要说“它们”，用 them；it 指一个东西，us 是“我们”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e048",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "We can help them. 里的 them 指的是："
+   },
+   "options": [
+    {
+     "text": "我们自己"
+    },
+    {
+     "text": "要帮助的别人"
+    },
+    {
+     "text": "说话的我"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "them 是“他们／它们”，指我们要帮助的对象，不是我们自己。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4（概括，不入库原文）",
     "generator": "manual"
    },
    "version": 1,
