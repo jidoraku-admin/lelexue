@@ -69,7 +69,8 @@ class _BuildRunPageState extends State<BuildRunPage> {
 
   String _slotName(String slotId) {
     final i = widget.question.slots.indexWhere((s) => s.id == slotId);
-    return '第 ${i + 1} 处';
+    // 数据里写了槽名（如「盛水的容器」）就用槽名，否则才叫「第 N 处」。
+    return widget.question.slots[i < 0 ? 0 : i].label ?? '第 ${i + 1} 处';
   }
 
   @override
@@ -164,7 +165,7 @@ class _BuildRunPageState extends State<BuildRunPage> {
                 LxButton.primary(
                   key: const Key('run-to-settlement'),
                   onPressed: () => setState(() => _showSettlement = true),
-                  label: '看本局结算',
+                  label: UxLabels.viewResult,
                 ),
               ] else ...[
                 for (final r in o.reasons)

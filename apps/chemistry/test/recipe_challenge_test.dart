@@ -252,7 +252,7 @@ void main() {
     await finishIfPending(tester);
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(find.byType(SettlementPanel), findsOneWidget);
-    expect(find.text('下一步'), findsWidgets);
+    expect(find.text('完成，回到课'), findsWidgets);
     // 决定 0094：配方挑战结算页 golden 图。
     await expectLater(
       find.byType(MaterialApp),

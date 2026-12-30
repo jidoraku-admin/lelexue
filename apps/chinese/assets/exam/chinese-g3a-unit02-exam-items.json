@@ -1,0 +1,1638 @@
+{
+  "_meta": {
+    "format": "question-model v1（单元测试专用题）",
+    "subject": "chinese",
+    "unit": "第 2 单元",
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；每个知识点 3 题，共 39 题"
+  },
+  "items": [
+    {
+      "id": "chinese.g3.v1.u02.e001",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“庭院”的“庭”读音是？"
+      },
+      "options": [
+        {
+          "text": "tīng"
+        },
+        {
+          "text": "dìng"
+        },
+        {
+          "text": "tíng"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“庭”读 tíng，如“庭院”“洞庭”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e002",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“打磨”的“磨”读音是？"
+      },
+      "options": [
+        {
+          "text": "mó"
+        },
+        {
+          "text": "mò"
+        },
+        {
+          "text": "mǒ"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“打磨”“磨光”的“磨”读 mó。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e003",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“萧萧”的“萧”读音是？"
+      },
+      "options": [
+        {
+          "text": "xiǎo"
+        },
+        {
+          "text": "xiāo"
+        },
+        {
+          "text": "qiāo"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“萧”读 xiāo，如“萧条”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e004",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "《山行》“停车坐爱枫林晚”中的“坐”意思是？"
+      },
+      "options": [
+        {
+          "text": "因为"
+        },
+        {
+          "text": "坐下"
+        },
+        {
+          "text": "乘坐"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "这里的“坐”是“因为”的意思，全句是“因为喜爱枫林的晚景才停车”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e005",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "《夜书所见》“萧萧梧叶送寒声”中的“萧萧”形容的是？"
+      },
+      "options": [
+        {
+          "text": "雨点落下的声音"
+        },
+        {
+          "text": "风吹树叶的声音"
+        },
+        {
+          "text": "孩子们的笑声"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“萧萧”在这里形容风吹动梧桐叶发出的声音。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e007",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "《山行》“霜叶红于二月花”的意思是？"
+      },
+      "options": [
+        {
+          "text": "二月的花比经霜的枫叶更红"
+        },
+        {
+          "text": "经霜的枫叶比二月的花还要红"
+        },
+        {
+          "text": "二月的花和霜叶都被霜冻坏了"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“红于”就是“比……更红”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e008",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "《山行》的作者是？"
+      },
+      "options": [
+        {
+          "text": "刘禹锡"
+        },
+        {
+          "text": "叶绍翁"
+        },
+        {
+          "text": "杜牧"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "《山行》的作者是唐代诗人杜牧。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e009",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "《夜书所见》的作者是？"
+      },
+      "options": [
+        {
+          "text": "叶绍翁"
+        },
+        {
+          "text": "杜牧"
+        },
+        {
+          "text": "刘禹锡"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "《夜书所见》的作者是宋代诗人叶绍翁；《望洞庭》作者是刘禹锡。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e010",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“粘贴”的“粘”读音是？"
+      },
+      "options": [
+        {
+          "text": "nián"
+        },
+        {
+          "text": "chān"
+        },
+        {
+          "text": "zhān"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“粘贴”的“粘”读 zhān。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e011",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“凌乱”的“凌”读音是？"
+      },
+      "options": [
+        {
+          "text": "líng"
+        },
+        {
+          "text": "lín"
+        },
+        {
+          "text": "níng"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“凌”读 líng。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e012",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“棕色”的“棕”读音是？"
+      },
+      "options": [
+        {
+          "text": "zhōng"
+        },
+        {
+          "text": "zōng"
+        },
+        {
+          "text": "cōng"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“棕”读 zōng，是翘舌音与平舌音的区别。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e013",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“凌乱”的近义词是？"
+      },
+      "options": [
+        {
+          "text": "杂乱"
+        },
+        {
+          "text": "整齐"
+        },
+        {
+          "text": "干净"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“凌乱”指乱七八糟，与“杂乱”意思相近。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e014",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“明朗”在“天空明朗”中的意思是？"
+      },
+      "options": [
+        {
+          "text": "乌云密布"
+        },
+        {
+          "text": "明亮晴朗"
+        },
+        {
+          "text": "漆黑一片"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“明朗”这里指天空明亮、晴朗。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e015",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“迟到”的意思是？"
+      },
+      "options": [
+        {
+          "text": "比规定的时间早到"
+        },
+        {
+          "text": "正好准时到"
+        },
+        {
+          "text": "比规定的时间晚到"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“迟”是晚，“迟到”就是比规定时间晚到。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e016",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "同学们按身高（  ）成整齐的队伍。"
+      },
+      "options": [
+        {
+          "text": "歌唱"
+        },
+        {
+          "text": "排列"
+        },
+        {
+          "text": "迟到"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“排列”指按一定次序摆放，与“整齐的队伍”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e017",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "这个房间太（  ）了，衣服和玩具扔得到处都是。"
+      },
+      "options": [
+        {
+          "text": "规则"
+        },
+        {
+          "text": "明朗"
+        },
+        {
+          "text": "凌乱"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“凌乱”指没有条理，与“扔得到处都是”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e018",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "雨过天晴，天空（  ）了，阳光洒满大地。"
+      },
+      "options": [
+        {
+          "text": "放晴"
+        },
+        {
+          "text": "迟到"
+        },
+        {
+          "text": "歌唱"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“放晴”指雨停了、天气转晴。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e019",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“钥匙”的“钥”读音是？"
+      },
+      "options": [
+        {
+          "text": "yuè"
+        },
+        {
+          "text": "yāo"
+        },
+        {
+          "text": "yào"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“钥匙”读 yào shi。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e020",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“五彩缤纷”的“缤”读音是？"
+      },
+      "options": [
+        {
+          "text": "bīn"
+        },
+        {
+          "text": "bīng"
+        },
+        {
+          "text": "pīn"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“缤”读 bīn。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e021",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“橘子”的“橘”读音是？"
+      },
+      "options": [
+        {
+          "text": "qú"
+        },
+        {
+          "text": "jú"
+        },
+        {
+          "text": "zhú"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“橘”读 jú。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e022",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“炎热”的反义词是？"
+      },
+      "options": [
+        {
+          "text": "清凉"
+        },
+        {
+          "text": "酷热"
+        },
+        {
+          "text": "闷热"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“炎热”是很热，反义词是“清凉”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e023",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“频频点头”的“频频”意思是？"
+      },
+      "options": [
+        {
+          "text": "轻轻地"
+        },
+        {
+          "text": "一次又一次"
+        },
+        {
+          "text": "慢慢地"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“频频”指次数多、连续不断。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e024",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“丰收”的意思是？"
+      },
+      "options": [
+        {
+          "text": "没有收成"
+        },
+        {
+          "text": "刚刚播种"
+        },
+        {
+          "text": "收成很好"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“丰收”指农作物收成好。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e025",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "课文把红红的枫叶比作什么？"
+      },
+      "options": [
+        {
+          "text": "小扇子"
+        },
+        {
+          "text": "邮票"
+        },
+        {
+          "text": "小喇叭"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "课文写红红的枫叶像一枚枚邮票。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e026",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "课文把黄黄的银杏叶比作什么？"
+      },
+      "options": [
+        {
+          "text": "邮票"
+        },
+        {
+          "text": "小雨伞"
+        },
+        {
+          "text": "小扇子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "课文写黄黄的银杏叶像一把把小扇子。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e027",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“秋天的雨，是一把钥匙。”这句话用的修辞手法是？"
+      },
+      "options": [
+        {
+          "text": "比喻"
+        },
+        {
+          "text": "夸张"
+        },
+        {
+          "text": "反问"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "把秋天的雨比作钥匙，是比喻句。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e028",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l04.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“抖动”的“抖”读音是？"
+      },
+      "options": [
+        {
+          "text": "dòu"
+        },
+        {
+          "text": "tǒu"
+        },
+        {
+          "text": "dǒu"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“抖”读 dǒu。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e029",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l04.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“掠过”的“掠”读音是？"
+      },
+      "options": [
+        {
+          "text": "lüè"
+        },
+        {
+          "text": "liè"
+        },
+        {
+          "text": "lǜ"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“掠”读 lüè。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e030",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l04.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“辽阔”的“辽”读音是？"
+      },
+      "options": [
+        {
+          "text": "liào"
+        },
+        {
+          "text": "liáo"
+        },
+        {
+          "text": "niáo"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“辽”读 liáo。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e031",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l04.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“辽阔”的近义词是？"
+      },
+      "options": [
+        {
+          "text": "宽广"
+        },
+        {
+          "text": "狭小"
+        },
+        {
+          "text": "繁华"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“辽阔”指宽广、一望无边。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e032",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l04.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“燕子从水面掠过”中的“掠”意思是？"
+      },
+      "options": [
+        {
+          "text": "慢慢地停下"
+        },
+        {
+          "text": "很快地擦过"
+        },
+        {
+          "text": "用力地打"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“掠过”指很快地擦过。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e033",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l04.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“辽阔”的反义词是？"
+      },
+      "options": [
+        {
+          "text": "宽广"
+        },
+        {
+          "text": "广阔"
+        },
+        {
+          "text": "狭窄"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“辽阔”与“狭窄”意思相反。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e034",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l05.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面形容秋天的词语是？"
+      },
+      "options": [
+        {
+          "text": "烈日炎炎"
+        },
+        {
+          "text": "秋高气爽"
+        },
+        {
+          "text": "白雪皑皑"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“秋高气爽”形容秋天天高气爽。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e035",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l05.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面形容夏天的词语是？"
+      },
+      "options": [
+        {
+          "text": "春暖花开"
+        },
+        {
+          "text": "寒风刺骨"
+        },
+        {
+          "text": "烈日炎炎"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“烈日炎炎”形容夏天太阳火辣。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e037",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l05.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "读句子前后的话来推测词语意思，这是哪种理解词语的方法？"
+      },
+      "options": [
+        {
+          "text": "查字典"
+        },
+        {
+          "text": "看插图"
+        },
+        {
+          "text": "联系上下文"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "借助前后的句子推测，是“联系上下文”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e038",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l05.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "把“凌乱”换成意思相近的“杂乱”，句子意思不变，这是哪种方法？"
+      },
+      "options": [
+        {
+          "text": "换一个近义词试一试"
+        },
+        {
+          "text": "查字典"
+        },
+        {
+          "text": "问同学"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "用近义词代替再读，是“换词”的方法。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e039",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "zh.g3a.u02.l05.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪种做法不是理解词语意思的好方法？"
+      },
+      "options": [
+        {
+          "text": "查字典"
+        },
+        {
+          "text": "不懂就直接跳过不管"
+        },
+        {
+          "text": "联系上下文"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "理解词语可以查字典、联系上下文，直接跳过不是好方法。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
