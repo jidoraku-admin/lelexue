@@ -5,7 +5,7 @@
   {"subject":"english","edition":"pep-g3a","map":[{"mapId":"en.g3a.u01.a.hello-hi","serviceId":"english.g3.v1.u01.k001","class":"A"}]}
 规则：①mapId、serviceId 各自唯一（一对一，核心点不合并）；②serviceId 符合
 <subject>.g<N>.v<N>.u<NN>.k<NNN>；③同单元内 k 序号不重复；④--kpmap 时 kp-map 里每个点都有映射；⑤--runtime <各科 assets 副本> 时与 docs/data 文件逐字节一致（App 运行时读不到 docs/data，读副本）。
-用法：python3 scripts/check_kp_idmap.py docs/data/english-pep-g3a-kp-idmap.json [--kpmap docs/data/xxx-lesson-kp-map.json] [--runtime apps/<科>/assets/.../kp-idmap.json]
+用法：python3 scripts/kpmap/check_kp_idmap.py docs/data/english-pep-g3a-kp-idmap.json [--kpmap docs/data/xxx-lesson-kp-map.json] [--runtime apps/<科>/assets/.../kp-idmap.json]
 """
 import json, re, sys
 

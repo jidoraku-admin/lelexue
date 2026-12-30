@@ -19,5 +19,5 @@ kp-map（对教材的清单）与服务端、掌握记录用的知识点编码�
 App 运行时读不到 docs/data。各科把同一份文件复制到自己的 assets（如 `apps/english/assets/data/pep/kp-idmap.json`）并登记进 pubspec.yaml；docs/data 里的是源文件，assets 里的是副本，两份必须逐字节一致。
 
 ## 检查
-`python3 scripts/check_kp_idmap.py <docs/data 映射> --kpmap <kp-map> --runtime <assets 副本>`：格式、唯一性、kp-map 完整性、副本一致。英语、数学、化学、物理已支持，语文先编号。
+`python3 scripts/kpmap/check_kp_idmap.py <docs/data 映射> --kpmap <kp-map> --runtime <assets 副本>`：格式、唯一性、kp-map 完整性、副本一致。英语、数学、化学、物理已支持，语文先编号。
 WBS：EN-T-840、C-IN-310、PH-IN-210、CH-240（均登记线程认领）。

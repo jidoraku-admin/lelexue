@@ -592,7 +592,7 @@
 | C-RV-293 | 审核与合并 | 审核 | C-IN-297 产出审核（决定 0094：对照本行要求逐条核对，须有修前修后与测试输出） | 化学-582 | 12/31 | 1/2 | 未开始 | C-IN-297 | 与其他审核泳道并行 | 总监（审核） | 待估 |
 | C-RV-294 | 审核与合并 | 审核 | C-IN-298 产出审核（决定 0094：对照本行要求逐条核对，须有修前修后与测试输出） | 化学-584 | 12/31 | 1/2 | 未开始 | C-IN-298 | 与其他审核泳道并行 | 总监（审核） | 待估 |
 | C-RV-295 | 审核与合并 | 审核 | C-IN-299 产出审核（决定 0094：对照本行要求逐条核对，须有修前修后与测试输出） | 化学-586 | 12/31 | 1/2 | 未开始 | C-IN-299 | 与其他审核泳道并行 | 总监（审核） | 待估 |
-| C-IN-310 | 知识点编码 | 写 kp-idmap | 范围：docs/data/chemistry-g9a-kp-idmap.json、apps/chemistry/assets/rj/g9a/data/kp-idmap.json、scripts 检查。把 kp-map 的点（KP-001… 与 chemistry.g9.v1.uNN.kNNN）一对一映射；运行时副本放各科 assets 并登记 pubspec。验收口径：映射一对一、核心点不合并；新点在该单元已有最大 k 序号后续编；运行时副本与 docs/data 一致；python3 scripts/check_kp_idmap.py 通过（含 --kpmap 与 --runtime）；单元测试线程用同一份。依据 docs/architecture/shared/kp-idmap.md。 | 化学-840 | 12/31 | 1/2 | 待认领 | 共通 kp-idmap PR 合并 | 与其他行并行 | 化学 | 待估 |
+| C-IN-310 | 知识点编码 | 写 kp-idmap | 范围：docs/data/chemistry-g9a-kp-idmap.json、apps/chemistry/assets/rj/g9a/data/kp-idmap.json、scripts 检查。把 kp-map 的点（KP-001… 与 chemistry.g9.v1.uNN.kNNN）一对一映射；运行时副本放各科 assets 并登记 pubspec。验收口径：映射一对一、核心点不合并；新点在该单元已有最大 k 序号后续编；运行时副本与 docs/data 一致；python3 scripts/kpmap/check_kp_idmap.py 通过（含 --kpmap 与 --runtime）；单元测试线程用同一份。依据 docs/architecture/shared/kp-idmap.md。 | 化学-840 | 12/31 | 1/2 | 待认领 | 共通 kp-idmap PR 合并 | 与其他行并行 | 化学 | 待估 |
 | C-RV-310 | 审核与合并 | 审核 | C-IN-310 产出审核（决定 0094：对照本行要求逐条核对，须有修前修后与测试输出） | 化学-841 | 12/31 | 1/2 | 未开始 | C-IN-310 | 与其他审核泳道并行 | 总监（审核） | 待估 |
 
 ## 待裁定事项（化学本地编号）
