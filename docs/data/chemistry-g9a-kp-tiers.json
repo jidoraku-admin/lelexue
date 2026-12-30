@@ -1,6 +1,8 @@
 {
- "note": "核心/了解分层与掌握分组（编码不动）；由 tool/kp_coverage.py 生成，改规则改脚本",
- "know": [
+ "subject": "chemistry",
+ "edition": "g9a",
+ "note": "核心/了解分层与掌握分组（编码不动；格式见 packages/shared MasteryTiers，docs/architecture/shared/mastery-loop.md）；由 apps/chemistry/tool/kp_coverage.py 生成",
+ "aware": [
   "chemistry.g9.v1.u01.k001",
   "chemistry.g9.v1.u01.k002",
   "chemistry.g9.v1.u01.k003",
@@ -60,263 +62,451 @@
   "chemistry.g9.v1.u07.k024"
  ],
  "groups": {
-  "G-u01.l1-1": [
-   "chemistry.g9.v1.u01.k005",
-   "chemistry.g9.v1.u01.k006",
-   "chemistry.g9.v1.u01.k007"
-  ],
-  "G-u01.l1-2": [
-   "chemistry.g9.v1.u01.k008",
-   "chemistry.g9.v1.u01.k009",
-   "chemistry.g9.v1.u01.k010"
-  ],
-  "G-u01.l1-3": [
-   "chemistry.g9.v1.u01.k011",
-   "chemistry.g9.v1.u01.k012",
-   "chemistry.g9.v1.u01.k013"
-  ],
-  "G-u01.l1-4": [
-   "chemistry.g9.v1.u01.k014",
-   "chemistry.g9.v1.u01.k015"
-  ],
-  "G-u01.l2-1": [
-   "chemistry.g9.v1.u01.k016",
-   "chemistry.g9.v1.u01.k017",
-   "chemistry.g9.v1.u01.k018"
-  ],
-  "G-u01.l2-2": [
-   "chemistry.g9.v1.u01.k019",
-   "chemistry.g9.v1.u01.k020",
-   "chemistry.g9.v1.u01.k021"
-  ],
-  "G-u01.l2-3": [
-   "chemistry.g9.v1.u01.k022",
-   "chemistry.g9.v1.u01.k023",
-   "chemistry.g9.v1.u01.k024"
-  ],
-  "G-u01.l2-4": [
-   "chemistry.g9.v1.u01.k025",
-   "chemistry.g9.v1.u01.k026",
-   "chemistry.g9.v1.u01.k027"
-  ],
-  "G-u01.l2-5": [
-   "chemistry.g9.v1.u01.k028",
-   "chemistry.g9.v1.u01.k029",
-   "chemistry.g9.v1.u01.k030"
-  ],
-  "G-u01.l2-6": [
-   "chemistry.g9.v1.u01.k031"
-  ],
-  "G-u02.l1-1": [
-   "chemistry.g9.v1.u02.k019",
-   "chemistry.g9.v1.u02.k015",
-   "chemistry.g9.v1.u02.k020"
-  ],
-  "G-u02.l2-1": [
-   "chemistry.g9.v1.u02.k007",
-   "chemistry.g9.v1.u02.k003",
-   "chemistry.g9.v1.u02.k026"
-  ],
-  "G-u02.l2-2": [
-   "chemistry.g9.v1.u02.k027",
-   "chemistry.g9.v1.u02.k028",
-   "chemistry.g9.v1.u02.k029"
-  ],
-  "G-u02.l2-3": [
-   "chemistry.g9.v1.u02.k011",
-   "chemistry.g9.v1.u02.k030",
-   "chemistry.g9.v1.u02.k031"
-  ],
-  "G-u02.l3-1": [
-   "chemistry.g9.v1.u02.k032",
-   "chemistry.g9.v1.u02.k016",
-   "chemistry.g9.v1.u02.k033"
-  ],
-  "G-u02.l3-2": [
-   "chemistry.g9.v1.u02.k009",
-   "chemistry.g9.v1.u02.k008",
-   "chemistry.g9.v1.u02.k035"
-  ],
-  "G-u02.x-1": [
-   "chemistry.g9.v1.u02.k036",
-   "chemistry.g9.v1.u02.k001",
-   "chemistry.g9.v1.u02.k004"
-  ],
-  "G-u03.l1-1": [
-   "chemistry.g9.v1.u03.k001",
-   "chemistry.g9.v1.u03.k002",
-   "chemistry.g9.v1.u03.k010"
-  ],
-  "G-u03.l1-2": [
-   "chemistry.g9.v1.u03.k011",
-   "chemistry.g9.v1.u03.k012",
-   "chemistry.g9.v1.u03.k013"
-  ],
-  "G-u03.l1-3": [
-   "chemistry.g9.v1.u03.k003",
-   "chemistry.g9.v1.u03.k014",
-   "chemistry.g9.v1.u03.k015"
-  ],
-  "G-u03.l1-4": [
-   "chemistry.g9.v1.u03.k016"
-  ],
-  "G-u03.l2-1": [
-   "chemistry.g9.v1.u03.k004",
-   "chemistry.g9.v1.u03.k019",
-   "chemistry.g9.v1.u03.k020"
-  ],
-  "G-u03.l2-2": [
-   "chemistry.g9.v1.u03.k021",
-   "chemistry.g9.v1.u03.k005",
-   "chemistry.g9.v1.u03.k006"
-  ],
-  "G-u03.l2-3": [
-   "chemistry.g9.v1.u03.k022"
-  ],
-  "G-u03.l3-1": [
-   "chemistry.g9.v1.u03.k025",
-   "chemistry.g9.v1.u03.k026",
-   "chemistry.g9.v1.u03.k027"
-  ],
-  "G-u03.l3-2": [
-   "chemistry.g9.v1.u03.k029"
-  ],
-  "G-u04.l1-1": [
-   "chemistry.g9.v1.u04.k002",
-   "chemistry.g9.v1.u04.k012",
-   "chemistry.g9.v1.u04.k003"
-  ],
-  "G-u04.l1-2": [
-   "chemistry.g9.v1.u04.k013",
-   "chemistry.g9.v1.u04.k014",
-   "chemistry.g9.v1.u04.k004"
-  ],
-  "G-u04.l2-1": [
-   "chemistry.g9.v1.u04.k015",
-   "chemistry.g9.v1.u04.k016",
-   "chemistry.g9.v1.u04.k017"
-  ],
-  "G-u04.l2-2": [
-   "chemistry.g9.v1.u04.k005",
-   "chemistry.g9.v1.u04.k019",
-   "chemistry.g9.v1.u04.k020"
-  ],
-  "G-u04.l3-1": [
-   "chemistry.g9.v1.u04.k006",
-   "chemistry.g9.v1.u04.k022",
-   "chemistry.g9.v1.u04.k023"
-  ],
-  "G-u04.l3-2": [
-   "chemistry.g9.v1.u04.k007",
-   "chemistry.g9.v1.u04.k024",
-   "chemistry.g9.v1.u04.k008"
-  ],
-  "G-u04.l3-3": [
-   "chemistry.g9.v1.u04.k025",
-   "chemistry.g9.v1.u04.k026",
-   "chemistry.g9.v1.u04.k027"
-  ],
-  "G-u04.l3-4": [
-   "chemistry.g9.v1.u04.k028",
-   "chemistry.g9.v1.u04.k032"
-  ],
-  "G-u04.x-1": [
-   "chemistry.g9.v1.u04.k030"
-  ],
-  "G-u05.l1-1": [
-   "chemistry.g9.v1.u05.k002",
-   "chemistry.g9.v1.u05.k010",
-   "chemistry.g9.v1.u05.k011"
-  ],
-  "G-u05.l1-2": [
-   "chemistry.g9.v1.u05.k012",
-   "chemistry.g9.v1.u05.k003"
-  ],
-  "G-u05.l2-1": [
-   "chemistry.g9.v1.u05.k007",
-   "chemistry.g9.v1.u05.k008",
-   "chemistry.g9.v1.u05.k009"
-  ],
-  "G-u05.l2-2": [
-   "chemistry.g9.v1.u05.k005",
-   "chemistry.g9.v1.u05.k006",
-   "chemistry.g9.v1.u05.k014"
-  ],
-  "G-u05.l2-3": [
-   "chemistry.g9.v1.u05.k016"
-  ],
-  "G-u06.l1-1": [
-   "chemistry.g9.v1.u06.k001",
-   "chemistry.g9.v1.u06.k002",
-   "chemistry.g9.v1.u06.k014"
-  ],
-  "G-u06.l1-2": [
-   "chemistry.g9.v1.u06.k003",
-   "chemistry.g9.v1.u06.k015",
-   "chemistry.g9.v1.u06.k016"
-  ],
-  "G-u06.l1-3": [
-   "chemistry.g9.v1.u06.k017",
-   "chemistry.g9.v1.u06.k018",
-   "chemistry.g9.v1.u06.k019"
-  ],
-  "G-u06.l2-1": [
-   "chemistry.g9.v1.u06.k004",
-   "chemistry.g9.v1.u06.k020",
-   "chemistry.g9.v1.u06.k021"
-  ],
-  "G-u06.l2-2": [
-   "chemistry.g9.v1.u06.k007",
-   "chemistry.g9.v1.u06.k022",
-   "chemistry.g9.v1.u06.k023"
-  ],
-  "G-u06.l2-3": [
-   "chemistry.g9.v1.u06.k025",
-   "chemistry.g9.v1.u06.k009",
-   "chemistry.g9.v1.u06.k005"
-  ],
-  "G-u06.l2-4": [
-   "chemistry.g9.v1.u06.k028"
-  ],
-  "G-u06.l3-1": [
-   "chemistry.g9.v1.u06.k029",
-   "chemistry.g9.v1.u06.k030",
-   "chemistry.g9.v1.u06.k031"
-  ],
-  "G-u06.l3-2": [
-   "chemistry.g9.v1.u06.k032",
-   "chemistry.g9.v1.u06.k033",
-   "chemistry.g9.v1.u06.k034"
-  ],
-  "G-u06.l3-3": [
-   "chemistry.g9.v1.u06.k008"
-  ],
-  "G-u06.x-1": [
-   "chemistry.g9.v1.u06.k035"
-  ],
-  "G-u07.l1-1": [
-   "chemistry.g9.v1.u07.k001",
-   "chemistry.g9.v1.u07.k003",
-   "chemistry.g9.v1.u07.k009"
-  ],
-  "G-u07.l1-2": [
-   "chemistry.g9.v1.u07.k010",
-   "chemistry.g9.v1.u07.k002",
-   "chemistry.g9.v1.u07.k004"
-  ],
-  "G-u07.l1-3": [
-   "chemistry.g9.v1.u07.k011",
-   "chemistry.g9.v1.u07.k012",
-   "chemistry.g9.v1.u07.k005"
-  ],
-  "G-u07.l1-4": [
-   "chemistry.g9.v1.u07.k013",
-   "chemistry.g9.v1.u07.k014"
-  ],
-  "G-u07.l2-1": [
-   "chemistry.g9.v1.u07.k017",
-   "chemistry.g9.v1.u07.k020",
-   "chemistry.g9.v1.u07.k008"
-  ]
+  "g01": {
+   "name": "观察实验与安全图标",
+   "members": [
+    "chemistry.g9.v1.u01.k005",
+    "chemistry.g9.v1.u01.k006",
+    "chemistry.g9.v1.u01.k007"
+   ]
+  },
+  "g02": {
+   "name": "物理变化与化学变化",
+   "members": [
+    "chemistry.g9.v1.u01.k008",
+    "chemistry.g9.v1.u01.k009",
+    "chemistry.g9.v1.u01.k010"
+   ]
+  },
+  "g03": {
+   "name": "物理性质、化学性质与气体比较",
+   "members": [
+    "chemistry.g9.v1.u01.k011",
+    "chemistry.g9.v1.u01.k012",
+    "chemistry.g9.v1.u01.k013"
+   ]
+  },
+  "g04": {
+   "name": "性质与用途、闻气味",
+   "members": [
+    "chemistry.g9.v1.u01.k014",
+    "chemistry.g9.v1.u01.k015"
+   ]
+  },
+  "g05": {
+   "name": "实验室规则、仪器与危险品标志",
+   "members": [
+    "chemistry.g9.v1.u01.k016",
+    "chemistry.g9.v1.u01.k017",
+    "chemistry.g9.v1.u01.k018"
+   ]
+  },
+  "g06": {
+   "name": "药品取用",
+   "members": [
+    "chemistry.g9.v1.u01.k019",
+    "chemistry.g9.v1.u01.k020",
+    "chemistry.g9.v1.u01.k021"
+   ]
+  },
+  "g07": {
+   "name": "量筒、滴管与实验1-4",
+   "members": [
+    "chemistry.g9.v1.u01.k022",
+    "chemistry.g9.v1.u01.k023",
+    "chemistry.g9.v1.u01.k024"
+   ]
+  },
+  "g08": {
+   "name": "酒精灯、加热与连接装置",
+   "members": [
+    "chemistry.g9.v1.u01.k025",
+    "chemistry.g9.v1.u01.k026",
+    "chemistry.g9.v1.u01.k027"
+   ]
+  },
+  "g09": {
+   "name": "气密性、洗涤与观察蜡烛",
+   "members": [
+    "chemistry.g9.v1.u01.k028",
+    "chemistry.g9.v1.u01.k029",
+    "chemistry.g9.v1.u01.k030"
+   ]
+  },
+  "g10": {
+   "name": "科学探究的方法",
+   "members": [
+    "chemistry.g9.v1.u01.k031"
+   ]
+  },
+  "g11": {
+   "name": "制氧实验步骤与氧气性质",
+   "members": [
+    "chemistry.g9.v1.u02.k036",
+    "chemistry.g9.v1.u02.k001",
+    "chemistry.g9.v1.u02.k004"
+   ]
+  },
+  "g12": {
+   "name": "空气成分与氧气含量测定",
+   "members": [
+    "chemistry.g9.v1.u02.k019",
+    "chemistry.g9.v1.u02.k015",
+    "chemistry.g9.v1.u02.k020"
+   ]
+  },
+  "g13": {
+   "name": "氧气的物理性质与助燃",
+   "members": [
+    "chemistry.g9.v1.u02.k007",
+    "chemistry.g9.v1.u02.k003",
+    "chemistry.g9.v1.u02.k026"
+   ]
+  },
+  "g14": {
+   "name": "硫、铁在氧气中燃烧",
+   "members": [
+    "chemistry.g9.v1.u02.k027",
+    "chemistry.g9.v1.u02.k028",
+    "chemistry.g9.v1.u02.k029"
+   ]
+  },
+  "g15": {
+   "name": "化合反应与氧化反应",
+   "members": [
+    "chemistry.g9.v1.u02.k011",
+    "chemistry.g9.v1.u02.k030",
+    "chemistry.g9.v1.u02.k031"
+   ]
+  },
+  "g16": {
+   "name": "加热高锰酸钾制氧",
+   "members": [
+    "chemistry.g9.v1.u02.k032",
+    "chemistry.g9.v1.u02.k016",
+    "chemistry.g9.v1.u02.k033"
+   ]
+  },
+  "g17": {
+   "name": "催化剂与分解反应",
+   "members": [
+    "chemistry.g9.v1.u02.k009",
+    "chemistry.g9.v1.u02.k008",
+    "chemistry.g9.v1.u02.k035"
+   ]
+  },
+  "g18": {
+   "name": "分子原子构成物质",
+   "members": [
+    "chemistry.g9.v1.u03.k001",
+    "chemistry.g9.v1.u03.k002",
+    "chemistry.g9.v1.u03.k010"
+   ]
+  },
+  "g19": {
+   "name": "分子的运动与间隔",
+   "members": [
+    "chemistry.g9.v1.u03.k011",
+    "chemistry.g9.v1.u03.k012",
+    "chemistry.g9.v1.u03.k013"
+   ]
+  },
+  "g20": {
+   "name": "化学变化中分子与原子",
+   "members": [
+    "chemistry.g9.v1.u03.k003",
+    "chemistry.g9.v1.u03.k014",
+    "chemistry.g9.v1.u03.k015"
+   ]
+  },
+  "g21": {
+   "name": "氢气在氯气中燃烧",
+   "members": [
+    "chemistry.g9.v1.u03.k016"
+   ]
+  },
+  "g22": {
+   "name": "原子的构成",
+   "members": [
+    "chemistry.g9.v1.u03.k004",
+    "chemistry.g9.v1.u03.k019",
+    "chemistry.g9.v1.u03.k020"
+   ]
+  },
+  "g23": {
+   "name": "原子结构示意图与离子",
+   "members": [
+    "chemistry.g9.v1.u03.k021",
+    "chemistry.g9.v1.u03.k005",
+    "chemistry.g9.v1.u03.k006"
+   ]
+  },
+  "g24": {
+   "name": "相对原子质量",
+   "members": [
+    "chemistry.g9.v1.u03.k022"
+   ]
+  },
+  "g25": {
+   "name": "元素与元素符号",
+   "members": [
+    "chemistry.g9.v1.u03.k025",
+    "chemistry.g9.v1.u03.k026",
+    "chemistry.g9.v1.u03.k027"
+   ]
+  },
+  "g26": {
+   "name": "常见元素名称与符号",
+   "members": [
+    "chemistry.g9.v1.u03.k029"
+   ]
+  },
+  "g27": {
+   "name": "水的组成与变化探究",
+   "members": [
+    "chemistry.g9.v1.u04.k030"
+   ]
+  },
+  "g28": {
+   "name": "净水：沉降与过滤",
+   "members": [
+    "chemistry.g9.v1.u04.k002",
+    "chemistry.g9.v1.u04.k012",
+    "chemistry.g9.v1.u04.k003"
+   ]
+  },
+  "g29": {
+   "name": "吸附、硬水与蒸馏",
+   "members": [
+    "chemistry.g9.v1.u04.k013",
+    "chemistry.g9.v1.u04.k014",
+    "chemistry.g9.v1.u04.k004"
+   ]
+  },
+  "g30": {
+   "name": "氢气的性质与燃烧",
+   "members": [
+    "chemistry.g9.v1.u04.k015",
+    "chemistry.g9.v1.u04.k016",
+    "chemistry.g9.v1.u04.k017"
+   ]
+  },
+  "g31": {
+   "name": "水的电解与物质分类",
+   "members": [
+    "chemistry.g9.v1.u04.k005",
+    "chemistry.g9.v1.u04.k019",
+    "chemistry.g9.v1.u04.k020"
+   ]
+  },
+  "g32": {
+   "name": "化学式的含义与单质书写",
+   "members": [
+    "chemistry.g9.v1.u04.k006",
+    "chemistry.g9.v1.u04.k022",
+    "chemistry.g9.v1.u04.k023"
+   ]
+  },
+  "g33": {
+   "name": "化合物化学式与化合价",
+   "members": [
+    "chemistry.g9.v1.u04.k007",
+    "chemistry.g9.v1.u04.k024",
+    "chemistry.g9.v1.u04.k008"
+   ]
+  },
+  "g34": {
+   "name": "用化合价写化学式",
+   "members": [
+    "chemistry.g9.v1.u04.k025"
+   ]
+  },
+  "g35": {
+   "name": "相对分子质量与元素质量比",
+   "members": [
+    "chemistry.g9.v1.u04.k026",
+    "chemistry.g9.v1.u04.k027"
+   ]
+  },
+  "g36": {
+   "name": "元素质量分数与化合价规则",
+   "members": [
+    "chemistry.g9.v1.u04.k028",
+    "chemistry.g9.v1.u04.k032"
+   ]
+  },
+  "g37": {
+   "name": "质量守恒定律的实验",
+   "members": [
+    "chemistry.g9.v1.u05.k002",
+    "chemistry.g9.v1.u05.k010",
+    "chemistry.g9.v1.u05.k011"
+   ]
+  },
+  "g38": {
+   "name": "镁条燃烧与微观解释",
+   "members": [
+    "chemistry.g9.v1.u05.k012",
+    "chemistry.g9.v1.u05.k003"
+   ]
+  },
+  "g39": {
+   "name": "化学方程式的含义与原则",
+   "members": [
+    "chemistry.g9.v1.u05.k007",
+    "chemistry.g9.v1.u05.k008",
+    "chemistry.g9.v1.u05.k009"
+   ]
+  },
+  "g40": {
+   "name": "书写步骤与气体沉淀符号",
+   "members": [
+    "chemistry.g9.v1.u05.k005",
+    "chemistry.g9.v1.u05.k006"
+   ]
+  },
+  "g41": {
+   "name": "根据方程式计算",
+   "members": [
+    "chemistry.g9.v1.u05.k014"
+   ]
+  },
+  "g42": {
+   "name": "最小公倍数法配平",
+   "members": [
+    "chemistry.g9.v1.u05.k016"
+   ]
+  },
+  "g43": {
+   "name": "二氧化碳性质探究",
+   "members": [
+    "chemistry.g9.v1.u06.k035"
+   ]
+  },
+  "g44": {
+   "name": "碳单质与吸附",
+   "members": [
+    "chemistry.g9.v1.u06.k001",
+    "chemistry.g9.v1.u06.k002",
+    "chemistry.g9.v1.u06.k014"
+   ]
+  },
+  "g45": {
+   "name": "碳的可燃性与还原性",
+   "members": [
+    "chemistry.g9.v1.u06.k003",
+    "chemistry.g9.v1.u06.k015",
+    "chemistry.g9.v1.u06.k016"
+   ]
+  },
+  "g46": {
+   "name": "金刚石与石墨的用途",
+   "members": [
+    "chemistry.g9.v1.u06.k017",
+    "chemistry.g9.v1.u06.k018",
+    "chemistry.g9.v1.u06.k019"
+   ]
+  },
+  "g47": {
+   "name": "二氧化碳的倾倒与溶解",
+   "members": [
+    "chemistry.g9.v1.u06.k004",
+    "chemistry.g9.v1.u06.k020",
+    "chemistry.g9.v1.u06.k021"
+   ]
+  },
+  "g48": {
+   "name": "二氧化碳与水、石灰水",
+   "members": [
+    "chemistry.g9.v1.u06.k007",
+    "chemistry.g9.v1.u06.k022",
+    "chemistry.g9.v1.u06.k023"
+   ]
+  },
+  "g49": {
+   "name": "二氧化碳的用途与温室效应",
+   "members": [
+    "chemistry.g9.v1.u06.k025",
+    "chemistry.g9.v1.u06.k009"
+   ]
+  },
+  "g50": {
+   "name": "一氧化碳的性质",
+   "members": [
+    "chemistry.g9.v1.u06.k005"
+   ]
+  },
+  "g51": {
+   "name": "一氧化碳中毒与防治",
+   "members": [
+    "chemistry.g9.v1.u06.k028"
+   ]
+  },
+  "g52": {
+   "name": "制二氧化碳的原理与装置",
+   "members": [
+    "chemistry.g9.v1.u06.k029",
+    "chemistry.g9.v1.u06.k030",
+    "chemistry.g9.v1.u06.k031"
+   ]
+  },
+  "g53": {
+   "name": "检验、验满与制气思路",
+   "members": [
+    "chemistry.g9.v1.u06.k032",
+    "chemistry.g9.v1.u06.k033",
+    "chemistry.g9.v1.u06.k034"
+   ]
+  },
+  "g54": {
+   "name": "制二氧化碳的实验步骤",
+   "members": [
+    "chemistry.g9.v1.u06.k008"
+   ]
+  },
+  "g55": {
+   "name": "燃烧的条件",
+   "members": [
+    "chemistry.g9.v1.u07.k001",
+    "chemistry.g9.v1.u07.k003",
+    "chemistry.g9.v1.u07.k009"
+   ]
+  },
+  "g56": {
+   "name": "灭火的原理与灭火器",
+   "members": [
+    "chemistry.g9.v1.u07.k010",
+    "chemistry.g9.v1.u07.k002",
+    "chemistry.g9.v1.u07.k004"
+   ]
+  },
+  "g57": {
+   "name": "火险处理与充分燃烧",
+   "members": [
+    "chemistry.g9.v1.u07.k011",
+    "chemistry.g9.v1.u07.k012",
+    "chemistry.g9.v1.u07.k005"
+   ]
+  },
+  "g58": {
+   "name": "燃烧中的能量变化",
+   "members": [
+    "chemistry.g9.v1.u07.k013",
+    "chemistry.g9.v1.u07.k014"
+   ]
+  },
+  "g59": {
+   "name": "天然气与氢能",
+   "members": [
+    "chemistry.g9.v1.u07.k017",
+    "chemistry.g9.v1.u07.k008"
+   ]
+  },
+  "g60": {
+   "name": "化石能源与环境",
+   "members": [
+    "chemistry.g9.v1.u07.k020"
+   ]
+  }
  }
 }

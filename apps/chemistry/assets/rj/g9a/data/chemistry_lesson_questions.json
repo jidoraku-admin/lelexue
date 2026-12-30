@@ -6875,6 +6875,1700 @@
       ],
       "answerIndex": 0,
       "explanation": "蒸馏要加沸石（或碎瓷片）防暴沸，开始馏出的部分弃去，再收集约 10 mL。"
+    },
+    {
+      "id": "lq-u01-l1-f01",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k007",
+      "level": 3,
+      "prompt": "小明观察蜡烛燃烧后记录：「蜡烛燃烧生成了二氧化碳和水」。作为「实验现象」，这样记录合适吗？",
+      "options": [
+        "不合适，这是结论；现象应写看到的，如火焰分层、烧杯壁出现水雾",
+        "合适，现象就是实验的结果",
+        "合适，因为这句话是用眼睛看出来的"
+      ],
+      "answerIndex": 0,
+      "explanation": "现象是用感官直接观察到的（颜色、状态、气泡、沉淀等），「生成二氧化碳和水」是推理出来的结论。"
+    },
+    {
+      "id": "lq-u01-l1-f02",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k006",
+      "level": 3,
+      "prompt": "加热一种陌生的无色液体前，下列做法最合适的是？",
+      "options": [
+        "先看试剂标签和实验安全图标，戴好护目镜再操作",
+        "凭经验直接加热",
+        "为了辨别它，把瓶口凑近鼻子深吸一口"
+      ],
+      "answerIndex": 0,
+      "explanation": "实验前要读标签和安全图标，按提示做好防护（如护目镜）；陌生药品不能直接闻、不能尝。"
+    },
+    {
+      "id": "lq-u01-l1-f03",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k005",
+      "level": 3,
+      "prompt": "向硫酸铜溶液中滴入氢氧化钠溶液，应记录的现象是？",
+      "options": [
+        "产生蓝色絮状沉淀",
+        "溶液变成红色",
+        "产生大量气泡"
+      ],
+      "answerIndex": 0,
+      "explanation": "硫酸铜和氢氧化钠反应生成不溶于水的蓝色氢氧化铜沉淀，这是有新物质生成的化学变化。"
+    },
+    {
+      "id": "lq-u01-l1-f04",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k005",
+      "level": 3,
+      "prompt": "冰糖受热熔化成液体，冷却后又凝固成块。这个变化与「石蜡熔化」属于同一类，是？",
+      "options": [
+        "物理变化，没有生成新物质",
+        "化学变化，因为状态变了",
+        "化学变化，因为需要加热"
+      ],
+      "answerIndex": 0,
+      "explanation": "熔化只是状态改变，没有新物质生成，属于物理变化；石蜡熔化也是这样。"
+    },
+    {
+      "id": "lq-u01-l1-f05",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k006",
+      "level": 3,
+      "prompt": "一个实验步骤旁同时标有「护目镜」和「热烫」两个图标，说明？",
+      "options": [
+        "要戴护目镜，并小心高温的仪器和药品",
+        "只需戴护目镜，不必管温度",
+        "只需小心高温，可以不戴护目镜"
+      ],
+      "answerIndex": 0,
+      "explanation": "图标是对每个标出的危险都要做到的提示：既要护眼，也要防烫。"
+    },
+    {
+      "id": "lq-u01-l1-f06",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k011",
+      "level": 3,
+      "prompt": "「铁在潮湿的空气中会生锈」体现了铁的什么性质？",
+      "options": [
+        "化学性质，要通过化学变化才能表现出来",
+        "物理性质，因为铁的颜色变了",
+        "既不是物理性质也不是化学性质"
+      ],
+      "answerIndex": 0,
+      "explanation": "能生锈说明铁能与氧气、水发生化学变化生成新物质，这种在化学变化中表现出来的性质是化学性质。"
+    },
+    {
+      "id": "lq-u01-l1-f07",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k012",
+      "level": 3,
+      "prompt": "「铜具有良好的导电性，可以做导线」。导电性属于？",
+      "options": [
+        "物理性质，不需要发生化学变化就能表现",
+        "化学性质，因为它与电有关",
+        "化学变化"
+      ],
+      "answerIndex": 0,
+      "explanation": "导电性、导热性、颜色、硬度、熔点、密度等不需要发生化学变化就表现出来的性质是物理性质。"
+    },
+    {
+      "id": "lq-u01-l1-f08",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k011",
+      "level": 3,
+      "prompt": "下列属于物质化学性质的是？",
+      "options": [
+        "酒精能燃烧",
+        "酒精易挥发",
+        "酒精是无色液体"
+      ],
+      "answerIndex": 0,
+      "explanation": "能燃烧必须通过燃烧这个化学变化才能表现，是化学性质；易挥发和颜色状态是物理性质。"
+    },
+    {
+      "id": "lq-u01-l1-f09",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k013",
+      "level": 3,
+      "prompt": "把燃着的木条分别伸入盛有氧气和二氧化碳的集气瓶中，现象是？",
+      "options": [
+        "氧气中燃烧更旺，二氧化碳中熄灭",
+        "两瓶中都燃烧更旺",
+        "两瓶中都熄灭"
+      ],
+      "answerIndex": 0,
+      "explanation": "氧气支持燃烧，使木条燃烧更旺；二氧化碳不燃烧也不支持燃烧，木条熄灭。"
+    },
+    {
+      "id": "lq-u01-l1-f10",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k013",
+      "level": 3,
+      "prompt": "某气体能使燃着的木条熄灭，能否据此断定它是二氧化碳？",
+      "options": [
+        "不能，氮气等也能使木条熄灭，要用澄清石灰水检验",
+        "能，只有二氧化碳能使木条熄灭",
+        "能，因为气体都不能让木条燃烧"
+      ],
+      "answerIndex": 0,
+      "explanation": "不支持燃烧的气体不止二氧化碳；检验二氧化碳要用澄清石灰水，看是否变浑浊。"
+    },
+    {
+      "id": "lq-u01-l1-f11",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k015",
+      "level": 1,
+      "prompt": "闻气体气味的正确方法是？",
+      "options": [
+        "用手在瓶口轻轻扇动，使少量气体飘向鼻孔",
+        "把鼻孔凑到瓶口深吸一口",
+        "拿下瓶塞，直接对着鼻子猛吸"
+      ],
+      "answerIndex": 0,
+      "explanation": "有的气体有毒或有刺激性，要用手轻轻扇动，让极少量气体飘进鼻孔。"
+    },
+    {
+      "id": "lq-u01-l1-f12",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k015",
+      "level": 1,
+      "prompt": "闻药品气味时要用手扇闻，主要原因是？",
+      "options": [
+        "防止吸入过多有害气体伤害呼吸道",
+        "让气味更浓一些",
+        "使瓶中气体不会跑掉"
+      ],
+      "answerIndex": 0,
+      "explanation": "直接吸入大量气体可能中毒或灼伤呼吸道，所以只让少量气体飘进鼻孔。"
+    },
+    {
+      "id": "lq-u01-l1-f13",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k014",
+      "level": 1,
+      "prompt": "铜可以做电线，主要是利用铜的什么性质？",
+      "options": [
+        "导电性好",
+        "熔点低",
+        "密度小"
+      ],
+      "answerIndex": 0,
+      "explanation": "性质决定用途：铜导电性好，所以用来做导线。"
+    },
+    {
+      "id": "lq-u01-l1-f14",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k014",
+      "level": 1,
+      "prompt": "金刚石可以用来切割玻璃，主要是因为金刚石？",
+      "options": [
+        "硬度很大",
+        "颜色透明",
+        "密度很小"
+      ],
+      "answerIndex": 0,
+      "explanation": "金刚石是天然存在的最硬的物质，所以可以用来切割玻璃、做钻头。"
+    },
+    {
+      "id": "lq-u01-l1-f15",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k015",
+      "level": 2,
+      "prompt": "要闻一瓶新开封的浓氨水的气味，正确的做法是？",
+      "options": [
+        "瓶口离鼻子一段距离，用手轻轻扇动，闻飘来的气味",
+        "把瓶口直接贴近鼻孔",
+        "倒一些在手心再闻"
+      ],
+      "answerIndex": 0,
+      "explanation": "氨水有刺激性气味，必须远距离用手扇闻，不能凑近，更不能用手接触。"
+    },
+    {
+      "id": "lq-u01-l1-f16",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k014",
+      "level": 2,
+      "prompt": "炒菜锅的手柄用塑料制成，主要是利用塑料？",
+      "options": [
+        "导热性差，握着不烫手",
+        "熔点很高",
+        "导电性好"
+      ],
+      "answerIndex": 0,
+      "explanation": "手柄要避免烫手，应选导热性差的材料，塑料正好满足。"
+    },
+    {
+      "id": "lq-u01-l1-f17",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k014",
+      "level": 2,
+      "prompt": "灯泡里的灯丝用钨制成，主要是因为钨？",
+      "options": [
+        "熔点很高，不易熔化",
+        "硬度小",
+        "密度小"
+      ],
+      "answerIndex": 0,
+      "explanation": "灯丝通电后温度很高，只有熔点很高的钨才不会熔断。"
+    },
+    {
+      "id": "lq-u01-l1-f18",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k014",
+      "level": 2,
+      "prompt": "节日里的气球常充入一种密度比空气小的稀有气体，主要是利用它的哪些性质？",
+      "options": [
+        "密度比空气小，且化学性质稳定、不会燃烧",
+        "密度比空气大，能支持燃烧",
+        "是无色气体，能燃烧"
+      ],
+      "answerIndex": 0,
+      "explanation": "这种气体密度比空气小，使气球上升；它还不燃烧、很稳定，所以安全。"
+    },
+    {
+      "id": "lq-u01-l1-f19",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k014",
+      "level": 3,
+      "prompt": "下列用途与其所依据的性质不匹配的是？",
+      "options": [
+        "氧气能燃烧，所以可以作燃料",
+        "石墨能导电，所以可以作电极",
+        "干冰升华吸热，所以可以用于人工降雨"
+      ],
+      "answerIndex": 0,
+      "explanation": "氧气能支持燃烧但本身不能燃烧，不能作燃料；其余两项性质与用途对应正确。"
+    },
+    {
+      "id": "lq-u01-l1-f20",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k014",
+      "level": 3,
+      "prompt": "为南极科考站选墙壁保温材料，应优先考虑下列哪种性质？",
+      "options": [
+        "导热性差",
+        "导电性好",
+        "硬度大"
+      ],
+      "answerIndex": 0,
+      "explanation": "保温就是减少热量散失，应选导热性差的材料。"
+    },
+    {
+      "id": "lq-u01-l1-f21",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k014",
+      "level": 3,
+      "prompt": "某气体无色无味、密度比空气小、不燃烧、无毒，最适合用来？",
+      "options": [
+        "填充节日气球",
+        "作燃料",
+        "作炼钢时的助燃剂"
+      ],
+      "answerIndex": 0,
+      "explanation": "密度比空气小可使气球上升，不燃烧、无毒保证安全；作燃料需要能燃烧，助燃需要能支持燃烧。"
+    },
+    {
+      "id": "lq-u01-l1-f22",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k015",
+      "level": 3,
+      "prompt": "需要判断一瓶未知气体有没有气味，最安全的做法是？",
+      "options": [
+        "瓶口略远，用手扇动，只闻很少的气体",
+        "先深吸一口再判断",
+        "让同学用嘴尝一尝"
+      ],
+      "answerIndex": 0,
+      "explanation": "未知气体可能有毒，只能用手扇闻极少量；绝不能深吸或尝。"
+    },
+    {
+      "id": "lq-u01-l1-f23",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k015",
+      "level": 3,
+      "prompt": "小华闻氯气（有毒）的气味时，把瓶口凑在鼻孔下深吸，这种做法的主要危害是？",
+      "options": [
+        "吸入大量有毒气体，伤害呼吸道",
+        "会让瓶里的气体变质",
+        "只会使气味变淡"
+      ],
+      "answerIndex": 0,
+      "explanation": "有毒气体大量吸入会伤害呼吸道甚至中毒，所以必须用手扇闻。"
+    },
+    {
+      "id": "lq-u01-l1-f24",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k010",
+      "level": 1,
+      "prompt": "蜡烛燃烧时，既发生化学变化，又发生物理变化。下列属于其中物理变化的是？",
+      "options": [
+        "石蜡受热熔化成液体",
+        "石蜡燃烧生成二氧化碳和水",
+        "石蜡燃烧发出黄光并放出热"
+      ],
+      "answerIndex": 0,
+      "explanation": "石蜡熔化只是状态改变，没有新物质；燃烧生成二氧化碳和水是化学变化。"
+    },
+    {
+      "id": "lq-u01-l2-f01",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k018",
+      "level": 2,
+      "prompt": "试剂瓶上有「有毒」标志，取用时下列做法正确的是？",
+      "options": [
+        "戴好手套和护目镜，不接触、不闻、不尝",
+        "用手直接取，再洗手",
+        "先尝一点判断是什么"
+      ],
+      "answerIndex": 0,
+      "explanation": "有毒药品不能接触、不能闻、不能尝，要做好防护。"
+    },
+    {
+      "id": "lq-u01-l2-f02",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k016",
+      "level": 2,
+      "prompt": "第一次进入化学实验室，应首先做什么？",
+      "options": [
+        "了解疏散通道、灭火器和洗眼器的位置",
+        "马上动手做实验",
+        "把实验台上的药品挨个闻一遍"
+      ],
+      "answerIndex": 0,
+      "explanation": "知道逃生与灭火设施在哪里，才能在意外发生时及时应对。"
+    },
+    {
+      "id": "lq-u01-l2-f03",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k017",
+      "level": 2,
+      "prompt": "下列仪器中，可以直接加热的是？",
+      "options": [
+        "试管",
+        "烧杯",
+        "量筒"
+      ],
+      "answerIndex": 0,
+      "explanation": "试管可以直接加热；烧杯要垫陶土网；量筒不能加热。"
+    },
+    {
+      "id": "lq-u01-l2-f04",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k017",
+      "level": 3,
+      "prompt": "要量取 8.5 mL 的液体，最合适的仪器是？",
+      "options": [
+        "10 mL 量筒",
+        "100 mL 量筒",
+        "烧杯"
+      ],
+      "answerIndex": 0,
+      "explanation": "量筒越接近所取体积越准确；烧杯刻度很粗，不适合准确量取。"
+    },
+    {
+      "id": "lq-u01-l2-f05",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k018",
+      "level": 3,
+      "prompt": "贴有「腐蚀品」标志的试剂溅到皮肤上，应首先？",
+      "options": [
+        "立即用大量清水冲洗，并告诉老师",
+        "用纸擦干就行",
+        "涂上另一种试剂中和"
+      ],
+      "answerIndex": 0,
+      "explanation": "腐蚀品溅到皮肤上要立刻用大量清水冲洗，再按老师指导处理。"
+    },
+    {
+      "id": "lq-u01-l2-f06",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k016",
+      "level": 3,
+      "prompt": "实验中火势变大，无法立即扑灭，应怎么做？",
+      "options": [
+        "马上沿疏散通道撤离，并报告老师",
+        "继续尝试扑灭，直到灭掉",
+        "躲到实验台下面"
+      ],
+      "answerIndex": 0,
+      "explanation": "火势难以控制时，保证人身安全第一，沿疏散通道撤离并报告。"
+    },
+    {
+      "id": "lq-u01-l2-f07",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k017",
+      "level": 3,
+      "prompt": "要给较多的液体加热并需垫陶土网，应选用？",
+      "options": [
+        "烧杯",
+        "试管",
+        "集气瓶"
+      ],
+      "answerIndex": 0,
+      "explanation": "烧杯可以盛较多液体，加热要垫陶土网使受热均匀；集气瓶不能加热。"
+    },
+    {
+      "id": "lq-u01-l2-f08",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k018",
+      "level": 3,
+      "prompt": "贴有「易燃」标志的试剂应怎样存放和使用？",
+      "options": [
+        "远离火源和热源，放入试剂柜",
+        "靠近酒精灯方便取用",
+        "放在阳光直射的窗台"
+      ],
+      "answerIndex": 0,
+      "explanation": "易燃试剂遇火或高温可能燃烧，要远离火源，专柜存放。"
+    },
+    {
+      "id": "lq-u01-l2-f09",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k019",
+      "level": 2,
+      "prompt": "取用药品时，剩余的药品应？",
+      "options": [
+        "不放回原瓶，也不随意丢弃，放入指定容器",
+        "倒回原试剂瓶",
+        "倒进水池"
+      ],
+      "answerIndex": 0,
+      "explanation": "剩余药品放回原瓶会污染试剂；随意丢弃可能有危害，要放进指定的容器。"
+    },
+    {
+      "id": "lq-u01-l2-f10",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k020",
+      "level": 2,
+      "prompt": "取用块状大理石，正确的做法是？",
+      "options": [
+        "把试管横放，用镊子夹块状固体放在管口，再慢慢竖起",
+        "直接将大理石丢进竖直的试管",
+        "用手拿着放进试管"
+      ],
+      "answerIndex": 0,
+      "explanation": "块状固体直接丢入竖直试管会打破管底，要横放、缓缓滑下。"
+    },
+    {
+      "id": "lq-u01-l2-f11",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k021",
+      "level": 2,
+      "prompt": "倾倒液体试剂时，下列做法正确的是？",
+      "options": [
+        "瓶塞倒放，标签向着手心，瓶口紧挨试管口",
+        "瓶塞正放，标签朝外",
+        "瓶口离试管口很远，高高倒入"
+      ],
+      "answerIndex": 0,
+      "explanation": "瓶塞倒放防污染，标签向手心防腐蚀，瓶口紧挨试管口防洒出。"
+    },
+    {
+      "id": "lq-u01-l2-f12",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k019",
+      "level": 3,
+      "prompt": "没有说明用量时，取用液体药品一般取多少？",
+      "options": [
+        "1～2 mL",
+        "半瓶",
+        "越多越好"
+      ],
+      "answerIndex": 0,
+      "explanation": "节约药品：没有说明用量时，液体取 1～2 mL，固体盖满试管底部即可。"
+    },
+    {
+      "id": "lq-u01-l2-f13",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k020",
+      "level": 3,
+      "prompt": "要把粉末状药品送入试管底部，应使用？",
+      "options": [
+        "药匙或纸槽，把试管横放",
+        "直接倒入竖直试管",
+        "用手捏着放入"
+      ],
+      "answerIndex": 0,
+      "explanation": "粉末易沾在管壁上，用药匙或纸槽送到底部，试管要横放再竖起。"
+    },
+    {
+      "id": "lq-u01-l2-f14",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k022",
+      "level": 1,
+      "prompt": "用量筒量液体读数时，视线应与？",
+      "options": [
+        "凹液面最低处保持水平",
+        "凹液面最高处保持水平",
+        "量筒口保持水平"
+      ],
+      "answerIndex": 0,
+      "explanation": "读数时视线要和凹液面的最低处相平。"
+    },
+    {
+      "id": "lq-u01-l2-f15",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k023",
+      "level": 1,
+      "prompt": "使用胶头滴管吸取液体后，滴管应？",
+      "options": [
+        "保持胶头在上，不能平放或倒置",
+        "倒过来放在桌上",
+        "平放在桌面上"
+      ],
+      "answerIndex": 0,
+      "explanation": "平放或倒置会让液体倒流进胶头，腐蚀胶头、污染药品。"
+    },
+    {
+      "id": "lq-u01-l2-f16",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k022",
+      "level": 3,
+      "prompt": "某同学量取液体时仰视凹液面最低处读数为 20 mL，实际液体体积会？",
+      "options": [
+        "大于 20 mL",
+        "等于 20 mL",
+        "小于 20 mL"
+      ],
+      "answerIndex": 0,
+      "explanation": "仰视读数偏小，说明实际体积比读数大。"
+    },
+    {
+      "id": "lq-u01-l2-f17",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k023",
+      "level": 3,
+      "prompt": "用胶头滴管吸取液体时，正确的步骤是？",
+      "options": [
+        "先挤压胶头排出空气，再把滴管尖端伸入液体后松开胶头",
+        "先伸入液体，再挤压胶头",
+        "胶头朝下伸入液体后用力挤压"
+      ],
+      "answerIndex": 0,
+      "explanation": "先在液体外挤出空气，再伸入液体松开，才能把液体吸进滴管；在液体中挤压会产生气泡并污染药品。"
+    },
+    {
+      "id": "lq-u01-l2-f18",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k024",
+      "level": 3,
+      "prompt": "实验1-4中向滴有酚酞的澄清石灰水中滴加稀盐酸，红色逐渐消失，说明？",
+      "options": [
+        "盐酸与氢氧化钙发生了反应，溶液性质改变",
+        "酚酞变质了",
+        "盐酸被石灰水吸收了"
+      ],
+      "answerIndex": 0,
+      "explanation": "酚酞在石灰水中是红色，红色消失说明溶液的性质变了，也就是发生了化学反应。"
+    },
+    {
+      "id": "lq-u01-l2-f19",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k022",
+      "level": 3,
+      "prompt": "量筒不能用来？",
+      "options": [
+        "加热液体或作反应容器",
+        "量取液体体积",
+        "读取凹液面数据"
+      ],
+      "answerIndex": 0,
+      "explanation": "量筒只能用来量取液体体积，不能加热，也不能做反应容器。"
+    },
+    {
+      "id": "lq-u01-l2-f20",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k024",
+      "level": 3,
+      "prompt": "碳酸钠或大理石遇到稀盐酸，观察到什么现象说明发生了化学变化？",
+      "options": [
+        "有气泡产生",
+        "溶液变少",
+        "容器变大"
+      ],
+      "answerIndex": 0,
+      "explanation": "产生气泡说明有新物质（二氧化碳）生成，是化学变化的证据。"
+    },
+    {
+      "id": "lq-u01-l2-f21",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k028",
+      "level": 1,
+      "prompt": "用手握法检查装置气密性，气密性良好的现象是？",
+      "options": [
+        "导管口有气泡冒出，松手后导管内形成一段水柱",
+        "导管口没有变化",
+        "松手后水柱立即消失"
+      ],
+      "answerIndex": 0,
+      "explanation": "手握使装置内气体受热膨胀，导管口冒气泡；松手后冷却，导管内上升一段水柱，说明不漏气。"
+    },
+    {
+      "id": "lq-u01-l2-f22",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k029",
+      "level": 1,
+      "prompt": "玻璃仪器洗干净的标准是？",
+      "options": [
+        "内壁附着的水既不聚成水滴，也不成股流下",
+        "内壁有一层水雾",
+        "内壁有水滴"
+      ],
+      "answerIndex": 0,
+      "explanation": "洗净的仪器内壁水均匀附着，不聚成水滴也不成股流下。"
+    },
+    {
+      "id": "lq-u01-l2-f23",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k028",
+      "level": 2,
+      "prompt": "检查装置气密性时，应在？",
+      "options": [
+        "连接好仪器后、装药品之前",
+        "装好药品之后",
+        "加热之后"
+      ],
+      "answerIndex": 0,
+      "explanation": "先检查气密性再装药品，漏气可及时调整，避免药品浪费。"
+    },
+    {
+      "id": "lq-u01-l2-f24",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k029",
+      "level": 2,
+      "prompt": "做完实验后，试管内壁沾有不溶的碳酸钙，应怎么洗？",
+      "options": [
+        "先用稀盐酸溶解，再用水冲洗，必要时用试管刷刷洗",
+        "直接倒掉不洗",
+        "用手伸进去擦"
+      ],
+      "answerIndex": 0,
+      "explanation": "碳酸钙能被稀盐酸溶解，再刷洗；刷洗时要旋转，避免用力过猛打破试管。"
+    },
+    {
+      "id": "lq-u01-l2-f25",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k030",
+      "level": 2,
+      "prompt": "观察蜡烛时，把火柴梗平放入火焰中约 1 s 取出，能说明？",
+      "options": [
+        "火焰外焰温度最高",
+        "火焰内焰温度最高",
+        "焰心温度最高"
+      ],
+      "answerIndex": 0,
+      "explanation": "火柴梗接触外焰的部分最先变黑，说明外焰温度最高。"
+    },
+    {
+      "id": "lq-u01-l2-f26",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k028",
+      "level": 3,
+      "prompt": "某装置检查气密性时，手握试管但导管口没有气泡，最可能的原因是？",
+      "options": [
+        "装置漏气",
+        "装置气密性很好",
+        "手温度太高"
+      ],
+      "answerIndex": 0,
+      "explanation": "手握后没有气泡说明受热膨胀的气体从别处漏掉了，要检查连接处。"
+    },
+    {
+      "id": "lq-u01-l2-f27",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k029",
+      "level": 3,
+      "prompt": "试管洗涤后，应怎样放置？",
+      "options": [
+        "倒放在试管架上晾干",
+        "口朝上放在桌上",
+        "放在水槽里"
+      ],
+      "answerIndex": 0,
+      "explanation": "洗净的试管倒放在试管架上，水会流干。"
+    },
+    {
+      "id": "lq-u01-l2-f28",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k030",
+      "level": 3,
+      "prompt": "熄灭蜡烛后立刻在烛芯上方点燃白烟，蜡烛能重新燃烧，说明白烟是？",
+      "options": [
+        "石蜡蒸气凝成的固体小颗粒，可以燃烧",
+        "水蒸气",
+        "二氧化碳"
+      ],
+      "answerIndex": 0,
+      "explanation": "白烟是石蜡蒸气遇冷凝成的小颗粒，具有可燃性，所以能引燃。"
+    },
+    {
+      "id": "lq-u01-l2-f29",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k030",
+      "level": 3,
+      "prompt": "在蜡烛火焰上方罩一个干冷的烧杯，杯壁出现水雾，说明？",
+      "options": [
+        "蜡烛燃烧有水生成",
+        "蜡烛燃烧有氧气生成",
+        "蜡烛燃烧有炭生成"
+      ],
+      "answerIndex": 0,
+      "explanation": "水雾是水蒸气冷凝的结果，证明蜡烛燃烧生成了水。"
+    },
+    {
+      "id": "lq-u01-l2-f30",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k031",
+      "level": 1,
+      "prompt": "科学探究常用的方法是什么？",
+      "options": [
+        "通过观察实验获得证据，再分析推理得出结论",
+        "凭感觉猜测结论",
+        "只看书不做实验"
+      ],
+      "answerIndex": 0,
+      "explanation": "科学探究强调用证据说话：观察、实验、记录，再分析推理。"
+    },
+    {
+      "id": "lq-u01-l2-f31",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k031",
+      "level": 1,
+      "prompt": "下列属于科学探究中「提出问题」的是？",
+      "options": [
+        "蜡烛燃烧后会生成什么物质？",
+        "蜡烛燃烧生成了水",
+        "我认为蜡烛只会生成二氧化碳"
+      ],
+      "answerIndex": 0,
+      "explanation": "提出问题是用疑问句描述想弄清的事；其余两项是结论和猜想。"
+    },
+    {
+      "id": "lq-u01-l2-f32",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k031",
+      "level": 1,
+      "prompt": "做完实验得到的数据与预期不同，应该？",
+      "options": [
+        "如实记录，再找原因",
+        "改成与预期一致",
+        "不管它"
+      ],
+      "answerIndex": 0,
+      "explanation": "科学探究要尊重事实，实事求是地记录并分析原因。"
+    },
+    {
+      "id": "lq-u01-l2-f33",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k031",
+      "level": 1,
+      "prompt": "实验探究中，「作出猜想」属于？",
+      "options": [
+        "对问题可能的答案先提出的假设",
+        "实验的最终结论",
+        "实验的操作步骤"
+      ],
+      "answerIndex": 0,
+      "explanation": "猜想是对问题的预先判断，之后要用实验证据来验证。"
+    },
+    {
+      "id": "lq-u01-l2-f34",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k031",
+      "level": 2,
+      "prompt": "探究蜡烛燃烧生成物时，下列做法最能提供证据的是？",
+      "options": [
+        "在火焰上方罩干冷烧杯，再倒入澄清石灰水观察",
+        "只观察蜡烛颜色",
+        "多点几支蜡烛"
+      ],
+      "answerIndex": 0,
+      "explanation": "干冷烧杯验证水，澄清石灰水验证二氧化碳，都有明显现象。"
+    },
+    {
+      "id": "lq-u01-l2-f35",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k031",
+      "level": 2,
+      "prompt": "小明猜想「蜡烛燃烧产生二氧化碳」，要验证应该？",
+      "options": [
+        "把内壁涂有澄清石灰水的烧杯罩在火焰上",
+        "闻一闻气味",
+        "看火焰颜色"
+      ],
+      "answerIndex": 0,
+      "explanation": "二氧化碳能使澄清石灰水变浑浊，可作验证。"
+    },
+    {
+      "id": "lq-u01-l2-f36",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k031",
+      "level": 2,
+      "prompt": "探究中要得到可靠结论，下列说法正确的是？",
+      "options": [
+        "实验要重复，并比较对照",
+        "做一次就够了",
+        "只要现象好看就行"
+      ],
+      "answerIndex": 0,
+      "explanation": "重复实验和对照可以减小偶然性，使结论更可靠。"
+    },
+    {
+      "id": "lq-u01-l2-f37",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k031",
+      "level": 2,
+      "prompt": "同学们的实验现象不同，最好的处理办法是？",
+      "options": [
+        "讨论、检查操作，找到差异的原因",
+        "选人多的一种",
+        "直接用老师的答案"
+      ],
+      "answerIndex": 0,
+      "explanation": "出现不同现象时要分析原因，这也是探究的过程。"
+    },
+    {
+      "id": "lq-u01-l2-f38",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k031",
+      "level": 2,
+      "prompt": "下列哪一步属于「收集证据」？",
+      "options": [
+        "记录实验中看到的现象和数据",
+        "写实验报告标题",
+        "猜想答案"
+      ],
+      "answerIndex": 0,
+      "explanation": "收集证据就是通过观察、测量得到现象和数据。"
+    },
+    {
+      "id": "lq-u01-l2-f39",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k031",
+      "level": 3,
+      "prompt": "探究「不同物质哪个燃烧得更旺」时，必须保持相同的是？",
+      "options": [
+        "氧气的浓度、点燃方式等其他条件",
+        "燃烧的物质种类",
+        "实验的人"
+      ],
+      "answerIndex": 0,
+      "explanation": "要比较不同物质，只能让物质不同，其他条件保持一致，才公平。"
+    },
+    {
+      "id": "lq-u01-l2-f40",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k031",
+      "level": 3,
+      "prompt": "某同学说「我觉得含铁的物质都会生锈，不用实验了」，这违背了科学探究的？",
+      "options": [
+        "要用证据支持结论",
+        "要先观察",
+        "要写报告"
+      ],
+      "answerIndex": 0,
+      "explanation": "科学结论需要实验证据，不能只靠感觉。"
+    },
+    {
+      "id": "lq-u01-l2-f41",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k031",
+      "level": 3,
+      "prompt": "下列哪一项不是科学探究中必需的环节？",
+      "options": [
+        "按答案凑数据",
+        "提出问题",
+        "设计实验"
+      ],
+      "answerIndex": 0,
+      "explanation": "科学探究必须真实记录数据，不能凑数据。"
+    },
+    {
+      "id": "lq-u01-l2-f42",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k031",
+      "level": 3,
+      "prompt": "为验证「温度越高，糖在水中溶解得越快」，应控制变化的因素是？",
+      "options": [
+        "水的温度",
+        "糖的种类",
+        "杯子的颜色"
+      ],
+      "answerIndex": 0,
+      "explanation": "要研究温度的影响，只改变温度，其他保持不变。"
+    },
+    {
+      "id": "lq-u01-l2-f43",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k031",
+      "level": 3,
+      "prompt": "下列实验记录中，属于「现象」的是？",
+      "options": [
+        "镁条燃烧发出耀眼的白光",
+        "镁条具有可燃性",
+        "镁条是银白色金属"
+      ],
+      "answerIndex": 0,
+      "explanation": "发出耀眼白光是燃烧时看到的现象；其他两项是性质或描述。"
+    },
+    {
+      "id": "lq-u02-l2-f01",
+      "lesson": "u02.l2",
+      "knowledgePointId": "chemistry.g9.v1.u02.k027",
+      "level": 1,
+      "prompt": "硫在氧气中燃烧，火焰的颜色是？",
+      "options": [
+        "明亮的蓝紫色",
+        "淡蓝色",
+        "黄色"
+      ],
+      "answerIndex": 0,
+      "explanation": "硫在空气中是淡蓝色火焰，在氧气中燃烧更剧烈，火焰是明亮的蓝紫色，并生成有刺激性气味的二氧化硫。"
+    },
+    {
+      "id": "lq-u02-l2-f02",
+      "lesson": "u02.l2",
+      "knowledgePointId": "chemistry.g9.v1.u02.k027",
+      "level": 2,
+      "prompt": "硫在氧气中燃烧的集气瓶底部要放少量水，目的是？",
+      "options": [
+        "吸收有毒的二氧化硫，防止污染空气",
+        "防止集气瓶炸裂",
+        "使硫燃烧更旺"
+      ],
+      "answerIndex": 0,
+      "explanation": "二氧化硫有刺激性气味且有毒，用水吸收；这个实验最好在通风橱中进行。"
+    },
+    {
+      "id": "lq-u02-l2-f03",
+      "lesson": "u02.l2",
+      "knowledgePointId": "chemistry.g9.v1.u02.k027",
+      "level": 3,
+      "prompt": "同学做硫燃烧实验，发现硫在空气中的火焰比在氧气中的微弱，说明？",
+      "options": [
+        "氧气浓度越大，燃烧越剧烈",
+        "空气中没有氧气",
+        "硫在空气中不能燃烧"
+      ],
+      "answerIndex": 0,
+      "explanation": "空气中氧气约占 21%，纯氧浓度更大，所以燃烧更剧烈。"
+    },
+    {
+      "id": "lq-u02-a1-f01",
+      "lesson": "u02.a1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k036",
+      "level": 1,
+      "prompt": "用高锰酸钾制取氧气，装药品后在试管口放一团棉花，目的是？",
+      "options": [
+        "防止加热时高锰酸钾粉末进入导管",
+        "防止氧气溢出",
+        "使试管受热均匀"
+      ],
+      "answerIndex": 0,
+      "explanation": "高锰酸钾粉末会随气流进入导管，堵塞或污染水槽，要放一团棉花。"
+    },
+    {
+      "id": "lq-u02-a1-f02",
+      "lesson": "u02.a1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k036",
+      "level": 1,
+      "prompt": "排水法收集氧气，什么时候开始收集比较合适？",
+      "options": [
+        "导管口气泡连续、均匀冒出时",
+        "刚一加热就收集",
+        "看到试管里有白烟时"
+      ],
+      "answerIndex": 0,
+      "explanation": "刚开始排出的是装置里的空气，等气泡连续均匀再收集，氧气才纯。"
+    },
+    {
+      "id": "lq-u02-a1-f03",
+      "lesson": "u02.a1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k036",
+      "level": 1,
+      "prompt": "给高锰酸钾加热前，试管口要略向下倾斜，是为了？",
+      "options": [
+        "防止冷凝水倒流使试管炸裂",
+        "使氧气更容易逸出",
+        "便于观察"
+      ],
+      "answerIndex": 0,
+      "explanation": "试管口略向下，加热时产生的水蒸气冷凝成水珠不会倒流到热的管底造成炸裂。"
+    },
+    {
+      "id": "lq-u02-a1-f04",
+      "lesson": "u02.a1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k036",
+      "level": 1,
+      "prompt": "下列制取氧气的操作顺序正确的是？",
+      "options": [
+        "检查气密性→装药品→加热→收集→移出导管→熄灭酒精灯",
+        "装药品→加热→检查气密性→收集",
+        "检查气密性→加热→装药品→收集"
+      ],
+      "answerIndex": 0,
+      "explanation": "应先检查气密性再装药品，收集完毕先把导管移出水面再熄灯。"
+    },
+    {
+      "id": "lq-u02-a1-f05",
+      "lesson": "u02.a1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 1,
+      "prompt": "实验结束时，应先？",
+      "options": [
+        "把导管移出水面，再熄灭酒精灯",
+        "熄灭酒精灯，再移出导管",
+        "同时进行"
+      ],
+      "answerIndex": 0,
+      "explanation": "先熄灯，试管内压强降低，水槽中的水会倒吸入热试管使其炸裂。"
+    },
+    {
+      "id": "lq-u02-a1-f06",
+      "lesson": "u02.a1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 1,
+      "prompt": "如果实验结束先熄灭酒精灯，可能发生的后果是？",
+      "options": [
+        "水倒吸，使热试管炸裂",
+        "氧气爆炸",
+        "酒精灯爆炸"
+      ],
+      "answerIndex": 0,
+      "explanation": "试管内气体冷却压强变小，水槽的水被吸入热的试管，引起炸裂。"
+    },
+    {
+      "id": "lq-u02-a1-f07",
+      "lesson": "u02.a1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k004",
+      "level": 1,
+      "prompt": "木炭在氧气中燃烧后，向集气瓶中倒入澄清石灰水并振荡，现象是？",
+      "options": [
+        "澄清石灰水变浑浊",
+        "石灰水变红",
+        "无变化"
+      ],
+      "answerIndex": 0,
+      "explanation": "木炭燃烧生成二氧化碳，能使澄清石灰水变浑浊。"
+    },
+    {
+      "id": "lq-u02-a1-f08",
+      "lesson": "u02.a1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k004",
+      "level": 1,
+      "prompt": "铁丝在氧气中燃烧的实验，集气瓶底要预先放少量水或细沙，目的是？",
+      "options": [
+        "防止高温熔化物溅落炸裂瓶底",
+        "吸收氧气",
+        "让铁丝燃烧更快"
+      ],
+      "answerIndex": 0,
+      "explanation": "燃烧生成的黑色熔化物温度很高，溅落会使瓶底炸裂。"
+    },
+    {
+      "id": "lq-u02-a1-f09",
+      "lesson": "u02.a1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k004",
+      "level": 1,
+      "prompt": "做铁丝燃烧实验时，铁丝没有燃烧，可能的原因是？",
+      "options": [
+        "铁丝表面有锈或氧气不纯、温度不够",
+        "集气瓶太干净",
+        "火柴太短"
+      ],
+      "answerIndex": 0,
+      "explanation": "铁丝要打磨光亮，氧气要较纯，并用火柴引燃升温，否则难以燃烧。"
+    },
+    {
+      "id": "lq-u02-a1-f10",
+      "lesson": "u02.a1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k036",
+      "level": 1,
+      "prompt": "制取氧气的装置检查气密性时，手握试管，导管口没有气泡，应该？",
+      "options": [
+        "检查装置连接处，重新连接后再检查",
+        "直接装药品",
+        "加大加热力度"
+      ],
+      "answerIndex": 0,
+      "explanation": "没有气泡说明漏气，必须先找到原因解决，再装药品。"
+    },
+    {
+      "id": "lq-u03-l1-f01",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k016",
+      "level": 1,
+      "prompt": "氢气在氯气中燃烧生成氯化氢，这个变化中，氢分子和氯分子？",
+      "options": [
+        "都分裂成原子",
+        "都保持不变",
+        "变成离子"
+      ],
+      "answerIndex": 0,
+      "explanation": "化学变化中分子分裂成原子，原子重新组合成新分子。"
+    },
+    {
+      "id": "lq-u03-l1-f02",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k016",
+      "level": 1,
+      "prompt": "氢气与氯气反应的微观过程中，没有改变的粒子是？",
+      "options": [
+        "氢原子和氯原子",
+        "氢分子",
+        "氯分子"
+      ],
+      "answerIndex": 0,
+      "explanation": "原子是化学变化中的最小粒子，种类和数目不变。"
+    },
+    {
+      "id": "lq-u03-l1-f03",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k016",
+      "level": 2,
+      "prompt": "氢气在氯气中燃烧，反应前后不变的是？",
+      "options": [
+        "原子的种类和数目",
+        "分子的种类",
+        "物质的种类"
+      ],
+      "answerIndex": 0,
+      "explanation": "化学反应只是原子重新组合，原子种类和数目不变。"
+    },
+    {
+      "id": "lq-u03-l1-f04",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k016",
+      "level": 2,
+      "prompt": "下列说法正确的是？",
+      "options": [
+        "氢分子和氯分子在反应中分成氢原子和氯原子，再结合成氯化氢分子",
+        "氢分子和氯分子直接合成氯化氢分子，不分开",
+        "氢原子变成了氯原子"
+      ],
+      "answerIndex": 0,
+      "explanation": "反应中分子先分成原子，原子再重新组合。"
+    },
+    {
+      "id": "lq-u03-l1-f05",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k016",
+      "level": 3,
+      "prompt": "从微观看，一个氢分子和一个氯分子反应，可以生成几个氯化氢分子？",
+      "options": [
+        "2 个",
+        "1 个",
+        "3 个"
+      ],
+      "answerIndex": 0,
+      "explanation": "氢分子含 2 个氢原子，氯分子含 2 个氯原子，重新组合成 2 个 HCl 分子。"
+    },
+    {
+      "id": "lq-u03-l2-f01",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k022",
+      "level": 1,
+      "prompt": "相对原子质量是以什么为标准确定的？",
+      "options": [
+        "碳 12 原子质量的 1/12",
+        "氢原子质量",
+        "氧原子质量"
+      ],
+      "answerIndex": 0,
+      "explanation": "国际上以碳 12 原子质量的 1/12 作标准。"
+    },
+    {
+      "id": "lq-u03-l2-f02",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k022",
+      "level": 2,
+      "prompt": "氧的相对原子质量是 16，意思是？",
+      "options": [
+        "一个氧原子的质量是碳 12 原子质量的 1/12 的 16 倍",
+        "一个氧原子质量是 16 g",
+        "氧原子里有 16 个中子"
+      ],
+      "answerIndex": 0,
+      "explanation": "相对原子质量是原子质量与标准的比值，没有单位（单位为「1」）。"
+    },
+    {
+      "id": "lq-u03-l2-f03",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k022",
+      "level": 3,
+      "prompt": "铁的相对原子质量是 56，铜是 64，则等质量的铁和铜，所含原子数更多的是？",
+      "options": [
+        "铁",
+        "铜",
+        "一样多"
+      ],
+      "answerIndex": 0,
+      "explanation": "相对原子质量越小，一个原子越轻，等质量时原子个数越多。"
+    },
+    {
+      "id": "lq-u03-l3-f01",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k029",
+      "level": 1,
+      "prompt": "铁的元素符号是？",
+      "options": [
+        "Fe",
+        "F",
+        "Ti"
+      ],
+      "answerIndex": 0,
+      "explanation": "铁的元素符号是 Fe，第一个字母大写，第二个小写。"
+    },
+    {
+      "id": "lq-u03-l3-f02",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k029",
+      "level": 2,
+      "prompt": "下列元素符号书写完全正确的一组是？",
+      "options": [
+        "Cu、Ca、Cl",
+        "cu、ca、Cl",
+        "CU、CA、CL"
+      ],
+      "answerIndex": 0,
+      "explanation": "元素符号第一个字母大写，第二个字母小写。"
+    },
+    {
+      "id": "lq-u03-l3-f03",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k029",
+      "level": 3,
+      "prompt": "「Mg」和「Hg」分别表示？",
+      "options": [
+        "镁和汞",
+        "汞和镁",
+        "镁和铝"
+      ],
+      "answerIndex": 0,
+      "explanation": "Mg 是镁，Hg 是汞，不要混淆。"
+    },
+    {
+      "id": "lq-u04-l2-f01",
+      "lesson": "u04.l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k020",
+      "level": 1,
+      "prompt": "下列属于氧化物的是？",
+      "options": [
+        "水（H₂O）",
+        "氧气（O₂）",
+        "氯酸钾（KClO₃）"
+      ],
+      "answerIndex": 0,
+      "explanation": "氧化物是由两种元素组成、其中一种是氧的化合物，水符合；氧气是单质；氯酸钾含三种元素。"
+    },
+    {
+      "id": "lq-u04-l2-f02",
+      "lesson": "u04.l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k020",
+      "level": 1,
+      "prompt": "下列属于单质的是？",
+      "options": [
+        "氢气",
+        "水",
+        "二氧化碳"
+      ],
+      "answerIndex": 0,
+      "explanation": "单质是由同种元素组成的纯净物，氢气只含氢元素。"
+    },
+    {
+      "id": "lq-u04-l3-f01",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k025",
+      "level": 1,
+      "prompt": "铝显 +3 价，氧显 −2 价，氧化铝的化学式是？",
+      "options": [
+        "Al₂O₃",
+        "AlO",
+        "Al₃O₂"
+      ],
+      "answerIndex": 0,
+      "explanation": "化合物中正负化合价代数和为 0：2×(+3)+3×(−2)=0。"
+    },
+    {
+      "id": "lq-u04-l3-f02",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k025",
+      "level": 2,
+      "prompt": "镁显 +2 价，氯显 −1 价，氯化镁的化学式是？",
+      "options": [
+        "MgCl₂",
+        "MgCl",
+        "Mg₂Cl"
+      ],
+      "answerIndex": 0,
+      "explanation": "2+2×(−1)=0，所以 1 个镁配 2 个氯。"
+    },
+    {
+      "id": "lq-u04-l3-f03",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k025",
+      "level": 3,
+      "prompt": "氧化钠中钠显 +1 价，氧显 −2 价，其化学式是？",
+      "options": [
+        "Na₂O",
+        "NaO",
+        "NaO₂"
+      ],
+      "answerIndex": 0,
+      "explanation": "2×(+1)+(−2)=0。"
+    },
+    {
+      "id": "lq-u04-l3-f04",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k028",
+      "level": 1,
+      "prompt": "水（H₂O）中氢元素的质量分数约为？",
+      "options": [
+        "11.1%",
+        "5.6%",
+        "88.9%"
+      ],
+      "answerIndex": 0,
+      "explanation": "2÷18×100%≈11.1%，氧约占 88.9%。"
+    },
+    {
+      "id": "lq-u04-l3-f05",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k028",
+      "level": 2,
+      "prompt": "二氧化碳（CO₂）中碳元素的质量分数是？",
+      "options": [
+        "约 27.3%",
+        "约 50%",
+        "约 12%"
+      ],
+      "answerIndex": 0,
+      "explanation": "12÷44×100%≈27.3%。"
+    },
+    {
+      "id": "lq-u04-l3-f06",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k032",
+      "level": 1,
+      "prompt": "在化合物里，金属元素通常显？",
+      "options": [
+        "正价",
+        "负价",
+        "零价"
+      ],
+      "answerIndex": 0,
+      "explanation": "金属元素在化合物中通常显正价，非金属常显负价。"
+    },
+    {
+      "id": "lq-u04-l3-f07",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k032",
+      "level": 2,
+      "prompt": "单质中元素的化合价是？",
+      "options": [
+        "0",
+        "+1",
+        "−1"
+      ],
+      "answerIndex": 0,
+      "explanation": "单质里元素的化合价为 0，如 O₂ 中的 O。"
+    },
+    {
+      "id": "lq-u04-l3-f08",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k032",
+      "level": 3,
+      "prompt": "氯化钠（NaCl）中钠显 +1 价，则氯显？",
+      "options": [
+        "−1 价",
+        "+1 价",
+        "0 价"
+      ],
+      "answerIndex": 0,
+      "explanation": "化合物中正负价总和为 0，所以氯为 −1。"
+    },
+    {
+      "id": "lq-u04-a2-f01",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k030",
+      "level": 1,
+      "prompt": "电解水时，正极产生的气体是？",
+      "options": [
+        "氧气",
+        "氢气",
+        "氮气"
+      ],
+      "answerIndex": 0,
+      "explanation": "正极产生氧气，负极产生氢气，体积比约 1∶2。"
+    },
+    {
+      "id": "lq-u04-a2-f02",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k030",
+      "level": 1,
+      "prompt": "检验电解水负极产生的气体，现象是？",
+      "options": [
+        "气体能燃烧，发出淡蓝色火焰",
+        "木条复燃",
+        "使澄清石灰水变浑浊"
+      ],
+      "answerIndex": 0,
+      "explanation": "负极是氢气，具有可燃性，淡蓝色火焰。"
+    },
+    {
+      "id": "lq-u04-a2-f03",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k030",
+      "level": 1,
+      "prompt": "电解水时，通常在水中加入少量硫酸钠或氢氧化钠，目的是？",
+      "options": [
+        "使水更容易导电，反应更快",
+        "使水变成其他物质",
+        "增加氢气产量"
+      ],
+      "answerIndex": 0,
+      "explanation": "纯水几乎不导电，加入少量硫酸钠等物质可以使水更容易导电。"
+    },
+    {
+      "id": "lq-u04-a2-f04",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k030",
+      "level": 1,
+      "prompt": "在氢气燃烧的火焰上方罩一个干冷烧杯，观察到杯壁出现？",
+      "options": [
+        "水雾",
+        "黑烟",
+        "白色粉末"
+      ],
+      "answerIndex": 0,
+      "explanation": "氢气燃烧生成水，水蒸气在冷烧杯壁上凝成水雾。"
+    },
+    {
+      "id": "lq-u04-a2-f05",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k030",
+      "level": 1,
+      "prompt": "由电解水和氢气燃烧的实验可以得出，水是由什么组成的？",
+      "options": [
+        "氢元素和氧元素",
+        "氢气和氧气",
+        "氢分子和氧分子"
+      ],
+      "answerIndex": 0,
+      "explanation": "水通电分解为氢气和氧气，说明水由氢元素和氧元素组成（不是由氢气和氧气组成）。"
+    },
+    {
+      "id": "lq-u05-l2-f01",
+      "lesson": "u05.l2",
+      "knowledgePointId": "chemistry.g9.v1.u05.k016",
+      "level": 1,
+      "prompt": "配平 H₂+O₂ → H₂O，正确的系数是？",
+      "options": [
+        "2、1、2",
+        "1、1、1",
+        "1、2、2"
+      ],
+      "answerIndex": 0,
+      "explanation": "氧原子最小公倍数为 2，得 2H₂+O₂=2H₂O。"
+    },
+    {
+      "id": "lq-u05-l2-f02",
+      "lesson": "u05.l2",
+      "knowledgePointId": "chemistry.g9.v1.u05.k016",
+      "level": 2,
+      "prompt": "配平 Mg+O₂ → MgO，正确的是？",
+      "options": [
+        "2Mg+O₂=2MgO",
+        "Mg+O₂=MgO",
+        "Mg+2O₂=2MgO"
+      ],
+      "answerIndex": 0,
+      "explanation": "氧原子左边 2 个，右边配 2 个 MgO，再配镁 2 个。"
+    },
+    {
+      "id": "lq-u05-l2-f03",
+      "lesson": "u05.l2",
+      "knowledgePointId": "chemistry.g9.v1.u05.k016",
+      "level": 2,
+      "prompt": "用最小公倍数法配平 P+O₂ → P₂O₅，氧原子个数的最小公倍数是？",
+      "options": [
+        "10",
+        "5",
+        "2"
+      ],
+      "answerIndex": 0,
+      "explanation": "氧原子 2 和 5 的最小公倍数是 10，得 4P+5O₂=2P₂O₅。"
+    },
+    {
+      "id": "lq-u05-l2-f04",
+      "lesson": "u05.l2",
+      "knowledgePointId": "chemistry.g9.v1.u05.k016",
+      "level": 3,
+      "prompt": "配平 Fe+O₂ → Fe₃O₄，系数依次是？",
+      "options": [
+        "3、2、1",
+        "1、1、1",
+        "2、3、1"
+      ],
+      "answerIndex": 0,
+      "explanation": "氧原子 2 和 4 的最小公倍数是 4，氧分子前配 2，Fe₃O₄ 前配 1，铁配 3。"
+    },
+    {
+      "id": "lq-u05-l2-f05",
+      "lesson": "u05.l2",
+      "knowledgePointId": "chemistry.g9.v1.u05.k016",
+      "level": 3,
+      "prompt": "配平 KClO₃ → KCl + O₂，系数依次是？",
+      "options": [
+        "2、2、3",
+        "1、1、1",
+        "2、1、3"
+      ],
+      "answerIndex": 0,
+      "explanation": "氧原子 3 与 2 的最小公倍数是 6：2KClO₃=2KCl+3O₂。"
+    },
+    {
+      "id": "lq-u06-l1-f01",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k018",
+      "level": 1,
+      "prompt": "金刚石的物理性质是？",
+      "options": [
+        "无色透明，硬度很大",
+        "灰黑色，很软",
+        "能导电，很滑"
+      ],
+      "answerIndex": 0,
+      "explanation": "金刚石无色透明，是天然存在的最硬的物质。"
+    },
+    {
+      "id": "lq-u06-l1-f02",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k018",
+      "level": 2,
+      "prompt": "下列用途中，利用金刚石硬度大的是？",
+      "options": [
+        "切割玻璃、制钻头",
+        "作电极",
+        "作铅笔芯"
+      ],
+      "answerIndex": 0,
+      "explanation": "硬度大可以切割玻璃、制钻头；电极与铅笔芯是石墨的用途。"
+    },
+    {
+      "id": "lq-u06-l1-f03",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k019",
+      "level": 1,
+      "prompt": "石墨可用作电极材料，是因为石墨？",
+      "options": [
+        "能导电",
+        "硬度大",
+        "无色透明"
+      ],
+      "answerIndex": 0,
+      "explanation": "石墨有良好的导电性，且熔点高，可作电极。"
+    },
+    {
+      "id": "lq-u06-l1-f04",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k019",
+      "level": 2,
+      "prompt": "铅笔芯可以在纸上留下痕迹，是因为石墨？",
+      "options": [
+        "质软、呈深灰色",
+        "硬度大",
+        "能导电"
+      ],
+      "answerIndex": 0,
+      "explanation": "石墨很软，在纸上划过留下深灰色痕迹。"
+    },
+    {
+      "id": "lq-u06-l1-f05",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k019",
+      "level": 3,
+      "prompt": "金刚石和石墨物理性质差异很大，原因是？",
+      "options": [
+        "碳原子的排列方式不同",
+        "组成元素不同",
+        "是不同的原子"
+      ],
+      "answerIndex": 0,
+      "explanation": "它们都由碳元素组成，但碳原子排列方式不同，性质差异很大。"
+    },
+    {
+      "id": "lq-u06-a3-f01",
+      "lesson": "u06.a3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k035",
+      "level": 1,
+      "prompt": "向放有高低两支燃着蜡烛的烧杯中倾倒二氧化碳，现象是？",
+      "options": [
+        "下面的蜡烛先熄灭，上面的后熄灭",
+        "上面的先熄灭",
+        "两支同时熄灭"
+      ],
+      "answerIndex": 0,
+      "explanation": "二氧化碳密度比空气大，先沉在底部，使下面的蜡烛先熄灭。"
+    },
+    {
+      "id": "lq-u06-a3-f02",
+      "lesson": "u06.a3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k035",
+      "level": 1,
+      "prompt": "向紫色石蕊溶液中通入二氧化碳，溶液变？",
+      "options": [
+        "红色",
+        "蓝色",
+        "无色"
+      ],
+      "answerIndex": 0,
+      "explanation": "二氧化碳与水反应生成碳酸，碳酸使紫色石蕊溶液变红。"
+    },
+    {
+      "id": "lq-u06-a3-f03",
+      "lesson": "u06.a3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k035",
+      "level": 1,
+      "prompt": "上述变红的石蕊溶液，加热后又变回紫色，说明？",
+      "options": [
+        "碳酸不稳定，受热易分解",
+        "石蕊变质了",
+        "二氧化碳不溶于水"
+      ],
+      "answerIndex": 0,
+      "explanation": "碳酸受热分解出二氧化碳和水，酸性消失，溶液恢复紫色。"
+    },
+    {
+      "id": "lq-u06-a3-f04",
+      "lesson": "u06.a3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k035",
+      "level": 1,
+      "prompt": "证明汽水中含有二氧化碳，可以？",
+      "options": [
+        "把汽水产生的气体通入澄清石灰水，看是否变浑浊",
+        "闻一闻",
+        "尝一尝"
+      ],
+      "answerIndex": 0,
+      "explanation": "二氧化碳能使澄清石灰水变浑浊，这是它的特征反应。"
+    },
+    {
+      "id": "lq-u06-a3-f05",
+      "lesson": "u06.a3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k035",
+      "level": 1,
+      "prompt": "上述倾倒二氧化碳的实验，能证明二氧化碳的哪两个性质？",
+      "options": [
+        "密度比空气大，不燃烧也不支持燃烧",
+        "能溶于水，有酸性",
+        "无色无味，能供给呼吸"
+      ],
+      "answerIndex": 0,
+      "explanation": "蜡烛熄灭说明不支持燃烧；低处先熄灭说明密度比空气大。"
     }
   ]
 }
