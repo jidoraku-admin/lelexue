@@ -689,24 +689,29 @@ class _MathEntryState extends State<MathEntry> {
     final tool = spec.tool!;
     final st = table.statusFor(spec.unitNo, _ledger.level);
     final open = st == null || st.unlocked;
-    return IconButton(
-      key: Key('tool-button-${spec.unitNo}'),
-      tooltip: open ? tool.name : st.lockedHint,
-      icon: Icon(open ? Icons.handyman : Icons.lock),
-      onPressed: () {
-        final cur = table.statusFor(spec.unitNo, _ledger.level);
-        if (cur != null && !cur.unlocked) {
-          ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-            mathToast(
-              '${tool.name}：${cur.lockedHint}',
-              key: const Key('tool-locked-toast'),
-            ),
-          );
-          return;
-        }
-        Navigator.of(context)
-            .push(MaterialPageRoute(builder: (_) => ToolPage(tool: tool)));
-      },
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: ActionChip(
+        key: Key('tool-button-${spec.unitNo}'),
+        tooltip: open ? tool.name : st.lockedHint,
+        avatar: Icon(open ? Icons.handyman : Icons.lock, size: 16),
+        label: const Text('学习工具'),
+        visualDensity: VisualDensity.compact,
+        onPressed: () {
+          final cur = table.statusFor(spec.unitNo, _ledger.level);
+          if (cur != null && !cur.unlocked) {
+            ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+              mathToast(
+                '${tool.name}：${cur.lockedHint}',
+                key: const Key('tool-locked-toast'),
+              ),
+            );
+            return;
+          }
+          Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => ToolPage(tool: tool)));
+        },
+      ),
     );
   }
 
@@ -839,15 +844,13 @@ class _MathEntryState extends State<MathEntry> {
   }
 
   /// 本册课数（含综合与实践拓展课，共 40 课）与已完成课数（学完且练到 1★）。
-  int get _totalLessons => [
-    for (final u in mathUnitManifest)
-      ...lessonsOfUnit(u.unitNo),
-  ].length;
+  int get _totalLessons =>
+      [for (final u in mathUnitManifest) ...lessonsOfUnit(u.unitNo)].length;
 
-  int get _learnedLessons => [
-    for (final u in mathUnitManifest)
-      ...lessonsOfUnit(u.unitNo),
-  ].where(_lessonDone).length;
+  int get _learnedLessons =>
+      [for (final u in mathUnitManifest) ...lessonsOfUnit(u.unitNo)]
+          .where(_lessonDone)
+          .length;
 
   /// 数学横幅上的深色字（在浅薄荷底与白色底衬上 ≥ 4.5:1，实测约 11:1）。
   static const Color _bannerInk = Color(0xFF0F3D2E);
@@ -885,39 +888,41 @@ class _MathEntryState extends State<MathEntry> {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),
         child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (total > 0) ...[
-            ClipRRect(
-              borderRadius: BorderRadius.circular(5),
-              child: Stack(
-                children: [
-                  Container(
-                    height: 10,
-                    color: bg == null ? const Color(0x4DFFFFFF) : const Color(0x330F3D2E),
-                  ),
-                  FractionallySizedBox(
-                    widthFactor: (done / total).clamp(0.0, 1.0),
-                    child: Container(height: 10, color: ink),
-                  ),
-                ],
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (total > 0) ...[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(5),
+                child: Stack(
+                  children: [
+                    Container(
+                      height: 10,
+                      color: bg == null
+                          ? const Color(0x4DFFFFFF)
+                          : const Color(0x330F3D2E),
+                    ),
+                    FractionallySizedBox(
+                      widthFactor: (done / total).clamp(0.0, 1.0),
+                      child: Container(height: 10, color: ink),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+            ],
+            Align(
+              alignment: Alignment.centerLeft,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 360),
+                child: LxButton.secondary(
+                  key: const Key('math-continue'),
+                  label: done > 0 || _learned.isNotEmpty ? '继续学习' : '开始学习',
+                  onPressed: _openContinue,
+                ),
               ),
             ),
-            const SizedBox(height: 14),
           ],
-          Align(
-            alignment: Alignment.centerLeft,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 360),
-              child: LxButton.secondary(
-                key: const Key('math-continue'),
-                label: done > 0 || _learned.isNotEmpty ? '继续学习' : '开始学习',
-                onPressed: _openContinue,
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
       ),
     );
   }
@@ -992,9 +997,7 @@ class _MathEntryState extends State<MathEntry> {
                           ? Icons.check_circle_rounded
                           : Icons.radio_button_unchecked_rounded,
                       size: 20,
-                      color: _lessonDone(l)
-                          ? color
-                          : LxColors.textSecondary,
+                      color: _lessonDone(l) ? color : LxColors.textSecondary,
                     ),
                     const SizedBox(width: 8),
                     Expanded(
