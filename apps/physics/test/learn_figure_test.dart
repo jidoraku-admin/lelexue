@@ -13,7 +13,7 @@ void main() {
       for (final l in ls) {
         for (final s in l.screens) {
           expect(s.hasVisual, isTrue, reason: l.lessonId);
-          if (s.figure != null) {
+          if (s.figure != null && !s.figure!.startsWith('code:')) {
             expect(
               File('assets/pep/g8a/${s.figure}').existsSync(),
               isTrue,
