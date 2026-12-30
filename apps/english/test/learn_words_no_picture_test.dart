@@ -46,7 +46,7 @@ void main() {
       for (final s in sc.screens) {
         for (final a in learnPictureAssets(s, sc.lessonId)) {
           final slug = a.split('/').last.replaceAll('.svg', '');
-          expect(noPictureWords.contains(slug), isFalse, reason: '$a');
+          expect(noPictureWords.contains(slug), isFalse, reason: a);
         }
       }
     }
