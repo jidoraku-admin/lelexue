@@ -95,9 +95,7 @@ void main() {
 
   testWidgets('听写结算：列出要再练的字，「再练这几个字」只重来这几个', (t) async {
     await t.pumpWidget(
-      MaterialApp(
-        home: DictationPage(cards: [_c('清', '清水'), _c('晴', '晴天')]),
-      ),
+      MaterialApp(home: DictationPage(cards: [_c('清', '清水'), _c('晴', '晴天')])),
     );
     await _round(t, correct: false); // 清
     await _round(t, correct: true); // 晴
@@ -116,33 +114,36 @@ void main() {
   });
 
   for (final size in const [Size(360, 640), Size(390, 844)]) {
-    testWidgets('听写「对」一步 ${size.width.toInt()}×${size.height.toInt()}：写对了/再看看固定在底部、完整可点', (t) async {
-      t.view.physicalSize = size;
-      t.view.devicePixelRatio = 1;
-      addTearDown(t.view.reset);
-      await t.pumpWidget(
-        MaterialApp(home: DictationPage(cards: [_c('清', '清水')])),
-      );
-      await t.tap(find.byKey(const ValueKey('dictation-to-write')));
-      await t.pump();
-      await t.tap(find.byKey(const ValueKey('dictation-written')));
-      await t.pump();
-      for (final k in ['dictation-right', 'dictation-again']) {
-        final r = t.getRect(find.byKey(ValueKey(k)));
-        expect(r.bottom, lessThanOrEqualTo(size.height), reason: k);
-        expect(r.top, greaterThanOrEqualTo(0), reason: k);
-        expect(r.height, greaterThan(30), reason: k);
-        // 固定在滚动区外：内容再长也不会把按钮顶出屏幕或压在底栏下。
-        expect(
-          find.ancestor(
-            of: find.byKey(ValueKey(k)),
-            matching: find.byType(SingleChildScrollView),
-          ),
-          findsNothing,
-          reason: k,
+    testWidgets(
+      '听写「对」一步 ${size.width.toInt()}×${size.height.toInt()}：写对了/再看看固定在底部、完整可点',
+      (t) async {
+        t.view.physicalSize = size;
+        t.view.devicePixelRatio = 1;
+        addTearDown(t.view.reset);
+        await t.pumpWidget(
+          MaterialApp(home: DictationPage(cards: [_c('清', '清水')])),
         );
-      }
-    });
+        await t.tap(find.byKey(const ValueKey('dictation-to-write')));
+        await t.pump();
+        await t.tap(find.byKey(const ValueKey('dictation-written')));
+        await t.pump();
+        for (final k in ['dictation-right', 'dictation-again']) {
+          final r = t.getRect(find.byKey(ValueKey(k)));
+          expect(r.bottom, lessThanOrEqualTo(size.height), reason: k);
+          expect(r.top, greaterThanOrEqualTo(0), reason: k);
+          expect(r.height, greaterThan(30), reason: k);
+          // 固定在滚动区外：内容再长也不会把按钮顶出屏幕或压在底栏下。
+          expect(
+            find.ancestor(
+              of: find.byKey(ValueKey(k)),
+              matching: find.byType(SingleChildScrollView),
+            ),
+            findsNothing,
+            reason: k,
+          );
+        }
+      },
+    );
   }
 
   testWidgets('CH-213：只给 onSpeakChar 也出喇叭，点一下读出要写的那个字', (t) async {

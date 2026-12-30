@@ -3015,6 +3015,7 @@
           "河水"
         ],
         "answerIndex": 0,
+        "why": "短文说“树叶沙沙作响”，发出声音的是树叶。",
         "knowledgePoints": [
           "chinese.g3.v1.u07.k211"
         ]
@@ -3028,6 +3029,7 @@
           "小鱼"
         ],
         "answerIndex": 1,
+        "why": "短文说“小鸟站在树枝上唱歌”，站在树枝上唱歌的是小鸟。",
         "knowledgePoints": [
           "chinese.g3.v1.u07.k211"
         ]
@@ -3041,6 +3043,7 @@
           "蝉"
         ],
         "answerIndex": 0,
+        "why": "短文说“池塘里的青蛙也跟着呱呱地叫”，所以是青蛙。",
         "knowledgePoints": [
           "chinese.g3.v1.u07.k211"
         ]
@@ -3054,19 +3057,21 @@
           "夜晚的星空"
         ],
         "answerIndex": 0,
+        "why": "短文写了树叶沙沙响、小鸟唱歌、青蛙呱呱叫，都是清晨大自然里的声音。",
         "knowledgePoints": [
           "chinese.g3.v1.u07.k211"
         ]
       },
       {
         "id": "r5",
-        "question": "下面哪一句最生动，值得摘抄积累？",
+        "question": "下面哪一句写得更具体、更生动，值得摘抄积累？",
         "options": [
           "小鸟站在树枝上唱歌",
           "树林里有鸟",
           "天亮了"
         ],
         "answerIndex": 0,
+        "why": "“小鸟站在树枝上唱歌”写出了小鸟的动作，让人好像看见了，比“树林里有鸟”“天亮了”更具体、更生动。",
         "knowledgePoints": [
           "chinese.g3.v1.u07.k211"
         ]
@@ -3080,6 +3085,7 @@
           "写出了数量"
         ],
         "answerIndex": 1,
+        "why": "“沙沙”是听到的声音，这句话写出了听到的声音，让人好像听见了树叶响。",
         "knowledgePoints": [
           "chinese.g3.v1.u07.k211"
         ]
@@ -3093,6 +3099,7 @@
           "摘抄在本子上，并写下喜欢的原因"
         ],
         "answerIndex": 2,
+        "why": "摘抄时把句子抄在本子上，再写下喜欢的原因，才能记住并学会用；只看一遍或只抄题目都积累不了。",
         "knowledgePoints": [
           "chinese.g3.v1.u07.k211"
         ]
