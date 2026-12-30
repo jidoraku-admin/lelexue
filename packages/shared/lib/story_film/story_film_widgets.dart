@@ -158,7 +158,7 @@ class _StoryFilmPlayerState extends State<StoryFilmPlayer> {
     try {
       final b = widget.backendFactory();
       _backend = b;
-      await b.open(uri); // 只打开，不播放
+      await b.open(uri).timeout(kFilmOpenTimeout); // 只打开，不播放
       if (!mounted) return;
       b.addListener(_onTick);
       setState(() => _ready = true);
@@ -172,6 +172,21 @@ class _StoryFilmPlayerState extends State<StoryFilmPlayer> {
     _failed = true;
     if (mounted) setState(() {});
     widget.onFallback();
+  }
+
+  /// 片子打不开时点「重试」：丢掉旧后端，重新打开。
+  void _retry() {
+    final old = _backend;
+    if (old != null) {
+      old.removeListener(_onTick);
+      old.dispose();
+      _backend = null;
+    }
+    setState(() {
+      _failed = false;
+      _ready = false;
+    });
+    _open();
   }
 
   void _onTick() {
@@ -204,7 +219,25 @@ class _StoryFilmPlayerState extends State<StoryFilmPlayer> {
   @override
   Widget build(BuildContext context) {
     final b = _backend;
-    if (_failed || !_ready || b == null) {
+    if (_failed) {
+      // 打不开时收起成一行提示加「重试」，不占满首屏。
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(children: [
+          const Expanded(
+            child: Text('片子暂时打不开，可以重试。',
+                key: Key('storyFilmOpenFailed'),
+                style: TextStyle(fontSize: 16, color: LxColors.text)),
+          ),
+          LxButton.secondary(
+              key: const Key('storyFilmRetry'),
+              label: '重试',
+              expand: false,
+              onPressed: _retry),
+        ]),
+      );
+    }
+    if (!_ready || b == null) {
       return const Center(child: CircularProgressIndicator());
     }
     final pos = b.position;
