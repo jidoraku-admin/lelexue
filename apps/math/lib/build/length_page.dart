@@ -14,6 +14,7 @@ import '../mastery/mastery_tracker.dart';
 import 'build_button_theme.dart';
 import 'math_settlement.dart';
 import 'length_judge.dart';
+import 'math_verdict.dart';
 
 // —— 数据与判定规则在 length_judge.dart（#2758），此处只做按比例画条块与反馈文案 ——
 const Map<String, String> lengthBarLabel = {
@@ -634,10 +635,15 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
                   if (_feedback != null) ...[
                     const SizedBox(height: 8),
                     MathEnsureVisible(
-                      child: Text(
-                        _feedback!,
-                        key: const Key('length-feedback'),
-                      ),
+                      child: (_missed || _completed)
+                          ? MathVerdict(
+                              ok: !_missed,
+                              child: Text(
+                                _feedback!,
+                                key: const Key('length-feedback'),
+                              ),
+                            )
+                          : Text(_feedback!, key: const Key('length-feedback')),
                     ),
                   ],
                   if (hint != null)

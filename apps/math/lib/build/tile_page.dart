@@ -252,6 +252,10 @@ class _TilePracticePageState extends State<TilePracticePage> {
                       ),
                     ),
                   ),
+                  // MA-302：棋盘和待摆拼块之间留出间隔和一条细线，剩下的块不再像棋盘多出的一格。
+                  const SizedBox(height: 8),
+                  const Divider(height: 1, thickness: 1),
+                  const SizedBox(height: 8),
                   // MA-109：拼块排成一行，太宽时整体缩小，不再上下堆成 L 形。
                   // MA-138：块全放下后这一行也占着原高度，下面的按钮不位移。
                   SizedBox(
@@ -615,7 +619,7 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
         Padding(
           padding: EdgeInsets.only(top: compact ? 4 : 12),
           child: Text(
-            '第 ${_index + 1} / ${widget.items.length} 关',
+            '第 ${_index + 1} / ${widget.items.length} 题',
             key: const Key('tile-progress'),
           ),
         ),
@@ -650,7 +654,7 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
                       _solved = false;
                     }),
                     child: Text(
-                      _index + 1 >= widget.items.length ? '完成' : '下一关',
+                      _index + 1 >= widget.items.length ? '完成' : '下一题',
                     ),
                   ),
                 )
