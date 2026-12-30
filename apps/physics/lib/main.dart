@@ -149,15 +149,25 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
       title: _pageTitle(),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
-      // 此前这一关没有「报告问题」入口。单元、课取当前学习位置，题号作页面标识。
-      report: physicsReportButton(
-        targetId: 'p1_ruler',
-        kind: FeedbackTargetKind.game,
-        sceneId: () => _finished ? 'p1:summary' : 'p1:q${_index + 1}',
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: _finished ? _buildSummary() : _buildQuestion(),
+      // 此前这一关没有「报告问题」入口。放在顶栏会挤得标题（PH-IN-44，390 宽不许截断）换行，
+      // 所以放在内容区右上角。单元、课取当前学习位置，题号作页面标识。
+      body: Column(
+        children: [
+          Align(
+            alignment: Alignment.centerRight,
+            child: physicsReportButton(
+              targetId: 'p1_ruler',
+              kind: FeedbackTargetKind.game,
+              sceneId: () => _finished ? 'p1:summary' : 'p1:q${_index + 1}',
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: _finished ? _buildSummary() : _buildQuestion(),
+            ),
+          ),
+        ],
       ),
     );
   }
