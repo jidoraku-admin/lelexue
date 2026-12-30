@@ -201,4 +201,27 @@ void main() {
     );
     expect(sv.position.pixels, 0);
   });
+
+  testWidgets('宽屏 1905×840：分步演示画布限宽 560，不把「动一动」顶出屏幕', (t) async {
+    _size(t, 1905, 840);
+    final lesson = LearnLesson('math.g3.v1.u05.l01', const [
+      LearnScreen(type: 'demo', text: '点「动一动」，看线段、射线、直线。'),
+    ]);
+    await t.pumpWidget(
+      MaterialApp(
+        home: LearnPage(
+          title: '学',
+          lesson: lesson,
+          onLearned: () {},
+          speaker: _Speaker(),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('frames-demo')), findsOneWidget);
+    final w = t.getSize(find.byKey(const Key('frames-demo'))).width;
+    expect(w, lessThanOrEqualTo(560));
+    final act = t.getRect(find.byKey(const Key('learn-demo-act')));
+    expect(act.bottom, lessThan(840 - 70));
+  });
 }

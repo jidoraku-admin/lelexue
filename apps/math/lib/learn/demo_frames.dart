@@ -158,6 +158,17 @@ class DemoFramesDemo extends StatelessWidget {
   Widget build(BuildContext context) {
     final i = demoFrameIndex(frames.length, step);
     final f = frames[i];
+    // MA-300：宽屏上演示画布限宽 560（原来铺满 1040 宽、490 高，把文字和「动一动」顶出第一屏）。
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 560),
+        child: _frames(i, f),
+      ),
+    );
+  }
+
+  Widget _frames(int i, DemoFrame f) {
     return Column(
       key: const Key('frames-demo'),
       crossAxisAlignment: CrossAxisAlignment.start,
