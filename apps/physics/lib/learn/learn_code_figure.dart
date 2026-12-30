@@ -2,6 +2,12 @@
 // 用于要求刻度、读数精确的图（尺子等），不能用插画代替（见 docs/planning/physics-visual-audit.md）。
 import 'package:material_ui/material_ui.dart';
 
+import 'figures/ch01_figures.dart';
+import 'figures/ch02_figures.dart';
+import 'figures/ch03_figures.dart';
+import 'figures/ch04_figures.dart';
+import 'figures/ch05_figures.dart';
+import 'figures/ch06_figures.dart';
 import 'learn_sim_ch01.dart';
 
 const String kCodeFigurePrefix = 'code:';
@@ -9,12 +15,18 @@ const String kCodeFigurePrefix = 'code:';
 bool isCodeFigure(String? figure) =>
     figure != null && figure.startsWith(kCodeFigurePrefix);
 
-/// 名字未登记时返回空盒子，不抛错。
+/// 名字未登记时返回空盒子，不抛错。各章的图登记在 figures/chNN_figures.dart。
+final Map<String, Widget Function()> _all = {
+  'ch01_ruler_read': () => const LearnRulerReadSim(),
+  ...ch01CodeFigures,
+  ...ch02CodeFigures,
+  ...ch03CodeFigures,
+  ...ch04CodeFigures,
+  ...ch05CodeFigures,
+  ...ch06CodeFigures,
+};
+
 Widget learnCodeFigure(String figure) {
-  switch (figure.substring(kCodeFigurePrefix.length)) {
-    case 'ch01_ruler_read':
-      return const LearnRulerReadSim();
-    default:
-      return const SizedBox.shrink();
-  }
+  final f = _all[figure.substring(kCodeFigurePrefix.length)];
+  return f == null ? const SizedBox.shrink() : f();
 }
