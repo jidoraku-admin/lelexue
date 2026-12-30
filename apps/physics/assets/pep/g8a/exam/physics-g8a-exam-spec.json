@@ -1,0 +1,1199 @@
+{
+ "editionId": "pep",
+ "volume": "g8a",
+ "midtermUnitIds": [
+  "ch01",
+  "ch02",
+  "ch03"
+ ],
+ "units": [
+  {
+   "unitId": "ch01",
+   "title": "第 1 章 机械运动",
+   "points": [
+    {
+     "kpId": "physics.g8.v1.u01.k010",
+     "name": "物理量、单位；测量就是与标准量比较",
+     "lessonId": "ch01-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k011",
+     "name": "长度单位 m 及 km/dm/cm/mm/μm/nm 的换算",
+     "lessonId": "ch01-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k012",
+     "name": "用刻度尺前先看零刻线、量程、分度值",
+     "lessonId": "ch01-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k013",
+     "name": "刻度尺的使用规则：零刻线对准一端、刻线紧靠且平行、视线正对刻线、记录数值并注明单位",
+     "lessonId": "ch01-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k014",
+     "name": "用身体部位估测长度（想想议议）",
+     "lessonId": "ch01-l1",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k015",
+     "name": "时间单位 s、h、min 及换算（1 h=60 min，1 min=60 s）",
+     "lessonId": "ch01-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k016",
+     "name": "钟表、秒表及古今计时工具；用秒表测时间（实验）",
+     "lessonId": "ch01-l1",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k017",
+     "name": "误差：定义；多次测量求平均值、精密工具、改进方法可减小；误差不是错误",
+     "lessonId": "ch01-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k018",
+     "name": "国际单位制（科学世界）",
+     "lessonId": "ch01-l1",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k019",
+     "name": "机械运动：位置随时间的变化",
+     "lessonId": "ch01-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k020",
+     "name": "参照物的定义；以参照物判断运动或静止",
+     "lessonId": "ch01-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k021",
+     "name": "参照物可任选；参照物不同结论一般不同",
+     "lessonId": "ch01-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k022",
+     "name": "运动和静止的相对性（含相对静止）",
+     "lessonId": "ch01-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k023",
+     "name": "比较运动快慢的两种方法（同时间比路程、同路程比时间）",
+     "lessonId": "ch01-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k024",
+     "name": "速度的定义（路程与时间之比）、v=s/t、物理意义",
+     "lessonId": "ch01-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k025",
+     "name": "速度单位 m/s、km/h，1 m/s=3.6 km/h",
+     "lessonId": "ch01-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k026",
+     "name": "直线运动与曲线运动的分类",
+     "lessonId": "ch01-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k027",
+     "name": "匀速直线运动",
+     "lessonId": "ch01-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k028",
+     "name": "变速直线运动",
+     "lessonId": "ch01-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k029",
+     "name": "平均速度（变速运动的粗略描述）",
+     "lessonId": "ch01-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k030",
+     "name": "速度计算的格式（公式、代入、单位）与例题",
+     "lessonId": "ch01-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k031",
+     "name": "辨析“两地车程 1 小时”（想想议议）",
+     "lessonId": "ch01-l3",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k032",
+     "name": "测平均速度要测路程和时间（原理）",
+     "lessonId": "ch01-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k033",
+     "name": "区间测速的原理",
+     "lessonId": "ch01-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k034",
+     "name": "实验：斜面小车，测全程与上半段平均速度",
+     "lessonId": "ch01-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k035",
+     "name": "下半段平均速度的求法（不能从中部释放，想想议议）",
+     "lessonId": "ch01-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u01.k036",
+     "name": "拓展实验：传感器测速；科学世界：超声波测距",
+     "lessonId": "ch01-l4",
+     "kpClass": "C"
+    }
+   ]
+  },
+  {
+   "unitId": "ch02",
+   "title": "第 2 章 声现象",
+   "points": [
+    {
+     "kpId": "physics.g8.v1.u02.k010",
+     "name": "声音由物体振动产生",
+     "lessonId": "ch02-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k011",
+     "name": "声音的记录与重现（唱片、磁带、存储卡）",
+     "lessonId": "ch02-l1",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k012",
+     "name": "声音传播需要介质，真空不能传声（真空罩闹钟）",
+     "lessonId": "ch02-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k013",
+     "name": "固体、液体、气体都能传声",
+     "lessonId": "ch02-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k014",
+     "name": "声以声波形式传播（类比水波）",
+     "lessonId": "ch02-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k015",
+     "name": "声速：与介质种类、温度有关；15 ℃ 空气中 340 m/s；一些介质中的声速表",
+     "lessonId": "ch02-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k016",
+     "name": "回声；回声与原声的区分（大于 0.1 s）；距离太近时回声与原声混在一起",
+     "lessonId": "ch02-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k017",
+     "name": "骨传导（科学世界）",
+     "lessonId": "ch02-l1",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k018",
+     "name": "音调：由振动快慢（频率）决定，频率高音调高",
+     "lessonId": "ch02-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k019",
+     "name": "频率的定义与单位赫兹 Hz",
+     "lessonId": "ch02-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k020",
+     "name": "用波形观察声音：高音调波形更密",
+     "lessonId": "ch02-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k021",
+     "name": "人耳听觉范围 20–20 000 Hz；超声波、次声波的定义",
+     "lessonId": "ch02-l2",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k022",
+     "name": "动物的听觉频率范围（猫、狗）",
+     "lessonId": "ch02-l2",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k023",
+     "name": "响度：由振幅决定，振幅越大响度越大",
+     "lessonId": "ch02-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k024",
+     "name": "响度还与距发声体的远近有关",
+     "lessonId": "ch02-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k025",
+     "name": "音色：发声体材料、结构不同则音色不同（波形不同）",
+     "lessonId": "ch02-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k026",
+     "name": "乐音；打击乐器、弦乐器、管乐器改变音调和响度的方法",
+     "lessonId": "ch02-l2",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k027",
+     "name": "声与信息：次声波（大象交流、地震等）",
+     "lessonId": "ch02-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k028",
+     "name": "蝙蝠回声定位；超声导盲仪、倒车雷达",
+     "lessonId": "ch02-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k029",
+     "name": "声呐：测海洋深度、探鱼群",
+     "lessonId": "ch02-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k030",
+     "name": "听诊器、B 超获取人体信息",
+     "lessonId": "ch02-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k031",
+     "name": "超声检测（锅炉裂纹等探伤）",
+     "lessonId": "ch02-l3",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k032",
+     "name": "声能传递能量（扬声器使烛焰颤动）",
+     "lessonId": "ch02-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k033",
+     "name": "超声清洗、超声碎石",
+     "lessonId": "ch02-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k034",
+     "name": "用回声时间计算距离（练习与应用）",
+     "lessonId": "ch02-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k035",
+     "name": "北京天坛的建筑声学（科学世界）",
+     "lessonId": "ch02-l3",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k036",
+     "name": "噪声：物理学角度（无规则振动）与环保角度（妨碍生活工作）",
+     "lessonId": "ch02-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k037",
+     "name": "噪声的波形（与音叉对比）",
+     "lessonId": "ch02-l4",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k038",
+     "name": "分贝 dB：声音强弱等级",
+     "lessonId": "ch02-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k039",
+     "name": "各等级对应的感觉；保护听力、学习、休息的 90/70/50 dB 限值",
+     "lessonId": "ch02-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k040",
+     "name": "噪声的危害",
+     "lessonId": "ch02-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k041",
+     "name": "控制噪声三个方面：防止产生、阻断传播、防止进入耳朵",
+     "lessonId": "ch02-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k042",
+     "name": "生活中的控制措施举例（消声器、隔音墙、耳罩、禁鸣）",
+     "lessonId": "ch02-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k043",
+     "name": "项目：以包装盒作“房间”、闹钟作声源；选隔音材料及要求",
+     "lessonId": "ch02-l5",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k044",
+     "name": "声音如何传出房间；隔音材料放置位置",
+     "lessonId": "ch02-l5",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k045",
+     "name": "测试：先后测量隔音前后闹钟声强弱并比较",
+     "lessonId": "ch02-l5",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u02.k046",
+     "name": "展示评价：隔音性能、空间占用、材料易得/安全/环保；改进",
+     "lessonId": "ch02-l5",
+     "kpClass": "A"
+    }
+   ]
+  },
+  {
+   "unitId": "ch03",
+   "title": "第 3 章 物态变化",
+   "points": [
+    {
+     "kpId": "physics.g8.v1.u03.k010",
+     "name": "温度：物体冷热程度；仅凭感觉判断不可靠",
+     "lessonId": "ch03-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k011",
+     "name": "液体温度计原理：热胀冷缩",
+     "lessonId": "ch03-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k012",
+     "name": "摄氏温度的规定（冰水混合物 0 ℃、沸水 100 ℃、100 等分）及读写（零下、负）",
+     "lessonId": "ch03-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k013",
+     "name": "使用前看温度计的测量范围和分度值",
+     "lessonId": "ch03-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k014",
+     "name": "实验室温度计使用三要点（玻璃泡全浸不碰壁、稍等示数稳定、视线与液面相平）",
+     "lessonId": "ch03-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k015",
+     "name": "体温计：35–42 ℃、狭道、可离体读数、需甩",
+     "lessonId": "ch03-l1",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k016",
+     "name": "电子体温计、测温枪、热电偶等其他温度计",
+     "lessonId": "ch03-l1",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k017",
+     "name": "用温度计测冰箱冷藏室、冷冻室不同位置的温度（选量程合适的温度计，不同食物放不同位置）",
+     "lessonId": "ch03-l1",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k018",
+     "name": "物态变化；固、液、气三态",
+     "lessonId": "ch03-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k019",
+     "name": "熔化、凝固的定义",
+     "lessonId": "ch03-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k020",
+     "name": "实验：海波、石蜡熔化的温度变化，表格+图像法",
+     "lessonId": "ch03-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k021",
+     "name": "晶体与非晶体；熔点",
+     "lessonId": "ch03-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k022",
+     "name": "凝固点；同种物质凝固点=熔点；凝固曲线",
+     "lessonId": "ch03-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k023",
+     "name": "熔点表；据凝固点选液体温度计（想想议议）",
+     "lessonId": "ch03-l2",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k024",
+     "name": "熔化吸热、凝固放热（晶体温度不变）",
+     "lessonId": "ch03-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k025",
+     "name": "应用：冰饮降温、菜窖放水保鲜",
+     "lessonId": "ch03-l2",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k026",
+     "name": "汽化、液化的定义",
+     "lessonId": "ch03-l3",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k027",
+     "name": "沸腾：内部与表面同时发生的剧烈汽化；沸腾前后气泡变化",
+     "lessonId": "ch03-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k028",
+     "name": "实验：水沸腾前后温度变化（前升后不变）；图像",
+     "lessonId": "ch03-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k029",
+     "name": "沸点；水的沸点 100 ℃",
+     "lessonId": "ch03-l3",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k030",
+     "name": "不同液体沸点不同；沸点表",
+     "lessonId": "ch03-l3",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k031",
+     "name": "沸腾需持续吸热（煮饺子沸腾后仍要加热）",
+     "lessonId": "ch03-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k032",
+     "name": "着火点；纸锅烧水（想想做做）",
+     "lessonId": "ch03-l3",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k033",
+     "name": "蒸发：任何温度、只在表面；加快/减慢蒸发的方法",
+     "lessonId": "ch03-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k034",
+     "name": "蒸发吸热致冷（酒精擦手背、出汗）",
+     "lessonId": "ch03-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k035",
+     "name": "蒸发与沸腾是汽化的两种形式",
+     "lessonId": "ch03-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k036",
+     "name": "液化现象：白气、露珠、眼镜起雾",
+     "lessonId": "ch03-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k037",
+     "name": "液化的方法：降低温度、压缩体积；液化石油气",
+     "lessonId": "ch03-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k038",
+     "name": "液化放热（水蒸气烫伤比开水更重）",
+     "lessonId": "ch03-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k039",
+     "name": "电冰箱制冷原理；青藏铁路热棒（STSE）",
+     "lessonId": "ch03-l3",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k040",
+     "name": "实验：碘的升华与凝华；升华、凝华的定义",
+     "lessonId": "ch03-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k041",
+     "name": "升华实例：樟脑片变小、结冰衣服变干",
+     "lessonId": "ch03-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k042",
+     "name": "凝华实例：霜、冰花、雾凇",
+     "lessonId": "ch03-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k043",
+     "name": "升华吸热、凝华放热；干冰降温",
+     "lessonId": "ch03-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k044",
+     "name": "水的三态联系图（想想议议）",
+     "lessonId": "ch03-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k045",
+     "name": "水循环（蒸发、液化成云、雨、冰雹、雪）",
+     "lessonId": "ch03-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k046",
+     "name": "水资源与节水（STSE）",
+     "lessonId": "ch03-l4",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k047",
+     "name": "观察厨房现象并归入对应物态变化",
+     "lessonId": "ch03-l5",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k048",
+     "name": "沸腾后温度不变：水开后应改小火",
+     "lessonId": "ch03-l5",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k049",
+     "name": "水蒸气烫伤更严重，揭锅盖要避让",
+     "lessonId": "ch03-l5",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u03.k050",
+     "name": "提出改进建议、实施检验、展示交流",
+     "lessonId": "ch03-l5",
+     "kpClass": "A"
+    }
+   ]
+  },
+  {
+   "unitId": "ch04",
+   "title": "第 4 章 光现象",
+   "points": [
+    {
+     "kpId": "physics.g8.v1.u04.k010",
+     "name": "光源（自然光源、人造光源）",
+     "lessonId": "ch04-l1",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k011",
+     "name": "光在空气、水、玻璃中沿直线传播；同种均匀介质",
+     "lessonId": "ch04-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k012",
+     "name": "光线的概念与画法",
+     "lessonId": "ch04-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k013",
+     "name": "直线传播的应用（激光引导掘进、三点一线）",
+     "lessonId": "ch04-l1",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k014",
+     "name": "影子的形成",
+     "lessonId": "ch04-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k015",
+     "name": "小孔成像",
+     "lessonId": "ch04-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k016",
+     "name": "光速：真空中 c=3×10^8 m/s；光比声快；光在水、玻璃中更慢",
+     "lessonId": "ch04-l1",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k017",
+     "name": "光年（科学世界）",
+     "lessonId": "ch04-l1",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k018",
+     "name": "反射现象；我们能看见不发光物体是因为反射光入眼",
+     "lessonId": "ch04-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k019",
+     "name": "实验：探究光的反射定律（纸板、量角器、折转纸板）",
+     "lessonId": "ch04-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k020",
+     "name": "法线、入射角、反射角",
+     "lessonId": "ch04-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k021",
+     "name": "光的反射定律（三线共面、两侧、反射角等于入射角）",
+     "lessonId": "ch04-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k022",
+     "name": "反射中光路可逆",
+     "lessonId": "ch04-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k023",
+     "name": "镜面反射与漫反射",
+     "lessonId": "ch04-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k024",
+     "name": "光污染（玻璃幕墙）",
+     "lessonId": "ch04-l2",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k025",
+     "name": "实验：探究平面镜成像特点（玻璃板、两支相同蜡烛、等效替代）",
+     "lessonId": "ch04-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k026",
+     "name": "像的特点：虚像、等大、等距、连线与镜面垂直；关于镜面对称",
+     "lessonId": "ch04-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k027",
+     "name": "虚像：光屏接不到；成因（反射光反向延长线）",
+     "lessonId": "ch04-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k028",
+     "name": "平面镜应用：口镜、潜望镜",
+     "lessonId": "ch04-l3",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k029",
+     "name": "凸面镜（后视镜、路口反光镜）与凹面镜（前灯反射装置、太阳灶）",
+     "lessonId": "ch04-l3",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k030",
+     "name": "光的折射现象与定义",
+     "lessonId": "ch04-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k031",
+     "name": "法线、入射角、折射角",
+     "lessonId": "ch04-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k032",
+     "name": "空气斜射入水/玻璃：向法线偏折、折射角小于入射角、角随入射角增大",
+     "lessonId": "ch04-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k033",
+     "name": "垂直入射时传播方向不变",
+     "lessonId": "ch04-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k034",
+     "name": "折射中光路可逆",
+     "lessonId": "ch04-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k035",
+     "name": "池水变浅；叉鱼要瞄准鱼的下方",
+     "lessonId": "ch04-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k036",
+     "name": "海市蜃楼（科学世界）",
+     "lessonId": "ch04-l4",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k037",
+     "name": "色散；三棱镜分解太阳光；七色光带（红橙黄绿蓝靛紫）",
+     "lessonId": "ch04-l5",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k038",
+     "name": "白光由各种色光混合而成；彩虹的成因",
+     "lessonId": "ch04-l5",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k039",
+     "name": "色光三原色（红、绿、蓝）及混合",
+     "lessonId": "ch04-l5",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k040",
+     "name": "红外线（热效应、夜视仪、遥控）",
+     "lessonId": "ch04-l5",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "physics.g8.v1.u04.k041",
+     "name": "紫外线（消毒、荧光防伪；过量有害）",
+     "lessonId": "ch04-l5",
+     "kpClass": "B"
+    }
+   ]
+  },
+  {
+   "unitId": "ch05",
+   "title": "第 5 章 透镜及其应用",
+   "points": [
+    {
+     "kpId": "physics.g8.v1.u05.k010",
+     "name": "透镜；凸透镜（中间厚边缘薄）与凹透镜（中间薄边缘厚）",
+     "lessonId": "ch05-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k011",
+     "name": "薄透镜、主光轴、光心",
+     "lessonId": "ch05-l1",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k012",
+     "name": "凸透镜对光有会聚作用，凹透镜对光有发散作用",
+     "lessonId": "ch05-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k013",
+     "name": "会聚透镜、发散透镜的别名",
+     "lessonId": "ch05-l1",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k014",
+     "name": "焦点、焦距；焦距越小会聚越强",
+     "lessonId": "ch05-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k015",
+     "name": "用阳光测凸透镜焦距（想想做做）",
+     "lessonId": "ch05-l1",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k016",
+     "name": "冰透镜取火、瓶装水引火（练习）",
+     "lessonId": "ch05-l1",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k017",
+     "name": "照相机：倒立、缩小的实像",
+     "lessonId": "ch05-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k018",
+     "name": "投影仪：倒立、放大的实像",
+     "lessonId": "ch05-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k019",
+     "name": "放大镜：正立、放大的虚像",
+     "lessonId": "ch05-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k020",
+     "name": "实像与虚像：能否被光屏承接；与物体同侧/异侧",
+     "lessonId": "ch05-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k021",
+     "name": "数码照相机（电荷耦合器件）",
+     "lessonId": "ch05-l2",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k022",
+     "name": "自制模型照相机（想想做做）",
+     "lessonId": "ch05-l2",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k023",
+     "name": "像的虚实、大小、正倒与物距有关",
+     "lessonId": "ch05-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k024",
+     "name": "实验：光具座上探究凸透镜成像（中心等高、测物距像距）",
+     "lessonId": "ch05-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k025",
+     "name": "成像规律：u>2f 倒立缩小实像；u=2f 倒立等大实像；f<u<2f 倒立放大实像；u<f 正立放大虚像",
+     "lessonId": "ch05-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k026",
+     "name": "照相机、投影仪中物距与像距的大小关系和像的位置范围（想想议议）",
+     "lessonId": "ch05-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k027",
+     "name": "眼睛成像：晶状体和角膜相当于凸透镜，视网膜成像",
+     "lessonId": "ch05-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k028",
+     "name": "睫状体调节晶状体厚薄（看远/看近）",
+     "lessonId": "ch05-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k029",
+     "name": "远点、近点、明视距离（约 25 cm）",
+     "lessonId": "ch05-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k030",
+     "name": "近视眼成因；凹透镜矫正",
+     "lessonId": "ch05-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k031",
+     "name": "远视眼成因；凸透镜矫正（老花）",
+     "lessonId": "ch05-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k032",
+     "name": "透镜焦度与眼镜度数（科学世界）",
+     "lessonId": "ch05-l4",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k033",
+     "name": "预防近视、爱眼措施（练习）",
+     "lessonId": "ch05-l4",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k034",
+     "name": "望远镜原理：物镜成实像、目镜当放大镜",
+     "lessonId": "ch05-l5",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k035",
+     "name": "视角；物镜所成像虽小但视角变大",
+     "lessonId": "ch05-l5",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k036",
+     "name": "放大倍率=物镜焦距/目镜焦距（取 2–3 倍）",
+     "lessonId": "ch05-l5",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k037",
+     "name": "选镜与结构：物镜焦距长、直径大；两段镜筒；观远处两镜间距≈焦距之和",
+     "lessonId": "ch05-l5",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k038",
+     "name": "制作、调试、展示交流",
+     "lessonId": "ch05-l5",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u05.k039",
+     "name": "望远镜与宇宙探索（科学世界）",
+     "lessonId": "ch05-l5",
+     "kpClass": "C"
+    }
+   ]
+  },
+  {
+   "unitId": "ch06",
+   "title": "第 6 章 质量与密度",
+   "points": [
+    {
+     "kpId": "physics.g8.v1.u06.k010",
+     "name": "质量的定义、符号 m、单位 kg/g/mg/t 及换算",
+     "lessonId": "ch06-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k011",
+     "name": "质量不随形状、物态、位置改变",
+     "lessonId": "ch06-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k012",
+     "name": "常见物体质量的数量级（小资料）",
+     "lessonId": "ch06-l1",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k013",
+     "name": "台秤、案秤、电子秤等测质量工具",
+     "lessonId": "ch06-l1",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k014",
+     "name": "托盘天平使用注意：不超称量、镊子加减砝码、潮湿物和化学试剂不直接放盘",
+     "lessonId": "ch06-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k015",
+     "name": "托盘天平使用步骤：水平放置、游码归零、调平衡螺母、左物右码、砝码加游码读数",
+     "lessonId": "ch06-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k016",
+     "name": "称液体、粉末状物体的方法；电子天平",
+     "lessonId": "ch06-l1",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k017",
+     "name": "千克的由来（科学世界）",
+     "lessonId": "ch06-l1",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k018",
+     "name": "实验：探究质量与体积的关系（m-V 图像，成正比）",
+     "lessonId": "ch06-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k019",
+     "name": "密度的定义、公式 ρ=m/V",
+     "lessonId": "ch06-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k020",
+     "name": "密度单位 kg/m³、g/cm³ 及 1 g/cm³=10^3 kg/m³",
+     "lessonId": "ch06-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k021",
+     "name": "密度表（固体、液体、气体）的使用",
+     "lessonId": "ch06-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k022",
+     "name": "密度的计算（例题格式）",
+     "lessonId": "ch06-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k023",
+     "name": "同种物质密度一定、不同物质一般不同（密度与 m、V 无关）",
+     "lessonId": "ch06-l2",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k024",
+     "name": "密度与温度；水在 4 ℃ 密度最大；冰比水轻、水管冻裂（科学世界）",
+     "lessonId": "ch06-l2",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k025",
+     "name": "量筒的使用（单位 mL、量程、分度值、读数视线与液面相平）",
+     "lessonId": "ch06-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k026",
+     "name": "实验：测盐水密度（杯和盐水质量 m1、剩余 m2、量筒体积 V）",
+     "lessonId": "ch06-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k027",
+     "name": "量筒测不规则固体体积（量筒水面差值法）",
+     "lessonId": "ch06-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k028",
+     "name": "实验：测小石块密度",
+     "lessonId": "ch06-l3",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k029",
+     "name": "细微差别中的重大发现：瑞利与氩（科学世界）",
+     "lessonId": "ch06-l3",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k030",
+     "name": "由 m=ρV 求质量（碑心石）",
+     "lessonId": "ch06-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k031",
+     "name": "由 V=m/ρ 求体积（金箔面积）",
+     "lessonId": "ch06-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k032",
+     "name": "利用密度鉴别物质（铅球、银饰）；不同物质密度可能相同，需多种方法并用",
+     "lessonId": "ch06-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k033",
+     "name": "密度在选材中的应用（泡沫道具、碳纤维叶片等）",
+     "lessonId": "ch06-l4",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "physics.g8.v1.u06.k034",
+     "name": "材料与社会发展（STSE）",
+     "lessonId": "ch06-l4",
+     "kpClass": "C"
+    }
+   ]
+  }
+ ]
+}

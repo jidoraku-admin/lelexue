@@ -458,6 +458,22 @@ def main():
                     if q:
                         prac[t] = q[:3]
                 ex = extras(u, kind, terms) if kind in ("phonics", "reading") else None
+                if kind in ("phonics-sound", "phonics-read"):
+                    # 字母页（letters.json）：例词/小词在页上，练习在页内 practice（EN-T-830/832）
+                    pg = [x for x in json.load(open(os.path.join(ASSETS, "learn/pep/letters.json")))["pages"]
+                          if x["unit"] == "Unit %d" % u][0]
+                    on_page = {w for l in pg["letters"] for w in l["words"]} | set(pg["readWords"])
+                    want = "sounds" if kind == "phonics-sound" else "read"
+                    qs = [q for q in pg.get("practice", []) if q["kind"] == want]
+                    if want == "sounds":
+                        qs = qs + pg["listenFirstSound"]
+                    need = 2 if want == "sounds" else 5
+                    for t in terms:
+                        if t in on_page:
+                            study[t] = [pg["pageId"]]
+                    for q in qs[:3]:
+                        prac.setdefault(terms[0], []).append("letters:%s" % pg["pageId"])
+                    ex = (all(t in on_page for t in terms), len(qs) if len(qs) >= need else 0)
                 if ex:
                     ok = ex[0] and ex[1] >= 2
                 else:

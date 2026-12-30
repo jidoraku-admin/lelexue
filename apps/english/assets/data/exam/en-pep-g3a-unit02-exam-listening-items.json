@@ -1,0 +1,286 @@
+{
+ "_meta": {
+  "format": "question-model v1（单元测试专用题：听音）",
+  "subject": "english",
+  "unit": "Different families",
+  "note": "听音选词；录音只用 docs/data/english-audio-verified-2026-12-30.json 里 verified 或 regenerated_verified 的词；知识点号为服务端编码；status=draft；；盲核后 6 题；盲核后 6 题"
+ },
+ "items": [
+  {
+   "id": "en.g3a.v1.u02.l001",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k004"
+   ],
+   "itemType": "english.exam_listen_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "听录音，你听到的是哪个单词？"
+   },
+   "options": [
+    {
+     "text": "sister"
+    },
+    {
+     "text": "baby"
+    },
+    {
+     "text": "small"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true,
+    "audio": "audio/sister.wav",
+    "audioLabel": "sister"
+   },
+   "explanation": {
+    "text": "录音读的是 sister。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.l002",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k004"
+   ],
+   "itemType": "english.exam_listen_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "听录音，你听到的是哪个单词？"
+   },
+   "options": [
+    {
+     "text": "cousin"
+    },
+    {
+     "text": "grandma"
+    },
+    {
+     "text": "sister"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true,
+    "audio": "audio/grandma.wav",
+    "audioLabel": "grandma"
+   },
+   "explanation": {
+    "text": "录音读的是 grandma。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.l003",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k007"
+   ],
+   "itemType": "english.exam_listen_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "听录音，你听到的是哪个单词？"
+   },
+   "options": [
+    {
+     "text": "sister"
+    },
+    {
+     "text": "mum"
+    },
+    {
+     "text": "dad"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true,
+    "audio": "audio/sister.wav",
+    "audioLabel": "sister"
+   },
+   "explanation": {
+    "text": "录音读的是 sister。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.l004",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k007"
+   ],
+   "itemType": "english.exam_listen_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "听录音，你听到的是哪个单词？"
+   },
+   "options": [
+    {
+     "text": "big"
+    },
+    {
+     "text": "uncle"
+    },
+    {
+     "text": "brother"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true,
+    "audio": "audio/uncle.wav",
+    "audioLabel": "uncle"
+   },
+   "explanation": {
+    "text": "录音读的是 uncle。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.l005",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k008"
+   ],
+   "itemType": "english.exam_listen_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "听录音，你听到的是哪个单词？"
+   },
+   "options": [
+    {
+     "text": "cousin"
+    },
+    {
+     "text": "small"
+    },
+    {
+     "text": "sister"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true,
+    "audio": "audio/small.wav",
+    "audioLabel": "small"
+   },
+   "explanation": {
+    "text": "录音读的是 small。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u02.l006",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k008"
+   ],
+   "itemType": "english.exam_listen_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "听录音，你听到的是哪个单词？"
+   },
+   "options": [
+    {
+     "text": "uncle"
+    },
+    {
+     "text": "family"
+    },
+    {
+     "text": "big"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true,
+    "audio": "audio/big.wav",
+    "audioLabel": "big"
+   },
+   "explanation": {
+    "text": "录音读的是 big。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Different families（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

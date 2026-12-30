@@ -158,14 +158,17 @@ class _CharCardViewState extends State<CharCardView>
                 key: const ValueKey('char-card-pinyin'),
                 style: const TextStyle(fontSize: 22, color: LxColors.text),
               ),
-              if (CharVoice.hasVoice(c.char))
+              if (CharVoice.hasVoice(c.char) && CharVoice.hasReading(c.pinyin))
                 LxIconButton(
                   key: const ValueKey('char-card-speak'),
                   tooltip: widget.onSpeak == null ? '读音录音还没准备好' : '听读音',
                   icon: Icons.volume_up,
                   onPressed: widget.onSpeak == null
                       ? null
-                      : () => widget.onSpeak!(c.char),
+                      : () {
+                          CharVoice.rememberReading(c.char, c.pinyin);
+                          widget.onSpeak!(c.char);
+                        },
                 ),
             ],
           ),

@@ -1,0 +1,3882 @@
+{
+ "_meta": {
+  "format": "question-model v1（章测试专用题）",
+  "subject": "physics",
+  "unit": "第 5 章 透镜及其应用",
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 88 题；盲核后 88 题"
+ },
+ "items": [
+  {
+   "id": "physics.g8.v1.ch05.e001",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "中间厚、边缘薄的透镜是？"
+   },
+   "options": [
+    {
+     "text": "凸透镜"
+    },
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "平面镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "中间厚边缘薄的是凸透镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e002",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "中间薄、边缘厚的透镜是？"
+   },
+   "options": [
+    {
+     "text": "凸透镜"
+    },
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "平面镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "中间薄边缘厚的是凹透镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e003",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k010"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列光学元件中，属于凸透镜的是？"
+   },
+   "options": [
+    {
+     "text": "近视眼镜片"
+    },
+    {
+     "text": "汽车后视镜"
+    },
+    {
+     "text": "放大镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "放大镜是凸透镜；近视镜片是凹透镜；后视镜是凸面镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e004",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "通过透镜两个球面球心的直线叫？"
+   },
+   "options": [
+    {
+     "text": "主光轴"
+    },
+    {
+     "text": "法线"
+    },
+    {
+     "text": "光线"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "通过两球心的直线叫主光轴。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e005",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "薄透镜中，主光轴上有一个特殊的点，通过它的光线传播方向不变，这个点叫？"
+   },
+   "options": [
+    {
+     "text": "焦点"
+    },
+    {
+     "text": "光心"
+    },
+    {
+     "text": "球心"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "通过光心的光线传播方向不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e006",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一束光经过凸透镜的光心，传播方向？"
+   },
+   "options": [
+    {
+     "text": "向主光轴偏折"
+    },
+    {
+     "text": "远离主光轴偏折"
+    },
+    {
+     "text": "不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "过光心的光线方向不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e007",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "凸透镜对光有？"
+   },
+   "options": [
+    {
+     "text": "会聚作用"
+    },
+    {
+     "text": "发散作用"
+    },
+    {
+     "text": "吸收作用"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "凸透镜使光会聚。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e008",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一束平行光射向凹透镜，折射后的光线？"
+   },
+   "options": [
+    {
+     "text": "会聚成一点"
+    },
+    {
+     "text": "发散"
+    },
+    {
+     "text": "仍平行"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "凹透镜使光发散。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e009",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k012"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列透镜中，能使平行光线折射后会聚的是？"
+   },
+   "options": [
+    {
+     "text": "中间薄边缘厚的透镜"
+    },
+    {
+     "text": "平板玻璃"
+    },
+    {
+     "text": "中间厚边缘薄的透镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "中间厚的是凸透镜，会聚光线。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e010",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "凸透镜又叫？"
+   },
+   "options": [
+    {
+     "text": "会聚透镜"
+    },
+    {
+     "text": "发散透镜"
+    },
+    {
+     "text": "平面镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "凸透镜对光有会聚作用，叫会聚透镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e011",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "凹透镜又称为？"
+   },
+   "options": [
+    {
+     "text": "会聚透镜"
+    },
+    {
+     "text": "发散透镜"
+    },
+    {
+     "text": "平面镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "凹透镜对光有发散作用，叫发散透镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e012",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k013"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“会聚透镜”指的是？"
+   },
+   "options": [
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "平面镜"
+    },
+    {
+     "text": "凸透镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "会聚透镜即凸透镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e013",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "平行于主光轴的光线通过凸透镜后会聚的点叫？"
+   },
+   "options": [
+    {
+     "text": "焦点"
+    },
+    {
+     "text": "光心"
+    },
+    {
+     "text": "球心"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "会聚点叫焦点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e014",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "焦点到光心的距离叫？"
+   },
+   "options": [
+    {
+     "text": "物距"
+    },
+    {
+     "text": "焦距"
+    },
+    {
+     "text": "像距"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "焦点到光心距离叫焦距。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e015",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k014"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "两个凸透镜，甲的焦距 5 cm，乙的焦距 15 cm，则？"
+   },
+   "options": [
+    {
+     "text": "乙对光的会聚作用更强"
+    },
+    {
+     "text": "两者一样强"
+    },
+    {
+     "text": "甲对光的会聚作用更强"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "焦距越小，会聚作用越强。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e016",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用太阳光测凸透镜焦距时，应让透镜正对太阳，在纸上得到最小最亮的光斑后，测量？"
+   },
+   "options": [
+    {
+     "text": "光斑到透镜光心的距离"
+    },
+    {
+     "text": "光斑的大小"
+    },
+    {
+     "text": "透镜的直径"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "最小最亮的光斑就是焦点，焦点到光心距离是焦距。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e017",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用阳光测焦距时，透镜与纸之间的距离调到什么程度，测量才合适？"
+   },
+   "options": [
+    {
+     "text": "纸上光斑最大"
+    },
+    {
+     "text": "纸上光斑最小最亮"
+    },
+    {
+     "text": "纸与透镜紧贴"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "焦点处光斑最小最亮。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e018",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k015"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "某同学用阳光测一凸透镜焦距，得到最小最亮的光斑时，光斑到透镜距离为 12 cm，则该透镜焦距为？"
+   },
+   "options": [
+    {
+     "text": "24 cm"
+    },
+    {
+     "text": "6 cm"
+    },
+    {
+     "text": "12 cm"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "此时光斑位置即焦点，焦距 12 cm。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e019",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "用冰磨成凸透镜，可以对着太阳取火，这是利用了凸透镜对光的？"
+   },
+   "options": [
+    {
+     "text": "会聚作用"
+    },
+    {
+     "text": "发散作用"
+    },
+    {
+     "text": "反射作用"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "凸透镜会聚光，使焦点处温度升高而点燃物体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e020",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列做法中，容易引发火灾的是？"
+   },
+   "options": [
+    {
+     "text": "在山上扔下纸盒"
+    },
+    {
+     "text": "在山上随手扔下装有水的透明圆瓶"
+    },
+    {
+     "text": "带着手电筒"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "装水的圆瓶相当于凸透镜，会聚太阳光可能引燃枯草。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e021",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "装水的圆形透明瓶相当于？"
+   },
+   "options": [
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "平面镜"
+    },
+    {
+     "text": "凸透镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "中间厚的水瓶相当于凸透镜，会聚光。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e022",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "照相机所成的像是？"
+   },
+   "options": [
+    {
+     "text": "倒立、缩小的实像"
+    },
+    {
+     "text": "正立、放大的虚像"
+    },
+    {
+     "text": "倒立、放大的实像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "照相机成倒立缩小的实像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e023",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "照相机的镜头相当于一个？"
+   },
+   "options": [
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "凸透镜"
+    },
+    {
+     "text": "平面镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "镜头相当于凸透镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e024",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k017"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用照相机拍照时，被拍物体到镜头的距离应？"
+   },
+   "options": [
+    {
+     "text": "小于焦距"
+    },
+    {
+     "text": "等于焦距"
+    },
+    {
+     "text": "大于二倍焦距"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "拍照物距大于二倍焦距，成倒立缩小实像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e025",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "投影仪屏幕上所成的像是？"
+   },
+   "options": [
+    {
+     "text": "倒立、放大的实像"
+    },
+    {
+     "text": "正立、缩小的虚像"
+    },
+    {
+     "text": "倒立、缩小的实像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "投影仪成倒立放大的实像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e026",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "使用投影仪时，投影片到镜头的距离应？"
+   },
+   "options": [
+    {
+     "text": "大于二倍焦距"
+    },
+    {
+     "text": "大于一倍焦距、小于二倍焦距"
+    },
+    {
+     "text": "小于焦距"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "物距在 f 与 2f 之间时成倒立放大的实像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e027",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k018"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "要使投影仪屏幕上的像变大，下列调整正确的是？"
+   },
+   "options": [
+    {
+     "text": "投影仪靠近屏幕，同时镜头远离投影片"
+    },
+    {
+     "text": "只把屏幕换成小一点的"
+    },
+    {
+     "text": "投影仪远离屏幕，同时镜头向投影片靠近"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "像变大要增大像距、减小物距：投影仪远离屏幕（像距增大），镜头靠近投影片（物距减小）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e028",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "放大镜所成的像是？"
+   },
+   "options": [
+    {
+     "text": "正立、放大的虚像"
+    },
+    {
+     "text": "倒立、缩小的实像"
+    },
+    {
+     "text": "倒立、放大的实像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "放大镜成正立放大虚像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e029",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用放大镜看字时，字到放大镜的距离应？"
+   },
+   "options": [
+    {
+     "text": "大于二倍焦距"
+    },
+    {
+     "text": "小于焦距"
+    },
+    {
+     "text": "等于二倍焦距"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "物距小于焦距，成正立放大的虚像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e030",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k019"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "透过放大镜看到的字是正立放大的，它是？"
+   },
+   "options": [
+    {
+     "text": "实像，光屏上接得到"
+    },
+    {
+     "text": "影子"
+    },
+    {
+     "text": "虚像，光屏上接不到"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "虚像不能被光屏承接。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e031",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "实像和虚像的区别之一是？"
+   },
+   "options": [
+    {
+     "text": "实像能被光屏承接，虚像不能"
+    },
+    {
+     "text": "实像是正立的，虚像是倒立的"
+    },
+    {
+     "text": "实像比虚像大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "能否被光屏承接。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e032",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列关于实像和虚像的说法，正确的是？"
+   },
+   "options": [
+    {
+     "text": "虚像是实际光线会聚而成的"
+    },
+    {
+     "text": "实像是实际光线会聚而成的"
+    },
+    {
+     "text": "实像一定放大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "实像由实际光线会聚而成，可在光屏上呈现。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e033",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k020"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "在凸透镜成像中，实像与物体通常在透镜的？"
+   },
+   "options": [
+    {
+     "text": "同侧"
+    },
+    {
+     "text": "没有规律"
+    },
+    {
+     "text": "异侧"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "实像在透镜另一侧（与物体异侧），虚像与物体同侧。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e034",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "数码照相机里把光信号转变成电信号的元件叫？"
+   },
+   "options": [
+    {
+     "text": "电荷耦合器件（感光元件）"
+    },
+    {
+     "text": "焦距"
+    },
+    {
+     "text": "镜头盖"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "数码相机用感光元件（CCD）把光信号转成电信号。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e035",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "数码照相机的镜头仍相当于一个？"
+   },
+   "options": [
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "凸透镜"
+    },
+    {
+     "text": "平面镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "镜头是凸透镜，成倒立缩小实像在感光元件上。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e036",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k021"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "数码相机拍照时，景物在感光元件上所成的像是？"
+   },
+   "options": [
+    {
+     "text": "正立、放大的虚像"
+    },
+    {
+     "text": "正立、等大的虚像"
+    },
+    {
+     "text": "倒立、缩小的实像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "与普通照相机一样。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e037",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "自制模型照相机，用凸透镜作镜头，半透明膜作？"
+   },
+   "options": [
+    {
+     "text": "光屏"
+    },
+    {
+     "text": "光源"
+    },
+    {
+     "text": "镜子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "半透明膜上承接实像，相当于光屏（底片）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e038",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "自制模型照相机，要在半透明膜上得到清晰的像，应前后移动？"
+   },
+   "options": [
+    {
+     "text": "手电筒"
+    },
+    {
+     "text": "镜头（或膜）"
+    },
+    {
+     "text": "物体的颜色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "调节像距使像清晰。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e039",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k022"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "自制照相机的镜头应选用？"
+   },
+   "options": [
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "玻璃片"
+    },
+    {
+     "text": "凸透镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "照相机镜头是凸透镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e040",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "凸透镜成像的虚实、大小、正倒与什么有关？"
+   },
+   "options": [
+    {
+     "text": "物距"
+    },
+    {
+     "text": "物体的颜色"
+    },
+    {
+     "text": "透镜的颜色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "与物体到透镜的距离（物距）有关。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e041",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "同一个凸透镜，物体离它越来越近，成实像时像的大小会？"
+   },
+   "options": [
+    {
+     "text": "变小"
+    },
+    {
+     "text": "变大"
+    },
+    {
+     "text": "不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "实像成像时，物距变小，像变大，像距变大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e042",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k023"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "物距是指？"
+   },
+   "options": [
+    {
+     "text": "像到透镜光心的距离"
+    },
+    {
+     "text": "焦点到光心的距离"
+    },
+    {
+     "text": "物体到透镜光心的距离"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "物距 u 是物体到光心距离。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e043",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "探究凸透镜成像规律的实验中，在光具座上应使蜡烛火焰、透镜、光屏的中心？"
+   },
+   "options": [
+    {
+     "text": "在同一高度"
+    },
+    {
+     "text": "相互错开"
+    },
+    {
+     "text": "全部在最低处"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "三者中心大致在同一高度，像才能成在光屏中央。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e044",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "实验中，无论怎样移动光屏，都得不到清晰的像，可能是因为？"
+   },
+   "options": [
+    {
+     "text": "光屏太亮"
+    },
+    {
+     "text": "物体放在了焦点以内"
+    },
+    {
+     "text": "蜡烛太长"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "u<f 成虚像，光屏上接不到。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e045",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k024"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "实验时，蜡烛燃烧变短，光屏上的像会？"
+   },
+   "options": [
+    {
+     "text": "向下移动"
+    },
+    {
+     "text": "不动"
+    },
+    {
+     "text": "向上移动"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "像是倒立的，蜡烛下降，像上移。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e046",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "物距大于二倍焦距时，凸透镜成？"
+   },
+   "options": [
+    {
+     "text": "倒立缩小的实像"
+    },
+    {
+     "text": "倒立放大的实像"
+    },
+    {
+     "text": "正立放大的虚像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "u>2f，成倒立缩小实像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e047",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "物距等于二倍焦距时，凸透镜成？"
+   },
+   "options": [
+    {
+     "text": "倒立缩小的实像"
+    },
+    {
+     "text": "倒立等大的实像"
+    },
+    {
+     "text": "正立放大的虚像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "u=2f，成倒立等大实像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e048",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k025"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一个凸透镜焦距 10 cm，物体放在距透镜 15 cm 处，成像特点是？"
+   },
+   "options": [
+    {
+     "text": "倒立缩小的实像"
+    },
+    {
+     "text": "正立放大的虚像"
+    },
+    {
+     "text": "倒立放大的实像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "10 cm<15 cm<20 cm，f<u<2f，倒立放大实像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e049",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "照相机成像时，像距与物距的大小关系是？"
+   },
+   "options": [
+    {
+     "text": "像距小于物距"
+    },
+    {
+     "text": "像距大于物距"
+    },
+    {
+     "text": "像距等于物距"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "物体在二倍焦距之外时，像在一倍焦距和二倍焦距之间，像距小于物距。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e050",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "投影仪成像时，像距与物距的大小关系是？"
+   },
+   "options": [
+    {
+     "text": "像距小于物距"
+    },
+    {
+     "text": "像距大于物距"
+    },
+    {
+     "text": "像距等于物距"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "物距在 f 和 2f 之间，像在 2f 之外，像距大于物距。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e051",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k026"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "凸透镜成倒立缩小实像时，像的位置在？"
+   },
+   "options": [
+    {
+     "text": "二倍焦距以外"
+    },
+    {
+     "text": "焦点以内"
+    },
+    {
+     "text": "一倍焦距和二倍焦距之间"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "u>2f 时像在 f 与 2f 之间。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e052",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "眼睛中，相当于凸透镜的是？"
+   },
+   "options": [
+    {
+     "text": "晶状体和角膜"
+    },
+    {
+     "text": "视网膜"
+    },
+    {
+     "text": "瞳孔"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "晶状体和角膜共同相当于凸透镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e053",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "眼睛看物体时，视网膜上成的像是？"
+   },
+   "options": [
+    {
+     "text": "正立、缩小的虚像"
+    },
+    {
+     "text": "倒立、缩小的实像"
+    },
+    {
+     "text": "倒立、放大的实像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "视网膜相当于光屏，成倒立缩小实像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e054",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k027"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "眼睛里的“光屏”是？"
+   },
+   "options": [
+    {
+     "text": "瞳孔"
+    },
+    {
+     "text": "角膜"
+    },
+    {
+     "text": "视网膜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "视网膜接收像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e055",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "看远处物体时，睫状体使晶状体变得？"
+   },
+   "options": [
+    {
+     "text": "较薄"
+    },
+    {
+     "text": "较厚"
+    },
+    {
+     "text": "不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "看远处，晶状体变薄，焦距变大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e056",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "从看远处转为看近处，眼睛的晶状体会变？"
+   },
+   "options": [
+    {
+     "text": "薄（平）"
+    },
+    {
+     "text": "厚（凸）"
+    },
+    {
+     "text": "透明度降低"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "看近处，晶状体变厚，焦距变小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e057",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k028"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "眼睛能看清远近不同的物体，靠的是？"
+   },
+   "options": [
+    {
+     "text": "改变视网膜位置"
+    },
+    {
+     "text": "改变瞳孔颜色"
+    },
+    {
+     "text": "睫状体调节晶状体的厚度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "睫状体调节晶状体厚薄，使像成在视网膜上。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e058",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "正常眼睛的明视距离约为？"
+   },
+   "options": [
+    {
+     "text": "25 cm"
+    },
+    {
+     "text": "2.5 cm"
+    },
+    {
+     "text": "250 cm"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "明视距离约 25 cm。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e059",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "眼睛能看清的最远点叫远点，正常眼的远点在？"
+   },
+   "options": [
+    {
+     "text": "25 cm"
+    },
+    {
+     "text": "极远处"
+    },
+    {
+     "text": "10 cm"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "正常眼远点在无穷远。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e060",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k029"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "眼睛能看清物体的最近点叫？"
+   },
+   "options": [
+    {
+     "text": "远点"
+    },
+    {
+     "text": "焦点"
+    },
+    {
+     "text": "近点"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "近点是眼睛能看清的最近点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e061",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "近视眼看远处的物体时，像成在视网膜的？"
+   },
+   "options": [
+    {
+     "text": "前方"
+    },
+    {
+     "text": "后方"
+    },
+    {
+     "text": "上方"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "近视眼晶状体太厚（焦距短），像成在视网膜前方。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e062",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "矫正近视眼应佩戴？"
+   },
+   "options": [
+    {
+     "text": "凸透镜"
+    },
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "平面镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "凹透镜发散光线，使像后移到视网膜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e063",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k030"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "近视眼的成因可能是？"
+   },
+   "options": [
+    {
+     "text": "晶状体太薄，折光能力太弱"
+    },
+    {
+     "text": "眼球前后径太短"
+    },
+    {
+     "text": "晶状体太厚，折光能力太强"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "晶状体太厚，会聚能力太强，像成在视网膜前。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e064",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "远视眼（老花）看近处物体时，像成在视网膜的？"
+   },
+   "options": [
+    {
+     "text": "后方"
+    },
+    {
+     "text": "前方"
+    },
+    {
+     "text": "正好在视网膜上"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "远视眼折光能力弱，像成在视网膜后方。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e065",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "矫正远视眼应佩戴？"
+   },
+   "options": [
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "凸透镜"
+    },
+    {
+     "text": "平面镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "凸透镜使光会聚，使像前移到视网膜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e066",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k031"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "老花镜的镜片是？"
+   },
+   "options": [
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "平板玻璃"
+    },
+    {
+     "text": "凸透镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "老花镜是凸透镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e067",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "眼镜的度数与镜片的哪个量有关？"
+   },
+   "options": [
+    {
+     "text": "镜片的焦距，焦距越短度数越大"
+    },
+    {
+     "text": "镜片的直径，直径越大度数越大"
+    },
+    {
+     "text": "镜片的重量，重量越大度数越大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "眼镜度数与透镜焦度有关。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e069",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k032"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "某透镜焦距为 0.5 m，其焦度是？"
+   },
+   "options": [
+    {
+     "text": "0.5 m^-1"
+    },
+    {
+     "text": "5 m^-1"
+    },
+    {
+     "text": "2 m^-1"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "焦度 Φ=1/f=1/0.5 m=2 m^-1。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e070",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "预防近视，正确的用眼习惯是？"
+   },
+   "options": [
+    {
+     "text": "读写时保持适当距离，定时休息"
+    },
+    {
+     "text": "躺着看书"
+    },
+    {
+     "text": "在昏暗处看书"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "保持正确姿势、适当距离、定时休息。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e071",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列做法中，有助于保护视力的是？"
+   },
+   "options": [
+    {
+     "text": "长时间玩手机"
+    },
+    {
+     "text": "每天坚持做眼保健操、多看远处"
+    },
+    {
+     "text": "在强光下直接看书"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "多休息、多远眺保护视力。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e072",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k033"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "读书写字时，眼睛与书本的距离应约保持？"
+   },
+   "options": [
+    {
+     "text": "约 5 cm"
+    },
+    {
+     "text": "约 25 cm 或更远"
+    },
+    {
+     "text": "约 10 cm"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "明视距离约 25 cm，距离太近易疲劳。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e073",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "望远镜的物镜成的是？"
+   },
+   "options": [
+    {
+     "text": "缩小的实像"
+    },
+    {
+     "text": "放大的虚像"
+    },
+    {
+     "text": "放大的实像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "物镜成倒立缩小的实像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e074",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "望远镜的目镜相当于一个？"
+   },
+   "options": [
+    {
+     "text": "投影仪"
+    },
+    {
+     "text": "放大镜"
+    },
+    {
+     "text": "照相机"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "目镜把物镜所成的像放大，相当于放大镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e075",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k034"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "开普勒望远镜中，最终看到的是？"
+   },
+   "options": [
+    {
+     "text": "物体本身"
+    },
+    {
+     "text": "物镜所成的实像"
+    },
+    {
+     "text": "物镜所成实像经目镜放大后的虚像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "目镜把像当作物体再放大，成虚像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e076",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k035"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用望远镜看远处的物体时，物镜所成的像比物体小，但看起来更大了，是因为？"
+   },
+   "options": [
+    {
+     "text": "视角变大"
+    },
+    {
+     "text": "像变得很近且更亮"
+    },
+    {
+     "text": "物体真的变大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "望远镜增大了视角。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e077",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k035"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "视角越大，看到的物体？"
+   },
+   "options": [
+    {
+     "text": "显得越小"
+    },
+    {
+     "text": "显得越大"
+    },
+    {
+     "text": "不受影响"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "视角越大，看起来越大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e078",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k035"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "望远镜的作用主要是？"
+   },
+   "options": [
+    {
+     "text": "使物体真的变大"
+    },
+    {
+     "text": "使光速变快"
+    },
+    {
+     "text": "增大观察远处物体的视角"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "望远镜增大视角，使远处的物体看起来大而近。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e080",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k036"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "某望远镜物镜焦距 60 cm，目镜焦距 20 cm，放大倍率是？"
+   },
+   "options": [
+    {
+     "text": "1/3 倍"
+    },
+    {
+     "text": "3 倍"
+    },
+    {
+     "text": "80 倍"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "60÷20=3。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e081",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k036"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "要使望远镜的放大倍率变大，下列做法正确的是？"
+   },
+   "options": [
+    {
+     "text": "换焦距更长的目镜"
+    },
+    {
+     "text": "换更小的物镜"
+    },
+    {
+     "text": "换焦距更长的物镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "倍率=f物/f目，增大 f物或减小 f目。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e082",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k037"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "制作望远镜时，物镜应选？"
+   },
+   "options": [
+    {
+     "text": "焦距长、直径大的凸透镜"
+    },
+    {
+     "text": "焦距短、直径小的凸透镜"
+    },
+    {
+     "text": "凹透镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "物镜焦距长、直径大，收集光多、倍率大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e083",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k037"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "望远镜观察远处物体时，物镜与目镜的间距约等于？"
+   },
+   "options": [
+    {
+     "text": "两镜焦距之差"
+    },
+    {
+     "text": "两镜焦距之和"
+    },
+    {
+     "text": "零"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "观远处物体，两镜间距≈焦距之和。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e084",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k037"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "自制望远镜通常用两段镜筒，目的是？"
+   },
+   "options": [
+    {
+     "text": "让望远镜更重"
+    },
+    {
+     "text": "让光变弱"
+    },
+    {
+     "text": "便于前后移动目镜调焦"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "滑动镜筒调节镜间距使像清晰。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e085",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k038"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "制作望远镜时，调试的目的是？"
+   },
+   "options": [
+    {
+     "text": "使看到的远处物体清晰"
+    },
+    {
+     "text": "让物镜变薄"
+    },
+    {
+     "text": "改变光速"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "调整镜筒长度使像清晰。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e086",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k038"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "调试自制望远镜时，看不清远处景物，首先应该？"
+   },
+   "options": [
+    {
+     "text": "换成凹透镜"
+    },
+    {
+     "text": "前后调节镜筒长度（镜间距）"
+    },
+    {
+     "text": "把望远镜放在光线下方"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "调节镜间距使成像在合适位置。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e087",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k038"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "展示交流自制望远镜时，应该介绍？"
+   },
+   "options": [
+    {
+     "text": "只介绍外观和材料，不说明原理与效果"
+    },
+    {
+     "text": "只介绍使用效果，不说明原理与制作过程"
+    },
+    {
+     "text": "介绍原理、制作过程、使用效果和改进建议"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "展示交流应包含原理、制作、效果、改进。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e088",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k039"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "伽利略用望远镜观察天空，发现了？"
+   },
+   "options": [
+    {
+     "text": "木星的卫星等"
+    },
+    {
+     "text": "光速"
+    },
+    {
+     "text": "电子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "伽利略用望远镜发现木星有卫星等。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e089",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k039"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "望远镜帮助人类探索宇宙，主要是因为它能？"
+   },
+   "options": [
+    {
+     "text": "缩短天体与地球的实际距离，使其更清晰"
+    },
+    {
+     "text": "增大视角并收集更多光，看清遥远天体"
+    },
+    {
+     "text": "增强天体自身亮度，使其发出更多光"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "望远镜让我们看到更暗更远的天体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch05.e090",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k039"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列属于天文望远镜的是？"
+   },
+   "options": [
+    {
+     "text": "潜望镜"
+    },
+    {
+     "text": "显微镜"
+    },
+    {
+     "text": "哈勃空间望远镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "哈勃望远镜是天文望远镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 5 章 透镜及其应用（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
