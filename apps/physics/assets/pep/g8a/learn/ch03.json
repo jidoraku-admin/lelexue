@@ -26,7 +26,6 @@
         },
         {
           "type": "sim",
-          "simId": "ch03_thermometer",
           "text": "把温度计放进不同的水里，先猜液柱会升到哪里，再读数。",
           "figure": "code:ch03_thermo_read"
         },
@@ -391,7 +390,6 @@
         },
         {
           "type": "sim",
-          "simId": "ch03_sublimation",
           "text": "看一看碘从固态直接变气态的演示，先猜中间有没有变成液体。",
           "figure": "code:ch03_iodine"
         },
