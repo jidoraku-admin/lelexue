@@ -182,7 +182,7 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
       return LessonScaffold(
         subject: 'physics',
         title: '',
-        phase: 2, // 闯关是「闯」
+        phase: 2,
         onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: _error != null
@@ -263,7 +263,11 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
                     top: 14,
                     child: Column(
                       children: [
-                        _NameBadge(key: const Key('p4d-subject-badge'), name: s.subject, size: 40),
+                        _NameBadge(
+                          key: const Key('p4d-subject-badge'),
+                          name: s.subject,
+                          size: 40,
+                        ),
                         Text(s.subject, style: const TextStyle(fontSize: 12)),
                       ],
                     ),
@@ -306,7 +310,11 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
                           style: const TextStyle(fontSize: 13),
                         ),
                         if (chosen == i)
-                          Icon(Icons.flag_rounded, size: 18, color: LxColors.error),
+                          Icon(
+                            Icons.flag_rounded,
+                            size: 18,
+                            color: LxColors.error,
+                          ),
                       ],
                     ),
                   ),
@@ -322,11 +330,19 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
               data: 0,
               feedback: Material(
                 color: Colors.transparent,
-                child: Icon(Icons.flag_rounded, size: 40, color: LxColors.error),
+                child: Icon(
+                  Icons.flag_rounded,
+                  size: 40,
+                  color: LxColors.error,
+                ),
               ),
               childWhenDragging: Opacity(
                 opacity: 0.3,
-                child: Icon(Icons.flag_rounded, size: 40, color: LxColors.error),
+                child: Icon(
+                  Icons.flag_rounded,
+                  size: 40,
+                  color: LxColors.error,
+                ),
               ),
               child: Icon(Icons.flag_rounded, size: 40, color: LxColors.error),
             ),

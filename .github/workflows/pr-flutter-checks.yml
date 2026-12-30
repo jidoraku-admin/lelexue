@@ -10,6 +10,11 @@ permissions:
   contents: read
   pull-requests: write
 
+# 同一 PR 有新提交就取消旧检查，少占并发
+concurrency:
+  group: pr-flutter-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   flutter:
     # 按作业分流到 Lisa 自托管运行器：仓库变量 SELF_HOSTED_JOBS 为逗号分隔、无空格的清单（本作业的名字是 flutter），

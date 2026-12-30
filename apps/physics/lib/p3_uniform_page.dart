@@ -155,7 +155,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
       return LessonScaffold(
         subject: 'physics',
         title: '',
-        phase: 2, // 闯关是「闯」
+        phase: 2,
         onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: _error != null
@@ -251,14 +251,18 @@ class _P3UniformPageState extends State<P3UniformPage> {
                     onPressed: _guess != null || _answered
                         ? null
                         : () => setState(() => _guess = k),
-                    label: d.text(k == MotionKind.uniform ? 'uniform' : 'variable'),
+                    label: d.text(
+                      k == MotionKind.uniform ? 'uniform' : 'variable',
+                    ),
                   ),
               ],
             ),
             if (_guess != null)
               Text(
                 d.text('guessMade', {
-                  'g': d.text(_guess == MotionKind.uniform ? 'uniform' : 'variable'),
+                  'g': d.text(
+                    _guess == MotionKind.uniform ? 'uniform' : 'variable',
+                  ),
                 }),
                 key: const Key('p3-guess-made'),
               ),
@@ -330,7 +334,9 @@ class _P3UniformPageState extends State<P3UniformPage> {
             LxButton.primary(
               key: const Key('p3-next'),
               onPressed: _next,
-              label: d.text(_index + 1 >= widget.questions.length ? 'finish' : 'next'),
+              label: d.text(
+                _index + 1 >= widget.questions.length ? 'finish' : 'next',
+              ),
             ),
         ],
       ),

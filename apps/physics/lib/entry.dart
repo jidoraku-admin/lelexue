@@ -618,14 +618,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     return _learn.containsKey(k) && !_learned(k);
   }
 
-  Future<void> _openLearn(int ch, int lesson, {int screen = 0}) {
+  Future<void> _openLearn(int ch, int lesson, {int screen = 0}) async {
     _navCh = ch;
     _navLesson = lesson;
     final k = lessonKey(ch, lesson);
     final data = _learn[k];
-    if (data == null) return Future.value();
-    return Navigator.of(context).push(
-      physicsRoute(
+    if (data == null) return;
+    final goPractice = await Navigator.of(context).push<bool>(
+      physicsRoute<bool>(
         LearnLessonPage(
           title: lessonTitle(ch, lesson),
           lesson: data,
@@ -646,6 +646,17 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         ),
       ),
     );
+    // 学完弹窗点「去练习」：回到本节列表后直接打开本课第一个能进的练习。
+    if (goPractice == true && mounted) {
+      final levels = await _dataLevels;
+      if (!mounted) return;
+      for (final i in _itemsOf(ch, levels)) {
+        if (i.lesson == lesson && i.onTap != null) {
+          i.onTap!();
+          return;
+        }
+      }
+    }
   }
 
   // 章页「看故事」（PH-IN-31）：点开才播放；看完或跳过进第一课；加载失败退回章页（原故事仍在各关卡里）。
@@ -678,7 +689,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     final unit = PhysicsCatalog.current.unit(ch);
     final label = unit.bossTitle;
     void onPassed() => _bossPassed(ch);
-    final Widget page = _bossPage(unit.bossPage, onPassed);
+    final Widget page = _bossPage(
+      unit.bossPage,
+      onPassed,
+      asset: unit.bossAsset,
+      chapter: ch,
+    );
     final done = _progress.bosses.contains(ch);
     return (
       key: Key('entry-boss-$ch'),
@@ -805,25 +821,54 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   }
 
   // 单元 → 课 → 该课掌握步骤：每课一个小标题，下列步骤按钮；章尾放复习与 Boss。
-  List<Widget> _lessonSections(int ch, List<_Item> items) => [
-    for (var l = 1; l <= physicsLessons[ch]!.length; l++) ...[
-      Padding(
-        padding: const EdgeInsets.only(top: 16),
-        child: _lessonTile(ch, l),
-      ),
-      if (_learn.containsKey(lessonKey(ch, l))) _button(_learnItem(ch, l)),
-      for (final i in items.where((i) => i.lesson == l))
-        _button(
-          _practiceLocked(ch, l)
-              ? (
-                  key: i.key,
-                  label: i.label + _h('learnFirstSuffix'),
-                  onTap: null,
-                  lesson: i.lesson,
-                )
-              : i,
+  List<Widget> _lessonSections(int ch, List<_Item> items) {
+    final blocks = _lessonBlocks(ch, items);
+    // 宽屏（≥1000）两课并排，不再是一条窄长的单列（版面走查 ①）。
+    final wide = MediaQuery.sizeOf(context).width >= 1000;
+    return [
+      if (!wide)
+        for (final b in blocks) ...b
+      else
+        for (var i = 0; i < blocks.length; i += 2)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: Column(children: blocks[i])),
+              const SizedBox(width: 24),
+              Expanded(
+                child: i + 1 < blocks.length
+                    ? Column(children: blocks[i + 1])
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+      ..._chapterTail(ch, items),
+    ];
+  }
+
+  List<List<Widget>> _lessonBlocks(int ch, List<_Item> items) => [
+    for (var l = 1; l <= physicsLessons[ch]!.length; l++)
+      [
+        Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: _lessonTile(ch, l),
         ),
-    ],
+        if (_learn.containsKey(lessonKey(ch, l))) _button(_learnItem(ch, l)),
+        for (final i in items.where((i) => i.lesson == l))
+          _button(
+            _practiceLocked(ch, l)
+                ? (
+                    key: i.key,
+                    label: i.label + _h('learnFirstSuffix'),
+                    onTap: null,
+                    lesson: i.lesson,
+                  )
+                : i,
+          ),
+      ],
+  ];
+
+  List<Widget> _chapterTail(int ch, List<_Item> items) => [
     // 章末：复习属于「练」，单列一个「章末练习」小标题；Boss 是闯关，放在它后面。
     for (final i in items.where((i) => i.lesson == 0 && _isReview(i))) ...[
       Padding(
@@ -919,23 +964,62 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   Widget _button(_Item i) {
     final status = _statusOf(i);
     final label = status == null ? i.label : '${i.label}  · $status';
+    final isLearn = '${i.key}'.contains('entry-learn-');
+    final enabled = i.onTap != null;
     return Padding(
-      padding: const EdgeInsets.only(top: 12),
-      child: i.onTap == null
-          ? Opacity(
-              opacity: 0.55,
-              child: LxButton.secondary(
-                key: i.key,
-                label: label,
-                onPressed: null,
-              ),
-            )
-          : LxButton.subject(
-              'physics',
-              key: i.key,
-              label: label,
-              onPressed: i.onTap,
+      padding: const EdgeInsets.only(top: 8),
+      child: Opacity(
+        opacity: enabled ? 1 : 0.55,
+        child: Semantics(
+          button: true,
+          enabled: enabled,
+          label: label,
+          excludeSemantics: true,
+          child: Material(
+            color: isLearn && enabled
+                ? LxColors.subjectGradient('physics').colors.first
+                : Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: isLearn && enabled
+                  ? BorderSide.none
+                  : const BorderSide(color: LxColors.outline),
             ),
+            child: InkWell(
+              key: i.key,
+              borderRadius: BorderRadius.circular(14),
+              onTap: i.onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        label,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: isLearn && enabled
+                              ? Colors.white
+                              : LxColors.text,
+                        ),
+                      ),
+                    ),
+                    if (enabled)
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        color: isLearn ? Colors.white : LxColors.text,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -1011,7 +1095,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           final data = snapshot.data ?? const <LevelIndexEntry>[];
           return Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 840),
+              constraints: const BoxConstraints(maxWidth: 1200),
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
@@ -1585,7 +1669,12 @@ final BossStory _gemBossStory = (
   animationKey: echoAnimationKey,
 );
 
-Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
+Widget _bossPage(
+  String code,
+  VoidCallback onPassed, {
+  String asset = '',
+  int chapter = 1,
+}) => switch (code) {
   // PH-IN-110：各章 Boss 改为「归类闯关」（拖卡片进筐），只换章数据。
   'ch01_boss' => BasketBossLoader(
     assetName: 'bossbasket-ch01.json',
@@ -1646,6 +1735,13 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
     assetName: 'bossbasket-ch06.json',
     chapter: 6,
     story: _gemBossStory,
+    onPassed: onPassed,
+  ),
+  // 通用归类 Boss：目录 boss.asset 给出数据文件，换册新章不用改代码；
+  // 页码未知但写了 asset 时同样按归类 Boss 处理，没有 asset 才显示「暂未开放」。
+  _ when asset.isNotEmpty => BasketBossLoader(
+    assetName: asset,
+    chapter: chapter,
     onPassed: onPassed,
   ),
   _ => Builder(
