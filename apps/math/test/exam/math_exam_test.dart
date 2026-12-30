@@ -95,6 +95,21 @@ void main() {
       expect(ids(5), isNot(ids(6)));
     });
 
+    test('第 1–7 单元各自组卷：覆盖本单元全部知识点、无缺题、不重复（MA-202）', () async {
+      final spec = await loadMathExamSpec(_read);
+      final bank = await loadMathExamBank([1, 2, 3, 4, 5, 6, 7], _read, (n) => unitSpecFor(n)?.dataFile);
+      for (final u in spec.units) {
+        final want = u.points.map((e) => e.kpId).toSet();
+        for (var s = 0; s < 10; s++) {
+          final p = composeExam(spec: spec, scope: ExamScope.unit(u.unitId), bank: bank, seed: s);
+          expect({for (final q in p.questions) q.kpId}, want, reason: '${u.unitId} seed $s');
+          expect(p.shortfalls, isEmpty, reason: u.unitId);
+          expect(p.points.fold<int>(0, (a, b) => a + b), 100, reason: u.unitId);
+          expect(p.questions.map((q) => q.id).toSet().length, p.questions.length, reason: u.unitId);
+        }
+      }
+    });
+
     test('至少一半来自考试专用池（和平时练习不全一样）', () async {
       final (spec, bank) = await _load();
       for (var s = 0; s < 30; s++) {
