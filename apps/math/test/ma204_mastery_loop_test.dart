@@ -115,6 +115,8 @@ void main() {
     await t.pumpAndSettle();
     // 课末：按点小结，只含做过的点。
     expect(find.byKey(const Key('summary')), findsOneWidget);
+    // MA-191：「一次答对」分母只算本轮实际题数（2 题），不含补做的备用题。
+    expect(find.text('本轮答对 0 / 2 题'), findsOneWidget);
     expect(find.text('从正面看'), findsWidgets);
     expect(summary, isNotNull);
     expect(summary!.points.map((p) => p.knowledgePointId), [_a, _b]);
