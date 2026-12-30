@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -23,13 +24,55 @@ void main() {
     final fake = _Fake();
     final b = ChemistryAssetBundle(fake);
     await b.load('assets/a.json');
-    expect(fake.calls, [
+    // 清单（AssetManifest）读不到时才回到先试再退；清单读取本身不算。
+    List<String> data() =>
+        fake.calls.where((c) => !c.startsWith('AssetManifest')).toList();
+    expect(data(), [
       'assets/a.json',
       'packages/lelexue_chemistry/assets/a.json',
     ]);
     fake.calls.clear();
     await b.load('assets/b.json');
-    expect(fake.calls, ['packages/lelexue_chemistry/assets/b.json']);
+    expect(data(), ['packages/lelexue_chemistry/assets/b.json']);
     ChemistryAssetBundle.resetOrder();
   });
+
+  test('打包清单里只有包路径时，第一次就直接读包路径（不先 404 一次）', () async {
+    final asked = <String>[];
+    final b = ChemistryAssetBundle(
+      _ManifestBundle(asked, ['packages/lelexue_chemistry/assets/c.json']),
+    );
+    ChemistryAssetBundle.resetOrder();
+    expect(await b.loadString('assets/c.json'), 'ok');
+    expect(asked.where((c) => c.endsWith('c.json')).toList(), [
+      'packages/lelexue_chemistry/assets/c.json',
+    ]);
+    ChemistryAssetBundle.resetOrder();
+  });
+}
+
+class _ManifestBundle extends AssetBundle {
+  _ManifestBundle(this.asked, this.keys);
+  final List<String> asked;
+  final List<String> keys;
+  @override
+  Future<ByteData> load(String key) async {
+    if (key == 'AssetManifest.bin') {
+      return const StandardMessageCodec().encodeMessage(<String, Object>{
+        for (final k in keys)
+          k: <Object>[
+            <String, Object>{'asset': k},
+          ],
+      })!;
+    }
+    asked.add(key);
+    if (!keys.contains(key)) throw StateError('missing $key');
+    return ByteData.sublistView(Uint8List.fromList(utf8.encode('ok')));
+  }
+
+  @override
+  Future<T> loadStructuredBinaryData<T>(
+    String key,
+    FutureOr<T> Function(ByteData data) parser,
+  ) async => parser(await load(key));
 }

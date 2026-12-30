@@ -1,0 +1,1330 @@
+{
+  "_meta": {
+    "format": "question-model v1（单元测试专用题）",
+    "subject": "chinese",
+    "unit": "第 7 单元",
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；每个知识点 3 题，共 33 题"
+  },
+  "items": [
+    {
+      "id": "chinese.g3.v1.u07.e001",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“返回”的“返”读音是？"
+      },
+      "options": [
+        {
+          "text": "fán"
+        },
+        {
+          "text": "fǎn"
+        },
+        {
+          "text": "fěn"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“返”读 fǎn。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e002",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“青苔”的“苔”读音是？"
+      },
+      "options": [
+        {
+          "text": "tāi"
+        },
+        {
+          "text": "dài"
+        },
+        {
+          "text": "tái"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“苔”读 tái。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e003",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“亦”字的读音是？"
+      },
+      "options": [
+        {
+          "text": "yì"
+        },
+        {
+          "text": "yī"
+        },
+        {
+          "text": "yí"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“亦”读 yì。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e005",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "《望天门山》“碧水东流至此回”中的“回”意思是？"
+      },
+      "options": [
+        {
+          "text": "回旋"
+        },
+        {
+          "text": "回家"
+        },
+        {
+          "text": "回答"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "这里的“回”指江水在此处回旋。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e006",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "《饮湖上初晴后雨》“欲把西湖比西子”中的“西子”指？"
+      },
+      "options": [
+        {
+          "text": "王昭君"
+        },
+        {
+          "text": "西施"
+        },
+        {
+          "text": "杨贵妃"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“西子”指古代美女西施。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e008",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "《望天门山》的作者是？"
+      },
+      "options": [
+        {
+          "text": "杜甫"
+        },
+        {
+          "text": "李白"
+        },
+        {
+          "text": "苏轼"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "《望天门山》的作者是唐代诗人李白。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e009",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "《饮湖上初晴后雨》“水光潋滟晴方好，山色空蒙雨亦奇”赞美了西湖？"
+      },
+      "options": [
+        {
+          "text": "只有晴天才美"
+        },
+        {
+          "text": "只有雨天才美"
+        },
+        {
+          "text": "晴天和雨天各有各的美"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“晴方好”“雨亦奇”说明晴天雨天都有美景。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e010",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“演奏”的“奏”读音是？"
+      },
+      "options": [
+        {
+          "text": "zhòu"
+        },
+        {
+          "text": "zòu"
+        },
+        {
+          "text": "còu"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“奏”读 zòu。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e011",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“呢喃”的“喃”读音是？"
+      },
+      "options": [
+        {
+          "text": "nǎn"
+        },
+        {
+          "text": "lán"
+        },
+        {
+          "text": "nán"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“喃”读 nán。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e012",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“汇合”的“汇”读音是？"
+      },
+      "options": [
+        {
+          "text": "huì"
+        },
+        {
+          "text": "huí"
+        },
+        {
+          "text": "huǐ"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“汇”读 huì。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e013",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“合奏”的意思是？"
+      },
+      "options": [
+        {
+          "text": "一个人独唱"
+        },
+        {
+          "text": "安静地听"
+        },
+        {
+          "text": "几种乐器一起演奏"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“合奏”指多种乐器一起演奏。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e014",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“温柔”的反义词是？"
+      },
+      "options": [
+        {
+          "text": "粗暴"
+        },
+        {
+          "text": "柔和"
+        },
+        {
+          "text": "温和"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“温柔”的反义词是“粗暴”；“柔和”“温和”与它意思相近。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e015",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪一个是乐器？"
+      },
+      "options": [
+        {
+          "text": "音乐家"
+        },
+        {
+          "text": "手风琴"
+        },
+        {
+          "text": "水塘"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“手风琴”是乐器；“音乐家”是人，“水塘”是池塘。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e016",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "教室里（  ）了欢声笑语。"
+      },
+      "options": [
+        {
+          "text": "充满"
+        },
+        {
+          "text": "汇合"
+        },
+        {
+          "text": "合奏"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“充满”指填满、很多，与“欢声笑语”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e017",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "他在音乐会上（  ）了一首钢琴曲。"
+      },
+      "options": [
+        {
+          "text": "汇合"
+        },
+        {
+          "text": "演奏"
+        },
+        {
+          "text": "充满"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“演奏”指用乐器表演乐曲。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e018",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "大风的（  ）很大，把屋顶都掀翻了。"
+      },
+      "options": [
+        {
+          "text": "乐器"
+        },
+        {
+          "text": "温柔"
+        },
+        {
+          "text": "威力"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“威力”指强大的力量，与“掀翻屋顶”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e019",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“旋转”的“旋”读音是？"
+      },
+      "options": [
+        {
+          "text": "xuàn"
+        },
+        {
+          "text": "xuán"
+        },
+        {
+          "text": "xuǎn"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“旋转”读 xuán zhuǎn。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e020",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“竹笋”的“笋”读音是？"
+      },
+      "options": [
+        {
+          "text": "shǔn"
+        },
+        {
+          "text": "sǔ"
+        },
+        {
+          "text": "sǔn"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“笋”读 sǔn。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e021",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“奥秘”的“秘”读音是？"
+      },
+      "options": [
+        {
+          "text": "mì"
+        },
+        {
+          "text": "bì"
+        },
+        {
+          "text": "mí"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“奥秘”的“秘”读 mì。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e022",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“井然有序”的意思是？"
+      },
+      "options": [
+        {
+          "text": "乱七八糟"
+        },
+        {
+          "text": "慢慢吞吞"
+        },
+        {
+          "text": "整齐有条理"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“井然有序”形容整齐、有条理。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e023",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“千姿百态”的意思是？"
+      },
+      "options": [
+        {
+          "text": "姿态各不相同，非常多样"
+        },
+        {
+          "text": "样子完全一样"
+        },
+        {
+          "text": "只有一种姿态"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“千姿百态”形容姿态多种多样。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e024",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“无穷”的近义词是？"
+      },
+      "options": [
+        {
+          "text": "有限"
+        },
+        {
+          "text": "无尽"
+        },
+        {
+          "text": "短暂"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“无穷”与“无尽”意思相近。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e025",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "文具摆放得（  ），一点也不乱。"
+      },
+      "options": [
+        {
+          "text": "井然有序"
+        },
+        {
+          "text": "千姿百态"
+        },
+        {
+          "text": "无穷无尽"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“井然有序”与“一点也不乱”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e026",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "公园里的菊花（  ），非常好看。"
+      },
+      "options": [
+        {
+          "text": "井然有序"
+        },
+        {
+          "text": "千姿百态"
+        },
+        {
+          "text": "秋高气爽"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“千姿百态”形容样子多种多样，与菊花相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e027",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "科学家不断探索宇宙的（  ）。"
+      },
+      "options": [
+        {
+          "text": "文具"
+        },
+        {
+          "text": "池塘"
+        },
+        {
+          "text": "奥秘"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“奥秘”指深奥神秘、尚未了解的道理。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e028",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l04.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪个字是鱼字旁？"
+      },
+      "options": [
+        {
+          "text": "螺"
+        },
+        {
+          "text": "鲨"
+        },
+        {
+          "text": "螃"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“鲨”的偏旁是“鱼”；“螺”“螃”是虫字旁。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e029",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l04.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“螃蟹”的“蟹”，偏旁是？"
+      },
+      "options": [
+        {
+          "text": "鱼"
+        },
+        {
+          "text": "目"
+        },
+        {
+          "text": "虫"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“蟹”是虫字旁。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e031",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l04.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪个是叠词（AA 式）？"
+      },
+      "options": [
+        {
+          "text": "轻快"
+        },
+        {
+          "text": "轻视"
+        },
+        {
+          "text": "轻轻"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“轻轻”是两个相同的字叠在一起。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e032",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l04.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“沙沙”“哗哗”这类词语叫做？"
+      },
+      "options": [
+        {
+          "text": "拟声词"
+        },
+        {
+          "text": "动词"
+        },
+        {
+          "text": "数词"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "模拟声音的词叫拟声词。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u07.e033",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "zh.g3a.u07.l04.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪种摘抄方法比较好？"
+      },
+      "options": [
+        {
+          "text": "随便抄几个字"
+        },
+        {
+          "text": "把好词好句抄下来，并注明出处"
+        },
+        {
+          "text": "只抄不读"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "摘抄时抄清楚并注明出处，便于积累。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 7 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}

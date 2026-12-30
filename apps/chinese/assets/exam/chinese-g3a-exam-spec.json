@@ -1,0 +1,525 @@
+{
+ "editionId": "pep",
+ "volume": "g3a",
+ "midtermUnitIds": [
+  "u01",
+  "u02",
+  "u03",
+  "u04"
+ ],
+ "units": [
+  {
+   "unitId": "u01",
+   "title": "第1单元",
+   "points": [
+    {
+     "kpId": "zh.g3a.u01.l01.pinyin",
+     "name": "第1课 大青树下的小学·字音",
+     "lessonId": "u1-l1"
+    },
+    {
+     "kpId": "zh.g3a.u01.l01.word",
+     "name": "第1课 大青树下的小学·词语",
+     "lessonId": "u1-l1"
+    },
+    {
+     "kpId": "zh.g3a.u01.l01.sentence",
+     "name": "第1课 大青树下的小学·句子",
+     "lessonId": "u1-l1"
+    },
+    {
+     "kpId": "zh.g3a.u01.l02.pinyin",
+     "name": "第2课 花的学校·字音",
+     "lessonId": "u1-l2"
+    },
+    {
+     "kpId": "zh.g3a.u01.l02.word",
+     "name": "第2课 花的学校·词语",
+     "lessonId": "u1-l2"
+    },
+    {
+     "kpId": "zh.g3a.u01.l02.sentence",
+     "name": "第2课 花的学校·句子",
+     "lessonId": "u1-l2"
+    },
+    {
+     "kpId": "zh.g3a.u01.l03.pinyin",
+     "name": "第3课 不懂就要问·字音",
+     "lessonId": "u1-l3"
+    },
+    {
+     "kpId": "zh.g3a.u01.l03.word",
+     "name": "第3课 不懂就要问·词语",
+     "lessonId": "u1-l3"
+    },
+    {
+     "kpId": "zh.g3a.u01.l03.sentence",
+     "name": "第3课 不懂就要问·句子",
+     "lessonId": "u1-l3"
+    },
+    {
+     "kpId": "zh.g3a.u01.l04.extend",
+     "name": "语文园地一·积累运用",
+     "lessonId": "u1-garden"
+    },
+    {
+     "kpId": "zh.g3a.u01.l04.element",
+     "name": "语文园地一·语文要素（关注新鲜感词句）",
+     "lessonId": "u1-garden"
+    }
+   ]
+  },
+  {
+   "unitId": "u02",
+   "title": "第2单元",
+   "points": [
+    {
+     "kpId": "zh.g3a.u02.l01.pinyin",
+     "name": "第4课 古诗三首·字音",
+     "lessonId": "u2-l4"
+    },
+    {
+     "kpId": "zh.g3a.u02.l01.word",
+     "name": "第4课 古诗三首·词语",
+     "lessonId": "u2-l4"
+    },
+    {
+     "kpId": "zh.g3a.u02.l01.sentence",
+     "name": "第4课 古诗三首·句子",
+     "lessonId": "u2-l4"
+    },
+    {
+     "kpId": "zh.g3a.u02.l02.pinyin",
+     "name": "第5课 铺满金色巴掌的水泥道·字音",
+     "lessonId": "u2-l5"
+    },
+    {
+     "kpId": "zh.g3a.u02.l02.word",
+     "name": "第5课 铺满金色巴掌的水泥道·词语",
+     "lessonId": "u2-l5"
+    },
+    {
+     "kpId": "zh.g3a.u02.l02.sentence",
+     "name": "第5课 铺满金色巴掌的水泥道·句子",
+     "lessonId": "u2-l5"
+    },
+    {
+     "kpId": "zh.g3a.u02.l03.pinyin",
+     "name": "第6课 秋天的雨·字音",
+     "lessonId": "u2-l6"
+    },
+    {
+     "kpId": "zh.g3a.u02.l03.word",
+     "name": "第6课 秋天的雨·词语",
+     "lessonId": "u2-l6"
+    },
+    {
+     "kpId": "zh.g3a.u02.l03.sentence",
+     "name": "第6课 秋天的雨·句子",
+     "lessonId": "u2-l6"
+    },
+    {
+     "kpId": "zh.g3a.u02.l04.pinyin",
+     "name": "第7课 听听，秋的声音·字音",
+     "lessonId": "u2-l7"
+    },
+    {
+     "kpId": "zh.g3a.u02.l04.word",
+     "name": "第7课 听听，秋的声音·词语",
+     "lessonId": "u2-l7"
+    },
+    {
+     "kpId": "zh.g3a.u02.l05.extend",
+     "name": "语文园地二·积累运用",
+     "lessonId": "u2-garden"
+    },
+    {
+     "kpId": "zh.g3a.u02.l05.element",
+     "name": "语文园地二·语文要素（理解词语的方法）",
+     "lessonId": "u2-garden"
+    }
+   ]
+  },
+  {
+   "unitId": "u03",
+   "title": "第3单元",
+   "points": [
+    {
+     "kpId": "zh.g3a.u03.l01.pinyin",
+     "name": "第8课 总也倒不了的老屋·字音",
+     "lessonId": "u3-l8"
+    },
+    {
+     "kpId": "zh.g3a.u03.l01.word",
+     "name": "第8课 总也倒不了的老屋·词语",
+     "lessonId": "u3-l8"
+    },
+    {
+     "kpId": "zh.g3a.u03.l01.sentence",
+     "name": "第8课 总也倒不了的老屋·句子",
+     "lessonId": "u3-l8"
+    },
+    {
+     "kpId": "zh.g3a.u03.l02.pinyin",
+     "name": "第9课 犟龟·字音",
+     "lessonId": "u3-l9"
+    },
+    {
+     "kpId": "zh.g3a.u03.l02.word",
+     "name": "第9课 犟龟·词语",
+     "lessonId": "u3-l9"
+    },
+    {
+     "kpId": "zh.g3a.u03.l02.sentence",
+     "name": "第9课 犟龟·句子",
+     "lessonId": "u3-l9"
+    },
+    {
+     "kpId": "zh.g3a.u03.l03.pinyin",
+     "name": "第10课 小狗学叫·字音",
+     "lessonId": "u3-l10"
+    },
+    {
+     "kpId": "zh.g3a.u03.l03.word",
+     "name": "第10课 小狗学叫·词语",
+     "lessonId": "u3-l10"
+    },
+    {
+     "kpId": "zh.g3a.u03.l03.sentence",
+     "name": "第10课 小狗学叫·句子",
+     "lessonId": "u3-l10"
+    },
+    {
+     "kpId": "zh.g3a.u03.l04.extend",
+     "name": "语文园地三·积累运用",
+     "lessonId": "u3-garden"
+    },
+    {
+     "kpId": "zh.g3a.u03.l04.element",
+     "name": "语文园地三·语文要素（预测）",
+     "lessonId": "u3-garden"
+    }
+   ]
+  },
+  {
+   "unitId": "u04",
+   "title": "第4单元",
+   "points": [
+    {
+     "kpId": "zh.g3a.u04.l01.pinyin",
+     "name": "第11课 宝葫芦的秘密·字音",
+     "lessonId": "u4-l11"
+    },
+    {
+     "kpId": "zh.g3a.u04.l01.word",
+     "name": "第11课 宝葫芦的秘密·词语",
+     "lessonId": "u4-l11"
+    },
+    {
+     "kpId": "zh.g3a.u04.l01.sentence",
+     "name": "第11课 宝葫芦的秘密·句子",
+     "lessonId": "u4-l11"
+    },
+    {
+     "kpId": "zh.g3a.u04.l02.pinyin",
+     "name": "第12课 在牛肚子里旅行·字音",
+     "lessonId": "u4-l12"
+    },
+    {
+     "kpId": "zh.g3a.u04.l02.word",
+     "name": "第12课 在牛肚子里旅行·词语",
+     "lessonId": "u4-l12"
+    },
+    {
+     "kpId": "zh.g3a.u04.l02.sentence",
+     "name": "第12课 在牛肚子里旅行·句子",
+     "lessonId": "u4-l12"
+    },
+    {
+     "kpId": "zh.g3a.u04.l03.pinyin",
+     "name": "第13课 一块奶酪·字音",
+     "lessonId": "u4-l13"
+    },
+    {
+     "kpId": "zh.g3a.u04.l03.word",
+     "name": "第13课 一块奶酪·词语",
+     "lessonId": "u4-l13"
+    },
+    {
+     "kpId": "zh.g3a.u04.l03.sentence",
+     "name": "第13课 一块奶酪·句子",
+     "lessonId": "u4-l13"
+    },
+    {
+     "kpId": "zh.g3a.u04.l04.extend",
+     "name": "语文园地四·积累运用",
+     "lessonId": "u4-garden"
+    },
+    {
+     "kpId": "zh.g3a.u04.l04.element",
+     "name": "语文园地四·语文要素（感受童话的想象）",
+     "lessonId": "u4-garden"
+    }
+   ]
+  },
+  {
+   "unitId": "u05",
+   "title": "第5单元",
+   "points": [
+    {
+     "kpId": "zh.g3a.u05.l01.pinyin",
+     "name": "第14课 搭船的鸟·字音",
+     "lessonId": "u5-l14"
+    },
+    {
+     "kpId": "zh.g3a.u05.l01.word",
+     "name": "第14课 搭船的鸟·词语",
+     "lessonId": "u5-l14"
+    },
+    {
+     "kpId": "zh.g3a.u05.l01.sentence",
+     "name": "第14课 搭船的鸟·句子",
+     "lessonId": "u5-l14"
+    },
+    {
+     "kpId": "zh.g3a.u05.l02.pinyin",
+     "name": "第15课 金色的草地·字音",
+     "lessonId": "u5-l15"
+    },
+    {
+     "kpId": "zh.g3a.u05.l02.word",
+     "name": "第15课 金色的草地·词语",
+     "lessonId": "u5-l15"
+    },
+    {
+     "kpId": "zh.g3a.u05.l02.sentence",
+     "name": "第15课 金色的草地·句子",
+     "lessonId": "u5-l15"
+    },
+    {
+     "kpId": "zh.g3a.u05.l03.element",
+     "name": "习作单元·语文要素（留心观察）",
+     "lessonId": "u5-garden"
+    },
+    {
+     "kpId": "zh.g3a.u05.l03.extend",
+     "name": "习作单元·初试身手（用几句话写观察）",
+     "lessonId": "u5-garden"
+    }
+   ]
+  },
+  {
+   "unitId": "u06",
+   "title": "第6单元",
+   "points": [
+    {
+     "kpId": "zh.g3a.u06.l01.pinyin",
+     "name": "第16课 富饶的西沙群岛·字音",
+     "lessonId": "u6-l16"
+    },
+    {
+     "kpId": "zh.g3a.u06.l01.word",
+     "name": "第16课 富饶的西沙群岛·词语",
+     "lessonId": "u6-l16"
+    },
+    {
+     "kpId": "zh.g3a.u06.l01.sentence",
+     "name": "第16课 富饶的西沙群岛·句子",
+     "lessonId": "u6-l16"
+    },
+    {
+     "kpId": "zh.g3a.u06.l02.pinyin",
+     "name": "第17课 海滨小城·字音",
+     "lessonId": "u6-l17"
+    },
+    {
+     "kpId": "zh.g3a.u06.l02.word",
+     "name": "第17课 海滨小城·词语",
+     "lessonId": "u6-l17"
+    },
+    {
+     "kpId": "zh.g3a.u06.l02.sentence",
+     "name": "第17课 海滨小城·句子",
+     "lessonId": "u6-l17"
+    },
+    {
+     "kpId": "zh.g3a.u06.l03.pinyin",
+     "name": "第18课 美丽的小兴安岭·字音",
+     "lessonId": "u6-l18"
+    },
+    {
+     "kpId": "zh.g3a.u06.l03.word",
+     "name": "第18课 美丽的小兴安岭·词语",
+     "lessonId": "u6-l18"
+    },
+    {
+     "kpId": "zh.g3a.u06.l03.sentence",
+     "name": "第18课 美丽的小兴安岭·句子",
+     "lessonId": "u6-l18"
+    },
+    {
+     "kpId": "zh.g3a.u06.l04.pinyin",
+     "name": "第19课 香港，璀璨的明珠·字音",
+     "lessonId": "u6-l19"
+    },
+    {
+     "kpId": "zh.g3a.u06.l04.word",
+     "name": "第19课 香港，璀璨的明珠·词语",
+     "lessonId": "u6-l19"
+    },
+    {
+     "kpId": "zh.g3a.u06.l04.sentence",
+     "name": "第19课 香港，璀璨的明珠·句子",
+     "lessonId": "u6-l19"
+    },
+    {
+     "kpId": "zh.g3a.u06.l05.extend",
+     "name": "语文园地六·积累运用",
+     "lessonId": "u6-garden"
+    },
+    {
+     "kpId": "zh.g3a.u06.l05.element",
+     "name": "语文园地六·语文要素（借助关键语句理解一段话）",
+     "lessonId": "u6-garden"
+    }
+   ]
+  },
+  {
+   "unitId": "u07",
+   "title": "第7单元",
+   "points": [
+    {
+     "kpId": "zh.g3a.u07.l01.pinyin",
+     "name": "第20课 古诗三首·字音",
+     "lessonId": "u7-l20"
+    },
+    {
+     "kpId": "zh.g3a.u07.l01.word",
+     "name": "第20课 古诗三首·词语",
+     "lessonId": "u7-l20"
+    },
+    {
+     "kpId": "zh.g3a.u07.l01.sentence",
+     "name": "第20课 古诗三首·句子",
+     "lessonId": "u7-l20"
+    },
+    {
+     "kpId": "zh.g3a.u07.l02.pinyin",
+     "name": "第21课 大自然的声音·字音",
+     "lessonId": "u7-l21"
+    },
+    {
+     "kpId": "zh.g3a.u07.l02.word",
+     "name": "第21课 大自然的声音·词语",
+     "lessonId": "u7-l21"
+    },
+    {
+     "kpId": "zh.g3a.u07.l02.sentence",
+     "name": "第21课 大自然的声音·句子",
+     "lessonId": "u7-l21"
+    },
+    {
+     "kpId": "zh.g3a.u07.l03.pinyin",
+     "name": "第22课 读不完的大书·字音",
+     "lessonId": "u7-l22"
+    },
+    {
+     "kpId": "zh.g3a.u07.l03.word",
+     "name": "第22课 读不完的大书·词语",
+     "lessonId": "u7-l22"
+    },
+    {
+     "kpId": "zh.g3a.u07.l03.sentence",
+     "name": "第22课 读不完的大书·句子",
+     "lessonId": "u7-l22"
+    },
+    {
+     "kpId": "zh.g3a.u07.l04.extend",
+     "name": "语文园地七·积累运用",
+     "lessonId": "u7-garden"
+    },
+    {
+     "kpId": "zh.g3a.u07.l04.element",
+     "name": "语文园地七·语文要素（积累生动语言）",
+     "lessonId": "u7-garden"
+    }
+   ]
+  },
+  {
+   "unitId": "u08",
+   "title": "第8单元",
+   "points": [
+    {
+     "kpId": "zh.g3a.u08.l01.pinyin",
+     "name": "第23课 司马光·字音",
+     "lessonId": "u8-l23"
+    },
+    {
+     "kpId": "zh.g3a.u08.l01.word",
+     "name": "第23课 司马光·词语",
+     "lessonId": "u8-l23"
+    },
+    {
+     "kpId": "zh.g3a.u08.l01.sentence",
+     "name": "第23课 司马光·句子",
+     "lessonId": "u8-l23"
+    },
+    {
+     "kpId": "zh.g3a.u08.l02.pinyin",
+     "name": "第24课 一定要争气·字音",
+     "lessonId": "u8-l24"
+    },
+    {
+     "kpId": "zh.g3a.u08.l02.word",
+     "name": "第24课 一定要争气·词语",
+     "lessonId": "u8-l24"
+    },
+    {
+     "kpId": "zh.g3a.u08.l02.sentence",
+     "name": "第24课 一定要争气·句子",
+     "lessonId": "u8-l24"
+    },
+    {
+     "kpId": "zh.g3a.u08.l03.pinyin",
+     "name": "第25课 手术台就是阵地·字音",
+     "lessonId": "u8-l25"
+    },
+    {
+     "kpId": "zh.g3a.u08.l03.word",
+     "name": "第25课 手术台就是阵地·词语",
+     "lessonId": "u8-l25"
+    },
+    {
+     "kpId": "zh.g3a.u08.l03.sentence",
+     "name": "第25课 手术台就是阵地·句子",
+     "lessonId": "u8-l25"
+    },
+    {
+     "kpId": "zh.g3a.u08.l04.pinyin",
+     "name": "第26课 一个粗瓷大碗·字音",
+     "lessonId": "u8-l26"
+    },
+    {
+     "kpId": "zh.g3a.u08.l04.word",
+     "name": "第26课 一个粗瓷大碗·词语",
+     "lessonId": "u8-l26"
+    },
+    {
+     "kpId": "zh.g3a.u08.l04.sentence",
+     "name": "第26课 一个粗瓷大碗·句子",
+     "lessonId": "u8-l26"
+    },
+    {
+     "kpId": "zh.g3a.u08.l05.extend",
+     "name": "语文园地八·积累运用",
+     "lessonId": "u8-garden"
+    },
+    {
+     "kpId": "zh.g3a.u08.l05.element",
+     "name": "语文园地八·语文要素（带着问题默读）",
+     "lessonId": "u8-garden"
+    }
+   ]
+  }
+ ]
+}

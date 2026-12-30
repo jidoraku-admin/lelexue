@@ -306,14 +306,17 @@ class _UnitListPageState extends State<UnitListPage> {
   /// 宽屏（≥900）图标下加文字说明；窄屏只留图标（tooltip 与语义标签已有）。EN-T-326。
   Widget _labeled(BuildContext context, String label, Widget icon) {
     if (MediaQuery.sizeOf(context).width < 900) return icon;
-    return Column(
+    // 文字放在图标右边：标题栏高度只有 56，放在图标下面会被裁掉（全站重查发现）。
+    return Row(
       mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         icon,
-        Text(
-          label,
-          style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 11),
+        Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: Text(
+            label,
+            style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 13),
+          ),
         ),
       ],
     );
