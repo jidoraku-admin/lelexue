@@ -1482,6 +1482,174 @@
    "knowledgePointsV1": [
     "english.g3.v1.u05.k001"
    ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch100",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想邀请朋友一起画点颜色，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's draw some red and pink."
+    },
+    {
+     "text": "I like pink."
+    },
+    {
+     "text": "What colour is it?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "邀请别人一起画，用 Let's draw some ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k015"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch101",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Let's draw some red and pink. 的意思是？"
+   },
+   "options": [
+    {
+     "text": "我们来画些红色和粉色吧。"
+    },
+    {
+     "text": "我喜欢红色和粉色。"
+    },
+    {
+     "text": "这是什么颜色？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "draw 是画，some 是一些：我们来画些红色和粉色吧。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k015"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch102",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Let's ___ some pink. 空格里填："
+   },
+   "options": [
+    {
+     "text": "draw"
+    },
+    {
+     "text": "is"
+    },
+    {
+     "text": "have"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Let's draw some ___. 画一些颜色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k015"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u05.ch103",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "朋友说 Let's draw some blue. 你同意，可以接着画哪种颜色？"
+   },
+   "options": [
+    {
+     "text": "蓝色"
+    },
+    {
+     "text": "粉色"
+    },
+    {
+     "text": "黑色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Let's draw some blue. 是“我们来画些蓝色吧。”，blue 是蓝色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u05.k015"
+   ]
   }
  ]
 }

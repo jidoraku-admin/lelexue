@@ -30,6 +30,7 @@ class Question {
     required this.answer,
     required this.explanation,
     this.knowledgePointId,
+    this.knowledgePointIdsV1 = const [],
     this.picture,
     this.hint,
   });
@@ -49,6 +50,9 @@ class Question {
   /// 所属知识点编码（格式 english.g<年级>.v<册>.u<单元>.k<序号>）。
   /// 未标注的题目（如认词题）为 null，不参与掌握记录。
   final String? knowledgePointId;
+
+  /// v1 知识点编码（english.g3.v1.uNN.kNNN，题库逐题标注，可多个）；没有就是空。
+  final List<String> knowledgePointIdsV1;
 
   factory Question.fromJson(Map<String, dynamic> json) => Question(
     id: json['id'] as String,

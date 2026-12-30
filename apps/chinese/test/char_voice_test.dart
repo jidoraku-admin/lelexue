@@ -5,28 +5,39 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/data/char_voice.dart';
 
 void main() {
-  test('读音文件名为码位十六进制', () {
-    expect(CharVoice.fileName('绒'), '7ed2.mp3');
-    expect(CharVoice.fileName('扬'), '626c.mp3');
+  test('读音文件名为带调音节', () {
+    expect(CharVoice.fileName('róng'), 'rong2.mp3');
+    expect(CharVoice.fileName('lǜ'), 'lv4.mp3');
+    expect(CharVoice.fileName('xué'), 'xue2.mp3');
+    expect(CharVoice.fileName('shi'), 'shi0.mp3');
+    expect(CharVoice.fileName('jìn'), 'jin4.mp3');
+    expect(CharVoice.fileName('jīn'), 'jin1.mp3');
   });
 
   test('读音已入库：ready 为 true，关闭播放时 play 静默返回', () async {
     expect(CharVoice.ready, isTrue);
     CharVoice.enabled = false;
-    await CharVoice().play('绒');
+    await CharVoice().play('绒', pinyin: 'róng');
     CharVoice.enabled = true;
   });
 
-  test('每个生字卡的字都有读音文件，缺的已登记为待补', () {
-    final missing = <String>[];
+  test('每个字卡的读法都有音节录音，对不上的已登记停用', () {
+    final missing = <String>{};
     void walk(Object? o) {
       if (o is Map) {
         final cc = o['charCards'];
         if (cc is Map) {
-          for (final ch in cc.keys) {
-            final name = CharVoice.fileName(ch as String);
-            if (!File('assets/tongbian/g3a/voice/chars/$name').existsSync()) {
-              missing.add(ch);
+          for (final c in cc.values) {
+            final py = (c as Map)['pinyin'] as String;
+            final name = CharVoice.fileName(py);
+            final exists = File('assets/tongbian/g3a/voice/syllables/$name')
+                .existsSync();
+            if (!exists) missing.add(name.replaceAll('.mp3', ''));
+            if (exists) {
+              expect(
+                CharVoice.unverifiedSyllables,
+                isNot(contains(name.replaceAll('.mp3', ''))),
+              );
             }
           }
         }
@@ -44,17 +55,12 @@ void main() {
         ),
       );
     }
-    // CH-93-b：缺文件的字必须都登记在 pendingVoice
-    expect(missing.toSet().difference(CharVoice.pendingVoice), isEmpty);
-    for (final c in '孵吗睛嚼舍贞笋侦睬威'.split('')) {
-      expect(CharVoice.hasVoice(c), isTrue, reason: c);
-      expect(
-        File('assets/tongbian/g3a/voice/chars/${CharVoice.fileName(c)}')
-            .existsSync(),
-        isTrue,
-        reason: c,
-      );
-    }
-    expect(CharVoice.hasVoice('绒'), isTrue);
+    expect(missing.difference(CharVoice.unverifiedSyllables), isEmpty);
+  });
+
+  test('停用的音节 hasReading 为 false，其余为 true', () {
+    expect(CharVoice.hasReading('tiān'), isTrue);
+    expect(CharVoice.hasReading('wāng'), isFalse);
+    expect(CharVoice.hasReading('bei'), isFalse);
   });
 }

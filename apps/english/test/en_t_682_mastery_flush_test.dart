@@ -25,7 +25,7 @@ void main() {
     final p = Progress();
     p.pendingAchievements.add(
       MasteryAchievement(
-        knowledgePointId: 'kp1',
+        knowledgePointId: 'english.g3.v1.u01.k001',
         level: 1,
         achievedAt: DateTime.utc(2026, 12, 27),
       ),
@@ -47,7 +47,7 @@ void main() {
       ],
     );
     expect(n, 1);
-    expect(sent.single['knowledgePointId'], 'kp1');
+    expect(sent.single['knowledgePointId'], 'english.g3.v1.u01.k001');
     expect((await store.load()).pendingAchievements, isEmpty);
   });
 }
