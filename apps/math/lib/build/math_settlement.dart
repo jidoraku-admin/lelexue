@@ -75,6 +75,7 @@ Widget mathSettlementBody({
   required int total,
   String? rewardText,
   List<SettlementLearnedItem> learned = const [],
+  String learnedTitle = '这一局学到了什么',
   VoidCallback? onReplay,
   VoidCallback? onBackToLesson,
 }) {
@@ -117,6 +118,7 @@ Widget mathSettlementBody({
     total: total,
     rewardText: rewardText,
     learned: learned,
+    learnedTitle: learnedTitle,
     onReplay: onReplay,
     onBackToLesson: onBackToLesson,
   );
@@ -129,6 +131,7 @@ Widget _panelArea({
   required int total,
   String? rewardText,
   required List<SettlementLearnedItem> learned,
+  required String learnedTitle,
   VoidCallback? onReplay,
   VoidCallback? onBackToLesson,
 }) {
@@ -141,6 +144,7 @@ Widget _panelArea({
           total: total,
           rewardText: rewardText,
           learned: learned,
+          learnedTitle: learnedTitle,
           onReplay: onReplay,
           onBackToLesson: onBackToLesson,
           completed: true, // 进入结算＝做完了一组
@@ -172,7 +176,10 @@ Widget _panelArea({
                 padding: EdgeInsets.zero,
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(20),
-                  child: SettlementLearnedList(items: learned),
+                  child: SettlementLearnedList(
+                    items: learned,
+                    title: learnedTitle,
+                  ),
                 ),
               ),
             ),
@@ -219,6 +226,7 @@ Widget _settlement({
               firstTryCorrect: firstTryCorrect ?? tracker.totalCorrect,
               total: total ?? tracker.totalAttempts,
               learned: learned,
+              learnedTitle: '这一局学到了什么',
               onReplay: onReplay,
               // 最后一步的「完成，回到课」就是回课，不再另放一个「回到课」（MA-106，C5）。
               onBackToLesson: (isLast && onNext != null) ? null : onBack,

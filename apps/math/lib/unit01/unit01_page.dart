@@ -544,15 +544,12 @@ class _Unit01PageState extends State<Unit01Page> {
               rewardText: reached
                   ? (spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！')
                   : retryLabel,
+              learnedTitle: '这一局的错题',
               learned: mathLearnedItems([
-                // 先列首次答错的题（错题和对应讲解），再列答对的；0 分时也列出本组全部题目的讲解。
+                // 只列首次答错的题和对应讲解；做对的不列。
                 for (final it in _base)
                   if (_missed.contains(_k(it)))
                     (title: '错题：${it.prompt}', hint: it.hint),
-                for (final it in _base)
-                  if (!_missed.contains(_k(it)) &&
-                      (_roundCorrect == 0 || _learned.contains(_k(it))))
-                    (title: it.prompt, hint: it.hint),
               ]),
             ),
           ),
@@ -853,13 +850,21 @@ class _Unit01PageState extends State<Unit01Page> {
                     ),
                     const SizedBox(height: 8),
                   ],
-                  cardOf(wide ? (c.maxHeight - 48).clamp(0.0, 4000.0) : 0),
+                  cardOf(wide && feedback == null ? (c.maxHeight - 48).clamp(0.0, 4000.0) : 0),
+                  // 宽屏：反馈卡紧跟题卡、同宽同圆角，一起滚，题卡底边不被截断。
+                  if (wide && feedback != null) ...[
+                    const SizedBox(height: 12),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+                      child: feedback,
+                    ),
+                  ],
                 ],
               ),
             ),
           ),
         ),
-        if (feedback != null) ...[const SizedBox(height: 8), feedback],
+        if (!wide && feedback != null) ...[const SizedBox(height: 8), feedback],
       ],
     );
     if (!wide) return main;

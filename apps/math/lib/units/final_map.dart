@@ -223,9 +223,6 @@ class _FinalMapPageState extends State<FinalMapPage> {
   Widget _bigStageCard(int i, Color color, bool wide) {
     final stage = widget.stages[i];
     final passed = _passed.contains(stage.id);
-    final img =
-        widget.scene ??
-        SceneAssets.unit('math', 7, alignment: const Alignment(0.7, 0));
     return LxCard(
       key: Key('map-stage-${stage.id}'),
       outlineColor: passed ? LxColors.correct : null,
@@ -234,13 +231,6 @@ class _FinalMapPageState extends State<FinalMapPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (img != null)
-            ClipRRect(
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(LxTheme.cardRadius),
-              ),
-              child: SizedBox(height: wide ? 170 : 130, child: img),
-            ),
           Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
@@ -287,8 +277,8 @@ class _FinalMapPageState extends State<FinalMapPage> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            ?scene,
-            Container(color: Colors.white.withValues(alpha: 0.35)),
+            if (!big) ?scene,
+            if (!big) Container(color: Colors.white.withValues(alpha: 0.35)),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18),
               child: Align(
@@ -307,10 +297,41 @@ class _FinalMapPageState extends State<FinalMapPage> {
         ),
       ),
     );
+    // 一两关：只留一张完整大图（不裁，视视头不被切），关卡卡片不再各配一张同样的图；
+    // 宽屏两张卡左右并排，窄屏上下排。
+    final bigImage = big && scene != null
+        ? Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+              child: AspectRatio(
+                aspectRatio: 960 / 400,
+                child: scene,
+              ),
+            ),
+          )
+        : null;
+    final bigCards = big && wide
+        ? Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < widget.stages.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 12),
+                  Expanded(child: _bigStageCard(i, color, wide)),
+                ],
+              ],
+            ),
+          )
+        : null;
     final stageList = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        ?bigImage,
+        ?bigCards,
         for (var i = 0; i < widget.stages.length; i++)
+          if (bigCards == null)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: big
