@@ -146,6 +146,9 @@ jobs:
                 [ -n "$k" ] && break
               done
             fi
+            # 改动跨科（如 apps/hub + apps/chemistry）且标题没有科目 issue：归共通，与 pr_review_queue.py 的归属一致；
+            # 否则这类 PR（#8788 红灯修复）不会有任何审核运行，只能干等队列
+            if [ -z "$k" ] && [ -n "$files" ]; then k=shared; fi
             if [ -n "$k" ]; then echo "分支名未匹配科目，按改动路径或标题推断为：$k" >&2; printf '%s' "$k"; fi
           }
           if [ "$EVENT" = "workflow_dispatch" ]; then
