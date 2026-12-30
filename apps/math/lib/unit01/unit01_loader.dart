@@ -2,6 +2,7 @@
 // main.dart 与 hub 入口（entry.dart）共用。
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/mastery_loop.dart' show LessonSummary;
 import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxSkeleton;
 
 import '../learn/learn_data.dart';
@@ -38,11 +39,19 @@ class Unit01Loader extends StatefulWidget {
     this.initialIndex = 0,
     this.onPositionChanged,
     this.onItemResult,
+    this.onItemAnswered,
     this.onSettled,
+    this.onLessonSummary,
   });
 
   /// 每题首次作答回调（题号，是否答对），用于错题本（MA-46-e）。
   final void Function(String itemId, bool correct)? onItemResult;
+
+  /// 每题首次作答后回调整题（题号 itemId 与知识点 kpId 分开，错题本用，MA-203）。
+  final void Function(Unit01Item item, bool correct)? onItemAnswered;
+
+  /// 课末按知识点的小结（MA-208）：上层据此登记 1/3/7/15 天复习。
+  final void Function(LessonSummary summary)? onLessonSummary;
 
   /// 结算页出现时回调（参数＝是否应用挑战）。
   final void Function(bool applyPhase)? onSettled;
@@ -94,6 +103,24 @@ class _Unit01LoaderState extends State<Unit01Loader> {
   /// 2★ 应用题（MA-34）另行读取，不阻塞 1★ 题；读到后在结算页显示「应用挑战」入口。
   List<Unit01Item> _apply = const [];
 
+  /// 同点备用题（MA-204/205）：答错回讲解后换这里的题；读不到就退回原来的补做原题。
+  List<Unit01Item> _variants = const [];
+
+  Future<void> _loadVariants(String dataFile, UnitSpec spec) async {
+    if (widget.loadSource != null && widget.loadAsset == null) return;
+    final file = dataFile.replaceFirst('-items.json', '-variants.json');
+    if (file == dataFile) return;
+    try {
+      final read = widget.loadAsset ?? loadMathAsset;
+      _variants = parseUnit01Items(
+        await read(file),
+        allowedGames: spec.allowedGames,
+      );
+    } catch (_) {
+      // 没有备用题文件不影响作答。
+    }
+  }
+
   Future<List<Unit01Item>> _load() async {
     final spec = unitSpecFor(widget.unitNo);
     final file = spec?.dataFile;
@@ -114,6 +141,7 @@ class _Unit01LoaderState extends State<Unit01Loader> {
       return apply;
     }
     final source = await (widget.loadSource ?? () => read(file))();
+    await _loadVariants(file, spec);
     _loadApply(spec);
     return parseUnit01Items(source, allowedGames: spec.allowedGames);
   }
@@ -167,6 +195,8 @@ class _Unit01LoaderState extends State<Unit01Loader> {
           child: Unit01Page(
             items: snapshot.data!,
             applyItems: _apply,
+            variantItems: _variants,
+            onLessonSummary: widget.onLessonSummary,
             startInApply: widget.applyOnly,
             guideOpening: widget.guideOpening,
             learnLesson: widget.learnLesson,
@@ -178,6 +208,7 @@ class _Unit01LoaderState extends State<Unit01Loader> {
             spec: unitSpecFor(widget.unitNo),
             onMasteryDrafts: widget.onMasteryDrafts,
             onItemResult: widget.onItemResult,
+            onItemAnswered: widget.onItemAnswered,
             onSettled: widget.onSettled,
           ),
         );

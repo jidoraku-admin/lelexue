@@ -3,7 +3,8 @@
 //    （超纲，须写移出行），不在清单里即报超纲；
 // 2) points：页码非空，且与 math-g3-unit0N-knowledge-points.json 一致；
 //    学页有对应要点（learn/unitNN.json 本课 keypoints 屏），练习有对应题（题库或应用题）；
-// 3) gaps（教材有、产品没有）与 outOfScope 必须写明对应的 WBS 行。
+// 3) gaps（教材有、产品没有知识点编码与题的新增点）与 outOfScope 必须写明对应的 WBS 行；
+// 4) covers（挂注：教材有、已由某个 point 覆盖的内容）有 ref、页码、类别，引用学页时序号不越界，ref 全清单唯一。
 import 'dart:convert';
 import 'dart:io';
 
@@ -116,7 +117,39 @@ void main() {
     }
   });
 
-  test('缺口与超纲项都写明对应 WBS 行', () {
+  test('挂注：写明 ref、页码、类别，学页引用有效，ref 不重复', () {
+    final refs = <String>{};
+    for (final u in map['units'] as List) {
+      final n = u['unit'] as int;
+      final learn = _json('$_base/learn/unit${_p(n)}.json');
+      for (final les in u['lessons'] as List) {
+        for (final p in les['points'] as List) {
+          for (final c in (p['covers'] as List?) ?? const []) {
+            final ref = c['ref'] as String;
+            expect(refs.add(ref), true, reason: '$ref 重复');
+            expect((c['pages'] as String).isNotEmpty, true, reason: '$ref 缺页码');
+            expect(['A', 'C'].contains(c['cls']), true, reason: '$ref 类别应为 A 或 C');
+            final ref2 = c['learn'] as Map?;
+            if (ref2 != null) {
+              final lesson = (learn['lessons'] as List)
+                  .firstWhere((l) => l['lessonId'] == ref2['lessonId']);
+              final screen = (lesson['screens'] as List)
+                  .firstWhere((s) => s['type'] == 'keypoints');
+              final len = (screen['keyPoints'] as List).length;
+              for (final k in (ref2['keyPoints'] as List).cast<int>()) {
+                expect(k >= 0 && k < len, true, reason: '$ref 学页要点序号越界');
+              }
+            }
+          }
+        }
+        for (final g in les['gaps'] as List) {
+          expect(refs.add(g['ref'] as String), true, reason: '${g['ref']} 与挂注重复');
+        }
+      }
+    }
+  });
+
+  test('新增点（gaps）与超纲项都写明对应 WBS 行', () {
     var gaps = 0;
     var oos = 0;
     for (final u in map['units'] as List) {
@@ -124,6 +157,8 @@ void main() {
         for (final g in les['gaps'] as List) {
           expect(rowRe.hasMatch(g['fixRow'] as String), true, reason: '${g['ref']} 缺补行');
           expect((g['pages'] as String).isNotEmpty, true);
+          expect(['A', 'C'].contains(g['cls']), true, reason: '${g['ref']} 类别应为 A 或 C');
+          expect((g['status'] as String).isNotEmpty, true, reason: '${g['ref']} 缺状态说明');
           gaps++;
         }
         for (final o in les['outOfScope'] as List) {
@@ -132,8 +167,9 @@ void main() {
         }
       }
     }
-    // 当前基线：缺口由 MA-70/MA-72 补；超纲项已由 MA-69 移出（PR #4912），应为 0。
-    expect(gaps, greaterThan(0));
+    // MA-216 复核后基线：原 28 条过时 gaps 已并入 points[].covers 挂注；
+    // 现存 gaps 为教材有而产品没有知识点编码的新增点（11 项），补齐后应逐项移入 points/covers（MA-220 已补 3.15～3.17，MA-221、MA-222 补齐，C 类 3.15、4.13、5.12 只带到并入 covers，剩 0 项）。
+    expect(gaps, 0);
     expect(oos, 0);
   });
 
@@ -143,6 +179,9 @@ void main() {
       for (final les in u['lessons'] as List) {
         final all = [
           for (final p in les['points'] as List) p['pages'] as String,
+          for (final p in les['points'] as List)
+            for (final c in (p['covers'] as List?) ?? const [])
+              c['pages'] as String,
           for (final g in les['gaps'] as List) g['pages'] as String,
         ];
         for (final s in all) {

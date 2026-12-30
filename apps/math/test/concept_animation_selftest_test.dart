@@ -79,7 +79,7 @@ void main() {
     expect(find.text(item.prompt), findsOneWidget);
     await tester.tap(find.byKey(Key('option-${item.distractors.first}')));
     await tester.pump();
-    expect(find.text(item.hint!), findsOneWidget);
+    expect(find.textContaining(item.hint!), findsOneWidget);
     await tester.tap(find.byKey(Key('option-${item.answer}')));
     await tester.pump();
     expect(find.text('对啦！你已经会从不同的地方看啦。'), findsOneWidget);

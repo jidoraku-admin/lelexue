@@ -225,6 +225,7 @@ class _FinalMapPageState extends State<FinalMapPage> {
     final all = _passed.length == widget.stages.length;
     return Scaffold(
       appBar: AppBar(
+        leading: const MathBackButton(),
         title: Text(widget.title),
         actions: [MathFeedback.forGame(gameId: 'final-map')],
       ),
