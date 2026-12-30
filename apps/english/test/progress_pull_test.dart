@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/data/user_scope.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lelexue_english/data/progress_pull.dart';
@@ -15,6 +16,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// EN-T-257：登录后从服务端取回进度（hub-contract.md 第 10 节）。
 void main() {
+  // 入口先让本地数据属于当前学生（读存储）；这里直接标成已就绪，测试不关心换学生。
+  setUp(() => markEnglishUserScopedForTest('stu-001'));
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() => SharedPreferences.setMockInitialValues({}));
