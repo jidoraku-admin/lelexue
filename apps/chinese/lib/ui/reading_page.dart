@@ -81,7 +81,13 @@ class _ReadingPageState extends State<ReadingPage> {
         case ReadingOutcome.wrong:
           _streak.miss();
           _missed.add(q.id);
-          _feedback = '再读一读短文，点「我知道了」，这题稍后再来一次';
+          // CH-262：答错要告诉学生答案是什么，不能只说「再读一读」。
+          final ans = q.answerIndex >= 0 && q.answerIndex < q.options.length
+              ? q.options[q.answerIndex]
+              : null;
+          _feedback = ans == null
+              ? '再读一读短文，点「我知道了」，这题稍后再来一次'
+              : '这题的答案是「$ans」。再读一读短文，点「我知道了」，这题稍后再来一次';
       }
     });
   }
