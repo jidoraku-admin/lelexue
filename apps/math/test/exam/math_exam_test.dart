@@ -436,6 +436,9 @@ void main() {
         expect(studied, kp.lessonId);
 
         // 换题重考：新卷整套换，错过的点优先。
+        // 重考按钮在结果页上半部，先滚回顶部。
+        await t.drag(find.byType(Scrollable).first, const Offset(0, 5000));
+        await t.pumpAndSettle();
         await t.scrollUntilVisible(find.byKey(const Key('exam-retake')), 200, scrollable: find.byType(Scrollable).first);
         await t.ensureVisible(find.byKey(const Key('exam-retake')));
         await t.pumpAndSettle();
