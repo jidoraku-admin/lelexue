@@ -29,6 +29,11 @@ List<FigureScenario> figureScenarios() => [
 ];
 
 List<FigureScenario> extraScenarios() => [
+  FigureScenario('co2t_lime', () => Builder(builder: kFiguresU4to7['u06.a3#3']!), act: (t) => t.drag(find.byType(Slider), const Offset(900, 0))),
+  FigureScenario('co2t_litmus', () => Builder(builder: kFiguresU4to7['u06.a3#3']!), act: (t) async {
+    await _tap(t, 'co2t-r-1');
+    await t.drag(find.byType(Slider), const Offset(900, 0));
+  }),
   FigureScenario('pour_mid', () => Builder(builder: kFiguresU4to7['u06.l2#2']!), act: (t) => t.drag(find.byType(Slider), const Offset(400, 0))),
   FigureScenario('pour_full', () => Builder(builder: kFiguresU4to7['u06.l2#2']!), act: (t) => t.drag(find.byType(Slider), const Offset(900, 0))),
   FigureScenario('bottle_full', () => Builder(builder: kFiguresU4to7['u06.l2#5']!), act: (t) => t.drag(find.byType(Slider), const Offset(900, 0))),
