@@ -151,7 +151,7 @@ void main() {
           ),
         ),
       );
-      _inScreen(t, find.text('再玩一组'), s, '再玩一组');
+      _inScreen(t, find.text('再来一次'), s, '再玩一组');
       _inScreen(t, find.text('回到课'), s, '回到课');
       _inScreen(t, find.byKey(const Key('math-settlement-next')), s, '下一步');
       // 做成了：0 星也是肯定标题，不出现「别灰心」。

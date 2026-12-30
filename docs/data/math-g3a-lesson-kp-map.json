@@ -534,8 +534,7 @@
               "learn": {
                 "lessonId": "math.g3.v1.u03.l02",
                 "keyPoints": [
-                  0,
-                  1
+                  0
                 ]
               }
             },
@@ -546,7 +545,7 @@
               "learn": {
                 "lessonId": "math.g3.v1.u03.l02",
                 "keyPoints": [
-                  2
+                  1
                 ]
               },
               "covers": [
@@ -566,7 +565,7 @@
               "learn": {
                 "lessonId": "math.g3.v1.u03.l02",
                 "keyPoints": [
-                  3
+                  2
                 ]
               },
               "covers": [
@@ -600,24 +599,26 @@
               "learn": {
                 "lessonId": "math.g3.v1.u03.l02",
                 "keyPoints": [
-                  2,
-                  3
+                  1,
+                  2
                 ]
               },
               "learnNote": "无「比较大小」专门要点，按换算与选单位要点间接支撑"
-            }
-          ],
-          "gaps": [
+            },
             {
-              "ref": "3.16",
-              "name": "估计后实际测量（粉笔、文具盒、课桌等）",
+              "kp": "math.g3.v1.u03.k012",
+              "name": "估计后实际测量：先估再量，比一比",
               "pages": "24",
-              "cls": "A",
-              "status": "新增点：产品暂无对应知识点编码与题，如实记缺",
-              "fixRow": "MA-216",
-              "fixNote": "待总监为新增点另立补行"
+              "learn": {
+                "lessonId": "math.g3.v1.u03.l02",
+                "keyPoints": [
+                  4
+                ]
+              },
+              "textbookRef": "3.16"
             }
           ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -709,8 +710,7 @@
                 "lessonId": "math.g3.v1.u03.l05",
                 "keyPoints": [
                   0,
-                  1,
-                  3
+                  2
                 ]
               },
               "covers": [
@@ -722,7 +722,7 @@
                   "learn": {
                     "lessonId": "math.g3.v1.u03.l05",
                     "keyPoints": [
-                      3
+                      2
                     ]
                   },
                   "evidence": "学页已覆盖（对应要点见 learn）；练习按知识点题逐题未核"
@@ -735,7 +735,7 @@
                   "learn": {
                     "lessonId": "math.g3.v1.u03.l05",
                     "keyPoints": [
-                      4
+                      3
                     ]
                   },
                   "evidence": "学页已覆盖（对应要点见 learn）；练习按知识点题逐题未核"
@@ -756,7 +756,7 @@
               "learn": {
                 "lessonId": "math.g3.v1.u03.l05",
                 "keyPoints": [
-                  2
+                  1
                 ]
               }
             },
@@ -767,34 +767,36 @@
               "learn": {
                 "lessonId": "math.g3.v1.u03.l05",
                 "keyPoints": [
-                  1,
-                  3
+                  0,
+                  2
                 ]
               },
               "learnNote": "斤、两、公斤无专门要点，按单位与进率要点间接支撑",
-              "note": "页码按教材复核由「32、34、37」改为「32、37」（34 页称一称归 3.14）。教材 31–38 页为同一「综合与实践」，31 页曹冲称象在前，产品把 3-5 与 3-6 顺序颠倒，catalog 暂不动"
-            }
-          ],
-          "gaps": [
-            {
-              "ref": "3.17",
-              "name": "选合适的质量单位（选一选）",
-              "pages": "35、97",
-              "cls": "A",
-              "status": "新增点：产品暂无对应知识点编码与题，如实记缺",
-              "fixRow": "MA-216",
-              "fixNote": "待总监为新增点另立补行"
+              "note": "页码按教材复核由「32、34、37」改为「32、37」（34 页称一称归 3.14）。教材 31–38 页为同一「综合与实践」，31 页曹冲称象在前，产品把 3-5 与 3-6 顺序颠倒，catalog 暂不动",
+              "covers": [
+                {
+                  "ref": "3.15",
+                  "name": "成语里的质量单位、古代质量单位",
+                  "pages": "37、38",
+                  "cls": "C",
+                  "evidence": "第 5 课「成语里的斤、两」一句已带到，不加必做题"
+                }
+              ]
             },
             {
-              "ref": "3.15",
-              "name": "成语里的质量单位、古代质量单位",
-              "pages": "37、38",
-              "cls": "C",
-              "status": "新增点：产品暂无对应知识点编码与题，如实记缺",
-              "fixRow": "MA-216",
-              "fixNote": "待总监为新增点另立补行"
+              "kp": "math.g3.v1.u03.k013",
+              "name": "选合适的质量单位：克、千克、吨",
+              "pages": "35、97",
+              "learn": {
+                "lessonId": "math.g3.v1.u03.l05",
+                "keyPoints": [
+                  4
+                ]
+              },
+              "textbookRef": "3.17"
             }
           ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -928,19 +930,20 @@
                   3
                 ]
               }
-            }
-          ],
-          "gaps": [
+            },
             {
-              "ref": "4.6",
+              "kp": "math.g3.v1.u04.k013",
               "name": "用估算检验笔算结果是否合理",
               "pages": "45",
-              "cls": "A",
-              "status": "新增点：产品暂无对应知识点编码与题，如实记缺",
-              "fixRow": "MA-216",
-              "fixNote": "待总监为新增点另立补行"
+              "learn": {
+                "lessonId": "math.g3.v1.u04.l04",
+                "keyPoints": [
+                  4
+                ]
+              }
             }
           ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -1087,20 +1090,19 @@
                 "keyPoints": [
                   2
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "4.13",
+                  "name": "书号（ISBN）的含义；第一代与第二代身份证号码位数不同",
+                  "pages": "57、60",
+                  "cls": "C",
+                  "evidence": "C 类，只在本课讲解里带到，不加必做题（MA-221）"
+                }
+              ]
             }
           ],
-          "gaps": [
-            {
-              "ref": "4.13",
-              "name": "书号（ISBN）的含义；第一代与第二代身份证号码位数不同",
-              "pages": "57、60",
-              "cls": "C",
-              "status": "新增点：产品暂无对应知识点编码与题，如实记缺",
-              "fixRow": "MA-216",
-              "fixNote": "待总监为新增点另立补行"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         }
       ]
@@ -1206,8 +1208,6 @@
                 "lessonId": "math.g3.v1.u05.l03",
                 "keyPoints": [
                   0,
-                  1,
-                  2,
                   3
                 ]
               },
@@ -1220,19 +1220,21 @@
                   "evidence": "原 gap 5.6，MA-72 已补；逐题未核"
                 }
               ]
-            }
-          ],
-          "gaps": [
+            },
             {
-              "ref": "5.13",
+              "kp": "math.g3.v1.u05.k010",
               "name": "角的大小与张口大小有关，与边的长短无关",
               "pages": "66",
-              "cls": "A",
-              "status": "新增点：产品暂无对应知识点编码与题，如实记缺",
-              "fixRow": "MA-216",
-              "fixNote": "待总监为新增点另立补行"
+              "learn": {
+                "lessonId": "math.g3.v1.u05.l03",
+                "keyPoints": [
+                  1,
+                  2
+                ]
+              }
             }
           ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -1315,31 +1317,29 @@
                   "cls": "A",
                   "evidence": "原 gap 5.9，MA-76 已补；逐题未核",
                   "verify": "待核"
+                },
+                {
+                  "ref": "5.12",
+                  "name": "正方体、长方体上的直角个数（选做）",
+                  "pages": "72",
+                  "cls": "C",
+                  "evidence": "C 类，只在本课讲解里带到，不加必做题（MA-221）"
                 }
               ]
-            }
-          ],
-          "gaps": [
-            {
-              "ref": "5.11",
-              "name": "两条直线相交组成几个角",
-              "pages": "72",
-              "cls": "A",
-              "status": "新增点：产品暂无对应知识点编码与题，如实记缺",
-              "fixRow": "MA-216",
-              "fixNote": "待总监为新增点另立补行"
             },
             {
-              "ref": "5.12",
-              "name": "正方体、长方体上的直角个数（选做）",
+              "kp": "math.g3.v1.u05.k011",
+              "name": "两条直线相交组成 4 个角",
               "pages": "72",
-              "cls": "C",
-              "status": "新增点：产品暂无对应知识点编码与题，如实记缺",
-              "fixRow": "MA-216",
-              "fixNote": "待总监为新增点另立补行",
-              "verify": "待核"
+              "learn": {
+                "lessonId": "math.g3.v1.u05.l05",
+                "keyPoints": [
+                  4
+                ]
+              }
             }
           ],
+          "gaps": [],
           "outOfScope": []
         }
       ]
@@ -1412,19 +1412,20 @@
                   2
                 ]
               }
-            }
-          ],
-          "gaps": [
+            },
             {
-              "ref": "6.6",
-              "name": "分数表示长度和时间（1/10 分米、米尺、1/12 小时）",
+              "kp": "math.g3.v1.u06.k011",
+              "name": "分数表示长度和时间：分米、米尺、小时的几分之几",
               "pages": "76、79、89",
-              "cls": "A",
-              "status": "新增点：产品暂无对应知识点编码与题，如实记缺",
-              "fixRow": "MA-216",
-              "fixNote": "待总监为新增点另立补行"
+              "learn": {
+                "lessonId": "math.g3.v1.u06.l02",
+                "keyPoints": [
+                  3
+                ]
+              }
             }
           ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -1763,8 +1764,7 @@
                 "lessonId": "math.g3.v1.u07.l05",
                 "keyPoints": [
                   0,
-                  1,
-                  2
+                  1
                 ]
               }
             },
@@ -1775,31 +1775,34 @@
               "learn": {
                 "lessonId": "math.g3.v1.u07.l05",
                 "keyPoints": [
+                  2
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u07.k014",
+              "name": "用 2、5、7 组成没有重复数字的两位数",
+              "pages": "102",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l05",
+                "keyPoints": [
                   3
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u07.k015",
+              "name": "搭配两种方式对比：只选一种用加法，分两步用乘法",
+              "pages": "101、102",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l05",
+                "keyPoints": [
+                  4
                 ]
               }
             }
           ],
-          "gaps": [
-            {
-              "ref": "7.13",
-              "name": "用 2、5、7 组成没有重复数字的两位数",
-              "pages": "102",
-              "cls": "A",
-              "status": "新增点：产品暂无对应知识点编码与题，如实记缺",
-              "fixRow": "MA-216",
-              "fixNote": "待总监为新增点另立补行"
-            },
-            {
-              "ref": "7.14",
-              "name": "搭配：选一种方式用加法，分两步搭配用乘法的对比",
-              "pages": "101、102",
-              "cls": "A",
-              "status": "新增点：产品暂无对应知识点编码与题，如实记缺",
-              "fixRow": "MA-216",
-              "fixNote": "待总监为新增点另立补行"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         }
       ]

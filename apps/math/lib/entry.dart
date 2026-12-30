@@ -423,6 +423,7 @@ class _MathEntryState extends State<MathEntry> {
       MaterialPageRoute(
         builder: (_) => Scaffold(
           appBar: AppBar(
+            leading: const MathBackButton(),
             title: Text('${mathUnitLabel(spec.unitNo)} ${spec.title}'),
             actions: [if (spec.tool != null) _toolButton(spec)],
           ),
@@ -565,6 +566,7 @@ class _MathEntryState extends State<MathEntry> {
       MaterialPageRoute(
         builder: (_) => Scaffold(
           appBar: AppBar(
+            leading: const MathBackButton(),
             title: const Text('错题回收小关'),
             actions: [
               MathFeedback.forGame(
@@ -664,6 +666,7 @@ class _MathEntryState extends State<MathEntry> {
     bool dare = false,
     void Function(int firstTryCorrect, int total)? onResult,
   }) async {
+    final nextName = LessonStepHint.take();
     LearnLesson? learn;
     final rawLearn = await _readLearnSource(lesson.unitNo);
     if (rawLearn != null) learn = parseLearnUnit(rawLearn)[learnLessonId(lesson)];
@@ -798,6 +801,7 @@ class _MathEntryState extends State<MathEntry> {
           phase: dare ? 2 : 1,
           body: MathStepFlow(
             isLast: openNext == null,
+            nextName: nextName,
             onResult: onResult,
             onSettled:
                 kind == LessonStepKind.observe || kind == LessonStepKind.apply
@@ -858,10 +862,11 @@ class _MathEntryState extends State<MathEntry> {
     final tool = spec.tool!;
     final st = table.statusFor(spec.unitNo, _ledger.level);
     final open = st == null || st.unlocked;
-    return IconButton(
+    // 图标旁写上工具名，不只一个图标（三年级看不懂图标）。
+    return TextButton.icon(
       key: Key('tool-button-${spec.unitNo}'),
-      tooltip: open ? tool.name : st.lockedHint,
-      icon: Icon(open ? Icons.handyman : Icons.lock),
+      icon: Icon(open ? Icons.handyman : Icons.lock, size: 20),
+      label: Text(tool.name),
       onPressed: () {
         final cur = table.statusFor(spec.unitNo, _ledger.level);
         if (cur != null && !cur.unlocked) {
@@ -1245,6 +1250,7 @@ class _MathEntryState extends State<MathEntry> {
         title: const Text('乐乐学·数学'),
         leading: IconButton(
           key: const Key('math-exit'),
+          tooltip: UxLabels.back,
           icon: const Icon(Icons.arrow_back),
           onPressed: onExit,
         ),

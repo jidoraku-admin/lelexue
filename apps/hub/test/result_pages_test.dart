@@ -90,8 +90,8 @@ void main() {
         await t.tap(find.text('下一题'));
         await t.pump();
       }
-      // 数学已换共通统一结算页（SettlementPanel）：按钮为「再玩一组」「回到课」。
-      expect(find.text('再玩一组'), findsOneWidget);
+      // 数学已换共通统一结算页（SettlementPanel）：按钮为「再来一次」「回到课」。
+      expect(find.text('再来一次'), findsOneWidget);
       expect(find.text('回到课'), findsOneWidget);
       expect(find.byType(LxStars), findsOneWidget);
       expect(find.byType(SettlementPanel), findsOneWidget);

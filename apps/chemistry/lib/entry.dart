@@ -515,7 +515,22 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
 
   /// 练习答错后「回到学习」：打开该课学习关，落在讲这道题的那一屏（C-IN-284，按题干、
   /// 解释、正确选项与讲解屏的相似度找）；找不到时落在第一个小检查所指的屏（无小检查则第 1 屏）。
-  Future<void> _backToLearn(LearnLesson lesson, String title, [Question? q]) {
+  Future<void> _backToLearn(LearnLesson lesson, String title, [Question? q]) =>
+      _backToLearnText(
+        lesson,
+        title,
+        q == null
+            ? null
+            : '${q.prompt}${q.explanation}${q.options[q.answerIndex]}',
+      );
+
+  /// 玩法页连续答错 2 次后「回到学习」（C-IN-284）：[text] 是该玩法的题名与要点文字，
+  /// 按相似度落在讲它的那一屏；找不到时落在第一个小检查所指的屏。
+  Future<void> _backToLearnText(
+    LearnLesson lesson,
+    String title,
+    String? text,
+  ) {
     var at = 0;
     for (final s in lesson.screens) {
       if (s.check != null) {
@@ -523,10 +538,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         break;
       }
     }
-    if (q != null) {
-      final hit = lesson.screenFor(
-        '${q.prompt}${q.explanation}${q.options[q.answerIndex]}',
-      );
+    if (text != null) {
+      final hit = lesson.screenFor(text);
       if (hit != null) at = hit;
     }
     return Navigator.of(context).push(
@@ -543,7 +556,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   }
 
   /// 按 kind 派发课内专用玩法入口（H-4）；未知 kind 返回 null。
-  Widget? _entryButton(LessonEntryDef def) {
+  Widget? _entryButton(
+    LessonEntryDef def, {
+    void Function(String text)? onBackToLearn,
+  }) {
     switch (def.kind) {
       case 'drop':
         return _dropButton(
@@ -610,6 +626,12 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           child: _EntryCard(
             label: stepLabel(1, def.label),
             onTap: () async {
+              VoidCallback? basketBack(BasketQuestion q) =>
+                  onBackToLearn == null
+                  ? null
+                  : () => onBackToLearn(
+                      '${q.title}${q.items.map((i) => i.label).join()}',
+                    );
               final qs = await loadBasketQuestions(chemistryBundle);
               final q = qs.where((x) => x.id == def.page).firstOrNull;
               if (!mounted || q == null) return;
@@ -619,12 +641,22 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                   () => IntroGate(
                     title: def.introTitle,
                     intro: const InstrumentUseAnimation(),
-                    next: BasketPage(scoring: _scoring, question: q),
+                    next: BasketPage(
+                      scoring: _scoring,
+                      question: q,
+                      onBackToLearn: basketBack(q),
+                    ),
                   ),
                 );
                 return;
               }
-              await _open(() => BasketPage(scoring: _scoring, question: q));
+              await _open(
+                () => BasketPage(
+                  scoring: _scoring,
+                  question: q,
+                  onBackToLearn: basketBack(q),
+                ),
+              );
             },
           ),
         );
@@ -1353,7 +1385,12 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final quizTail = <Widget>[];
     for (final def in lesson.entries) {
       if (def.kind == 'basket2') continue; // 2★ 入口在题组循环里按星级插入
-      final w = _entryButton(def);
+      final w = _entryButton(
+        def,
+        onBackToLearn: learnLesson == null
+            ? null
+            : (t) => _backToLearnText(learnLesson, learnTitle, t),
+      );
       if (w == null) continue;
       // 只考记忆的入口（分类篮、现象播放、安全讲解等）按 page（无 page 用 label）列入 practiceIds，归练一练。
       if (lesson.practiceIds.contains(
@@ -1435,7 +1472,14 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               ? practiceButtons
               : buttons;
           if (chemistryUnlockAll || _scoring.isMastered(_u1DropPoint, 1)) {
-            zone.add(_entryButton(def)!);
+            zone.add(
+              _entryButton(
+                def,
+                onBackToLearn: learnLesson == null
+                    ? null
+                    : (t) => _backToLearnText(learnLesson, learnTitle, t),
+              )!,
+            );
           } else {
             zone.add(_lockedButton(label, 1, level: 2));
           }
@@ -1653,12 +1697,22 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         bucket(f.id).add(
           _button(
             experimentLabel(f.title),
-            () => FragmentWordsPage(scoring: _scoring, level: f),
+            () => FragmentWordsPage(
+              scoring: _scoring,
+              level: f,
+              onBackToLearn: learnLesson == null
+                  ? null
+                  : () => _backToLearnText(learnLesson, learnTitle, f.title),
+            ),
             key: Key('chem-lesson-${lesson.id}-fragment-${f.id}'),
           ),
         );
       }
     }
+
+    VoidCallback? pourBack(String text) => learnLesson == null
+        ? null
+        : () => _backToLearnText(learnLesson, learnTitle, text);
 
     if (!isStray) {
       for (final p in _pours.where(
@@ -1670,10 +1724,22 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             () => p.mode == 'balance'
                 ? BalanceLevelPage(scoring: _scoring, level: p)
                 : p.mode == 'invariant'
-                ? InvariantLevelPage(scoring: _scoring, level: p)
+                ? InvariantLevelPage(
+                    scoring: _scoring,
+                    level: p,
+                    onBackToLearn: pourBack(p.title),
+                  )
                 : p.mode == 'collect'
-                ? CollectLevelPage(scoring: _scoring, level: p)
-                : PourSortPage(scoring: _scoring, level: p),
+                ? CollectLevelPage(
+                    scoring: _scoring,
+                    level: p,
+                    onBackToLearn: pourBack(p.title),
+                  )
+                : PourSortPage(
+                    scoring: _scoring,
+                    level: p,
+                    onBackToLearn: pourBack(p.title),
+                  ),
             key: Key('chem-lesson-${lesson.id}-pour-${p.id}'),
           ),
         );
@@ -1684,7 +1750,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         bucket(t.id).add(
           _button(
             experimentLabel(t.title),
-            () => TripleMatchPage(scoring: _scoring, level: t),
+            () => TripleMatchPage(
+              scoring: _scoring,
+              level: t,
+              onBackToLearn: learnLesson == null
+                  ? null
+                  : () => _backToLearnText(learnLesson, learnTitle, t.title),
+            ),
             key: Key('chem-lesson-${lesson.id}-triple-${t.id}'),
           ),
         );
