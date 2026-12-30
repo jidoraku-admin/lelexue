@@ -610,12 +610,19 @@ class _LearnPageState extends State<LearnPage> {
                                         _explain != null &&
                                         (stage == null ||
                                             _explain!.playableClip != null))
-                                      SizedBox(
-                                        key: const Key('learn-explain'),
-                                        height: 420,
-                                        child: ExplainPlayer(
-                                          lesson: _explain!,
-                                          backendFactory: widget.explainBackendFactory,
+                                      // MA-300：宽屏限宽居中，按宽度定高（16:9 画面加控件刚好放下）。
+                                      Center(
+                                        child: SizedBox(
+                                          key: const Key('learn-explain'),
+                                          width: math.min(box.maxWidth - 64, 480.0),
+                                          height: math.max(
+                                            420.0,
+                                            math.min(box.maxWidth - 64, 480.0) * 9 / 16 + 190,
+                                          ),
+                                          child: ExplainPlayer(
+                                            lesson: _explain!,
+                                            backendFactory: widget.explainBackendFactory,
+                                          ),
                                         ),
                                       ),
                                     if (s.type == 'demo' &&
