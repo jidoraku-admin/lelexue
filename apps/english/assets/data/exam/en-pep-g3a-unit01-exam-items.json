@@ -1,1506 +1,1902 @@
 {
-  "_meta": {
-    "format": "question-model v1（单元测试专用题）",
-    "subject": "english",
-    "unit": "Unit 1 Making friends",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft，答案待他人独立核对；每个知识点题数：a.hello-hi=3、a.introduce=3、a.nice-to-meet=2、a.body-words=3、a.listen-do=3、a.listen-do-cmds=3、a.letters-a-d=3、b.share-thanks=3、b.good-friend-verbs=3、b.start-to-read=3、c.project-self=2、r.reading=3；共 34 题"
-  },
-  "items": [
+ "_meta": {
+  "format": "question-model v1（单元测试专用题）",
+  "subject": "english",
+  "unit": "Unit 1 Making friends",
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；共 43 题"
+ },
+ "items": [
+  {
+   "id": "en.g3a.v1.u01.e001",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "看到朋友，想用英语打招呼，应该说哪一句？"
+   },
+   "options": [
     {
-      "id": "en.g3a.v1.u01.e001",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.hello-hi"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "看到朋友，想用英语打招呼，应该说哪一句？"
-      },
-      "options": [
-        {
-          "text": "Hello!"
-        },
-        {
-          "text": "Bye!"
-        },
-        {
-          "text": "Thank you!"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "Hello! 是见面时打招呼的话。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
+     "text": "Hello!"
     },
     {
-      "id": "en.g3a.v1.u01.e002",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.hello-hi"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "Hi 是什么意思？"
-      },
-      "options": [
-        {
-          "text": "再见"
-        },
-        {
-          "text": "嗨（你好）"
-        },
-        {
-          "text": "谢谢"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "Hi 是 Hello 的朋友，意思是“嗨”。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
+     "text": "Bye!"
     },
     {
-      "id": "en.g3a.v1.u01.e003",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.hello-hi"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "朋友对你说：“Hello!”你可以这样回答："
-      },
-      "options": [
-        {
-          "text": "Bye!"
-        },
-        {
-          "text": "Smile!"
-        },
-        {
-          "text": "Hi!"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "别人问好，我们也用 Hi! 回应。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e004",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.introduce"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "你叫 Mike，想介绍自己，可以说："
-      },
-      "options": [
-        {
-          "text": "I'm Mike."
-        },
-        {
-          "text": "Thank you."
-        },
-        {
-          "text": "Look into my eyes."
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "I'm … 用来说“我是……”。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e005",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.introduce"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "“My name is Amy.” 是什么意思？"
-      },
-      "options": [
-        {
-          "text": "再见，艾米。"
-        },
-        {
-          "text": "我叫艾米。"
-        },
-        {
-          "text": "谢谢你，艾米。"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "My name is … 表示“我的名字是……”。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e006",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.introduce"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "你叫 Sally，哪一句是正确的自我介绍？"
-      },
-      "options": [
-        {
-          "text": "Bye, Sally."
-        },
-        {
-          "text": "Hi, Sally!"
-        },
-        {
-          "text": "I'm Sally."
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "介绍自己用 I'm Sally.，其他两句是对 Sally 说的话。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e007",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.nice-to-meet"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "第一次见到新朋友，可以说："
-      },
-      "options": [
-        {
-          "text": "Nice to meet you."
-        },
-        {
-          "text": "Oh no!"
-        },
-        {
-          "text": "Bye."
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "初次见面用 Nice to meet you. 表示很高兴认识你。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e008",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.nice-to-meet"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "“Nice to meet you.” 是什么意思？"
-      },
-      "options": [
-        {
-          "text": "谢谢你。"
-        },
-        {
-          "text": "很高兴认识你。"
-        },
-        {
-          "text": "没关系。"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "这句话用在第一次见面时。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e009",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.body-words"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "哪个词表示“眼睛”？"
-      },
-      "options": [
-        {
-          "text": "ear"
-        },
-        {
-          "text": "arm"
-        },
-        {
-          "text": "eye"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "eye 是眼睛，ear 是耳朵，arm 是手臂。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e010",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.body-words"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "mouth 是什么意思？"
-      },
-      "options": [
-        {
-          "text": "嘴巴"
-        },
-        {
-          "text": "耳朵"
-        },
-        {
-          "text": "手"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "mouth 是嘴巴。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e011",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.body-words"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "哪个词表示“手”？"
-      },
-      "options": [
-        {
-          "text": "mouth"
-        },
-        {
-          "text": "hand"
-        },
-        {
-          "text": "eye"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "hand 是手，mouth 是嘴巴，eye 是眼睛。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e012",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.listen-do"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "老师说：“Smile!”你应该做什么？"
-      },
-      "options": [
-        {
-          "text": "挥动手臂"
-        },
-        {
-          "text": "说再见"
-        },
-        {
-          "text": "微笑"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "Smile! 是“笑一笑”的指令。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e013",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.listen-do"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "“Bye.” 是什么意思？"
-      },
-      "options": [
-        {
-          "text": "再见"
-        },
-        {
-          "text": "你好"
-        },
-        {
-          "text": "谢谢"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "Bye 是分别时说的“再见”。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e014",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.listen-do"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "老师说：“Listen!”你应该做什么？"
-      },
-      "options": [
-        {
-          "text": "微笑"
-        },
-        {
-          "text": "认真听"
-        },
-        {
-          "text": "说你好"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "Listen! 的意思是“听！”。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e015",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.listen-do-cmds"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "“Point to your ear.” 要你做什么？"
-      },
-      "options": [
-        {
-          "text": "指一指你的嘴巴"
-        },
-        {
-          "text": "挥动手臂"
-        },
-        {
-          "text": "指一指你的耳朵"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "Point to 是“指向”，ear 是耳朵。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e016",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.listen-do-cmds"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "老师想让你挥动手臂，会说哪一句？"
-      },
-      "options": [
-        {
-          "text": "Wave your arm."
-        },
-        {
-          "text": "Point to your mouth."
-        },
-        {
-          "text": "Smile!"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "Wave 是挥动，arm 是手臂。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e017",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.listen-do-cmds"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "“Look into my eyes.” 要你做什么？"
-      },
-      "options": [
-        {
-          "text": "指一指你的耳朵"
-        },
-        {
-          "text": "看着我的眼睛"
-        },
-        {
-          "text": "指一指你的嘴巴"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "Look into my eyes 是“看着我的眼睛”。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e018",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.letters-a-d"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "大写字母 B 的小写是哪个？"
-      },
-      "options": [
-        {
-          "text": "d"
-        },
-        {
-          "text": "c"
-        },
-        {
-          "text": "b"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "B 的小写是 b，注意 b 和 d 方向不同。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e019",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.letters-a-d"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "字母顺序 A, B, C, ___，空格里应填："
-      },
-      "options": [
-        {
-          "text": "D"
-        },
-        {
-          "text": "A"
-        },
-        {
-          "text": "B"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "字母表中 C 后面是 D。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e020",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.a.letters-a-d"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "下面哪一组大写和小写是正确的搭配？"
-      },
-      "options": [
-        {
-          "text": "D b"
-        },
-        {
-          "text": "D d"
-        },
-        {
-          "text": "C a"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "大写 D 对应小写 d；C 对应 c。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e021",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.b.share-thanks"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "朋友说：“Oh no!”你想安慰朋友，可以说："
-      },
-      "options": [
-        {
-          "text": "Hello!"
-        },
-        {
-          "text": "Nice to meet you."
-        },
-        {
-          "text": "It's OK."
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "Oh no! 是“哎呀”，可用 It's OK. 安慰。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e022",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.b.share-thanks"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "朋友帮了你，你应该说："
-      },
-      "options": [
-        {
-          "text": "Thank you!"
-        },
-        {
-          "text": "Oh no!"
-        },
-        {
-          "text": "Bye!"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "表示感谢用 Thank you!。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e023",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.b.share-thanks"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "“We can share.” 是什么意思？"
-      },
-      "options": [
-        {
-          "text": "我们可以微笑。"
-        },
-        {
-          "text": "我们可以分享。"
-        },
-        {
-          "text": "我们是新朋友。"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "share 是分享，We can share. 表示我们可以一起用。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e024",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.b.good-friend-verbs"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "help 是什么意思？"
-      },
-      "options": [
-        {
-          "text": "分享"
-        },
-        {
-          "text": "微笑"
-        },
-        {
-          "text": "帮助"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "help 是帮助别人。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e025",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.b.good-friend-verbs"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "哪个词表示“微笑”？"
-      },
-      "options": [
-        {
-          "text": "smile"
-        },
-        {
-          "text": "share"
-        },
-        {
-          "text": "help"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "smile 是微笑，share 是分享，help 是帮助。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e026",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.b.good-friend-verbs"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "朋友在说话，你要认真听。“听”是哪个词？"
-      },
-      "options": [
-        {
-          "text": "help"
-        },
-        {
-          "text": "listen"
-        },
-        {
-          "text": "smile"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "listen 是听。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e027",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.b.start-to-read"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "哪个词表示“朋友”？"
-      },
-      "options": [
-        {
-          "text": "good"
-        },
-        {
-          "text": "say"
-        },
-        {
-          "text": "friend"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "friend 是朋友，good 是好，say 是说。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e028",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.b.start-to-read"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "say 是什么意思？"
-      },
-      "options": [
-        {
-          "text": "说"
-        },
-        {
-          "text": "好"
-        },
-        {
-          "text": "朋友"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "say 的意思是“说”。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e029",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.b.start-to-read"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "哪个词表示“好的”？"
-      },
-      "options": [
-        {
-          "text": "hand"
-        },
-        {
-          "text": "good"
-        },
-        {
-          "text": "eye"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "good 是好的。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e030",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.c.project-self"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "画“怎样做好朋友”的思维导图，下面哪一条合适？"
-      },
-      "options": [
-        {
-          "text": "Wave your arm."
-        },
-        {
-          "text": "Point to your ear."
-        },
-        {
-          "text": "Help your friend."
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "帮助朋友是做好朋友的好办法。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e031",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.c.project-self"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "想对新朋友问好并介绍自己，哪一组话最合适？"
-      },
-      "options": [
-        {
-          "text": "Hi! I'm Tom. Nice to meet you."
-        },
-        {
-          "text": "Oh no! Bye."
-        },
-        {
-          "text": "Thank you. Smile."
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "先问好，再介绍自己，最后说很高兴认识你。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e032",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.r.reading"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "Amy says, “It's OK. We can share.” Amy 想怎么做？"
-      },
-      "options": [
-        {
-          "text": "向朋友告别"
-        },
-        {
-          "text": "和朋友分享"
-        },
-        {
-          "text": "指一指耳朵"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "We can share 表示可以一起分享。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e033",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.r.reading"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "Tom says, “Thank you, Amy.” Tom 在做什么？"
-      },
-      "options": [
-        {
-          "text": "向艾米告别"
-        },
-        {
-          "text": "第一次见艾米"
-        },
-        {
-          "text": "向艾米表示感谢"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "Thank you 是感谢的话。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "en.g3a.v1.u01.e034",
-      "subject": "english",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "en.g3a.u01.r.reading"
-      ],
-      "itemType": "english.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "Tim says, “Oh no!” 他可能遇到了什么？"
-      },
-      "options": [
-        {
-          "text": "遇到了小麻烦"
-        },
-        {
-          "text": "很高兴见到朋友"
-        },
-        {
-          "text": "要说再见了"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "Oh no! 表示遇到不顺心的事。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
+     "text": "Thank you!"
     }
-  ]
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Hello! 是见面时打招呼的话。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e002",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "Hi 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "再见"
+    },
+    {
+     "text": "嗨（你好）"
+    },
+    {
+     "text": "谢谢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Hi 是 Hello 的朋友，意思是“嗨”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e003",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "朋友对你说：“Hello!”你可以这样回答："
+   },
+   "options": [
+    {
+     "text": "Bye!"
+    },
+    {
+     "text": "Smile!"
+    },
+    {
+     "text": "Hi!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "别人问好，我们也用 Hi! 回应。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e004",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k002"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "你叫 Mike，想介绍自己，可以说："
+   },
+   "options": [
+    {
+     "text": "I'm Mike."
+    },
+    {
+     "text": "Thank you."
+    },
+    {
+     "text": "Look into my eyes."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "I'm … 用来说“我是……”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e005",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k002"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“My name is Amy.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "再见，艾米。"
+    },
+    {
+     "text": "我叫艾米。"
+    },
+    {
+     "text": "谢谢你，艾米。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "My name is … 表示“我的名字是……”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e006",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k002"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "你叫 Sally，哪一句是正确的自我介绍？"
+   },
+   "options": [
+    {
+     "text": "Bye, Sally."
+    },
+    {
+     "text": "Hi, Sally!"
+    },
+    {
+     "text": "I'm Sally."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "介绍自己用 I'm Sally.，其他两句是对 Sally 说的话。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e007",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "第一次见到新朋友，可以说："
+   },
+   "options": [
+    {
+     "text": "Nice to meet you."
+    },
+    {
+     "text": "Oh no!"
+    },
+    {
+     "text": "Bye."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "初次见面用 Nice to meet you. 表示很高兴认识你。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e008",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“Nice to meet you.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "谢谢你。"
+    },
+    {
+     "text": "很高兴认识你。"
+    },
+    {
+     "text": "没关系。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "这句话用在第一次见面时。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e009",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“眼睛”？"
+   },
+   "options": [
+    {
+     "text": "ear"
+    },
+    {
+     "text": "arm"
+    },
+    {
+     "text": "eye"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "eye 是眼睛，ear 是耳朵，arm 是手臂。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e010",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "mouth 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "嘴巴"
+    },
+    {
+     "text": "耳朵"
+    },
+    {
+     "text": "手"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "mouth 是嘴巴。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e011",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "哪个词表示“手”？"
+   },
+   "options": [
+    {
+     "text": "mouth"
+    },
+    {
+     "text": "hand"
+    },
+    {
+     "text": "eye"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "hand 是手，mouth 是嘴巴，eye 是眼睛。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e012",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "老师说：“Smile!”你应该做什么？"
+   },
+   "options": [
+    {
+     "text": "挥动手臂"
+    },
+    {
+     "text": "说再见"
+    },
+    {
+     "text": "微笑"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Smile! 是“笑一笑”的指令。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e013",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“Bye.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "再见"
+    },
+    {
+     "text": "你好"
+    },
+    {
+     "text": "谢谢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Bye 是分别时说的“再见”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e014",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "老师说：“Listen!”你应该做什么？"
+   },
+   "options": [
+    {
+     "text": "微笑"
+    },
+    {
+     "text": "认真听"
+    },
+    {
+     "text": "说你好"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Listen! 的意思是“听！”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e015",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“Point to your ear.” 要你做什么？"
+   },
+   "options": [
+    {
+     "text": "指一指你的嘴巴"
+    },
+    {
+     "text": "挥动手臂"
+    },
+    {
+     "text": "指一指你的耳朵"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Point to 是“指向”，ear 是耳朵。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e016",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "老师想让你挥动手臂，会说哪一句？"
+   },
+   "options": [
+    {
+     "text": "Wave your arm."
+    },
+    {
+     "text": "Point to your mouth."
+    },
+    {
+     "text": "Smile!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Wave 是挥动，arm 是手臂。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e017",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“Look into my eyes.” 要你做什么？"
+   },
+   "options": [
+    {
+     "text": "指一指你的耳朵"
+    },
+    {
+     "text": "看着我的眼睛"
+    },
+    {
+     "text": "指一指你的嘴巴"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Look into my eyes 是“看着我的眼睛”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e018",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "大写字母 B 的小写是哪个？"
+   },
+   "options": [
+    {
+     "text": "d"
+    },
+    {
+     "text": "c"
+    },
+    {
+     "text": "b"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "B 的小写是 b，注意 b 和 d 方向不同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e019",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "字母顺序 A, B, C, ___，空格里应填："
+   },
+   "options": [
+    {
+     "text": "D"
+    },
+    {
+     "text": "A"
+    },
+    {
+     "text": "B"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "字母表中 C 后面是 D。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e020",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪一组大写和小写是正确的搭配？"
+   },
+   "options": [
+    {
+     "text": "D b"
+    },
+    {
+     "text": "D d"
+    },
+    {
+     "text": "C a"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "大写 D 对应小写 d；C 对应 c。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e021",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "朋友说：“Oh no!”你想安慰朋友，可以说："
+   },
+   "options": [
+    {
+     "text": "Hello!"
+    },
+    {
+     "text": "Nice to meet you."
+    },
+    {
+     "text": "It's OK."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Oh no! 是“哎呀”，可用 It's OK. 安慰。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e022",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "朋友帮了你，你应该说："
+   },
+   "options": [
+    {
+     "text": "Thank you!"
+    },
+    {
+     "text": "Oh no!"
+    },
+    {
+     "text": "Bye!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "表示感谢用 Thank you!。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e023",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“We can share.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "我们可以微笑。"
+    },
+    {
+     "text": "我们可以分享。"
+    },
+    {
+     "text": "我们是新朋友。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "share 是分享，We can share. 表示我们可以一起用。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e024",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "help 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "分享"
+    },
+    {
+     "text": "微笑"
+    },
+    {
+     "text": "帮助"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "help 是帮助别人。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e025",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“微笑”？"
+   },
+   "options": [
+    {
+     "text": "smile"
+    },
+    {
+     "text": "share"
+    },
+    {
+     "text": "help"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "smile 是微笑，share 是分享，help 是帮助。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e026",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "朋友在说话，你要认真听。“听”是哪个词？"
+   },
+   "options": [
+    {
+     "text": "help"
+    },
+    {
+     "text": "listen"
+    },
+    {
+     "text": "smile"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "listen 是听。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e027",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“朋友”？"
+   },
+   "options": [
+    {
+     "text": "good"
+    },
+    {
+     "text": "say"
+    },
+    {
+     "text": "friend"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "friend 是朋友，good 是好，say 是说。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e028",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "say 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "说"
+    },
+    {
+     "text": "好"
+    },
+    {
+     "text": "朋友"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "say 的意思是“说”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e029",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“好的”？"
+   },
+   "options": [
+    {
+     "text": "hand"
+    },
+    {
+     "text": "good"
+    },
+    {
+     "text": "eye"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "good 是好的。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e030",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k011"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "画“怎样做好朋友”的思维导图，下面哪一条合适？"
+   },
+   "options": [
+    {
+     "text": "Wave your arm."
+    },
+    {
+     "text": "Point to your ear."
+    },
+    {
+     "text": "Help your friend."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "帮助朋友是做好朋友的好办法。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e031",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k011"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "想对新朋友问好并介绍自己，哪一组话最合适？"
+   },
+   "options": [
+    {
+     "text": "Hi! I'm Tom. Nice to meet you."
+    },
+    {
+     "text": "Oh no! Bye."
+    },
+    {
+     "text": "Thank you. Smile."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "先问好，再介绍自己，最后说很高兴认识你。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e032",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k012"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Amy says, “It's OK. We can share.” Amy 想怎么做？"
+   },
+   "options": [
+    {
+     "text": "向朋友告别"
+    },
+    {
+     "text": "和朋友分享"
+    },
+    {
+     "text": "指一指耳朵"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "We can share 表示可以一起分享。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e033",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k012"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Tom says, “Thank you, Amy.” Tom 在做什么？"
+   },
+   "options": [
+    {
+     "text": "向艾米告别"
+    },
+    {
+     "text": "第一次见艾米"
+    },
+    {
+     "text": "向艾米表示感谢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Thank you 是感谢的话。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e034",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k012"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "Tim says, “Oh no!” 他可能遇到了什么？"
+   },
+   "options": [
+    {
+     "text": "遇到了小麻烦"
+    },
+    {
+     "text": "很高兴见到朋友"
+    },
+    {
+     "text": "要说再见了"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Oh no! 表示遇到不顺心的事。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1 Making friends（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e901",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k014"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "别人对你说：“Nice to meet you.”你可以这样回答："
+   },
+   "options": [
+    {
+     "text": "Nice to meet you, too."
+    },
+    {
+     "text": "Goodbye."
+    },
+    {
+     "text": "Sorry."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "回答认识新朋友的话，可以说 Nice to meet you, too.（我也很高兴认识你）"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e902",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k014"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "Nice to meet you, too. 里的 too 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "也"
+    },
+    {
+     "text": "到"
+    },
+    {
+     "text": "好"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "too 在这里表示“也”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e903",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k014"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "Amy 对你说：“Nice to meet you!”哪一句是合适的回应？"
+   },
+   "options": [
+    {
+     "text": "See you!"
+    },
+    {
+     "text": "Nice to meet you, too!"
+    },
+    {
+     "text": "Thank you, bye!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "见面时的问候要用 Nice to meet you, too! 回应。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e904",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "name 的意思是："
+   },
+   "options": [
+    {
+     "text": "朋友"
+    },
+    {
+     "text": "名字"
+    },
+    {
+     "text": "书"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "name 是“名字”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e905",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "nice 的意思是："
+   },
+   "options": [
+    {
+     "text": "大的"
+    },
+    {
+     "text": "小的"
+    },
+    {
+     "text": "好的；令人愉快的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "nice 表示“好的；令人愉快的”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e906",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k015"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "My ___ is Amy.（我的名字叫艾米。）空格里填："
+   },
+   "options": [
+    {
+     "text": "nice"
+    },
+    {
+     "text": "name"
+    },
+    {
+     "text": "big"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "My name is ... 是介绍名字的句子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e907",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k019"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "can 的意思是："
+   },
+   "options": [
+    {
+     "text": "吃"
+    },
+    {
+     "text": "走"
+    },
+    {
+     "text": "能；会"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "can 表示“能；会”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e908",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k019"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“我会跑。”用英语是："
+   },
+   "options": [
+    {
+     "text": "I can run."
+    },
+    {
+     "text": "I name run."
+    },
+    {
+     "text": "I big run."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "I can + 动作，表示我会做某事。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u01.e909",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k019"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "I ___ jump.（我会跳。）空格里填："
+   },
+   "options": [
+    {
+     "text": "name"
+    },
+    {
+     "text": "can"
+    },
+    {
+     "text": "nice"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "can 放在动作前面，表示“会”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 1（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
 }
