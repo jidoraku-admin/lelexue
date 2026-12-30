@@ -17,6 +17,7 @@ class PhysicsSettlement extends StatefulWidget {
     this.onReplay,
     this.onBackToLesson,
     this.completed = true,
+    this.backAsLink = false,
   });
 
   /// 每题首次作答是否答对。
@@ -33,6 +34,9 @@ class PhysicsSettlement extends StatefulWidget {
   /// 做完一组进入结算为 true（默认，本科所有调用点都是做完才进结算）；
   /// 中途退出、先到这里的才传 false，标题保留「别灰心，再来一次」（S-76-g）。
   final bool completed;
+
+  /// 统一操作体验：主按钮=[onNext]，「回到课」变小字链接（默认 false，布局不变）。
+  final bool backAsLink;
 
   @override
   State<PhysicsSettlement> createState() => _PhysicsSettlementState();
@@ -63,6 +67,7 @@ class _PhysicsSettlementState extends State<PhysicsSettlement> {
       onReplay: widget.onReplay,
       onBackToLesson: widget.onBackToLesson,
       completed: widget.completed,
+      backAsLink: widget.backAsLink,
     );
   }
 }

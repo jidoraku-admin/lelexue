@@ -126,6 +126,8 @@ class _ReviewPageState extends State<ReviewPage> {
         subject: 'physics',
         title: widget.title ?? '',
         phase: 1,
+        showPhases: false,
+        backArrow: true,
         onClose: () => Navigator.of(context).maybePop(),
         body: const SizedBox.shrink(),
       );
@@ -134,6 +136,8 @@ class _ReviewPageState extends State<ReviewPage> {
       subject: 'physics',
       title: widget.title ?? tx['title'],
       phase: 1,
+      showPhases: false,
+      backArrow: true,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: 'review',
@@ -169,44 +173,51 @@ class _ReviewPageState extends State<ReviewPage> {
     final item = card.items[_question];
     final chosen = _chosen;
     final ok = chosen != null && item.judgeChoice(chosen);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          tx.fill('cardTitle', {
-            'n': _card + 1,
-            'total': widget.session.cards.length,
-            'title': card.title,
-          }),
-          key: const Key('review-card-title'),
-          style: Theme.of(context).textTheme.labelLarge,
-        ),
-        const SizedBox(height: 8),
-        Text(item.stem, style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 16),
-        for (var i = 0; i < item.options.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: LxButton.secondary(
-              key: Key('review-option-$i'),
-              onPressed: chosen != null ? null : () => _choose(i),
-              label: item.options[i],
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ReviewDueBar(
+            subject: 'physics',
+            count: widget.session.cards.length,
+            position: _card + 1,
+          ),
+          const SizedBox(height: 12),
+          ReviewItemCard(
+            subject: 'physics',
+            title: tx.fill('cardTitle', {
+              'n': _card + 1,
+              'total': widget.session.cards.length,
+              'title': card.title,
+            }),
+            child: Text(item.stem, style: Theme.of(context).textTheme.titleMedium),
+          ),
+          const SizedBox(height: 12),
+          for (var i = 0; i < item.options.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: LxButton.secondary(
+                key: Key('review-option-$i'),
+                onPressed: chosen != null ? null : () => _choose(i),
+                label: item.options[i],
+              ),
             ),
-          ),
-        if (chosen != null)
-          Text(
-            '${ok ? tx['right'] : tx['wrong']}${item.explanation}',
-            key: const Key('review-explanation'),
-            style: TextStyle(color: ok ? LxColors.correct : LxColors.error),
-          ),
-        const Spacer(),
-        if (chosen != null)
-          LxButton.primary(
-            key: const Key('review-next'),
-            onPressed: _next,
-            label: tx['next'],
-          ),
-      ],
+          if (chosen != null)
+            Text(
+              '${ok ? tx['right'] : tx['wrong']}${item.explanation}',
+              key: const Key('review-explanation'),
+              style: TextStyle(color: ok ? LxColors.correct : LxColors.error),
+            ),
+          if (chosen != null) ...[
+            const SizedBox(height: 16),
+            LxButton.primary(
+              key: const Key('review-next'),
+              onPressed: _next,
+              label: tx['next'],
+            ),
+          ],
+        ],
+      ),
     );
   }
 
@@ -252,7 +263,9 @@ class _ReviewPageState extends State<ReviewPage> {
             results: results,
             learned: learned,
             summaryLine: tx['done'],
-            onBackToLesson: () => Navigator.of(context).maybePop(),
+            backAsLink: true,
+            onNext: () => Navigator.of(context).maybePop(),
+            nextLabel: '完成',
           ),
         ),
       ],
@@ -288,6 +301,8 @@ class _ReviewRecyclePageState extends State<ReviewRecyclePage> {
       subject: 'physics',
       title: widget.texts['recycleTitle'],
       phase: 1,
+      showPhases: false,
+      backArrow: true,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: 'review_recycle',

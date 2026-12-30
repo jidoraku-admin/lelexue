@@ -310,11 +310,12 @@ void main() {
     expect(find.text('继续学'), findsNWidgets(5));
   });
 
-  testWidgets('无新增时只显示累计，不提示没完成', (tester) async {
+  testWidgets('没有任何记录时不写「学会了 0 个」，也不提示没完成', (tester) async {
     final auth = await _login(AuthKind.student);
     await tester.pumpWidget(_app(auth, _Source(<SubjectCode, List<MasteryRecord>>{})));
     await tester.pumpAndSettle();
-    expect(find.text('你已经学会了 0 个知识点'), findsOneWidget);
+    // 一点记录也没有：横幅写「还没有记录」，不写「学会了 0 个」。
+    expect(find.text('还没有记录，玩几课就会出现在这里'), findsOneWidget);
     expect(find.textContaining('这周'), findsNothing);
   });
 

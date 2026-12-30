@@ -51,6 +51,8 @@ class _ReviewPageState extends State<ReviewPage> {
         title: '复查（3★）',
         report: ChemReportButton(targetId: '复查（3★）'),
         phase: 1,
+        showPhases: false,
+        backArrow: true,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
           firstTryCorrect: selected == q.answerIndex ? 1 : 0,
@@ -66,12 +68,16 @@ class _ReviewPageState extends State<ReviewPage> {
       title: '复查（3★）',
       report: ChemReportButton(targetId: '复查（3★）'),
       phase: 1,
+      showPhases: false,
+      backArrow: true,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            const ReviewDueBar(subject: 'chemistry', count: 1),
+            const SizedBox(height: 12),
             const Text(
               '向导：这是之前 2★ 的回访题，答对即通过一次。',
               key: Key('review-intro'),

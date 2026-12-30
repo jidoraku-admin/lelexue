@@ -133,6 +133,7 @@ class _MathExamFlowState extends State<MathExamFlow> {
         return Scaffold(appBar: AppBar(title: Text(widget.title)), body: const Center(child: CircularProgressIndicator()));
       case _Stage.intro:
         return ExamIntroPage(
+          subject: 'math',
           scope: _scope,
           title: widget.title,
           spec: widget.spec,

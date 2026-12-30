@@ -52,7 +52,7 @@ void main() {
     await t.tap(find.byKey(const Key('exam-start')));
     expect(started, isTrue);
     expect(tester(t), isNull);
-    expectAllTextUsesLxFont(t);
+    expectAllTextUsesLxFont(t, allowed: {'MaterialIcons'}); // 返回箭头是图标字体
 
     var resumed = false;
     await t.pumpWidget(_app(ExamIntroPage(

@@ -1442,7 +1442,15 @@ class LessonScaffold extends StatelessWidget {
     this.report,
     this.onPhaseSelect,
     this.hiddenPhases = const {},
+    this.showPhases = true,
+    this.backArrow = false,
   });
+
+  /// 是否显示「学 / 练 / 闯」环节条。不属于某一课的页面（复习、考试入口、成长页等）传 false。
+  final bool showPhases;
+
+  /// true：左上角用返回箭头（←）代替关闭叉；不属于课内的页面用。默认 false（课内保持 ✕）。
+  final bool backArrow;
 
   /// 本课不存在的环节序号（如没有闯：{2}）。登记了 [LessonPhaseNav] 时以其 states 为准。
   final Set<int> hiddenPhases;
@@ -1525,8 +1533,10 @@ class LessonScaffold extends StatelessWidget {
                   children: [
                     LxIconButton(
                       key: const Key('lesson-close'),
-                      icon: Icons.close_rounded,
-                      tooltip: '退出',
+                      icon: backArrow
+                          ? Icons.arrow_back_rounded
+                          : Icons.close_rounded,
+                      tooltip: backArrow ? '返回' : '退出',
                       onPressed: onClose,
                     ),
                     Expanded(
@@ -1540,10 +1550,11 @@ class LessonScaffold extends StatelessWidget {
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: _phaseBar(context),
-              ),
+              if (showPhases)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: _phaseBar(context),
+                ),
               if (total > 0)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),

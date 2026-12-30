@@ -188,11 +188,13 @@ class HubApp extends StatelessWidget {
                   ),
               source:
                   growthSource ??
-                  HttpMasterySummarySource(
-                    baseUrl: dataPlatformBaseUrl,
-                    tokenProvider: () => auth.session?.sessionToken,
-                    renewToken: auth.renewToken,
-                  ),
+                  (hubDemoProgress
+                      ? DemoMasterySource(growthCatalog.names)
+                      : HttpMasterySummarySource(
+                          baseUrl: dataPlatformBaseUrl,
+                          tokenProvider: () => auth.session?.sessionToken,
+                          renewToken: auth.renewToken,
+                        )),
             ),
           );
         }

@@ -24,6 +24,7 @@ export 'scene_assets.dart';
 export 'scene_layout.dart';
 export 'settlement_panel.dart';
 export 'rest_hint.dart';
+export 'review_kit.dart';
 export 'sort_order_view.dart';
 export 'ui_feedback.dart';
 export 'ui_kit.dart';
