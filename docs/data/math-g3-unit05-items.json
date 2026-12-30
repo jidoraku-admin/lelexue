@@ -3020,6 +3020,276 @@
       },
       "version": 1,
       "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i068",
+      "legacyId": "math.g3.v1.u05.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "两个角，一个角的边画得长，一个角的边画得短，但张口一样大。它们的大小怎样？"
+      },
+      "options": [
+        {
+          "text": "一样大"
+        },
+        {
+          "text": "边长的角大"
+        },
+        {
+          "text": "边短的角大"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：比角的大小，看的是张口。"
+      },
+      "explanation": {
+        "text": "角的大小只看两条边张开的大小，和边画多长没有关系。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i069",
+      "legacyId": "math.g3.v1.u05.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "比较两个角的大小，要看什么？"
+      },
+      "options": [
+        {
+          "text": "两条边张开的大小"
+        },
+        {
+          "text": "两条边画得多长"
+        },
+        {
+          "text": "顶点在哪里"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想想小棒钉在一起张开的样子。"
+      },
+      "explanation": {
+        "text": "角的大小看两条边张开的大小。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i070",
+      "legacyId": "math.g3.v1.u05.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "用两根小棒钉在一端做一个角，想让这个角变大，应该怎么做？"
+      },
+      "options": [
+        {
+          "text": "把两根小棒张得更开"
+        },
+        {
+          "text": "换两根更长的小棒"
+        },
+        {
+          "text": "换两根更短的小棒"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：角变大，是张口变大。"
+      },
+      "explanation": {
+        "text": "把小棒张得更开，张口变大，角就变大；换长短不影响角的大小。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i071",
+      "legacyId": "math.g3.v1.u05.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "两条直线相交，在交点处一共组成几个角？"
+      },
+      "options": [
+        {
+          "text": "4 个"
+        },
+        {
+          "text": "2 个"
+        },
+        {
+          "text": "3 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：上、右、下、左各数一个。"
+      },
+      "explanation": {
+        "text": "两条直线相交，交点处组成 4 个角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i072",
+      "legacyId": "math.g3.v1.u05.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "两条直线相交于一点，这个点是这些角共同的什么？"
+      },
+      "options": [
+        {
+          "text": "顶点"
+        },
+        {
+          "text": "一条边"
+        },
+        {
+          "text": "直角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：每个角都从这个点出发。"
+      },
+      "explanation": {
+        "text": "交点是这些角共同的顶点。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i073",
+      "legacyId": "math.g3.v1.u05.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "两条直线相交，交点处有 4 个角。下面说法对的是哪一个？"
+      },
+      "options": [
+        {
+          "text": "这 4 个角有同一个顶点"
+        },
+        {
+          "text": "这 4 个角的顶点各不相同"
+        },
+        {
+          "text": "只有 2 个是角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：4 个角都从交点出发。"
+      },
+      "explanation": {
+        "text": "4 个角都以交点为顶点。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
     }
   ]
 }

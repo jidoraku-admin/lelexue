@@ -462,7 +462,11 @@ class _LearnPageState extends State<LearnPage> {
           style: const TextStyle(fontSize: 18),
         ),
         const SizedBox(height: 8),
-        if (demoFramesFor(widget.lesson.lessonId) case final frames?) ...[
+        // 本屏自带分步文字（demoSteps）时按文字演示，不被整课的图示帧盖掉（MA-221）。
+        if ((_s.demoKind == 'steps' && _s.demoSteps.isNotEmpty
+                ? null
+                : demoFramesFor(widget.lesson.lessonId))
+            case final frames?) ...[
           LxButton.secondary(
             key: const Key('learn-demo-act'),
             label: '动一动',

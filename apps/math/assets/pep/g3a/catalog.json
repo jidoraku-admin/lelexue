@@ -474,7 +474,7 @@
         "observe_choice"
       ],
       "guideOpening": "视视：先从最简单的开始吧，20 元的过山车，3 个人要多少钱呢？",
-      "entryText": "第四单元 多位数乘一位数（12 个知识点，84 题）",
+      "entryText": "第四单元 多位数乘一位数（13 个知识点，87 题）",
       "unlockLevel": 22,
       "correctText": "对啦！算对啦。",
       "conceptKeys": [
@@ -519,7 +519,8 @@
           "mainGame": "placeValue",
           "title": "笔算乘法（连续进位）",
           "kps": [
-            "k005"
+            "k005",
+            "k013"
           ],
           "opening": "视视：进位不止一次，每一位都要记得加进位数。"
         },
@@ -652,7 +653,7 @@
         "observe_choice"
       ],
       "guideOpening": "视视：先来数一数，拉紧的线有几个端点吧！",
-      "entryText": "第五单元 线和角（9 个知识点，67 题）",
+      "entryText": "第五单元 线和角（11 个知识点，73 题）",
       "unlockLevel": 34,
       "correctText": "对啦！答对啦！",
       "conceptKeys": [
@@ -689,7 +690,8 @@
           "mainGame": "angle",
           "title": "角的认识",
           "kps": [
-            "k005"
+            "k005",
+            "k010"
           ],
           "opening": "视视：角有一个顶点和两条边，一起来认一认！"
         },
@@ -708,7 +710,8 @@
           "title": "整理和复习",
           "kps": [
             "k008",
-            "k009"
+            "k009",
+            "k011"
           ],
           "opening": "视视：线和角的知识，一起整理一下吧！",
           "noGameReason": "整理和复习课，回看本单元已有玩法与选择题，不新增玩法"
