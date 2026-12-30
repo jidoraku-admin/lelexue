@@ -84,8 +84,8 @@ class StraightLightPainter extends FigurePainter {
         fill(const Color(0xFFFFE082)),
       );
     }
-    drawText(canvas, '太阳', const Offset(34, 46), size: 12);
-    drawText(canvas, '太阳离得很远，光近似平行', const Offset(8, 168), anchor: const Offset(0, 0.5), size: 12);
+    drawText(canvas, '太阳', const Offset(34, 46), size: 14);
+    drawText(canvas, '太阳离得很远，光近似平行', const Offset(8, 168), anchor: const Offset(0, 0.5), size: 14);
     drawText(canvas, '树叶缝隙', const Offset(214, 76), anchor: const Offset(0, 0.5));
     drawText(canvas, '光斑', const Offset(292, 166), color: FigColors.rayEdge, bold: true);
   }
@@ -528,7 +528,8 @@ class RefractionPainter extends FigurePainter {
     if (!numeric) drawText(canvas, '入射光线', from + const Offset(-6, 0), anchor: const Offset(1, 0.5));
     if (ask) {
       drawText(canvas, '？', o + const Offset(30, 28), size: 24, bold: true, color: FigColors.hi);
-      drawText(canvas, '光线进入水里会怎样？', const Offset(236, 150), anchor: const Offset(0.5, 0.5));
+      drawText(canvas, '光线进入水里', const Offset(252, 140), anchor: const Offset(0.5, 0.5));
+      drawText(canvas, '会怎样？', const Offset(252, 160), anchor: const Offset(0.5, 0.5));
       return;
     }
     final tr = refractAngle(theta, kNAir, kNWater)!;
@@ -597,7 +598,7 @@ class RefractionPainter extends FigurePainter {
     drawDashed(canvas, enter, bottom, color: FigColors.soft, width: 2);
     final apparentBottom = Offset(bottom.dx, surfaceY + apparentDepth(bottom.dy - surfaceY, kNWater));
     canvas.drawLine(enter, apparentBottom, stroke(FigColors.obj, 5));
-    drawText(canvas, '看起来折断了', const Offset(172, 34), anchor: const Offset(0, 0.5), color: FigColors.hi, bold: true);
+    drawText(canvas, '看起来折断了', const Offset(146, 34), anchor: const Offset(0, 0.5), color: FigColors.hi, bold: true);
     drawText(canvas, '真实位置', bottom + const Offset(-6, 10), anchor: const Offset(1, 0.5), color: FigColors.normal);
     drawText(canvas, '水', const Offset(86, 152), bold: true, color: FigColors.glassEdge);
   }
@@ -686,7 +687,7 @@ class DispersionPainter extends FigurePainter {
       canvas.drawCircle(c + off, 15, Paint()..color = col..blendMode = BlendMode.plus);
     }
     canvas.restore();
-    drawText(canvas, '三原色', Offset(c.dx + 34, c.dy), size: 12, bold: true, anchor: const Offset(0, 0.5));
+    drawText(canvas, '三原色', Offset(c.dx, c.dy + 36), size: 14, bold: true);
   }
 
   // 彩虹：太阳光穿过雨滴形成七色圆弧；旁边是电视屏幕的红绿蓝小点（三原色混出各种颜色）。
@@ -701,7 +702,7 @@ class DispersionPainter extends FigurePainter {
         stroke(kRainbowColors[i], 8),
       );
     }
-    drawText(canvas, '背对太阳，面对雨幕', const Offset(110, 16), size: 12, bold: true);
+    drawText(canvas, '背对太阳，面对雨幕', const Offset(110, 16), size: 14, bold: true);
     drawText(canvas, '彩虹', const Offset(110, 128), bold: true);
     // 电视屏幕：放大看是红绿蓝三色小点
     canvas.drawRRect(
@@ -719,7 +720,7 @@ class DispersionPainter extends FigurePainter {
         }
       }
     }
-    drawText(canvas, '电视屏幕放大', const Offset(265, 134), anchor: const Offset(0.5, 0.5));
-    drawText(canvas, '红·绿·蓝小点', const Offset(265, 152), anchor: const Offset(0.5, 0.5), bold: true);
+    drawText(canvas, '电视屏幕放大', const Offset(258, 134), anchor: const Offset(0.5, 0.5));
+    drawText(canvas, '红绿蓝小点', const Offset(262, 152), anchor: const Offset(0.5, 0.5), bold: true);
   }
 }

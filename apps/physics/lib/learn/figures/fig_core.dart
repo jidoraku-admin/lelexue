@@ -116,7 +116,7 @@ void drawText(
   Canvas canvas,
   String text,
   Offset at, {
-  double size = 12,
+  double size = 14,
   Color color = FigColors.ink,
   bool bold = false,
   Offset anchor = const Offset(0.5, 0.5),
