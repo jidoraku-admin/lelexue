@@ -1485,13 +1485,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
       title: narrow
           ? chineseUnitLabel(data.unit)
           : '${_toc!.volumeName} · ${chineseUnitLabel(data.unit)}',
-      subtitle: total > 0
-          ? (narrow
-                ? '已学 $learned / $total 课'
-                : (last == null
-                      ? '已学 $learned / $total 课'
-                      : '已学 $learned / $total 课 · 上次学到 ${last.label}'))
-          : null,
+      // 口径：已完成 N / M 课（本单元；完成＝学完且练到 1 星）。
+      subtitle: lessons.isEmpty
+          ? null
+          : (narrow || last == null
+                ? unitLearnedLabel(
+                    _completedIn(data.unit, data),
+                    lessons.length,
+                  )
+                : '${unitLearnedLabel(_completedIn(data.unit, data), lessons.length)} · 上次学到 ${last.label}'),
       background: bg,
       textBackdrop: bg == null ? null : const Color(0xE6FFFFFF),
       titleColor: ink,
@@ -1518,7 +1520,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
                               : const Color(0x33000000),
                         ),
                         FractionallySizedBox(
-                          widthFactor: (learned / total).clamp(0.0, 1.0),
+                          widthFactor: lessons.isEmpty
+                              ? 0
+                              : (_completedIn(data.unit, data) / lessons.length)
+                                    .clamp(0.0, 1.0),
                           child: Container(height: 10, color: ink),
                         ),
                       ],
@@ -1551,7 +1556,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
     final m = _m;
     final done = _done[_unit] ?? const <String>{};
     return ChineseProgressCard(
-      done: _learnedLessons,
+      // 口径：已完成＝学完且练到 1 星（全册各单元合计）。
+      done: [for (final u in _toc!.unitNumbers) _completedIn(u, data)]
+          .fold(0, (a, b) => a + b),
       total: _totalLessons,
       unitTitle: chineseUnitLabel(data.unit),
       lessons: [
@@ -2577,10 +2584,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
               }
               return Stack(
                 children: [
-                  Positioned.fill(
-                    bottom: showNotice ? 84 : 0,
-                    child: content,
-                  ),
+                  Positioned.fill(bottom: showNotice ? 84 : 0, child: content),
                   if (showNotice)
                     Align(
                       alignment: Alignment.bottomCenter,

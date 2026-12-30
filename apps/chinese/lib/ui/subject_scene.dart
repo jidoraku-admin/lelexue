@@ -240,7 +240,7 @@ class ChineseProgressCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '已学 $done / $total 课',
+                      '已完成 $done / $total 课',
                       key: const ValueKey('chinese-ring-label'),
                       style: const TextStyle(
                         fontSize: 18,
