@@ -295,10 +295,10 @@ class _ApparatusPainter extends CustomPainter {
     canvas.drawPath(drug, fill(const Color(0xFF4A2760)));
     // 棉花：塞在管口内、橡皮塞前
     for (final o in [
-      Offset(tl * .84, -r * .35),
-      Offset(tl * .88, r * .35),
-      Offset(tl * .92, -r * .1),
-      Offset(tl * .80, r * .1),
+      Offset(tl * .77, -r * .35),
+      Offset(tl * .81, r * .35),
+      Offset(tl * .85, -r * .1),
+      Offset(tl * .79, r * .1),
     ]) {
       canvas.drawCircle(o, r * .5, fill(const Color(0xFFFFFFFF)));
     }
@@ -350,11 +350,25 @@ class _ApparatusPainter extends CustomPainter {
       fill(const Color(0xFF6F7C92)),
     );
     canvas.restore();
-    // 铁夹的杆：从夹子斜向上连到立杆
+    // 铁夹：夹子上方一根短杆向上，再水平连到立杆中段的固定夹（杆在试管上方，不穿过管）
     final clampTop = toWorld(cl, -r - 3);
-    final poleHold = p(poleX, 0.24);
-    canvas.drawLine(clampTop, poleHold, line(metal, 2.4));
-    canvas.drawCircle(poleHold, h * .014, fill(const Color(0xFF6F7C92)));
+    final yArm = c0.dy - r - h * .07;
+    final arm = Path()
+      ..moveTo(clampTop.dx, clampTop.dy)
+      ..lineTo(clampTop.dx, yArm)
+      ..lineTo(poleX * w, yArm);
+    canvas.drawPath(arm, line(metal, 2.6));
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(
+          center: Offset(poleX * w, yArm),
+          width: h * .07,
+          height: h * .05,
+        ),
+        Radius.circular(h * .012),
+      ),
+      fill(const Color(0xFF6F7C92)),
+    );
 
     // ---- 导管：出塞后向右，越过水槽壁，沿水下绕到集气瓶口，伸进瓶口附近 ----
     final out = toWorld(tl * 1.07, 0);
