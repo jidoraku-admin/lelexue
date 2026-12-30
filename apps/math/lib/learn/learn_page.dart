@@ -236,6 +236,7 @@ class _LearnPageState extends State<LearnPage> {
       phase: widget.phase,
       step: _i + 1,
       total: total,
+      stepUnit: '屏',
       onClose: () => Navigator.of(context).maybePop(),
       report: MathFeedback.forGame(
         gameId: 'learn:${widget.lesson.lessonId}',
@@ -269,13 +270,12 @@ class _LearnPageState extends State<LearnPage> {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            // MA-300：喇叭放在小标签同一行右侧：长文字屏（如第 5 单元第 5 课第 4 屏
-                            // 三百多字）原来喇叭在文字最后面，在底栏下面看不到、点不到。
+                            // MA-300：喇叭放在小标签同一行右侧（长文字屏喇叭不会被挤到底栏下面）。
                             Row(
                               children: [
                                 Expanded(
                                   child: Text(
-                                    '第 ${_i + 1} / $total 屏｜${_typeLabels[s.type] ?? ''}',
+                                    _typeLabels[s.type] ?? '',
                                     key: const Key('learn-progress'),
                                     style: const TextStyle(fontSize: 14),
                                   ),

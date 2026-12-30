@@ -192,7 +192,7 @@ class _WordChainPageState extends State<WordChainPage> {
         kind: FeedbackTargetKind.game,
       ),
       phase: 1,
-      step: _roundIndex,
+      step: _roundIndex + 1,
       total: _queue.length,
       onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
       feedback: sheet,
@@ -201,7 +201,7 @@ class _WordChainPageState extends State<WordChainPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              '第 ${_roundIndex + 1}/${_queue.length} 题 · 接龙字「${round.start.key}」',
+              '接龙字「${round.start.key}」',
               key: const ValueKey('chain-title'),
               style: const TextStyle(
                 fontSize: 22,
