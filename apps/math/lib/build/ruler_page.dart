@@ -142,7 +142,10 @@ class _RulerPracticePageState extends State<RulerPracticePage> {
           for (var i = 0; i < _count; i++)
             (title: widget.items[i].prompt, hint: widget.items[i].hint),
         ]),
-        onBack: widget.onBackToLearn,
+        // MA-301：结算页「回到课」是回课页（退出本页），不是再开一层「学」页叠在结算上。
+        onBack: widget.onBackToLearn == null
+            ? null
+            : () => Navigator.of(context).maybePop(),
       );
     }
     final item = _item;
@@ -185,9 +188,13 @@ class _RulerPracticePageState extends State<RulerPracticePage> {
               onPressed: _solved ? null : () => _setMark(_marked - step),
             ),
             const SizedBox(width: 12),
-            Text(
-              '端点读数：${rulerReading(_marked, _curUnit)}',
-              key: const Key('ruler-reading'),
+            // MA-301：360 宽下「厘米+小数」读数一行放不下会溢出，允许收缩换行。
+            Flexible(
+              child: Text(
+                '端点读数：${rulerReading(_marked, _curUnit)}',
+                key: const Key('ruler-reading'),
+                textAlign: TextAlign.center,
+              ),
             ),
             const SizedBox(width: 12),
             LxButton.secondary(

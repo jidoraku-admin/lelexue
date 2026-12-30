@@ -138,6 +138,8 @@ class _Unit01LoaderState extends State<Unit01Loader> {
         allowedGames: spec.allowedGames,
       );
       _apply = apply;
+      // 应用挑战、闯也要有同点备用题：答错回讲解后换题（与基础练习口径一致）。
+      await _loadVariants(file, spec);
       return apply;
     }
     final source = await (widget.loadSource ?? () => read(file))();
