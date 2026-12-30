@@ -36,7 +36,7 @@
 | ch05_rows_trio / image_far / image_near_ask | 5.2 | 照相机倒立缩小实像、投影仪倒立放大实像、放大镜正立放大虚像；实像在异侧、虚像在同侧 | `lensImageKind`、`lensImagePoint` |
 | ch05_rows_move / rows_move_ask | 5.3 | 物距越大，实像越小；焦点内成虚像 | `lensImageDistance`（1/u+1/v=1/f） |
 | ch05_eye_myopia / both / acc / ask | 5.4 | 近视像在视网膜前，凹透镜矫正；远视像在后，凸透镜矫正；看近处晶状体变厚 | `eyeCondition`、`correctionLensFocal`、`eyeFocalForObject` |
-| ch05_tele | 5.5 | 物镜成缩小的像，目镜再放大；倍率＝物镜焦距÷目镜焦距 | `telescopeMagnification`、`telescopeExitAngleDeg` |
+| ch05_tele | 5.5 | 物镜成缩小的像，目镜再放大，视角变大（页码索引：书内 p.131「视角；简易望远镜设计（放大倍率、透镜选择）」）。放大倍率的具体公式与「取 2～3 倍」在页码索引里查不到原文，**待核**，图与学页卡片已先去掉 | `telescopeExitAngleDeg` |
 
 三条特殊光线（平行于主光轴、过光心、过焦点）按薄透镜近轴公式画，三线交于像点由测试保证。
 

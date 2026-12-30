@@ -569,6 +569,6 @@ class TelescopePainter extends FigurePainter {
     drawText(canvas, '出目镜后夹角变大', const Offset(312, 28), size: 12, anchor: const Offset(1, 0.5));
     assert(exitSlope > 0);
     drawText(canvas, '望远镜光路', const Offset(160, 12), bold: true);
-    drawText(canvas, '放大倍率 = 物镜焦距 ÷ 目镜焦距', const Offset(160, 170), size: 12);
+    drawText(canvas, '物镜成缩小的实像，目镜放大它，视角变大', const Offset(160, 170), size: 12);
   }
 }
