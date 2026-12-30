@@ -86,6 +86,7 @@ class _MathExamFlowState extends State<MathExamFlow> {
       history: ExamComposeHistory(
         recentQuestionIds: _history.recentQuestionIds(widget.spec.defaults.excludeRecent),
         wrongKpIds: wrong,
+        seenKpIds: await _store.seenKpIds([_scope]),
       ),
       onlyKpIds: only,
     );
