@@ -774,7 +774,7 @@ class _LearnPageState extends State<LearnPage> {
                     Expanded(flex: 7, child: main),
                     SizedBox(
                       width: 380,
-                      child: box.maxHeight >= 620
+                      child: box.maxHeight >= 500
                           // 高度够：路线卡固定，本单元课表占剩余高度、卡内滚动并滚到当前课。
                           ? Builder(builder: (_) {
                               WidgetsBinding.instance.addPostFrameCallback(

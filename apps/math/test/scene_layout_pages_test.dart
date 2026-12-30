@@ -208,4 +208,17 @@ void main() {
       expect(find.byWidgetPredicate((w) => w is Text && RegExp(r'第 \d+ ?/ ?\d+ 题').hasMatch(w.data ?? '')), findsNothing, reason: '$size 不出现「第 N 题」');
     }
   });
+
+  testWidgets('1905×840 学页右栏：本单元课表卡内可滚动，当前课可见，卡不超出右栏', (t) async {
+    await _size(t, const Size(1905, 840));
+    await t.pumpWidget(_learn());
+    await t.pumpAndSettle();
+    final card = find.byKey(const Key('learn-unit-lessons'));
+    expect(card, findsOneWidget);
+    final list = find.byKey(const Key('learn-unit-lessons-list'));
+    expect(list, findsOneWidget);
+    expect(t.getRect(card).bottom, lessThanOrEqualTo(840));
+    expect(find.text('只有加减或只有乘除'), findsWidgets);
+    expect(t.takeException(), isNull);
+  });
 }

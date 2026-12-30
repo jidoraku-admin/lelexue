@@ -44,7 +44,7 @@ Future<void> _openLesson(WidgetTester t) async {
   await t.pumpAndSettle();
   await t.tap(find.byKey(const Key('math-unit01')));
   await t.pumpAndSettle();
-  await t.tap(find.byKey(const Key('math-lesson-1-1')));
+  await tapVisible(t, find.byKey(const Key('math-lesson-1-1')));
   await t.pumpAndSettle();
 }
 
@@ -55,7 +55,7 @@ void main() {
   testWidgets('课页有「闯」，点开是本课的闯关地图', (t) async {
     await _openLesson(t);
     await t.ensureVisible(find.byKey(const Key('lesson-step-challenge')));
-    await t.tap(find.byKey(const Key('lesson-step-challenge')));
+    await tapVisible(t, find.byKey(const Key('lesson-step-challenge')));
     await t.pumpAndSettle();
     expect(find.text('第 1 课 闯一闯'), findsOneWidget);
     // MA-187：本课没有操作玩法时，闯＝应用挑战，不再是基础练习同一套题。
@@ -90,7 +90,7 @@ void main() {
 
   testWidgets('小检查答错：题面和选项不位移', (t) async {
     await _openLesson(t);
-    await t.tap(find.byKey(const Key('lesson-step-learn')));
+    await tapVisible(t, find.byKey(const Key('lesson-step-learn')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('learn-next')));
     await t.pumpAndSettle();

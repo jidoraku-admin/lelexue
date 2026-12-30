@@ -52,7 +52,7 @@ void main() {
     );
 
     // 点锁定的课：只提示，不进入。
-    await tester.tap(find.byKey(const Key('math-lesson-1-2')));
+    await tapVisible(tester, find.byKey(const Key('math-lesson-1-2')));
     await tester.pump();
     expect(find.byKey(const Key('lesson-locked-toast')), findsOneWidget);
     expect(find.byKey(const Key('lesson-step-observe')), findsNothing);
@@ -62,7 +62,7 @@ void main() {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
     await _openUnit(tester, 1);
-    await tester.tap(find.byKey(const Key('math-lesson-1-1')));
+    await tapVisible(tester, find.byKey(const Key('math-lesson-1-1')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('lesson-step-observe')), findsOneWidget);
     expect(find.byKey(const Key('lesson-step-apply')), findsOneWidget);

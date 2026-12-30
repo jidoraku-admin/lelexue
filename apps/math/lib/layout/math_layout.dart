@@ -8,9 +8,18 @@ import 'package:shared/widgets/widgets.dart'
 /// 视觉 v2 顶栏：v2 底色、无阴影与滚动着色、标题加粗用 v2 文字色。
 AppBar mathAppBar(String title, {List<Widget>? actions}) => AppBar(
   actions: actions,
+  // 标题长时最多两行显示全，不再变成省略号。
+  toolbarHeight: 64,
   title: Text(
     title,
-    style: const TextStyle(fontWeight: FontWeight.w800, color: LxColors.text),
+    maxLines: 2,
+    overflow: TextOverflow.ellipsis,
+    style: const TextStyle(
+      fontSize: 18,
+      height: 1.2,
+      fontWeight: FontWeight.w800,
+      color: LxColors.text,
+    ),
   ),
   backgroundColor: LxColors.background,
   surfaceTintColor: LxColors.background,

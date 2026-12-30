@@ -27,7 +27,7 @@ Widget _app({required bool unlockAll}) => MaterialApp(
 Future<void> _openLesson1(WidgetTester tester) async {
   await tester.tap(find.byKey(const Key('math-unit01')));
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const Key('math-lesson-1-1')));
+  await tapVisible(tester, find.byKey(const Key('math-lesson-1-1')));
   await tester.pumpAndSettle();
 }
 
@@ -105,7 +105,7 @@ void main() {
     await tester.pumpAndSettle();
     // 课列表（含每课的学练闯小灯）：第 2、3 课不因为没学上一课而上锁。
     expect(anyLock(), findsNothing, reason: '课列表');
-    await tester.tap(find.byKey(const Key('math-lesson-1-1')));
+    await tapVisible(tester, find.byKey(const Key('math-lesson-1-1')));
     await tester.pumpAndSettle();
     expect(anyLock(), findsNothing, reason: '课页（学、练、闯入口）');
     await _tap(tester, 'lesson-step-learn');

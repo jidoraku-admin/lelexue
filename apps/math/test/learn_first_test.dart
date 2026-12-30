@@ -39,7 +39,7 @@ Widget _app({
 Future<void> _openLesson1(WidgetTester tester) async {
   await tester.tap(find.byKey(const Key('math-unit01')));
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const Key('math-lesson-1-1')));
+  await tapVisible(tester, find.byKey(const Key('math-lesson-1-1')));
   await tester.pumpAndSettle();
 }
 
