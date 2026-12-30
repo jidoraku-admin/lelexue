@@ -19,8 +19,8 @@ import '../domain/unit.dart';
 import '../domain/unlock_all.dart';
 import '../ui/english_session.dart';
 
-/// 当前册（数据层决定，换册只改这里或随 index 数据下发）。
-String englishVolumeId = 'g3a';
+/// 当前册（取自 englishVolume，换册只换数据，不写死册号）。
+String get englishVolumeId => englishVolume.volume;
 
 String _examDir() => 'assets/data/exam';
 String _prefix() => 'en-$englishEditionDir-$englishVolumeId';
