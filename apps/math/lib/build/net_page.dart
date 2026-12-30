@@ -11,6 +11,7 @@ import '../mastery/mastery_tracker.dart';
 import 'learned_knowledge.dart';
 import 'math_settlement.dart';
 import 'net_judge.dart';
+import 'math_verdict.dart';
 
 String netFeedback(NetItem item, {required bool correct, List<String>? open}) {
   if (correct) return item.foldable ? '折成盒啦！' : '没错，这张折不成盒。';
@@ -220,7 +221,10 @@ class _NetPageState extends State<NetPracticePage>
         learned: knowledgeItems([
           for (var i = 0; i < _count; i++) widget.items[i].prompt,
         ], netKnowledge),
-        onBack: widget.onBackToLearn,
+        // MA-301：结算页「回到课」是回课页（退出本页），不是再开一层「学」页叠在结算上。
+        onBack: widget.onBackToLearn == null
+            ? null
+            : () => Navigator.of(context).maybePop(),
       );
     }
     final item = _item;
@@ -228,7 +232,7 @@ class _NetPageState extends State<NetPracticePage>
     final promptText = Text(
       item.prompt,
       key: const Key('net-prompt'),
-      style: TextStyle(fontSize: compact ? 18 : 20),
+      style: TextStyle(fontSize: compact ? 16 : 20),
     );
     return MathPinnedActions(
       key: ValueKey('net-q$_index'), // 换题时滚动回顶部
@@ -262,9 +266,9 @@ class _NetPageState extends State<NetPracticePage>
             builder: (context, _) => _netBoard(item),
           ),
           if (item.foldable) ...[
-            const SizedBox(height: 16),
+            SizedBox(height: _compact ? 10 : 16),
             _boxBoard(item),
-            const SizedBox(height: 12),
+            SizedBox(height: _compact ? 6 : 12),
             AnimatedBuilder(
               animation: _anim,
               builder: (context, _) => _box3d(),
@@ -274,15 +278,22 @@ class _NetPageState extends State<NetPracticePage>
           if (_feedback != null) ...[
             const SizedBox(height: 8),
             MathEnsureVisible(
-              child: Text(_feedback!, key: const Key('net-feedback')),
+              child: (_solved || _checked)
+                  ? MathVerdict(
+                      ok: _solved,
+                      child: Text(_feedback!, key: const Key('net-feedback')),
+                    )
+                  : Text(_feedback!, key: const Key('net-feedback')),
             ),
             if (!_solved && _checked && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('net-hint')),
             if (!_solved && _checked && widget.onBackToLearn != null)
-              LxButton.secondary(
-                key: const Key('net-learn'),
-                label: '回去看讲解',
-                onPressed: widget.onBackToLearn,
+              MathEnsureVisible(
+                child: LxButton.secondary(
+                  key: const Key('net-learn'),
+                  label: '回去看讲解',
+                  onPressed: widget.onBackToLearn,
+                ),
               ),
           ],
         ],
@@ -336,7 +347,8 @@ class _NetPageState extends State<NetPracticePage>
 
   /// 展开图：按 layout 摆在网格里；已放到盒子上的面片变淡。
   Widget _netBoard(NetItem item) {
-    const cell = 64.0;
+    // MA-300：矮屏（360×640）上面片和盒面缩小，展开图与六个盒面一屏看全，不用滚动找片。
+    final cell = _compact ? 38.0 : 64.0;
     var maxRow = 0;
     var maxCol = 0;
     for (final c in item.layout.values) {
@@ -382,7 +394,7 @@ class _NetPageState extends State<NetPracticePage>
                                 ? '${shapeOf[e.key]}\n→${netFaceLabel[_faceOf(e.key)]}'
                                 : shapeOf[e.key]!),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 12),
+                      style: TextStyle(fontSize: _compact ? 10 : 12),
                     ),
                   ),
                 ),
@@ -462,19 +474,20 @@ class _NetPageState extends State<NetPracticePage>
     return Column(
       key: const Key('net-box3d'),
       children: [
-        SizedBox(
-          width: 140,
-          height: 130,
-          child: CustomPaint(
-            key: done ? const Key('net-folded-box') : null,
-            painter: _BoxPainter(
-              top: colorOf('top'),
-              front: colorOf('front'),
-              right: colorOf('right'),
-              open: 1 - t,
+        if (!_compact)
+          SizedBox(
+            width: 140,
+            height: 130,
+            child: CustomPaint(
+              key: done ? const Key('net-folded-box') : null,
+              painter: _BoxPainter(
+                top: colorOf('top'),
+                front: colorOf('front'),
+                right: colorOf('right'),
+                open: 1 - t,
+              ),
             ),
           ),
-        ),
         Wrap(
           spacing: 8,
           children: [
@@ -492,13 +505,15 @@ class _NetPageState extends State<NetPracticePage>
     );
   }
 
+  bool get _compact => MediaQuery.sizeOf(context).height < 700;
+
   /// 盒子的六个面。
   Widget _boxBoard(NetItem item) {
     final shapeOf = {for (final p in item.pieces) p.id: p.shape};
     return Wrap(
       key: const Key('net-box'),
       spacing: 8,
-      runSpacing: 8,
+      runSpacing: _compact ? 6 : 8,
       alignment: WrapAlignment.center,
       children: [
         for (final face in netFaceNames)
@@ -507,7 +522,7 @@ class _NetPageState extends State<NetPracticePage>
             onTap: () => _tapSlot(face),
             child: Container(
               width: 88,
-              height: 64,
+              height: _compact ? 36.0 : 64.0,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: _slots[face] != null

@@ -44,8 +44,8 @@ void main() {
         )
         .map((x) => x.data ?? '')
         .join('|');
-    expect(bannerText, contains(unitSpecFor(1)!.entryText));
-    expect(bannerText, isNot(contains(unitSpecFor(7)!.entryText)));
+    expect(bannerText, contains(unitSpecFor(1)!.entryText.split('（').first.trim()));
+    expect(bannerText, isNot(contains(unitSpecFor(7)!.entryText.split('（').first.trim())));
     // 等级 1 时只有第 1 单元开放，其余写升级条件；开放的单元与第 1 单元格式一致。
     for (final u in mathUnitManifest) {
       expect(u.entryText, matches(r'（\d+ 个知识点，\d+ 题）'), reason: '${u.unitNo}');
@@ -81,7 +81,11 @@ void main() {
     );
     await t.pumpAndSettle();
     for (final n in [1, 2, 3]) {
-      expect(find.text(unitSpecFor(n)!.entryText), findsWidgets, reason: '$n');
+      expect(
+        find.text(unitSpecFor(n)!.entryText.split('（').first.trim()),
+        findsWidgets,
+        reason: '$n',
+      );
     }
     expect(find.textContaining('升到'), findsWidgets);
   });

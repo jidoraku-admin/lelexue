@@ -71,7 +71,10 @@ class _RemediationPageState extends State<RemediationPage> {
           icon: Icons.arrow_back,
           onPressed: () => Navigator.of(context).pop(_finished),
         ),
-        actions: [englishReportButton(gameId: 'remediation')],
+        actions: [englishReportButton(
+            gameId: 'remediation',
+            questionId: _index < _questions.length ? _questions[_index].id : null,
+          )],
       ),
       body: Center(
           child: ConstrainedBox(

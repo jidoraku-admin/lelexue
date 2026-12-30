@@ -4,6 +4,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/fragment_words_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../back_to_learn.dart';
 import '../chem_settlement.dart';
 import '../report_entry.dart';
 
@@ -16,10 +17,14 @@ class FragmentWordsPage extends StatefulWidget {
     super.key,
     required this.scoring,
     required this.level,
+    this.onBackToLearn,
   });
 
   final ChemistryScoring scoring;
   final FragmentLevel level;
+
+  /// 连续答错 2 次后「回到学习」的入口（C-IN-284）；不是从课内进来时为空。
+  final VoidCallback? onBackToLearn;
 
   @override
   State<FragmentWordsPage> createState() => _FragmentWordsPageState();
@@ -38,6 +43,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
   final Set<String> _firstTry = {};
   String? _current;
   String? _note;
+  final _wrongRun = WrongRun();
 
   FragmentTarget? get _target {
     for (final t in widget.level.targets) {
@@ -82,6 +88,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
       _picked.add(i);
       final v = judgeFragments(t, [for (final k in _picked) _pool[k]]);
       if (v == FragmentVerdict.incomplete) return;
+      _wrongRun.record(v == FragmentVerdict.correct);
       if (v == FragmentVerdict.correct) {
         if (_scored.add(t.id)) {
           _firstTry.add(t.id);
@@ -132,7 +139,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
       return LessonScaffold(
         subject: 'chemistry',
         title: lv.title,
-        report: ChemReportButton(targetId: lv.title),
+        report: ChemReportButton(targetId: lv.title, questionId: lv.id),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
@@ -149,7 +156,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
     return LessonScaffold(
       subject: 'chemistry',
       title: lv.title,
-      report: ChemReportButton(targetId: lv.title),
+      report: ChemReportButton(targetId: lv.title, questionId: lv.id),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
@@ -191,6 +198,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
                   style: const TextStyle(color: LxColors.text),
                 ),
               ),
+            BackToLearnPrompt(run: _wrongRun, onTap: widget.onBackToLearn),
           ],
         ),
       ),

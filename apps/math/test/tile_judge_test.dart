@@ -143,7 +143,7 @@ void main() {
         ),
       ),
     );
-    expect(find.text('第 1 / 2 关'), findsOneWidget);
+    expect(find.text('第 1 / 2 题'), findsOneWidget);
     final board = tester.getTopLeft(find.byKey(const Key('tile-board')));
     final from = tester.getTopLeft(find.byKey(const Key('tile-piece-a')));
     final g = await tester.startGesture(from + const Offset(5, 5));
@@ -156,7 +156,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const Key('tile-next')));
     await tester.pump();
-    expect(find.text('第 2 / 2 关'), findsOneWidget);
+    expect(find.text('第 2 / 2 题'), findsOneWidget);
   });
 
   testWidgets('点选备用：点块再点格子放下，点已放的块拿回', (tester) async {

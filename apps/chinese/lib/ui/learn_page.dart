@@ -272,11 +272,12 @@ class _LearnPageState extends State<LearnPage> {
             ),
             IconButton(
               key: const ValueKey('learn-speaker'),
-              tooltip: '朗读',
+              tooltip: _playable(s.speak).isEmpty ? '这几个字的读音还没录好' : '朗读',
               icon: const Icon(Icons.volume_up),
-              onPressed: widget.onSpeak == null || s.speak.isEmpty
+              // CH-260：没有录音的读法（如第 15 课「蒲」）不再点了没声音：没有可播的字就置灰。
+              onPressed: widget.onSpeak == null || _playable(s.speak).isEmpty
                   ? null
-                  : () => _speakAll(s.speak),
+                  : () => _speakAll(_playable(s.speak)),
             ),
           ],
         ),
@@ -314,6 +315,15 @@ class _LearnPageState extends State<LearnPage> {
       ],
     );
   }
+
+  /// 这一屏要读的字里，有录音可播的（字卡上的读法没停用）。
+  List<String> _playable(List<String> chars) => [
+    for (final c in chars)
+      if (CharVoice.hasVoice(c) &&
+          (widget.lesson.charCards[c] == null ||
+              CharVoice.hasReading(widget.lesson.charCards[c]!.pinyin)))
+        c,
+  ];
 
   /// 逐字播放读音（间隔稍长，避免后一个打断前一个）。
   Future<void> _speakAll(List<String> chars) async {
@@ -435,6 +445,9 @@ class _LearnPageState extends State<LearnPage> {
       report: chineseReportButton(
         targetId: 'learn',
         kind: FeedbackTargetKind.game,
+        // 带上课和第几屏：反馈收到后能对到具体哪一屏（单元由学习位置补）。
+        lesson: '${widget.lesson.lesson}',
+        sceneId: () => 'learn:s${_i + 1}',
       ),
       phase: 0,
       step: _i + 1,
@@ -445,10 +458,26 @@ class _LearnPageState extends State<LearnPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              '${_i + 1} / $_count',
-              key: const ValueKey('learn-progress'),
-              style: const TextStyle(color: LxColors.textSecondary),
+            Row(
+              children: [
+                Text(
+                  '${_i + 1} / $_count',
+                  key: const ValueKey('learn-progress'),
+                  style: const TextStyle(color: LxColors.textSecondary),
+                ),
+                const Spacer(),
+                // 末屏就是要点，不再显示「跳到要点」。
+                if (!_isSummary)
+                  TextButton(
+                    key: const ValueKey('learn-skip'),
+                    onPressed: () => _go(_count - 1),
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(64, 44),
+                      foregroundColor: LxColors.textSecondary,
+                    ),
+                    child: const Text('跳到要点'),
+                  ),
+              ],
             ),
             const SizedBox(height: 12),
             Expanded(
@@ -472,19 +501,13 @@ class _LearnPageState extends State<LearnPage> {
                   child: _LearnNavButton(
                     key: const ValueKey('learn-prev'),
                     label: '上一屏',
+                    secondary: true,
                     onPressed: _i == 0 ? null : () => _go(_i - 1),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 12),
                 Expanded(
-                  child: _LearnNavButton(
-                    key: const ValueKey('learn-skip'),
-                    label: '跳到要点',
-                    onPressed: () => _go(_count - 1),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
+                  flex: 2,
                   child: _isSummary
                       ? _LearnNavButton(
                           key: const ValueKey('learn-finish'),
@@ -588,19 +611,28 @@ class _LearnNavButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
+    this.secondary = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
 
+  /// 次要样式：白底描边（上一屏）；主按钮只有一个（下一屏/完成）。
+  final bool secondary;
+
   @override
   Widget build(BuildContext context) => FilledButton(
     onPressed: onPressed,
     style: FilledButton.styleFrom(
-      backgroundColor: GameSubmitButton.background,
-      foregroundColor: GameSubmitButton.foreground,
-      disabledBackgroundColor: const Color(0xFFD9DCE5),
-      disabledForegroundColor: LxColors.text,
+      backgroundColor: secondary ? Colors.white : GameSubmitButton.background,
+      foregroundColor: secondary ? LxColors.text : GameSubmitButton.foreground,
+      side: secondary
+          ? const BorderSide(color: Color(0xFFD9DCE5), width: 2)
+          : null,
+      disabledBackgroundColor: secondary
+          ? Colors.white
+          : const Color(0xFFD9DCE5),
+      disabledForegroundColor: LxColors.textSecondary,
       minimumSize: const Size(48, 48),
       padding: const EdgeInsets.symmetric(horizontal: 8),
       textStyle: const TextStyle(
@@ -649,6 +681,7 @@ class KnowledgeCardBookPage extends StatelessWidget {
       report: chineseReportButton(
         targetId: 'learn',
         kind: FeedbackTargetKind.game,
+        sceneId: () => 'learn:cards',
       ),
       phase: 0,
       onClose: () => Navigator.maybeOf(context)?.maybePop(),

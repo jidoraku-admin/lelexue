@@ -185,7 +185,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
           step: (r.index + 1).clamp(1, r.total),
           total: r.total,
           onClose: close,
-          report: englishReportButton(gameId: 'sentence_tap'),
+          report: englishReportButton(gameId: 'sentence_tap', questionId: r.current.id),
           body: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

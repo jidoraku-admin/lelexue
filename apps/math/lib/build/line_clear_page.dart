@@ -10,6 +10,7 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'learned_knowledge.dart';
 import 'math_settlement.dart';
+import 'math_verdict.dart';
 import 'line_clear_judge.dart';
 import '../catalog/kp_id.dart';
 
@@ -116,8 +117,12 @@ class LineClearPage extends StatefulWidget {
     required this.item,
     this.onDone,
     this.onMiss,
+    this.onBackToLearn,
   });
   final LineClearItem item;
+
+  /// 放不下时「回去看讲解」的入口（MA-303）。
+  final VoidCallback? onBackToLearn;
   final VoidCallback? onDone;
 
   /// 放不下时回调，只用于记录，不扣分。
@@ -168,7 +173,7 @@ class _LineClearPageState extends State<LineClearPage> {
       widget.item.preAt(i) > 0 ? <int>[widget.item.preAt(i)] : <int>[],
   ];
 
-  static const _stuckMsg = '这样摆，剩下的块凑不满剩下的行了。点「撤一步」或「重摆这关」再试，不扣星。';
+  static const _stuckMsg = '剩下的块凑不满行了。点「撤一步」或「重摆这关」再试，不扣星。';
 
   // 每放一块前存一份快照，「撤一步」回到上一份；撤销和重摆都不扣星、不算答错。
   final List<_Snap> _history = [];
@@ -198,6 +203,7 @@ class _LineClearPageState extends State<LineClearPage> {
       _selected = null;
       _ghosts.clear();
       _msg = '撤回一步了。';
+      _wrongNow = false;
     });
   }
 
@@ -213,6 +219,7 @@ class _LineClearPageState extends State<LineClearPage> {
     _gap = 9;
     _ghosts.clear();
     _msg = '重摆好了，先点一块，再点要放的那一行。';
+    _wrongNow = false;
   });
 
   /// 剩下的块已经凑不满剩下的行（摆进死局）。
@@ -220,6 +227,7 @@ class _LineClearPageState extends State<LineClearPage> {
       !_board.isDone &&
       !LineClearBoard.solvable([for (final r in _board.rows) r.left], _hand);
   String _msg = '先点一块，再点要放的那一行。';
+  bool _wrongNow = false; // 刚放不下：显示 ✗、做法提示和回讲解
   int _cleared = 0; // 本关已消掉的行数
   int _combo = 0; // 连消：两次消行之间最多隔一步放块
   int _gap = 9; // 距上一次消行放了几块
@@ -236,11 +244,15 @@ class _LineClearPageState extends State<LineClearPage> {
   void _tapRow(int r) {
     final s = _selected;
     if (s == null) {
-      setState(() => _msg = '先点手上的一块。');
+      setState(() {
+        _msg = '先点手上的一块。';
+        _wrongNow = false;
+      });
       return;
     }
     final size = _hand[s];
     final cap = _board.rows[r].capacity;
+    _wrongNow = false;
     _save();
     final res = _board.place(r, size);
     if (res.outcome == PlaceOutcome.overflow ||
@@ -251,6 +263,7 @@ class _LineClearPageState extends State<LineClearPage> {
       switch (res.outcome) {
         case PlaceOutcome.overflow:
           _msg = '这一行放不下，多了 ${res.over} 份，换一行试试。';
+          _wrongNow = true;
           widget.onMiss?.call();
         case PlaceOutcome.placed:
           _hand.removeAt(s);
@@ -315,42 +328,58 @@ class _LineClearPageState extends State<LineClearPage> {
             },
             builder: (context, v, _) => Opacity(
               opacity: v,
-              child: Row(
-                key: const Key('lc-ghost'),
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (var i = 0; i < cap; i++)
-                    Container(
-                      width: 28,
-                      height: 28,
-                      margin: const EdgeInsets.all(1),
-                      color: const Color(0xFF81C784),
+              // MA-302：格子多、屏幕窄（360 宽）时整体缩小，不再横向溢出。
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  key: const Key('lc-ghost'),
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < cap; i++)
+                      Container(
+                        width: 28,
+                        height: 28,
+                        margin: const EdgeInsets.all(1),
+                        color: const Color(0xFF81C784),
+                      ),
+                    const Icon(
+                      Icons.auto_awesome,
+                      size: 20,
+                      color: Color(0xFF2E7D32),
                     ),
-                  const Text('✦✧'),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
         for (var r = 0; r < _board.rows.length; r++)
-          GestureDetector(
-            key: Key('lc-row-$r'),
-            behavior: HitTestBehavior.opaque,
+          Semantics(
+            button: true,
+            container: true,
+            excludeSemantics: true,
+            label:
+                '第 ${r + 1} 行，已放 ${_board.rows[r].used} 格，一共 ${_board.rows[r].capacity} 格，点一下把选中的块放进这一行',
             onTap: () => _tapRow(r),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (var i = 0; i < _board.rows[r].capacity; i++)
-                    Container(
-                      width: 28,
-                      height: 28,
-                      margin: const EdgeInsets.all(1),
-                      color: i < _board.rows[r].used
-                          ? const Color(0xFF81C784)
-                          : const Color(0xFFE3F2FD),
-                    ),
-                ],
+            child: GestureDetector(
+              key: Key('lc-row-$r'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _tapRow(r),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < _board.rows[r].capacity; i++)
+                      Container(
+                        width: 28,
+                        height: 28,
+                        margin: const EdgeInsets.all(1),
+                        color: i < _board.rows[r].used
+                            ? const Color(0xFF81C784)
+                            : const Color(0xFFE3F2FD),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -388,7 +417,21 @@ class _LineClearPageState extends State<LineClearPage> {
             key: const Key('lc-combo'),
             style: const TextStyle(fontWeight: FontWeight.w800),
           ),
-        Text(_msg, key: const Key('lc-msg')),
+        if (_wrongNow) ...[
+          MathEnsureVisible(
+            child: MathVerdict(
+              ok: false,
+              child: Text(_msg, key: const Key('lc-msg')),
+            ),
+          ),
+          MathWrongHelp(
+            hint: '一行要正好凑满才能消：先看这一行还空几份，再选大小合适的块。',
+            hintKey: const Key('lc-hint'),
+            onBackToLearn: widget.onBackToLearn,
+            backKey: const Key('lc-learn'),
+          ),
+        ] else
+          Text(_msg, key: const Key('lc-msg')),
         if (!_board.isDone)
           Wrap(
             spacing: 8,
@@ -417,10 +460,12 @@ class LineClearSeriesPage extends StatefulWidget {
     required this.items,
     this.tracker,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
   final List<LineClearItem> items;
   final MasteryTracker? tracker;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+  final VoidCallback? onBackToLearn;
 
   @override
   State<LineClearSeriesPage> createState() => _LineClearSeriesPageState();
@@ -455,7 +500,7 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
         Padding(
           padding: const EdgeInsets.only(top: 12),
           child: Text(
-            '第 ${_index + 1} / ${widget.items.length} 关',
+            '第 ${_index + 1} / ${widget.items.length} 题',
             key: const Key('lc-progress'),
           ),
         ),
@@ -465,6 +510,7 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
             child: LineClearPage(
               key: ValueKey(item.id),
               item: item,
+              onBackToLearn: widget.onBackToLearn,
               onMiss: () => _missed = true,
               onDone: () {
                 if (_solved) return;
@@ -491,7 +537,7 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
                       _solved = false;
                     }),
                     child: Text(
-                      _index + 1 >= widget.items.length ? '完成' : '下一关',
+                      _index + 1 >= widget.items.length ? '完成' : '下一题',
                     ),
                   ),
                 )
@@ -508,9 +554,11 @@ class LineClearPracticeLoader extends StatelessWidget {
     super.key,
     required this.loadSource,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
   final Future<String> Function() loadSource;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+  final VoidCallback? onBackToLearn;
 
   @override
   Widget build(BuildContext context) {
@@ -536,6 +584,7 @@ class LineClearPracticeLoader extends StatelessWidget {
         return LineClearSeriesPage(
           items: parseLineClearItems(snap.data!),
           onMasteryDrafts: onMasteryDrafts,
+          onBackToLearn: onBackToLearn,
         );
       },
     );

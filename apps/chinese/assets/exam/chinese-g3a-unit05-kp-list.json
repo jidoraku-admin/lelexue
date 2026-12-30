@@ -8,56 +8,56 @@
  },
  "knowledgePoints": [
   {
-   "id": "zh.g3a.u05.l01.pinyin",
+   "id": "chinese.g3.v1.u05.k201",
    "name": "第14课 搭船的鸟·字音",
    "lesson": "14",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u05.l01.word",
+   "id": "chinese.g3.v1.u05.k202",
    "name": "第14课 搭船的鸟·词语",
    "lesson": "14",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u05.l01.sentence",
+   "id": "chinese.g3.v1.u05.k203",
    "name": "第14课 搭船的鸟·句子",
    "lesson": "14",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u05.l02.pinyin",
+   "id": "chinese.g3.v1.u05.k204",
    "name": "第15课 金色的草地·字音",
    "lesson": "15",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u05.l02.word",
+   "id": "chinese.g3.v1.u05.k205",
    "name": "第15课 金色的草地·词语",
    "lesson": "15",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u05.l02.sentence",
+   "id": "chinese.g3.v1.u05.k206",
    "name": "第15课 金色的草地·句子",
    "lesson": "15",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u05.l03.element",
+   "id": "chinese.g3.v1.u05.k207",
    "name": "习作单元·语文要素（留心观察）",
    "lesson": "习作单元",
    "type": "element",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u05.l03.extend",
+   "id": "chinese.g3.v1.u05.k208",
    "name": "习作单元·初试身手（用几句话写观察）",
    "lesson": "习作单元",
    "type": "extend",

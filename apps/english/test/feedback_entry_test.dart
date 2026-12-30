@@ -126,4 +126,32 @@ void main() {
     expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets('玩法页带题号时，提交的场景标识含当前题号', (tester) async {
+    final fake = FakeFeedbackClient();
+    englishFeedbackClient = fake;
+    addTearDown(() => englishFeedbackClient = FakeFeedbackClient());
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          appBar: AppBar(
+            actions: [englishReportButton(gameId: 'word_drag', questionId: 'u1-apple')],
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('feedbackButton')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('target:拼写')));
+    await tester.tap(find.byKey(const Key('kind:答案不对')));
+    await tester.tap(find.byKey(const Key('expected:我不确定')));
+    await tester.pump();
+    await tester.tap(find.text('提交'));
+    await tester.pumpAndSettle();
+    expect(fake.submitted.single.context.sceneId, 'word_drag:u1-apple');
+    expect(fake.submitted.single.context.targetId, 'word_drag');
+  });
 }

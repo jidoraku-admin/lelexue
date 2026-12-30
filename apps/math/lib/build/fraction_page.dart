@@ -12,6 +12,7 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'build_button_theme.dart';
 import 'math_settlement.dart';
+import 'math_verdict.dart';
 import 'fraction_judge.dart';
 
 /// 把一个整体平均分成 [parts] 份的圆饼，已摆出的 [filled] 份涂色（格数与题目分母一致，不写分数）。
@@ -128,10 +129,12 @@ class FractionPracticeLoader extends StatelessWidget {
     super.key,
     required this.loadSource,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
 
   final Future<String> Function() loadSource;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+  final VoidCallback? onBackToLearn;
 
   @override
   Widget build(BuildContext context) {
@@ -158,6 +161,7 @@ class FractionPracticeLoader extends StatelessWidget {
         return FractionPracticePage(
           items: parseFractionItems(snap.data!),
           onMasteryDrafts: onMasteryDrafts,
+          onBackToLearn: onBackToLearn,
         );
       },
     );
@@ -170,11 +174,15 @@ class FractionPracticePage extends StatefulWidget {
     required this.items,
     this.tracker,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
 
   final List<FractionItem> items;
   final MasteryTracker? tracker;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+
+  /// 答错时「回去看讲解」的入口（MA-303）。
+  final VoidCallback? onBackToLearn;
 
   @override
   State<FractionPracticePage> createState() => _FractionPracticePageState();
@@ -214,6 +222,14 @@ class _FractionPracticePageState extends State<FractionPracticePage> {
           ? '摆对啦！份数正好。'
           : fractionFeedback(item, _engine.placements);
     });
+  }
+
+  /// 答错讲解：多了/少了的一句话 + 本题说明（没有说明就说一遍规则）。
+  String _wrongExplain(FractionItem item) {
+    // 提示已在下面单独显示时不重复。
+    if (_engine.hintsAvailable && item.hint != null) return _feedback!;
+    final tip = item.hint ?? '想一想：整体平均分成 ${item.parts} 份，每份是 1/${item.parts}。';
+    return '$_feedback\n$tip';
   }
 
   void _next() {
@@ -276,9 +292,31 @@ class _FractionPracticePageState extends State<FractionPracticePage> {
           ),
           if (_feedback != null) ...[
             const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('fraction-feedback')),
+            // 答对一句话；答错带 ✗ 标题和讲解，和选择题练习的反馈面板一致（MA-300）。
+            MathEnsureVisible(
+              key: ValueKey('fraction-fb-$_index-${_engine.completed}'),
+              child: _engine.completed
+                  ? FeedbackSheet.correct(
+                      key: const Key('fraction-feedback'),
+                      message: _feedback!,
+                    )
+                  : FeedbackSheet.explain(
+                      key: const Key('fraction-feedback'),
+                      title: '✗ 还差一点',
+                      message: _wrongExplain(item),
+                      onContinue: () => setState(() => _feedback = null),
+                    ),
+            ),
           ],
-          if (hint != null) Text('视视提示：$hint', key: const Key('fraction-hint')),
+          if (_feedback != null && !_engine.completed)
+            MathWrongHelp(
+              hint: hint,
+              hintKey: const Key('fraction-hint'),
+              onBackToLearn: widget.onBackToLearn,
+              backKey: const Key('fraction-learn'),
+            )
+          else if (hint != null)
+            Text('视视提示：$hint', key: const Key('fraction-hint')),
           if (_engine.completed)
             Padding(
               padding: const EdgeInsets.only(top: 12),

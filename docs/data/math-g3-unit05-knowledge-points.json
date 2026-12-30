@@ -49,7 +49,7 @@
       {
         "id": "math.g3.v1.u05.k006",
         "name": "直角及其辨认（三角尺比一比）",
-        "pages": "66、67、68",
+        "pages": "67、68、69",
         "game": "observe_choice",
         "level": 1,
         "validation": "pending"
@@ -57,7 +57,7 @@
       {
         "id": "math.g3.v1.u05.k007",
         "name": "锐角与钝角：与直角比大小",
-        "pages": "68",
+        "pages": "68、69",
         "game": "observe_choice",
         "level": 1,
         "validation": "pending"
@@ -74,6 +74,22 @@
         "id": "math.g3.v1.u05.k009",
         "name": "数一数：图形中的角与直角",
         "pages": "68、69、70、72",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u05.k010",
+        "name": "角的大小与张口大小有关，与边的长短无关",
+        "pages": "66",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u05.k011",
+        "name": "两条直线相交组成 4 个角",
+        "pages": "72",
         "game": "observe_choice",
         "level": 1,
         "validation": "pending"

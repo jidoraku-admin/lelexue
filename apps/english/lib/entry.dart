@@ -11,7 +11,9 @@ import 'data/english_assets.dart';
 import 'data/english_edition.dart';
 import 'data/english_editions.dart';
 import 'data/mastery_sender.dart';
+import 'data/feedback_backfill.dart';
 import 'data/progress_pull.dart';
+import 'data/user_scope.dart';
 import 'data/progress_pull_scope.dart';
 import 'data/progress_sync_scope.dart';
 import 'domain/identity_service_config.dart';
@@ -43,43 +45,50 @@ Widget buildSubjectEntry({
 }) {
   // hub 以包依赖引用英语时，资源在 packages/lelexue_english/ 下（见 data/english_assets.dart）。
   return withEnglishAssets(
-    _VolumeGate(
-      edition: edition,
-      volume: volume,
-      child: EnglishSession(
-        identity: HubStudentIdentity(userId.value),
-        masterySender: createMasterySender(
-          sessionToken: sessionToken,
-          renewToken: renewToken,
-        ),
-        // 经 hub 进入时学生 id 已知：启动与回前台时上报本地埋点队列（EN-T-101，#949）。
-        child: AnalyticsFlushScope(
-          uploader: createAnalyticsUploader(),
-          userId: () => userId.value,
-          child: MinorModeScope(
-            userId: userId.value,
-            transport: createMinorStateTransport(sessionToken: sessionToken),
-            // 从 hub 进入时也上传进度（契约 9.3）；无令牌只存本地。
-            // 进入学科后先从服务端取回进度并合并（EN-T-257，契约 10）；未登录、断网照常进入。
-            child: ProgressPullScope(
-              client: createProgressPullClient(
-                sessionToken: sessionToken,
-                renewToken: renewToken,
-              ),
-              userId: () => userId.value,
-              child: ProgressSyncScope(
-                uploader: createProgressUploader(
-                  userId: () => userId.value,
+    EnglishUserScopeGate(
+      userId: userId.value,
+      child: _VolumeGate(
+        edition: edition,
+        volume: volume,
+        child: EnglishSession(
+          identity: HubStudentIdentity(userId.value),
+          masterySender: createMasterySender(
+            sessionToken: sessionToken,
+            renewToken: renewToken,
+          ),
+          // 经 hub 进入时学生 id 已知：启动与回前台时上报本地埋点队列（EN-T-101，#949）。
+          child: AnalyticsFlushScope(
+            uploader: createAnalyticsUploader(),
+            userId: () => userId.value,
+            child: MinorModeScope(
+              userId: userId.value,
+              transport: createMinorStateTransport(sessionToken: sessionToken),
+              // 从 hub 进入时也上传进度（契约 9.3）；无令牌只存本地。
+              // 进入学科后先从服务端取回进度并合并（EN-T-257，契约 10）；未登录、断网照常进入。
+              child: ProgressPullScope(
+                client: createProgressPullClient(
                   sessionToken: sessionToken,
                   renewToken: renewToken,
                 ),
                 userId: () => userId.value,
-                child: _HubEntry(
-                  onExit: onExit,
-                  userId: userId,
-                  source:
-                      playtimeConfigSource ??
-                      createPlaytimeConfigSource(sessionToken: sessionToken),
+                child: FeedbackBackfillScope(
+                  child: ProgressSyncScope(
+                    uploader: createProgressUploader(
+                      userId: () => userId.value,
+                      sessionToken: sessionToken,
+                      renewToken: renewToken,
+                    ),
+                    userId: () => userId.value,
+                    child: _HubEntry(
+                      onExit: onExit,
+                      userId: userId,
+                      source:
+                          playtimeConfigSource ??
+                          createPlaytimeConfigSource(
+                            sessionToken: sessionToken,
+                          ),
+                    ),
+                  ),
                 ),
               ),
             ),

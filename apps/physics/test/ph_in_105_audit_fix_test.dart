@@ -11,20 +11,23 @@ void main() {
     final doc =
         jsonDecode(File('$dir/ch01-p2-speed.json').readAsStringSync()) as Map;
     final items = doc['items'] as List;
-    Map p(String n) => items
-        .firstWhere((e) => (e as Map)['id'].toString().endsWith(n))['params']
-        as Map;
+    Map p(String n) =>
+        items.firstWhere(
+              (e) => (e as Map)['id'].toString().endsWith(n),
+            )['params']
+            as Map;
     final total = p('i202'), up = p('i203'), down = p('i204');
     expect(up['distanceM'], down['distanceM']);
-    expect((up['distanceM'] as num) * 2,
-        closeTo(total['distanceM'] as num, 1e-9));
+    expect(
+      (up['distanceM'] as num) * 2,
+      closeTo(total['distanceM'] as num, 1e-9),
+    );
     expect((up['timeS'] as num) + (down['timeS'] as num), total['timeS']);
   });
 
   test('K6-S3 上下半段等长', () {
     final s = File('$dir/concept-ch01-k.json').readAsStringSync();
-    expect(
-        s.contains('上半段 0.80 m、3.2 s → 0.25 m/s；下半段 0.80 m、0.8 s'), isTrue);
+    expect(s.contains('上半段 0.80 m、3.2 s → 0.25 m/s；下半段 0.80 m、0.8 s'), isTrue);
     expect(s.contains('上半段 0.60 m、3.0 s'), isFalse);
   });
 
@@ -42,11 +45,14 @@ void main() {
     expect(app.contains('小表盘'), isFalse);
     expect(app.contains('归零'), isFalse);
     expect(app.contains('瞬间速度'), isFalse);
-    expect(File('$dir/ch01-review.json').readAsStringSync().contains('瞬间速度'),
-        isFalse);
-    expect(File('$dir/concept-ch01-k.json')
-        .readAsStringSync()
-        .contains('同时开始、同时停止'), isFalse);
+    expect(
+      File('$dir/ch01-review.json').readAsStringSync().contains('瞬间速度'),
+      isFalse,
+    );
+    expect(
+      File('$dir/concept-ch01-k.json').readAsStringSync().contains('同时开始、同时停止'),
+      isFalse,
+    );
     final kp =
         jsonDecode(File('tool/kp_questions.json').readAsStringSync()) as Map;
     final pts = (kp['points'] as Map).cast<String, List>();
@@ -56,7 +62,7 @@ void main() {
       for (final id in v) {
         final m = ref.firstMatch('$id');
         if (m != null) {
-          expect(int.parse(m.group(1)!), inInclusiveRange(1, 45));
+          expect(int.parse(m.group(1)!), inInclusiveRange(1, 69));
         }
       }
     }
@@ -67,22 +73,23 @@ void main() {
     final script = File('$g/explain/explain_scripts.json').readAsStringSync();
     expect(script.contains('红光偏得最少'), isFalse);
     expect(script.contains('红偏折最小'), isFalse);
-    expect(File('$g/learn/ch04.json').readAsStringSync().contains('沙漠'),
-        isFalse);
     expect(
-        File('$dir/ch05-review.json')
-            .readAsStringSync()
-            .contains('被大气挡住的波段'),
-        isFalse);
+      File('$g/learn/ch04.json').readAsStringSync().contains('沙漠'),
+      isFalse,
+    );
+    expect(
+      File('$dir/ch05-review.json').readAsStringSync().contains('被大气挡住的波段'),
+      isFalse,
+    );
   });
 
   test('第五轮：望远镜零件表没有焦距 5 厘米件，倍率不超过 3 倍', () {
     final doc = jsonDecode(
-            File('$dir/ch05-workshop-telescope.json').readAsStringSync())
-        as Map;
+      File('$dir/ch05-workshop-telescope.json').readAsStringSync(),
+    ) as Map;
     final focals = [
       for (final p in doc['parts'] as List)
-        if ((p as Map)['kind'] == 'convex') (p['focal'] as num).toInt()
+        if ((p as Map)['kind'] == 'convex') (p['focal'] as num).toInt(),
     ];
     expect(focals.contains(5), isFalse);
     final maxF = focals.reduce((a, b) => a > b ? a : b);

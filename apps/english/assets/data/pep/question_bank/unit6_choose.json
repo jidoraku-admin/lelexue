@@ -2366,6 +2366,216 @@
    "knowledgePointsV1": [
     "english.g3.v1.u06.k019"
    ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch201",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "生日卡上常写的祝福是："
+   },
+   "options": [
+    {
+     "text": "Happy birthday!"
+    },
+    {
+     "text": "Be careful!"
+    },
+    {
+     "text": "Sit down."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Happy birthday! 是生日快乐。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k012"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch202",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "生日卡上写 Happy birthday! 的意思是："
+   },
+   "options": [
+    {
+     "text": "生日快乐！"
+    },
+    {
+     "text": "再见！"
+    },
+    {
+     "text": "请进！"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Happy birthday! 是生日快乐。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k012"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch203",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪句可以检查「我会问年龄」？"
+   },
+   "options": [
+    {
+     "text": "How old are you?"
+    },
+    {
+     "text": "What colour is it?"
+    },
+    {
+     "text": "Is this your uncle?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问年龄用 How old are you?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k012"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch301",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "I'm six years old. 的意思是："
+   },
+   "options": [
+    {
+     "text": "我六岁了。"
+    },
+    {
+     "text": "我六年级了。"
+    },
+    {
+     "text": "我有六个。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "years old 表示几岁。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k015"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u06.ch302",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "How old are you? 问的是："
+   },
+   "options": [
+    {
+     "text": "年龄"
+    },
+    {
+     "text": "名字"
+    },
+    {
+     "text": "颜色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "How old 问几岁。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k015"
+   ]
   }
  ]
 }

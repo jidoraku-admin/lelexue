@@ -36,6 +36,7 @@ import 'student_login_page.dart';
 import 'lesson_list_page.dart';
 import 'pep_appendix_page.dart';
 import '../domain/unlock_all.dart';
+import '../exam/english_book_exam_entry.dart';
 
 /// 学生登录对外开放日（决定 0028）；此前入口只显示未开放说明，不发请求。
 final DateTime studentLoginOpenDate = DateTime(2027, 1, 2);
@@ -470,6 +471,12 @@ class _UnitListPageState extends State<UnitListPage> {
                   // 全书统一的复习与附录（Revision、歌曲、歌谣、表达法、字母表）放在册首页，
                   // 不再挂在每个单元下（避免 U4 里出现 U1 的 Revision）。
                   const SizedBox(height: 8),
+                  EnglishBookExamEntry(
+                    key: ValueKey<int>(_pullGeneration),
+                    units: units,
+                    // 补学：打开该单元的课程页（课程页里有各课入口）。
+                    onStudyLesson: (unit, _) => _openUnit(unit, false),
+                  ),
                   Align(
                     alignment: Alignment.centerLeft,
                     child: LxButton.secondary(

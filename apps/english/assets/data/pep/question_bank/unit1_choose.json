@@ -1442,6 +1442,300 @@
    "knowledgePointsV1": [
     "english.g3.v1.u01.k006"
    ]
+  },
+  {
+   "id": "english.g3.pep.u01.ch201",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "思维导图可以用来："
+   },
+   "options": [
+    {
+     "text": "把想到的词和句子画成图，理清楚"
+    },
+    {
+     "text": "比赛跑步"
+    },
+    {
+     "text": "给别人打分"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "思维导图是把想到的词句画成图，帮助整理。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u01.k011"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u01.ch202",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想说「我能帮助我的朋友」，应该说："
+   },
+   "options": [
+    {
+     "text": "I can help my friend."
+    },
+    {
+     "text": "Nice to meet you."
+    },
+    {
+     "text": "Bye!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "help 是帮助，I can help my friend. 是我能帮助我的朋友。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u01.k011"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u01.ch203",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Self-check 里的 I can… 后面写的是："
+   },
+   "options": [
+    {
+     "text": "自己能做到的事"
+    },
+    {
+     "text": "别人的名字"
+    },
+    {
+     "text": "今天的天气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I can… 是「我会……」，写自己学会的事。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u01.k011"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u01.ch204",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Self-check 里选「还要帮忙」是什么意思？"
+   },
+   "options": [
+    {
+     "text": "这条我还没学会，需要帮助"
+    },
+    {
+     "text": "这条我全会了"
+    },
+    {
+     "text": "这条不用做"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "选「还要帮忙」说明这条还要再练或请别人帮忙。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3,
+   "knowledgePointsV1": [
+    "english.g3.v1.u01.k011"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u01.ch301",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "can 的意思是："
+   },
+   "options": [
+    {
+     "text": "会、能够"
+    },
+    {
+     "text": "去"
+    },
+    {
+     "text": "坐"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "can 表示「会、能」。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u01.k019"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u01.ch302",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想说「我会帮助别人」，应该说："
+   },
+   "options": [
+    {
+     "text": "I can help."
+    },
+    {
+     "text": "Help I can."
+    },
+    {
+     "text": "I help can."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I can + 动作词，表示我会做某事。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u01.k019"
+   ]
+  },
+  {
+   "id": "english.g3.pep.u01.ch303",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "I can share. 的意思是："
+   },
+   "options": [
+    {
+     "text": "我会分享。"
+    },
+    {
+     "text": "我喜欢分享。"
+    },
+    {
+     "text": "我不会分享。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I can share. 是我会分享。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u01.k019"
+   ]
   }
  ]
 }
