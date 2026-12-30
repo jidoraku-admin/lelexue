@@ -78,6 +78,22 @@ EXTRA = [
 ]
 for u,n,pe,v1,lesson,stem,opts,expl in EXTRA:
     Q.append(ch(u,n,pe,v1,lesson,stem,opts,0,expl))
+
+EXTRA2 = [
+ (1,301,pp(1,1),v(1,19),2,"can 的意思是：",["会、能够","去","坐"],"can 表示「会、能」。"),
+ (1,302,pp(1,1),v(1,19),2,"想说「我会帮助别人」，应该说：",["I can help.","Help I can.","I help can."],"I can + 动作词，表示我会做某事。"),
+ (1,303,pp(1,1),v(1,19),2,"I can share. 的意思是：",["我会分享。","我喜欢分享。","我不会分享。"],"I can share. 是我会分享。"),
+ (2,301,pp(2,1),v(2,16),2,"I have a big family. 的意思是：",["我有一个大家庭。","我有一个小家庭。","我是一个大家庭。"],"have 是有，big 是大的。"),
+ (2,302,pp(2,1),v(2,16),2,"big 的意思是：",["大的","小的","新的"],"big 是大的。"),
+ (5,301,pp(5,3),v(5,8),2,"Go! 的意思是：",["走！（可以通过）","停！","小心！"],"Go! 是走、可以通过。"),
+ (5,302,pp(5,3),v(5,8),2,"Be careful! 的意思是：",["小心！","再用一次！","快走！"],"Be careful! 是小心。"),
+ (5,303,pp(5,3),v(5,8),2,"Use again! 的意思是：",["再用一次！","别用了！","小心用！"],"Use again! 是再用一次。"),
+ (5,304,pp(5,3),v(5,8),2,"绿灯亮了，可以说：",["Go!","No!","Use again!"],"绿灯表示可以走：Go!"),
+ (6,301,pp(6,1),v(6,15),1,"I'm six years old. 的意思是：",["我六岁了。","我六年级了。","我有六个。"],"years old 表示几岁。"),
+ (6,302,pp(6,1),v(6,15),1,"How old are you? 问的是：",["年龄","名字","颜色"],"How old 问几岁。"),
+]
+for u,n,pe,v1,lesson,stem,opts,expl in EXTRA2:
+    Q.append(ch(u,n,pe,v1,lesson,stem,opts,0,expl))
 for kind, u, q in Q:
     f = os.path.join(B, 'unit%d_%s.json' % (u, kind))
     d = json.load(open(f))
