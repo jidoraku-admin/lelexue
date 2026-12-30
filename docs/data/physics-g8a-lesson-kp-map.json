@@ -9,10 +9,10 @@
     "points": 206,
     "main": 153,
     "ext": 53,
-    "covered": 192,
-    "gaps": 14,
-    "covered_main": 152,
-    "covered_ext": 40
+    "covered": 206,
+    "gaps": 0,
+    "covered_main": 153,
+    "covered_ext": 53
   },
   "notCounted": [
     {
@@ -288,28 +288,49 @@
               ],
               "questionCount": 1,
               "kind": "extension"
-            }
-          ],
-          "gaps": [
+            },
             {
               "ref": "1.1.10",
               "name": "用刻度尺测作业本、课本的长、宽、厚（实验）",
               "pages": "13",
               "pdfPages": "20",
-              "fixRow": "PH-IN-200",
-              "kind": "拓展",
-              "reason": "清单对教材复核新增；产品暂无对应学页与题，待补"
+              "learn": {
+                "lessonId": "ch01-l1",
+                "keyPoints": [],
+                "screens": [
+                  3
+                ]
+              },
+              "questions": [
+                "ch01-application#55"
+              ],
+              "questionCount": 1,
+              "kind": "extension"
             },
             {
               "ref": "1.1.11",
               "name": "特殊测量法：累积法、辅助法（纸厚、铜丝直径、硬币周长、活塞直径；含 6.1 回形针累积法）",
               "pages": "16、29、143",
               "pdfPages": "23、36、150",
-              "fixRow": "PH-IN-200",
-              "kind": "拓展",
-              "reason": "清单对教材复核新增；产品暂无对应学页与题，待补"
+              "learn": {
+                "lessonId": "ch01-l1",
+                "keyPoints": [],
+                "screens": [
+                  3
+                ]
+              },
+              "questions": [
+                "ch01-application#56",
+                "ch01-application#57",
+                "ch01-application#58",
+                "ch01-application#59",
+                "ch01-application#60"
+              ],
+              "questionCount": 5,
+              "kind": "extension"
             }
           ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -342,9 +363,11 @@
                 "physics.g8.v1.u01.i604",
                 "physics.g8.v1.u01.i707",
                 "physics.g8.v1.u01.i402",
-                "ch01-application#14"
+                "ch01-application#14",
+                "ch01-application#65",
+                "ch01-application#66"
               ],
-              "questionCount": 4,
+              "questionCount": 6,
               "notes": [
                 "p.17 运动形式多样，机械运动只是其一"
               ]
@@ -604,7 +627,7 @@
                 "physics.g8.v1.u01.i205",
                 "physics.g8.v1.u01.i602"
               ],
-              "questionCount": 6
+              "questionCount": 7
             },
             {
               "ref": "1.3.8",
@@ -631,9 +654,10 @@
                 "ch01-application#17",
                 "ch01-application#10",
                 "physics.g8.v1.u01.i202",
-                "physics.g8.v1.u01.i205"
+                "physics.g8.v1.u01.i205",
+                "ch01-application#67"
               ],
-              "questionCount": 5
+              "questionCount": 7
             },
             {
               "ref": "1.3.9",
@@ -653,19 +677,30 @@
               ],
               "questionCount": 2,
               "kind": "extension"
-            }
-          ],
-          "gaps": [
+            },
             {
               "ref": "1.3.10",
               "name": "读速度表；常见物体速度的数量级",
               "pages": "21、23",
               "pdfPages": "28、30",
-              "fixRow": "PH-IN-200",
-              "kind": "拓展",
-              "reason": "清单对教材复核新增；产品暂无对应学页与题，待补"
+              "learn": {
+                "lessonId": "ch01-l3",
+                "keyPoints": [],
+                "screens": [
+                  2
+                ]
+              },
+              "questions": [
+                "ch01-application#61",
+                "ch01-application#62",
+                "ch01-application#63",
+                "ch01-application#64"
+              ],
+              "questionCount": 4,
+              "kind": "extension"
             }
           ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -771,9 +806,10 @@
                 "physics.g8.v1.u01.i204",
                 "physics.g8.v1.u01.i202",
                 "ch01-application#52",
-                "ch01-application#53"
+                "ch01-application#53",
+                "ch01-application#69"
               ],
-              "questionCount": 5
+              "questionCount": 6
             },
             {
               "ref": "1.4.5",
@@ -825,7 +861,7 @@
                 ],
                 "screens": [
                   2,
-                  4
+                  5
                 ]
               },
               "questions": [
@@ -870,8 +906,8 @@
                 ],
                 "screens": [
                   2,
-                  3,
-                  4
+                  4,
+                  5
                 ]
               },
               "questions": [
@@ -894,7 +930,7 @@
                 "keyPoints": [],
                 "screens": [
                   2,
-                  4
+                  5
                 ]
               },
               "questions": [
@@ -919,7 +955,7 @@
                 ],
                 "screens": [
                   2,
-                  4
+                  5
                 ]
               },
               "questions": [
@@ -942,8 +978,8 @@
                 ],
                 "screens": [
                   2,
-                  3,
-                  4
+                  4,
+                  5
                 ]
               },
               "questions": [
@@ -967,7 +1003,8 @@
                 ],
                 "screens": [
                   2,
-                  4
+                  3,
+                  5
                 ]
               },
               "questions": [
@@ -995,37 +1032,66 @@
               ],
               "questionCount": 1,
               "kind": "extension"
-            }
-          ],
-          "gaps": [
+            },
             {
               "ref": "2.1.9",
               "name": "用回声时间计算距离（2.1 练习与应用）",
               "pages": "36",
               "pdfPages": "43",
-              "fixRow": "PH-IN-59",
-              "reason": "学页无对应内容",
-              "kind": "主线"
+              "learn": {
+                "lessonId": "ch02-l1",
+                "keyPoints": [],
+                "screens": [
+                  3
+                ]
+              },
+              "questions": [
+                "ch02-sound-application#37",
+                "ch02-sound-application#38",
+                "ch02-sound-application#39",
+                "ch02-sound-application#40",
+                "ch02-sound-application#41"
+              ],
+              "questionCount": 5
             },
             {
               "ref": "2.1.10",
               "name": "显示鼓面微小振动的方案（转换法，第二章复习与提高）",
               "pages": "56",
               "pdfPages": "63",
-              "fixRow": "PH-IN-200",
-              "kind": "拓展",
-              "reason": "清单对教材复核新增；产品暂无对应学页与题，待补"
+              "learn": {
+                "lessonId": "ch02-l1",
+                "keyPoints": [],
+                "screens": [
+                  2
+                ]
+              },
+              "questions": [
+                "ch02-sound-application#42"
+              ],
+              "questionCount": 1,
+              "kind": "extension"
             },
             {
               "ref": "2.1.11",
               "name": "制作「土电话」验证固体传声（第二章复习与提高）",
               "pages": "56",
               "pdfPages": "63",
-              "fixRow": "PH-IN-200",
-              "kind": "拓展",
-              "reason": "清单对教材复核新增；产品暂无对应学页与题，待补"
+              "learn": {
+                "lessonId": "ch02-l1",
+                "keyPoints": [],
+                "screens": [
+                  2
+                ]
+              },
+              "questions": [
+                "ch02-sound-application#43"
+              ],
+              "questionCount": 1,
+              "kind": "extension"
             }
           ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -1236,19 +1302,27 @@
               "notes": [
                 "p.42 贾湖骨笛"
               ]
-            }
-          ],
-          "gaps": [
+            },
             {
               "ref": "2.2.10",
               "name": "自制乐器：水瓶琴、活塞哨（练习与应用）",
               "pages": "43",
               "pdfPages": "50",
-              "fixRow": "PH-IN-200",
-              "kind": "拓展",
-              "reason": "清单对教材复核新增；产品暂无对应学页与题，待补"
+              "learn": {
+                "lessonId": "ch02-l2",
+                "keyPoints": [],
+                "screens": [
+                  2
+                ]
+              },
+              "questions": [
+                "ch02-sound-application#44"
+              ],
+              "questionCount": 1,
+              "kind": "extension"
             }
           ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -1387,9 +1461,10 @@
               "questions": [
                 "ch02-sound-application#2",
                 "ch02-sound-application#5",
-                "physics.g8.v1.u02.i712"
+                "physics.g8.v1.u02.i712",
+                "ch02-sound-application#45"
               ],
-              "questionCount": 3,
+              "questionCount": 4,
               "notes": [
                 "p.48 练习 2：区分声传递信息或能量"
               ]
@@ -1412,9 +1487,10 @@
               "questions": [
                 "ch02-sound-application#2",
                 "ch02-sound-application#5",
-                "physics.g8.v1.u02.i712"
+                "physics.g8.v1.u02.i712",
+                "ch02-sound-application#46"
               ],
-              "questionCount": 3
+              "questionCount": 4
             },
             {
               "ref": "2.3.8",
@@ -1696,9 +1772,10 @@
               "questions": [
                 "ch02-sound-application#34",
                 "ch02-sound-application#33",
-                "physics.g8.v1.u02.i721"
+                "physics.g8.v1.u02.i721",
+                "ch02-sound-application#47"
               ],
-              "questionCount": 3
+              "questionCount": 4
             },
             {
               "ref": "2.5.3",
@@ -1795,6 +1872,7 @@
                 ],
                 "screens": [
                   2,
+                  3,
                   4,
                   5
                 ]
@@ -1949,19 +2027,27 @@
               "notes": [
                 "p.63 练习 3：画教室温度–时间图像，比较晴天与阴天"
               ]
-            }
-          ],
-          "gaps": [
+            },
             {
               "ref": "3.1.9",
               "name": "自制温度计（想想做做）",
               "pages": "59",
               "pdfPages": "66",
-              "fixRow": "PH-IN-200",
-              "kind": "拓展",
-              "reason": "清单对教材复核新增；产品暂无对应学页与题，待补"
+              "learn": {
+                "lessonId": "ch03-l1",
+                "keyPoints": [],
+                "screens": [
+                  3
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u03.i928"
+              ],
+              "questionCount": 1,
+              "kind": "extension"
             }
           ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -1994,9 +2080,11 @@
               "questions": [
                 "physics.g8.v1.u03.i708",
                 "physics.g8.v1.u03.i830",
-                "physics.g8.v1.u03.i872"
+                "physics.g8.v1.u03.i872",
+                "physics.g8.v1.u03.i930",
+                "physics.g8.v1.u03.i931"
               ],
-              "questionCount": 3
+              "questionCount": 5
             },
             {
               "ref": "3.2.2",
@@ -2567,9 +2655,11 @@
                 "physics.g8.v1.u03.i707",
                 "physics.g8.v1.u03.i810",
                 "physics.g8.v1.u03.i811",
-                "physics.g8.v1.u03.i712"
+                "physics.g8.v1.u03.i712",
+                "physics.g8.v1.u03.i932",
+                "physics.g8.v1.u03.i933"
               ],
-              "questionCount": 4,
+              "questionCount": 6,
               "notes": [
                 "p.80 练习 1：碘升华实验用热水浴而不用酒精灯的原因"
               ]
@@ -2708,19 +2798,27 @@
               ],
               "questionCount": 1,
               "kind": "extension"
-            }
-          ],
-          "gaps": [
+            },
             {
               "ref": "3.4.8",
               "name": "霜的形成实验：易拉罐加冰、盐（练习与应用）",
               "pages": "80",
               "pdfPages": "87",
-              "fixRow": "PH-IN-200",
-              "kind": "拓展",
-              "reason": "清单对教材复核新增；产品暂无对应学页与题，待补"
+              "learn": {
+                "lessonId": "ch03-l4",
+                "keyPoints": [],
+                "screens": [
+                  2
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u03.i929"
+              ],
+              "questionCount": 1,
+              "kind": "extension"
             }
           ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -2748,9 +2846,10 @@
               "questions": [
                 "physics.g8.v1.u03.i833",
                 "physics.g8.v1.u03.i842",
-                "physics.g8.v1.u03.i878"
+                "physics.g8.v1.u03.i878",
+                "physics.g8.v1.u03.i934"
               ],
-              "questionCount": 3
+              "questionCount": 4
             },
             {
               "ref": "3.5.2",
@@ -2771,9 +2870,10 @@
               "questions": [
                 "physics.g8.v1.u03.i834",
                 "physics.g8.v1.u03.i808",
-                "ch03-boiling-observation#2"
+                "ch03-boiling-observation#2",
+                "physics.g8.v1.u03.i935"
               ],
-              "questionCount": 3,
+              "questionCount": 4,
               "notes": [
                 "p.82 油与水沸点不同形成炸、煮、蒸"
               ]
@@ -2793,9 +2893,10 @@
               "questions": [
                 "physics.g8.v1.u03.i817",
                 "physics.g8.v1.u03.i832",
-                "physics.g8.v1.u03.i878"
+                "physics.g8.v1.u03.i878",
+                "physics.g8.v1.u03.i936"
               ],
-              "questionCount": 3,
+              "questionCount": 4,
               "notes": [
                 "p.83 在家实验的安全要求（成人在场、防烫）"
               ]
@@ -2818,9 +2919,10 @@
               "questions": [
                 "physics.g8.v1.u03.i910",
                 "physics.g8.v1.u03.i911",
-                "physics.g8.v1.u03.i922"
+                "physics.g8.v1.u03.i922",
+                "physics.g8.v1.u03.i937"
               ],
-              "questionCount": 3
+              "questionCount": 4
             }
           ],
           "gaps": [],
@@ -3125,6 +3227,7 @@
                 ],
                 "screens": [
                   2,
+                  3,
                   5
                 ]
               },
@@ -3205,19 +3308,31 @@
               ],
               "questionCount": 2,
               "kind": "extension"
-            }
-          ],
-          "gaps": [
+            },
             {
               "ref": "4.2.8",
               "name": "黑板反光作图与改善建议（想想议议）",
               "pages": "96",
               "pdfPages": "103",
-              "fixRow": "PH-IN-200",
-              "kind": "拓展",
-              "reason": "清单对教材复核新增；产品暂无对应学页与题，待补"
+              "learn": {
+                "lessonId": "ch04-l2",
+                "keyPoints": [],
+                "screens": [
+                  3
+                ]
+              },
+              "questions": [
+                "ch04-application#21",
+                "ch04-application#22",
+                "ch04-application#23",
+                "ch04-application#24",
+                "ch04-application#25"
+              ],
+              "questionCount": 5,
+              "kind": "extension"
             }
           ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -3244,15 +3359,18 @@
                   0,
                   2,
                   3,
-                  4
+                  4,
+                  5
                 ]
               },
               "questions": [
                 "ch04-observation-mirror-image#1",
                 "ch04-observation-mirror-image#2",
-                "ch04-observation-mirror-image#5"
+                "ch04-observation-mirror-image#5",
+                "ch04-application#32",
+                "ch04-application#33"
               ],
-              "questionCount": 3
+              "questionCount": 5
             },
             {
               "ref": "4.3.2",
@@ -3267,7 +3385,7 @@
                 ],
                 "screens": [
                   2,
-                  4
+                  5
                 ]
               },
               "questions": [
@@ -3294,7 +3412,8 @@
                 ],
                 "screens": [
                   2,
-                  4
+                  3,
+                  5
                 ]
               },
               "questions": [
@@ -3313,7 +3432,8 @@
                 "lessonId": "ch04-l3",
                 "keyPoints": [],
                 "screens": [
-                  2
+                  2,
+                  3
                 ]
               },
               "questions": [
@@ -3345,19 +3465,32 @@
               ],
               "questionCount": 2,
               "kind": "extension"
-            }
-          ],
-          "gaps": [
+            },
             {
               "ref": "4.3.6",
               "name": "制作潜望镜并画光路（练习与应用）",
               "pages": "102",
               "pdfPages": "109",
-              "fixRow": "PH-IN-200",
-              "kind": "拓展",
-              "reason": "清单对教材复核新增；产品暂无对应学页与题，待补"
+              "learn": {
+                "lessonId": "ch04-l3",
+                "keyPoints": [],
+                "screens": [
+                  2,
+                  3
+                ]
+              },
+              "questions": [
+                "ch04-application#26",
+                "ch04-application#27",
+                "ch04-application#28",
+                "ch04-application#29",
+                "ch04-application#30"
+              ],
+              "questionCount": 5,
+              "kind": "extension"
             }
           ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -3605,9 +3738,10 @@
                 "ch04-dispersion-concept#4",
                 "ch04-dispersion-concept#5",
                 "physics.g8.v1.u04.i714",
-                "physics.g8.v1.u04.i805"
+                "physics.g8.v1.u04.i805",
+                "ch04-application#34"
               ],
-              "questionCount": 4,
+              "questionCount": 5,
               "notes": [
                 "p.110 练习 3：用办公软件调三原色光"
               ]
@@ -3660,19 +3794,27 @@
               "notes": [
                 "p.110 练习 4：紫外灯的淡紫色光并非紫外线"
               ]
-            }
-          ],
-          "gaps": [
+            },
             {
               "ref": "4.5.6",
               "name": "不用三棱镜的色散：水盘加平面镜（想想做做）",
               "pages": "108",
               "pdfPages": "115",
-              "fixRow": "PH-IN-200",
-              "kind": "拓展",
-              "reason": "清单对教材复核新增；产品暂无对应学页与题，待补"
+              "learn": {
+                "lessonId": "ch04-l5",
+                "keyPoints": [],
+                "screens": [
+                  2
+                ]
+              },
+              "questions": [
+                "ch04-application#31"
+              ],
+              "questionCount": 1,
+              "kind": "extension"
             }
           ],
+          "gaps": [],
           "extension": []
         }
       ]
@@ -3929,6 +4071,7 @@
                   0,
                   2,
                   3,
+                  4,
                   5
                 ]
               },
@@ -4008,19 +4151,27 @@
               ],
               "questionCount": 2,
               "kind": "extension"
-            }
-          ],
-          "gaps": [
+            },
             {
               "ref": "5.2.7",
               "name": "水滴当放大镜（第五章复习与提高，动手）",
               "pages": "137",
               "pdfPages": "144",
-              "fixRow": "PH-IN-200",
-              "kind": "拓展",
-              "reason": "清单对教材复核新增；产品暂无对应学页与题，待补"
+              "learn": {
+                "lessonId": "ch05-l2",
+                "keyPoints": [],
+                "screens": [
+                  4
+                ]
+              },
+              "questions": [
+                "ch05-lens-application#13"
+              ],
+              "questionCount": 1,
+              "kind": "extension"
             }
           ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -4047,7 +4198,8 @@
                 "screens": [
                   2,
                   3,
-                  4
+                  4,
+                  5
                 ]
               },
               "questions": [
@@ -4075,15 +4227,18 @@
                 "screens": [
                   2,
                   3,
-                  4
+                  4,
+                  5
                 ]
               },
               "questions": [
                 "ch05-observation-lens-image#3",
                 "ch05-observation-lens-image#5",
-                "physics.g8.v1.u05.i506"
+                "physics.g8.v1.u05.i506",
+                "ch05-lens-application#19",
+                "ch05-lens-application#20"
               ],
-              "questionCount": 3
+              "questionCount": 5
             },
             {
               "ref": "5.3.3",
@@ -4098,7 +4253,7 @@
                   3
                 ],
                 "screens": [
-                  4
+                  5
                 ]
               },
               "questions": [
@@ -4131,7 +4286,8 @@
                 "screens": [
                   2,
                   3,
-                  4
+                  4,
+                  5
                 ]
               },
               "questions": [
@@ -4145,19 +4301,31 @@
               "notes": [
                 "p.125 练习 5、7：据数据表判断焦距；全景拍摄的办法"
               ]
-            }
-          ],
-          "gaps": [
+            },
             {
               "ref": "5.3.5",
               "name": "圆柱形玻璃瓶盛水当透镜，笔远移时像的变化（练习与应用）",
               "pages": "124–125",
               "pdfPages": "131–132",
-              "fixRow": "PH-IN-200",
-              "kind": "拓展",
-              "reason": "清单对教材复核新增；产品暂无对应学页与题，待补"
+              "learn": {
+                "lessonId": "ch05-l3",
+                "keyPoints": [],
+                "screens": [
+                  3
+                ]
+              },
+              "questions": [
+                "ch05-lens-application#14",
+                "ch05-lens-application#15",
+                "ch05-lens-application#16",
+                "ch05-lens-application#17",
+                "ch05-lens-application#18"
+              ],
+              "questionCount": 5,
+              "kind": "extension"
             }
           ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -4457,9 +4625,11 @@
               "questions": [
                 "physics.g8.v1.u05.i731",
                 "physics.g8.v1.u05.i732",
-                "physics.g8.v1.u05.i735"
+                "physics.g8.v1.u05.i735",
+                "ch05-lens-application#21",
+                "ch05-lens-application#22"
               ],
-              "questionCount": 3
+              "questionCount": 5
             },
             {
               "ref": "5.5.6",
@@ -4925,9 +5095,11 @@
               "questions": [
                 "physics.g8.v1.u06.i855",
                 "physics.g8.v1.u06.i854",
-                "physics.g8.v1.u06.i613"
+                "physics.g8.v1.u06.i613",
+                "physics.g8.v1.u06.i930",
+                "physics.g8.v1.u06.i931"
               ],
-              "questionCount": 3,
+              "questionCount": 5,
               "notes": [
                 "p.149 问题：盐水选种"
               ]
