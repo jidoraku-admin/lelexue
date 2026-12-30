@@ -419,7 +419,16 @@ class _MovableAngleToolState extends State<MovableAngleTool> {
   }
 
   /// MA-192：不方便拖（读屏、手指不稳）时，用「小一点／大一点」一次转 15°。
-  void _step(double delta) => _setDeg(_deg + delta);
+  /// MA-302：拖过之后角度不一定是 15 的倍数（如 144°），点按要先落到最近的 15° 刻度，
+  /// 这样无论从哪里起步，点几下都能落在 90° 上。
+  void _step(double delta) {
+    const grid = 15.0;
+    final k = _deg / grid;
+    final next = delta > 0
+        ? (k.floorToDouble() + 1) * grid
+        : (k.ceilToDouble() - 1) * grid;
+    _setDeg(next);
+  }
 
   void _setDeg(double v) {
     var a = v;
