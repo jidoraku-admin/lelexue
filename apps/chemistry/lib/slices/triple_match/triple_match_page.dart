@@ -5,6 +5,7 @@ import '../../content/chemistry_assets.dart';
 import '../../content/chemistry_edition.dart';
 import '../../content/triple_match_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../back_to_learn.dart';
 import '../chem_settlement.dart';
 import '../chem_svg.dart';
 import '../report_entry.dart';
@@ -17,10 +18,14 @@ class TripleMatchPage extends StatefulWidget {
     super.key,
     required this.scoring,
     required this.level,
+    this.onBackToLearn,
   });
 
   final ChemistryScoring scoring;
   final TripleLevel level;
+
+  /// 连续答错 2 次后「回到学习」的入口（C-IN-284）；不是从课内进来时为空。
+  final VoidCallback? onBackToLearn;
 
   @override
   State<TripleMatchPage> createState() => _TripleMatchPageState();
@@ -32,6 +37,7 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
   final Set<String> _scored = {};
   final Set<String> _missed = {}; // 凑错过的组（不算首次正确）
   String? _note;
+  final _wrongRun = WrongRun();
   String? _reason;
   late final List<TripleCard> _cards;
 
@@ -65,6 +71,7 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
       ];
       final r = judgeTriple(widget.level, cards);
       final gid = cards.first.groupId;
+      _wrongRun.record(r.cleared);
       if (r.cleared) {
         if (_scored.add(gid)) _record(true, gid);
         _cleared.add(gid);
@@ -178,6 +185,7 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
                   style: const TextStyle(color: LxColors.text),
                 ),
               ),
+            BackToLearnPrompt(run: _wrongRun, onTap: widget.onBackToLearn),
             if (_reason != null)
               Padding(
                 padding: const EdgeInsets.only(top: 8),

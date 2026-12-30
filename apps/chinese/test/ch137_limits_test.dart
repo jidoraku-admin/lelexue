@@ -16,7 +16,7 @@ void main() {
 
   test('各单元连线组每组不超过 12 张牌', () {
     final groups = parseTextbookPointItems(
-      read('chinese-g3a-textbook-point-items.json'),
+      read('chinese-textbook-point-items.json'),
     );
     var checked = 0;
     for (final g in groups) {
@@ -29,7 +29,7 @@ void main() {
   });
 
   test('1–8 单元每单元至少 4 篇找茬短文', () {
-    final ps = parseSpotItems(read('chinese-g3a-spot-items.json'));
+    final ps = parseSpotItems(read('chinese-spot-items.json'));
     for (var u = 1; u <= 8; u++) {
       expect(
         ps.where((p) => p.unit == u).length,

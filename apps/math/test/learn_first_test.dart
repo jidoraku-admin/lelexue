@@ -221,13 +221,11 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(find.byKey(const Key('summary')), findsOneWidget);
-    // 总题数 = 本课题数 + 首次答错的题数；有重复出现的题干即重做。
-    expect(prompts.toSet().length, lessThan(prompts.length));
-    // 计分只按首次作答：分母 = 本课题数。
-    final total = prompts.toSet().length;
+    // 答错的题补做的是同点备用题（MA-205）：题干多出来，但计分只按首次作答，分母 = 本课题数（1-1 课 5 题）。
+    expect(prompts.toSet().length, greaterThan(5));
     expect(
       tester.widget<Text>(find.byKey(const Key('summary'))).data,
-      endsWith('/ $total 题'),
+      endsWith('/ 5 题'),
     );
   });
 }

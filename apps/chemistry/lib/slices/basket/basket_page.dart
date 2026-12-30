@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/basket_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../back_to_learn.dart';
 import '../chem_settlement.dart';
 import '../lab_art/lab_art.dart';
 import '../report_entry.dart';
@@ -15,10 +16,18 @@ const Color _wrongColor = Color(0xFFC62828);
 /// 每张卡首次放置计一次作答（questionId 为物品 id），重放不再计。
 /// 专用理由：共通暂无分类篮组件，本页为化学适配层，可上移（见 PR 描述）。
 class BasketPage extends StatefulWidget {
-  const BasketPage({super.key, required this.scoring, required this.question});
+  const BasketPage({
+    super.key,
+    required this.scoring,
+    required this.question,
+    this.onBackToLearn,
+  });
 
   final ChemistryScoring scoring;
   final BasketQuestion question;
+
+  /// 连续答错 2 次后「回到学习」的入口（C-IN-284）；不是从课内进来时为空。
+  final VoidCallback? onBackToLearn;
 
   @override
   State<BasketPage> createState() => _BasketPageState();
@@ -34,6 +43,7 @@ class _BasketPageState extends State<BasketPage> {
   String? _lastReason;
   String? _wrongCard; // 刚放错的卡片与篮子：红框，和文字提示同色
   String? _wrongBasket;
+  final _wrongRun = WrongRun();
 
   @override
   void initState() {
@@ -62,6 +72,7 @@ class _BasketPageState extends State<BasketPage> {
       );
     }
     setState(() {
+      _wrongRun.record(ok);
       _selected = null;
       _wrongCard = ok ? null : itemId;
       _wrongBasket = ok ? null : basketId;
@@ -179,6 +190,7 @@ class _BasketPageState extends State<BasketPage> {
                   style: const TextStyle(color: _wrongColor),
                 ),
               ),
+            BackToLearnPrompt(run: _wrongRun, onTap: widget.onBackToLearn),
             if (_lastReason != null)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
@@ -306,10 +318,16 @@ class _BasketPageState extends State<BasketPage> {
                     child: Row(
                       key: Key('basket-in-${i.id}'),
                       children: [
-                        ?_art(i, 28),
+                        // 手机窄屏：放进篮子的物品只留一行字，篮子不再越放越高，
+                        // 否则篮子被推出屏幕，下一张卡拖不到。
+                        if (!_narrow(context)) ?_art(i, 28),
                         Expanded(
                           child: Text(
                             '✓ ${i.label}',
+                            maxLines: _narrow(context) ? 1 : null,
+                            overflow: _narrow(context)
+                                ? TextOverflow.ellipsis
+                                : null,
                             style: const TextStyle(color: LxColors.text),
                           ),
                         ),

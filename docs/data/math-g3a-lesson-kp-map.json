@@ -1,6 +1,6 @@
 {
-  "source": "依据 docs/planning/textbook-alignment/math.md（0085）；只写页码、知识点名称，不抄教材原文（0003/0012）。教材无「第几课」叫法，课按 catalog.json 的产品划分。",
-  "status": "MA-68（#4438 续）。points：产品知识点对应的教材知识点（页码取自 math-g3-unit0N-knowledge-points.json），学页 learn.keyPoints 为 learn/unitNN.json 本课 keypoints 屏的要点序号，练习为题库与应用题中 knowledgePoints 含该 id 的题；gaps：教材有而产品没有（或没有题）的知识点，须写补行；outOfScope：产品有而教材没有，须写移出行。校验见 apps/math/test/lesson_kp_map_test.dart。",
+  "source": "依据 docs/planning/textbook-alignment/math.md（0085）；只写页码、知识点名称，不抄教材原文（0003/0012）。教材无「第几课」叫法，课按 catalog.json 的产品划分。 2026-12-30 起按 MA-216 对教材逐课复核（页码书页码=PDF 页−5，逐页文本核对；插图内容未渲染，凡依赖插图的标「待核」）。",
+  "status": "MA-216 复核后定稿口径（#4438 续，Refs #8148）。points：产品知识点对应的教材知识点（页码取自 math-g3-unit0N-knowledge-points.json），学页 learn.keyPoints 为 learn/unitNN.json 本课 keypoints 屏的要点序号（从 0 起），练习为题库与应用题中 knowledgePoints 含该 id 的题；points[].covers：挂注，教材有、产品已由本点覆盖的内容（原 28 条 gaps 与复习、活动类内容并入此处；cls A 为要求学会，C 为只要求了解，不要求必做题）；points[].textbookLesson：教材归属课与产品所在课不同时标注；verify「待核」：依赖插图，图内文字未核；gaps：教材有而产品没有知识点编码与题的新增点，须写补行（fixRow 暂为 MA-216，待总监另立补行）；outOfScope：产品有而教材没有，须写移出行。校验见 apps/math/test/lesson_kp_map_test.dart。",
   "subject": "math",
   "grade": 3,
   "volume": 1,
@@ -15,44 +15,67 @@
           "points": [
             {
               "kp": "math.g3.v1.u01.k001",
-              "name": "从上面看正方体的形状",
-              "pages": "1、4",
+              "name": "从不同方向观察简单立体图形，看到的形状常不同（含从上面看正方体）",
+              "pages": "1、4、5",
               "learn": {
                 "lessonId": "math.g3.v1.u01.l01",
                 "keyPoints": [
                   0,
                   1,
-                  2
+                  2,
+                  3,
+                  4
                 ]
-              }
+              },
+              "verify": "待核",
+              "covers": [
+                {
+                  "ref": "1.1",
+                  "name": "视图与观察位置配对",
+                  "pages": "1、4",
+                  "cls": "A",
+                  "learn": {
+                    "lessonId": "math.g3.v1.u01.l01",
+                    "keyPoints": [
+                      0,
+                      1
+                    ]
+                  },
+                  "evidence": "学页已覆盖（对应要点见 learn）；练习按知识点题逐题未核",
+                  "verify": "待核"
+                },
+                {
+                  "ref": "1.2",
+                  "name": "观察球与三种形体",
+                  "pages": "1",
+                  "cls": "A",
+                  "learn": {
+                    "lessonId": "math.g3.v1.u01.l01",
+                    "keyPoints": [
+                      3
+                    ]
+                  },
+                  "evidence": "学页已覆盖（对应要点见 learn）；练习按知识点题逐题未核",
+                  "verify": "待核"
+                },
+                {
+                  "ref": "1.8",
+                  "name": "几个物体摆在一起、组合物体辨认",
+                  "pages": "5",
+                  "cls": "A",
+                  "learn": {
+                    "lessonId": "math.g3.v1.u01.l01",
+                    "keyPoints": [
+                      4
+                    ]
+                  },
+                  "evidence": "学页已覆盖（对应要点见 learn）；练习按知识点题逐题未核；是否含长方体与圆柱摆放未逐题核",
+                  "verify": "待核"
+                }
+              ]
             }
           ],
-          "gaps": [
-            {
-              "ref": "1.1",
-              "name": "视图与观察位置配对",
-              "pages": "1、4",
-              "fixRow": "MA-70"
-            },
-            {
-              "ref": "1.2",
-              "name": "观察球与三种形体",
-              "pages": "1",
-              "fixRow": "MA-70"
-            },
-            {
-              "ref": "1.4",
-              "name": "骰子相对两面数字和为 7",
-              "pages": "2",
-              "fixRow": "MA-70"
-            },
-            {
-              "ref": "1.8",
-              "name": "长方体与圆柱的摆放、组合物体辨认",
-              "pages": "4、5",
-              "fixRow": "MA-70"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -68,7 +91,10 @@
                 "keyPoints": [
                   0
                 ]
-              }
+              },
+              "textbookLesson": "1-1",
+              "verify": "待核",
+              "note": "教材归属 1-1（1 页例 1 观察），产品编在 1-2；目录 catalog 暂不动，仅在此标注"
             },
             {
               "kp": "math.g3.v1.u01.k004",
@@ -77,19 +103,49 @@
               "learn": {
                 "lessonId": "math.g3.v1.u01.l02",
                 "keyPoints": [
-                  1
+                  1,
+                  2,
+                  3,
+                  4
                 ]
-              }
+              },
+              "textbookLesson": "1-1",
+              "verify": "待核",
+              "note": "教材归属 1-1（1 页例 1 观察），产品编在 1-2；目录 catalog 暂不动，仅在此标注",
+              "covers": [
+                {
+                  "ref": "1.3",
+                  "name": "只看一个面，物体可能不止一种；多看几个面才能确定",
+                  "pages": "2",
+                  "cls": "A",
+                  "learn": {
+                    "lessonId": "math.g3.v1.u01.l02",
+                    "keyPoints": [
+                      2,
+                      3
+                    ]
+                  },
+                  "evidence": "学页已覆盖（对应要点见 learn）；练习按知识点题逐题未核",
+                  "verify": "待核"
+                },
+                {
+                  "ref": "1.4",
+                  "name": "正方体相对两面数字和为 7",
+                  "pages": "2",
+                  "cls": "A",
+                  "learn": {
+                    "lessonId": "math.g3.v1.u01.l02",
+                    "keyPoints": [
+                      4
+                    ]
+                  },
+                  "evidence": "学页已覆盖（对应要点见 learn）；练习按知识点题逐题未核",
+                  "verify": "待核"
+                }
+              ]
             }
           ],
-          "gaps": [
-            {
-              "ref": "1.3",
-              "name": "从一个面猜物体形状，可能不止一种",
-              "pages": "2",
-              "fixRow": "MA-70"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -98,40 +154,64 @@
           "points": [
             {
               "kp": "math.g3.v1.u01.k006",
-              "name": "正方体的面的形状",
-              "pages": "3、4",
+              "name": "长方体、正方体的展开（剪开纸盒、找 6 个面和相对面）",
+              "pages": "3、4、5",
               "learn": {
                 "lessonId": "math.g3.v1.u01.l03",
                 "keyPoints": [
                   0,
                   1,
                   2,
-                  3
+                  3,
+                  4
                 ]
               },
-              "note": "名称与展开图不对应，MA-70 重定义为「长方体、正方体的展开」"
+              "note": "产品原名「正方体的面的形状」与展开不对应，本清单按教材改名；产品知识点库名称未改（MA-215 对齐）",
+              "covers": [
+                {
+                  "ref": "1.5",
+                  "name": "剪开纸盒：不同剪法得到不同展开图",
+                  "pages": "3、4、5",
+                  "cls": "A",
+                  "learn": {
+                    "lessonId": "math.g3.v1.u01.l03",
+                    "keyPoints": [
+                      2
+                    ]
+                  },
+                  "evidence": "学页已覆盖；k006 现有题 20 道（基础 5、应用 6、折叠游戏 9，数据推断）"
+                },
+                {
+                  "ref": "1.6",
+                  "name": "在展开图上找 6 个面、相对面",
+                  "pages": "3、4",
+                  "cls": "A",
+                  "learn": {
+                    "lessonId": "math.g3.v1.u01.l03",
+                    "keyPoints": [
+                      1,
+                      3
+                    ]
+                  },
+                  "evidence": "学页已覆盖；题数同上"
+                },
+                {
+                  "ref": "1.7",
+                  "name": "判断展开图能否折成正方体",
+                  "pages": "4、5",
+                  "cls": "A",
+                  "learn": {
+                    "lessonId": "math.g3.v1.u01.l03",
+                    "keyPoints": [
+                      4
+                    ]
+                  },
+                  "evidence": "学页已覆盖；折叠游戏已接入"
+                }
+              ]
             }
           ],
-          "gaps": [
-            {
-              "ref": "1.5",
-              "name": "剪开纸盒：剪几条边、展开图（题库 0 题）",
-              "pages": "3、4",
-              "fixRow": "MA-70"
-            },
-            {
-              "ref": "1.6",
-              "name": "在展开图上找 6 个面、相对面",
-              "pages": "3、4",
-              "fixRow": "MA-70"
-            },
-            {
-              "ref": "1.7",
-              "name": "判断展开图能否折成正方体",
-              "pages": "4",
-              "fixRow": "MA-70"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         }
       ]
@@ -156,7 +236,16 @@
                   2,
                   3
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "2.a",
+                  "name": "综合算式的引入（6 页例 1）",
+                  "pages": "6",
+                  "cls": "C",
+                  "evidence": "归属说明：k005 页码含 6，教材引入处在本课"
+                }
+              ]
             }
           ],
           "gaps": [],
@@ -232,7 +321,16 @@
                   2,
                   3
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "2.b",
+                  "name": "解决问题三步（读题、解答、回顾检验）与另一种方法验算",
+                  "pages": "12、14",
+                  "cls": "C",
+                  "evidence": "并入本点；无独立题要求"
+                }
+              ]
             }
           ],
           "gaps": [],
@@ -307,7 +405,23 @@
                 "keyPoints": [
                   3
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "2.13a",
+                  "name": "整理和复习：运算顺序知识结构图",
+                  "pages": "18",
+                  "cls": "C",
+                  "evidence": "复习归纳，不引入新内容"
+                },
+                {
+                  "ref": "2.14",
+                  "name": "看图列式、提出问题",
+                  "pages": "15、16",
+                  "cls": "A",
+                  "evidence": "原 gap 2.14，MA-72 已补；逐题未核"
+                }
+              ]
             },
             {
               "kp": "math.g3.v1.u02.k006",
@@ -321,7 +435,16 @@
                   2
                 ]
               },
-              "learnNote": "无「改错」专门要点，按顺序要点间接支撑"
+              "learnNote": "无「改错」专门要点，按顺序要点间接支撑",
+              "covers": [
+                {
+                  "ref": "2.c",
+                  "name": "括号算式讲数学小故事；弄错顺序后求正确得数（选做）",
+                  "pages": "19",
+                  "cls": "C",
+                  "evidence": "开放、选做，不要求必做题"
+                }
+              ]
             },
             {
               "kp": "math.g3.v1.u02.k010",
@@ -334,29 +457,33 @@
                   2
                 ]
               },
-              "learnNote": "无「比大小」专门要点，按顺序要点间接支撑"
+              "learnNote": "无「比大小」专门要点，按顺序要点间接支撑",
+              "covers": [
+                {
+                  "ref": "2.13",
+                  "name": "算一算比一比，发现规律",
+                  "pages": "10、11",
+                  "cls": "A",
+                  "evidence": "原 gap 2.13，MA-72 已补；逐题未核"
+                },
+                {
+                  "ref": "2.d",
+                  "name": "含未知数的大小比较（选做）",
+                  "pages": "11",
+                  "cls": "C",
+                  "evidence": "选做"
+                },
+                {
+                  "ref": "2.15",
+                  "name": "方案选择（怎样买票最划算）",
+                  "pages": "17",
+                  "cls": "A",
+                  "evidence": "原 gap 2.15，MA-74 已补；逐题未核"
+                }
+              ]
             }
           ],
-          "gaps": [
-            {
-              "ref": "2.13",
-              "name": "算一算比一比，发现规律",
-              "pages": "10、11",
-              "fixRow": "MA-72"
-            },
-            {
-              "ref": "2.14",
-              "name": "看图列式、提出问题",
-              "pages": "15、16",
-              "fixRow": "MA-72"
-            },
-            {
-              "ref": "2.15",
-              "name": "方案选择（怎样买票最划算）",
-              "pages": "17",
-              "fixRow": "MA-72"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         }
       ]
@@ -381,17 +508,19 @@
                   2,
                   3
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "3.2",
+                  "name": "动手量：用毫米量物体",
+                  "pages": "20、21、23",
+                  "cls": "A",
+                  "evidence": "刻度尺游戏 5 题文件存在（数据推断）"
+                }
+              ]
             }
           ],
-          "gaps": [
-            {
-              "ref": "3.2",
-              "name": "动手量：用毫米量物体",
-              "pages": "20、21、23",
-              "fixRow": "MA-72"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -405,8 +534,7 @@
               "learn": {
                 "lessonId": "math.g3.v1.u03.l02",
                 "keyPoints": [
-                  0,
-                  1
+                  0
                 ]
               }
             },
@@ -417,9 +545,18 @@
               "learn": {
                 "lessonId": "math.g3.v1.u03.l02",
                 "keyPoints": [
-                  2
+                  1
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "3.e",
+                  "name": "长度单位整理和复习（单位与进率）",
+                  "pages": "29",
+                  "cls": "C",
+                  "evidence": "复习归纳，不引入新内容"
+                }
+              ]
             },
             {
               "kp": "math.g3.v1.u03.k004",
@@ -428,9 +565,32 @@
               "learn": {
                 "lessonId": "math.g3.v1.u03.l02",
                 "keyPoints": [
-                  3
+                  2
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "3.7",
+                  "name": "画指定长度的线段",
+                  "pages": "23",
+                  "cls": "A",
+                  "evidence": "原 gap 3.7，MA-72 已补；逐题未核"
+                },
+                {
+                  "ref": "3.f",
+                  "name": "长度应用：绳子对折、木板重叠拼接",
+                  "pages": "24",
+                  "cls": "C",
+                  "evidence": "低优先，并入本点"
+                },
+                {
+                  "ref": "3.g",
+                  "name": "练习七：最近路线、设计研究方案（选做）",
+                  "pages": "30",
+                  "cls": "C",
+                  "evidence": "开放、选做"
+                }
+              ]
             },
             {
               "kp": "math.g3.v1.u03.k005",
@@ -439,21 +599,26 @@
               "learn": {
                 "lessonId": "math.g3.v1.u03.l02",
                 "keyPoints": [
-                  2,
-                  3
+                  1,
+                  2
                 ]
               },
               "learnNote": "无「比较大小」专门要点，按换算与选单位要点间接支撑"
-            }
-          ],
-          "gaps": [
+            },
             {
-              "ref": "3.7",
-              "name": "画指定长度的线段",
-              "pages": "23",
-              "fixRow": "MA-72"
+              "kp": "math.g3.v1.u03.k012",
+              "name": "估计后实际测量：先估再量，比一比",
+              "pages": "24",
+              "learn": {
+                "lessonId": "math.g3.v1.u03.l02",
+                "keyPoints": [
+                  4
+                ]
+              },
+              "textbookRef": "3.16"
             }
           ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -472,7 +637,22 @@
                   2,
                   3
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "3.h",
+                  "name": "千米也叫公里",
+                  "pages": "25",
+                  "cls": "C",
+                  "learn": {
+                    "lessonId": "math.g3.v1.u03.l03",
+                    "keyPoints": [
+                      2
+                    ]
+                  },
+                  "evidence": ""
+                }
+              ]
             }
           ],
           "gaps": [],
@@ -492,17 +672,30 @@
                   3
                 ]
               },
-              "learnNote": "千米应用要点在第 3 课学页；本课学页讲的是估测"
+              "learnNote": "千米应用要点在第 3 课学页；本课学页讲的是估测",
+              "textbookLesson": "3-3",
+              "note": "内容属 3-3（练习六千米应用）；本课教材内容为 3.9 估计距离。产品编在 3-4，catalog 暂不动，仅标注",
+              "covers": [
+                {
+                  "ref": "3.9",
+                  "name": "估计距离：先选一个长度作标准",
+                  "pages": "26、27、30",
+                  "cls": "A",
+                  "learn": {
+                    "lessonId": "math.g3.v1.u03.l04",
+                    "keyPoints": [
+                      0,
+                      1,
+                      2,
+                      3
+                    ]
+                  },
+                  "evidence": "学页 l04 要点 0-3 已覆盖；练习题库是否含估测题逐题未核（原清单称无）"
+                }
+              ]
             }
           ],
-          "gaps": [
-            {
-              "ref": "3.9",
-              "name": "估计距离：先选标准（题库没有估测题）",
-              "pages": "26、27、28、30",
-              "fixRow": "MA-72"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -517,10 +710,44 @@
                 "lessonId": "math.g3.v1.u03.l05",
                 "keyPoints": [
                   0,
-                  1,
-                  3
+                  2
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "3.12",
+                  "name": "读秤",
+                  "pages": "32、33",
+                  "cls": "A",
+                  "learn": {
+                    "lessonId": "math.g3.v1.u03.l05",
+                    "keyPoints": [
+                      2
+                    ]
+                  },
+                  "evidence": "学页已覆盖（对应要点见 learn）；练习按知识点题逐题未核"
+                },
+                {
+                  "ref": "3.14",
+                  "name": "称重大挑战、小调查",
+                  "pages": "33、34、35、36",
+                  "cls": "A",
+                  "learn": {
+                    "lessonId": "math.g3.v1.u03.l05",
+                    "keyPoints": [
+                      3
+                    ]
+                  },
+                  "evidence": "学页已覆盖（对应要点见 learn）；练习按知识点题逐题未核"
+                },
+                {
+                  "ref": "3.i",
+                  "name": "很轻的东西怎么称（想一想）",
+                  "pages": "35",
+                  "cls": "C",
+                  "evidence": "低优先"
+                }
+              ]
             },
             {
               "kp": "math.g3.v1.u03.k009",
@@ -529,38 +756,47 @@
               "learn": {
                 "lessonId": "math.g3.v1.u03.l05",
                 "keyPoints": [
-                  2
+                  1
                 ]
               }
             },
             {
               "kp": "math.g3.v1.u03.k010",
               "name": "质量换算与生活中的质量单位（斤、两、公斤）",
-              "pages": "32、34、37",
+              "pages": "32、37",
               "learn": {
                 "lessonId": "math.g3.v1.u03.l05",
                 "keyPoints": [
-                  1,
-                  3
+                  0,
+                  2
                 ]
               },
-              "learnNote": "斤、两、公斤无专门要点，按单位与进率要点间接支撑"
-            }
-          ],
-          "gaps": [
-            {
-              "ref": "3.12",
-              "name": "读秤",
-              "pages": "32、33",
-              "fixRow": "MA-72"
+              "learnNote": "斤、两、公斤无专门要点，按单位与进率要点间接支撑",
+              "note": "页码按教材复核由「32、34、37」改为「32、37」（34 页称一称归 3.14）。教材 31–38 页为同一「综合与实践」，31 页曹冲称象在前，产品把 3-5 与 3-6 顺序颠倒，catalog 暂不动",
+              "covers": [
+                {
+                  "ref": "3.15",
+                  "name": "成语里的质量单位、古代质量单位",
+                  "pages": "37、38",
+                  "cls": "C",
+                  "evidence": "第 5 课「成语里的斤、两」一句已带到，不加必做题"
+                }
+              ]
             },
             {
-              "ref": "3.14",
-              "name": "称重大挑战、小调查",
-              "pages": "33、34、35、36",
-              "fixRow": "MA-72"
+              "kp": "math.g3.v1.u03.k013",
+              "name": "选合适的质量单位：克、千克、吨",
+              "pages": "35、97",
+              "learn": {
+                "lessonId": "math.g3.v1.u03.l05",
+                "keyPoints": [
+                  4
+                ]
+              },
+              "textbookRef": "3.17"
             }
           ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -579,7 +815,8 @@
                   2,
                   3
                 ]
-              }
+              },
+              "note": "教材 31 页为该综合与实践的开头，应排在 3-5（32–38 页质量单位）之前；catalog 顺序暂不动"
             }
           ],
           "gaps": [],
@@ -617,17 +854,19 @@
                   2,
                   3
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "4.12",
+                  "name": "数位分解",
+                  "pages": "42",
+                  "cls": "A",
+                  "evidence": "placeValue 游戏 8 题文件存在（数据推断）"
+                }
+              ]
             }
           ],
-          "gaps": [
-            {
-              "ref": "4.12",
-              "name": "数位分解",
-              "pages": "42",
-              "fixRow": "MA-72"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -691,6 +930,17 @@
                   3
                 ]
               }
+            },
+            {
+              "kp": "math.g3.v1.u04.k013",
+              "name": "用估算检验笔算结果是否合理",
+              "pages": "45",
+              "learn": {
+                "lessonId": "math.g3.v1.u04.l04",
+                "keyPoints": [
+                  4
+                ]
+              }
             }
           ],
           "gaps": [],
@@ -721,17 +971,19 @@
                   1,
                   2
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "4.11",
+                  "name": "找积的规律",
+                  "pages": "48、52",
+                  "cls": "A",
+                  "evidence": "原 gap 4.11，MA-72 已补；逐题未核"
+                }
+              ]
             }
           ],
-          "gaps": [
-            {
-              "ref": "4.11",
-              "name": "找积的规律",
-              "pages": "48、52",
-              "fixRow": "MA-72"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -771,7 +1023,30 @@
                   3
                 ]
               },
-              "learnNote": "应用题无专门要点，按计算要点间接支撑"
+              "learnNote": "应用题无专门要点，按计算要点间接支撑",
+              "covers": [
+                {
+                  "ref": "4.16a",
+                  "name": "整理和复习知识结构图（都转化为表内乘法；估算往大往小）",
+                  "pages": "55",
+                  "cls": "C",
+                  "evidence": "复习归纳，不引入新内容"
+                },
+                {
+                  "ref": "4.j",
+                  "name": "方案选择与开放题（选班次买票、选奖品、积最大最小）",
+                  "pages": "53、54",
+                  "cls": "C",
+                  "evidence": "开放、选做"
+                },
+                {
+                  "ref": "4.15",
+                  "name": "选合适的方法：口算、笔算、估算",
+                  "pages": "56",
+                  "cls": "A",
+                  "evidence": "原 gap 4.15，MA-75 已补；逐题未核"
+                }
+              ]
             },
             {
               "kp": "math.g3.v1.u04.k010",
@@ -786,14 +1061,7 @@
               "learnNote": "判断对错无专门要点，按「先估算、后检查」间接支撑"
             }
           ],
-          "gaps": [
-            {
-              "ref": "4.15",
-              "name": "选合适的方法：口算、笔算、估算",
-              "pages": "56",
-              "fixRow": "MA-72"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -822,7 +1090,16 @@
                 "keyPoints": [
                   2
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "4.13",
+                  "name": "书号（ISBN）的含义；第一代与第二代身份证号码位数不同",
+                  "pages": "57、60",
+                  "cls": "C",
+                  "evidence": "C 类，只在本课讲解里带到，不加必做题（MA-221）"
+                }
+              ]
             }
           ],
           "gaps": [],
@@ -862,7 +1139,16 @@
                   1,
                   2
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "5.5",
+                  "name": "画线段、射线、直线；过一点、两点画直线",
+                  "pages": "64",
+                  "cls": "A",
+                  "evidence": "原 gap 5.5，MA-72 已补；逐题未核"
+                }
+              ]
             },
             {
               "kp": "math.g3.v1.u05.k003",
@@ -876,14 +1162,7 @@
               }
             }
           ],
-          "gaps": [
-            {
-              "ref": "5.5",
-              "name": "画线段、射线、直线；过一点、两点画直线",
-              "pages": "64",
-              "fixRow": "MA-72"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -902,7 +1181,16 @@
                   2,
                   3
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "5.k",
+                  "name": "用圆规在直线上截取等长线段（3 倍线段）",
+                  "pages": "64、65",
+                  "cls": "C",
+                  "evidence": "与 7.9 同类，低优先"
+                }
+              ]
             }
           ],
           "gaps": [],
@@ -920,21 +1208,33 @@
                 "lessonId": "math.g3.v1.u05.l03",
                 "keyPoints": [
                   0,
-                  1,
-                  2,
                   3
+                ]
+              },
+              "covers": [
+                {
+                  "ref": "5.6",
+                  "name": "画角",
+                  "pages": "66",
+                  "cls": "A",
+                  "evidence": "原 gap 5.6，MA-72 已补；逐题未核"
+                }
+              ]
+            },
+            {
+              "kp": "math.g3.v1.u05.k010",
+              "name": "角的大小与张口大小有关，与边的长短无关",
+              "pages": "66",
+              "learn": {
+                "lessonId": "math.g3.v1.u05.l03",
+                "keyPoints": [
+                  1,
+                  2
                 ]
               }
             }
           ],
-          "gaps": [
-            {
-              "ref": "5.6",
-              "name": "画角",
-              "pages": "66",
-              "fixRow": "MA-72"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -944,36 +1244,42 @@
             {
               "kp": "math.g3.v1.u05.k006",
               "name": "直角及其辨认（三角尺比一比）",
-              "pages": "66、67、68",
+              "pages": "67、68、69",
               "learn": {
                 "lessonId": "math.g3.v1.u05.l04",
                 "keyPoints": [
                   0,
                   3
                 ]
-              }
+              },
+              "verify": "待核",
+              "note": "页码按教材复核：66 页是角的认识，不含直角；69 页练习十三补入",
+              "covers": [
+                {
+                  "ref": "5.7",
+                  "name": "折直角、画直角",
+                  "pages": "67",
+                  "cls": "A",
+                  "evidence": "原 gap 5.7，MA-72 已补；逐题未核",
+                  "verify": "待核"
+                }
+              ]
             },
             {
               "kp": "math.g3.v1.u05.k007",
               "name": "锐角与钝角：与直角比大小",
-              "pages": "68",
+              "pages": "68、69",
               "learn": {
                 "lessonId": "math.g3.v1.u05.l04",
                 "keyPoints": [
                   1,
                   2
                 ]
-              }
+              },
+              "verify": "待核"
             }
           ],
-          "gaps": [
-            {
-              "ref": "5.7",
-              "name": "折直角、画直角",
-              "pages": "67",
-              "fixRow": "MA-72"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -1002,17 +1308,38 @@
                   1,
                   3
                 ]
+              },
+              "covers": [
+                {
+                  "ref": "5.9",
+                  "name": "画角、剪角、拼角（七巧板、三角尺画角）",
+                  "pages": "68、69、70",
+                  "cls": "A",
+                  "evidence": "原 gap 5.9，MA-76 已补；逐题未核",
+                  "verify": "待核"
+                },
+                {
+                  "ref": "5.12",
+                  "name": "正方体、长方体上的直角个数（选做）",
+                  "pages": "72",
+                  "cls": "C",
+                  "evidence": "C 类，只在本课讲解里带到，不加必做题（MA-221）"
+                }
+              ]
+            },
+            {
+              "kp": "math.g3.v1.u05.k011",
+              "name": "两条直线相交组成 4 个角",
+              "pages": "72",
+              "learn": {
+                "lessonId": "math.g3.v1.u05.l05",
+                "keyPoints": [
+                  4
+                ]
               }
             }
           ],
-          "gaps": [
-            {
-              "ref": "5.9",
-              "name": "画角、剪角、拼角（找角游戏未接入）",
-              "pages": "68、69、70",
-              "fixRow": "MA-72"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         }
       ]
@@ -1037,17 +1364,26 @@
                   2,
                   3
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "6.7",
+                  "name": "已知部分画整体",
+                  "pages": "75、78",
+                  "cls": "A",
+                  "evidence": "原 gap 6.7，MA-72 已补；逐题未核"
+                },
+                {
+                  "ref": "6.l",
+                  "name": "折纸、涂色表示 1/2 和 1/4（动手）",
+                  "pages": "74",
+                  "cls": "C",
+                  "evidence": "并入本点"
+                }
+              ]
             }
           ],
-          "gaps": [
-            {
-              "ref": "6.7",
-              "name": "已知部分画整体",
-              "pages": "75、78",
-              "fixRow": "MA-72"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -1074,6 +1410,17 @@
                 "keyPoints": [
                   1,
                   2
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u06.k011",
+              "name": "分数表示长度和时间：分米、米尺、小时的几分之几",
+              "pages": "76、79、89",
+              "learn": {
+                "lessonId": "math.g3.v1.u06.l02",
+                "keyPoints": [
+                  3
                 ]
               }
             }
@@ -1159,17 +1506,26 @@
                   2,
                   3
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "6.14",
+                  "name": "编数学故事、提出问题",
+                  "pages": "80、84",
+                  "cls": "A",
+                  "evidence": "原 gap 6.14，MA-72 已补；逐题未核"
+                },
+                {
+                  "ref": "6.m",
+                  "name": "对折次数与分数的规律（选做）",
+                  "pages": "84",
+                  "cls": "C",
+                  "evidence": "选做"
+                }
+              ]
             }
           ],
-          "gaps": [
-            {
-              "ref": "6.14",
-              "name": "编数学故事、提出问题",
-              "pages": "80、84",
-              "fixRow": "MA-72"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -1198,17 +1554,19 @@
                 "keyPoints": [
                   2
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "6.13",
+                  "name": "整理复习：分数与整数的联系和区别",
+                  "pages": "90",
+                  "cls": "A",
+                  "evidence": "原 gap 6.13，MA-82 已补；学页已补 90 页提问（recount-5）"
+                }
+              ]
             }
           ],
-          "gaps": [
-            {
-              "ref": "6.13",
-              "name": "整理复习：分数与整数的联系和区别",
-              "pages": "90",
-              "fixRow": "MA-72"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         }
       ]
@@ -1279,13 +1637,14 @@
             {
               "kp": "math.g3.v1.u07.k013",
               "name": "数量关系与应用：比多少、几倍多几、估算",
-              "pages": "93、95、98、99、100",
+              "pages": "93、95、97、98、99、100",
               "learn": {
                 "lessonId": "math.g3.v1.u07.l01",
                 "keyPoints": [
                   3
                 ]
-              }
+              },
+              "note": "页码补 97（练习十九 4 估一估再连一连）"
             }
           ],
           "gaps": [],
@@ -1305,7 +1664,8 @@
                   0,
                   1
                 ]
-              }
+              },
+              "verify": "待核"
             },
             {
               "kp": "math.g3.v1.u07.k007",
@@ -1369,23 +1729,27 @@
                   0,
                   1
                 ]
-              }
+              },
+              "covers": [
+                {
+                  "ref": "7.7",
+                  "name": "观察物体、展开图复习",
+                  "pages": "94、96、99",
+                  "cls": "A",
+                  "evidence": "原 gap 7.7，MA-78 已补；逐题未核",
+                  "verify": "待核"
+                },
+                {
+                  "ref": "7.9",
+                  "name": "圆规作 3 倍线段、画锐角直角钝角",
+                  "pages": "98",
+                  "cls": "A",
+                  "evidence": "原 gap 7.9，MA-78 已补；逐题未核"
+                }
+              ]
             }
           ],
-          "gaps": [
-            {
-              "ref": "7.7",
-              "name": "观察物体、展开图复习",
-              "pages": "94、96、99",
-              "fixRow": "MA-72"
-            },
-            {
-              "ref": "7.9",
-              "name": "圆规作 3 倍线段、画锐角直角钝角",
-              "pages": "98",
-              "fixRow": "MA-72"
-            }
-          ],
+          "gaps": [],
           "outOfScope": []
         },
         {
@@ -1400,8 +1764,7 @@
                 "lessonId": "math.g3.v1.u07.l05",
                 "keyPoints": [
                   0,
-                  1,
-                  2
+                  1
                 ]
               }
             },
@@ -1412,7 +1775,29 @@
               "learn": {
                 "lessonId": "math.g3.v1.u07.l05",
                 "keyPoints": [
+                  2
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u07.k014",
+              "name": "用 2、5、7 组成没有重复数字的两位数",
+              "pages": "102",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l05",
+                "keyPoints": [
                   3
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u07.k015",
+              "name": "搭配两种方式对比：只选一种用加法，分两步用乘法",
+              "pages": "101、102",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l05",
+                "keyPoints": [
+                  4
                 ]
               }
             }

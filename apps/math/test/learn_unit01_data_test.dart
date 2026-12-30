@@ -31,7 +31,7 @@ void main() {
       final screens = (l['screens'] as List).cast<Map<String, dynamic>>();
       expect(
         screens.length,
-        inInclusiveRange(3, 6),
+        inInclusiveRange(3, 7),
         reason: '${l['lessonId']}',
       );
       expect(screens.every((s) => _types.contains(s['type'])), isTrue);

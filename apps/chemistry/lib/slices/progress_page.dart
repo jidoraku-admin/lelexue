@@ -39,6 +39,7 @@ class ProgressPage extends StatelessWidget {
       title: '学习进度',
       report: ChemReportButton(targetId: '学习进度'),
       phase: 0,
+      showPhases: false,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

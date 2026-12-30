@@ -368,7 +368,11 @@ class StageCard extends StatelessWidget {
     this.characterAbove = false,
     this.sceneAction,
     this.bubbleFontSize = 18,
+    this.bubbleKey,
   });
+
+  /// 气泡文字的 Key（可空；各科测试按它取题干文字）。
+  final Key? bubbleKey;
 
   /// 气泡文字字号（矮屏可收到 16，不小于 14）。
   final double bubbleFontSize;
@@ -408,6 +412,7 @@ class StageCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
         ),
         child: Text(bubble!,
+            key: bubbleKey,
             style: TextStyle(
                 fontSize: bubbleFontSize,
                 height: 1.45,

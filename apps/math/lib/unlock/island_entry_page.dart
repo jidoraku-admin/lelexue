@@ -2,6 +2,7 @@
 // 未开放时显示锁定状态与「升到 N 级开放」，不进入任何关卡。
 import 'package:material_ui/material_ui.dart';
 
+import '../layout/math_layout.dart';
 import '../units/unit_manifest.dart';
 import 'island_unlock.dart';
 
@@ -23,6 +24,7 @@ class IslandEntryPage extends StatelessWidget {
     final needed = table.levelFor(island.number);
     return Scaffold(
       appBar: AppBar(
+        leading: const MathBackButton(),
         title: Text('${mathUnitLabel(island.number)} ${island.name}'),
       ),
       body: Padding(

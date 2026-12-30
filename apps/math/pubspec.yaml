@@ -34,6 +34,7 @@ flutter:
     - assets/editions.json
     - assets/pep/g3a/
     - assets/pep/g3a/data/
+    - assets/pep/g3a/data/exam/
     - assets/pep/g3a/learn/
     - assets/pep/g3a/art/
     - assets/pep/g3a/growth/

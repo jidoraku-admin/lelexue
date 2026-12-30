@@ -14,7 +14,6 @@ import 'package:shared/growth/growth_summary.dart';
 import 'package:shared/growth/lesson_index.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/progress/resume_target.dart';
-import 'package:shared/widgets/lx_ui.dart';
 import 'package:shared/widgets/scene_layout.dart';
 
 class _Auth implements AuthClient {

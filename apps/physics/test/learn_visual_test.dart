@@ -27,7 +27,7 @@ void main() {
         );
       }
     }
-    expect(n, 21);
+    expect(n, 25); // PH-IN-195：第 1、3 课各拆出 2 屏
   });
 
   for (final ch in ['ch02', 'ch03', 'ch04', 'ch05', 'ch06']) {
@@ -99,6 +99,6 @@ void main() {
         await t.pumpAndSettle();
       }
     }
-    expect(demos, 17);
+    expect(demos, 21); // PH-IN-195：新增 4 屏都带演示
   });
 }

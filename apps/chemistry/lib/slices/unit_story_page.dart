@@ -54,6 +54,7 @@ class _UnitStoryPageState extends State<UnitStoryPage> {
         sceneId: 'story',
       ),
       phase: 0,
+      showPhases: false,
       onClose: _leave,
       body: SingleChildScrollView(
         child: Column(
