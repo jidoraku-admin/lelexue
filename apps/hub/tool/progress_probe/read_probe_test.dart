@@ -53,6 +53,7 @@ void main() {
       for (final e in (snap['progress'] as Map<String, dynamic>).entries)
         e.key: e.value as String,
     };
+    // ignore: invalid_use_of_visible_for_testing_member
     SharedPreferences.setMockInitialValues({
       for (final e in (snap['prefs'] as Map<String, dynamic>).entries)
         e.key: e.value as Object,
