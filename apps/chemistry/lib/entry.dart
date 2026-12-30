@@ -684,6 +684,53 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     );
   }
 
+  /// 各单元标题的定位键：单元条点一下滚到该单元（后面的单元要滚两屏以上才看得到）。
+  final Map<int, GlobalKey> _unitKeys = {};
+  GlobalKey _unitKey(int n) => _unitKeys.putIfAbsent(n, GlobalKey.new);
+  bool _jumpedToCurrent = false;
+
+  /// 当前要学的单元：第一节还没学完的课所在的单元，没有就是第 1 单元。
+  int _currentUnit() {
+    for (final l in chemistryLessons) {
+      if (_learnLib[l.id] == null || _learn.isLearned(l.id)) continue;
+      final m = RegExp(r'^u0?(\d+)\.').firstMatch(l.id);
+      if (m != null) return int.parse(m.group(1)!);
+    }
+    return 1;
+  }
+
+  void _jumpToUnit(int n, {bool animate = true}) {
+    final ctx = _unitKeys[n]?.currentContext;
+    if (ctx == null) return;
+    Scrollable.ensureVisible(
+      ctx,
+      alignment: 0.02,
+      duration: animate ? const Duration(milliseconds: 300) : Duration.zero,
+      curve: Curves.easeOut,
+    );
+  }
+
+  /// 单元跳转条：七个单元一排，点哪个滚到哪个；当前要学的单元高亮。
+  Widget _unitJumpBar(_UnitsData data, ChemistryUnitGate gate) {
+    final cur = _currentUnit();
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final u in data.manifest)
+          ChoiceChip(
+            key: Key('chem-unit-chip-${u.unit}'),
+            label: Text('单元 ${u.unit}'),
+            avatar: gate.unitUnlocked(u.unit)
+                ? null
+                : const Icon(Icons.lock_rounded, size: 16),
+            selected: u.unit == cur,
+            onSelected: (_) => _jumpToUnit(u.unit),
+          ),
+      ],
+    );
+  }
+
   /// 教材横幅（§5.3）：当前要学的一课与「继续学习」；学习数据未到位或全部学完时不显示。
   Widget? _banner() {
     ChemistryLesson? next;
@@ -804,6 +851,15 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               );
             }
             final gate = ChemistryUnitGate(data.questions, _scoring);
+            if (!_jumpedToCurrent) {
+              _jumpedToCurrent = true;
+              // 进科目页时直接停在当前要学的单元（第 1 单元不用动）。
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (!mounted) return;
+                final cur = _currentUnit();
+                if (cur > 1) _jumpToUnit(cur, animate: false);
+              });
+            }
             final opened = data.manifest
                 .where((u) => gate.unitUnlocked(u.unit))
                 .length;
@@ -815,6 +871,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                   '本单元知识点全部达到 1★ 后开放下一单元',
                   key: const Key('chem-progress'),
                 ),
+                const SizedBox(height: 8),
+                _unitJumpBar(data, gate),
                 const SizedBox(height: 12),
                 for (final unit in data.manifest)
                   ..._unitSection(context, unit, data, gate),
@@ -860,65 +918,71 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final n = unit.unit;
     final unlocked = gate.unitUnlocked(n);
     final points = gate.oneStarPoints(n);
-    final header = Padding(
-      padding: const EdgeInsets.only(top: 12, bottom: 8),
-      child: Row(
-        children: [
-          // 每个单元用自己的缩略图（路径来自单元清单，缺图回退学科主插画）。
-          ChemSvg(
-            unit.thumbnailAssetPath,
-            key: Key('chem-unit-$n-thumb'),
-            size: 44,
-          ),
-          const SizedBox(width: 10),
-          // 开放后不显示锁标；只有未开放的单元显示锁（C-IN-8）。
-          if (!unlocked) ...[
-            Icon(
-              Icons.lock_rounded,
-              key: Key('chem-unit-$n-locked'),
-              color: LxColors.textSecondary,
+    final header = KeyedSubtree(
+      key: _unitKey(n),
+      child: Padding(
+        padding: const EdgeInsets.only(top: 12, bottom: 8),
+        child: Row(
+          children: [
+            // 每个单元用自己的缩略图（路径来自单元清单，缺图回退学科主插画）。
+            ChemSvg(
+              unit.thumbnailAssetPath,
+              key: Key('chem-unit-$n-thumb'),
+              size: 44,
             ),
-            const SizedBox(width: 8),
-          ],
-          Expanded(
-            child: Text(
-              unit.title.startsWith('第')
-                  ? unit.title
-                  : '第 $n 单元 · ${unit.title}',
-              key: Key('chem-unit-$n'),
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w800,
-                color: LxColors.text,
+            const SizedBox(width: 10),
+            // 开放后不显示锁标；只有未开放的单元显示锁（C-IN-8）。
+            if (!unlocked) ...[
+              Icon(
+                Icons.lock_rounded,
+                key: Key('chem-unit-$n-locked'),
+                color: LxColors.textSecondary,
+              ),
+              const SizedBox(width: 8),
+            ],
+            Expanded(
+              child: Text(
+                unit.title.startsWith('第')
+                    ? unit.title
+                    : '第 $n 单元 · ${unit.title}',
+                key: Key('chem-unit-$n'),
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: LxColors.text,
+                ),
               ),
             ),
-          ),
-          if (unlocked && points.isNotEmpty)
-            Text(
-              '1★ ${gate.oneStarDone(n)} / ${points.length}',
-              style: const TextStyle(color: LxColors.text),
-            ),
-        ],
+            if (unlocked && points.isNotEmpty)
+              Text(
+                '1★ ${gate.oneStarDone(n)} / ${points.length}',
+                style: const TextStyle(color: LxColors.text),
+              ),
+          ],
+        ),
       ),
     );
     if (!unlocked) {
       // 未开放单元：共通 UnitTile 锁定态（视觉 v2 §5.4），下方一行说明开放条件。
       return [
-        Padding(
-          padding: const EdgeInsets.only(top: 12, bottom: 8),
-          child: UnitTile(
-            key: Key('chem-unit-$n'),
-            subject: 'chemistry',
-            title: unit.title.startsWith('第')
-                ? unit.title
-                : '第 $n 单元 · ${unit.title}',
-            status: UnitStatus.locked,
-            thumbnail: ChemSvg(
-              unit.thumbnailAssetPath,
-              key: Key('chem-unit-$n-thumb'),
-              size: 40,
+        KeyedSubtree(
+          key: _unitKey(n),
+          child: Padding(
+            padding: const EdgeInsets.only(top: 12, bottom: 8),
+            child: UnitTile(
+              key: Key('chem-unit-$n'),
+              subject: 'chemistry',
+              title: unit.title.startsWith('第')
+                  ? unit.title
+                  : '第 $n 单元 · ${unit.title}',
+              status: UnitStatus.locked,
+              thumbnail: ChemSvg(
+                unit.thumbnailAssetPath,
+                key: Key('chem-unit-$n-thumb'),
+                size: 40,
+              ),
+              onTap: null,
             ),
-            onTap: null,
           ),
         ),
         Text(

@@ -64,6 +64,11 @@ class ExplainClip {
 
   /// 成片资源路径；为空表示还没出片（占位）。
   final String videoPath;
+
+  /// 封面地址：与片子同目录同名，把 .mp4 换成 .jpg（规则同故事片）。取不到图时保持原来的米色底。
+  String? get coverPath => videoPath.toLowerCase().endsWith('.mp4')
+      ? '${videoPath.substring(0, videoPath.length - 4)}.jpg'
+      : null;
   final Duration duration;
   final String? reviewedBy;
   final DateTime? reviewedAt;
