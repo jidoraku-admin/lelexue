@@ -13,3 +13,4 @@ export 'exam/exam_controller.dart';
 export 'exam/exam_pages.dart';
 export 'exam/exam_flow.dart';
 export 'exam/exam_items_codec.dart';
+export 'exam/exam_sync.dart';

@@ -6,7 +6,7 @@ import '../domain/badges.dart';
 /// 英语徽章名称（WBS 14.3）。编码见 badges.dart。
 const Map<String, String> englishBadgeNames = {
   badgeBossFirstTry: '一次通过 Boss',
-  badgeRemedialComeback: '补救逆袭',
+  badgeRemedialComeback: '补一补逆袭',
   badgeStreak3Days: '连续三天',
 };
 
