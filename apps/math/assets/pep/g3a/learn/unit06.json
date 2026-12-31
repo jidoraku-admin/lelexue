@@ -110,7 +110,8 @@
           ],
           "kps": [
             "math.g3.v1.u06.k011"
-          ]
+          ],
+          "visual": "fracruler"
         },
         {
           "type": "method",
@@ -118,6 +119,14 @@
           "visual": "fraclabel",
           "kps": [
             "math.g3.v1.u06.k002"
+          ]
+        },
+        {
+          "type": "method",
+          "text": "3/8 就是 3 个 1/8。把一个圆平均分成 8 份，取其中的 3 份，就是 3 个八分之一。",
+          "visual": "frac38",
+          "kps": [
+            "math.g3.v1.u06.k003"
           ]
         },
         {
@@ -256,7 +265,8 @@
           "text": "1 减几分之几：把 1 看成分母相同的分数，比如 1 − 2/7 = 7/7 − 2/7 = 5/7，分母不变，分子相减。",
           "kps": [
             "math.g3.v1.u06.k007"
-          ]
+          ],
+          "visual": "fracone"
         },
         {
           "type": "check",

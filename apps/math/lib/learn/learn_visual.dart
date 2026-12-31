@@ -4,8 +4,11 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' show LxColors, LxTheme;
 
+part 'learn_visual_figs.dart';
+
 /// 静态配图编号；新增单元只需往数据里填这些编号或在此补充。
 const learnVisualIds = {
+  ..._figIds,
   'solids', // 立体图形：正方体、圆柱、球
   'views3', // 前面、左面、上面看到的形状
   'topview', // 从正上方往下看
@@ -25,6 +28,7 @@ bool learnVisualKnown(String? v) =>
     v != null && (learnVisualIds.contains(v) || learnDraggableIds.contains(v));
 
 const _labels = {
+  ..._figLabels,
   'solids': '正方体、圆柱、球',
   'views3': '前面、左面、上面看到的形状',
   'topview': '从正上方往下看',
@@ -46,18 +50,34 @@ class LearnVisual extends StatelessWidget {
     if (id == 'unfold') return const UnfoldDemo();
     return Semantics(
       label: '配图：${_labels[id] ?? id}',
-      child: Container(
-        key: Key('learn-visual-$id'),
-        height: 140,
-        width: double.infinity,
-        decoration: BoxDecoration(
-          border: Border.all(color: LxColors.text, width: 2),
-        ),
-        child: CustomPaint(painter: _StaticPainter(id)),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          // 按 360×140 的设计画面等比放大：宽屏最多放大到 1.5 倍；父级给了定高（矮屏等比缩小）就按高度收。
+          final maxW = box.maxWidth.isFinite ? box.maxWidth : _designW;
+          var k = math.min(maxW / _designW, 1.5);
+          if (box.hasBoundedHeight && box.maxHeight.isFinite) {
+            k = math.min(k, box.maxHeight / _designH);
+          }
+          final width = box.maxWidth.isFinite ? box.maxWidth : _designW * k;
+          return Container(
+            key: Key('learn-visual-$id'),
+            width: width,
+            height: _designH * k,
+            decoration: BoxDecoration(
+              color: LxColors.subjectTint('math'),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: CustomPaint(painter: _StaticPainter(id, k)),
+          );
+        },
       ),
     );
   }
 }
+
+const _designW = 360.0;
+const _designH = 140.0;
 
 void _text(Canvas c, String s, Offset center, {double size = 16}) {
   final tp = TextPainter(
@@ -86,11 +106,23 @@ void _box(Canvas c, Rect r, Color col) {
 }
 
 class _StaticPainter extends CustomPainter {
-  _StaticPainter(this.id);
+  _StaticPainter(this.id, this.k);
   final String id;
+  final double k;
 
   @override
-  void paint(Canvas c, Size s) {
+  void paint(Canvas c, Size size) {
+    // 在 360×140 的设计画面上画，等比放大后水平居中。
+    c.save();
+    c.translate((size.width - _designW * k) / 2, 0);
+    c.scale(k);
+    _paintDesign(c);
+    c.restore();
+  }
+
+  void _paintDesign(Canvas c) {
+    const s = Size(_designW, _designH);
+    if (_paintFigure(id, c, s)) return;
     final h = s.height;
     switch (id) {
       case 'solids':
@@ -186,7 +218,12 @@ class _StaticPainter extends CustomPainter {
         _box(c, r5, Colors.white);
         _text(c, '5', r5.center, size: 14);
         _bracketAbove(c, x0, x0 + 3 * w, h * .42 - 4, '先求 12 × 3 = 36');
-        _text(c, '一共 36 + 5 = 41（支）', Offset(s.width / 2, h * .42 + 54), size: 14);
+        _text(
+          c,
+          '一共 36 + 5 = 41（支）',
+          Offset(s.width / 2, h * .42 + 54),
+          size: 14,
+        );
       case 'segmap2':
         // 上：红花 2 行、黄花 3 行（每行 6）；下：一共 5 行（每行 6）。
         final w = math.min(36.0, (s.width - 24) / 5.4);
@@ -197,7 +234,14 @@ class _StaticPainter extends CustomPainter {
           _text(c, '6', r.center, size: 13);
         }
         _bracketAbove(c, x0, x0 + 2 * w, h * .34 - 3, '红 6×2', size: 12);
-        _bracketAbove(c, x0 + 2 * w, x0 + 5 * w, h * .34 - 3, '黄 6×3', size: 12);
+        _bracketAbove(
+          c,
+          x0 + 2 * w,
+          x0 + 5 * w,
+          h * .34 - 3,
+          '黄 6×3',
+          size: 12,
+        );
         for (var i = 0; i < 5; i++) {
           final r = Rect.fromLTWH(x0 + i * w, h * .72, w, 24);
           _box(c, r, LxColors.sun);
@@ -217,12 +261,18 @@ class _StaticPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_StaticPainter o) => o.id != id;
+  bool shouldRepaint(_StaticPainter o) => o.id != id || o.k != k;
 }
 
 /// 在 [x1, x2] 上方画一个括号，括号上写 [label]。
-void _bracketAbove(Canvas c, double x1, double x2, double y, String label,
-    {double size = 13}) {
+void _bracketAbove(
+  Canvas c,
+  double x1,
+  double x2,
+  double y,
+  String label, {
+  double size = 13,
+}) {
   final p = Path()
     ..moveTo(x1, y)
     ..lineTo(x1, y - 5)

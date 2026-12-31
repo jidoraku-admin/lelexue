@@ -748,9 +748,9 @@ class _LearnPageState extends State<LearnPage> {
                                     if (learnVisualKnown(s.visual)) ...[
                                       if (compact &&
                                           !learnDraggableIds.contains(s.visual))
-                                        // 矮屏上静态配图等比收到 100 高，选项和按钮不再被推到底栏下面。
+                                        // 矮屏上静态配图等比收到 120 高，选项和按钮不再被推到底栏下面。
                                         SizedBox(
-                                          height: 100,
+                                          height: 120,
                                           child: FittedBox(
                                             child: SizedBox(
                                               width: box.maxWidth - 32,
@@ -835,9 +835,9 @@ class _LearnPageState extends State<LearnPage> {
                                     s.keyPoints.length > 4)) ...[
                               if (compact &&
                                   !learnDraggableIds.contains(s.visual))
-                                // 矮屏上静态配图等比收到 88 高，选项和按钮不再被推到底栏下面。
+                                // 矮屏上静态配图等比收到 112 高，选项和按钮不再被推到底栏下面。
                                 SizedBox(
-                                  height: 88,
+                                  height: 112,
                                   child: FittedBox(
                                     child: SizedBox(
                                       width: box.maxWidth - 32,
