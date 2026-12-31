@@ -10,7 +10,6 @@ import '../data/progress_store.dart';
 import '../domain/analytics.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
-import 'english_settlement.dart';
 
 /// 验收补救页（features §3「补救流程」）：逐题完成验收失分知识点的补救练习。
 /// 补救题不计入验收记录，只用于解除验收锁定。全部作答后解除锁定，
@@ -65,7 +64,7 @@ class _RemediationPageState extends State<RemediationPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('${widget.unit.code} 补救练习'),
+        title: Text('${widget.unit.code} 补一补练习'),
         leading: LxIconButton(
           tooltip: '返回',
           icon: Icons.arrow_back,
@@ -77,41 +76,20 @@ class _RemediationPageState extends State<RemediationPage> {
           )],
       ),
       body: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 900),
-            child: _body(context),
-          ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: _body(context),
         ),
+      ),
     );
   }
 
   Widget _body(BuildContext context) {
-    if (_finished && _questions.isNotEmpty) {
-      // EN-T-400：补救完成接统一结算页（乐乐、星级随首次作答正确率、下一步）。
-      final firstTry = [
-        for (final q in _questions)
-          if (_answers[q.id] == q.answer) q,
-      ].length;
-      return EnglishSettlement(
-        key: const ValueKey<String>('remediation-done'),
-        firstTryCorrect: firstTry,
-        total: _questions.length,
-        replayLabel: '返回验收',
-        learned: [
-          for (final q in _questions)
-            SettlementLearnedItem(
-              title: q.options[q.answer],
-              explanation: q.explanation.isEmpty ? q.prompt : q.explanation,
-            ),
-        ],
-        onReplay: () => Navigator.of(context).pop(true),
-        onBack: () => Navigator.of(context).pop(true),
-      );
-    }
+    if (_finished && _questions.isNotEmpty) return _doneView(context);
     if (_finished) {
       return _message(
         context,
-        '补救完成！两次验收之间需要间隔 2 小时，稍后再来挑战验收。',
+        '补一补完成！两次验收之间需要间隔 2 小时，稍后再来挑战验收。',
         const ValueKey<String>('remediation-done'),
         () => Navigator.of(context).pop(true),
         '返回验收',
@@ -120,7 +98,7 @@ class _RemediationPageState extends State<RemediationPage> {
     if (_questions.isEmpty) {
       return _message(
         context,
-        '没有需要补救的题目。',
+        '没有需要补一补的题目。',
         const ValueKey<String>('remediation-empty'),
         _complete,
         '确认完成',
@@ -160,7 +138,7 @@ class _RemediationPageState extends State<RemediationPage> {
           const SizedBox(height: 16),
           LxButton.primary(
             key: const ValueKey<String>('remediation-next'),
-            label: isLast ? '完成补救' : '下一题',
+            label: isLast ? '完成补一补' : '下一题',
             onPressed: picked == null
                 ? null
                 : () {
@@ -170,6 +148,95 @@ class _RemediationPageState extends State<RemediationPage> {
                       setState(() => _index++);
                     }
                   },
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _pointName(String? id) {
+    for (final p in widget.unit.knowledgePoints) {
+      if (p.id == id) return p.name;
+    }
+    return id ?? '其他';
+  }
+
+  /// 补一补结算：不给星，只说补好了几个知识点；没补好的写出来，可以再练。
+  Widget _doneView(BuildContext context) {
+    final theme = Theme.of(context);
+    final order = <String>[];
+    final ok = <String, bool>{};
+    for (final q in _questions) {
+      final kp = q.knowledgePointId ?? q.id;
+      if (!order.contains(kp)) order.add(kp);
+      ok[kp] = (ok[kp] ?? true) && _answers[q.id] == q.answer;
+    }
+    final fixed = [
+      for (final k in order)
+        if (ok[k] == true) k,
+    ];
+    final notYet = [
+      for (final k in order)
+        if (ok[k] != true) k,
+    ];
+    final headline = notYet.isEmpty
+        ? '补好了 ${fixed.length} 个知识点！'
+        : '补好了 ${fixed.length} 个知识点，还有 ${notYet.length} 个要再练练';
+    return SingleChildScrollView(
+      key: const ValueKey<String>('remediation-done'),
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: Mascot(
+              notYet.isEmpty ? MascotPose.happy : MascotPose.cheer,
+              size: 96,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            headline,
+            key: const ValueKey<String>('remediation-headline'),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineSmall,
+          ),
+          const SizedBox(height: 12),
+          for (final k in fixed)
+            Text(
+              '✓ ${_pointName(k)}',
+              key: ValueKey<String>('remediation-fixed-$k'),
+            ),
+          for (final k in notYet)
+            Text(
+              '· ${_pointName(k)}（再练练）',
+              key: ValueKey<String>('remediation-notyet-$k'),
+            ),
+          const SizedBox(height: 16),
+          Text('这一局学到了什么', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 8),
+          for (final q in _questions)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(
+                '${q.options[q.answer]}：${q.explanation.isEmpty ? q.prompt : q.explanation}',
+              ),
+            ),
+          const SizedBox(height: 16),
+          LxButton.primary(
+            key: const ValueKey<String>('remediation-back'),
+            label: '返回验收',
+            onPressed: () => Navigator.of(context).pop(true),
+          ),
+          const SizedBox(height: 8),
+          LxButton.secondary(
+            key: const ValueKey<String>('remediation-again'),
+            label: '再练一次',
+            onPressed: () => setState(() {
+              _finished = false;
+              _index = 0;
+              _answers.clear();
+            }),
           ),
         ],
       ),

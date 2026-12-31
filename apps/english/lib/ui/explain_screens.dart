@@ -50,6 +50,7 @@ ExplainScreenVisual explainScreenVisual(String text, IconData fallback) {
           .map((w) => w.substring(0, w.length - 1)),
     ];
     for (final w in cands) {
+      if (isNoPictureWord(w)) continue;
       final i = wordIcon(w);
       if (i != null && !icons.contains(i)) {
         icons.add(i);

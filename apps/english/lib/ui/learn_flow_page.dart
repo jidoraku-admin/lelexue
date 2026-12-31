@@ -11,6 +11,7 @@ import '../data/english_assets.dart';
 import '../domain/learn_pictures.dart';
 import '../domain/learn_script.dart';
 import '../domain/phonics_split.dart';
+import 'learn_figures.dart';
 import 'lesson_scene_image.dart';
 import 'phonics_split_view.dart';
 
@@ -123,7 +124,9 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
     // EN-T-326：用共通 LessonScaffold，顶部带「学」环节与进度游标（第几屏/共几屏，只在页头一处）。
     return LessonScaffold(
       subject: 'english',
-      title: widget.title,
+      title: widget.title == '学习'
+          ? _lessonTitle(widget.script.lessonId)
+          : widget.title,
       phase: 0,
       step: _index + 1,
       total: total,
@@ -596,6 +599,15 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
 
   /// 每屏一排图（EN-T-702）：词图或本单元插图；有限高时按 [h] 等比缩放，不撑破同屏。
   Widget _pictures(LearnScreen s, double h) {
+    // 需要精确、带文字的图（对话气泡、思维导图、家庭树等）用代码画。
+    final figure = learnFigureFor(widget.script.lessonId, _index + 1);
+    if (figure != null) {
+      return Padding(
+        key: const Key('learn-pictures'),
+        padding: const EdgeInsets.only(top: 8, bottom: 12),
+        child: figure,
+      );
+    }
     final assets = learnPictureAssets(s, widget.script.lessonId);
     // 没有词图、只剩单元抽象小图的屏（第 1 屏场景屏、小活动屏）：改用本课课图。
     final onlyUnitArt = assets.length == 1 && assets.first.contains('/units/');
@@ -643,4 +655,11 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
       ),
     );
   }
+}
+
+/// 页头课名：`u1-a` → `Unit 1 · Lesson 1`；认不出就写「学习」。
+String _lessonTitle(String lessonId) {
+  final m = RegExp(r'^u(\d+)-([a-z])$').firstMatch(lessonId);
+  if (m == null) return '学习';
+  return 'U${m.group(1)} · Lesson ${m.group(2)!.codeUnitAt(0) - 0x60}';
 }

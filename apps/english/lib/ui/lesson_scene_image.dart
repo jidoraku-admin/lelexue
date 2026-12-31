@@ -12,11 +12,15 @@ class LessonSceneImage extends StatelessWidget {
     required this.lessonId,
     this.learn = false,
     this.radius = 12,
+    this.maxHeight,
   });
 
   final String lessonId;
   final bool learn;
   final double radius;
+
+  /// 图的最大高度；比整宽矮时按比例收窄并居中，不裁切。
+  final double? maxHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +28,7 @@ class LessonSceneImage extends StatelessWidget {
         ? lessonSceneAsset(lessonId, learn: learn)
         : null;
     if (asset == null) return const SizedBox.shrink();
-    return ClipRRect(
+    final image = ClipRRect(
       borderRadius: BorderRadius.circular(radius),
       child: AspectRatio(
         aspectRatio: 960 / 400,
@@ -34,6 +38,14 @@ class LessonSceneImage extends StatelessWidget {
           fit: BoxFit.cover,
           errorBuilder: (_, _, _) => const SizedBox.shrink(),
         ),
+      ),
+    );
+    final h = maxHeight;
+    if (h == null) return image;
+    return Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: h * 960 / 400),
+        child: image,
       ),
     );
   }
