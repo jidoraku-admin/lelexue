@@ -46,10 +46,11 @@ void main() {
       expect(find.text('第 ${l.lessonNo} 课 ${l.name}'), findsOneWidget);
     }
     expect(find.byIcon(Icons.menu_book), findsOneWidget);
-    expect(find.byIcon(Icons.lock), findsNWidgets(2));
+    // 第 3 课有课图，缩略图代替图标块，所以只剩第 2 课显示锁图标。
+    expect(find.byIcon(Icons.lock), findsOneWidget);
     expect(
       tester.widget<Text>(find.byKey(const Key('lesson-stars-1-1'))).data,
-      '☆☆',
+      '☆☆☆',
     );
 
     // 点锁定的课：只提示，不进入。
@@ -152,10 +153,10 @@ void main() {
     await _openUnit(tester, 1);
     expect(
       tester.widget<Text>(find.byKey(const Key('lesson-stars-1-1'))).data,
-      '★★',
+      '★★☆', // 老记录：本课累计 2 级垫底，不会比以前少
     );
-    // 第 1 课已 ≥1★，第 2 课开放；第 3 课仍锁。
-    expect(find.byIcon(Icons.lock), findsOneWidget);
+    // 第 1 课已 ≥1★，第 2 课开放；第 3 课仍锁（它有课图缩略图，不画锁图标）。
+    expect(find.byIcon(Icons.lock), findsNothing);
     expect(find.byIcon(Icons.menu_book), findsNWidgets(2));
   });
 
@@ -185,9 +186,9 @@ void main() {
     expect(find.byKey(const Key('lesson-list-1')), findsOneWidget);
     expect(
       tester.widget<Text>(find.byKey(const Key('lesson-stars-1-1'))).data,
-      '★☆',
+      '★★★', // 这一轮全部首次答对＝结算 3 星；课卡显示本课最好的一次
     );
-    // 第 2 课随之开放，第 3 课仍锁。
-    expect(find.byIcon(Icons.lock), findsOneWidget);
+    // 第 2 课随之开放，第 3 课仍锁（有课图缩略图，不画锁图标）。
+    expect(find.byIcon(Icons.lock), findsNothing);
   });
 }

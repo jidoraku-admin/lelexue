@@ -48,7 +48,7 @@ Future<void> _openIsland2(
 void main() {
   mathAutoAdvanceDelay = null;
   mathGroupSize = null;
-  testWidgets('2-3 基础练习做完后，重建入口星级仍 ★☆', (tester) async {
+  testWidgets('2-3 基础练习做完后，重建入口星级仍是这一课最好的一次（全对＝★★★）', (tester) async {
     final basic = _answers('assets/pep/g3a/data/math-g3-unit02-items.json');
     final storage = InMemoryProgressStorage();
     await MathProgressRepository(
@@ -56,7 +56,7 @@ void main() {
       userId: UserId('ma191-refresh'),
     ).save(const MathProgress(xp: 30).toLedger());
     await _openIsland2(tester, storage);
-    expect(_stars(tester), '☆☆');
+    expect(_stars(tester), '☆☆☆');
     await enterLessonStep(tester, 2, 3);
     var n = 0;
     while (n < 80 && find.byKey(const Key('prompt')).evaluate().isNotEmpty) {
@@ -71,11 +71,11 @@ void main() {
     await tester.pumpAndSettle();
     await goBack(tester);
     await tester.pumpAndSettle();
-    expect(_stars(tester), '★☆');
+    expect(_stars(tester), '★★★');
 
     // 刷新：丢掉整棵树，用同一份存储重建。
     await tester.pumpWidget(const SizedBox());
     await _openIsland2(tester, storage);
-    expect(_stars(tester), '★☆');
+    expect(_stars(tester), '★★★');
   });
 }
