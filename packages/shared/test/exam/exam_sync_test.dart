@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/ui_kit.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/exam.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -80,6 +82,7 @@ class Device {
 }
 
 void main() {
+  gateTests();
   const u1 = ExamScope.unit;
   test('换设备取回：新设备拿到成绩和还需再练的点', () async {
     final srv = FakeServer();
@@ -252,5 +255,92 @@ void main() {
         expect(unit.startsWith('${s.wireName}:'), isFalse);
       }
     }
+  });
+}
+
+const _flowSpec = ExamSpec(
+  editionId: 't', volume: 'a', midtermUnitIds: ['u01'],
+  units: [
+    ExamUnit(unitId: 'u01', title: '一', points: [
+      ExamKnowledgePoint(kpId: 'k1', name: '毫米', lessonId: 'l1'),
+      ExamKnowledgePoint(kpId: 'k2', name: '分米', lessonId: 'l2'),
+    ]),
+  ],
+  defaults: ExamDefaults(unitCount: 4),
+);
+
+void gateTests() {
+  testWidgets('整场流程接上同步：进入先取回，交卷后上传；换设备进入就拿到', (t) async {
+    t.view.physicalSize = const Size(390, 1200);
+    t.view.devicePixelRatio = 1.0;
+    addTearDown(t.view.reset);
+    final srv = FakeServer();
+    final bank = [
+      for (final k in ['k1', 'k2'])
+        for (var i = 0; i < 6; i++)
+          ExamQuestion(id: '$k.$i', kpId: k, unitId: 'u01', kind: 'choice', prompt: '$k 题$i',
+              options: const ['A', 'B', 'C'], answers: const ['A'], explanation: '选 A'),
+    ];
+    Widget flow(InMemoryProgressStorage st) => MaterialApp(
+          theme: UiTokens.theme(),
+          home: ExamFlow(
+            subject: SubjectCode.physics,
+            scope: ExamScope.unit('u01'),
+            title: '第一单元',
+            spec: _flowSpec,
+            bank: bank,
+            userId: UserId('userA'),
+            storage: st,
+            readiness: const ExamReadiness(ready: true, remainingLessons: 0),
+            onStudyLesson: (_) {},
+            onExit: () {},
+            sync: ExamSync(
+              storage: st, subject: SubjectCode.physics, userId: UserId('userA'), bookId: _flowSpec.bookId,
+              baseUrl: Uri.parse('https://api.test'), http: srv.call, tokenOf: () => 'tA',
+            ),
+          ),
+        );
+    final st1 = InMemoryProgressStorage();
+    await t.pumpWidget(flow(st1));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('exam-start')));
+    await t.pumpAndSettle();
+    for (var i = 0; i < 4; i++) {
+      await t.tap(find.byKey(const Key('exam-option-1')));
+      await t.pump();
+      if (i < 3) {
+        await t.tap(find.byKey(const Key('exam-next')));
+        await t.pumpAndSettle();
+      }
+    }
+    await t.tap(find.byKey(const Key('exam-submit')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('exam-confirm-submit')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('exam-score')), findsOneWidget);
+    expect(srv.data['userA']!.keys, containsAll(['physics-exam:u01', 'physics-exam:weak']));
+
+    // 另一台设备（空存储）进入考试：先取回，入口页能拿到成绩和还需再练的点。
+    final st2 = InMemoryProgressStorage();
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(flow(st2));
+    await t.pumpAndSettle();
+    final h = ExamHistoryStore(storage: st2, subject: SubjectCode.physics, userId: UserId('userA'), bookId: _flowSpec.bookId);
+    expect((await h.load(ExamScope.unit('u01'))).latest, isNotNull);
+    expect(await WeakPointStore(storage: st2, subject: SubjectCode.physics, userId: UserId('userA'), bookId: _flowSpec.bookId).all(), isNotEmpty);
+  });
+
+  test('开关缺省关闭：不启用、没令牌函数、没地址都返回 null；打开且齐全才创建', () {
+    final st = InMemoryProgressStorage();
+    ExamSync? make({bool? enabled, String? Function()? tok, Uri? base}) => createExamSync(
+          storage: st, subject: SubjectCode.math, userId: UserId('u'), bookId: 'b',
+          baseUrl: base, http: FakeServer().call, sessionToken: tok,
+          enabled: enabled ?? examSyncEnabled,
+        );
+    expect(examSyncEnabled, isFalse, reason: '测试构建不带开关时关闭');
+    expect(make(tok: () => 't', base: Uri.parse('https://x')), isNull);
+    expect(make(enabled: true, base: Uri.parse('https://x')), isNull);
+    expect(make(enabled: true, tok: () => 't'), isNull);
+    expect(make(enabled: true, tok: () => 't', base: Uri.parse('https://x')), isNotNull);
   });
 }

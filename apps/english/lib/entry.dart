@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
+import 'exam/english_exam_sync.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
+import 'package:shared/progress/persistent_progress_storage.dart' show ProgressStorageHolder;
 import 'package:shared/playtime/playtime_config_source.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -53,6 +55,13 @@ Widget buildSubjectEntry({
         child: EnglishSession(
           identity: HubStudentIdentity(userId.value),
           masterySender: createMasterySender(
+            sessionToken: sessionToken,
+            renewToken: renewToken,
+          ),
+          examSyncFor: (spec) => createEnglishExamSync(
+            storage: ProgressStorageHolder.current,
+            userId: userId,
+            bookId: spec.bookId,
             sessionToken: sessionToken,
             renewToken: renewToken,
           ),

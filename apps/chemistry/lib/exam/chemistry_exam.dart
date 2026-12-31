@@ -60,6 +60,7 @@ Future<void> openChemistryExam(
   required List<ExamQuestion> bank,
   required ExamReadiness readiness,
   required void Function(String lessonId) onStudyLesson,
+  ExamSync? sync,
 }) {
   return Navigator.of(context).push<void>(
     MaterialPageRoute(
@@ -72,6 +73,7 @@ Future<void> openChemistryExam(
         userId: userId,
         storage: storage,
         readiness: readiness,
+        sync: sync,
         onStudyLesson: (id) {
           Navigator.of(ctx).pop();
           final own = chemistryExamLessonId(id);
