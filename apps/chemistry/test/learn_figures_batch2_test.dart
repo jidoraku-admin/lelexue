@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/figures_u1_3.dart';
+import 'package:lelexue_chemistry/slices/learn/figures/u01/fig_u01_l2_dispense.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/u01/fig_u01_l2_s6.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/u01/fig_u01_l2_s7.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/u02/fig_u02_l2_burn.dart';
@@ -110,5 +111,42 @@ void main() {
     await t.tap(find.textContaining('用另一盏灯引燃'));
     await t.pump();
     expect(find.textContaining('酒精会洒出着火'), findsOneWidget);
+  });
+
+  test('取药三屏登记在 u01.l2 的 14、15、16，说明与课本一致', () {
+    for (final k in ['u01.l2#14', 'u01.l2#15', 'u01.l2#16']) {
+      expect(kFiguresU1to3.containsKey(k), isTrue, reason: k);
+    }
+    expect(solidCaption(SolidTool.tweezers, 0), contains('试管横放'));
+    expect(solidCaption(SolidTool.spoon, 0), contains('药匙'));
+    expect(solidCaption(SolidTool.paper, 0), contains('纸槽'));
+    expect(solidCaption(SolidTool.tweezers, .7), contains('慢慢竖起'));
+    expect(solidCaption(SolidTool.tweezers, 1), contains('药品留在试管底部'));
+    expect(liquidCaption(0), allOf(contains('瓶塞倒放'), contains('标签朝向手心')));
+    expect(liquidCaption(0), contains('瓶口紧挨试管口'));
+    expect(dropperCaption(DropperStage.draw), contains('先捏紧胶帽'));
+    expect(dropperCaption(DropperStage.drip), contains('悬空'));
+  });
+
+  testWidgets('取药：拖动进度与点选工具，说明文字跟着变', (t) async {
+    t.view.physicalSize = const Size(420, 560);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      const MaterialApp(home: Scaffold(body: SolidDispenseFigure())),
+    );
+    expect(find.textContaining('用镊子夹一块固体'), findsOneWidget);
+    await t.tap(find.text('粉末：纸槽'));
+    await t.pump();
+    expect(find.textContaining('用纸槽盛粉末'), findsOneWidget);
+    await t.drag(find.byType(Slider), const Offset(400, 0));
+    await t.pump();
+    expect(find.textContaining('药品留在试管底部'), findsOneWidget);
+    await t.pumpWidget(
+      const MaterialApp(home: Scaffold(body: DropperFigure())),
+    );
+    await t.tap(find.text('滴加'));
+    await t.pump();
+    expect(find.textContaining('竖直悬空'), findsOneWidget);
   });
 }
