@@ -64,6 +64,7 @@ class SceneAssets {
     'scenes/chinese/unit08.webp',
     'scenes/chinese/lesson_u02_l7.webp',
     'scenes/chinese/lesson_u04_l11.webp',
+    'scenes/chinese/lesson_u04_l12.webp',
     'scenes/chinese/lesson_u05_l15.webp',
     'scenes/chinese/lesson_u06_l18.webp',
     'scenes/chinese/lesson_u06_l19.webp',

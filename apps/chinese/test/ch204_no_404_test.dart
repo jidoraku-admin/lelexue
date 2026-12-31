@@ -50,6 +50,12 @@ Future<void> _pump(WidgetTester t, _FakeBundle b, Widget child) async {
   await t.pumpAndSettle();
 }
 
+// 26 课都有情景图后，LessonArt 只在课号未知时才走矢量回退；这里直接测矢量图的路径选择（课图 + 主插画回退）。
+Widget _lessonSvg() => SizedBox(
+  height: 120,
+  child: ResolvedSvg(paths: [lessonArtAsset(12), unitThumbFallback]),
+);
+
 void main() {
   const thumb = 'assets/tongbian/g3a/thumb/unit1.svg';
   const lesson = 'assets/tongbian/g3a/lesson/u4-l12.svg';
@@ -61,10 +67,10 @@ void main() {
     await _pump(
       t,
       b,
-      const Column(
+      Column(
         children: [
-          UnitThumb(unit: null, package: 'lelexue_chinese'),
-          LessonArt(lesson: 12),
+          const UnitThumb(unit: null, package: 'lelexue_chinese'),
+          _lessonSvg(),
         ],
       ),
     );
@@ -74,14 +80,14 @@ void main() {
 
   testWidgets('独立运行：只加载不带前缀的路径，没有 404', (t) async {
     final b = _FakeBundle({thumb, lesson, fallback});
-    await _pump(t, b, const LessonArt(lesson: 12));
+    await _pump(t, b, _lessonSvg());
     expect(b.missed, isEmpty);
     expect(b.loaded, [lesson]);
   });
 
   testWidgets('课图缺失时回退主插画，仍无 404', (t) async {
     final b = _FakeBundle({'$pkg$fallback'});
-    await _pump(t, b, const LessonArt(lesson: 12));
+    await _pump(t, b, _lessonSvg());
     expect(b.missed, isEmpty);
     expect(b.loaded, ['$pkg$fallback']);
   });
