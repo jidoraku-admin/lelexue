@@ -13,6 +13,8 @@ import 'u03/fig_u03_l1_s3.dart';
 import 'u03/fig_u03_l1_s4.dart';
 import 'u03/fig_u03_l1_s6.dart';
 import 'u03/fig_u03_l2_atoms.dart';
+import 'u03/fig_u03_l3_crust.dart';
+import 'u03/fig_u03_l3_periodic.dart';
 import 'u03/fig_u03_l3_symbols.dart';
 
 final Map<String, ScreenFigureBuilder> kFiguresU1to3 = {
@@ -32,6 +34,8 @@ final Map<String, ScreenFigureBuilder> kFiguresU1to3 = {
   'u03.l2#2': (c) => const StageDiagramFigure(lessonId: 'u03.l2'),
   'u03.l2#3': (c) => const AtomFigure(AtomFigureMode.balance),
   'u03.l2#4': (c) => const AtomFigure(AtomFigureMode.diagram),
+  'u03.l3#6': (c) => const CrustRankFigure(),
+  'u03.l3#5': (c) => const PeriodicTableFigure(),
   'u03.l3#4': (c) => const ElementSymbolFigure(),
   'u03.l2#5': (c) => const AtomFigure(AtomFigureMode.ion),
 };
