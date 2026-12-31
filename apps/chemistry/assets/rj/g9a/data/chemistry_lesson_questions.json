@@ -8905,6 +8905,62 @@
       ],
       "answerIndex": 0,
       "explanation": "甲烷也是温室气体，泄漏会加剧温室效应，所以开采要严防泄漏。"
+    },
+    {
+      "id": "lq-u04-l1-g01",
+      "lesson": "u04.l1",
+      "knowledgePointId": "chemistry.g9.v1.u04.k014",
+      "level": 2,
+      "prompt": "区分硬水和软水，可以用哪种物质？",
+      "options": [
+        "食盐水",
+        "肥皂水",
+        "澄清石灰水"
+      ],
+      "answerIndex": 1,
+      "explanation": "加肥皂水搅拌：泡沫较多、浮渣较少的是软水，泡沫较少、浮渣较多的是硬水。"
+    },
+    {
+      "id": "lq-u04-l1-g02",
+      "lesson": "u04.l1",
+      "knowledgePointId": "chemistry.g9.v1.u04.k014",
+      "level": 1,
+      "prompt": "生活中降低水的硬度，常用的方法是？",
+      "options": [
+        "煮沸",
+        "过滤",
+        "加明矾"
+      ],
+      "answerIndex": 0,
+      "explanation": "煮沸能使水中部分钙、镁化合物转化为沉淀，从而降低硬度；实验室里用蒸馏。"
+    },
+    {
+      "id": "lq-u04-a2-g01",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "电解水实验中，关于用电安全的做法正确的是？",
+      "options": [
+        "通电时用手调整电极",
+        "通电时不乱碰电极，检验气体前先断开电源",
+        "用湿手接插电源"
+      ],
+      "answerIndex": 1,
+      "explanation": "实验活动 2 要求注意用电安全：通电时不乱碰电极，检验气体前先断开电源。"
+    },
+    {
+      "id": "lq-u05-l2-g01",
+      "lesson": "u05.l2",
+      "knowledgePointId": "chemistry.g9.v1.u05.k006",
+      "level": 2,
+      "prompt": "化学方程式 4P + 5O₂ 点燃 2P₂O₅ 的读法是？",
+      "options": [
+        "磷加氧气等于五氧化二磷",
+        "磷和氧气在点燃的条件下反应，生成五氧化二磷",
+        "4 个磷加 5 个氧气点燃 2 个五氧化二磷"
+      ],
+      "answerIndex": 1,
+      "explanation": "读方程式要读出反应物、反应条件和生成物，“＋”读作“和”，“→”读作“生成”。"
     }
   ]
 }
