@@ -37,8 +37,9 @@
       {"lessonId": "math.g3.v1.u04.l08", "explainFilm": {"workId": "math.g3.v1.u04.l08.c1", "status": "已定稿", "version": 5, "file": "ma/ma-u4-clip-02-2de7ca6a-v5.mp4", "subtitle": "ma/ma-u4-clip-02-2de7ca6a-v5.vtt"}}
     ]},
     {"unitNo": 5, "lessons": [
-      {"lessonId": "math.g3.v1.u05.l01", "explainFilm": {"workId": "math.g3.v1.u05.l01.c1", "status": "已定稿", "version": 5, "file": "ma/ma-u5-clip-01-1c60683f-v5.mp4", "subtitle": "ma/ma-u5-clip-01-1c60683f-v5.vtt", "startSec": 0, "endSec": 114.24}},
-      {"lessonId": "math.g3.v1.u05.l02", "explainFilm": {"workId": "math.g3.v1.u05.l02.c1", "status": "已定稿", "version": 5, "file": "ma/ma-u5-clip-01-1c60683f-v5.mp4", "subtitle": "ma/ma-u5-clip-01-1c60683f-v5.vtt", "startSec": 114.24, "endSec": 161.79}},
+      {"lessonId": "math.g3.v1.u05.l01", "explainFilm": {"workId": "math.g3.v1.u05.l01.c1", "status": "已定稿", "version": 5, "file": "ma/ma-u5-clip-01-1c60683f-v5.mp4", "subtitle": "ma/ma-u5-clip-01-1c60683f-v5.vtt", "startSec": 0, "endSec": 114.24,
+"moreSegments": [{"startSec": 153.8, "endSec": 161.79}]}},
+      {"lessonId": "math.g3.v1.u05.l02", "explainFilm": {"workId": "math.g3.v1.u05.l02.c1", "status": "已定稿", "version": 5, "file": "ma/ma-u5-clip-01-1c60683f-v5.mp4", "subtitle": "ma/ma-u5-clip-01-1c60683f-v5.vtt", "startSec": 114.24, "endSec": 153.8}},
       {"lessonId": "math.g3.v1.u05.l03", "explainFilm": {"workId": "math.g3.v1.u05.l03.c1", "status": "已定稿", "version": 5, "file": "ma/ma-u5-clip-01-1c60683f-v5.mp4", "subtitle": "ma/ma-u5-clip-01-1c60683f-v5.vtt", "startSec": 161.79, "endSec": 212.46}},
       {"lessonId": "math.g3.v1.u05.l04", "explainFilm": {"workId": "math.g3.v1.u05.l04.c1", "status": "已定稿", "version": 5, "file": "ma/ma-u5-clip-01-1c60683f-v5.mp4", "subtitle": "ma/ma-u5-clip-01-1c60683f-v5.vtt", "startSec": 212.46, "endSec": 251.81}},
       {"lessonId": "math.g3.v1.u05.l05", "explainFilm": {"workId": "math.g3.v1.u05.l05.c1", "status": "已定稿", "version": 5, "file": "ma/ma-u5-clip-01-1c60683f-v5.mp4", "subtitle": "ma/ma-u5-clip-01-1c60683f-v5.vtt", "startSec": 251.81, "endSec": 284.5}}

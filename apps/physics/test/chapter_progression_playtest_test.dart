@@ -17,6 +17,7 @@ import 'package:shared/progress/progress_store.dart';
 
 Widget _app(ProgressStorage s) => MaterialApp(
       home: buildSubjectEntry(
+        expandPractice: true,
         userId: UserId('playtest-physics'),
         subject: SubjectCode.physics,
         onExit: () {},
@@ -51,6 +52,8 @@ void main() {
 
     final boss = find.byKey(const Key('entry-boss-1'));
     await t.scrollUntilVisible(boss, -200);
+    await t.ensureVisible(boss); // 左栏整列一次建好，再滚到可点位置
+    await t.pumpAndSettle();
     await t.tap(boss);
     await t.pumpAndSettle();
     // PH-IN-110：章 Boss 是归类闯关，按数据里的正确筐逐张答对。
