@@ -167,7 +167,7 @@ class LensConceptPainter extends FigurePainter {
       }
       final focus = Offset(lx + (k == 0 ? fPx : -fPx), cy);
       canvas.drawCircle(focus, 3, fill(FigColors.hi));
-      drawText(canvas, k == 0 ? '焦点 F' : '虚焦点 F', focus + Offset(0, k == 0 ? 16 : 46), bold: true, color: FigColors.hi);
+      drawText(canvas, k == 0 ? '焦点 F' : '虚焦点 F', focus + Offset(0, k == 0 ? 20 : 46), bold: true, color: FigColors.hi, background: FigColors.bg);
       drawText(canvas, k == 0 ? '凸透镜：会聚' : '凹透镜：发散', Offset(lx, 16), bold: true);
     }
   }
@@ -260,7 +260,7 @@ class LensConceptPainter extends FigurePainter {
 /// 凸透镜成像光路。focus：far（u>2f）、mid（f<u<2f）、near（u<f）、equal2（u=2f）；
 /// 加后缀 `_ask` 只画物、透镜与焦点，不画光线和像（用于小检查，不泄露答案）。
 class LensImagePainter extends FigurePainter {
-  const LensImagePainter({super.focus = 'far'});
+  const LensImagePainter({super.focus = 'far', super.value});
 
   @override
   void draw(Canvas canvas) {
@@ -272,6 +272,7 @@ class LensImagePainter extends FigurePainter {
       'mid' => 15.0,
       'near' => 6.0,
       'equal2' => 20.0,
+      'drag' => value ?? 30.0,
       _ => 30.0,
     };
     if (ask) {
@@ -307,9 +308,9 @@ class LensRowsPainter extends FigurePainter {
     const f = 10.0;
     final rows = switch (focus) {
       'trio' => [
-          (30.0, '照相机', '倒立·缩小·实像'),
-          (15.0, '投影仪', '倒立·放大·实像'),
-          (6.0, '放大镜', '正立·放大·虚像'),
+          (30.0, '照相机', '倒立缩小实像'),
+          (15.0, '投影仪', '倒立放大实像'),
+          (6.0, '放大镜', '正立放大虚像'),
         ],
       'move_ask' => [
           (15.0, '物距小', ''),
@@ -339,7 +340,7 @@ class LensRowsPainter extends FigurePainter {
         showRays: !ask,
       );
       drawText(canvas, a, Offset(54, top + rh / 2 - 9), bold: true);
-      if (b.isNotEmpty) drawText(canvas, b, Offset(54, top + rh / 2 + 10), size: 12, color: FigColors.image, bold: true);
+      if (b.isNotEmpty) drawText(canvas, b, Offset(54, top + rh / 2 + 10), size: 14, color: FigColors.image, bold: true);
       if (i < n - 1) canvas.drawLine(Offset(6, top + rh), Offset(314, top + rh), stroke(FigColors.soft, 0.6));
     }
   }
@@ -360,8 +361,8 @@ class EyePainter extends FigurePainter {
   void draw(Canvas canvas) {
     switch (focus) {
       case 'both':
-        _eye(canvas, const Offset(16, 100), 0.6, fEye: 100, withGlass: true, title: '近视眼：凹透镜');
-        _eye(canvas, const Offset(176, 100), 0.6, fEye: 170, withGlass: true, title: '远视眼：凸透镜');
+        _eye(canvas, const Offset(14, 100), 0.58, fEye: 100, withGlass: true, title: '近视眼：凹透镜');
+        _eye(canvas, const Offset(168, 100), 0.58, fEye: 170, withGlass: true, title: '远视眼：凸透镜');
       case 'myopia_fix':
         _eye(canvas, const Offset(30, 96), 1.0, fEye: 100, withGlass: true, title: '近视眼戴凹透镜后，像成在视网膜上');
       case 'hyper_fix':
@@ -448,7 +449,7 @@ class EyePainter extends FigurePainter {
       r = r.throughLens(_lensX, fEye);
       pts.add(w(_lensX, r.y));
       final end = r.advance(240);
-      pts.add(w(240, end.y));
+      if (!ask) pts.add(w(240, end.y)); // 提问图只画到晶状体
       for (var i = 0; i < pts.length - 1; i++) {
         canvas.drawLine(pts[i], pts[i + 1], stroke(FigColors.rayEdge, 1.4));
       }
@@ -459,6 +460,10 @@ class EyePainter extends FigurePainter {
           drawDashed(canvas, pts.last, w(cross, 0), color: FigColors.soft, width: 1);
         }
       }
+    }
+    if (ask) {
+      // 提问图：光线只画到晶状体，后面留问号，让学生自己判断像成在哪
+      drawText(canvas, '？', w(_lensX + 70, 0), size: 22, bold: true, color: FigColors.hi);
     }
     if (!ask) {
       final cond = withGlass ? EyeCondition.normal : eyeCondition(fEye, _retina);
@@ -477,12 +482,12 @@ class EyePainter extends FigurePainter {
       }
     }
     if (s >= 1) {
-      drawText(canvas, '晶状体', w(_lensX + 14, -42), size: 12);
-      drawText(canvas, '视网膜', w(246, -30), size: 12, bold: true, color: FigColors.image, anchor: const Offset(0, 0.5));
-      if (withGlass) drawText(canvas, '眼镜', w(_glassX, -48), size: 12);
-      drawText(canvas, '远处来的平行光', w(-14, 62), size: 12, anchor: const Offset(0, 0.5));
+      drawText(canvas, '晶状体', w(_lensX + 14, -42), size: 14);
+      drawText(canvas, '视网膜', w(246, -30), size: 14, bold: true, color: FigColors.image, anchor: const Offset(0, 0.5));
+      if (withGlass) drawText(canvas, '眼镜', w(_glassX, -48), size: 14);
+      drawText(canvas, '远处来的平行光', w(-14, 46), size: 14, anchor: const Offset(0, 0.5));
     }
-    drawText(canvas, title, Offset(o.dx + 120 * s, o.dy - 74 * s - (s < 1 ? 8 : 4)), bold: true, size: s < 1 ? 13 : 14);
+    drawText(canvas, title, Offset(o.dx + 120 * s, o.dy - 74 * s - (s < 1 ? 8 : 4)), bold: true, size: s < 1 ? 15 : 16);
   }
 
   void _accommodate(Canvas canvas) {
@@ -508,7 +513,7 @@ class EyePainter extends FigurePainter {
       canvas.drawCircle(w(240, 0), 3, fill(FigColors.hi));
       if (near) canvas.drawCircle(w(0, 0), 3, fill(FigColors.obj));
       drawText(canvas, near ? '看近处：晶状体变厚' : '看远处：晶状体变薄', Offset(ox + 78, 24), bold: true);
-      drawText(canvas, near ? '近处物点发出的光发散' : '远处来的光近似平行', Offset(ox + 78, 150), size: 12);
+      drawText(canvas, near ? '近处物点发出的光发散' : '远处来的光近似平行', Offset(ox + 78, 150), size: 14);
     }
   }
 }
@@ -561,14 +566,14 @@ class TelescopePainter extends FigurePainter {
     final hMid = telescopeIntermediateHeight(fObj, thetaDeg);
     const imgX = objX + fObj;
     drawArrow(canvas, w(imgX, 0), w(imgX, -hMid), color: FigColors.image, width: 3, head: 6);
-    drawText(canvas, '物镜成的像（倒立、缩小）', w(imgX, -58), size: 12, bold: true, color: FigColors.image);
+    drawText(canvas, '物镜成的像（倒立、缩小）', w(imgX, -58), size: 14, bold: true, color: FigColors.image);
     // 视角：入射夹角与出射夹角
     final exit = telescopeExitAngleDeg(fObj, fEyepiece, thetaDeg);
     final exitSlope = math.tan(exit * math.pi / 180);
-    drawText(canvas, '远处来的平行光', const Offset(8, 28), size: 12, anchor: const Offset(0, 0.5));
-    drawText(canvas, '出目镜后夹角变大', const Offset(312, 28), size: 12, anchor: const Offset(1, 0.5));
+    drawText(canvas, '远处来的平行光', const Offset(8, 28), size: 14, anchor: const Offset(0, 0.5));
+    drawText(canvas, '出目镜后夹角变大', const Offset(312, 28), size: 14, anchor: const Offset(1, 0.5));
     assert(exitSlope > 0);
     drawText(canvas, '望远镜光路', const Offset(160, 12), bold: true);
-    drawText(canvas, '物镜成缩小的实像，目镜放大它，视角变大', const Offset(160, 170), size: 12);
+    drawText(canvas, '物镜成缩小的实像，目镜放大它，视角变大', const Offset(160, 170), size: 14);
   }
 }

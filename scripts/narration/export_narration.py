@@ -51,13 +51,20 @@ TOKEN = re.compile(
     + r"|(?P<latin>[A-Za-z]+)"
     + r"|(?P<sup>[%s]+)" % _sup
     + r"|(?P<sub>[%s]+)" % _sub
-    + r"|(?P<sym>[×÷+=<>≈≠≤≥π√%%°−\-()（）℃/○∠])"
+    + r"|(?P<sym>[×÷+＋=<>≈≠≤≥π√%%°−\-()（）℃/○∠])"
 )
 OPS = "=/×÷+−-(（·"
 OPS_AFTER = "=/×÷+−-)）·"
 MEASURE_AFTER_TWO = "倍个只层次条张支本袋颗道种组份块段节"
 _FORMULA_PAREN = re.compile(r"^[0-9A-Za-zρ₀-₉\s×÷+−\-=/.]+$")
 _NOT_TWO_UNITS = {"℃", "°C", "°"}
+
+
+def _unit_context(text, m):
+    """大写单个字母（N、A、V、W、J……）只在「单位是 N」这类上下文里才读单位；
+    「氮 N」「A 杯」「B 超」里读字母。数字后面的「15 N」由 numunit 规则读「十五牛」，不走这里。"""
+    before = text[max(0, m.start() - 6):m.start()].rstrip(" （(：:")
+    return before.endswith(("单位是", "单位为", "单位叫", "单位", "符号是", "符号为", "简称"))
 
 
 class Reader:
@@ -101,6 +108,22 @@ class Reader:
         text = re.sub(r"(?<=[0-9])\s*[（(]([一-鿿]{1,3})[）)]", unit_paren, text)
         text = re.sub(r"[（(]([^（()）]*)[）)]", paren, text)
 
+        # 长度换算开头：口语说「一公里等于一千米」（km 单独读「千米」，两边听起来一样像重复）
+        if re.search(r"1\s*km\s*=\s*1000\s*m(?![A-Za-z])", text):
+            self._hit("1 km = 1000 m → 一公里等于一千米", "1 km = 1000 m")
+            text = re.sub(r"1\s*km\s*=\s*1000\s*m(?![A-Za-z])", "一公里等于一千米", text)
+
+        # 化学方程式、文字表达式里的箭头：条件在箭头前（点燃→）读「点燃，生成」，催化剂读「二氧化锰作催化剂，生成」，
+        # 光是箭头读「生成」；全角 ＋ 和半角 + 一样读「加」。
+        if "→" in text:
+            self._hit("反应箭头 → 读「生成」（点燃→ 读「点燃，生成」）", "→")
+            text = re.sub(r"(点燃|高温|加热|通电|光照)\s*→\s*", r"\1，生成 ", text)
+            text = re.sub(r"二氧化锰\s*→\s*", "二氧化锰作催化剂，生成 ", text)
+            text = re.sub(r"\s*→\s*", " 生成 ", text)
+        if "＋" in text:
+            self._hit("全角加号 ＋ 读「加」", "＋")
+            text = re.sub(r"\s*＋\s*", " + ", text)
+
         if "～" in text or "~" in text:
             self._hit("范围 ～ → 到", "1～2")
             text = text.replace("～", "到").replace("~", "到")
@@ -121,6 +144,8 @@ class Reader:
             j += 1
         prev = text[i] if i >= 0 else ""
         nxt = text[j] if j < len(text) else ""
+        if b < len(text) and text[b].isdigit() and len(m.group(0)) == 1:
+            return True  # m1、m2：带数字脚标的变量
         if prev in OPS or prev == "柔" or (prev.isascii() and prev.isalpha()) or (nxt.isascii() and nxt.isalpha()) or nxt in OPS_AFTER or (b < len(text) and text[b] in _sub):
             return True
         before = text[max(0, a - 4):a].rstrip(" （(")
@@ -213,7 +238,7 @@ class Reader:
         if len(t) == 1 and self._is_formula_var(text, m):
             self._hit("公式里的变量按字母读（不当单位）", t)
             return t
-        if t in R.UNITS:
+        if t in R.UNITS and not (len(t) == 1 and t.isupper() and not _unit_context(text, m)):
             self._hit("单独单位：" + t, t)
             return R.UNITS[t]
         if len(t) == 1:
@@ -223,7 +248,9 @@ class Reader:
         return t
 
     def _chem(self, t, text, m):
-        if t in R.UNITS and not self._is_formula_var(text, m):
+        if t in R.UNITS and not self._is_formula_var(text, m) and not (
+            len(t) == 1 and t.isupper() and not _unit_context(text, m)
+        ):
             self._hit("单独单位：" + t, t)
             return R.UNITS[t]
         parts = re.findall(r"([A-Z][a-z]?)([%s]*)" % _sub, t)
@@ -254,7 +281,7 @@ def items_of(subject):
                 kp = s.get("keyPoints") or []
                 if subject == "physics":
                     if t == "check" and c:
-                        yield unit, lid, i, "check", c.get("stem", "") + "。" + "；".join(map(str, c.get("options", [])))
+                        yield unit, lid, i, "check", c.get("stem", "")  # 只念题干：页面选项洗牌，不能按数据顺序念（会先念出答案）
                     elif t == "keypoints":
                         yield unit, lid, i, "keypoints", "本节要点。" + "；".join(kp)
                     elif s.get("text"):
