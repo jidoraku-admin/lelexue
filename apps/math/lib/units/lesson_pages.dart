@@ -173,6 +173,12 @@ String starText(int stars) {
   return '★' * s + '☆' * (2 - s);
 }
 
+/// 课卡上的星：这一课最好的一次得星，0～3（与结算页同一口径）。
+String starText3(int stars) {
+  final s = stars.clamp(0, 3);
+  return '★' * s + '☆' * (3 - s);
+}
+
 /// 单元页：课列表。
 class LessonListPage extends StatefulWidget {
   const LessonListPage({
@@ -533,7 +539,15 @@ class _LessonListPageState extends State<LessonListPage> {
       subtitle: open
           ? lessonOneLiner(lesson, _learn[learnLessonId(lesson)])
           : '先拿到上一课的 1★ 再来',
-      trailing: open ? starText(stars) : null,
+      trailing: open
+          ? starText3(
+              lessonBestStars(
+                lesson,
+                widget.learned?.call() ?? const <String>{},
+                cumulative: stars,
+              ),
+            )
+          : null,
       trailingKey: Key('lesson-stars-${lesson.unitNo}-${lesson.lessonNo}'),
       bottom: Builder(
         builder: (_) {
@@ -583,6 +597,25 @@ class _SkeletonBlock extends StatelessWidget {
 
 /// 「练」「闯」灯的事实键（MA-187）：基础练习、应用挑战（或闯关地图）结算后写入，和「学」同存。
 String practiceDoneId(LessonSpec l) => '${learnLessonId(l)}#practice';
+
+/// 这一课最好的一次得星（0～3，与结算页同一口径 settlementStars）：事实键 `<课>#best<星>`。
+/// 老用户没有这类键：用本课累计掌握级别（lessonStars，1～2）垫底，所以星数只增不减。
+String bestStarsDoneId(LessonSpec l, int stars) => '${learnLessonId(l)}#best$stars';
+
+int lessonBestStars(
+  LessonSpec lesson,
+  Set<String> done, {
+  required int cumulative,
+}) {
+  var best = cumulative.clamp(0, 3);
+  for (var s = 3; s > best; s--) {
+    if (done.contains(bestStarsDoneId(lesson, s))) {
+      best = s;
+      break;
+    }
+  }
+  return best;
+}
 String dareDoneId(LessonSpec l) => '${learnLessonId(l)}#dare';
 
 /// 操作玩法（主练习等）结算后记的事实键（MA-191）：课页该行打 ✓，刷新后仍在。

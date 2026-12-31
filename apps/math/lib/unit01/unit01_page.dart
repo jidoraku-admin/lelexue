@@ -905,9 +905,8 @@ class _Unit01PageState extends State<Unit01Page> {
               firstTryCorrect: _roundCorrect,
               total: _roundTotal,
               dare: flow?.dare ?? false,
-              // 结算的星是「这一局」按首次答对率给的（最多 3 星）；课卡上的星是本课各知识点累计达到的级别（最高 2 星），
-              // 两者口径不同，所以结算里点明「这一局」，课卡的星不会因此看着对不上。
-              rewardText: '这一局 ${mathDareStarsOverride(dare: flow?.dare ?? false, firstTryCorrect: _roundCorrect, total: _roundTotal) ?? settlementStars(_roundCorrect, _roundTotal)} 星（课卡上的星是本课累计，最高 2 星）。\n${reached ? (spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！') : retryLabel}',
+              // 结算的星按这一局首次答对率给（0～3 星）；课卡上的星是这一课最好的一次得星，同一口径。
+              rewardText: '这一局 ${mathDareStarsOverride(dare: flow?.dare ?? false, firstTryCorrect: _roundCorrect, total: _roundTotal) ?? settlementStars(_roundCorrect, _roundTotal)} 星。\n${reached ? (spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！') : retryLabel}',
               learnedTitle: '这一局的错题',
               learned: mathLearnedItems(_missedListItems()),
             ),

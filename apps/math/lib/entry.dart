@@ -14,7 +14,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' hide XpBar;
 import 'package:shared/core/core.dart';
-import 'package:shared/exam.dart' show ExamKind, ExamQuestion, ExamScope, ExamSpec;
+import 'package:shared/exam.dart' show ExamHistoryStore, ExamKind, ExamQuestion, ExamScope, ExamSpec;
 import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_pull.dart' show ProgressPullClient;
@@ -387,7 +387,54 @@ class _MathEntryState extends State<MathEntry> {
       } catch (_) {}
     }
     if (mounted) setState(() => _kpsItems = out);
+    _loadFinalScore();
   }
+
+  /// 期末考试最近一次成绩（没考过为 null）；给首页「本册学完啦」卡显示成绩与「换题重考」。
+  int? _finalScore;
+
+  Future<void> _loadFinalScore() async {
+    final storage = widget.storage;
+    if (storage == null || !mathMidFinalEnabled) return;
+    try {
+      final spec = await loadMathExamSpec(widget.loadAsset ?? loadMathAsset);
+      final h = await ExamHistoryStore(
+        storage: storage,
+        subject: SubjectCode.math,
+        userId: widget.userId,
+        bookId: spec.bookId,
+      ).load(const ExamScope.final_());
+      final score = h.combinedScore ?? h.latest?.score;
+      if (mounted && score != _finalScore) setState(() => _finalScore = score);
+    } catch (_) {}
+  }
+
+  /// 整册 40 课的学、练、闯灯全亮（#8988 的 isVolumeDone）；题目数据还没读完时不算。
+  bool get _volumeDone {
+    if (_kpsItems.isEmpty) return false;
+    final awarded = _ledger.awardedKeys;
+    return isVolumeDone(
+      starsOf: (l) => lessonStars(
+        l,
+        awarded,
+        kpsWithItems: _kpsItems[l.unitNo] ?? const <String>{},
+      ),
+      done: _learned,
+    );
+  }
+
+  Widget _volumeDoneCard() => Padding(
+    padding: const EdgeInsets.only(bottom: 16),
+    child: VolumeDoneCard(
+      subject: 'math',
+      message: '本册学完啦！休息一下，看看远处吧。',
+      examLabel: '去期末考试',
+      onExam: () => _openMidFinal(ExamKind.final_),
+      score: _finalScore,
+      scoreLabel: _finalScore == null ? null : '期末考试 $_finalScore 分',
+      retakeLabel: '换题重考',
+    ),
+  );
 
   /// 一课「完成」＝学完且练到 1★（闯不计）；题目数据还没读完时不算。
   bool _lessonDone(LessonSpec l) {
@@ -571,7 +618,7 @@ class _MathEntryState extends State<MathEntry> {
       hasItemsOfUnit: (n) => (l) => catalogs[n]!.stepsOf(l).isNotEmpty,
     );
     if (!mounted) return;
-    nav.push(
+    await nav.push(
       MaterialPageRoute(
         builder: (ctx) => MathExamFlow(
           scope: scope,
@@ -604,6 +651,7 @@ class _MathEntryState extends State<MathEntry> {
         ),
       ),
     );
+    if (kind == ExamKind.final_) _loadFinalScore();
   }
 
   // MA-46-b：学习数据 assets/pep/g3a/learn/unitNN.json；读不到返回 null，课页不显示「学」。
@@ -707,6 +755,19 @@ class _MathEntryState extends State<MathEntry> {
   }
 
   // MA-187：基础练习、应用挑战结算后记「练/闯」事实，刷新、重启后仍在（与「学」同存）。
+  /// 记下这一课最好的一次得星（结算口径 0～3）；只增不减，随「已学/练/闯」事实键保存与上传。
+  void _markBestStars(LessonSpec lesson, int stars) {
+    if (stars <= 0) return;
+    var best = 0;
+    for (var s = 3; s >= 1; s--) {
+      if (_learned.contains(bestStarsDoneId(lesson, s))) {
+        best = s;
+        break;
+      }
+    }
+    if (stars > best) _markLearned(bestStarsDoneId(lesson, stars));
+  }
+
   void _markSettled(LessonSpec lesson, {required bool dare}) =>
       _markLearned(dare ? dareDoneId(lesson) : practiceDoneId(lesson));
 
@@ -937,7 +998,20 @@ class _MathEntryState extends State<MathEntry> {
             isLast: openNext == null,
             nextName: nextName,
             dare: dare,
-            onResult: onResult,
+            onResult: (c, t) {
+              if (t > 0) {
+                _markBestStars(
+                  lesson,
+                  mathDareStarsOverride(
+                        dare: dare,
+                        firstTryCorrect: c,
+                        total: t,
+                      ) ??
+                      settlementStars(c, t),
+                );
+              }
+              onResult?.call(c, t);
+            },
             leaveIsNext: leaveIsNext,
             onSettled:
                 kind == LessonStepKind.observe || kind == LessonStepKind.apply
@@ -1426,6 +1500,8 @@ class _MathEntryState extends State<MathEntry> {
               children: [
                 _banner(),
                 const SizedBox(height: 16),
+                if (mathMidFinalEnabled && widget.storage != null && _volumeDone)
+                  _volumeDoneCard(),
                 // 宽屏：左单元目录、右进度；窄屏：目录在上，进度卡排在目录后面。
                 TwoColumnLayout(
                   sideOnTopWhenNarrow: false,
