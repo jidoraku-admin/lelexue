@@ -98,6 +98,10 @@ void main() {
 
   testWidgets('有片：卡片在最上方，点开才播放（不自动播放），看完进第一课', (t) async {
     final fake = _Fake();
+    // 宽屏：故事卡在课卡上方（手机上先课卡、后故事，见单元页模板）。
+    t.view.physicalSize = const Size(1280, 900);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
     await t.pumpWidget(_page(_film, fake));
     await t.pumpAndSettle();
     final card = find.byKey(const Key('story-film-card'));
@@ -156,6 +160,9 @@ void main() {
         duration: Duration(seconds: 60),
       );
       await t.pumpWidget(_page(noAddr, _Fake()));
+      await t.pumpAndSettle();
+      // 手机上故事卡在课卡之后，先滚到可见再点。
+      await t.ensureVisible(find.byKey(const Key('story-film-card')));
       await t.pumpAndSettle();
       await t.tap(find.text('视视的第一个故事'));
       await t.pumpAndSettle();

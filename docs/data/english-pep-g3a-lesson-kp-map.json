@@ -181,7 +181,6 @@
        "practice": {
         "ear": [
          "english.g3.pep.u01.ch023",
-         "english.g3.pep.u01.ch031",
          "english.g3.pep.u01.lc011"
         ],
         "eye": [
@@ -191,8 +190,7 @@
         ],
         "mouth": [
          "english.g3.pep.u01.ch014",
-         "english.g3.pep.u01.ch025",
-         "english.g3.pep.u01.ch032"
+         "english.g3.pep.u01.ch025"
         ],
         "hand": [
          "english.g3.pep.u01.ch026",
@@ -234,14 +232,10 @@
        },
        "practice": {
         "Listen!": [
-         "english.g3.pep.u01.ch031",
-         "english.g3.pep.u01.ch033",
-         "english.g3.pep.u01.ch034"
+         "english.g3.pep.u01.ch031"
         ],
         "Smile!": [
-         "english.g3.pep.u01.ch031",
-         "english.g3.pep.u01.ch032",
-         "english.g3.pep.u01.ch034"
+         "english.g3.pep.u01.ch032"
         ],
         "Bye": [
          "english.g3.pep.u01.ch001",
@@ -286,19 +280,16 @@
          "english.g3.pep.u01.ch033"
         ],
         "Point to your ear": [
-         "english.g3.pep.u01.ch023",
-         "english.g3.pep.u01.ch031"
+         "english.g3.pep.u01.ch023"
         ],
         "Point to your mouth": [
-         "english.g3.pep.u01.ch025",
-         "english.g3.pep.u01.ch032"
+         "english.g3.pep.u01.ch025"
         ],
         "Wave your hand": [
          "english.g3.pep.u01.ch026"
         ],
         "Wave your arm": [
-         "english.g3.pep.u01.ch029",
-         "english.g3.pep.u01.ch034"
+         "english.g3.pep.u01.ch029"
         ]
        },
        "status": "covered",
@@ -3685,14 +3676,12 @@
          "explain:u5-b"
         ],
         "white": [
-         "u5-a",
          "u5-b",
          "u5-c",
          "cards",
          "explain:u5-c"
         ],
         "black": [
-         "u5-a",
          "u5-b",
          "u5-c",
          "cards",

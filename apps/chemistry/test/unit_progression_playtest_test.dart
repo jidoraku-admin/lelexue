@@ -41,6 +41,7 @@ void main() {
     // 应用、迁移选择题已换成倒水分类（C-IN-109）：第一单元不再有 2★/3★ 选择题入口。
     await findInEntry(tester, find.textContaining('倒水分类：生活中的变化（迁移关）'));
     // C-IN-316：知识点细分后，部分细点玩法作答不足 5 次，2★ 三选一入口保留，补题/补玩法后再撤。
+    await findInEntry(tester, find.textContaining('应用 2★ · 物理变化与化学变化'));
     expect(find.textContaining('应用 2★ · 物理变化与化学变化'), findsOneWidget);
     // 「认识 1★」三选一已被动手玩法覆盖，不再单列入口。
     expect(find.text('认识 1★ · 物理变化与化学变化'), findsNothing);
@@ -70,8 +71,11 @@ void main() {
     await findInEntry(tester, find.byKey(const Key('chem-progress')));
     expect(find.text('已开放 2 / 7 个单元；本单元知识点全部达到 1★ 后开放下一单元'), findsOneWidget);
     await findInEntry(tester, find.textContaining('倒水分类：生活中的变化（迁移关）'));
-    await findInEntry(tester, find.byKey(const Key('chem-lesson-u02.l1')));
+    // 第三单元仍锁着的提示在科目页；第二单元已开放，能进到单元页看到它的课。
+    await findInEntry(tester, find.byKey(const Key('chem-unit-3-hint')));
     expect(find.byKey(const Key('chem-unit-3-hint')), findsOneWidget);
+    await findInEntry(tester, find.byKey(const Key('chem-lesson-u02.l1')));
+    expect(find.byKey(const Key('chem-lesson-u02.l1')), findsOneWidget);
 
     // 重进入口：进度保留。
     await tester.pumpWidget(const SizedBox());

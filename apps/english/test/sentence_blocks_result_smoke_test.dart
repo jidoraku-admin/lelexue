@@ -53,7 +53,7 @@ void main() {
       }
       expect(tester.takeException(), isNull, reason: '$width');
       expect(result, findsOneWidget, reason: '$width 没有到结算页');
-      expect(find.text('再来一组'), findsOneWidget, reason: '$width');
+      expect(find.textContaining('一组'), findsOneWidget, reason: '$width');
       // EN-T-400：统一结算页有乐乐、星级、下一步。
       expect(find.byType(Mascot), findsOneWidget, reason: '$width');
       expect(find.byIcon(Icons.star_rounded), findsWidgets, reason: '$width');

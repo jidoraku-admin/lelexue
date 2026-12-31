@@ -23,7 +23,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('这个单元学了 0 / 3 课'), findsOneWidget);
+      expect(find.text('已完成 0 / 3 课'), findsOneWidget);
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('goldens/unit_page_learned_$tag.png'),

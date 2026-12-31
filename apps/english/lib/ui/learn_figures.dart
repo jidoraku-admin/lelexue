@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/english_assets.dart';
-import 'textbook_activity_figures.dart';
 
 /// 「学」页里需要精确、带文字的配图（代码画，不靠图片）：对话气泡、思维导图、家庭树、混色、
 /// 色块、身体部位、7:00 钟面。按「课号 + 屏号（从 1 数）」取，没有就返回 null，走原来的配图。
@@ -259,60 +258,138 @@ class FamilyTreeFigure extends StatelessWidget {
     'me': 'me',
     'brother': 'brother',
     'sister': 'sister',
-    'cousin': 'cousin',
+    'cousin': 'boy', // 一个人；专画头像到位后换
   };
+
+  /// 每个人的位置：横向占宽度的比例，纵向第几行。
+  static const _pos = <String, (double, int)>{
+    'grandfather': (0.17, 0),
+    'grandmother': (0.57, 0),
+    'father': (0.125, 1),
+    'mother': (0.375, 1),
+    'uncle': (0.625, 1),
+    'aunt': (0.875, 1),
+    'me': (0.06, 2),
+    'brother': (0.26, 2),
+    'sister': (0.46, 2),
+    'cousin': (0.75, 2),
+  };
+
+  /// 夫妻（画横线）与各自的孩子（从夫妻线中点往下分叉）。
+  static const _couples = <(String, String, List<String>)>[
+    ('grandfather', 'grandmother', ['father', 'uncle']),
+    ('father', 'mother', ['me', 'brother', 'sister']),
+    ('uncle', 'aunt', ['cousin']),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),
-        child: Column(
-          key: const Key('figure-family-tree'),
-          children: [
-            for (var r = 0; r < rows.length; r++) ...[
-              if (r > 0) const _Trunk(),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final w = c.maxWidth;
+            final narrow = w < 420;
+            final av = narrow ? 44.0 : 52.0;
+            final rowGap = narrow ? 104.0 : 116.0;
+            final cw = narrow ? 84.0 : 112.0;
+            Offset top(String n) {
+              final p = _pos[n]!;
+              return Offset(p.$1 * w, p.$2 * rowGap);
+            }
+
+            return SizedBox(
+              key: const Key('figure-family-tree'),
+              width: w,
+              height: 2 * rowGap + av + 36,
+              child: Stack(
+                clipBehavior: Clip.none,
                 children: [
-                  for (final w in rows[r])
-                    Column(
-                      children: [
-                        _avatar(avatarOf[w]!, 52),
-                        const SizedBox(height: 2),
-                        Text(
-                          w,
-                          style: _ts(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            color: LxColors.text,
+                  Positioned.fill(
+                    child: CustomPaint(
+                      painter: _TreeLinesPainter(
+                        tops: {for (final n in _pos.keys) n: top(n)},
+                        couples: _couples,
+                        avatar: av,
+                        rowGap: rowGap,
+                      ),
+                    ),
+                  ),
+                  for (final n in _pos.keys)
+                    Positioned(
+                      left: top(n).dx - cw / 2,
+                      top: top(n).dy,
+                      width: cw,
+                      child: Column(
+                        children: [
+                          _avatar(avatarOf[n]!, av),
+                          const SizedBox(height: 2),
+                          Text(
+                            n,
+                            maxLines: 1,
+                            softWrap: false,
+                            overflow: TextOverflow.visible,
+                            style: _ts(
+                              fontSize: narrow ? 12 : 15,
+                              fontWeight: FontWeight.w700,
+                              color: LxColors.text,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                 ],
               ),
-            ],
-          ],
+            );
+          },
         ),
       ),
     );
   }
 }
 
-class _Trunk extends StatelessWidget {
-  const _Trunk();
+class _TreeLinesPainter extends CustomPainter {
+  _TreeLinesPainter({
+    required this.tops,
+    required this.couples,
+    required this.avatar,
+    required this.rowGap,
+  });
+  final Map<String, Offset> tops;
+  final List<(String, String, List<String>)> couples;
+  final double avatar;
+  final double rowGap;
+
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      Container(width: 3, height: 10, color: const Color(0xFF8D6E63)),
-      FractionallySizedBox(
-        widthFactor: 0.7,
-        child: Container(height: 3, color: const Color(0xFF8D6E63)),
-      ),
-      Container(width: 3, height: 6, color: const Color(0xFF8D6E63)),
-    ],
-  );
+  void paint(Canvas canvas, Size size) {
+    final line = Paint()
+      ..color = const Color(0xFF8D6E63)
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round;
+    final half = avatar / 2;
+    for (final (a, b, kids) in couples) {
+      final pa = tops[a]!;
+      final pb = tops[b]!;
+      final cy = pa.dy + half;
+      // 夫妻：头像之间一条横线。
+      canvas.drawLine(Offset(pa.dx + half, cy), Offset(pb.dx - half, cy), line);
+      final mid = (pa.dx + pb.dx) / 2;
+      final bus = pa.dy + rowGap - 14;
+      canvas.drawLine(Offset(mid, cy), Offset(mid, bus), line);
+      final xs = [for (final k in kids) tops[k]!.dx];
+      final lo = [mid, ...xs].reduce(min);
+      final hi = [mid, ...xs].reduce(max);
+      canvas.drawLine(Offset(lo, bus), Offset(hi, bus), line);
+      for (final k in kids) {
+        final pk = tops[k]!;
+        canvas.drawLine(Offset(pk.dx, bus), Offset(pk.dx, pk.dy), line);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _TreeLinesPainter old) => false;
 }
 
 /// 混色图：红 + 蓝 = 紫。
@@ -481,16 +558,14 @@ class _PartsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget one(String who, String part, String label) => SizedBox(
-      width: 104,
+    Widget one(String who, String label) => SizedBox(
+      width: 100,
       child: Column(
         children: [
           SizedBox(
-            width: 104,
-            height: 65,
-            child: FittedBox(
-              child: PartsFigure(who: who, part: part),
-            ),
+            width: 92,
+            height: 92,
+            child: CustomPaint(painter: _LearnPartsPainter(who)),
           ),
           Text(
             label,
@@ -504,16 +579,168 @@ class _PartsRow extends StatelessWidget {
       child: Wrap(
         key: const Key('figure-parts'),
         alignment: WrapAlignment.center,
-        spacing: 12,
-        runSpacing: 8,
+        spacing: 8,
+        runSpacing: 6,
         children: [
-          one('bee', 'legs', 'bee\n6 legs'),
-          one('spider', 'legs', 'spider\n8 legs'),
-          one('child', 'eyes', 'child\n2 eyes'),
+          one('bee', 'bee\n6 legs'),
+          one('spider', 'spider\n8 legs'),
+          one('child', 'child\n2 eyes'),
         ],
       ),
     );
   }
+}
+
+/// 学页身体部位图：蜜蜂（6 条腿都长在胸部）、蜘蛛（8 条腿长在头胸部）、
+/// 孩子（有头、胳膊、手、腿、鞋，眼睛用橙圈标出）。画在 150×150 的方格里。
+class _LearnPartsPainter extends CustomPainter {
+  _LearnPartsPainter(this.who);
+  final String who;
+
+  static const _hi = Color(0xFFFB8C00);
+  static const _dark = Color(0xFF37474F);
+
+  Paint _stroke(Color c, double w) => Paint()
+    ..color = c
+    ..strokeWidth = w
+    ..strokeCap = StrokeCap.round
+    ..style = PaintingStyle.stroke;
+  Paint _fill(Color c) => Paint()..color = c;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 150, size.height / 150);
+    switch (who) {
+      case 'bee':
+        _bee(canvas);
+      case 'spider':
+        _spider(canvas);
+      default:
+        _child(canvas);
+    }
+    canvas.restore();
+  }
+
+  void _bee(Canvas canvas) {
+    // 头在左，胸在中，腹在右；六条腿都从胸的下沿长出来（每侧前、中、后各一条）。
+    const thorax = Offset(62, 78);
+    final legs = _stroke(_hi, 5);
+    for (var i = 0; i < 3; i++) {
+      final x = 50.0 + i * 12;
+      final foot = Offset(x + (i - 1) * 14, 128);
+      canvas.drawLine(Offset(x, 94), Offset(x + (i - 1) * 4, 112), legs);
+      canvas.drawLine(Offset(x + (i - 1) * 4, 112), foot, legs);
+      // 另一侧的腿稍错开，看上去是六条。
+      final x2 = x + 8;
+      canvas.drawLine(Offset(x2, 94), Offset(x2 + (i - 1) * 4, 110), legs);
+      canvas.drawLine(
+        Offset(x2 + (i - 1) * 4, 110),
+        Offset(x2 + (i - 1) * 14, 126),
+        legs,
+      );
+    }
+    // 翅膀
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(66, 42), width: 26, height: 44),
+      _fill(const Color(0xFF90CAF9).withValues(alpha: 0.75)),
+    );
+    // 腹（有条纹）、胸、头
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(106, 82), width: 66, height: 46),
+      _fill(const Color(0xFFFDD835)),
+    );
+    for (final dx in [98.0, 112.0, 124.0]) {
+      canvas.drawLine(
+        Offset(dx, 64),
+        Offset(dx, 100),
+        _stroke(const Color(0xFF212121), 5),
+      );
+    }
+    canvas.drawCircle(thorax, 22, _fill(const Color(0xFFFFC107)));
+    canvas.drawCircle(const Offset(30, 74), 14, _fill(const Color(0xFF424242)));
+    canvas.drawCircle(const Offset(26, 70), 3, _fill(Colors.white));
+    canvas.drawLine(
+      const Offset(26, 62),
+      const Offset(20, 46),
+      _stroke(const Color(0xFF424242), 3),
+    );
+    canvas.drawLine(
+      const Offset(34, 62),
+      const Offset(38, 46),
+      _stroke(const Color(0xFF424242), 3),
+    );
+  }
+
+  void _spider(Canvas canvas) {
+    const c = Offset(75, 78);
+    final legs = _stroke(_hi, 4.5);
+    for (var i = 0; i < 8; i++) {
+      final side = i.isEven ? -1.0 : 1.0;
+      final k = i ~/ 2; // 0..3
+      final y0 = 68.0 + k * 6;
+      final knee = Offset(c.dx + side * 34, 44.0 + k * 22);
+      final foot = Offset(c.dx + side * 58, 70.0 + k * 22);
+      canvas.drawLine(Offset(c.dx + side * 10, y0), knee, legs);
+      canvas.drawLine(knee, foot, legs);
+    }
+    canvas.drawCircle(const Offset(75, 100), 20, _fill(_dark));
+    canvas.drawCircle(c, 14, _fill(_dark));
+    canvas.drawCircle(const Offset(70, 74), 2.5, _fill(Colors.white));
+    canvas.drawCircle(const Offset(80, 74), 2.5, _fill(Colors.white));
+  }
+
+  void _child(Canvas canvas) {
+    const skin = Color(0xFFFFCC80);
+    const shirt = Color(0xFF42A5F5);
+    // 腿和鞋
+    final leg = _stroke(const Color(0xFF5C6BC0), 9);
+    canvas.drawLine(const Offset(65, 96), const Offset(63, 130), leg);
+    canvas.drawLine(const Offset(85, 96), const Offset(87, 130), leg);
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(59, 135), width: 22, height: 10),
+      _fill(const Color(0xFF6D4C41)),
+    );
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(91, 135), width: 22, height: 10),
+      _fill(const Color(0xFF6D4C41)),
+    );
+    // 胳膊和手
+    final arm = _stroke(shirt, 8);
+    canvas.drawLine(const Offset(54, 68), const Offset(34, 94), arm);
+    canvas.drawLine(const Offset(96, 68), const Offset(116, 94), arm);
+    canvas.drawCircle(const Offset(32, 98), 6, _fill(skin));
+    canvas.drawCircle(const Offset(118, 98), 6, _fill(skin));
+    // 身体
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(52, 60, 46, 42),
+        const Radius.circular(12),
+      ),
+      _fill(shirt),
+    );
+    // 头：头发、脸、眼睛（橙圈）、嘴
+    canvas.drawCircle(const Offset(75, 34), 24, _fill(const Color(0xFF5D4037)));
+    canvas.drawCircle(const Offset(75, 38), 21, _fill(skin));
+    for (final dx in [-8.0, 8.0]) {
+      canvas.drawCircle(Offset(75 + dx, 36), 8.5, _stroke(_hi, 3));
+      canvas.drawCircle(
+        Offset(75 + dx, 36),
+        3.5,
+        _fill(const Color(0xFF212121)),
+      );
+    }
+    canvas.drawArc(
+      Rect.fromCenter(center: const Offset(75, 46), width: 14, height: 9),
+      0.2,
+      2.7,
+      false,
+      _stroke(const Color(0xFFD84315), 2.5),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _LearnPartsPainter old) => old.who != who;
 }
 
 /// 带共通字体族的文字样式（所有 TextStyle 都要带字体族）。

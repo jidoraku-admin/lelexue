@@ -34,7 +34,10 @@ void main() {
     expect(unitLearnedLabel(3, 3), '这个单元学了 3 / 3 课');
   });
 
-  testWidgets('单元页：已学 0 / 3 课，点进重点句型页并列出全部句型', (tester) async {
+  testWidgets('单元页：已完成 0 / 3 课，点进重点句型页并列出全部句型', (tester) async {
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     SpeechPlayer.enabled = false;
     await tester.pumpWidget(
@@ -43,7 +46,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('这个单元学了 0 / 3 课'), findsOneWidget);
+    expect(find.text('已完成 0 / 3 课'), findsOneWidget);
     final open = find.byKey(const ValueKey<String>('open-unit-sentences'));
     await tester.ensureVisible(open);
     await tester.tap(open);
@@ -78,6 +81,9 @@ void main() {
   });
 
   testWidgets('重点句型页：每条有「拼一拼」时点进只练该句型', (tester) async {
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     SpeechPlayer.enabled = false;
     await tester.pumpWidget(
@@ -133,6 +139,9 @@ void main() {
   });
 
   testWidgets('重点句型页：每条都有「听」按钮，点句子也会读', (tester) async {
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     SpeechPlayer.enabled = false;
     await tester.pumpWidget(

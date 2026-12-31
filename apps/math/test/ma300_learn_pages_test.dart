@@ -79,7 +79,9 @@ void _size(WidgetTester t, double w, double h) {
 
 void main() {
   for (final (w, h) in [(360.0, 640.0), (1905.0, 840.0)]) {
-    testWidgets('朗读：小检查屏读题干和选项，要点屏读每一条（${w.toInt()}×${h.toInt()}）', (t) async {
+    testWidgets('朗读：小检查屏只读题干不读选项，要点屏读每一条（${w.toInt()}×${h.toInt()}）', (
+      t,
+    ) async {
       _size(t, w, h);
       final sp = _Speaker();
       await t.pumpWidget(_learn(sp));
@@ -87,8 +89,9 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('learn-speaker')));
       expect(sp.said.last, contains('从上面看正方体是什么？'));
-      expect(sp.said.last, contains('正方形'));
-      expect(sp.said.last, contains('圆形'));
+      expect(sp.said.last, isNot(contains('正方形')));
+      expect(sp.said.last, isNot(contains('圆形')));
+      expect(sp.said.last, isNot(contains('选项')));
       // 选对后进入要点屏
       await t.tap(find.byKey(const Key('learn-option-0')));
       await t.pumpAndSettle();

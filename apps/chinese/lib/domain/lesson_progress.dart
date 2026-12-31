@@ -33,9 +33,14 @@ int lessonStars(List<int> stepStars) {
 /// 单元星级：各课星级的平均向下取整。
 int unitStarsOf(List<int> lessonStarList) => lessonStars(lessonStarList);
 
-/// CH-163：单元页顶部「这个单元学了 N / M 课」（与英语 EN-T-453 同一说法）。
+/// CH-163：单元页顶部「已完成 N / M 课」（与英语 EN-T-453 同一说法）。
 /// 只说已学，不倒计时、不提落后、不排名。
-String unitLearnedLabel(int learned, int total) => '这个单元学了 $learned / $total 课';
+String unitLearnedLabel(int completed, int total) =>
+    '已完成 $completed / $total 课';
+
+/// 课「已完成」：学完且练到 1 星（不要求闯）。数据不全时（别的单元）以练过任一步为近似。
+bool lessonCompleted({required bool learned, required bool practiced}) =>
+    learned && practiced;
 
 /// CH-163：课学完＝学、练、闯都过；汉字工坊入口关闭时没有「闯」可玩，学且练过即算。
 bool lessonFinished({

@@ -9,11 +9,7 @@ import 'asset_paths.dart';
 List<String> gardenCardsAssetKeys({
   String edition = defaultChineseEdition,
   String volume = defaultChineseVolume,
-}) => chineseVolumeFileKeys(
-  'garden-cards',
-  edition: edition,
-  volume: volume,
-);
+}) => chineseVolumeFileKeys('garden-cards', edition: edition, volume: volume);
 
 /// 一栏的任务与方法。
 class GardenColumnCard {

@@ -559,7 +559,7 @@ class LxIconButton extends StatelessWidget {
 
 /// 进度显示用：已学 N / M（不出现「落后」「未完成」，§8）。
 String lxProgressText(int done, int total) =>
-    total <= 0 ? '还没开始' : '已学 $done / $total 课';
+    total <= 0 ? '还没开始' : '已完成 $done / $total 课';
 
 /// 首页与成长页学科卡：渐变底、白字科名、当前单元、进度条、右下插画槽。
 class SubjectGradientCard extends StatelessWidget {
@@ -1000,9 +1000,17 @@ class UnitTile extends StatelessWidget {
     this.stars,
     this.current = false,
     this.lights,
+    this.detail,
+    this.fullWidth = false,
     this.lightsApplicable,
     this.unlockAll = lessonUnlockAllBuild,
   });
+
+  /// true：不按 [maxRowWidth] 封顶，铺满所在列（放在双栏的左栏里时用）。
+  final bool fullWidth;
+
+  /// 副行文字（如「已完成 2 / 3 课」）；不为空时代替默认的「N 课 · 状态」。
+  final String? detail;
 
   /// [学, 练, 闯] 三盏灯各自是否存在（来自 LessonLampState.applicableFlags）；
   /// 不存在的灯整个不画（如没有闯的课只显示学、练两盏）。null＝全部存在。
@@ -1073,10 +1081,11 @@ class UnitTile extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  [
-                    if (lessonCount != null) '$lessonCount 课',
-                    _statusText,
-                  ].join(' · '),
+                  detail ??
+                      [
+                        if (lessonCount != null) '$lessonCount 课',
+                        _statusText,
+                      ].join(' · '),
                   style: const TextStyle(
                     fontSize: 14,
                     color: LxColors.textSecondary,
@@ -1121,7 +1130,7 @@ class UnitTile extends StatelessWidget {
     final row = locked ? Opacity(opacity: 0.55, child: card) : card;
     // 宽屏行宽 ≤560，状态标签紧随标题，文字与标签间距不超过 48。
     return LayoutBuilder(
-      builder: (context, c) => c.maxWidth <= maxRowWidth
+      builder: (context, c) => fullWidth || c.maxWidth <= maxRowWidth
           ? row
           : Align(
               alignment: Alignment.centerLeft,
@@ -1442,6 +1451,7 @@ class LessonScaffold extends StatelessWidget {
     this.report,
     this.onPhaseSelect,
     this.hiddenPhases = const {},
+    this.progressTrailing,
     this.contentMaxWidth,
   });
 
@@ -1451,6 +1461,10 @@ class LessonScaffold extends StatelessWidget {
 
   /// 本课不存在的环节序号（如没有闯：{2}）。登记了 [LessonPhaseNav] 时以其 states 为准。
   final Set<int> hiddenPhases;
+
+  /// 进度条右侧「第 N / M 题」后面的插槽（如「跳到要点」小按钮）；null 不显示，默认外观不变。
+  /// 只在有进度条（[total] > 0）时显示。
+  final Widget? progressTrailing;
 
   /// 页头进度「第 N / M ▢」里的量词（题、屏、组、关…）。进度只在页头画一处，页内不再重复。
   final String stepUnit;
@@ -1572,6 +1586,10 @@ class LessonScaffold extends StatelessWidget {
                           color: LxColors.textSecondary,
                         ),
                       ),
+                      if (progressTrailing != null) ...[
+                        const SizedBox(width: 8),
+                        progressTrailing!,
+                      ],
                     ],
                   ),
                 ),

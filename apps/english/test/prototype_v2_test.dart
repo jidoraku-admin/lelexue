@@ -30,8 +30,14 @@ Future<void> openUnit1(WidgetTester tester) async {
     findsOneWidget,
     reason: '单元列表应已加载',
   );
+  await tester.ensureVisible(find.text('Unit 1 Making friends'));
+  await tester.pump();
   await tester.tap(find.text('Unit 1 Making friends'));
   await tester.pumpAndSettle(const Duration(seconds: 1));
+  await tester.scrollUntilVisible(
+    find.byKey(const ValueKey<String>('open-unit-overview')),
+    300,
+  );
   await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
   await settle(tester);
 }

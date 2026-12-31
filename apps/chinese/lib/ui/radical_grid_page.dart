@@ -16,14 +16,16 @@ import 'package:shared/widgets/widgets.dart'
     show
         ChoiceState,
         ChoiceTile,
+        FeedbackSheet,
         LessonScaffold,
         LxColors,
-        SettlementLearnedItem,
-        SettlementPanel;
+        SettlementLearnedItem;
 
 import '../domain/streak.dart';
 import 'learn_page.dart';
 import '../feedback_entry.dart';
+import 'reveal_on_show.dart';
+import 'chinese_settlement.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
@@ -120,49 +122,61 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
       step: _engine.caughtCount,
       total: widget.config.targets.length,
       onClose: widget.onExit ?? () => Navigator.of(context).maybePop(),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Text(
-              widget.question,
-              style: const TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w600,
-                color: LxColors.text,
+      // 结算页占满本页、按钮固定在底栏；没做完是题目和格子。
+      body: _engine.finished
+          ? _result()
+          : Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  Text(
+                    widget.question,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w600,
+                      color: LxColors.text,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '还可以试 ${_engine.lives} 次，已找到 ${_engine.caughtCount}/${widget.config.targets.length}',
+                    key: const ValueKey('pick-status'),
+                    style: const TextStyle(color: LxColors.textSecondary),
+                  ),
+                  if (!_wrongNow)
+                    Text(
+                      _feedback,
+                      key: const ValueKey('pick-feedback'),
+                      style: const TextStyle(color: LxColors.text),
+                    ),
+                  const SizedBox(height: 12),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _grid(context),
+                          // 讲解框在格子（题卡）下面、同宽，随内容滚动，按钮完整可见。
+                          if (_wrongNow && !_engine.finished) ...[
+                            const SizedBox(height: 16),
+                            RevealOnShow(
+                              child: FeedbackSheet.explain(
+                                key: const ValueKey('pick-feedback'),
+                                message: _feedback,
+                                onContinue: () =>
+                                    setState(() => _wrongNow = false),
+                              ),
+                            ),
+                            const BackToLearnButton(kind: 'char'),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 8),
-            Text(
-              '还可以试 ${_engine.lives} 次，已找到 ${_engine.caughtCount}/${widget.config.targets.length}',
-              key: const ValueKey('pick-status'),
-              style: const TextStyle(color: LxColors.textSecondary),
-            ),
-            Text(
-              _feedback,
-              key: const ValueKey('pick-feedback'),
-              style: const TextStyle(color: LxColors.text),
-            ),
-            if (_wrongNow && !_engine.finished)
-              const BackToLearnButton(kind: 'char'),
-            const SizedBox(height: 12),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    _grid(context),
-                    if (_engine.finished) ...[
-                      const SizedBox(height: 16),
-                      _result(),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 
@@ -192,13 +206,10 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
 
   Widget _result() {
     return Column(
-      mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox(
-          height: 480,
-          child: SettlementPanel(
+        Expanded(
+          child: chineseSettlement(
             key: const ValueKey('pick-settlement'),
-            completed: _engine.won,
             firstTryCorrect: _engine.won
                 ? (widget.config.targets.length - _wrong.length).clamp(
                     0,
@@ -206,6 +217,7 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
                   )
                 : 0,
             total: widget.config.targets.length,
+            learnedTitle: '这一局学到了什么',
             learned: [
               for (final t in widget.config.targets)
                 SettlementLearnedItem(
@@ -216,11 +228,7 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
                 ),
             ],
             onReplay: () => setState(_begin),
-            // 小屏不并排两个次按钮（「再玩一组」会被截断），改全宽按钮＋小字返回链接。
-            backAsLink: MediaQuery.sizeOf(context).width < 600,
-            onNext:
-                widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
-            onBackToLesson:
+            onForward:
                 widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
           ),
         ),

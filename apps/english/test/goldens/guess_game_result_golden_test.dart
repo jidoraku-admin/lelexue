@@ -30,7 +30,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
       expect(intro, findsOneWidget, reason: '$width 整屏空白：没有玩法说明');
-      final done = find.text('再来一组');
+      final done = find.textContaining('一组');
       // 固定答案是第 0 张卡（ear）：直接点它猜中。
       await tester.tap(find.byKey(const Key('guess-card-ear')));
       await tester.pump(const Duration(milliseconds: 100));

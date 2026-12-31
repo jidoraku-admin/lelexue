@@ -171,17 +171,29 @@ class _GasPainter extends CustomPainter {
       outlet = _heatGenerator(canvas, w, h);
     }
     _collectorScene(canvas, w, h, outlet);
-    drawLabel(canvas, gas.name, Offset(w * .04, h * .07), size: h * .075, bold: true, anchor: -1);
+    drawLabel(canvas, gas.name, Offset(w * .04, h * .07), size: h * .07, bold: true, anchor: -1);
   }
 
   Offset _flaskGenerator(Canvas canvas, double w, double h) {
     final fl = Rect.fromLTWH(w * .1, h * .52, w * .24, h * .4);
     drawConical(canvas, fl, liquid: .42);
     // 固体药品
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(fl.center.dx, fl.bottom - fl.height * .06), width: fl.width * .5, height: fl.height * .09),
-      fillP(gas.formula == 'H₂' ? const Color(0xFF8C98A8) : const Color(0xFFF2EFE6)),
-    );
+    // 块状固体（石灰石、锌粒）：几块不规则的碎块，带描边
+    final chunk = gas.formula == 'H₂' ? const Color(0xFF8C98A8) : const Color(0xFFE9E4D6);
+    final cy = fl.bottom - fl.height * .075;
+    final u = fl.width * .09;
+    for (final (dx, dy, sc) in const [(-2.2, 0.0, 1.0), (-.8, -.5, 1.2), (.7, 0.0, 1.0), (2.1, .1, .85), (-.1, .45, .8)]) {
+      final c = Offset(fl.center.dx + dx * u, cy + dy * u);
+      final path = Path()
+        ..moveTo(c.dx - u * sc, c.dy + u * .5 * sc)
+        ..lineTo(c.dx - u * .7 * sc, c.dy - u * .6 * sc)
+        ..lineTo(c.dx + u * .2 * sc, c.dy - u * .8 * sc)
+        ..lineTo(c.dx + u * sc, c.dy - u * .1 * sc)
+        ..lineTo(c.dx + u * .8 * sc, c.dy + u * .6 * sc)
+        ..close();
+      canvas.drawPath(path, fillP(chunk));
+      canvas.drawPath(path, strokeP(const Color(0xFF8A8576), 1.2));
+    }
     // 气泡
     for (var i = 0; i < 4; i++) {
       canvas.drawCircle(Offset(fl.center.dx + (i - 1.5) * fl.width * .1, fl.bottom - fl.height * (.14 + .06 * i)), 2.5, strokeP(Colors.white, 1.2));
@@ -205,7 +217,7 @@ class _GasPainter extends CustomPainter {
       ..close();
     canvas.drawPath(cone, fillP(const Color(0x55A9D8F2)));
     canvas.drawPath(cone, strokeP(kGlass, 2));
-    drawLabel(canvas, '长颈漏斗', Offset(fx - w * .045, h * .16), size: h * .052, anchor: 1);
+    drawLabel(canvas, '长颈漏斗', Offset(fx + w * .05, h * .17), size: h * .052, anchor: -1);
     if (funnelAbove) {
       // 气体从漏斗里跑出去
       for (var i = 0; i < 3; i++) {
@@ -214,7 +226,8 @@ class _GasPainter extends CustomPainter {
     }
     // 导管：从塞子右侧出来
     final o = Offset(fl.center.dx + neckW * .2, h * .44);
-    canvas.drawLine(Offset(o.dx, fl.top), o, strokeP(kGlass, 2.2));
+    // 导管只在塞子下面露出一小段（课本图 6-19），向上穿出塞子再弯向集气瓶
+    canvas.drawLine(Offset(o.dx, fl.top + neckW * .25 + h * .03), o, strokeP(kGlass, 2.2));
     return o;
   }
 
@@ -266,7 +279,19 @@ class _GasPainter extends CustomPainter {
       case Collector.upAir:
         canvas.drawLine(outlet, Offset(jarX, outlet.dy), tubeP);
         canvas.drawLine(Offset(jarX, outlet.dy), Offset(jarX, jarBot - h * .06), tubeP);
+        // 水平段中间接一节乳胶管（深色），课本图 6-19 如此画
+        final hoseX = (outlet.dx + jarX) / 2;
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(hoseX, outlet.dy), width: w * .06, height: 7), const Radius.circular(3)),
+          fillP(const Color(0xFF4A5A6E)),
+        );
         _jarOpenUp(canvas, jar);
+        // 玻璃片只盖住一部分瓶口，留出导管的位置
+        canvas.drawLine(
+          Offset(jarX + jarW * .1, jarTop - 1.5),
+          Offset(jar.right + jarW * .05, jarTop - 1.5),
+          strokeP(const Color(0xFF9FB4C8), 3),
+        );
         _airDots(canvas, jar, fill, fromBottom: true);
         _stack(canvas, jar, mol, ms, ok ? fill : 0, fromBottom: true);
         if (!ok) _escape(canvas, Offset(jarX, jarTop), up: true);
@@ -376,7 +401,7 @@ class _GasPainter extends CustomPainter {
         final y = fromBottom
             ? jar.bottom - jar.height * (.1 + r * .2)
             : jar.top + jar.height * (.1 + r * .2);
-        drawMol(canvas, mol, Offset(jar.center.dx + dx * jar.width, y), s);
+        drawMol(canvas, mol, Offset(jar.center.dx + dx * jar.width, y), s * .62);
       }
     }
   }

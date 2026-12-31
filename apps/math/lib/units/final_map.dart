@@ -7,7 +7,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../feedback/math_feedback.dart';
-import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import '../unit01/judge.dart' show isValidKnowledgePointId;
 
@@ -163,20 +162,24 @@ class FinalMapPage extends StatefulWidget {
     this.onVolumeDone,
     this.onBackToLearn,
     this.title = '期末闯关',
-    this.intro = '期末闯关地图：挑一关，慢慢来。',
+    this.bannerText,
+    this.scene,
+    this.stageTitle,
     this.doneText = '本册学完啦！休息一下，看看远处吧。',
-    this.stageLabels,
   });
   final String title;
 
-  /// 地图页顶部的一句话说明（课内「闯一闯」用本课口径，不再写「期末」）。
-  final String intro;
+  /// 横幅上的话；为空时按 [title] 写。
+  final String? bannerText;
+
+  /// 横幅与大卡配的场景图；为空时用第 7 单元图。
+  final Widget? scene;
+
+  /// 每关「玩什么」的短标题；为空时只写「第 N 关」。
+  final String Function(MapStage stage)? stageTitle;
 
   /// 全部小关通过后的一句话（期末用「本册学完啦」，课内闯关换成本课口径）。
   final String doneText;
-
-  /// 每一关的名字（与 [stages] 一一对应）；没有就只写「第 N 关」。
-  final List<String>? stageLabels;
   final List<MapStage> stages;
   final Widget Function(
     BuildContext context,
@@ -220,65 +223,322 @@ class _FinalMapPageState extends State<FinalMapPage> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final all = _passed.length == widget.stages.length;
-    return Scaffold(
-      appBar: AppBar(
-        leading: const MathBackButton(),
-        title: Text(widget.title),
-        actions: [MathFeedback.forGame(gameId: 'final-map')],
-      ),
-      body: SafeArea(
-        child: MathContentWidth(
-          child: ListView(
+  String _stageName(int i) {
+    final stage = widget.stages[i];
+    final what = widget.stageTitle?.call(stage);
+    final base = what == null ? '第 ${i + 1} 关' : '第 ${i + 1} 关 · $what';
+    if (_passed.contains(stage.id)) return '$base（已通过）';
+    return _failed.contains(stage.id) ? '$base（还没过，再试一次）' : base;
+  }
+
+  /// 只有一两关时用大卡：配场景图，标题写明玩什么，不空着半屏。
+  Widget _bigStageCard(int i, Color color, bool wide) {
+    final stage = widget.stages[i];
+    final passed = _passed.contains(stage.id);
+    return LxCard(
+      key: Key('map-stage-${stage.id}'),
+      outlineColor: passed ? LxColors.correct : null,
+      outlineWidth: 2,
+      padding: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
             padding: const EdgeInsets.all(16),
-            children: [
-              Text(widget.intro),
-              const SizedBox(height: 12),
-              for (var i = 0; i < widget.stages.length; i++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: LxCard(
-                    key: Key('map-stage-${widget.stages[i].id}'),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            '第 ${i + 1} 关'
-                            '${widget.stageLabels == null ? '' : '：${widget.stageLabels![i]}'}'
-                            '${_passed.contains(widget.stages[i].id)
-                                ? ' 已通过'
-                                : _failed.contains(widget.stages[i].id)
-                                ? ' 还没过，再试一次'
-                                : ''}',
-                          ),
-                        ),
-                        LxButton.secondary(
-                          label: _passed.contains(widget.stages[i].id)
-                              ? '再玩一次'
-                              : '去闯关',
-                          expand: false,
-                          onPressed: () => _open(widget.stages[i]),
-                        ),
-                      ],
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    _stageName(i),
+                    style: TextStyle(
+                      fontSize: wide ? 22 : 18,
+                      fontWeight: FontWeight.w800,
+                      color: LxColors.text,
                     ),
                   ),
                 ),
-              if (all)
-                LxCard(
-                  key: const Key('map-volume-done'),
-                  child: Text(widget.doneText),
+                LxButton.primary(
+                  label: passed ? '再玩一次' : '去闯关',
+                  expand: false,
+                  onPressed: () => _open(stage),
                 ),
-              if (widget.onBackToLearn != null)
-                LxButton.secondary(
-                  label: '回到学习',
-                  onPressed: widget.onBackToLearn,
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final all = _passed.length == widget.stages.length;
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+    final color = LxColors.subjectColor('math');
+    Widget? sceneCopy() =>
+        widget.scene ??
+        SceneAssets.unit('math', 7, alignment: const Alignment(0.7, 0));
+    final scene = sceneCopy();
+    final big = widget.stages.length <= 2;
+    final banner = ClipRRect(
+      borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+      child: Container(
+        key: const Key('map-banner'),
+        height: wide ? 110 : 76,
+        color: color.withValues(alpha: 0.10),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (!big) ?scene,
+            if (!big) Container(color: Colors.white.withValues(alpha: 0.35)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  widget.bannerText ?? '${widget.title}：挑一关，慢慢来。',
+                  style: TextStyle(
+                    fontSize: wide ? 22 : 18,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
                 ),
-            ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    // 一两关：只留一张完整大图（不裁，视视头不被切），关卡卡片不再各配一张同样的图；
+    // 宽屏两张卡左右并排，窄屏上下排。
+    final bigImage = big && scene != null
+        ? Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+              child: AspectRatio(aspectRatio: 960 / 400, child: scene),
+            ),
+          )
+        : null;
+    final bigCards = big && wide
+        ? Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < widget.stages.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 12),
+                  Expanded(child: _bigStageCard(i, color, wide)),
+                ],
+              ],
+            ),
+          )
+        : null;
+    final stageList = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ?bigImage,
+        ?bigCards,
+        for (var i = 0; i < widget.stages.length; i++)
+          if (bigCards == null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: big
+                  ? _bigStageCard(i, color, wide)
+                  : LxCard(
+                      key: Key('map-stage-${widget.stages[i].id}'),
+                      outlineColor: _passed.contains(widget.stages[i].id)
+                          ? LxColors.correct
+                          : null,
+                      outlineWidth: 2,
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 40,
+                            height: 40,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: _passed.contains(widget.stages[i].id)
+                                  ? LxColors.correct
+                                  : color,
+                            ),
+                            child: Text(
+                              '${i + 1}',
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              _stageName(i),
+                              style: const TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w700,
+                                color: LxColors.text,
+                              ),
+                            ),
+                          ),
+                          LxButton.secondary(
+                            label: _passed.contains(widget.stages[i].id)
+                                ? '再玩一次'
+                                : '去闯关',
+                            expand: false,
+                            onPressed: () => _open(widget.stages[i]),
+                          ),
+                        ],
+                      ),
+                    ),
+            ),
+        if (all)
+          LxCard(
+            key: const Key('map-volume-done'),
+            child: Text(widget.doneText),
+          ),
+      ],
+    );
+    final progress = PracticeMapProgress(
+      done: _passed.length,
+      total: widget.stages.length,
+      onBackToLearn: widget.onBackToLearn,
+    );
+    return Scaffold(
+      backgroundColor: LxColors.background,
+      appBar: AppBar(
+        title: Text(widget.title),
+        backgroundColor: LxColors.background,
+        surfaceTintColor: LxColors.background,
+        actions: [MathFeedback.forGame(gameId: 'final-map')],
+      ),
+      body: SafeArea(
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1200),
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                banner,
+                const SizedBox(height: 16),
+                if (wide && big && bigImage != null)
+                  // 一两关的宽屏：左图（限高）右关卡卡，首屏就能看到「第 N 关」和「去闯关」。
+                  // 电脑版放大一档（文字 ×1.2），图与关卡卡在屏内垂直居中，下半屏不空着。
+                  MediaQuery(
+                    data: MediaQuery.of(context).copyWith(
+                      textScaler: TextScaler.linear(
+                        MediaQuery.of(context).textScaler.scale(1) * 1.2,
+                      ),
+                    ),
+                    child: Row(
+                      key: const Key('map-wide-big'),
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          flex: 6,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(
+                              LxTheme.cardRadius,
+                            ),
+                            child: AspectRatio(
+                              aspectRatio: 960 / 400,
+                              child: scene,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 20),
+                        Expanded(
+                          flex: 5,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              for (var i = 0; i < widget.stages.length; i++)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 10),
+                                  child: _bigStageCard(i, color, wide),
+                                ),
+                              if (all)
+                                LxCard(
+                                  key: const Key('map-volume-done'),
+                                  child: Text(widget.doneText),
+                                ),
+                              progress,
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                else if (wide)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(flex: 7, child: stageList),
+                      const SizedBox(width: 20),
+                      Expanded(flex: 4, child: progress),
+                    ],
+                  )
+                else ...[
+                  progress,
+                  const SizedBox(height: 12),
+                  stageList,
+                ],
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+/// 地图右栏（窄屏在顶部）：已通过几关 + 回到学习。不计分、不排名。
+class PracticeMapProgress extends StatelessWidget {
+  const PracticeMapProgress({
+    super.key,
+    required this.done,
+    required this.total,
+    this.onBackToLearn,
+  });
+  final int done;
+  final int total;
+  final VoidCallback? onBackToLearn;
+
+  @override
+  Widget build(BuildContext context) => LxCard(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            ProgressRing(
+              done: done,
+              total: total,
+              size: 72,
+              color: LxColors.subjectColor('math'),
+              trackColor: LxColors.tileEdge,
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(
+                '已通过 $done 关，共 $total 关',
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: LxColors.text,
+                ),
+              ),
+            ),
+          ],
+        ),
+        if (onBackToLearn != null) ...[
+          const SizedBox(height: 12),
+          LxButton.secondary(label: '回到学习', onPressed: onBackToLearn),
+        ],
+      ],
+    ),
+  );
 }

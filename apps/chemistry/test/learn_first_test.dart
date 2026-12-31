@@ -143,17 +143,13 @@ void main() {
     await tester.tap(find.byKey(const Key('learn-finish')));
     await tester.pumpAndSettle();
 
-    // 学完：知识卡册入口出现，练习开放。
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('chem-album')),
-      -300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(find.byKey(const Key('chem-album')), findsOneWidget);
+    // 学完：回到课页，练习开放；知识卡册入口（在科目页）出现。
     expect(
       find.byKey(const Key('chem-lesson-u01.l1-practice-locked')),
       findsNothing,
     );
+    await findInEntry(tester, find.byKey(const Key('chem-album')));
+    expect(find.byKey(const Key('chem-album')), findsOneWidget);
   });
 
   testWidgets('labdemo 屏（u1_safety）播放加热试管演示并显示安全提示', (tester) async {

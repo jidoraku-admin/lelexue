@@ -29,6 +29,16 @@ List<FigureScenario> figureScenarios() => [
 ];
 
 List<FigureScenario> extraScenarios() => [
+  FigureScenario('pur_book', () => Builder(builder: kFiguresU4to7['u04.x3#2']!), act: (t) async {
+    await _tap(t, 'pur-k-0');
+    await t.drag(find.byType(Slider), const Offset(450, 0));
+  }),
+  FigureScenario('pur_home', () => Builder(builder: kFiguresU4to7['u04.x3#2']!), act: (t) => t.drag(find.byType(Slider), const Offset(450, 0))),
+  FigureScenario('o2s_on', () => Builder(builder: kFiguresU4to7['u05.x4#3']!), act: (t) => t.drag(find.byType(Slider), const Offset(900, 0))),
+  FigureScenario('o2s_off', () => Builder(builder: kFiguresU4to7['u05.x4#3']!), act: (t) async {
+    await _tap(t, 'o2s-m-0');
+    await t.drag(find.byType(Slider), const Offset(900, 0));
+  }),
   FigureScenario('elec_mid', () => Builder(builder: kFiguresU4to7['u04.l2#2']!), act: (t) => t.drag(find.byType(Slider), const Offset(450, 0))),
   FigureScenario('elec_h2', () => Builder(builder: kFiguresU4to7['u04.l2#2']!), act: (t) async {
     await t.drag(find.byType(Slider), const Offset(900, 0));
@@ -69,6 +79,10 @@ List<FigureScenario> extraScenarios() => [
   FigureScenario('eqm_mass', () => Builder(builder: kFiguresU4to7['u05.l2#4']!), act: (t) => _tap(t, 'eqm-2')),
   FigureScenario('eqm_count', () => Builder(builder: kFiguresU4to7['u05.l2#4']!), act: (t) => _tap(t, 'eqm-1')),
   FigureScenario('ratio_ans', () => Builder(builder: kFiguresU4to7['u05.l2#5']!), act: (t) => _tap(t, 'ratio-step-4')),
+  FigureScenario('eqp_kmno4_gas', () => Builder(builder: kFiguresU4to7['u05.l2#2']!), act: (t) async {
+    await _tap(t, 'eqp-ex-1');
+    await _tap(t, 'eqp-chip-4');
+  }),
   FigureScenario('eqp_cond', () => Builder(builder: kFiguresU4to7['u05.l2#2']!), act: (t) => _tap(t, 'eqp-chip-3')),
   for (final i in [1, 2])
     FigureScenario(
