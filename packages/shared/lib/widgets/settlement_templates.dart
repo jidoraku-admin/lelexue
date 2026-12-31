@@ -107,6 +107,7 @@ class SettlementLayout extends StatelessWidget {
     this.replayLabel = '再玩一组',
     this.backLabel = '回到课',
     this.backAsLink = false,
+    this.starsOverride,
   });
 
   /// 再玩一次按钮的文案（传给 [SettlementPanel.replayLabel]）。
@@ -123,6 +124,9 @@ class SettlementLayout extends StatelessWidget {
 
   /// 一小段文字插槽（如「还要再练：本课名」「补题只记一次」），显示在结算主区上方；null 不显示。
   final Widget? note;
+
+  /// 学科自己定星数时传入（传给 [SettlementPanel.starsOverride]）；null 沿用全站口径。
+  final int? starsOverride;
 
   final int firstTryCorrect;
   final int total;
@@ -155,6 +159,7 @@ class SettlementLayout extends StatelessWidget {
       return SettlementPanel(
         firstTryCorrect: firstTryCorrect,
         total: total,
+        starsOverride: starsOverride,
         rewardText: rewardText,
         learned: learned,
         learnedTitle: learnedTitle,
@@ -175,6 +180,7 @@ class SettlementLayout extends StatelessWidget {
           child: SettlementPanel(
             firstTryCorrect: firstTryCorrect,
             total: total,
+            starsOverride: starsOverride,
             rewardText: rewardText,
             onReplay: onReplay,
             onBackToLesson: onBackToLesson,

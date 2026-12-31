@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'math_settlement.dart';
+import 'math_verdict.dart';
 import 'expr_judge.dart';
 
 /// 括号选项：所有长度 ≥2 且不是整式的连续操作数范围。
@@ -29,6 +30,13 @@ String exprFeedback(
   if (!r.parensCorrect) return '括号圈的位置不太对，想想哪一步要先算。';
   final t = traceSteps(item, chosenOrder);
   if (t == null) return '按这个顺序算，中间会出现除不尽或不够减的情况，换个顺序试试。';
+  final right = traceSteps(item, item.order);
+  if (right != null && right.last.value == t.last.value) {
+    // 同级运算换了次序，结果恰好一样（如 7×4÷2 与 4÷2 再乘 7 都是 14）：
+    // 不能再说「看看结果会不会不一样」，改说规则（MA-308）。
+    return '按你的顺序，最后也是 ${t.last.value}，结果碰巧一样；'
+        '但这一题的算法要按规则来，再看看先算哪一步。';
+  }
   return '按你的顺序，最后算出 ${t.last.value}。'
       '换一换先算哪一步，看看结果会不会不一样。';
 }
@@ -205,7 +213,9 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
       );
     }
     final item = _item;
-    final trace = _executed ? traceSteps(item, _order) : null;
+    // 括号没选对时不列步骤结果：步骤按正确的括号算，会和正确答案一模一样（MA-308）。
+    final parensWrong = item.askParens && item.parens != _parens;
+    final trace = _executed && !parensWrong ? traceSteps(item, _order) : null;
     // MA-200：「执行/下一题」固定在底部（MathPinnedActions），360×640 下第 2 题起三张牌、
     // 步骤结果变长时按钮也不会被推出屏外；题号固定在顶部，其余内容在中间滚动。
     return MathPinnedActions(
@@ -294,13 +304,12 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
                     : null,
               ),
             ),
-            if (!_solved && _executed && item.hint != null)
-              Text('视视提示：${item.hint}', key: const Key('expr-hint')),
-            if (!_solved && _executed && widget.onBackToLearn != null)
-              LxButton.secondary(
-                key: const Key('expr-learn'),
-                label: '回去看讲解',
-                onPressed: widget.onBackToLearn,
+            if (!_solved && _executed)
+              MathWrongHelp(
+                hint: item.hint,
+                hintKey: const Key('expr-hint'),
+                onBackToLearn: widget.onBackToLearn,
+                backKey: const Key('expr-learn'),
               ),
           ],
         ],

@@ -68,7 +68,10 @@ void main() {
 
   test('估测题：误差内判对，超出判错', () {
     final it = items.firstWhere((i) => i.tolerance > 0);
-    expect(judgeMass(it, [100]).correct, isTrue);
+    // MA-308：苹果约 200 克，容差 50——两块 100 克判对，一块 100 克（差 100）不算平衡。
+    expect(judgeMass(it, [100, 100]).correct, isTrue);
+    expect(judgeMass(it, [100, 100, 100]).correct, isFalse);
+    expect(judgeMass(it, [100]).correct, isFalse);
     expect(judgeMass(it, [500]).correct, isFalse);
   });
 

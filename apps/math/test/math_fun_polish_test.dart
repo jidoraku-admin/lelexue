@@ -59,10 +59,10 @@ void main() {
     // 顶点 (40, 98)；拖到正上方 → 90°。
     await t.dragFrom(pad + const Offset(130, 98), const Offset(-90, -60));
     await t.pump();
-    expect(find.text('正好是直角'), findsOneWidget);
+    expect(find.text('现在这个角：正好是直角'), findsOneWidget);
     await t.dragFrom(pad + const Offset(40, 8), const Offset(-30, 40));
     await t.pump();
-    expect(find.text('比直角大（钝角）'), findsOneWidget);
+    expect(find.text('现在这个角：比直角大（钝角）'), findsOneWidget);
   });
 
   testWidgets('找角：找全后出现收获', (t) async {

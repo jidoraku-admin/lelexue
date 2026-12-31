@@ -16,10 +16,19 @@ class MathStepFlow extends InheritedWidget {
     this.onSettled,
     this.onResult,
     this.nextName,
+    this.dare = false,
+    this.leaveIsNext = false,
   });
+
+  /// 闯关里的一关：1～2 题的小关结算星数按 [mathDareStars]（一次过 3 星、错过再做对 2 星，不出 0 星）。
+  final bool dare;
 
   final VoidCallback onNext;
   final bool isLast;
+
+  /// 闯关地图里的一关：结算页的「回到课」与主按钮一样要把这一关交回地图（记通过、回地图），
+  /// 不能只关掉本页留下「开始这一关」介绍页（MA-306）。
+  final bool leaveIsNext;
 
   /// 本课下一个活动的名字（如「应用挑战」）；有则主按钮写「下一步：应用挑战」，没有写「下一步」。
   final String? nextName;
@@ -52,6 +61,8 @@ class MathStepFlow extends InheritedWidget {
       old.onNext != onNext ||
       old.isLast != isLast ||
       old.nextName != nextName ||
+      old.dare != dare ||
+      old.leaveIsNext != leaveIsNext ||
       old.onSettled != onSettled ||
       old.onResult != onResult;
 }
@@ -84,13 +95,14 @@ Widget mathSettlement({
         prefix: prefix,
         tracker: tracker,
         learned: learned,
-        onBack: onBack,
+        onBack: (flow?.leaveIsNext ?? false) ? flow?.onNext : onBack,
         onReplay: onReplay,
         firstTryCorrect: firstTryCorrect,
         total: total,
         onNext: flow?.onNext,
         nextLabel: flow?.nextLabel ?? UxLabels.next,
         isLast: flow?.isLast ?? false,
+        dare: flow?.dare ?? false,
       );
     },
   );
@@ -107,6 +119,7 @@ Widget mathSettlementBody({
   VoidCallback? onReplay,
   VoidCallback? onBackToLesson,
   bool pinActions = true,
+  bool dare = false,
 }) {
   if (total <= 0) {
     return Center(
@@ -145,6 +158,11 @@ Widget mathSettlementBody({
   return _panelArea(
     firstTryCorrect: firstTryCorrect,
     total: total,
+    starsOverride: mathDareStarsOverride(
+      dare: dare,
+      firstTryCorrect: firstTryCorrect,
+      total: total,
+    ),
     rewardText: rewardText,
     learned: learned,
     learnedTitle: learnedTitle,
@@ -216,6 +234,7 @@ class _MathCompactSettlementState extends State<MathCompactSettlement> {
 Widget _panelArea({
   required int firstTryCorrect,
   required int total,
+  int? starsOverride,
   String? rewardText,
   required List<SettlementLearnedItem> learned,
   required String learnedTitle,
@@ -224,6 +243,7 @@ Widget _panelArea({
 }) => SettlementLayout(
   firstTryCorrect: firstTryCorrect,
   total: total,
+  starsOverride: starsOverride,
   rewardText: rewardText,
   learned: learned,
   learnedTitle: learnedTitle,
@@ -260,7 +280,10 @@ Widget _settlement({
   required VoidCallback? onNext,
   required String nextLabel,
   bool isLast = false,
+  bool dare = false,
 }) {
+  final shownCorrect = firstTryCorrect ?? tracker.totalCorrect;
+  final shownTotal = total ?? tracker.totalAttempts;
   return KeyedSubtree(
     key: Key('$prefix-rest'),
     child: KeyedSubtree(
@@ -269,8 +292,13 @@ Widget _settlement({
         children: [
           Expanded(
             child: _panelArea(
-              firstTryCorrect: firstTryCorrect ?? tracker.totalCorrect,
-              total: total ?? tracker.totalAttempts,
+              firstTryCorrect: shownCorrect,
+              total: shownTotal,
+              starsOverride: mathDareStarsOverride(
+                dare: dare,
+                firstTryCorrect: shownCorrect,
+                total: shownTotal,
+              ),
               learned: learned,
               learnedTitle: '这一局学到了什么',
               onReplay: onReplay,
@@ -330,3 +358,12 @@ int mathDareStars(int firstTryCorrect, int total) {
   if (total <= 2) return firstTryCorrect >= total ? 3 : 2;
   return settlementStars(firstTryCorrect, total);
 }
+
+/// 结算页要不要改星数：只有闯关里 1～2 题的小关才改（按 [mathDareStars]），其余返回 null 沿用全站口径。
+int? mathDareStarsOverride({
+  required bool dare,
+  required int firstTryCorrect,
+  required int total,
+}) => (dare && total >= 1 && total <= 2)
+    ? mathDareStars(firstTryCorrect, total)
+    : null;
