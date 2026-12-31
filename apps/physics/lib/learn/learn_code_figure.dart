@@ -49,6 +49,9 @@ class _BlueTheme extends StatelessWidget {
           overlayColor: kPhysicsBlue.withValues(alpha: 0.12),
           valueIndicatorColor: kPhysicsBlue,
         ),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(foregroundColor: kPhysicsBlue),
+        ),
         chipTheme: t.chipTheme.copyWith(
           selectedColor: kPhysicsBlue.withValues(alpha: 0.18),
           checkmarkColor: kPhysicsBlue,
