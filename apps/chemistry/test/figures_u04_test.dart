@@ -12,9 +12,9 @@ void main() {
       expect(h, closeTo(o * 2, 1e-9));
     }
     expect(hydrogenVolume(0), 0);
-    expect(hydrogenVolume(1), 8);
-    // 水面始终在电极（管底 22% 处）以上：气体最多占管子的 80%
-    expect(hydrogenVolume(1) / kTubeCapacity, lessThanOrEqualTo(.8));
+    expect(hydrogenVolume(1), 7);
+    // 水面始终在电极（管底 22% 处）以上：气体最多占管子的 70%
+    expect(hydrogenVolume(1) / kTubeCapacity, lessThanOrEqualTo(.7));
   });
 
   test('电解水说明：没通电不露结论，通电后才有体积比和检验结果', () {
@@ -46,7 +46,7 @@ void main() {
     expect(find.textContaining('淡蓝色'), findsOneWidget);
     await t.tap(find.byKey(const Key('elec-test-2')));
     await t.pump();
-    expect(find.textContaining('木条复燃'), findsOneWidget);
+    expect(find.textContaining('燃得更旺'), findsOneWidget);
     // 滑回 0 时检验状态清除，说明回到初始
     await t.drag(find.byType(Slider), const Offset(-1200, 0));
     await t.pump();

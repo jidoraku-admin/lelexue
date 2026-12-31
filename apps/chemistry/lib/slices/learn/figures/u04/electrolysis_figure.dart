@@ -22,7 +22,7 @@ class _ElectrolysisFigureState extends State<ElectrolysisFigure> {
     mainAxisSize: MainAxisSize.min,
     children: [
       FigurePanel(
-        caption: '示意图：电解水器（带刻度玻璃管、铁架台、直流电源）；刻度是格数，不对应具体毫升',
+        caption: '示意图：水里加少量硫酸钠或氢氧化钠，增强导电性；刻度是格数，不对应具体毫升',
         child: CustomPaint(
           size: Size.infinite,
           painter: _ElectroPainter(_t, _test),
@@ -59,27 +59,27 @@ class _ElectroPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
     final tubeW = w * .13;
-    final top = h * .26;
-    final bottom = h * .6;
+    final top = h * .32;
+    final bottom = h * .62;
     final xs = [w * .36, w * .64]; // 左：负极，右：正极
     final tubeH = bottom - top;
 
     // 铁架台：立杆、底座、夹子
     final rodX = w * .12;
     canvas.drawLine(
-      Offset(rodX, h * .2),
-      Offset(rodX, h * .9),
+      Offset(rodX, h * .12),
+      Offset(rodX, h * .88),
       strokeP(kInk, 4),
     );
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromLTWH(rodX - w * .06, h * .9, w * .8, h * .035),
+        Rect.fromLTWH(rodX - w * .06, h * .88, w * .8, h * .032),
         const Radius.circular(3),
       ),
       fillP(const Color(0xFFB8C4D2)),
     );
     // 夹子：横臂接到左管外侧，夹住两根管（不穿过管内）
-    final armY = h * .4;
+    final armY = h * .46;
     canvas.drawLine(
       Offset(rodX, armY),
       Offset(xs[0] - tubeW / 2, armY),
@@ -91,10 +91,17 @@ class _ElectroPainter extends CustomPainter {
         fillP(const Color(0xFF8FA0B3)),
       );
     }
-    drawLabel(canvas, '铁架台', Offset(rodX, h * .97), size: h * .045);
+    drawLabel(canvas, '铁架台', Offset(rodX, h * .955), size: h * .04);
 
     // 水：整个装置里先装满，气体把水挤下去
-    final vols = [hydrogenVolume(t), oxygenVolume(t)];
+    final ventNeg = test == ElectrolysisTest.negative;
+    final ventPos = test == ElectrolysisTest.positive;
+    // 打开活塞放气后，该管气体减少、水面回升
+    final vols = [
+      ventedVolume(hydrogenVolume(t), ventNeg),
+      ventedVolume(oxygenVolume(t), ventPos),
+    ];
+    _drawReservoir(canvas, w, h, bottom, vols[0] + vols[1]);
     final levelTop = [
       top + tubeH * vols[0] / kTubeCapacity,
       top + tubeH * vols[1] / kTubeCapacity,
@@ -169,9 +176,9 @@ class _ElectroPainter extends CustomPainter {
         strokeP(kInk, 3),
       );
       // 气泡
-      if (t > 0) {
+      if (t > 0 && test == ElectrolysisTest.none) {
         for (var b = 0; b < 3; b++) {
-          final by = bottom - tubeH * (.28 + .1 * b);
+          final by = bottom - tubeH * (.24 + .03 * b);
           if (by < levelTop[i] + 6) continue; // 气泡只在水里，升到液面就并入上面的气体
           canvas.drawCircle(
             Offset(x + (b - 1) * tubeW * .22, by),
@@ -198,7 +205,7 @@ class _ElectroPainter extends CustomPainter {
       fillP(kWater.withValues(alpha: .75)),
     );
     // 直流电源与导线：左管接负极，右管接正极
-    final box = Rect.fromLTWH(w * .4, h * .72, w * .2, h * .1);
+    final box = Rect.fromLTWH(w * .4, h * .76, w * .2, h * .09);
     final wireY = box.center.dy;
     canvas.drawPath(
       Path()
@@ -224,9 +231,9 @@ class _ElectroPainter extends CustomPainter {
     );
     drawLabel(
       canvas,
-      '直流电源',
+      test == ElectrolysisTest.none ? '直流电源' : '电源已断开',
       Offset(box.center.dx, box.center.dy - h * .02),
-      size: h * .045,
+      size: h * .042,
       bold: true,
     );
     drawLabel(
@@ -255,46 +262,115 @@ class _ElectroPainter extends CustomPainter {
       anchor: -1,
     );
 
-    // 检验：燃着的木条（负极管口，淡蓝火焰）/ 带火星的木条（正极管，插入后复燃）
-    if (t > 0 && test == ElectrolysisTest.negative) {
-      final p = Offset(xs[0], top - h * .03);
+    // 管顶：颈部、活塞和尖嘴。收集气体时活塞关闭；检验时打开，气体从尖嘴出来。
+    final spout = <Offset>[];
+    for (var i = 0; i < 2; i++) {
+      final open =
+          (i == 0 && test == ElectrolysisTest.negative) ||
+          (i == 1 && test == ElectrolysisTest.positive);
+      final x = xs[i];
+      final neckTop = top - h * .07;
+      canvas.drawLine(Offset(x, top), Offset(x, neckTop), strokeP(kGlass, 3));
+      // 活塞：关闭时手柄横放（挡住通路），打开时手柄竖直（顺着通路）
+      final valve = Offset(x, top - h * .035);
+      canvas.drawCircle(valve, h * .017, fillP(const Color(0xFFB8C4D2)));
       canvas.drawLine(
-        Offset(p.dx - w * .12, p.dy - h * .06),
+        open ? valve.translate(0, -h * .03) : valve.translate(-h * .035, 0),
+        open ? valve.translate(0, h * .03) : valve.translate(h * .035, 0),
+        strokeP(kInk, 3),
+      );
+      // 尖嘴：从颈部顶端向右伸出一小段
+      final tip = Offset(x + w * .035, neckTop);
+      canvas.drawLine(Offset(x, neckTop), tip, strokeP(kGlass, 3));
+      spout.add(tip);
+      drawLabel(
+        canvas,
+        open ? '活塞打开' : '活塞关闭',
+        Offset(x - w * .035, top - h * .115),
+        size: h * .04,
+        color: open ? kAccent : kInk,
+        bold: open,
+      );
+    }
+
+    // 检验：燃着的木条在负极管尖嘴口（淡蓝火焰）；带火星的木条在正极管尖嘴口（复燃）
+    if (t > 0 && test == ElectrolysisTest.negative) {
+      final p = spout[0].translate(w * .008, -h * .01);
+      canvas.drawLine(
+        Offset(p.dx + w * .1, p.dy - h * .05),
         p,
         strokeP(const Color(0xFF8D6E63), 3),
       );
       final flame = Path()
         ..moveTo(p.dx - 5, p.dy)
-        ..quadraticBezierTo(p.dx, p.dy - h * .12, p.dx + 5, p.dy)
+        ..quadraticBezierTo(p.dx, p.dy - h * .1, p.dx + 5, p.dy)
         ..close();
       canvas.drawPath(flame, fillP(const Color(0xFF64B5F6)));
-      drawLabel(
-        canvas,
-        '淡蓝色火焰',
-        Offset(p.dx - w * .02, p.dy - h * .12),
-        size: h * .05,
-        color: const Color(0xFF1976D2),
-        bold: true,
-      );
     }
     if (t > 0 && test == ElectrolysisTest.positive) {
-      final p = Offset(xs[1], top + tubeH * .32);
+      final p = spout[1].translate(w * .008, -h * .01);
       canvas.drawLine(
-        Offset(p.dx + w * .14, p.dy - h * .04),
+        Offset(p.dx + w * .1, p.dy - h * .05),
         p,
         strokeP(const Color(0xFF8D6E63), 3),
       );
-      canvas.drawCircle(p, 8, fillP(const Color(0x66FF8A3D)));
-      canvas.drawCircle(p, 4, fillP(const Color(0xFFFF5722)));
-      drawLabel(
-        canvas,
-        '木条复燃',
-        Offset(p.dx + w * .19, p.dy - h * .07),
-        size: h * .05,
-        color: kAccent,
-        bold: true,
-      );
+      final flame = Path()
+        ..moveTo(p.dx - 7, p.dy)
+        ..quadraticBezierTo(p.dx, p.dy - h * .14, p.dx + 7, p.dy)
+        ..close();
+      canvas.drawPath(flame, fillP(const Color(0xFFFF8A3D)));
+      canvas.drawCircle(p, 5, fillP(const Color(0xFFFFE082)));
     }
+  }
+
+  // 中间的储水球和细长管：向下通到底部横管，通电产气时水面随之上升。
+  void _drawReservoir(
+    Canvas canvas,
+    double w,
+    double h,
+    double bottom,
+    double gas,
+  ) {
+    final cx = w * .5;
+    final c = Offset(cx, h * .14);
+    final r = h * .065;
+    final frac = (.4 + .45 * (gas / (12.0))).clamp(0.0, 1.0);
+    canvas.drawRect(
+      Rect.fromLTRB(cx - w * .012, c.dy + r, cx + w * .012, bottom),
+      fillP(kWater.withValues(alpha: .75)),
+    );
+    canvas.drawLine(
+      Offset(cx - w * .012, c.dy + r),
+      Offset(cx - w * .012, bottom),
+      strokeP(kGlass, 2.2),
+    );
+    canvas.drawLine(
+      Offset(cx + w * .012, c.dy + r),
+      Offset(cx + w * .012, bottom),
+      strokeP(kGlass, 2.2),
+    );
+    canvas.save();
+    canvas.clipPath(Path()..addOval(Rect.fromCircle(center: c, radius: r - 1)));
+    canvas.drawRect(
+      Rect.fromLTRB(c.dx - r, c.dy + r - 2 * r * frac, c.dx + r, c.dy + r),
+      fillP(kWater.withValues(alpha: .75)),
+    );
+    canvas.restore();
+    canvas.drawCircle(c, r, strokeP(kGlass, 2.5));
+    // 铁圈托住储水球，接在立杆上
+    canvas.drawArc(
+      Rect.fromCircle(center: c, radius: r + 4),
+      0.2,
+      2.7,
+      false,
+      strokeP(kInk, 2.5),
+    );
+    canvas.drawLine(
+      Offset(w * .12, c.dy + r * .3),
+      Offset(cx - r - 4, c.dy + r * .3),
+      strokeP(kInk, 2.5),
+    );
+    drawLabel(canvas, '储水球', Offset(cx + r + w * .045, c.dy), size: h * .04);
   }
 
   @override
