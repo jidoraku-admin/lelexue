@@ -131,12 +131,12 @@ void main() {
       expect(find.byKey(const Key('entry-slice-p1')), findsOneWidget);
     });
 
-    testWidgets('每节课卡用自己的序号，不重复同一张章图', (t) async {
+    testWidgets('每节课卡用本课自己的情景图，不重复同一张章图', (t) async {
       setView(t, const Size(1280, 800));
       await t.pumpWidget(entry());
       await t.pumpAndSettle();
-      expect(find.byKey(const Key('lesson-no-1-1')), findsOneWidget);
-      expect(find.byKey(const Key('lesson-no-1-2')), findsOneWidget);
+      expect(find.byKey(const Key('lesson-thumb-1-1')), findsOneWidget);
+      expect(find.byKey(const Key('lesson-thumb-1-2')), findsOneWidget);
       // 章场景图只在章标题处出现一次。
       expect(find.byKey(const Key('chapter-thumb-1')), findsOneWidget);
     });

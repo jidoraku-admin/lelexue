@@ -2,7 +2,6 @@
 import '../core/catalog.dart';
 import 'learn_code_figure.dart';
 import 'learn_scene.dart';
-import 'learn_scene.dart';
 import '../core/physics_assets.dart';
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -48,13 +47,12 @@ class LearnLessonPage extends StatefulWidget {
     this.explainBackendFactory,
     this.chapter,
     this.lessonNo,
+    this.speaker,
   });
 
   /// 本课所在章、节序号（从 1 起）：宽屏右栏据此列出本章课表；缺省则不列。
   final int? chapter;
   final int? lessonNo;
-    this.speaker,
-  });
 
   /// 测试用：换掉设备朗读，查每屏点喇叭是否真的交出了可读的文字。
   final LearnSpeaker? speaker;
@@ -228,19 +226,41 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
     children: [
       Align(alignment: Alignment.centerLeft, child: _speakerButton()),
       if (_speakerHint)
-        const Text(
-          '这台设备暂时不能朗读，请自己读一读。',
-          key: Key('learn-speaker-hint'),
-        ),
+        const Text('这台设备暂时不能朗读，请自己读一读。', key: Key('learn-speaker-hint')),
     ],
   );
 
   /// 角色：讲解屏是陈老师，动手屏是紫萱拿着器材；没有图退回乐乐。
-  Widget _character(LearnScreen s) =>
-      SceneAssets.character(
-        s.type == LearnScreenType.sim ? 'ph_zixuan_hand' : 'ph_chen_explain',
-      ) ??
-      const Mascot(MascotPose.think);
+  Widget _character(LearnScreen s) {
+    final who =
+        SceneAssets.character(
+          s.type == LearnScreenType.sim ? 'ph_zixuan_hand' : 'ph_chen_explain',
+        ) ??
+        const Mascot(MascotPose.think);
+    // 每课第一屏：本课情景大图做背景（没有课图退回本章场景图），角色站在左下。
+    final ch = widget.chapter;
+    final no = widget.lessonNo;
+    if (_i != 0 || ch == null || no == null) return who;
+    final bg = SceneAssets.lessonOrUnit('physics', ch, no);
+    if (bg == null) return who;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+          child: KeyedSubtree(key: const Key('learn-lesson-scene'), child: bg),
+        ),
+        Align(
+          alignment: Alignment.bottomLeft,
+          child: FractionallySizedBox(
+            heightFactor: 0.9,
+            widthFactor: 0.4,
+            child: who,
+          ),
+        ),
+      ],
+    );
+  }
 
   /// 纯文字屏（没有图、演示、选项）：角色在上、大字居中，整屏不留上重下空。
   bool _textOnly(LearnScreen s) =>
@@ -293,7 +313,8 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
     final fig = _figureOf(s);
     final vis = _visualOf(s);
     final det = _details(s, tx, false);
-    final hasDet = s.type == LearnScreenType.check ||
+    final hasDet =
+        s.type == LearnScreenType.check ||
         s.type == LearnScreenType.keypoints ||
         (s.type == LearnScreenType.card && s.formula != null);
     return StageCard(
@@ -403,7 +424,6 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       bubble: _bubble(s, tx),
       bubbleBeside: true,
       characterSize: compact ? 52 : 96,
-      bubbleFontSize: compact ? 16 : 18,
       colors: const [Color(0xFFE3F0FF), Color(0xFFCFE4FF)],
       scene: _character(s),
       contentPadding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
@@ -417,8 +437,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
             ),
             const SizedBox(height: 12),
           ],
-          if (fig != null &&
-              !(compact && s.type == LearnScreenType.check)) ...[
+          if (fig != null && !(compact && s.type == LearnScreenType.check)) ...[
             isCodeFigure(s.figure)
                 ? fig
                 : SizedBox(height: compact ? 104 : 160, child: fig),
@@ -549,18 +568,18 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                       ),
                       const SizedBox(width: 10),
                       Expanded(
-                      child: Text(
-                        _screenTitle(k),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: k == _i
-                              ? FontWeight.w800
-                              : FontWeight.w500,
-                          color: LxColors.text,
+                        child: Text(
+                          _screenTitle(k),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: k == _i
+                                ? FontWeight.w800
+                                : FontWeight.w500,
+                            color: LxColors.text,
+                          ),
                         ),
-                      ),
                       ),
                     ],
                   ),
@@ -650,10 +669,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
           ],
         ),
         if (_speakerHint)
-          const Text(
-            '这台设备暂时不能朗读，请自己读一读。',
-            key: Key('learn-speaker-hint'),
-          ),
+          const Text('这台设备暂时不能朗读，请自己读一读。', key: Key('learn-speaker-hint')),
       ],
     ),
   );
@@ -707,7 +723,8 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                 final compact = c.maxHeight < 420;
                 final wide = c.maxWidth >= 960;
                 // 宽屏且高度够、本屏不是动手屏/讲解屏：题目、图、按钮同屏不滚动。
-                final fit = wide &&
+                final fit =
+                    wide &&
                     c.maxHeight >= 470 &&
                     s.type != LearnScreenType.sim &&
                     s.scene == null &&
@@ -893,12 +910,14 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
         if (id != null && b != null) {
           return LxButton.primary(
             key: const Key('learn-open-sim'),
-            onPressed: () => Navigator.of(context)
-                .push(MaterialPageRoute<void>(builder: (_) => b(id))),
+            onPressed: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => b(id))),
             label: tx['trySim'],
           );
         }
-        if (id != null) return LearnSimView(key: ValueKey('sim-$_i'), simId: id);
+        if (id != null)
+          return LearnSimView(key: ValueKey('sim-$_i'), simId: id);
         return const SizedBox.shrink();
       case LearnScreenType.phenomenon:
         return const SizedBox.shrink();

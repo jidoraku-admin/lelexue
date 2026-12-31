@@ -7,7 +7,7 @@ import 'package:lelexue_physics/learn/learn_page.dart';
 import 'package:lelexue_physics/learn/learn_texts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
-import 'package:lelexue_physics/lesson_lamp_row.dart';
+import 'package:shared/widgets/widgets.dart' show LessonLampRow;
 import 'package:shared/progress/progress_store.dart';
 
 // PH-IN-15：先学后练框架（学习关播放、门槛、知识卡册、答错重放）。
@@ -37,16 +37,15 @@ Widget _app({required bool unlockAll}) => MaterialApp(
   ),
 );
 
-List<bool>? _lights(WidgetTester t) =>
-    t
-        .widget<PhysicsLampRow>(
-          find.descendant(
-            of: find.byKey(const Key('lesson-1-1')),
-            matching: find.byType(PhysicsLampRow),
-          ),
-        )
-        .state
-        .lights;
+List<bool> _lights(WidgetTester t) {
+  final row = t.widget<LessonLampRow>(
+    find.descendant(
+      of: find.byKey(const Key('lesson-1-1')),
+      matching: find.byType(LessonLampRow),
+    ),
+  );
+  return [row.learned, row.practiced, row.challenged];
+}
 
 void main() {
   testWidgets('单元地图课站点「学、练、闯」三盏灯随进度点亮（PH-IN-18）', (t) async {

@@ -1,5 +1,7 @@
 import 'exam/physics_exam.dart';
+
 import 'package:shared/exam.dart' show ExamReadiness, ExamScope;
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -447,27 +449,30 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         ),
       );
     });
-    _repo.load().then((p) async {
-      if (!mounted) return;
-      setState(
-        () => _progress = ChapterProgress(
-          slices: {...p.slices, ..._progress.slices},
-          bosses: {...p.bosses, ..._progress.bosses},
-          lessonSteps: {..._progress.lessonSteps, ...p.lessonSteps},
-          partial: {...p.partial, ..._progress.partial},
-        ),
-      );
-      // 先取回合并，再上传，避免空本地覆盖服务端。
-      final pulled = await widget.progressPull?.pullAndMerge(_progress);
-      if (pulled != null && mounted) {
-        setState(() => _progress = pulled);
-        _repo.save(pulled);
-      }
-      widget.progressSync?.sync(_progress.toJson());
-    }).whenComplete(() {
-      _progressLoaded = true;
-      _tryResume();
-    });
+    _repo
+        .load()
+        .then((p) async {
+          if (!mounted) return;
+          setState(
+            () => _progress = ChapterProgress(
+              slices: {...p.slices, ..._progress.slices},
+              bosses: {...p.bosses, ..._progress.bosses},
+              lessonSteps: {..._progress.lessonSteps, ...p.lessonSteps},
+              partial: {...p.partial, ..._progress.partial},
+            ),
+          );
+          // 先取回合并，再上传，避免空本地覆盖服务端。
+          final pulled = await widget.progressPull?.pullAndMerge(_progress);
+          if (pulled != null && mounted) {
+            setState(() => _progress = pulled);
+            _repo.save(pulled);
+          }
+          widget.progressSync?.sync(_progress.toJson());
+        })
+        .whenComplete(() {
+          _progressLoaded = true;
+          _tryResume();
+        });
   }
 
   bool _chapterOpen(int ch) =>
@@ -617,11 +622,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
             unitTitle: _chapterName(chapter),
             lessonName: lesson == null
                 ? null
-                : PhysicsCatalog.current.unit(chapter).lessons[lesson - 1].title,
+                : PhysicsCatalog.current
+                      .unit(chapter)
+                      .lessons[lesson - 1]
+                      .title,
             sceneImage:
                 (lesson == null
                     ? null
-                    : SceneAssets.lesson('physics', chapter, lesson)) ??
+                    : SceneAssets.lessonOrUnit('physics', chapter, lesson)) ??
                 SceneAssets.unit('physics', chapter),
             story: story,
           ),
@@ -780,20 +788,21 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   Future<void> _openStoryFilm(int ch) async {
     final film = PhysicsCatalog.current.unit(ch).storyFilm;
     if (film == null) return;
-    final goLesson = await Navigator.of(context)
-        .push<bool>(physicsRoute(
-          PhysicsStoryFilmPage(
-            film: film,
-            art: _sceneArt(ch),
-            // 本章要点：各节第一条要点（有学习数据的节）。
-            points: [
-              for (var l = 1; l <= physicsLessons[ch]!.length; l++)
-                if (_learn[lessonKey(ch, l)]?.keyPoints.isNotEmpty ?? false)
-                  '${lessonTitle(ch, l)}：${_learn[lessonKey(ch, l)]!.keyPoints.first}',
-            ],
-          ),
-          wide: true,
-        ));
+    final goLesson = await Navigator.of(context).push<bool>(
+      physicsRoute(
+        PhysicsStoryFilmPage(
+          film: film,
+          art: _sceneArt(ch),
+          // 本章要点：各节第一条要点（有学习数据的节）。
+          points: [
+            for (var l = 1; l <= physicsLessons[ch]!.length; l++)
+              if (_learn[lessonKey(ch, l)]?.keyPoints.isNotEmpty ?? false)
+                '${lessonTitle(ch, l)}：${_learn[lessonKey(ch, l)]!.keyPoints.first}',
+          ],
+        ),
+        wide: true,
+      ),
+    );
     if (goLesson == true && mounted && _learn.containsKey(lessonKey(ch, 1))) {
       await _openLearn(ch, 1);
     }
@@ -1064,9 +1073,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                 ),
               ),
               Icon(
-                open
-                    ? Icons.expand_less_rounded
-                    : Icons.expand_more_rounded,
+                open ? Icons.expand_less_rounded : Icons.expand_more_rounded,
                 color: LxColors.subjectTextColor('physics'),
               ),
             ],
@@ -1167,18 +1174,19 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     }
   }
 
-  Widget _examButton(Key key, String label, ExamScope scope, String title) => Padding(
-    padding: const EdgeInsets.only(top: 12),
-    child: Align(
-      alignment: Alignment.centerLeft,
-      child: LxButton.secondary(
-        key: key,
-        label: label,
-        expand: false,
-        onPressed: () => _openExam(scope, title),
-      ),
-    ),
-  );
+  Widget _examButton(Key key, String label, ExamScope scope, String title) =>
+      Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: LxButton.secondary(
+            key: key,
+            label: label,
+            expand: false,
+            onPressed: () => _openExam(scope, title),
+          ),
+        ),
+      );
 
   // 三盏灯统一走共享判定（PH-IN-155）：闯灯只看本课的闯关（slice）步骤是否全部通过，
   // 本课没有闯关则没有闯灯；整章 Boss 不再算到每一课上。
@@ -1207,7 +1215,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   // 横幅、进度环、右栏对勾、单元页计数、课卡状态全部走这里。
   bool _practiced(int ch, int l) {
     final k = lessonKey(ch, l);
-    return _progress.lessonSteps.any((s) => s.startsWith('$k:') && s != '$k:learn');
+    return _progress.lessonSteps.any(
+      (s) => s.startsWith('$k:') && s != '$k:learn',
+    );
   }
 
   bool _lessonDone(int ch, int l) =>
@@ -1221,7 +1231,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   Widget _unitLearned(int ch) => Padding(
     padding: const EdgeInsets.only(top: 8),
     child: Text(
-      _hub!.fill('unitLearned', {'n': _doneIn(ch), 'm': physicsLessons[ch]!.length}),
+      _hub!.fill('unitLearned', {
+        'n': _doneIn(ch),
+        'm': physicsLessons[ch]!.length,
+      }),
       key: Key('unit-learned-$ch'),
       style: const TextStyle(fontSize: 14, color: LxColors.text),
     ),
@@ -1241,33 +1254,17 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       subject: 'physics',
       title: _lessonHeading(ch, l),
       // 每节课用自己的序号徽标：章场景图只在章标题处出现一次，不再每节课重复同一张章图。
-      lead: Padding(
-        padding: const EdgeInsets.only(right: 12),
-        child: Container(
-          width: 48,
-          height: 48,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: LxColors.subjectTint('physics'),
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Text(
-            '$l',
-            key: Key('lesson-no-$ch-$l'),
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w800,
-              color: LxColors.subjectTextColor('physics'),
-            ),
-          ),
-        ),
+      lead: LessonCard.thumb(
+        SceneAssets.lessonOrUnit('physics', ch, l),
+        key: Key('lesson-thumb-$ch-$l'),
       ),
       subtitle: done ? '已完成' : (started ? '进行中' : '未开始'),
       trailing: done ? '✓' : null,
-      bottom: PhysicsLampRow(
-        keyPrefix: 'lamp-$ch-$l',
-        state: lamps,
-        unlockAll: widget.unlockAll,
+      bottom: LessonLampRow(
+        learned: lamps.learn,
+        practiced: lamps.practice,
+        challenged: lamps.dare,
+        lampHints: physicsLampHints(lamps, unlockAll: widget.unlockAll),
       ),
       onTap: _learn.containsKey(k) ? () => _openLearn(ch, l) : null,
     );
@@ -1373,13 +1370,13 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   }
 
   /// 全册课数与已完成课数（口径见 [_lessonDone]；不显示题量）。
-  int get _totalLessons => [
-    for (var ch = 1; ch <= physicsChapterCount; ch++) ...physicsLessons[ch]!,
-  ].length;
+  int get _totalLessons =>
+      [for (var ch = 1; ch <= physicsChapterCount; ch++) ...physicsLessons[ch]!]
+          .length;
 
-  int get _learnedLessons => [
-    for (var ch = 1; ch <= physicsChapterCount; ch++) _doneIn(ch),
-  ].fold(0, (a, b) => a + b);
+  int get _learnedLessons =>
+      [for (var ch = 1; ch <= physicsChapterCount; ch++) _doneIn(ch)]
+          .fold(0, (a, b) => a + b);
 
   /// 物理横幅上的深色字（在浅蓝底与白色底衬上 ≥ 4.5:1，实测约 14:1）。
   static const Color _bannerInk = Color(0xFF0B2A4A);
@@ -1564,7 +1561,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            bar(art == null ? const Color(0x4DFFFFFF) : const Color(0x330B2A4A)),
+            bar(
+              art == null ? const Color(0x4DFFFFFF) : const Color(0x330B2A4A),
+            ),
             button(),
           ],
         ),
@@ -1660,9 +1659,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                         ? Icons.check_circle_rounded
                         : Icons.radio_button_unchecked_rounded,
                     size: 20,
-                    color: _lessonDone(ch, l)
-                        ? color
-                        : LxColors.textSecondary,
+                    color: _lessonDone(ch, l) ? color : LxColors.textSecondary,
                   ),
                   const SizedBox(width: 8),
                   Expanded(

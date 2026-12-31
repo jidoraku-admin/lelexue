@@ -59,11 +59,7 @@ void main() {
       await t.pump();
       await t.tap(find.text('下一题'));
       await t.pump();
-      expect(
-        find.byType(SettlementLayout).evaluate().length +
-            find.byKey(const Key('physics-settlement-wide')).evaluate().length,
-        1,
-      );
+      expect(find.byType(SettlementLayout), findsOneWidget);
       expect(find.byType(LessonBottomBar), findsOneWidget);
       expect(find.text('一次答对 1 / 1 题'), findsOneWidget);
       expect(find.text('回到课'), findsOneWidget);

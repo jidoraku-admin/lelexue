@@ -61,7 +61,6 @@ class _PhysicsStoryFilmPageState extends State<PhysicsStoryFilmPage> {
       subject: 'physics',
       title: widget.film.title,
       phase: 0,
-      showPhases: false, // 故事片不属于学/练/闯任何一环，不画药丸条
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: widget.film.id,
