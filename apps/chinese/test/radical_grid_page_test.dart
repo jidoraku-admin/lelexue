@@ -97,10 +97,10 @@ void main() {
       await tester.pump();
     }
     expect(find.byKey(const ValueKey('pick-settlement')), findsOneWidget);
-    final label = find.text('再玩一组');
+    final label = find.byKey(const ValueKey('settlement-replay'));
     await tester.ensureVisible(label);
     // 小屏不再把「再玩一组」和「回到课」并排（并排时每个按钮只剩半宽，字被截断）。
-    final back = find.text('回到课');
+    final back = find.byKey(const ValueKey('settlement-forward'));
     await tester.ensureVisible(back);
     expect(
       (tester.getCenter(back).dy - tester.getCenter(label).dy).abs(),

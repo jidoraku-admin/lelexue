@@ -40,7 +40,11 @@ class SentenceFillPage extends StatefulWidget {
     this.unitTitle,
     this.lessonName,
     this.lessonGoal,
+    this.knowledge,
   });
+
+  /// 本题组考的具体知识点（如「给兴趣小组取名」）；右栏「本题考的知识点」优先写它。
+  final String? knowledge;
 
   /// 宽屏右栏「本题考的知识点」用：单元名、课名、本课一句话目标（没传就用页面标题）。
   final String? unitTitle;
@@ -257,7 +261,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
             child: PracticeKnowledgeBody(
               unitTitle: widget.unitTitle ?? widget.title,
               lessonName: widget.lessonName,
-              goal: widget.lessonGoal,
+              goal: widget.knowledge ?? widget.lessonGoal,
             ),
           ),
         ],

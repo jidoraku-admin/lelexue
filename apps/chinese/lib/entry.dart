@@ -29,7 +29,8 @@ import 'package:shared/widgets/widgets.dart'
         MascotPose,
         SceneAssets,
         SceneBanner,
-        UnitPageLayout;
+        UnitPageLayout,
+        UnitPageSection;
 
 import 'data/asset_paths.dart';
 import 'data/char_voice.dart';
@@ -944,7 +945,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
   /// 打开单元测试、期中、期末：读 spec 与题库，算还差几课，不锁死（全解锁恒开放）。
   Future<void> _openExam(ExamScope scope, String title) async {
     try {
-      final spec = await loadChineseExamSpec(edition: widget.edition, volume: widget.volume);
+      final spec = await loadChineseExamSpec(
+        edition: widget.edition,
+        volume: widget.volume,
+      );
       final unitIds = [for (final u in spec.unitsIn(scope)) u.unitId];
       final bank = await loadChineseExamBank(unitIds, volume: widget.volume);
       var remaining = 0;
@@ -984,15 +988,16 @@ class _ChineseEntryState extends State<ChineseEntry> {
     }
   }
 
-  Widget _examButton(Key key, String label, ExamScope scope, String title) => Padding(
-    padding: const EdgeInsets.only(right: 8, bottom: 8),
-    child: LxButton.secondary(
-      key: key,
-      label: label,
-      expand: false,
-      onPressed: () => _openExam(scope, title),
-    ),
-  );
+  Widget _examButton(Key key, String label, ExamScope scope, String title) =>
+      Padding(
+        padding: const EdgeInsets.only(right: 8, bottom: 8),
+        child: LxButton.secondary(
+          key: key,
+          label: label,
+          expand: false,
+          onPressed: () => _openExam(scope, title),
+        ),
+      );
 
   /// 单元页末尾：本单元的单元测试，以及期中、期末。
   List<Widget> _examEntries(int unit) => [
@@ -1005,8 +1010,18 @@ class _ChineseEntryState extends State<ChineseEntry> {
           ExamScope.unit('u${unit.toString().padLeft(2, '0')}'),
           '第 $unit 单元 单元测试',
         ),
-        _examButton(const ValueKey('open-midterm-exam'), '期中考试', const ExamScope.midterm(), '期中考试'),
-        _examButton(const ValueKey('open-final-exam'), '期末考试', const ExamScope.final_(), '期末考试'),
+        _examButton(
+          const ValueKey('open-midterm-exam'),
+          '期中考试',
+          const ExamScope.midterm(),
+          '期中考试',
+        ),
+        _examButton(
+          const ValueKey('open-final-exam'),
+          '期末考试',
+          const ExamScope.final_(),
+          '期末考试',
+        ),
       ],
     ),
   ];
@@ -1035,14 +1050,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
     final films = _unitFilms[_unit] ?? const <ExplainLesson>[];
     if (films.isEmpty || _lesson != null) return const [];
     return [
-      const Padding(
-        padding: EdgeInsets.only(bottom: 8),
-        child: Text(
-          '单元讲解片',
-          key: ValueKey('unit-films-title'),
-          style: TextStyle(color: LxColors.text, fontWeight: FontWeight.w800),
-        ),
-      ),
       for (final f in films)
         _entryCard(
           key: ValueKey('unit-film-${f.lessonId}'),
@@ -1056,7 +1063,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
             ),
           ),
         ),
-      const SizedBox(height: 8),
     ];
   }
 
@@ -1247,6 +1253,12 @@ class _ChineseEntryState extends State<ChineseEntry> {
       if (l.no == lesson) return l.stories;
     }
     return const [];
+  }
+
+  /// 教材点名去掉前面的「园地一·」，只留具体知识点（如「给兴趣小组取名」）。
+  String _pointName(String point) {
+    final i = point.lastIndexOf('·');
+    return i < 0 ? point : point.substring(i + 1);
   }
 
   String _lessonLabel(int unit, int lesson) => _toc!.lessonLabel(unit, lesson);
@@ -1785,17 +1797,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
   List<Widget> _unitPlayEntries() {
     final play = _pointEntriesAll().where(_isPlayEntry).toList();
     if (play.isEmpty) return const [];
-    return [
-      const Padding(
-        padding: EdgeInsets.only(top: 8, bottom: 8),
-        child: Text(
-          '玩一玩：找茬与连线',
-          key: ValueKey('unit-play-title'),
-          style: TextStyle(color: LxColors.text, fontWeight: FontWeight.w800),
-        ),
-      ),
-      ...play,
-    ];
+    return [...play];
   }
 
   bool _isPlayEntry(Widget w) {
@@ -1839,6 +1841,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 _push(
                   SentenceFillPage(
                     unitTitle: chineseUnitLabel(_unit),
+                    knowledge: _pointName(g.point),
                     // 手机上标题放不下「教材点专练 · …」会被截成省略号：标题只放点名，全名写进提示行。
                     title: g.point,
                     hint: '教材点专练：${g.point}。读一读题目，选出正确的答案',
@@ -1862,6 +1865,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 _push(
                   SentenceFillPage(
                     unitTitle: chineseUnitLabel(_unit),
+                    knowledge: _pointName(g.point),
                     // 手机上标题放不下「教材点专练 · …」会被截成省略号：标题只放点名，全名写进提示行。
                     title: g.point,
                     hint: '教材点专练：${g.point}。读一读题目，选出正确的答案',
@@ -1937,7 +1941,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   ? null
                   : () => _push(
                       SentenceFillPage(
-                    unitTitle: chineseUnitLabel(_unit),
+                        unitTitle: chineseUnitLabel(_unit),
+                        knowledge: _pointName(garden.garden),
                         title: '${garden.garden} · 练习',
                         hint: '读一读题目，选出正确的答案',
                         config: cfg,
@@ -1975,7 +1980,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   ? null
                   : () => _push(
                       SentenceFillPage(
-                    unitTitle: chineseUnitLabel(_unit),
+                        unitTitle: chineseUnitLabel(_unit),
+                        lessonName: _lessonLabel(_unit, l.lesson),
+                        knowledge: '课后题要点',
                         title: '课后题要点 · 第 ${l.lesson} 课',
                         hint: '读一读题目，选出正确的答案',
                         config: cfg,
@@ -2427,7 +2434,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
           subject: 'chinese',
           title: '乐乐学·语文',
           // 学科总览页不画学练闯环节条（与数学学科页一致）；进课后才有。
-          showPhases: _lesson != null,
           onClose: widget.onExit,
           body: FutureBuilder<ChineseUnitData>(
             key: ValueKey('unit-body-$unit'),
@@ -2505,65 +2511,25 @@ class _ChineseEntryState extends State<ChineseEntry> {
               final Widget content;
               if (overview) {
                 final film = _storyFilmEntry();
-                // 共用模板没有「页脚」槽：单元级的练习入口分成几组，排在课卡后面当「尾部格子」。
-                Widget group(Key k, List<Widget> kids) => Column(
-                  key: k,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: kids,
-                );
                 final films = _unitFilmEntries();
-                final tail = <Widget>[
-                  group(const ValueKey('unit-group-progress'), [
-                    _progressCard(data),
-                  ]),
-                  if (films.isNotEmpty)
-                    group(const ValueKey('unit-group-films'), films),
-                  group(const ValueKey('unit-group-quiz'), [
-                    const Padding(
-                      padding: EdgeInsets.only(bottom: 8),
-                      child: Text(
-                        '练一练：读题做题',
-                        key: ValueKey('unit-quiz-title'),
-                        style: TextStyle(
-                          color: LxColors.text,
-                          fontWeight: FontWeight.w800,
-                        ),
+                final quiz = <Widget>[
+                  ..._unitDictationEntry(),
+                  ..._textbookPointEntries(),
+                  ..._gardenEntry(),
+                  ..._examEntries(unit),
+                  _stepButton(
+                    'reading',
+                    '单元阅读：分析内容主要意思',
+                    () => _push(
+                      ReadingPage(
+                        data: data.reading,
+                        onAnswer: _reporter(unit, 'reading'),
+                        onComplete: () => _complete(unit, 'reading'),
                       ),
                     ),
-                    ..._unitDictationEntry(),
-                    ..._textbookPointEntries(),
-                    ..._gardenEntry(),
-                    ..._examEntries(unit),
-                    _stepButton(
-                      'reading',
-                      '单元阅读：分析内容主要意思',
-                      () => _push(
-                        ReadingPage(
-                          data: data.reading,
-                          onAnswer: _reporter(unit, 'reading'),
-                          onComplete: () => _complete(unit, 'reading'),
-                        ),
-                      ),
-                    ),
-                  ]),
-                  if (_unitPlayEntries().isNotEmpty)
-                    group(
-                      const ValueKey('unit-group-play'),
-                      _unitPlayEntries(),
-                    ),
-                  if (_noticeDismissed && noticeText != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 16),
-                      child: Text(
-                        noticeText,
-                        key: const ValueKey('minor-notice-line'),
-                        style: const TextStyle(
-                          color: LxColors.text,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ),
+                  ),
                 ];
+                final play = _unitPlayEntries();
                 content = UnitPageLayout(
                   listKey: const ValueKey('chinese-overview'),
                   banner: Column(
@@ -2580,28 +2546,43 @@ class _ChineseEntryState extends State<ChineseEntry> {
                       const SizedBox(height: 12),
                     ],
                   ),
-                  tiles: [
-                    for (final l in _toc!.lessonsOf(data.unit))
-                      _lessonTile(data, l),
-                    ...tail,
-                  ],
                   story: film.isEmpty
                       ? null
                       : Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: film,
                         ),
-                  // 右上放一张与「看故事」同高的小卡，课卡与右栏对齐；完整进度卡在尾部。
-                  album: film.isEmpty
-                      ? null
-                      : _tile(
-                          key: const ValueKey('unit-progress-mini'),
-                          title: '本册进度',
-                          subtitle:
-                              '已完成 ${[for (final u in _toc!.unitNumbers) _completedIn(u, data)].fold(0, (a, b) => a + b)} / $_totalLessons 课',
-                          icon: Icons.emoji_events_outlined,
-                          onTap: () {},
+                  entryLabel: '本单元的课',
+                  tiles: [
+                    for (final l in _toc!.lessonsOf(data.unit))
+                      _lessonTile(data, l),
+                  ],
+                  sections: [
+                    if (films.isNotEmpty)
+                      UnitPageSection(label: '单元讲解片', tiles: films),
+                    UnitPageSection(label: '练一练：读题做题', tiles: quiz),
+                    if (play.isNotEmpty)
+                      UnitPageSection(label: '玩一玩：找茬与连线', tiles: play),
+                  ],
+                  // 进度卡（进度环、成长）只留这一张，放在页面最底。
+                  footer: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _progressCard(data),
+                      if (_noticeDismissed && noticeText != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 16),
+                          child: Text(
+                            noticeText,
+                            key: const ValueKey('minor-notice-line'),
+                            style: const TextStyle(
+                              color: LxColors.text,
+                              fontSize: 12,
+                            ),
+                          ),
                         ),
+                    ],
+                  ),
                 );
               } else {
                 final lesson = _lesson!;
@@ -2640,6 +2621,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
                             const SizedBox(height: 8),
                             LessonStepsLayout.headingText(
                               key: const ValueKey('lesson-heading'),
+                              titleKey: const ValueKey('lesson-title'),
+                              goalKey: const ValueKey('unit-progress'),
                               ordinal: chineseUnitLabel(unit),
                               title: _lessonLabel(unit, lesson),
                               goal: _progressText(unit),
@@ -2745,19 +2728,14 @@ Widget _pointPracticeTile(
   required Key key,
   required VoidCallback onPressed,
 }) {
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Padding(
-        padding: const EdgeInsets.only(bottom: 6),
-        child: Text(
-          point,
-          softWrap: true,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-        ),
-      ),
-      LxButton.secondary(key: key, label: '教材点专练', onPressed: onPressed),
-    ],
+  // 整行卡片，点名写在卡片里、可换行（不再是孤零零的「教材点专练」按钮）。
+  return LessonCard(
+    key: key,
+    subject: 'chinese',
+    lead: LessonCard.iconBlock('chinese', Icons.edit_note),
+    title: point,
+    subtitle: '教材点专练',
+    onTap: onPressed,
   );
 }
 

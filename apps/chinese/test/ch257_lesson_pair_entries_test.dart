@@ -128,7 +128,14 @@ void main() {
       await _settle(t);
       await _settle(t);
       expect(find.byKey(const ValueKey('lesson-back')), findsOneWidget);
-      expect(_seenPointKeys(), {
+      // 同类的配对消除收在一个可展开的分组里：先展开再数。
+      final group = find.byKey(const ValueKey('lesson-point-match-group'));
+      if (group.evaluate().isNotEmpty) {
+        await t.ensureVisible(group);
+        await t.tap(group);
+        await _settle(t);
+      }
+      expect(_seenPointKeys()..remove('group'), {
         for (final g in groups)
           if (g.id.startsWith('char-link-') && pointGroupLesson(g) == c[1])
             g.id,

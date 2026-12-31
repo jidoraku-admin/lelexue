@@ -195,7 +195,6 @@ class _WordChainPageState extends State<WordChainPage> {
       step: _roundIndex + 1,
       total: _queue.length,
       onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
-      feedback: sheet,
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -245,6 +244,9 @@ class _WordChainPageState extends State<WordChainPage> {
               ),
               const SizedBox(height: 8),
             ],
+            // 讲解框放在题卡下面、与题卡同宽，按钮随内容滚动可见。
+            if (sheet != null)
+              ClipRRect(borderRadius: BorderRadius.circular(16), child: sheet),
             if (done) ...[
               const SizedBox(height: 8),
               const Text(

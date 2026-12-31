@@ -142,6 +142,8 @@ void main() {
     await tester.pump();
     expect(answers.length, 1);
     // 点继续：该题移到队尾，下一题上来。
+    // 讲解框在题卡下面，随内容滚动：先滚到再点。
+    await tester.ensureVisible(find.byKey(const Key('feedback-continue')));
     await tester.tap(find.byKey(const Key('feedback-continue')));
     await tester.pump();
     expect(find.byKey(const ValueKey('chain-continue')), findsNothing);

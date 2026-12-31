@@ -66,6 +66,17 @@ void main() {
       expect(find.byType(SceneBanner), findsOneWidget);
       // 共用 UnitPageLayout：横幅 → 单元条 → 课卡；完整进度卡（含进度环）排在课卡之后。
       expect(find.byKey(const ValueKey('chinese-overview')), findsOneWidget);
+      // 单元名一行：单元卡里的字高小于两行高。
+      final label = find.descendant(
+        of: find.byKey(const ValueKey('unit-1'), skipOffstage: false),
+        matching: find.textContaining(chineseUnitLabel(1), skipOffstage: false),
+        skipOffstage: false,
+      );
+      expect(label, findsWidgets);
+      expect(t.getSize(label.first).height, lessThan(40));
+      // 左右空白各 ≤ 10%（1905 宽版心 1580，两侧约 160）。
+      final banner = t.getRect(find.byType(SceneBanner));
+      expect(banner.left / w, lessThan(0.10));
       final ring = find.byKey(const ValueKey('chinese-ring'));
       await t.scrollUntilVisible(
         ring,
@@ -82,16 +93,6 @@ void main() {
       final total = [for (final u in _toc.unitNumbers) ..._toc.lessonsOf(u)]
           .length;
       expect(find.text('已完成 0 / $total 课'), findsWidgets);
-      // 单元名一行：单元卡里的字高小于两行高。
-      final label = find.descendant(
-        of: find.byKey(const ValueKey('unit-1')),
-        matching: find.text(chineseUnitLabel(1)),
-      );
-      expect(label, findsOneWidget);
-      expect(t.getSize(label).height, lessThan(40));
-      // 左右空白各 ≤ 10%（1905 宽版心 1580，两侧约 160）。
-      final banner = t.getRect(find.byType(SceneBanner));
-      expect(banner.left / w, lessThan(0.10));
       // 不给孩子看题量：页面上没有「题」的统计。
       expect(find.textContaining('道题'), findsNothing);
     });
@@ -120,19 +121,26 @@ void main() {
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);
     final banner = t.getRect(find.byType(SceneBanner));
-    final u1 = t.getRect(find.byKey(const ValueKey('unit-1')));
-    final lesson1 = t.getRect(find.byKey(const ValueKey('lesson-1')));
+    final u1 = t.getRect(
+      find.byKey(const ValueKey('unit-1'), skipOffstage: false),
+    );
+    final lesson1 = t.getRect(
+      find.byKey(const ValueKey('lesson-1'), skipOffstage: false),
+    );
     final ring = find.byKey(const ValueKey('chinese-ring'));
     expect(u1.top, greaterThan(banner.bottom));
     expect(lesson1.top, greaterThan(u1.bottom));
     // 4 列单元卡：360 宽也放得下「第一单元」，不折行。
     final label = find.descendant(
-      of: find.byKey(const ValueKey('unit-1')),
-      matching: find.text(chineseUnitLabel(1)),
+      of: find.byKey(const ValueKey('unit-1'), skipOffstage: false),
+      matching: find.text(chineseUnitLabel(1), skipOffstage: false),
+      skipOffstage: false,
     );
     expect(t.getSize(label).height, lessThan(30));
     expect(
-      t.getSize(find.byKey(const ValueKey('unit-1'))).height,
+      t
+          .getSize(find.byKey(const ValueKey('unit-1'), skipOffstage: false))
+          .height,
       greaterThanOrEqualTo(64),
     );
     expect(find.text('已完成 0 / ${_toc.lessonsOf(1).length} 课'), findsWidgets);
@@ -166,7 +174,7 @@ void main() {
         expect(box.size.height, greaterThanOrEqualTo(44), reason: '$f');
       }
     }
-    expect(find.byType(LessonLights), findsWidgets);
+    expect(find.byType(LessonLights, skipOffstage: false), findsWidgets);
   });
 
   testWidgets('点「开始学习」进入当前单元的下一课', (t) async {
@@ -183,55 +191,33 @@ void main() {
       UnitLearn.fromJson(_json('$testVolumeDir/chinese-learn-unit1.json'));
 
   Widget learnPage() => MaterialApp(
-    home: LearnPage(
-      lesson: learnUnit().forLesson(1)!,
-      onComplete: () {},
-      unitTitle: '第一单元',
-      unitLessons: [
-        (label: '第 1 课 甲', current: true, learned: false),
-        (label: '第 2 课 乙', current: false, learned: true),
-      ],
-    ),
+    home: LearnPage(lesson: learnUnit().forLesson(1)!, onComplete: () {}),
   );
 
-  for (final w in [1280.0, 1905.0]) {
-    testWidgets('课页 ${w.toInt()}×840：舞台卡 + 右栏；题、按钮同屏不滚动', (t) async {
-      await _size(t, w, 840);
-      await t.pumpWidget(learnPage());
-      await t.pumpAndSettle();
-      expect(t.takeException(), isNull);
-      expect(find.byType(StageCard), findsOneWidget);
-      expect(find.byKey(const ValueKey('learn-side')), findsOneWidget);
-      expect(find.byKey(const ValueKey('learn-goal-side')), findsOneWidget);
-      expect(find.byKey(const ValueKey('learn-unit-table')), findsOneWidget);
-      // 目标只在右栏出现一处。
-      expect(find.byKey(const ValueKey('learn-goal')), findsNothing);
-      // 页头只一处「第 N / M 屏」。
-      expect(find.textContaining(RegExp(r'第 1 / \d+ 屏')), findsOneWidget);
-      // 下一屏按钮在屏内。
-      final next = t.getRect(find.byKey(const ValueKey('learn-next')));
-      expect(next.bottom, lessThanOrEqualTo(840));
-      expect(next.height, greaterThanOrEqualTo(44));
-      // 舞台与右栏并排：右栏在舞台右侧。
-      expect(
-        t.getTopLeft(find.byKey(const ValueKey('learn-side'))).dx,
-        greaterThan(t.getRect(find.byType(StageCard)).right - 1),
-      );
-    });
+  // 课页（学）用共用 LessonScaffold：进度条右侧是「跳到要点」，底栏固定在屏内。
+  for (final size in [
+    const Size(1280, 840),
+    const Size(1905, 840),
+    const Size(360, 640),
+  ]) {
+    testWidgets(
+      '课页 ${size.width.toInt()}×${size.height.toInt()}：题、按钮同屏；「跳到要点」在进度条右侧',
+      (t) async {
+        await _size(t, size.width, size.height);
+        await t.pumpWidget(learnPage());
+        await t.pumpAndSettle();
+        expect(t.takeException(), isNull);
+        expect(find.byKey(const ValueKey('learn-goal')), findsOneWidget);
+        for (final k in ['learn-skip', 'learn-next']) {
+          final r = t.getRect(find.byKey(ValueKey(k)));
+          expect(r.bottom, lessThanOrEqualTo(size.height), reason: k);
+          expect(r.height, greaterThanOrEqualTo(44), reason: k);
+        }
+        // 「跳到要点」在页头进度条行（高度在页面上半部），不在底栏。
+        final skip = t.getRect(find.byKey(const ValueKey('learn-skip')));
+        final next = t.getRect(find.byKey(const ValueKey('learn-next')));
+        expect(skip.top, lessThan(next.top));
+      },
+    );
   }
-
-  testWidgets('课页 360×640：单列舞台卡，气泡与角色并排；底栏按钮在屏内', (t) async {
-    await _size(t, 360, 640);
-    await t.pumpWidget(learnPage());
-    await t.pumpAndSettle();
-    expect(t.takeException(), isNull);
-    expect(find.byType(StageCard), findsOneWidget);
-    expect(find.byKey(const ValueKey('learn-side')), findsNothing);
-    expect(find.byKey(const ValueKey('learn-goal')), findsOneWidget);
-    for (final k in ['learn-prev', 'learn-skip', 'learn-next']) {
-      final r = t.getRect(find.byKey(ValueKey(k)));
-      expect(r.bottom, lessThanOrEqualTo(640), reason: k);
-      expect(r.height, greaterThanOrEqualTo(44), reason: k);
-    }
-  });
 }

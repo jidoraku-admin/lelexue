@@ -453,26 +453,24 @@ class _LearnPageState extends State<LearnPage> {
       step: _i + 1,
       total: _count,
       onClose: () => Navigator.maybeOf(context)?.maybePop(),
+      // 「跳到要点」放在进度条右侧；末屏就是要点，不再显示。
+      progressTrailing: _isSummary
+          ? null
+          : TextButton(
+              key: const ValueKey('learn-skip'),
+              onPressed: () => _go(_count - 1),
+              style: TextButton.styleFrom(
+                minimumSize: const Size(64, 44),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                foregroundColor: LxColors.textSecondary,
+              ),
+              child: const Text('跳到要点'),
+            ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // 进度只在页头显示一处；末屏就是要点，不再显示「跳到要点」。
-            if (!_isSummary)
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  key: const ValueKey('learn-skip'),
-                  onPressed: () => _go(_count - 1),
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size(64, 44),
-                    foregroundColor: LxColors.textSecondary,
-                  ),
-                  child: const Text('跳到要点'),
-                ),
-              ),
-            const SizedBox(height: 12),
             Expanded(
               // CH-141：内容靠上排，顶部不留大块空白（原 CH-91 垂直居中会把内容推到屏中）。
               child: LayoutBuilder(
@@ -555,41 +553,31 @@ class _ScrollWithMoreHintState extends State<_ScrollWithMoreHint> {
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) => _check());
-    return Stack(
+    // 提示放在滚动区下方、单独占一行（不再浮在内容上面压住图和选项）。
+    return Column(
       children: [
-        NotificationListener<ScrollNotification>(
-          onNotification: (_) {
-            _check();
-            return false;
-          },
-          child: SingleChildScrollView(
-            controller: _controller,
-            // 底部留白：滑到底时最后一项完整露出，不贴着底栏。
-            padding: const EdgeInsets.only(bottom: _bottomGap),
-            child: widget.child,
+        Expanded(
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (_) {
+              _check();
+              return false;
+            },
+            child: SingleChildScrollView(
+              controller: _controller,
+              // 底部留白：滑到底时最后一项完整露出，不贴着底栏。
+              padding: const EdgeInsets.only(bottom: _bottomGap),
+              child: widget.child,
+            ),
           ),
         ),
         if (_more)
-          const Positioned(
+          const Padding(
             key: ValueKey('learn-more-hint'),
-            left: 0,
-            right: 0,
-            bottom: 0,
+            padding: EdgeInsets.only(top: 2),
             child: IgnorePointer(
-              child: Center(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: Color(0xF2FFFFFF),
-                    borderRadius: BorderRadius.all(Radius.circular(12)),
-                  ),
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-                    child: Text(
-                      '↓ 往下滑，还有',
-                      style: TextStyle(color: LxColors.textSecondary),
-                    ),
-                  ),
-                ),
+              child: Text(
+                '↓ 往下滑，还有',
+                style: TextStyle(fontSize: 13, color: LxColors.textSecondary),
               ),
             ),
           ),
