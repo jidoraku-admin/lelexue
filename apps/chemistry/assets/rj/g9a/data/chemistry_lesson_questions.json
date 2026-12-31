@@ -5327,7 +5327,7 @@
       "lesson": "u03.l2",
       "knowledgePointId": "chemistry.g9.v1.u03.k006",
       "level": 2,
-      "prompt": "某粒子结构示意图中，圆圈内为 17，核外电子共 18 个，这个粒子是？",
+      "prompt": "某粒子的质子数是 17，核外电子数是 18，这个粒子是？",
       "options": [
         "阳离子",
         "原子",
