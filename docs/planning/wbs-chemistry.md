@@ -639,6 +639,7 @@
 | C-IN-354 | 重查修补 | 按课本对照结果改「学」页配图：铁丝螺旋加火柴、木炭坩埚钳不放水加倒石灰水检验、「止水夹」统一为「弹簧夹」、氢氯原子大小比约 1:2 并注明示意图、离子结构示意图与冷热对比标注拓展、对照清单更新页码 | lib/slices/learn/figures/；lib/content/atom_palette.dart；assets/rj/exam/chemistry-g9a-u02-exam-items.json；docs/product/chemistry-learn-figures*.md | C-IN-350 | 化学-884 | 12/31 | 12/31 | 进行中（PR #9038） | 无 | 并行 | 化学 | 待估 |
 | C-IN-355 | 重查修补 | 登记化学补录配音 2 条（u03.l2#3、u04.l2#2，未经真人听过）：合进旁白清单、删旧录音，u03.l2 第 3 屏卡片换新文本 | assets/narration/chemistry/；assets/rj/g9a/learn/unit03.json；docs/data/narration/chemistry-narration.json | 无 | 化学-887 | 12/31 | 12/31 | 进行中（PR #9049） | 无 | 并行 | 化学 | 待估 |
 | C-IN-353 | 重查修补 | 「学」页配图第五批（第四到七单元）：净水器（课本图4-12活性炭、下进上出；自制分层标拓展）、简易供氧器原理示意（拓展）、实验室制二氧化碳装置按图6-19补细节（集气瓶+玻璃片、乳胶管、导管位置） | learn/figures/u04/、u05/、u06/gas_prep_figure.dart、figures_u4_7.dart；test/figures_u04_x3_u05_x4_test.dart；docs/product/chemistry-learn-figures-u4-7.md | 无 | 化学-885 | 12/31 | 12/31 | 进行中（PR #9048） | 无 | 并行 | 化学 | 待估 |
+| C-IN-357 | 重查修补 | 按课本着火点表改红磷着火点 240℃→260℃（实验记录 recipes.json 两处）；全库核对白磷40、红磷260、木材240～270、木炭320～400、无烟煤600～700，其余无具体数值，无「红磷与木材比高低」的题 | assets/rj/g9a/data/recipes.json；docs/planning/wbs-chemistry.md | 无 | 化学-889 | 12/31 | 12/31 | 进行中（PR #9054） | 无 | 并行 | 化学 | 待估 |
 | C-RV-310 | 审核与合并 | 审核 | C-IN-310 产出审核（决定 0094：对照本行要求逐条核对，须有修前修后与测试输出） | 化学-841 | 12/31 | 1/2 | 未开始 | C-IN-310 | 与其他审核泳道并行 | 总监（审核） | 待估 |
 
 ## 待裁定事项（化学本地编号）
