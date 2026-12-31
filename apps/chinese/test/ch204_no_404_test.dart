@@ -52,7 +52,7 @@ Future<void> _pump(WidgetTester t, _FakeBundle b, Widget child) async {
 
 void main() {
   const thumb = 'assets/tongbian/g3a/thumb/unit1.svg';
-  const lesson = 'assets/tongbian/g3a/lesson/u2-l7.svg';
+  const lesson = 'assets/tongbian/g3a/lesson/u4-l12.svg';
   const fallback = 'assets/art/zi-seed.svg';
   const pkg = 'packages/lelexue_chinese/';
 
@@ -64,7 +64,7 @@ void main() {
       const Column(
         children: [
           UnitThumb(unit: null, package: 'lelexue_chinese'),
-          LessonArt(lesson: 7),
+          LessonArt(lesson: 12),
         ],
       ),
     );
@@ -74,14 +74,14 @@ void main() {
 
   testWidgets('独立运行：只加载不带前缀的路径，没有 404', (t) async {
     final b = _FakeBundle({thumb, lesson, fallback});
-    await _pump(t, b, const LessonArt(lesson: 7));
+    await _pump(t, b, const LessonArt(lesson: 12));
     expect(b.missed, isEmpty);
     expect(b.loaded, [lesson]);
   });
 
   testWidgets('课图缺失时回退主插画，仍无 404', (t) async {
     final b = _FakeBundle({'$pkg$fallback'});
-    await _pump(t, b, const LessonArt(lesson: 7));
+    await _pump(t, b, const LessonArt(lesson: 12));
     expect(b.missed, isEmpty);
     expect(b.loaded, ['$pkg$fallback']);
   });
