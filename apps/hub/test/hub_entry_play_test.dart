@@ -185,6 +185,10 @@ void main() {
     await openFromHub(t, 'chemistry');
     // 先读 editions.json 再读目录与学习库，都是真实异步读取。
     await _settleReal(t);
+    // 化学是三级页：科目页 → 单元页 → 课页；先点第 1 单元，再点本课「练」灯。
+    await _tapKey(t, 'chem-unit-1');
+    await _settleReal(t);
+    await _settle(t);
     await _tapKey(t, 'chem-lesson-u01.l1-light-practice-tap');
     await _settleReal(t);
     await _settle(t);
@@ -335,7 +339,8 @@ void main() {
 
   testWidgets('物理：从 hub 入口学完第 1 节，进量具读数台，读错一次、读准一次，记分有变化', (t) async {
     await openFromHub(t, 'physics');
-    await t.tap(find.text('学').at(1));
+    // 课卡上「学」也是三盏灯的字（点灯只弹说明），入口按钮按它的 key 点。
+    await _tapKey(t, 'entry-learn-1-1');
     await _settle(t);
     await _finishLearn(t);
     // 学完弹窗现在只有「去练习」（PH-IN-212）：点了直接进本节练习，
@@ -343,6 +348,9 @@ void main() {
     await _tapKey(t, 'learn-done-practice');
     await _settle(t);
     t.state<NavigatorState>(find.byType(Navigator).last).pop();
+    await _settle(t);
+    // 量具读数台收在第 1 节课卡的「练习与闯关」里，先展开。
+    await _tapKey(t, 'entry-practice-toggle-1-1');
     await _settle(t);
     await _tapKey(t, 'entry-ch01-gauge');
     await _settle(t);

@@ -19,6 +19,7 @@ Future<void> _openEntry(WidgetTester t, String key) async {
         onExit: () {},
         storage: InMemoryProgressStorage(),
         unlockAll: true,
+        expandPractice: true,
       ),
     ),
   );
@@ -29,6 +30,8 @@ Future<void> _openEntry(WidgetTester t, String key) async {
     200,
     scrollable: find.byType(Scrollable).first,
   );
+  await t.ensureVisible(target);
+  await t.pumpAndSettle();
   await t.tap(target);
   await t.pumpAndSettle();
 }

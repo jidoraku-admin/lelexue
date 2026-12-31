@@ -95,7 +95,8 @@ void main() {
     await findInEntry(tester, find.textContaining('仪器归位'));
     expect(find.textContaining('仪器归位'), findsWidgets);
     await findInEntry(tester, find.textContaining('实验台 给试管里的液体加热'));
-    await tester.tap(find.textContaining('实验台 给试管里的液体加热').first);
+    // 第一个匹配是「推荐下一步：…」的说明文字，点的是后面的入口卡。
+    await tester.tap(find.textContaining('实验台 给试管里的液体加热').last);
     await tester.pumpAndSettle();
     expect(find.byType(LabBenchPage), findsOneWidget);
   });

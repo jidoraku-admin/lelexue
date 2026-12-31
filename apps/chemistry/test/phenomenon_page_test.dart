@@ -107,8 +107,7 @@ void main() {
     await _playAll(tester);
     expect(got, isFalse);
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
-    await tester.tap(find.text('这一局学到了什么'));
-    await tester.pump();
+    await tester.ensureVisible(find.text('这次预测'));
     await tester.tap(find.text('这次预测'));
     await tester.pump();
     expect(find.textContaining(e.explain), findsOneWidget);

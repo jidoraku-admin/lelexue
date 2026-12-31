@@ -258,8 +258,7 @@ void main() {
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/recipe_settlement.png'),
     );
-    await tester.tap(find.text('这一局学到了什么'));
-    await tester.pump();
+    await tester.ensureVisible(find.text('你刚才用到的道理'));
     await tester.tap(find.text('你刚才用到的道理'));
     await tester.pump();
     expect(find.textContaining(r.takeaway.first), findsOneWidget);
@@ -464,7 +463,7 @@ void main() {
       find.byKey(const Key('chem-lesson-u01.l2-light-practice')),
       findsOneWidget,
     );
-    expect(find.text('闯 未亮'), findsWidgets);
+    expect(lightOff('u01.l2', 'challenge'), findsWidgets);
     await tester.tap(challenge);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('recipe-tier-basic')));
@@ -474,12 +473,12 @@ void main() {
     }
     await finishIfPending(tester);
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
-    await tester.tap(find.text('回到课'));
+    await tester.tap(find.textContaining('回到课'));
     await tester.pumpAndSettle();
     await findInEntry(
       tester,
       find.byKey(const Key('chem-lesson-u01.l2-light-challenge')),
     );
-    expect(find.text('闯 已亮'), findsOneWidget);
+    expect(lightOn('u01.l2', 'challenge'), findsOneWidget);
   });
 }

@@ -14,6 +14,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(MaterialApp(
         home: buildSubjectEntry(
+          expandPractice: true,
           userId: UserId('test-student'),
           storage: unlockedPhysicsStorage(UserId('test-student')),
           subject: SubjectCode.physics,
@@ -29,6 +30,8 @@ void main() {
           findsNothing);
       final entry = find.byKey(const Key('entry-ch03-heat-control'));
       await tester.scrollUntilVisible(entry, 200);
+      await tester.ensureVisible(entry);
+      await tester.pumpAndSettle();
       await tester.tap(entry);
       await tester.pump(const Duration(milliseconds: 600));
       await tester.pump(const Duration(milliseconds: 600));

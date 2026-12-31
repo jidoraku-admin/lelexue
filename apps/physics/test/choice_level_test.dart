@@ -116,7 +116,7 @@ void main() {
           home: ChoiceLevelPage(lampTexts: testLampTexts, level: level)));
       await tester.pumpAndSettle();
       expect(find.byType(ChoiceLevelPage), findsOneWidget);
-      expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
+      expect(find.textContaining('第 1 / 5 题'), findsWidgets); // 页头一处，题卡进度一处
 
       // 选项按题 id 洗牌（PH-IN-62），点正确选项的当前下标。
       await tester.tap(
@@ -131,7 +131,11 @@ void main() {
       final wrong = 1 - level.questions.single.correctIndex;
       await tester.tap(find.byKey(Key('choice-option-$wrong')));
       await tester.pump();
-      expect(find.text('再想想'), findsOneWidget);
+      expect(find.textContaining('再想想'), findsOneWidget);
+      // 答错：选的那项标 ✗，同时在正确答案上标 ✓，并写出正确答案。
+      expect(find.text('✗'), findsOneWidget);
+      expect(find.text('✓'), findsOneWidget);
+      expect(find.textContaining('正确答案：'), findsOneWidget);
 
       await tester.tap(find.byKey(Key('choice-option-${1 - wrong}')),
           warnIfMissed: false);

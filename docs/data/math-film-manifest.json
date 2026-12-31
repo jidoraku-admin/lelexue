@@ -92,7 +92,7 @@
             "version": 7,
             "file": "ma/ma-u2-clip-01-33be29f8-v7.mp4",
             "subtitle": "ma/ma-u2-clip-01-33be29f8-v7.vtt",
-            "startSec": 0,
+            "startSec": 15.1,
             "endSec": 90.38
           }
         },
@@ -121,7 +121,7 @@
             "file": "ma/ma-u2-clip-01-33be29f8-v7.mp4",
             "subtitle": "ma/ma-u2-clip-01-33be29f8-v7.vtt",
             "startSec": 136.02,
-            "endSec": 182.36
+            "endSec": 178.4
           }
         },
         {
@@ -134,7 +134,7 @@
             "version": 7,
             "file": "ma/ma-u2-clip-01-33be29f8-v7.mp4",
             "subtitle": "ma/ma-u2-clip-01-33be29f8-v7.vtt",
-            "startSec": 182.36,
+            "startSec": 178.4,
             "endSec": 259.73
           }
         },
@@ -203,7 +203,7 @@
             "version": 7,
             "file": "ma/ma-u3-clip-01-f5c35fea-v7.mp4",
             "subtitle": "ma/ma-u3-clip-01-f5c35fea-v7.vtt",
-            "startSec": 0,
+            "startSec": 17.8,
             "endSec": 77.1
           }
         },
@@ -301,7 +301,7 @@
             "file": "ma/ma-u4-clip-01-0993e2d8-v3.mp4",
             "subtitle": "ma/ma-u4-clip-01-0993e2d8-v3.vtt",
             "startSec": 0,
-            "endSec": 53.48
+            "endSec": 87.2
           }
         },
         {
@@ -314,7 +314,7 @@
             "version": 3,
             "file": "ma/ma-u4-clip-01-0993e2d8-v3.mp4",
             "subtitle": "ma/ma-u4-clip-01-0993e2d8-v3.vtt",
-            "startSec": 53.48,
+            "startSec": 87.2,
             "endSec": 121.12
           }
         },
@@ -420,11 +420,17 @@
           "explainFilm": {
             "workId": "math.g3.v1.u05.l01.c1",
             "status": "已定稿",
-            "version": 4,
-            "file": "ma/ma-u5-clip-01-fc8d1410-v4.mp4",
-            "subtitle": "ma/ma-u5-clip-01-fc8d1410-v4.vtt",
+            "version": 5,
+            "file": "ma/ma-u5-clip-01-1c60683f-v5.mp4",
+            "subtitle": "ma/ma-u5-clip-01-1c60683f-v5.vtt",
             "startSec": 0,
-            "endSec": 114.24
+            "endSec": 114.24,
+            "moreSegments": [
+              {
+                "startSec": 153.8,
+                "endSec": 161.79
+              }
+            ]
           }
         },
         {
@@ -434,11 +440,11 @@
           "explainFilm": {
             "workId": "math.g3.v1.u05.l02.c1",
             "status": "已定稿",
-            "version": 4,
-            "file": "ma/ma-u5-clip-01-fc8d1410-v4.mp4",
-            "subtitle": "ma/ma-u5-clip-01-fc8d1410-v4.vtt",
+            "version": 5,
+            "file": "ma/ma-u5-clip-01-1c60683f-v5.mp4",
+            "subtitle": "ma/ma-u5-clip-01-1c60683f-v5.vtt",
             "startSec": 114.24,
-            "endSec": 161.79
+            "endSec": 153.8
           }
         },
         {
@@ -448,9 +454,9 @@
           "explainFilm": {
             "workId": "math.g3.v1.u05.l03.c1",
             "status": "已定稿",
-            "version": 4,
-            "file": "ma/ma-u5-clip-01-fc8d1410-v4.mp4",
-            "subtitle": "ma/ma-u5-clip-01-fc8d1410-v4.vtt",
+            "version": 5,
+            "file": "ma/ma-u5-clip-01-1c60683f-v5.mp4",
+            "subtitle": "ma/ma-u5-clip-01-1c60683f-v5.vtt",
             "startSec": 161.79,
             "endSec": 212.46
           }
@@ -462,9 +468,9 @@
           "explainFilm": {
             "workId": "math.g3.v1.u05.l04.c1",
             "status": "已定稿",
-            "version": 4,
-            "file": "ma/ma-u5-clip-01-fc8d1410-v4.mp4",
-            "subtitle": "ma/ma-u5-clip-01-fc8d1410-v4.vtt",
+            "version": 5,
+            "file": "ma/ma-u5-clip-01-1c60683f-v5.mp4",
+            "subtitle": "ma/ma-u5-clip-01-1c60683f-v5.vtt",
             "startSec": 212.46,
             "endSec": 251.81
           }
@@ -476,9 +482,9 @@
           "explainFilm": {
             "workId": "math.g3.v1.u05.l05.c1",
             "status": "已定稿",
-            "version": 4,
-            "file": "ma/ma-u5-clip-01-fc8d1410-v4.mp4",
-            "subtitle": "ma/ma-u5-clip-01-fc8d1410-v4.vtt",
+            "version": 5,
+            "file": "ma/ma-u5-clip-01-1c60683f-v5.mp4",
+            "subtitle": "ma/ma-u5-clip-01-1c60683f-v5.vtt",
             "startSec": 251.81,
             "endSec": 284.5
           }
@@ -549,7 +555,7 @@
             "file": "ma/ma-u6-clip-01-83147e42-v4.mp4",
             "subtitle": "ma/ma-u6-clip-01-83147e42-v4.vtt",
             "startSec": 216.25,
-            "endSec": 245.14
+            "endSec": 260.5
           }
         },
         {
@@ -562,7 +568,7 @@
             "version": 4,
             "file": "ma/ma-u6-clip-01-83147e42-v4.mp4",
             "subtitle": "ma/ma-u6-clip-01-83147e42-v4.vtt",
-            "startSec": 245.14,
+            "startSec": 260.5,
             "endSec": 285.31
           }
         },
@@ -618,7 +624,7 @@
             "file": "ma/ma-u7-clip-01-d7b1ae89-v4.mp4",
             "subtitle": "ma/ma-u7-clip-01-d7b1ae89-v4.vtt",
             "startSec": 119.95,
-            "endSec": 227.39
+            "endSec": 154.0
           }
         },
         {
@@ -646,7 +652,7 @@
             "file": "ma/ma-u7-clip-01-d7b1ae89-v4.mp4",
             "subtitle": "ma/ma-u7-clip-01-d7b1ae89-v4.vtt",
             "startSec": 258.3,
-            "endSec": 410.13
+            "endSec": 284.9
           }
         },
         {

@@ -46,6 +46,14 @@ void main() {
                 home: RecipePage(recipe: r, progress: p),
               ),
             );
+            // 选档页第一屏是现象画面（共用模板），矮屏上后面的档要滚一下才露出来；
+            // 「不用滚动」说的是进了某一档之后的每一步，所以这里先滚到该档再点。
+            await tester.scrollUntilVisible(
+              find.byKey(Key('recipe-tier-$tier')),
+              120,
+              scrollable: find.byType(Scrollable).first,
+            );
+            await tester.pumpAndSettle();
             await tester.tap(find.byKey(Key('recipe-tier-$tier')));
             await tester.pumpAndSettle();
             final screen = Offset.zero & size;
