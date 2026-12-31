@@ -1,4 +1,6 @@
 // 「学」页每屏配图与可拖演示（MA-130，决定 0094）：只用本科已有的通用画法，按 visual 字段填数据。
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' show LxColors, LxTheme;
 
@@ -10,6 +12,9 @@ const learnVisualIds = {
   'dice', // 骰子相对两面和是 7
   'net', // 正方体展开图
   'boxnet', // 长方体纸盒展开图（相对的面同色同大）
+  'segmap', // 线段图：3 盒每盒 12 支，再加 5 支
+  'segmap2', // 线段图：两种思路各先求什么
+  'fraclabel', // 分数各部分：分子、分数线、分母
 };
 
 /// 可拖演示编号。
@@ -26,6 +31,9 @@ const _labels = {
   'dice': '骰子 2 点与 5 点相对',
   'net': '正方体展开图',
   'boxnet': '长方体纸盒展开图，相对的面颜色相同',
+  'segmap': '线段图：3 段每段 12，再接 5，先求前面 3 段',
+  'segmap2': '线段图：两种思路，先求红花黄花各多少，或先求共几行',
+  'fraclabel': '五分之三：分数线上面是分子 3，下面是分母 5',
 };
 
 class LearnVisual extends StatelessWidget {
@@ -165,11 +173,63 @@ class _StaticPainter extends CustomPainter {
         _drawNet(c, Offset(s.width / 2 - 45, 4), 32, 1);
       case 'boxnet':
         _drawBoxNet(c, Offset(s.width / 2 - 94, 8), 1);
+      case 'segmap':
+        // 3 小段（每段 12）加 1 小段（5）：括号圈出前面 3 段，先求它。
+        final w = math.min(54.0, (s.width - 32) / 4.6);
+        final x0 = (s.width - w * 3 - w * .7) / 2;
+        for (var i = 0; i < 3; i++) {
+          final r = Rect.fromLTWH(x0 + i * w, h * .42, w, 30);
+          _box(c, r, LxColors.sun);
+          _text(c, '12', r.center, size: 14);
+        }
+        final r5 = Rect.fromLTWH(x0 + 3 * w, h * .42, w * .7, 30);
+        _box(c, r5, Colors.white);
+        _text(c, '5', r5.center, size: 14);
+        _bracketAbove(c, x0, x0 + 3 * w, h * .42 - 4, '先求 12 × 3 = 36');
+        _text(c, '一共 36 + 5 = 41（支）', Offset(s.width / 2, h * .42 + 54), size: 14);
+      case 'segmap2':
+        // 上：红花 2 行、黄花 3 行（每行 6）；下：一共 5 行（每行 6）。
+        final w = math.min(36.0, (s.width - 24) / 5.4);
+        final x0 = (s.width - w * 5) / 2;
+        for (var i = 0; i < 5; i++) {
+          final r = Rect.fromLTWH(x0 + i * w, h * .34, w, 24);
+          _box(c, r, i < 2 ? LxColors.sun : Colors.white);
+          _text(c, '6', r.center, size: 13);
+        }
+        _bracketAbove(c, x0, x0 + 2 * w, h * .34 - 3, '红 6×2', size: 12);
+        _bracketAbove(c, x0 + 2 * w, x0 + 5 * w, h * .34 - 3, '黄 6×3', size: 12);
+        for (var i = 0; i < 5; i++) {
+          final r = Rect.fromLTWH(x0 + i * w, h * .72, w, 24);
+          _box(c, r, LxColors.sun);
+          _text(c, '6', r.center, size: 13);
+        }
+        _bracketAbove(c, x0, x0 + 5 * w, h * .72 - 3, '先求 2+3=5 行', size: 12);
+      case 'fraclabel':
+        final cx = s.width / 2;
+        _text(c, '3', Offset(cx, h * .26), size: 30);
+        c.drawLine(Offset(cx - 22, h * .5), Offset(cx + 22, h * .5), _line());
+        _text(c, '5', Offset(cx, h * .74), size: 30);
+        _text(c, '分子', Offset(cx + 70, h * .26), size: 14);
+        _text(c, '分数线', Offset(cx + 70, h * .5), size: 14);
+        _text(c, '分母', Offset(cx + 70, h * .74), size: 14);
+        _text(c, '读作 五分之三', Offset(cx - 80, h * .5), size: 14);
     }
   }
 
   @override
   bool shouldRepaint(_StaticPainter o) => o.id != id;
+}
+
+/// 在 [x1, x2] 上方画一个括号，括号上写 [label]。
+void _bracketAbove(Canvas c, double x1, double x2, double y, String label,
+    {double size = 13}) {
+  final p = Path()
+    ..moveTo(x1, y)
+    ..lineTo(x1, y - 5)
+    ..lineTo(x2, y - 5)
+    ..lineTo(x2, y);
+  c.drawPath(p, _line());
+  _text(c, label, Offset((x1 + x2) / 2, y - 16), size: size);
 }
 
 /// 十字形展开图：t=1 全部摊开，t=0 叠在一起。
