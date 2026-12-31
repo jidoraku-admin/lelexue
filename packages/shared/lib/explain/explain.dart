@@ -27,6 +27,25 @@ class ExplainScript {
       [MapEntry('是什么', what), MapEntry('为什么', why), MapEntry('演示', demo)];
 }
 
+/// 一课在整部片里的后续一段（起止都必须填且止点晚于起点，否则这一段被忽略）。
+class ExplainSegment {
+  const ExplainSegment(this.start, this.end);
+  final Duration start;
+  final Duration end;
+
+  static List<ExplainSegment> listFromJson(Object? raw) {
+    if (raw is! List) return const [];
+    final out = <ExplainSegment>[];
+    for (final e in raw) {
+      if (e is! Map) continue;
+      final s = ExplainClip.secToDuration(e['startSec']);
+      final t = ExplainClip.secToDuration(e['endSec']);
+      if (s != null && t != null && t > s) out.add(ExplainSegment(s, t));
+    }
+    return out;
+  }
+}
+
 /// 片段清单里的一条。字段与各科 explain-videos.md 一致：
 /// lessonId、scriptPath、videoPath、durationSec、reviewedBy、reviewedAt；
 /// 可选 startSec、endSec（决定 0095）：一部单元讲解片挂到多课时，本课只放这一段，没填就从头放。
@@ -43,11 +62,16 @@ class ExplainClip {
     this.subtitles = const [],
     this.start,
     this.end,
+    this.more = const [],
   });
 
   /// 本课这段在整部片里的起止（可选，决定 0095）。为空表示从头放、放到结尾。
   final Duration? start;
   final Duration? end;
+
+  /// 本课在整部片里的后续段（可选）：第一段放完自动接下一段，如一课的内容在片里被别的课隔开。
+  /// 清单里写 `moreSegments: [{startSec, endSec}]`；不写就只有 start/end 这一段，旧写法照常。
+  final List<ExplainSegment> more;
 
   /// 只放整部片里的一段（填了起或止）。
   bool get hasRange => start != null || end != null;
@@ -120,6 +144,7 @@ class ExplainClip {
         ]..sort((a, b) => a.start.compareTo(b.start)),
         start: secToDuration(raw['startSec']),
         end: secToDuration(raw['endSec']),
+        more: ExplainSegment.listFromJson(raw['moreSegments']),
       );
     } catch (_) {
       return null;

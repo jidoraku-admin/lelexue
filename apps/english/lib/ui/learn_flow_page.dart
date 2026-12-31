@@ -11,6 +11,7 @@ import '../data/english_assets.dart';
 import '../domain/learn_pictures.dart';
 import '../domain/learn_script.dart';
 import '../domain/phonics_split.dart';
+import '../domain/word_art_index.dart';
 import 'learn_figures.dart';
 import 'lesson_scene_image.dart';
 import 'phonics_split_view.dart';
@@ -183,7 +184,12 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
                 child: FittedBox(
                   key: const Key('learn-wide-picture'),
                   fit: BoxFit.contain,
-                  child: SizedBox(width: 440, child: _pictures(s, wide: true)),
+                  child: SizedBox(
+                    width: _tileScreen(s) ? 440 : 520,
+                    child: _tileScreen(s)
+                        ? _wordTiles(s, wide: true)
+                        : _pictures(s, wide: true),
+                  ),
                 ),
               ),
             ),
@@ -191,16 +197,102 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
           const SizedBox(width: 24),
           Expanded(
             flex: 5,
-            child: _textColumn(context, s, withPictures: false),
+            child: _textColumn(context, s, withPictures: false, wide: true),
           ),
         ],
       );
     }
-    return _textColumn(context, s, withPictures: true);
+    return _textColumn(context, s, withPictures: true, wide: wide);
+  }
+
+  /// 词图屏：这一屏的词里有带插画的词，每个词做成「图＋词按钮」一块，点图和点按钮都发音。
+  bool _tileScreen(LearnScreen s) {
+    if (s.type == LearnScreenType.check || s.words.isEmpty) return false;
+    if (learnFigureFor(widget.script.lessonId, _index + 1) != null) {
+      return false;
+    }
+    return s.words.any(
+      (w) => !isNoPictureWord(w) && wordArtAssetFor(w) != null,
+    );
+  }
+
+  Widget _wordTiles(LearnScreen s, {bool wide = false}) {
+    final tileW = wide ? 128.0 : 100.0;
+    final pic = wide ? 96.0 : 72.0;
+    return Padding(
+      key: const Key('learn-pictures'),
+      padding: const EdgeInsets.only(top: 8, bottom: 12),
+      child: Center(
+        child: Wrap(
+          key: const Key('learn-word-tiles'),
+          spacing: wide ? 12 : 8,
+          runSpacing: 12,
+          alignment: WrapAlignment.center,
+          children: [
+            for (final w in s.words)
+              SizedBox(
+                width: tileW,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (!isNoPictureWord(w) && wordArtAssetFor(w) != null)
+                      InkWell(
+                        key: Key('learn-tile-pic-$w'),
+                        onTap: () => _speech.speak(w),
+                        child: SvgPicture.asset(
+                          wordArtAssetFor(w)!,
+                          bundle: englishBundle,
+                          width: pic,
+                          height: pic,
+                          placeholderBuilder: (_) =>
+                              SizedBox(width: pic, height: pic),
+                          errorBuilder: (_, _, _) =>
+                              SizedBox(width: pic, height: pic),
+                        ),
+                      ),
+                    const SizedBox(height: 6),
+                    InkWell(
+                      key: Key('learn-tile-btn-$w'),
+                      borderRadius: BorderRadius.circular(20),
+                      onTap: () => _speech.speak(w),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: const Color(0xFFC9CFEA),
+                            width: 2,
+                          ),
+                        ),
+                        child: Text(
+                          w,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: TextStyle(
+                            fontFamily: LxTheme.fontFamily,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w800,
+                            color: LxColors.text,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
   }
 
   /// 这一屏有没有配图（词图、本课课图或代码画的图）。
   bool _hasPicture(LearnScreen s) {
+    if (_tileScreen(s)) return true;
     if (learnFigureFor(widget.script.lessonId, _index + 1) != null) return true;
     final assets = learnPictureAssets(s, widget.script.lessonId);
     if (assets.length == 1 &&
@@ -215,6 +307,7 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
     BuildContext context,
     LearnScreen s, {
     required bool withPictures,
+    bool wide = false,
   }) {
     final t = Theme.of(context).textTheme;
     return Column(
@@ -230,22 +323,29 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
               title: Text(widget.script.goal!),
             ),
           ),
-        if (withPictures && s.type != LearnScreenType.check) _pictures(s),
-        Text(s.text, style: t.titleMedium),
+        if (withPictures && s.type != LearnScreenType.check)
+          _tileScreen(s) ? _wordTiles(s, wide: wide) : _pictures(s),
+        Text(
+          s.text,
+          style: wide
+              ? t.titleMedium?.copyWith(fontSize: 23, height: 1.55)
+              : t.titleMedium,
+        ),
         if (s.words.isNotEmpty) ...[
           const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final w in s.words)
-                LxButton.secondary(
-                  label: w,
-                  expand: false,
-                  onPressed: () => _speech.speak(w),
-                ),
-            ],
-          ),
+          if (!_tileScreen(s))
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final w in s.words)
+                  LxButton.secondary(
+                    label: w,
+                    expand: false,
+                    onPressed: () => _speech.speak(w),
+                  ),
+              ],
+            ),
           // 拼读拆分（EN-T-255 ①）：字母组合与发音一一对应、分色显示。
           for (final w in s.words)
             if (phonicsFor(w) case final parts?)

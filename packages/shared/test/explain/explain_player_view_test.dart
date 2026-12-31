@@ -152,6 +152,17 @@ void main() {
     expect(find.byKey(const Key('explainVideoCoverImage')), findsNothing);
   });
 
+  testWidgets('coverBuilder：给了就用它做封面，不再用同名 jpg', (t) async {
+    final b = _ViewFake();
+    await t.pumpWidget(_wrap(ExplainPlayer(
+        lesson: _lesson(),
+        coverBuilder: (_) => const SizedBox(key: Key('my-cover')),
+        backendFactory: () => b)));
+    await t.pump();
+    expect(find.byKey(const Key('my-cover')), findsOneWidget);
+    expect(find.byKey(const Key('explainVideoCoverImage')), findsNothing);
+  });
+
   testWidgets('没播放过：盖封面与「点这里开始看」，点后开始播放并撤掉封面', (t) async {
     final b = _ViewFake();
     await t.pumpWidget(
