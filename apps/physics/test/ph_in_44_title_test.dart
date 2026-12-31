@@ -12,7 +12,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(const PhysicsFirstSliceApp());
       await tester.pumpAndSettle();
-      final f = find.textContaining('长度和时间的测量 · ');
+      final f = find.textContaining('长度和时间的测量');
       expect(f, findsOneWidget);
       final t = tester.renderObject<RenderParagraph>(f);
       expect(t.didExceedMaxLines, isFalse);

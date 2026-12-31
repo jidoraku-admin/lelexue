@@ -29,6 +29,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
     await tester.pump(const Duration(milliseconds: 200));
     expect(find.byType(FirstExperienceFlow), findsNothing);
+    await tester.tap(find.byKey(const Key('me-menu')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('openFirstExperience')));
     await tester.pump(const Duration(milliseconds: 200));
     await tester.pump(const Duration(milliseconds: 200));

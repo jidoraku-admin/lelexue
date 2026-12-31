@@ -129,9 +129,13 @@ class EnglishExplainScreens extends StatelessWidget {
     this.speak,
     this.audioKeys,
     this.deviceSpeak,
+    this.horizontal = false,
   });
 
   final ExplainLesson lesson;
+
+  /// true：三屏（是什么、为什么、演示）并排成一行（宽屏同屏用）；默认竖排。
+  final bool horizontal;
 
   /// 朗读回调；默认用 [SpeechPlayer]。
   final ExplainSpeak? speak;
@@ -147,24 +151,37 @@ class EnglishExplainScreens extends StatelessWidget {
     final all = lesson.script.sections
         .expand((s) => explainEnglishChunks(s.value))
         .toList();
+    final cards = [
+      for (final s in lesson.script.sections)
+        _ScreenCard(
+          title: s.key,
+          text: s.key == '演示' ? explainDemoHint(s.value) : s.value,
+          visual: explainLessonVisual(
+            lesson,
+            s.value,
+            _sectionIcon[s.key] ?? Icons.menu_book,
+          ),
+          speakTexts: _speakTexts(explainEnglishChunks(s.value), all),
+          speak: speak,
+          deviceSpeak: deviceSpeak,
+        ),
+    ];
+    if (horizontal) {
+      return Row(
+        key: const Key('explainTextFallback'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < cards.length; i++) ...[
+            if (i > 0) const SizedBox(width: 12),
+            Expanded(child: cards[i]),
+          ],
+        ],
+      );
+    }
     return Column(
       key: const Key('explainTextFallback'),
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final s in lesson.script.sections)
-          _ScreenCard(
-            title: s.key,
-            text: s.key == '演示' ? explainDemoHint(s.value) : s.value,
-            visual: explainLessonVisual(
-              lesson,
-              s.value,
-              _sectionIcon[s.key] ?? Icons.menu_book,
-            ),
-            speakTexts: _speakTexts(explainEnglishChunks(s.value), all),
-            speak: speak,
-            deviceSpeak: deviceSpeak,
-          ),
-      ],
+      children: cards,
     );
   }
 
@@ -288,33 +305,47 @@ class _ScreenCardState extends State<_ScreenCard> {
                   for (var i = 0; i < v.icons.length; i++)
                     InkWell(
                       key: Key('explainTap-${widget.title}-$i'),
+                      borderRadius: BorderRadius.circular(8),
                       onTap: i < v.words.length
                           ? () => _playOne(v.words[i])
                           : null,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: Column(
-                          children: [
-                            if (i < v.arts.length && v.arts[i] != null)
-                              SvgPicture.asset(
-                                v.arts[i]!,
-                                bundle: englishBundle,
-                                width: 40,
-                                height: 40,
-                                errorBuilder: (_, _, _) =>
-                                    Icon(v.icons[i], size: 40),
-                              )
-                            else
-                              Icon(v.icons[i], size: 40, color: LxColors.text),
-                            if (i < v.words.length)
-                              Text(
-                                v.words[i],
-                                style: TextStyle(
-                                  fontFamily: LxTheme.fontFamily,
-                                  fontSize: 12,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          minWidth: 48,
+                          minHeight: 64,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          child: Column(
+                            children: [
+                              if (i < v.arts.length && v.arts[i] != null)
+                                SvgPicture.asset(
+                                  v.arts[i]!,
+                                  bundle: englishBundle,
+                                  width: 40,
+                                  height: 40,
+                                  errorBuilder: (_, _, _) =>
+                                      Icon(v.icons[i], size: 40),
+                                )
+                              else
+                                Icon(
+                                  v.icons[i],
+                                  size: 40,
+                                  color: LxColors.text,
                                 ),
-                              ),
-                          ],
+                              if (i < v.words.length)
+                                Text(
+                                  v.words[i],
+                                  style: TextStyle(
+                                    fontFamily: LxTheme.fontFamily,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

@@ -432,7 +432,7 @@ void main() {
     );
     expect(sameSession, isTrue, reason: '通过验收回到单元列表，第 2 单元应当场解锁');
     expect(afterRestart, isTrue, reason: '通过第 1 单元验收后第 2 单元应解锁');
-    await tester.tap(find.textContaining('Unit 2').first);
+    await tester.tap(find.text('Unit 2 Different families'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await waitFor(tester, find.text('认词关 1'));
