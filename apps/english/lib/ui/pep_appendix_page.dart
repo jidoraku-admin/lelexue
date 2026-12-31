@@ -7,6 +7,8 @@ import '../data/english_assets.dart';
 import '../data/english_edition.dart';
 import '../data/speech_player.dart';
 import '../domain/pep_appendix.dart';
+import 'explain_page.dart';
+import 'unit_film_button.dart';
 
 /// EN-T-352：「复习与附录」——Revision 4 页、附录 1 六首歌曲、附录 2 六首歌谣、附录 5 六句表达法、附录 6 字母表，各带练习。
 class PepAppendixPage extends StatefulWidget {
@@ -19,6 +21,7 @@ class PepAppendixPage extends StatefulWidget {
 class _PepAppendixPageState extends State<PepAppendixPage> {
   final SpeechPlayer _speech = SpeechPlayer();
   late final Future<AppendixData> _future = _load();
+  late final _film = loadReviewFilm();
   final Map<String, int> _picked = {};
 
   Future<AppendixData> _load() async {
@@ -237,6 +240,11 @@ class _PepAppendixPageState extends State<PepAppendixPage> {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              UnitFilmButton(
+                film: _film,
+                label: '选看：复习单元讲解片',
+                buttonKey: const Key('review-film-button'),
+              ),
               _section(
                 'revision',
                 'Revision 复习（${d.revisions.length} 页）',
