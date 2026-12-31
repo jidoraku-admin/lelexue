@@ -650,6 +650,7 @@
 | C-IN-360 | 重查修补 | 「学」页取药三屏配图（u01.l2 第 14、15、16 屏）：固体取用（镊子、药匙、纸槽，横放送药再竖起）、液体倾倒（瓶塞倒放、标签朝手心）、胶头滴管（取液、悬空滴加），对照课本图 1-12 至 1-16 | lib/slices/learn/figures/u01/fig_u01_l2_dispense.dart；lib/slices/learn/figures/figures_u1_3.dart；test/learn_figures_batch2_test.dart；docs/product/chemistry-learn-figures*.md | C-IN-358 | 化学-890 | 12/31 | 12/31 | 进行中（PR #9100） | 无 | 并行 | 化学 | 待估 |
 | C-IN-366 | 重查修补 | 绪论片（u00）接进第一课题学页：第一屏最下面一个「选看」入口，点开单独播放，看完或跳过回本课；清单加 introFilm（应用副本）与 unitFilms 时长；第一课题自己的讲解片不变 | apps/chemistry/lib/slices/learn/learn_page.dart；apps/chemistry/lib/learn/explain_data.dart；assets/rj/g9a/learn/film_manifest.json；docs/data/chemistry-film-manifest.json；test/learn_intro_film_test.dart | 无 | 化学-896 | 12/31 | 12/31 | 进行中（PR #9107） | 无 | 并行 | 化学 | 待估 |
 | C-IN-370 | 重查修补 | build_kp_map.py 加保护：写文件前发现现有 kp-map 里有脚本不会生成的字段或知识点就停下报错，除非加 --force（现有 kp-map 在生成后补过 kw、product 等内容，直接重新生成会丢）；加一条测试；只有化学用这个脚本 | scripts/chemistry/build_kp_map.py；scripts/chemistry/test_build_kp_map_guard.py | 无 | 化学-900 | 12/31 | 12/31 | 进行中（PR #9109） | 无 | 并行 | 化学 | 待估 |
+| C-IN-368 | 重查修补 | kp-map 源文档 docs/planning/textbook-alignment/chemistry.md 的括号同步成全角（只改括号，不改内容，97 处），与已合并的 kp-map 括号一致；kp-map 不重新生成（见 PR 说明） | docs/planning/textbook-alignment/chemistry.md | 无 | 化学-898 | 12/31 | 12/31 | 进行中（PR #9108） | 无 | 并行 | 化学 | 待估 |
 | C-RV-310 | 审核与合并 | 审核 | C-IN-310 产出审核（决定 0094：对照本行要求逐条核对，须有修前修后与测试输出） | 化学-841 | 12/31 | 1/2 | 未开始 | C-IN-310 | 与其他审核泳道并行 | 总监（审核） | 待估 |
 
 ## 待裁定事项（化学本地编号）
