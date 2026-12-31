@@ -517,6 +517,7 @@ class _LearnPageState extends State<LearnPage> {
         sceneId: () => 'learn:s${_i + 1}',
       ),
       phase: 0,
+      stepUnit: '屏',
       step: _i + 1,
       total: _count,
       onClose: () => Navigator.maybeOf(context)?.maybePop(),
