@@ -14,7 +14,7 @@
         },
         {
           "type": "vocab",
-          "text": "先认 old 是「……岁」，year 是「年」。",
+          "text": "先认 old 本来是「老的」，问年龄的 How old are you? 是「你几岁」；year 是「年」。",
           "words": [
             "old",
             "year"
@@ -33,7 +33,7 @@
         },
         {
           "type": "pattern",
-          "text": "问年龄用 How old are you? 回答 I'm five years old.",
+          "text": "问年龄用 How old are you? 回答 I'm five years old. 一岁说 one year old，两岁起都用 years old。",
           "words": [
             "old",
             "five",
