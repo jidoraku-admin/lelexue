@@ -205,20 +205,8 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
     _finishIfDone();
   }
 
-  /// 连错 2 次：自动高亮一对 / 一个目标。
-  String? get _hintId {
-    if (!_streak.needsHint || _done) return null;
-    if (_isPinyin) {
-      for (final it in _match.leftItems) {
-        if (!_match.isMatched(it.id)) return it.id;
-      }
-      return null;
-    }
-    for (final t in widget.fallingConfig!.targets) {
-      if (!_gone.contains(t.id)) return t.id;
-    }
-    return null;
-  }
+  /// 作答前不提示方法、不自动高亮答案（总监定）：连错也不再替孩子标出一对。
+  String? get _hintId => null;
 
   // ---- 找字 ----
   void _pickChar(GameItem item) {

@@ -19,7 +19,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/widgets/widgets.dart'
-    show LxButton, UnitStatus, UnitTile;
+    show LessonCard;
+import 'package:lelexue_chinese/ui/lesson_lights.dart' show LessonLights;
 
 // CH-63-c：入口 单元 → 课 → 该课掌握步骤；题目按 lesson 筛选；进度按课记录并兼容旧进度。
 
@@ -158,13 +159,13 @@ void main() {
           ),
         );
         await t.pumpAndSettle();
-        expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+        expect(find.byKey(const ValueKey('lesson-heading')), findsOneWidget);
         await t.tap(find.byKey(const ValueKey('lesson-back')));
         await t.pumpAndSettle();
         // 2) 点卡片中心坐标（模拟自动点测按坐标点击）
         await t.tapAt(t.getCenter(find.byKey(const ValueKey('lesson-1'))));
         await t.pumpAndSettle();
-        expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+        expect(find.byKey(const ValueKey('lesson-heading')), findsOneWidget);
       });
     }
 
@@ -176,14 +177,27 @@ void main() {
       for (final l in _toc.lessonsOf(1)) {
         expect(find.byKey(ValueKey('lesson-${l.no}')), findsOneWidget);
       }
-      // CH-72：每课是共通 UnitTile，学、练、闯三盏灯新用户全灭；学科页有教材横幅。
+      // 每课是共用 LessonCard，学、练、闯三盏灯新用户全灭；学科页有教材横幅。
       expect(find.byKey(const ValueKey('unit-banner')), findsOneWidget);
-      final tiles = t.widgetList<UnitTile>(find.byType(UnitTile)).toList();
-      expect(tiles.length, _toc.lessonsOf(1).length);
-      for (final tile in tiles) {
-        expect(tile.lights, isNull); // CH-203：灯改由可点的 LessonLights 显示
-        expect(tile.status, UnitStatus.notStarted);
+      for (final l in _toc.lessonsOf(1)) {
+        expect(
+          find.descendant(
+            of: find.byKey(ValueKey('lesson-${l.no}')),
+            matching: find.byType(LessonLights),
+          ),
+          findsOneWidget,
+        );
       }
+      expect(
+        find.descendant(
+          of: find.byType(LessonLights),
+          matching: find.byWidgetPredicate(
+            (w) => w.key is ValueKey<String> &&
+                (w.key! as ValueKey<String>).value.endsWith('-on'),
+          ),
+        ),
+        findsNothing,
+      );
       // 单元页不再直接列六步，只有单元阅读。
       expect(find.byKey(const ValueKey('step-match')), findsNothing);
       expect(find.byKey(const ValueKey('step-reading')), findsOneWidget);
@@ -197,24 +211,24 @@ void main() {
       await t.pump();
       await t.pumpAndSettle();
       expect(find.byType(StoryPage), findsOneWidget);
-      expect(find.byKey(const ValueKey('lesson-title')), findsNothing);
+      expect(find.byKey(const ValueKey('lesson-heading')), findsNothing);
       t.state<NavigatorState>(find.byType(Navigator).first).pop();
       await t.pumpAndSettle();
       await t.pumpAndSettle(const Duration(seconds: 6));
       // 本测试没有「学」数据，练不被「先学」拦住：点「练」灯直接进课页。
       await t.tap(lamp('练'));
       await t.pumpAndSettle();
-      expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+      expect(find.byKey(const ValueKey('lesson-heading')), findsOneWidget);
       for (final s in chineseLessonSteps) {
         expect(find.byKey(ValueKey('step-$s')), findsOneWidget, reason: s);
       }
       // 第 2 课偏旁选字尚无题（缺口由 CH-63-b 补）：置灰并提示。
       final d = _unit(1);
       final hasRadical = d.cardsOfLesson(2).isNotEmpty;
-      final btn = t.widget<LxButton>(
+      final btn = t.widget<LessonCard>(
         find.byKey(const ValueKey('step-radical')),
       );
-      expect(btn.onPressed == null, !hasRadical);
+      expect(btn.onTap == null, !hasRadical);
       await t.tap(find.byKey(const ValueKey('lesson-back')));
       await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('lesson-1')), findsOneWidget);
