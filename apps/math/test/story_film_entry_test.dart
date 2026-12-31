@@ -161,6 +161,9 @@ void main() {
       );
       await t.pumpWidget(_page(noAddr, _Fake()));
       await t.pumpAndSettle();
+      // 手机上故事卡在课卡之后，先滚到可见再点。
+      await t.ensureVisible(find.byKey(const Key('story-film-card')));
+      await t.pumpAndSettle();
       await t.tap(find.text('视视的第一个故事'));
       await t.pumpAndSettle();
       expect(t.takeException(), isNull);
