@@ -486,7 +486,7 @@ class LessonStepsLayout extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 24),
-                  Expanded(flex: 9, child: ListView(children: steps)),
+                  Expanded(flex: 9, child: ListView(scrollCacheExtent: const ScrollCacheExtent.pixels(3000), children: steps)),
                 ],
               ),
             ),
@@ -498,6 +498,8 @@ class LessonStepsLayout extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: kTemplatePhoneMaxWidth),
           child: ListView(
+            // 步骤卡只有几张：全部建好，读屏与自动化测试都能直接找到屏外的按钮。
+            scrollCacheExtent: const ScrollCacheExtent.pixels(3000),
             padding: const EdgeInsets.all(16),
             children: [
               art,

@@ -559,7 +559,7 @@ class LxIconButton extends StatelessWidget {
 
 /// 进度显示用：已学 N / M（不出现「落后」「未完成」，§8）。
 String lxProgressText(int done, int total) =>
-    total <= 0 ? '还没开始' : '已学 $done / $total 课';
+    total <= 0 ? '还没开始' : '已完成 $done / $total 课';
 
 /// 首页与成长页学科卡：渐变底、白字科名、当前单元、进度条、右下插画槽。
 class SubjectGradientCard extends StatelessWidget {

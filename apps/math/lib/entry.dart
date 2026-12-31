@@ -267,6 +267,8 @@ class _MathEntryState extends State<MathEntry> {
   MathProgressRepository? _repo;
   LearnStateRepository? _learnRepo;
   Set<String> _learned = {};
+  // 各单元有基础练习题的知识点（算「完成」要看 1★）；读完前为空，此时不算完成。
+  Map<int, Set<String>> _kpsItems = {};
   PracticePositionRepository? _posRepo;
   Map<String, int> _positions = {};
   WrongBookRepository? _wrongRepo;
@@ -306,6 +308,7 @@ class _MathEntryState extends State<MathEntry> {
     if (sender != null) {
       _publisher = MasteryPublisher(userId: widget.userId, sender: sender);
     }
+    _loadKpsItems();
     final storage = widget.storage;
     if (storage == null) return;
     final scope = MathCatalogRegistry.isInstalled
@@ -373,6 +376,32 @@ class _MathEntryState extends State<MathEntry> {
     });
   }
 
+  Future<void> _loadKpsItems() async {
+    final out = <int, Set<String>>{};
+    for (final u in mathUnitManifest) {
+      if (u.dataFile == null) continue;
+      try {
+        final raw = await _readLessonSource(u.unitNo, LessonStepKind.observe);
+        if (raw != null) out[u.unitNo] = summarizeItems(raw).kps;
+      } catch (_) {}
+    }
+    if (mounted) setState(() => _kpsItems = out);
+  }
+
+  /// 一课「完成」＝学完且练到 1★（闯不计）；题目数据还没读完时不算。
+  bool _lessonDone(LessonSpec l) {
+    final items = _kpsItems[l.unitNo];
+    if (items == null) return false;
+    return lessonCompleted(
+      l,
+      learned: _learned.contains(learnLessonId(l)),
+      awarded: _ledger.awardedKeys,
+      kpsWithItems: items,
+    );
+  }
+
+  int _doneIn(int unitNo) => lessonsOfUnit(unitNo).where(_lessonDone).length;
+
   // MA-47：登录后取回服务端进度并合并（并集、取较大值）；失败或未登录保持本地不变。
   Future<void> _pullFromServer() async {
     final puller = _puller;
@@ -423,9 +452,8 @@ class _MathEntryState extends State<MathEntry> {
     void openUnit() => nav.push(
       MaterialPageRoute(
         builder: (_) => Scaffold(
-          appBar: AppBar(
-            leading: const MathBackButton(),
-            title: Text('${mathUnitLabel(spec.unitNo)} ${spec.title}'),
+          appBar: mathAppBar(
+            '乐乐学 · 数学',
             actions: [if (spec.tool != null) _toolButton(spec)],
           ),
           body: LessonListPage(
@@ -762,6 +790,7 @@ class _MathEntryState extends State<MathEntry> {
         final read = widget.loadAsset ?? loadMathAsset;
         body = Unit01Loader(
           unitNo: lesson.unitNo,
+          lessonNo: lesson.lessonNo,
           applyOnly: kind == LessonStepKind.apply,
           guideOpening: lessonGuideOpening(lesson.unitNo, lesson.lessonNo),
           loadSource: kind == LessonStepKind.observe ? src : null,
@@ -957,25 +986,29 @@ class _MathEntryState extends State<MathEntry> {
     final tool = spec.tool!;
     final st = table.statusFor(spec.unitNo, _ledger.level);
     final open = st == null || st.unlocked;
-    // 图标旁写上工具名，不只一个图标（三年级看不懂图标）。
-    return TextButton.icon(
-      key: Key('tool-button-${spec.unitNo}'),
-      icon: Icon(open ? Icons.handyman : Icons.lock, size: 20),
-      label: Text(tool.name),
-      onPressed: () {
-        final cur = table.statusFor(spec.unitNo, _ledger.level);
-        if (cur != null && !cur.unlocked) {
-          ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-            mathToast(
-              '${tool.name}：${cur.lockedHint}',
-              key: const Key('tool-locked-toast'),
-            ),
-          );
-          return;
-        }
-        Navigator.of(context)
-            .push(MaterialPageRoute(builder: (_) => ToolPage(tool: tool)));
-      },
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: ActionChip(
+        key: Key('tool-button-${spec.unitNo}'),
+        tooltip: open ? tool.name : st.lockedHint,
+        avatar: Icon(open ? Icons.handyman : Icons.lock, size: 16),
+        label: const Text('学习工具'),
+        visualDensity: VisualDensity.compact,
+        onPressed: () {
+          final cur = table.statusFor(spec.unitNo, _ledger.level);
+          if (cur != null && !cur.unlocked) {
+            ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+              mathToast(
+                '${tool.name}：${cur.lockedHint}',
+                key: const Key('tool-locked-toast'),
+              ),
+            );
+            return;
+          }
+          Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => ToolPage(tool: tool)));
+        },
+      ),
     );
   }
 
@@ -1112,16 +1145,14 @@ class _MathEntryState extends State<MathEntry> {
     u.unitNo == mathUnitManifest.first.unitNo ? _openUnit(u) : _openIsland(u);
   }
 
-  /// 本册课数（含综合与实践拓展课，共 40 课）与已学课数。
-  int get _totalLessons => [
-    for (final u in mathUnitManifest)
-      ...lessonsOfUnit(u.unitNo),
-  ].length;
+  /// 本册课数（含综合与实践拓展课，共 40 课）与已完成课数（学完且练到 1★）。
+  int get _totalLessons =>
+      [for (final u in mathUnitManifest) ...lessonsOfUnit(u.unitNo)].length;
 
-  int get _learnedLessons => [
-    for (final u in mathUnitManifest)
-      ...lessonsOfUnit(u.unitNo),
-  ].where((l) => _learned.contains(learnLessonId(l))).length;
+  int get _learnedLessons =>
+      [for (final u in mathUnitManifest) ...lessonsOfUnit(u.unitNo)]
+          .where(_lessonDone)
+          .length;
 
   /// 数学横幅上的深色字（在浅薄荷底与白色底衬上 ≥ 4.5:1，实测约 11:1）。
   static const Color _bannerInk = Color(0xFF0F3D2E);
@@ -1129,22 +1160,24 @@ class _MathEntryState extends State<MathEntry> {
   /// 场景横幅：数学横幅图 + 视视拿笔；没有图时退回数学主题色渐变 + 乐乐。
   Widget _banner() {
     final cur = _currentUnit();
-    final total = _totalLessons;
-    final done = _learnedLessons;
+    // 横幅只讲本单元：「已完成 N / M 课」按本单元算；全册进度只留右侧圆环。
+    final total = lessonsOfUnit(cur.unitNo).length;
+    final done = _doneIn(cur.unitNo);
     // 窄屏标题压在图上：取图左侧的纯色墙面（黑板在右、被卡片遮住的部分不露在字后面）；
     // 宽屏标题在右侧文字区，图靠右露出黑板、书架。
     final wide = MediaQuery.sizeOf(context).width >= 700;
-    final bg = SceneAssets.banner(
-      'math',
-      alignment: wide ? Alignment.centerRight : Alignment.centerLeft,
-    );
+    // 背景用本单元的场景图（与目录小图一致）；没有登记才退回数学通用横幅。
+    final align = wide ? Alignment.centerRight : Alignment.centerLeft;
+    final bg =
+        SceneAssets.unit('math', cur.unitNo, alignment: align) ??
+        SceneAssets.banner('math', alignment: align);
     final ink = bg == null ? Colors.white : _bannerInk;
     return SceneBanner(
       key: const Key('math-banner'),
       minHeight: 220,
       colors: LxColors.gradientOf('math'),
       title: cur.displayTitle,
-      subtitle: total > 0 ? '已学 $done / $total 课' : null,
+      subtitle: total > 0 ? '已完成 $done / $total 课' : null,
       // 横幅图底色偏浅（薄荷绿），标题用深色字并加浅色底衬（对比度 ≥ 4.5）。
       background: bg,
       textBackdrop: bg == null ? null : const Color(0xCCFFFFFF),
@@ -1157,44 +1190,46 @@ class _MathEntryState extends State<MathEntry> {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),
         child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (total > 0) ...[
-            ClipRRect(
-              borderRadius: BorderRadius.circular(5),
-              child: Stack(
-                children: [
-                  Container(
-                    height: 10,
-                    color: bg == null ? const Color(0x4DFFFFFF) : const Color(0x330F3D2E),
-                  ),
-                  FractionallySizedBox(
-                    widthFactor: (done / total).clamp(0.0, 1.0),
-                    child: Container(height: 10, color: ink),
-                  ),
-                ],
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (total > 0) ...[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(5),
+                child: Stack(
+                  children: [
+                    Container(
+                      height: 10,
+                      color: bg == null
+                          ? const Color(0x4DFFFFFF)
+                          : const Color(0x330F3D2E),
+                    ),
+                    FractionallySizedBox(
+                      widthFactor: (done / total).clamp(0.0, 1.0),
+                      child: Container(height: 10, color: ink),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+            ],
+            Align(
+              alignment: Alignment.centerLeft,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 360),
+                child: LxButton.secondary(
+                  key: const Key('math-continue'),
+                  label: done > 0 || _learned.isNotEmpty ? '继续学习' : '开始学习',
+                  onPressed: _openContinue,
+                ),
               ),
             ),
-            const SizedBox(height: 14),
           ],
-          Align(
-            alignment: Alignment.centerLeft,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 360),
-              child: LxButton.secondary(
-                key: const Key('math-continue'),
-                label: done > 0 || _learned.isNotEmpty ? '继续学习' : '开始学习',
-                onPressed: _openContinue,
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
       ),
     );
   }
 
-  /// 右侧进度卡：进度环 + 等级经验 + 当前单元各课（对勾＝已学）。
+  /// 右侧进度卡：全册进度环 + 等级经验 + 当前单元各课（对勾＝已完成）。
   Widget _progressCard() {
     final total = _totalLessons;
     final done = _learnedLessons;
@@ -1260,13 +1295,11 @@ class _MathEntryState extends State<MathEntry> {
                 child: Row(
                   children: [
                     Icon(
-                      _learned.contains(learnLessonId(l))
+                      _lessonDone(l)
                           ? Icons.check_circle_rounded
                           : Icons.radio_button_unchecked_rounded,
                       size: 20,
-                      color: _learned.contains(learnLessonId(l))
-                          ? color
-                          : LxColors.textSecondary,
+                      color: _lessonDone(l) ? color : LxColors.textSecondary,
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -1289,6 +1322,11 @@ class _MathEntryState extends State<MathEntry> {
     );
   }
 
+  String? _unitDoneText(int unitNo) {
+    final total = lessonsOfUnit(unitNo).length;
+    return total == 0 ? null : '已完成 ${_doneIn(unitNo)} / $total 课';
+  }
+
   Widget _unitCatalog() => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
@@ -1308,10 +1346,10 @@ class _MathEntryState extends State<MathEntry> {
         leading: Icons.menu_book,
         thumb: _unitThumb(mathUnitManifest.first),
         thumbFallback: MathCatalogRegistry.current.subjectArt,
-        sceneUnit: mathUnitManifest.first.unitNo,
-        title: mathUnitManifest.first.displayTitle,
-        subtitle: mathUnitManifest.first.knowledgePointNote,
-        onTap: () => _openUnit(mathUnitManifest.first),
+        sceneUnit: 1,
+        title: unitSpecFor(1)!.displayTitle,
+        subtitle: _unitDoneText(1),
+        onTap: () => _openUnit(unitSpecFor(1)!),
       ),
       for (final u in mathUnitManifest.where(
         (u) => u.unitNo != mathUnitManifest.first.unitNo,
@@ -1325,12 +1363,12 @@ class _MathEntryState extends State<MathEntry> {
           thumbFallback: MathCatalogRegistry.current.subjectArt,
           sceneUnit: u.unitNo,
           locked: !_unlocks.isUnlocked(u.unitNo, _ledger.level),
-          // 已开放的单元只写标题，知识点数放小字（不给孩子看题量）；未开放的写升级条件。
+          // 已开放的单元写标题 +「已完成 N / M 课」（不写知识点数、不给孩子看题量）；未开放的写升级条件。
           title: _unlocks.isUnlocked(u.unitNo, _ledger.level)
               ? u.displayTitle
               : '${mathUnitLabel(u.unitNo)} ${u.title}',
           subtitle: _unlocks.isUnlocked(u.unitNo, _ledger.level)
-              ? u.knowledgePointNote
+              ? _unitDoneText(u.unitNo)
               : '升到 ${_unlocks.levelFor(u.unitNo)} 级开放',
           onTap: () => _openIsland(u),
         ),
