@@ -15,6 +15,7 @@ import '../unit_animation/unit_animation.dart';
 import '../chem_svg.dart';
 import '../unit_story_page.dart' show chemistryStoryFilmBackendOverride;
 import '../report_entry.dart';
+import 'figures/figure_registry.dart';
 import 'lesson_stage.dart';
 
 /// 学页每屏的视觉（C-IN-101）：动画、可操作演示或本课配图，不留纯文字屏。
@@ -145,7 +146,9 @@ class _LearnPageState extends State<LearnPage> {
             Align(
               alignment: Alignment.centerRight,
               child: _speak(
-                '${script.what}。${script.why}。${script.demo}',
+                // 朗读原稿（e.script），不是屏上换成「点下面的演示」的那句：配音按原稿指纹录制，
+                // 换了字就对不上，只能退回设备朗读。
+                '${e.script.what}。${e.script.why}。${e.script.demo}',
                 key: const Key('learn-explain-speak'),
               ),
             ),
@@ -297,7 +300,15 @@ class _LearnPageState extends State<LearnPage> {
         ),
       // 没有动画的讲解屏补一张本课配图，下半屏不留空白（缺图回退学科主插画）。
       // 示意图单独占一屏的课：第一屏只放情景图，第二屏在渐变底上放示意图。
-      if (_stageMode() case final mode?)
+      if (screenFigureOf(context, widget.lesson.shortId, _index + 1)
+          case final fig?)
+        Padding(
+          // 每屏一个 key：换屏时图的状态（滑块位置、选中的元素）不带到下一屏
+          key: ValueKey('learn-figure-$_index'),
+          padding: const EdgeInsets.only(bottom: 12),
+          child: fig,
+        )
+      else if (_stageMode() case final mode?)
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: ConstrainedBox(
@@ -310,6 +321,8 @@ class _LearnPageState extends State<LearnPage> {
           ),
         )
       else if (learnVisualOf(s) == LearnVisual.illustration &&
+          s.type != LearnScreenType.check &&
+          s.type != LearnScreenType.keypoints &&
           !(_index == 0 && widget.explain != null))
         Padding(
           padding: const EdgeInsets.only(bottom: 12),

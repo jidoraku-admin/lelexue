@@ -1,5 +1,6 @@
 import 'exam/physics_exam.dart';
-import 'package:shared/exam.dart' show ExamReadiness, ExamScope;
+import 'exam/physics_exam_sync.dart';
+import 'package:shared/exam.dart' show ExamReadiness, ExamScope, ExamSpec, ExamSync;
 import 'dart:async';
 import 'dart:convert';
 
@@ -13,6 +14,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/progress/resume_target.dart';
 import 'package:shared/progress/persistent_progress_storage.dart'
     show ProgressStorageHolder;
 
@@ -159,6 +161,15 @@ Widget buildSubjectEntry({
         client: httpClient,
       ),
       unlockAll: unlockAll,
+      examSyncFor: (spec) => createPhysicsExamSync(
+        storage: storage ?? ProgressStorageHolder.current,
+        userId: userId,
+        bookId: spec.bookId,
+        sessionToken: sessionToken,
+        renewToken: renewToken,
+        baseUrl: dataPlatformBaseUrl,
+        client: httpClient,
+      ),
       learnData: learnData,
       learnTexts: learnTexts,
       hubTexts: hubTexts,
@@ -177,6 +188,7 @@ class _PhysicsEntry extends StatefulWidget {
     this.masterySender,
     this.progressSync,
     this.progressPull,
+    this.examSyncFor,
     this.unlockAll = physicsUnlockAll,
     this.learnData,
     this.learnTexts,
@@ -202,6 +214,9 @@ class _PhysicsEntry extends StatefulWidget {
   /// 进度取回（S-53-a）：进入后取一次服务端进度并合并，不清空本地。
   final PhysicsProgressPull? progressPull;
 
+  /// 考试成绩与薄弱点同步（决定 0099）；开关 LELEXUE_EXAM_SYNC 关闭或无令牌时返回 null。
+  final ExamSync? Function(ExamSpec spec)? examSyncFor;
+
   /// 全部章与关卡直接开放（测试环境）。
   final bool unlockAll;
 
@@ -221,6 +236,61 @@ class _PhysicsEntry extends StatefulWidget {
 typedef _Item = ({Key? key, String label, VoidCallback? onTap, int lesson});
 
 class _PhysicsEntryState extends State<_PhysicsEntry> {
+  // 课内玩法页顶部「学练闯」胶囊的登记（共用 LessonPhaseTabs）。
+  LessonPhaseNav? _phaseNav;
+  int _navCh = 0;
+  int _navLesson = 0;
+
+  LessonLampState _navStates() => _navLesson == 0
+      ? judgeLessonLamps(
+          const LessonLampFacts(learned: false, practiced: false, dared: false),
+        )
+      : _lampsOf(_navCh, _navLesson);
+
+  // 本课第一个还能进的闯关（slice）；没有则 null。
+  VoidCallback? _navDare() {
+    for (final s in PhysicsCatalog.current.unit(_navCh).steps) {
+      if (s.type != 'slice' || s.lesson != _navLesson) continue;
+      final level = SliceLevel.values.byName(s.level!);
+      if (_sliceOpen(_progress.slice, level)) return () => _open(level);
+    }
+    return null;
+  }
+
+  void _navOpen(LessonLampSlot slot) {
+    if (!mounted || _navLesson == 0) return;
+    switch (slot) {
+      case LessonLampSlot.learn:
+        _openLearn(_navCh, _navLesson);
+      case LessonLampSlot.practice:
+        break; // 已退回课页，本课的练习步骤就在这里。
+      case LessonLampSlot.dare:
+        _navDare()?.call();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_phaseNav == null) {
+      final route = ModalRoute.of(context);
+      _phaseNav = LessonPhaseNav(
+        states: _navStates,
+        open: _navOpen,
+        unlockAll: widget.unlockAll,
+        route: route,
+        enabled: () => _navLesson > 0 && !(route?.isCurrent ?? true),
+      );
+      LessonPhaseNav.install(_phaseNav!);
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_phaseNav != null) LessonPhaseNav.remove(_phaseNav!);
+    super.dispose();
+  }
+
   ChapterProgress _progress = const ChapterProgress();
   // 存储键带版本与册（PH-IN-25），目录加载后才能确定。
   late ChapterProgressRepository _repo;
@@ -287,9 +357,46 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     }
   }
 
+  /// 首页「继续学」带来的位置；进度与学习数据都读完后打开那一课（取一次）。
+  ResumeTarget? _resume;
+  bool _progressLoaded = false;
+
+  void _tryResume() {
+    final t = _resume;
+    if (t == null ||
+        !mounted ||
+        !_progressLoaded ||
+        !_catalogReady ||
+        _learn.isEmpty) {
+      return;
+    }
+    _resume = null;
+    final ch = t.unitNo;
+    if (ch < 1 || ch > physicsChapterCount || !_chapterOpen(ch)) return;
+    var lesson = t.lessonNo;
+    if (lesson == null) {
+      // 物理的知识点按章不按课：落到本章第一节还没学的课，都学过就回第一节。
+      final lessons = physicsLessons[ch]!.length;
+      int? firstWithData;
+      for (var l = 1; l <= lessons; l++) {
+        final k = lessonKey(ch, l);
+        if (!_learn.containsKey(k)) continue;
+        firstWithData ??= l;
+        if (!_learned(k)) {
+          lesson = l;
+          break;
+        }
+      }
+      lesson ??= firstWithData;
+    }
+    if (lesson == null || !_learn.containsKey(lessonKey(ch, lesson))) return;
+    _openLearn(ch, lesson);
+  }
+
   @override
   void initState() {
     super.initState();
+    _resume = ResumeRequest.take('physics');
     LearningLocation.enterSubject('physics');
     PhysicsCatalog.ensureLoaded(edition: widget.edition, volume: widget.volume)
         .then((_) {
@@ -306,6 +413,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         })
         .then((d) {
           if (mounted) setState(() => _learn = d);
+          _tryResume();
           loadExplainScripts().then((m) {
             if (mounted) setState(() => _explain = m);
           });
@@ -350,6 +458,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         _repo.save(pulled);
       }
       widget.progressSync?.sync(_progress.toJson());
+    }).whenComplete(() {
+      _progressLoaded = true;
+      _tryResume();
     });
   }
 
@@ -576,6 +687,8 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   }
 
   Future<void> _openLearn(int ch, int lesson, {int screen = 0}) async {
+    _navCh = ch;
+    _navLesson = lesson;
     final k = lessonKey(ch, lesson);
     final data = _learn[k];
     if (data == null) return;
@@ -779,7 +892,22 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           ));
       }
     }
-    return [...steps, review, _boss(ch)];
+    // 点进任何一课内的入口，就记下「现在在 ch 章第几课」，进玩法页后顶部胶囊据此判定。
+    return [
+      for (final i in [...steps, review, _boss(ch)])
+        (
+          key: i.key,
+          label: i.label,
+          onTap: i.onTap == null
+              ? null
+              : () {
+                  _navCh = ch;
+                  _navLesson = i.lesson;
+                  return i.onTap!();
+                },
+          lesson: i.lesson,
+        ),
+    ];
   }
 
   // 第一章 P1–P4 闯关项：所在课由目录给出，顺序解锁。
@@ -931,6 +1059,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         spec: spec,
         bank: bank,
         readiness: _examReadiness(chapters),
+        sync: widget.examSyncFor?.call(spec),
         onStudyLesson: (key) {
           for (final ch in chapters) {
             for (var l = 1; l <= physicsLessons[ch]!.length; l++) {
@@ -977,6 +1106,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         learned: _learned(k),
         practiced: practiced,
         dared: slices.isNotEmpty && slices.every(_progress.slice.isPassed),
+        hasLearn: _learn.containsKey(k),
         hasDare: slices.isNotEmpty,
       ),
     );
@@ -1006,10 +1136,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       key: Key('lesson-$ch-$l'),
       subject: 'physics',
       title: _lessonHeading(ch, l),
-      thumbnail: SvgPicture.asset(
-        PhysicsCatalog.current.thumbAsset(ch),
-        fit: BoxFit.cover,
-        placeholderBuilder: (_) => const SizedBox.shrink(),
+      thumbnail: SceneAssets.unitThumb(
+        'physics',
+        ch,
+        fallback: SvgPicture.asset(
+          PhysicsCatalog.current.thumbAsset(ch),
+          fit: BoxFit.cover,
+          placeholderBuilder: (_) => const SizedBox.shrink(),
+        ),
       ),
       status: switch (lamps.status) {
         LessonLampStatus.done => UnitStatus.done,
@@ -1515,8 +1649,12 @@ class GameBossState extends State<GameBoss> {
 
   void _done(TemplateResult r) {
     if (!r.hit) return;
-    _hits.add(r.sceneId);
-    _firstTry.putIfAbsent(r.sceneId, () => r.misses == 0);
+    if (!mounted) return;
+    // 横幅里的「已做成 n/N 关」要跟着更新，否则学生以为没记上。
+    setState(() {
+      _hits.add(r.sceneId);
+      _firstTry.putIfAbsent(r.sceneId, () => r.misses == 0);
+    });
     _check();
   }
 

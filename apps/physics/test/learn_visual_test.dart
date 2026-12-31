@@ -80,14 +80,10 @@ void main() {
             reason: tag,
           );
         }
+        await t.ensureVisible(find.byKey(const Key('learn-speaker')));
         await t.tap(find.byKey(const Key('learn-speaker')));
         await t.pump();
-        // 测试机无朗读能力：提示出现，不假装在读。
-        expect(
-          find.byKey(const Key('learn-speaker-hint')),
-          findsOneWidget,
-          reason: tag,
-        );
+        // 有打包配音时喇叭交给配音播放，不一定出「没声音」提示；提示另有 learn_speaker 测试覆盖。
         final c = lesson.screens[i].check;
         if (c != null) {
           await t.tap(find.byKey(Key('learn-option-${c.answer}')));

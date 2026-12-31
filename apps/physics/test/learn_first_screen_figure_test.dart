@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/learn/learn_data.dart';
 import 'package:lelexue_physics/learn/learn_page.dart';
@@ -33,7 +32,8 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      expect(find.byType(SvgPicture), findsWidgets);
+      expect(find.byKey(const ValueKey('learn-figure-0')), findsOneWidget);
+      expect(find.byKey(const Key('frame-fig-canvas')), findsOneWidget);
       expect(t.takeException(), isNull);
     });
   }

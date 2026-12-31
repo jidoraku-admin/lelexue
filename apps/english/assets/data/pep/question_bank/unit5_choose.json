@@ -603,7 +603,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "听到口令 Sit down.，应该："
+    "text": "听到口令 Sit down. 应该："
    },
    "options": [
     {
@@ -943,7 +943,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "同学指着一只黄色的东西问 What colour is it?，你可以答？"
+    "text": "同学指着一只黄色的东西问 What colour is it? 你可以答？"
    },
    "options": [
     {
@@ -1431,7 +1431,7 @@
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 learn/pep/unit5.json 学页（EN-T-360 U5 p57 Use again!，不抄课文）"
+    "reference": "人工编写，依据 learn/pep/unit5.json 学页（EN-T-360 U5 p57 Use again! 不抄课文）"
    },
    "version": 1,
    "status": "draft",
@@ -1468,12 +1468,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "回答颜色用 It's ___.，草是绿色，答 It's green."
+    "text": "回答颜色用 It's ___. 草是绿色，答 It's green."
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 learn/pep/unit5.json 学页（EN-T-360 U5 p52 It's green.，不抄课文）"
+    "reference": "人工编写，依据 learn/pep/unit5.json 学页（EN-T-360 U5 p52 It's green. 不抄课文）"
    },
    "version": 1,
    "status": "draft",

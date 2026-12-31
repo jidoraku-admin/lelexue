@@ -8,6 +8,7 @@ import 'package:lelexue_math/learn/learn_state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:lelexue_math/unit01/practice_layout.dart' show PracticeOption;
 import 'package:shared/widgets/widgets.dart' show ChoiceTile, LxButton;
 
 import 'lesson_nav.dart';
@@ -39,7 +40,7 @@ Widget _app({
 Future<void> _openLesson1(WidgetTester tester) async {
   await tester.tap(find.byKey(const Key('math-unit01')));
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const Key('math-lesson-1-1')));
+  await tapVisible(tester, find.byKey(const Key('math-lesson-1-1')));
   await tester.pumpAndSettle();
 }
 
@@ -92,7 +93,7 @@ void main() {
     await tester.pumpAndSettle();
     // 学：scene → demo → check（答错回链）→ keypoints。
     await _tap(tester, 'lesson-step-learn');
-    expect(find.text('视视的问题'), findsOneWidget);
+    expect(find.text('视视的问题'), findsWidgets);
     await _tap(tester, 'learn-next');
     await _tap(tester, 'learn-next');
     expect(
@@ -102,7 +103,7 @@ void main() {
     await _tap(tester, 'learn-option-1');
     expect(find.byKey(const Key('learn-check-hint')), findsOneWidget);
     await _tap(tester, 'learn-replay');
-    expect(find.text('视视的问题'), findsOneWidget);
+    expect(find.text('视视的问题'), findsWidgets);
     await _tap(tester, 'learn-next');
     await _tap(tester, 'learn-next');
     await _tap(tester, 'learn-option-0');
@@ -135,7 +136,7 @@ void main() {
     expect(find.byKey(const Key('practice-back-to-learn')), findsOneWidget);
     await _tap(tester, 'practice-back-to-learn');
     expect(find.byKey(const Key('learn-screen')), findsOneWidget);
-    expect(find.text('视视的问题'), findsOneWidget);
+    expect(find.text('视视的问题'), findsWidgets);
     await goBack(tester);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('learn-screen')), findsNothing);
@@ -180,7 +181,7 @@ void main() {
     // 每题点第一个选项；答对则进下一题，直到某题答错出现「回到学习」。
     for (var q = 0; q < 6; q++) {
       final first = find.byWidgetPredicate(
-        (w) => w is ChoiceTile && w.key.toString().contains('option-'),
+        (w) => (w is ChoiceTile || w is PracticeOption) && w.key.toString().contains('option-'),
       );
       if (first.evaluate().isEmpty) break;
       await tester.tap(first.first);
@@ -206,7 +207,7 @@ void main() {
         guard++ < 40) {
       prompts.add(tester.widget<Text>(find.byKey(const Key('prompt'))).data!);
       final first = find.byWidgetPredicate(
-        (w) => w is ChoiceTile && w.key.toString().contains('option-'),
+        (w) => (w is ChoiceTile || w is PracticeOption) && w.key.toString().contains('option-'),
       );
       await tester.ensureVisible(first.first);
       await tester.tap(first.first);

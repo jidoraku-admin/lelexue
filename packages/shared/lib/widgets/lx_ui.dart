@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../feedback/feedback_sound.dart';
 import '../feedback/feedback_tones.dart';
+import '../progress/lesson_lamps.dart' show lessonUnlockAllBuild;
+import 'lesson_phase_tabs.dart';
 import 'lx_frame.dart';
 import 'mascot.dart' show brandAssetPath;
 
@@ -101,8 +103,31 @@ class LxTheme {
   /// 宽屏主按钮最大宽。
   static const double wideButtonMaxWidth = 360;
 
-  /// 宽屏版心最大宽。
+  /// 宽屏版心最大宽（1000–1599）。
   static const double desktopMaxContentWidth = 1200;
+
+  /// 超宽屏（≥1600）起点、版心最大宽与字号倍率：卡片与字号一起放大，不只拉长。
+  static const double ultraBreakpoint = 1600;
+  static const double ultraMaxContentWidth = 1580;
+  static const double ultraTextScale = 1.15;
+
+  /// 当前窗口宽度对应的版心最大宽：<1000 为 [narrow]，1000–1599 为 1200，≥1600 为 1580。
+  static double contentWidthFor(double width, {double narrow = 960}) =>
+      width >= ultraBreakpoint
+          ? ultraMaxContentWidth
+          : (width >= desktopBreakpoint ? desktopMaxContentWidth : narrow);
+
+  /// ≥1600 时对子树文字再放大 [ultraTextScale]（只作用于该子树，不动全局 Theme）。
+  static Widget ultraScaled(BuildContext context, Widget child) {
+    final mq = MediaQuery.of(context);
+    if (mq.size.width < ultraBreakpoint) return child;
+    return MediaQuery(
+      data: mq.copyWith(
+        textScaler: TextScaler.linear(mq.textScaler.scale(1) * ultraTextScale),
+      ),
+      child: child,
+    );
+  }
 
   const LxTheme._();
 
@@ -322,6 +347,7 @@ class LxButton extends StatefulWidget {
     required this.kind,
     this.subject,
     this.expand = true,
+    this.shrinkLabel = false,
   });
 
   const LxButton.primary({
@@ -329,12 +355,14 @@ class LxButton extends StatefulWidget {
     required String label,
     required VoidCallback? onPressed,
     bool expand = true,
+    bool shrinkLabel = false,
   }) : this._(
          key: key,
          label: label,
          onPressed: onPressed,
          kind: _LxButtonKind.primary,
          expand: expand,
+         shrinkLabel: shrinkLabel,
        );
 
   const LxButton.secondary({
@@ -370,6 +398,9 @@ class LxButton extends StatefulWidget {
   final _LxButtonKind kind;
   final String? subject;
   final bool expand;
+
+  /// 文字太长放不下时整体缩小（不省略、不丢字），用于「继续学 数学 · 第2单元 混合运算」这类带名字的按钮。
+  final bool shrinkLabel;
 
   @override
   State<LxButton> createState() => _LxButtonState();
@@ -412,6 +443,9 @@ class _LxButtonState extends State<LxButton> {
         color: secondary ? LxColors.text : Colors.white,
       ),
     );
+    final Widget shrunk = widget.shrinkLabel
+        ? FittedBox(fit: BoxFit.scaleDown, child: label)
+        : label;
     final face = Container(
       height: LxTheme.buttonHeight - LxTheme.edgeDepth,
       // 不撑满时按文字实际宽度收缩（不用 IntrinsicWidth：宽屏下字体回退
@@ -426,7 +460,7 @@ class _LxButtonState extends State<LxButton> {
             ? Border.all(color: LxColors.outline, width: 2)
             : null,
       ),
-      child: widget.expand ? label : Center(widthFactor: 1, child: label),
+      child: widget.expand ? shrunk : Center(widthFactor: 1, child: shrunk),
     );
     final body = AnimatedContainer(
       duration: reduce ? Duration.zero : LxTheme.pressDuration,
@@ -525,7 +559,7 @@ class LxIconButton extends StatelessWidget {
 
 /// 进度显示用：已学 N / M（不出现「落后」「未完成」，§8）。
 String lxProgressText(int done, int total) =>
-    total <= 0 ? '还没开始' : '已学 $done / $total 课';
+    total <= 0 ? '还没开始' : '已完成 $done / $total 课';
 
 /// 首页与成长页学科卡：渐变底、白字科名、当前单元、进度条、右下插画槽。
 class SubjectGradientCard extends StatelessWidget {
@@ -539,16 +573,43 @@ class SubjectGradientCard extends StatelessWidget {
     this.total = 0,
     this.illustration,
     this.illustrationSize = 64,
+    this.unitName,
+    this.unitThumb,
+    this.tag,
+    this.stars = 0,
+    this.mastered = 0,
+    this.background,
+    this.startLabel,
   });
 
   final String subject;
   final String name;
+
+  /// 版本册次（如「人教版 三年级上册」）；取不到传 null 即省略。
   final String? subtitle;
+
+  /// 整卡底图（如 SceneAssets.banner(subject)）；上面压一层科目主题色渐变保证白字对比。
+  final Widget? background;
+
+  /// 没有学习记录时进度行显示的引导语（如「从这里开始」）；缺省仍为「还没开始」。
+  final String? startLabel;
+
+  /// 当前单元/任务名（可空）；有则在科名下显示一行，前面可带 [unitThumb] 小图。
+  final String? unitName;
+  final Widget? unitThumb;
+
+  /// 小标签（如「今日小任务」），白底胶囊，可空。
+  final String? tag;
   final int learned;
   final int total;
+
+  /// 本科已得星星数、已掌握（3 星）知识点数；都为 0 时不显示。只传真实数据。
+  final int stars;
+  final int mastered;
   final VoidCallback onTap;
 
-  /// 右下角学科主插画（S-58-d 的 SubjectIllustration）；缺省不显示。
+  /// 学科主插画（S-58-d 的 SubjectIllustration），放在右上角；缺省不显示。
+  /// 放右上而不是右下，避免盖住底部「已学 N / M 课」。
   final Widget? illustration;
 
   /// 插画槽边长；宽屏卡片变矮后由首页放大（S-66-b）。
@@ -557,6 +618,180 @@ class SubjectGradientCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ratio = total <= 0 ? 0.0 : (learned / total).clamp(0.0, 1.0);
+    final started = total > 0;
+    final illuW = illustration != null ? illustrationSize + 8 : 0.0;
+    // 窄卡（手机两列）：右上插画占掉大半宽度，册次放到底部整行、单元行不再让出插画宽度，
+    // 星星挪到「掌握」行，避免「人教版…」「已学 6 / 70…」被截断、单元名被挤没。
+    final compact = illustration != null && illustrationSize <= 64;
+    final head = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.only(right: illuW),
+          child: Text(
+            name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
+              color: Colors.white,
+            ),
+          ),
+        ),
+        if (subtitle != null && !compact)
+          Padding(
+            padding: EdgeInsets.only(right: illuW),
+            child: Text(
+              subtitle!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 14,
+                color: Colors.white,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        if (tag != null) ...[
+          const SizedBox(height: 6),
+          Padding(
+            padding: EdgeInsets.only(right: illuW),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(tag!,
+                    style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                        color: LxColors.subjectTextColor(subject))),
+              ),
+            ),
+          ),
+        ],
+        if (unitName != null) ...[
+          const SizedBox(height: 8),
+          Padding(
+            padding: EdgeInsets.only(right: compact ? 0 : illuW),
+            child: Row(
+              children: [
+                if (unitThumb != null) ...[
+                  SizedBox(width: 40, height: 40, child: unitThumb),
+                  const SizedBox(width: 8),
+                ],
+                Expanded(
+                  child: Text(unitName!,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 14,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700)),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+    Widget starBadge() => Semantics(
+      label: '星星 $stars',
+      child: ExcludeSemantics(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.star_rounded, size: 16, color: Colors.white),
+            const SizedBox(width: 2),
+            Text('$stars',
+                style: const TextStyle(
+                    fontSize: 14,
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800)),
+          ],
+        ),
+      ),
+    );
+    final showStars = started && stars > 0;
+    final showMastered = started && mastered > 0;
+    final foot = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (subtitle != null && compact)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text(
+              subtitle!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 12,
+                color: Colors.white,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(5),
+          child: Stack(
+            children: [
+              Container(height: 10, color: const Color(0x4DFFFFFF)),
+              FractionallySizedBox(
+                widthFactor: ratio,
+                child: Container(height: 10, color: Colors.white),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 6),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                (!started && startLabel != null)
+                    ? startLabel!
+                    : lxProgressText(learned, total),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: Colors.white,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            if (showStars && !compact) ...[
+              const SizedBox(width: 6),
+              starBadge(),
+            ],
+          ],
+        ),
+        if (showMastered || (showStars && compact))
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(showMastered ? '掌握 $mastered 个知识点' : '',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style:
+                          const TextStyle(fontSize: 12, color: Colors.white)),
+                ),
+                if (showStars && compact) starBadge(),
+              ],
+            ),
+          ),
+      ],
+    );
     return LxCard(
       onTap: onTap,
       large: true,
@@ -564,62 +799,52 @@ class SubjectGradientCard extends StatelessWidget {
       gradient: LxColors.subjectGradient(subject),
       child: Stack(
         children: [
+          if (background != null) ...[
+            Positioned.fill(child: ExcludeSemantics(child: background!)),
+            // 主题色渐变盖住底图：左（文字区）几乎不透明，右（插画区）略透出底图，白字对比 ≥4.5。
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    colors: [
+                      for (final (i, c)
+                          in LxColors.subjectGradient(subject).colors.indexed)
+                        c.withValues(alpha: i == 0 ? 0.95 : 0.86),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
           if (illustration != null)
             Positioned(
               right: 8,
-              bottom: 8,
+              top: 8,
               width: illustrationSize,
               height: illustrationSize,
               child: ExcludeSemantics(child: illustration!),
             ),
           Padding(
             padding: const EdgeInsets.all(16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: const TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white,
-                  ),
-                ),
-                if (subtitle != null)
-                  Text(
-                    subtitle!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: Colors.white,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                const SizedBox(height: 14),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(5),
-                  child: Stack(
-                    children: [
-                      Container(height: 10, color: const Color(0x4DFFFFFF)),
-                      FractionallySizedBox(
-                        widthFactor: ratio,
-                        child: Container(height: 10, color: Colors.white),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  lxProgressText(learned, total),
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
+            child: LayoutBuilder(
+              builder: (context, c) {
+                // 卡高固定时：科名在上、进度贴底（插画在右上，不压进度文字）；
+                // 高度不限时（成长页）自然堆叠。
+                if (c.hasBoundedHeight) {
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [head, foot],
+                  );
+                }
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [head, const SizedBox(height: 14), foot],
+                );
+              },
             ),
           ),
         ],
@@ -775,7 +1000,16 @@ class UnitTile extends StatelessWidget {
     this.stars,
     this.current = false,
     this.lights,
+    this.lightsApplicable,
+    this.unlockAll = lessonUnlockAllBuild,
   });
+
+  /// [学, 练, 闯] 三盏灯各自是否存在（来自 LessonLampState.applicableFlags）；
+  /// 不存在的灯整个不画（如没有闯的课只显示学、练两盏）。null＝全部存在。
+  final List<bool>? lightsApplicable;
+
+  /// 测试站（LELEXUE_UNLOCK_ALL）：不显示锁，未开放的单元也可点。
+  final bool unlockAll;
 
   final String subject;
   final String title;
@@ -801,7 +1035,7 @@ class UnitTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = LxColors.subjectColor(subject);
-    final locked = status == UnitStatus.locked;
+    final locked = status == UnitStatus.locked && !unlockAll;
     final tag = switch (status) {
       UnitStatus.done => (LxColors.correctBg, LxColors.correct),
       UnitStatus.inProgress => (LxColors.subjectTint(subject), color),
@@ -849,7 +1083,12 @@ class UnitTile extends StatelessWidget {
                   ),
                 ),
                 if (stars != null) LxStars(count: stars!),
-                if (lights != null) _Lights(on: lights!, color: color),
+                if (lights != null)
+                  _Lights(
+                    on: lights!,
+                    applicable: lightsApplicable,
+                    color: color,
+                  ),
               ],
             ),
           ),
@@ -931,9 +1170,10 @@ class LxStars extends StatelessWidget {
 }
 
 class _Lights extends StatelessWidget {
-  const _Lights({required this.on, required this.color});
+  const _Lights({required this.on, required this.color, this.applicable});
 
   final List<bool> on;
+  final List<bool>? applicable;
   final Color color;
 
   static const _names = ['学', '练', '闯'];
@@ -945,26 +1185,27 @@ class _Lights extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         for (var i = 0; i < on.length && i < 3; i++)
-          Padding(
-            padding: const EdgeInsets.only(right: 6),
-            child: Container(
-              width: 20,
-              height: 20,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: on[i] ? color : LxColors.starOff,
-              ),
-              child: Text(
-                _names[i],
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                  color: Colors.white,
+          if (applicable == null || i >= applicable!.length || applicable![i])
+            Padding(
+              padding: const EdgeInsets.only(right: 6),
+              child: Container(
+                width: 20,
+                height: 20,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: on[i] ? color : LxColors.starOff,
+                ),
+                child: Text(
+                  _names[i],
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
+                  ),
                 ),
               ),
             ),
-          ),
       ],
     ),
   );
@@ -981,7 +1222,19 @@ class LessonPhaseStrip extends StatefulWidget {
     required this.phase,
     this.onSelect,
     this.showHints = false,
+    this.lockedSlots = const {},
+    this.hiddenSlots = const {},
+    this.unlockAll = lessonUnlockAllBuild,
   });
+
+  /// 本课不存在的环节（如没有闯）：药丸整个不出现，不是灰色或锁住。
+  final Set<int> hiddenSlots;
+
+  /// 测试站：不画锁、不弹锁提示。
+  final bool unlockAll;
+
+  /// 带小锁的药丸序号（0 学、1 练、2 闯）；只画锁，点击由 [onSelect] 自行处理。
+  final Set<int> lockedSlots;
 
   /// 提示气泡停留时长（走查要求至少 2.5 秒）。
   static const hintDuration = Duration(milliseconds: 3000);
@@ -990,6 +1243,9 @@ class LessonPhaseStrip extends StatefulWidget {
   final int phase;
   final ValueChanged<int>? onSelect;
   final bool showHints;
+
+  bool _showLock(int i) =>
+      !unlockAll && ((showHints && i > phase) || lockedSlots.contains(i));
 
   @override
   State<LessonPhaseStrip> createState() => _LessonPhaseStripState();
@@ -1027,7 +1283,7 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
       widget.onSelect!(i);
       return;
     }
-    if (!widget.showHints) return;
+    if (!widget.showHints || widget.unlockAll) return;
     final hint = LessonScaffold.phaseHint(i, widget.phase.clamp(0, 2));
     if (hint == null) return;
     _entry?.remove();
@@ -1085,20 +1341,24 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
     final color = LxColors.subjectColor(subject);
     final interactive = widget.onSelect != null || widget.showHints;
     final hinting = _entry != null;
+    final shown = [
+      for (var i = 0; i < 3; i++)
+        if (!widget.hiddenSlots.contains(i)) i,
+    ];
     return Row(
       children: [
-        for (var i = 0; i < 3; i++)
+        for (final i in shown)
           Expanded(
             child: Semantics(
               button: interactive,
               selected: i == phase,
               label:
-                  '第 ${i + 1} 步，共 3 步：${LessonScaffold.phases[i]}'
+                  '第 ${shown.indexOf(i) + 1} 步，共 ${shown.length} 步：${LessonScaffold.phases[i]}'
                   '${i == phase
                       ? "，当前"
                       : i < phase
                       ? "，已完成"
-                      : widget.showHints
+                      : widget._showLock(i)
                       ? "，未解锁"
                       : ""}',
               excludeSemantics: true,
@@ -1112,7 +1372,7 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
                     builder: (context, child) => Container(
                       key: Key('lesson-phase-$i'),
                       height: 32,
-                      margin: EdgeInsets.only(right: i < 2 ? 8 : 0),
+                      margin: EdgeInsets.only(right: i != shown.last ? 8 : 0),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: i == phase
@@ -1133,7 +1393,7 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (widget.showHints && i > phase)
+                        if (widget._showLock(i))
                           Padding(
                             padding: const EdgeInsets.only(right: 4),
                             child: Icon(
@@ -1176,11 +1436,29 @@ class LessonScaffold extends StatelessWidget {
     this.phase = 0,
     this.step = 0,
     this.total = 0,
+    this.stepUnit = '题',
     this.trailing,
     this.feedback,
     this.report,
     this.onPhaseSelect,
+    this.hiddenPhases = const {},
+    this.progressTrailing,
+    this.contentMaxWidth,
   });
+
+  /// 版心最大宽；缺省按 [LxContentFrame] 的标准（≥1000 为 1200）。
+  /// 宽屏要一屏放下左右两栏的课页（如物理学页）可放宽。
+  final double? contentMaxWidth;
+
+  /// 本课不存在的环节序号（如没有闯：{2}）。登记了 [LessonPhaseNav] 时以其 states 为准。
+  final Set<int> hiddenPhases;
+
+  /// 进度条右侧「第 N / M 题」后面的插槽（如「跳到要点」小按钮）；null 不显示，默认外观不变。
+  /// 只在有进度条（[total] > 0）时显示。
+  final Widget? progressTrailing;
+
+  /// 页头进度「第 N / M ▢」里的量词（题、屏、组、关…）。进度只在页头画一处，页内不再重复。
+  final String stepUnit;
 
   static const phases = ['学', '练', '闯'];
 
@@ -1210,6 +1488,38 @@ class LessonScaffold extends StatelessWidget {
   /// 顶栏「报告问题」入口（FeedbackButton，S-72-b）；放在标题与右槽之间，不挡题干与操作区。
   final Widget? report;
 
+  /// 环节条：各科传了 [onPhaseSelect] 用旧行为；否则课页登记了 [LessonPhaseNav] 就用共用胶囊
+  /// （能点就切换、锁住提示还差什么、玩到一半先确认）；都没有时走默认提示条。
+  Widget _phaseBar(BuildContext context) {
+    if (onPhaseSelect != null) {
+      return LessonPhaseStrip(
+        subject: subject,
+        phase: phase,
+        onSelect: onPhaseSelect,
+        hiddenSlots: hiddenPhases,
+      );
+    }
+    final nav = LessonPhaseNav.active;
+    if (nav == null) {
+      return LessonPhaseStrip(
+        subject: subject,
+        phase: phase,
+        showHints: true,
+        hiddenSlots: hiddenPhases,
+      );
+    }
+    return LessonPhaseTabs(
+      subject: subject,
+      current: phase.clamp(0, 2),
+      states: nav.states(),
+      unlockAll: nav.unlockAll,
+      extraLock: nav.extraLock,
+      // 有题数的按进度判断；没传题数的玩法页无法得知，玩法环节（练、闯）一律当作进行中。
+      isMidPlay: () => total > 0 ? step > 0 && step < total : phase >= 1,
+      onSelect: (slot) => nav.select(context, slot),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final ratio = total <= 0 ? 0.0 : (step / total).clamp(0.0, 1.0);
@@ -1217,6 +1527,7 @@ class LessonScaffold extends StatelessWidget {
       backgroundColor: LxColors.background,
       body: SafeArea(
         child: LxContentFrame(
+          maxWidth: contentMaxWidth,
           child: Column(
             children: [
               Padding(
@@ -1225,20 +1536,13 @@ class LessonScaffold extends StatelessWidget {
                   children: [
                     LxIconButton(
                       key: const Key('lesson-close'),
-                      icon: Icons.close_rounded,
-                      tooltip: '退出',
+                      icon: Icons.arrow_back_rounded,
+                      tooltip: '返回',
                       onPressed: onClose,
                     ),
                     Expanded(
-                      child: Text(
+                      child: LessonTitleText(
                         '$title · ${phases[phase.clamp(0, 2)]}',
-                        textAlign: TextAlign.center,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
-                          color: LxColors.text,
-                        ),
                       ),
                     ),
                     if (report != null) report!,
@@ -1251,12 +1555,7 @@ class LessonScaffold extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: LessonPhaseStrip(
-                  subject: subject,
-                  phase: phase,
-                  onSelect: onPhaseSelect,
-                  showHints: onPhaseSelect == null,
-                ),
+                child: _phaseBar(context),
               ),
               if (total > 0)
                 Padding(
@@ -1272,12 +1571,16 @@ class LessonScaffold extends StatelessWidget {
                       ),
                       const SizedBox(width: 10),
                       Text(
-                        '第 ${step.clamp(0, total)} / $total 题',
+                        '第 ${step.clamp(0, total)} / $total $stepUnit',
                         style: const TextStyle(
                           fontSize: 14,
                           color: LxColors.textSecondary,
                         ),
                       ),
+                      if (progressTrailing != null) ...[
+                        const SizedBox(width: 8),
+                        progressTrailing!,
+                      ],
                     ],
                   ),
                 ),
@@ -1292,6 +1595,64 @@ class LessonScaffold extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// 课页页头标题：最多两行，放不下再逐档缩小字号（20→12），不省略、不丢字。
+/// 缩到 12 仍放不下时不再限行数，宁可多一行也不截断。
+class LessonTitleText extends StatelessWidget {
+  const LessonTitleText(this.text, {super.key});
+
+  final String text;
+
+  static const sizes = <double>[20, 18, 16, 14, 12];
+
+  static TextStyle _style(double size) => TextStyle(
+    fontFamily: LxTheme.fontFamily,
+    fontSize: size,
+    fontWeight: FontWeight.w800,
+    color: LxColors.text,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    return LayoutBuilder(
+      builder: (context, c) {
+        double chosen = sizes.last;
+        var limit = false;
+        for (final size in sizes) {
+          final tp = TextPainter(
+            text: TextSpan(
+              text: text,
+              style: DefaultTextStyle.of(context).style
+                  .merge(_style(size))
+                  .copyWith(
+                    fontFamily: DefaultTextStyle.of(context).style.fontFamily,
+                  ),
+            ),
+            textDirection: Directionality.of(context),
+            textScaler: scaler,
+            maxLines: 2,
+          )..layout(maxWidth: c.maxWidth.isFinite ? c.maxWidth : 10000);
+          final over = tp.didExceedMaxLines;
+          tp.dispose();
+          if (!over) {
+            chosen = size;
+            limit = true;
+            break;
+          }
+        }
+        return Text(
+          text,
+          key: const Key('lesson-scaffold-title'),
+          textAlign: TextAlign.center,
+          maxLines: limit ? 2 : null,
+          overflow: TextOverflow.visible,
+          style: _style(chosen),
+        );
+      },
     );
   }
 }
@@ -1349,13 +1710,16 @@ class ChoiceTile extends StatelessWidget {
                 SizedBox(height: 80, child: image),
                 const SizedBox(height: 8),
               ],
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: LxColors.text,
+              // 读屏：整块已有 semanticLabel，里面的文字不再重复读一遍。
+              ExcludeSemantics(
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
                 ),
               ),
             ],
@@ -1604,11 +1968,9 @@ class ResultScaffold extends StatelessWidget {
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            maxWidth: MediaQuery.sizeOf(context).width >= LxTheme.desktopBreakpoint
-                ? LxTheme.desktopMaxContentWidth
-                : 960,
+            maxWidth: LxTheme.contentWidthFor(MediaQuery.sizeOf(context).width),
           ),
-          child: SingleChildScrollView(
+          child: LxTheme.ultraScaled(context, SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottomBarHeight),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1667,7 +2029,7 @@ class ResultScaffold extends StatelessWidget {
                 LxButton.secondary(label: '看看成长', onPressed: onGrowth),
               ],
             ),
-          ),
+          )),
         ),
       ),
     );
