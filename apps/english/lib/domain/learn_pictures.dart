@@ -9,7 +9,7 @@ import 'learn_script.dart';
 import 'word_art_index.dart';
 
 /// 一屏最多并排几张词图。
-const int learnPictureMax = 4;
+const int learnPictureMax = 8;
 
 /// 课号（如 `u3-a`、`u1-l2`）所属单元的插图；认不出单元用学科主插画。
 String learnUnitArt(String lessonId) {
