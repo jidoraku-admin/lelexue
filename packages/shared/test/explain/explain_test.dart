@@ -108,6 +108,7 @@ Map<String, dynamic> _lesson({
   Map<String, dynamic>? demo,
   num? startSec,
   num? endSec,
+  List<Map<String, num>>? more,
 }) =>
     {
       'lessonId': 'x.l1',
@@ -122,6 +123,7 @@ Map<String, dynamic> _lesson({
           'reviewedAt': at,
           if (startSec != null) 'startSec': startSec,
           if (endSec != null) 'endSec': endSec,
+          if (more != null) 'moreSegments': more,
         }
       ],
       if (demo != null) 'demo': demo,
@@ -288,6 +290,51 @@ void main() {
       await t.pump();
       expect(b.playing, isFalse);
       expect(b.pos, const Duration(seconds: 60));
+    });
+
+    test('moreSegments：可选，写错的段被忽略，没写就是空', () {
+      expect(ExplainLesson.tryFromJson(_lesson())!.clips.single.more, isEmpty);
+      final c = ExplainLesson.tryFromJson(_lesson(
+        startSec: 0,
+        endSec: 70,
+        more: [
+          {'startSec': 100, 'endSec': 140},
+          {'startSec': 150, 'endSec': 120}, // 止点早于起点：忽略
+        ],
+      ))!.clips.single;
+      expect(c.more.length, 1);
+      expect(c.more.single.start, const Duration(seconds: 100));
+      expect(c.more.single.end, const Duration(seconds: 140));
+    });
+
+    testWidgets('多段：第一段放完自动跳到第二段接着放，第二段放完才暂停', (t) async {
+      final b = _PosFake();
+      await t.pumpWidget(_wrap(ExplainPlayer(
+          lesson: ExplainLesson.tryFromJson(_lesson(
+            startSec: 0,
+            endSec: 70,
+            more: [
+              {'startSec': 100, 'endSec': 140}
+            ],
+          ))!,
+          backendFactory: () => b)));
+      await t.pump();
+      expect(find.byKey(const Key('explainSegmentLabel')), findsOneWidget);
+      expect(find.text('第 1 段 / 共 2 段'), findsOneWidget);
+      await t.tap(find.text('播放'));
+      await t.pump();
+      b.advance(const Duration(seconds: 70));
+      await t.pump();
+      expect(b.pos, const Duration(seconds: 100), reason: '自动接第二段');
+      expect(b.playing, isTrue);
+      expect(find.text('第 2 段 / 共 2 段'), findsOneWidget);
+      b.advance(const Duration(seconds: 140));
+      await t.pump();
+      expect(b.playing, isFalse);
+      await t.tap(find.text('重看'));
+      await t.pump();
+      expect(b.pos, Duration.zero);
+      expect(find.text('第 1 段 / 共 2 段'), findsOneWidget);
     });
 
     testWidgets('没填起止：不出「看整部」，从头放', (t) async {
