@@ -451,14 +451,16 @@
           "text": "大象和石头把船压到同一位置，它们一样重：等量的等量相等。",
           "kps": [
             "math.g3.v1.u03.k011"
-          ]
+          ],
+          "visual": "caochong"
         },
         {
           "type": "method",
           "text": "再把石头一块一块称出来，把质量加起来，就是大象的质量。总量等于各部分的和。",
           "kps": [
             "math.g3.v1.u03.k011"
-          ]
+          ],
+          "visual": "caochong3"
         },
         {
           "type": "check",

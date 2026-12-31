@@ -812,7 +812,7 @@ class _LearnPageState extends State<LearnPage> {
                                     const SizedBox(height: 8),
                                     if (learnVisualKnown(s.visual)) ...[
                                       if (compact &&
-                                          !learnDraggableIds.contains(s.visual))
+                                          !learnVisualSelfSized(s.visual))
                                         // 矮屏上静态配图等比收到 120 高，选项和按钮不再被推到底栏下面。
                                         SizedBox(
                                           height: 120,
@@ -820,12 +820,12 @@ class _LearnPageState extends State<LearnPage> {
                                             child: SizedBox(
                                               width: box.maxWidth - 32,
                                               height: 140,
-                                              child: LearnVisual(id: s.visual!),
+                                              child: LearnVisual(id: s.visual!, reveal: _revealFor(s)),
                                             ),
                                           ),
                                         )
                                       else
-                                        LearnVisual(id: s.visual!),
+                                        LearnVisual(id: s.visual!, reveal: _revealFor(s)),
                                       SizedBox(height: compact ? 8 : 16),
                                     ],
                                     if (_i == 0 &&
@@ -854,7 +854,7 @@ class _LearnPageState extends State<LearnPage> {
                                         ),
                                       ),
                                     if (s.type == 'demo' &&
-                                        !learnDraggableIds.contains(s.visual))
+                                        !learnVisualSelfSized(s.visual))
                                       _demo(),
                                     if (s.type == 'check' && s.check != null)
                                       _check(s.check!),
@@ -899,7 +899,7 @@ class _LearnPageState extends State<LearnPage> {
                                     s.type == 'keypoints' &&
                                     s.keyPoints.length > 4)) ...[
                               if (compact &&
-                                  !learnDraggableIds.contains(s.visual))
+                                  !learnVisualSelfSized(s.visual))
                                 // 矮屏上静态配图等比收到 112 高，选项和按钮不再被推到底栏下面。
                                 SizedBox(
                                   height: 112,
@@ -907,7 +907,7 @@ class _LearnPageState extends State<LearnPage> {
                                     child: SizedBox(
                                       width: box.maxWidth - 32,
                                       height: 140,
-                                      child: LearnVisual(id: s.visual!),
+                                      child: LearnVisual(id: s.visual!, reveal: _revealFor(s)),
                                     ),
                                   ),
                                 )
@@ -918,7 +918,7 @@ class _LearnPageState extends State<LearnPage> {
                                     constraints: const BoxConstraints(
                                       maxWidth: 640,
                                     ),
-                                    child: LearnVisual(id: s.visual!),
+                                    child: LearnVisual(id: s.visual!, reveal: _revealFor(s)),
                                   ),
                                 ),
                               SizedBox(height: compact ? 8 : 16),
@@ -947,7 +947,7 @@ class _LearnPageState extends State<LearnPage> {
                                 ),
                               ),
                             if (s.type == 'demo' &&
-                                !learnDraggableIds.contains(s.visual))
+                                !learnVisualSelfSized(s.visual))
                               _demo(),
                             if (s.type == 'check' && s.check != null)
                               _check(s.check!),
@@ -1090,6 +1090,15 @@ class _LearnPageState extends State<LearnPage> {
     icon: const Icon(Icons.volume_up),
     onPressed: _readAloud,
   );
+
+  /// 「动手试一试」屏的配图随「动一动」一步步画出来，不先把答案摆出来；其他屏整幅都画。
+  double? _revealFor(LearnScreen s) {
+    if (s.type != 'demo') return null;
+    if (s.demoKind == 'steps' && s.demoSteps.isNotEmpty) {
+      return (_stepsShown / s.demoSteps.length).clamp(0.0, 1.0);
+    }
+    return _demoDone ? 1.0 : 0.0;
+  }
 
   // 可操作演示：学生点「动一动」改变画面状态；按 demoKind 接入具体组件由 MA-46-e 完成。
   Widget _demo() {
