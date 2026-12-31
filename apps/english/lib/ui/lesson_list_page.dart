@@ -436,6 +436,15 @@ class _LessonListPageState extends State<LessonListPage> {
             }
             // 每个词/句的首答按知识点记下，达到 2★ 的点登记间隔复习（EN-T-802）。
             final recorded = await _recordItems(d, stage, o);
+            // 课卡的星＝单局最佳星，与结算页同一算法。
+            if (recordLessonBest(
+              d.progress,
+              lesson,
+              o.firstTryCorrect,
+              o.total,
+            )) {
+              changed = true;
+            }
             if (changed || recorded) await d.store.save(d.progress);
           },
         ),
@@ -499,6 +508,9 @@ class _LessonListPageState extends State<LessonListPage> {
                   d.progress.markTried(step.level.id);
                   changed = true;
                 }
+                if (recordLessonBest(d.progress, lesson, score, total)) {
+                  changed = true;
+                }
                 if (changed) await d.store.save(d.progress);
               }),
         ),
@@ -513,6 +525,7 @@ class _LessonListPageState extends State<LessonListPage> {
             step: step,
             onFinished: (score, total) async {
               d.progress.record(step.level.id, bankStepStars(score, total));
+              recordLessonBest(d.progress, lesson, score, total);
               await d.store.save(d.progress);
             },
           ),
@@ -902,7 +915,7 @@ class _LessonListPageState extends State<LessonListPage> {
 
   Widget _bigLessonTile(_Loaded d, List<Lesson> lessons, int i, int unitNo) {
     final lesson = lessons[i];
-    final stars = lessonStars(d.progress, lesson, unit: d.unit);
+    final stars = lessonBestStars(d.progress, lesson, unit: d.unit);
     final script = d.scripts[lesson.number];
     return KeyedSubtree(
       key: _lessonKeys.putIfAbsent(i, GlobalKey.new),
@@ -949,7 +962,7 @@ class _LessonListPageState extends State<LessonListPage> {
                         ),
                       ),
                       Text(
-                        stars > 0 ? '★' * stars : '☆☆☆',
+                        '★' * stars + '☆' * (3 - stars),
                         key: ValueKey<String>('lesson-stars-${lesson.number}'),
                         style: TextStyle(
                           fontFamily: LxTheme.fontFamily,
@@ -1079,7 +1092,7 @@ class _LessonListPageState extends State<LessonListPage> {
 
   Widget _lessonTile(_Loaded d, List<Lesson> lessons, int i) {
     final lesson = lessons[i];
-    final stars = lessonStars(d.progress, lesson, unit: d.unit);
+    final stars = lessonBestStars(d.progress, lesson, unit: d.unit);
     final unitNo = int.tryParse(d.unit.code.replaceAll(RegExp(r'\D'), '')) ?? 1;
     final script = d.scripts[lesson.number];
     return KeyedSubtree(
@@ -1090,7 +1103,7 @@ class _LessonListPageState extends State<LessonListPage> {
         lead: LessonCard.thumb(_lessonArt(d, lesson, unitNo)),
         title: lesson.title,
         subtitle: script?.goal ?? '点开看这一课怎么学',
-        trailing: stars > 0 ? '★' * stars : null,
+        trailing: '★' * stars + '☆' * (3 - stars),
         trailingKey: ValueKey<String>('lesson-stars-${lesson.number}'),
         bottom: _lights(d, lesson),
         onTap: () => _openLessonSteps(i),
@@ -1135,7 +1148,7 @@ class _LessonListPageState extends State<LessonListPage> {
 
   Widget _lessonStepsBody(_Loaded d, List<Lesson> lessons, int i) {
     final lesson = lessons[i];
-    final stars = lessonStars(d.progress, lesson, unit: d.unit);
+    final stars = lessonBestStars(d.progress, lesson, unit: d.unit);
     final unitNo = int.tryParse(d.unit.code.replaceAll(RegExp(r'\D'), '')) ?? 1;
     final goal = d.scripts[lesson.number]?.goal;
     final hasLearn = learnContentForUnit(d.unit.code) != null;
@@ -1231,7 +1244,11 @@ class _LessonListPageState extends State<LessonListPage> {
                 ),
             ],
           ),
-          ..._partialHint(d, lesson, stars),
+          ..._partialHint(
+            d,
+            lesson,
+            lessonStars(d.progress, lesson, unit: d.unit),
+          ),
           ..._retryHint(d, lesson),
         ],
       ),
