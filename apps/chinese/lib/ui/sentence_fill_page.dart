@@ -7,19 +7,26 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
     show
-        ChoiceState,
-        ChoiceTile,
         FeedbackSheet,
         LessonScaffold,
-        LxCard,
         LxColors,
+        PracticeCardLayout,
+        PracticeKnowledgeBody,
+        PracticeProgressBody,
+        PracticeSideCard,
+        PracticeOption,
+        PracticeOptionGrid,
+        PracticeOptionState,
+        PracticeQuestionCard,
         SettlementLearnedItem,
-        SettlementPanel;
+        practiceIsWide;
 
 import '../domain/streak.dart';
 import '../domain/sentence_fill_session.dart';
+import 'chinese_settlement.dart';
 import 'learn_page.dart';
 import '../feedback_entry.dart';
+import 'reveal_on_show.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
@@ -31,7 +38,19 @@ class SentenceFillPage extends StatefulWidget {
     this.title = '句中运用 · 选词填空',
     this.onComplete,
     this.hint = _defaultHint,
+    this.unitTitle,
+    this.lessonName,
+    this.lessonGoal,
+    this.knowledge,
   });
+
+  /// 本题组考的具体知识点（如「给兴趣小组取名」）；右栏「本题考的知识点」优先写它。
+  final String? knowledge;
+
+  /// 宽屏右栏「本题考的知识点」用：单元名、课名、本课一句话目标（没传就用页面标题）。
+  final String? unitTitle;
+  final String? lessonName;
+  final String? lessonGoal;
 
   static const _defaultHint = '读一读，选出能填进空缺处的词';
 
@@ -61,6 +80,9 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
   late String _feedback = widget.hint;
   bool _wrongNow = false;
 
+  /// 刚答错时点的那个选项（标 ✗）；正确答案同时标 ✓，让孩子对照。
+  String? _wrongPickId;
+
   /// 答错过的题（按题干），用于结算页的「一次答对」题数。
   final _missed = <String>{};
 
@@ -79,6 +101,9 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
           final cur = _session.current;
           if (cur != null) _missed.add(cur.sentence);
           _wrongNow = true;
+          _wrongPickId = (cur != null && index < cur.options.length)
+              ? cur.options[index].id
+              : null;
           final picked = (cur != null && index < cur.options.length)
               ? cur.options[index].prompt
               : null;
@@ -108,6 +133,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
     setState(() {
       _session.continueAfterWrong();
       _wrongNow = false;
+      _wrongPickId = null;
       _feedback = _hintIdle;
     });
   }
@@ -119,6 +145,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
       _missed.clear();
       _feedback = _hintIdle;
       _wrongNow = false;
+      _wrongPickId = null;
     });
   }
 
@@ -139,22 +166,17 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
   static bool _isQuestionStyle(SentenceFillQuestion q) =>
       RegExp(r'[？?：:]\s*_{3}$').hasMatch(q.sentence.trimRight());
 
-  /// 填空题（句中有空位）才给「带框的选项」提示；选择题不框出答案。
-  static bool _isBlankQuestion(SentenceFillQuestion q) =>
-      !_isQuestionStyle(q) &&
-      (q.sentence.contains('（') ||
-          q.sentence.contains('___') ||
-          q.sentence.contains('＿'));
-
   @override
   Widget build(BuildContext context) {
     final q = _session.current;
     final Widget? sheet;
     if (_wrongNow) {
-      sheet = FeedbackSheet.explain(
-        key: const ValueKey('sf-feedback-sheet'),
-        message: _feedback,
-        onContinue: _continue,
+      sheet = RevealOnShow(
+        child: FeedbackSheet.explain(
+          key: const ValueKey('sf-feedback-sheet'),
+          message: _feedback,
+          onContinue: _continue,
+        ),
       );
     } else if (_feedback != _hintIdle) {
       sheet = FeedbackSheet.correct(
@@ -164,6 +186,56 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
     } else {
       sheet = null;
     }
+    final onExit =
+        widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop();
+    if (_session.isComplete) {
+      return LessonScaffold(
+        subject: 'chinese',
+        title: widget.title,
+        report: chineseReportButton(
+          targetId: 'sentence_fill',
+          kind: FeedbackTargetKind.game,
+        ),
+        phase: 1,
+        step: _session.solvedCount,
+        total: _session.total,
+        onClose: onExit,
+        body: Column(
+          children: [
+            Text(
+              _streak.summary(_session.total),
+              key: const ValueKey('session-summary'),
+              style: const TextStyle(color: LxColors.text),
+            ),
+            Expanded(
+              child: chineseSettlement(
+                key: const ValueKey('sf-settlement'),
+                firstTryCorrect: _session.total - _missed.length,
+                total: _session.total,
+                // 只列首次答错的题和讲解；做对的不列。
+                learned: [
+                  for (final q in widget.config.questions)
+                    if (_missed.contains(q.sentence))
+                      SettlementLearnedItem(
+                        title:
+                            '错题：${q.sentence.replaceFirst('___', q.answer.prompt)}',
+                        explanation: q.explain?.isNotEmpty == true
+                            ? q.explain!
+                            : (q.answer.hint?.isNotEmpty == true
+                                  ? q.answer.hint!
+                                  : '这里要填「${q.answer.prompt}」。'),
+                      ),
+                ],
+                onReplay: _restart,
+                onForward: onExit,
+                forwardLabel: '下一步',
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+    final wide = practiceIsWide(context);
     return LessonScaffold(
       subject: 'chinese',
       title: widget.title,
@@ -174,93 +246,89 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
       phase: 1,
       step: _session.solvedCount,
       total: _session.total,
-      onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
-      feedback: _session.isComplete ? null : sheet,
-      body: ListView(
-        children: [
-          Text(
-            '已完成 ${_session.solvedCount} / ${_session.total}',
-            key: const ValueKey('sf-progress'),
-            style: const TextStyle(color: LxColors.textSecondary),
+      onClose: onExit,
+      body: PracticeCardLayout(
+        feedback: sheet,
+        tight: !wide && _wrongNow,
+        sideCards: [
+          PracticeSideCard(
+            title: '本课进度',
+            child: PracticeProgressBody(
+              subject: 'chinese',
+              done: _session.solvedCount,
+              total: _session.total,
+            ),
           ),
-          if (sheet == null) ...[
-            const SizedBox(height: 4),
-            Text(
-              _hintIdle,
-              key: const ValueKey('sf-feedback'),
-              style: const TextStyle(color: LxColors.text),
-            ),
-          ],
-          if (_wrongNow) const BackToLearnButton(kind: 'skill'),
-          const SizedBox(height: 16),
-          if (!_wrongNow && q != null && _streak.needsHint)
-            Text(
-              _isBlankQuestion(q)
-                  ? '没关系，这一题给你个提示：看带框的选项。'
-                  : '没关系，这一题再把题目读一读，想想本课要点卡里的方法。',
-              key: ValueKey('hint-note'),
-              style: TextStyle(color: LxColors.text),
-            ),
-          if (q != null) ...[
-            LxCard(
-              child: Text(
-                q.sentence,
-                key: const ValueKey('sf-sentence'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 24, color: LxColors.text),
+          // 没有具体的知识点名就整块不显示，不留空标签。
+          if (widget.knowledge != null && widget.knowledge!.isNotEmpty)
+            PracticeSideCard(
+              title: '本题考的知识点',
+              child: PracticeKnowledgeBody(
+                unitTitle: widget.unitTitle ?? widget.title,
+                lessonName: widget.lessonName,
+                goal: widget.knowledge,
               ),
             ),
-            const SizedBox(height: 16),
-            for (final o in q.options) ...[
-              ChoiceTile(
-                key: ValueKey('sf-option-${o.id}'),
-                subject: 'chinese',
-                label: o.prompt,
-                state:
-                    !_wrongNow &&
-                        _streak.needsHint &&
-                        _isBlankQuestion(q) &&
-                        o.id == q.answer.id
-                    ? ChoiceState.selected
-                    : ChoiceState.normal,
-                onTap: _wrongNow ? null : () => _pick(q.options.indexOf(o)),
-              ),
-              const SizedBox(height: 8),
-            ],
-          ],
-          if (_session.isComplete) ...[
-            Text(
-              _streak.summary(_session.total),
-              key: const ValueKey('session-summary'),
-              style: const TextStyle(color: LxColors.text),
-            ),
-            SizedBox(
-              height: 480,
-              child: SettlementPanel(
-                key: const ValueKey('sf-settlement'),
-                completed: true,
-                firstTryCorrect: _session.total - _missed.length,
-                total: _session.total,
-                learned: [
-                  for (final q in widget.config.questions)
-                    SettlementLearnedItem(
-                      title: q.sentence.replaceFirst('___', q.answer.prompt),
-                      explanation: q.answer.hint?.isNotEmpty == true
-                          ? q.answer.hint!
-                          : '这里要填「${q.answer.prompt}」。',
-                    ),
-                ],
-                onNext:
-                    widget.onExit ??
-                    () => Navigator.maybeOf(context)?.maybePop(),
-                onReplay: _restart,
-                onBackToLesson:
-                    widget.onExit ??
-                    () => Navigator.maybeOf(context)?.maybePop(),
-              ),
-            ),
-          ],
         ],
+        narrowInfo: Text(
+          '已完成 ${_session.solvedCount} / ${_session.total}',
+          key: const ValueKey('sf-progress'),
+          style: const TextStyle(color: LxColors.textSecondary),
+        ),
+        card: (minHeight) => PracticeQuestionCard(
+          wide: wide,
+          tight: !wide && _wrongNow,
+          minHeight: minHeight,
+          stem: q == null
+              ? const SizedBox.shrink()
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // 作答前只写题目要求，不提示方法、不框出答案。
+                    Text(
+                      _hintIdle,
+                      key: const ValueKey('sf-feedback'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: LxColors.textSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      q.sentence,
+                      key: const ValueKey('sf-sentence'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 24,
+                        color: LxColors.text,
+                      ),
+                    ),
+                    if (_wrongNow) const BackToLearnButton(kind: 'skill'),
+                  ],
+                ),
+          options: PracticeOptionGrid(
+            children: [
+              if (q != null)
+                for (final o in q.options)
+                  PracticeOption(
+                    key: ValueKey('sf-option-${o.id}'),
+                    subject: 'chinese',
+                    label: o.prompt,
+                    compact: !wide && _wrongNow,
+                    // 答错后：选错的标 ✗，正确答案标 ✓，其余照常。
+                    state: !_wrongNow
+                        ? PracticeOptionState.normal
+                        : o.id == _wrongPickId
+                        ? PracticeOptionState.wrong
+                        : o.id == q.answer.id
+                        ? PracticeOptionState.correct
+                        : PracticeOptionState.normal,
+                    onTap: _wrongNow ? null : () => _pick(q.options.indexOf(o)),
+                  ),
+            ],
+          ),
+        ),
       ),
     );
   }

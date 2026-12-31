@@ -30,7 +30,7 @@ void main() {
     expect(find.byKey(const ValueKey('learn-more-hint')), findsOneWidget);
 
     await t.drag(
-      find.byKey(const ValueKey('learn-screen-0')),
+      find.byKey(const ValueKey('learn-scroll-0')),
       const Offset(0, -2000),
     );
     await t.pump();

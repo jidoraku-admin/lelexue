@@ -22,6 +22,7 @@ import 'package:shared/game_kit/game_kit.dart';
 import '../domain/word_chain_session.dart';
 import 'learn_page.dart';
 import '../feedback_entry.dart';
+import 'reveal_on_show.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
@@ -171,10 +172,12 @@ class _WordChainPageState extends State<WordChainPage> {
     if (done && _last) return _settlement();
     final Widget? sheet;
     if (_wrongNow) {
-      sheet = FeedbackSheet.explain(
-        key: const ValueKey('chain-continue'),
-        message: _feedback,
-        onContinue: _continueAfterWrong,
+      sheet = RevealOnShow(
+        child: FeedbackSheet.explain(
+          key: const ValueKey('chain-continue'),
+          message: _feedback,
+          onContinue: _continueAfterWrong,
+        ),
       );
     } else if (done) {
       sheet = FeedbackSheet.correct(
@@ -195,7 +198,6 @@ class _WordChainPageState extends State<WordChainPage> {
       step: _roundIndex + 1,
       total: _queue.length,
       onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
-      feedback: sheet,
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -245,6 +247,9 @@ class _WordChainPageState extends State<WordChainPage> {
               ),
               const SizedBox(height: 8),
             ],
+            // 讲解框放在题卡下面、与题卡同宽，按钮随内容滚动可见。
+            if (sheet != null)
+              ClipRRect(borderRadius: BorderRadius.circular(16), child: sheet),
             if (done) ...[
               const SizedBox(height: 8),
               const Text(

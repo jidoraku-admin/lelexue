@@ -55,6 +55,7 @@ class TextbookUnit {
     this.thumb,
     this.storyFilm,
     this.kind,
+    this.name,
   ]);
 
   factory TextbookUnit.fromJson(Map<String, dynamic> json) => TextbookUnit(
@@ -67,7 +68,11 @@ class TextbookUnit {
     // 没有 storyFilm 或格式不对时为 null，单元页不显示「看故事」（CH-78）。
     StoryFilm.tryFromJson(json['storyFilm']),
     json['kind'] as String?,
+    json['name'] as String?,
   );
+
+  /// 单元主题名（目录数据可选字段 `name`，如「学校生活」）；没有为 null，只显示「第N单元」。
+  final String? name;
 
   /// 单元性质，如「阅读策略单元」「习作单元」；普通单元为 null（CH-97）。
   final String? kind;

@@ -8,16 +8,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
     show
+        FeedbackSheet,
         LessonScaffold,
         LxButton,
         LxCard,
         LxColors,
-        SettlementLearnedItem,
-        SettlementPanel;
+        SettlementLearnedItem;
 
 import '../domain/word_chain_session.dart';
 import 'word_road_board.dart';
 import '../feedback_entry.dart';
+import 'reveal_on_show.dart';
+import 'chinese_settlement.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
@@ -211,11 +213,11 @@ class _WordRoadPageState extends State<WordRoadPage> {
               style: const TextStyle(fontSize: 22, color: LxColors.text),
             ),
             Expanded(
-              child: SettlementPanel(
+              child: chineseSettlement(
                 key: const ValueKey('road-settlement'),
-                completed: true,
                 firstTryCorrect: _firstTry,
                 total: _queue.length,
+                learnedTitle: '这一局学到了什么',
                 learned: [
                   for (final r in widget.rounds)
                     SettlementLearnedItem(
@@ -225,9 +227,8 @@ class _WordRoadPageState extends State<WordRoadPage> {
                           : '含有「${r.start.key}」的词语都能接在它后面。',
                     ),
                 ],
-                onNext: () => Navigator.of(context).maybePop(),
+                onForward: () => Navigator.of(context).maybePop(),
                 onReplay: _again,
-                onBackToLesson: () => Navigator.of(context).maybePop(),
               ),
             ),
           ],
@@ -273,12 +274,14 @@ class _WordRoadPageState extends State<WordRoadPage> {
             ),
           ),
           const SizedBox(height: 8),
+          // 讲解框在路板（题卡）下面、同宽，按钮完整可见。
           if (_bounce && !done)
-            Text(
-              '「$_lastWrong」里没有「${_round.start.key}」，接不上，弹回来了，换一张试试',
-              key: const ValueKey('road-bounce'),
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: LxColors.textSecondary),
+            RevealOnShow(
+              child: FeedbackSheet.explain(
+                key: const ValueKey('road-bounce'),
+                message: '「$_lastWrong」里没有「${_round.start.key}」，接不上，弹回来了，换一张试试',
+                onContinue: () => setState(() => _bounce = false),
+              ),
             ),
           const SizedBox(height: 16),
           Wrap(
