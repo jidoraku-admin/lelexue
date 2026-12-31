@@ -12,10 +12,10 @@ import 'package:shared/widgets/widgets.dart'
         LessonScaffold,
         LxCard,
         LxColors,
-        SettlementLearnedItem,
-        SettlementPanel;
+        SettlementLearnedItem;
 
 import '../domain/streak.dart';
+import 'chinese_settlement.dart';
 import 'learn_page.dart';
 import '../domain/reading_session.dart';
 import '../feedback_entry.dart';
@@ -145,84 +145,91 @@ class _ReadingPageState extends State<ReadingPage> {
       step: _session.solvedCount,
       total: _session.total,
       onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
-      feedback: _session.isComplete ? null : sheet,
-      body: ListView(
-        children: [
-          LxCard(
-            child: Text(
-              widget.data.passage,
-              key: const ValueKey('passage'),
-              style: const TextStyle(color: LxColors.text),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            '已完成 ${_session.solvedCount} / ${_session.total}',
-            key: const ValueKey('progress'),
-            style: const TextStyle(color: LxColors.textSecondary),
-          ),
-          if (sheet == null) ...[
-            const SizedBox(height: 4),
-            Text(
-              _hintIdle,
-              key: const ValueKey('feedback'),
-              style: const TextStyle(color: LxColors.text),
-            ),
-          ],
-          if (pending) const BackToLearnButton(kind: 'skill'),
-          const SizedBox(height: 16),
-          if (q != null) ...[
-            Text(
-              q.question,
-              key: const ValueKey('question'),
-              style: const TextStyle(fontSize: 18, color: LxColors.text),
-            ),
-            const SizedBox(height: 12),
-            for (var i = 0; i < q.options.length; i++) ...[
-              ChoiceTile(
-                key: ValueKey('reading-option-$i'),
-                subject: 'chinese',
-                label: q.options[i],
-                onTap: pending ? null : () => _pick(i),
-              ),
-              const SizedBox(height: 8),
-            ],
-          ],
-          if (_session.isComplete) ...[
-            Text(
-              _streak.summary(_session.total),
-              key: const ValueKey('session-summary'),
-              style: const TextStyle(color: LxColors.text),
-            ),
-            SizedBox(
-              height: 480,
-              child: SettlementPanel(
-                key: const ValueKey('reading-settlement'),
-                completed: true,
-                firstTryCorrect: (_session.total - _missed.length).clamp(
-                  0,
-                  _session.total,
+      body: _session.isComplete
+          ? _doneBody()
+          : ListView(
+              children: [
+                LxCard(
+                  child: Text(
+                    widget.data.passage,
+                    key: const ValueKey('passage'),
+                    style: const TextStyle(color: LxColors.text),
+                  ),
                 ),
-                total: _session.total,
-                learned: [
-                  for (final q in widget.data.questions)
-                    SettlementLearnedItem(
-                      title: q.question,
-                      explanation: '答案：${q.options[q.answerIndex]}。',
-                    ),
+                const SizedBox(height: 12),
+                Text(
+                  '已完成 ${_session.solvedCount} / ${_session.total}',
+                  key: const ValueKey('progress'),
+                  style: const TextStyle(color: LxColors.textSecondary),
+                ),
+                if (sheet == null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    _hintIdle,
+                    key: const ValueKey('feedback'),
+                    style: const TextStyle(color: LxColors.text),
+                  ),
                 ],
-                onNext:
-                    widget.onExit ??
-                    () => Navigator.maybeOf(context)?.maybePop(),
-                onReplay: _restart,
-                onBackToLesson:
-                    widget.onExit ??
-                    () => Navigator.maybeOf(context)?.maybePop(),
-              ),
+                if (pending) const BackToLearnButton(kind: 'skill'),
+                const SizedBox(height: 16),
+                if (q != null) ...[
+                  Text(
+                    q.question,
+                    key: const ValueKey('question'),
+                    style: const TextStyle(fontSize: 18, color: LxColors.text),
+                  ),
+                  const SizedBox(height: 12),
+                  for (var i = 0; i < q.options.length; i++) ...[
+                    ChoiceTile(
+                      key: ValueKey('reading-option-$i'),
+                      subject: 'chinese',
+                      label: q.options[i],
+                      onTap: pending ? null : () => _pick(i),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                ],
+                // 讲解框放在题卡下面、与题卡同宽，按钮随内容滚动可见。
+                if (!_session.isComplete && sheet != null) ...[
+                  const SizedBox(height: 12),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: sheet,
+                  ),
+                ],
+              ],
             ),
-          ],
-        ],
-      ),
     );
   }
+
+  Widget _doneBody() => Column(
+    children: [
+      Text(
+        _streak.summary(_session.total),
+        key: const ValueKey('session-summary'),
+        style: const TextStyle(color: LxColors.text),
+      ),
+      Expanded(
+        child: chineseSettlement(
+          key: const ValueKey('reading-settlement'),
+          firstTryCorrect: (_session.total - _missed.length).clamp(
+            0,
+            _session.total,
+          ),
+          total: _session.total,
+          learnedTitle: '这一局学到了什么',
+          learned: [
+            for (final q in widget.data.questions)
+              SettlementLearnedItem(
+                title: q.question,
+                explanation: '答案：${q.options[q.answerIndex]}。',
+              ),
+          ],
+          onReplay: _restart,
+          onForward:
+              widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
+        ),
+      ),
+    ],
+  );
 }

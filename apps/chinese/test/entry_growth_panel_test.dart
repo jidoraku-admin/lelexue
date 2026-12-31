@@ -34,6 +34,12 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 800)),
     );
     await tester.pumpAndSettle();
+    // 进度卡在页面最底（共用单元页的 footer），先滚到。
+    await tester.scrollUntilVisible(
+      find.byType(GrowthPanel),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.byType(GrowthPanel), findsOneWidget);
     expect(tester.widget<LevelBadge>(find.byType(LevelBadge)).level, 1);
   });

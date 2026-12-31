@@ -65,8 +65,19 @@ void main() {
   testWidgets('Unit 1 地图 → 题型挑战 → 四类题型页面都能打开', (tester) async {
     await tester.pumpWidget(const LelexueEnglishApp());
     await waitFor(tester, find.text('Unit 1 Making friends'));
+    await tester.ensureVisible(find.text('Unit 1 Making friends'));
+    await tester.pump();
     await tester.tap(find.text('Unit 1 Making friends'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+    );
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await waitFor(tester, find.text('认词关 1'));
     await tester.pumpAndSettle();

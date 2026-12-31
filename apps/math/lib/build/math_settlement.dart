@@ -16,10 +16,19 @@ class MathStepFlow extends InheritedWidget {
     this.onSettled,
     this.onResult,
     this.nextName,
+    this.dare = false,
+    this.leaveIsNext = false,
   });
+
+  /// 闯关里的一关：1～2 题的小关结算星数按 [mathDareStars]（一次过 3 星、错过再做对 2 星，不出 0 星）。
+  final bool dare;
 
   final VoidCallback onNext;
   final bool isLast;
+
+  /// 闯关地图里的一关：结算页的「回到课」与主按钮一样要把这一关交回地图（记通过、回地图），
+  /// 不能只关掉本页留下「开始这一关」介绍页（MA-306）。
+  final bool leaveIsNext;
 
   /// 本课下一个活动的名字（如「应用挑战」）；有则主按钮写「下一步：应用挑战」，没有写「下一步」。
   final String? nextName;
@@ -52,6 +61,8 @@ class MathStepFlow extends InheritedWidget {
       old.onNext != onNext ||
       old.isLast != isLast ||
       old.nextName != nextName ||
+      old.dare != dare ||
+      old.leaveIsNext != leaveIsNext ||
       old.onSettled != onSettled ||
       old.onResult != onResult;
 }
@@ -84,13 +95,14 @@ Widget mathSettlement({
         prefix: prefix,
         tracker: tracker,
         learned: learned,
-        onBack: onBack,
+        onBack: (flow?.leaveIsNext ?? false) ? flow?.onNext : onBack,
         onReplay: onReplay,
         firstTryCorrect: firstTryCorrect,
         total: total,
         onNext: flow?.onNext,
         nextLabel: flow?.nextLabel ?? UxLabels.next,
         isLast: flow?.isLast ?? false,
+        dare: flow?.dare ?? false,
       );
     },
   );
@@ -103,9 +115,11 @@ Widget mathSettlementBody({
   required int total,
   String? rewardText,
   List<SettlementLearnedItem> learned = const [],
+  String learnedTitle = '这一局学到了什么',
   VoidCallback? onReplay,
   VoidCallback? onBackToLesson,
   bool pinActions = true,
+  bool dare = false,
 }) {
   if (total <= 0) {
     return Center(
@@ -141,19 +155,19 @@ Widget mathSettlementBody({
       ),
     );
   }
-  return SettlementPanel(
+  return _panelArea(
     firstTryCorrect: firstTryCorrect,
     total: total,
+    starsOverride: mathDareStarsOverride(
+      dare: dare,
+      firstTryCorrect: firstTryCorrect,
+      total: total,
+    ),
     rewardText: rewardText,
     learned: learned,
+    learnedTitle: learnedTitle,
     onReplay: onReplay,
     onBackToLesson: onBackToLesson,
-    completed: true, // 进入结算＝做完了一组
-    pinActions: pinActions,
-    // 统一操作体验：主按钮（下一步）固定在底部，「再来一次」次按钮，「回到课」小字链接。
-    backAsLink: true,
-    replayLabel: UxLabels.replay,
-    backLabel: UxLabels.backToLesson,
   );
 }
 
@@ -216,6 +230,32 @@ class _MathCompactSettlementState extends State<MathCompactSettlement> {
   );
 }
 
+/// 结算主区：版面由共通 [SettlementLayout] 负责（宽屏左乐乐星级、右错题卡；窄屏单列）。
+Widget _panelArea({
+  required int firstTryCorrect,
+  required int total,
+  int? starsOverride,
+  String? rewardText,
+  required List<SettlementLearnedItem> learned,
+  required String learnedTitle,
+  VoidCallback? onReplay,
+  VoidCallback? onBackToLesson,
+}) => SettlementLayout(
+  firstTryCorrect: firstTryCorrect,
+  total: total,
+  starsOverride: starsOverride,
+  rewardText: rewardText,
+  learned: learned,
+  learnedTitle: learnedTitle,
+  onReplay: onReplay,
+  onBackToLesson: onBackToLesson,
+  learnedCardKey: const Key('math-settlement-learned-card'),
+  // 各小游戏结算沿用原按钮文案：主按钮「下一步」固定底部，「再来一次」次按钮，「回到课」小字链接。
+  replayLabel: UxLabels.replay,
+  backLabel: UxLabels.backToLesson,
+  backAsLink: true,
+);
+
 /// 固定在结算页底部的「下一步 / 完成，回到课」。
 Widget mathSettlementNextButton(MathStepFlow? flow) {
   if (flow?.onNext == null) return const SizedBox.shrink();
@@ -240,7 +280,10 @@ Widget _settlement({
   required VoidCallback? onNext,
   required String nextLabel,
   bool isLast = false,
+  bool dare = false,
 }) {
+  final shownCorrect = firstTryCorrect ?? tracker.totalCorrect;
+  final shownTotal = total ?? tracker.totalAttempts;
   return KeyedSubtree(
     key: Key('$prefix-rest'),
     child: KeyedSubtree(
@@ -248,18 +291,19 @@ Widget _settlement({
       child: Column(
         children: [
           Expanded(
-            child: SettlementPanel(
-              firstTryCorrect: firstTryCorrect ?? tracker.totalCorrect,
-              total: total ?? tracker.totalAttempts,
+            child: _panelArea(
+              firstTryCorrect: shownCorrect,
+              total: shownTotal,
+              starsOverride: mathDareStarsOverride(
+                dare: dare,
+                firstTryCorrect: shownCorrect,
+                total: shownTotal,
+              ),
               learned: learned,
+              learnedTitle: '这一局学到了什么',
               onReplay: onReplay,
               // 最后一步的「完成，回到课」就是回课，不再另放一个「回到课」（MA-106，C5）。
               onBackToLesson: (isLast && onNext != null) ? null : onBack,
-              completed: true, // 进入结算＝做完了一组
-              pinActions: true,
-              backAsLink: true,
-              replayLabel: UxLabels.replay,
-              backLabel: UxLabels.backToLesson,
             ),
           ),
           // MA-108：休息提示放在「下一步」上方，「下一步」固定在底部，不随内容滚走、不被遮。
@@ -314,3 +358,12 @@ int mathDareStars(int firstTryCorrect, int total) {
   if (total <= 2) return firstTryCorrect >= total ? 3 : 2;
   return settlementStars(firstTryCorrect, total);
 }
+
+/// 结算页要不要改星数：只有闯关里 1～2 题的小关才改（按 [mathDareStars]），其余返回 null 沿用全站口径。
+int? mathDareStarsOverride({
+  required bool dare,
+  required int firstTryCorrect,
+  required int total,
+}) => (dare && total >= 1 && total <= 2)
+    ? mathDareStars(firstTryCorrect, total)
+    : null;

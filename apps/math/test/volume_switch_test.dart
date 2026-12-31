@@ -12,7 +12,7 @@ import 'package:lelexue_math/xp/xp_ledger.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
-import 'package:shared/widgets/widgets.dart' show ChoiceTile;
+import 'package:shared/widgets/widgets.dart' show ChoiceTile, PracticeOption;
 
 import 'package:lelexue_math/unit01/unit01_loader.dart';
 
@@ -129,7 +129,7 @@ void main() {
           continue;
         }
         final opt = find.byWidgetPredicate(
-          (w) => w is ChoiceTile && w.key.toString().contains('option-'),
+          (w) => (w is ChoiceTile || w is PracticeOption) && w.key.toString().contains('option-'),
         );
         await tester.tap(opt.first);
         await tester.pump();

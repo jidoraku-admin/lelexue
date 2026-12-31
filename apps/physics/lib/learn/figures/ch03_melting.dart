@@ -435,7 +435,7 @@ String meltPointLine(int t) =>
 String _n(int v) => '$v'.replaceAll('-', '−');
 
 const int kRulerMin = -120, kRulerMax = 60;
-double meltRulerY(num t) => scaleY(t, kRulerMin, kRulerMax, 268, 28);
+double meltRulerY(num t) => scaleY(t, kRulerMin, kRulerMax, 232, 28);
 
 class Ch03MeltingPointsFigure extends StatefulWidget {
   const Ch03MeltingPointsFigure({super.key});
@@ -452,7 +452,7 @@ class _Ch03MeltingPointsFigureState extends State<Ch03MeltingPointsFigure> {
   Widget build(BuildContext context) {
     final t = _t.round();
     return FigureFrame(
-      height: 292,
+      height: 256,
       canvasKey: const Key('ch03-mp-canvas'),
       token: t,
       semantics: '熔点标尺：酒精零下 117、水银零下 39、冰 0、海波 48 摄氏度；金属的熔点高得多，锡 232、铁 1538、钨 3410 摄氏度',
@@ -500,7 +500,7 @@ class _Ch03MeltingPointsFigureState extends State<Ch03MeltingPointsFigure> {
         );
         c.drawLine(
           const Offset(176, 20),
-          const Offset(176, 276),
+          const Offset(176, 240),
           line(const Color(0xFFDCE2F0), 1),
         );
         // 金属：另一把从 0 起的长条，长度与熔点成正比。
@@ -508,7 +508,7 @@ class _Ch03MeltingPointsFigureState extends State<Ch03MeltingPointsFigure> {
         label(c, '（条长与熔点成正比）', 252, 42, color: cSoft);
         for (var i = 0; i < kMetalMelt.length; i++) {
           final (s, m) = kMetalMelt[i];
-          final y = 76.0 + i * 62;
+          final y = 76.0 + i * 50;
           label(c, '$s  $m ℃', 188, y, ax: 0, size: 14, bold: true);
           c.drawRect(
             Rect.fromLTRB(188, y + 12, scaleX(m, 0, 3410, 188, 316), y + 28),

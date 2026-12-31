@@ -465,7 +465,11 @@ class _MovableAngleToolState extends State<MovableAngleTool> {
   String get _label => !_touched ? '拖一拖橙色的边试试' : _kindLabel;
 
   String get _kindLabel =>
-      _deg == 90 ? '正好是直角' : (_deg < 90 ? '比直角小（锐角）' : '比直角大（钝角）');
+      // 写明是「现在」的角：上面的目标行说要拼比直角小，这里说的是手上这个角现在的样子，
+      // 不能读成互相矛盾（MA-308）。
+      _deg == 90
+      ? '现在这个角：正好是直角'
+      : (_deg < 90 ? '现在这个角：比直角小（锐角）' : '现在这个角：比直角大（钝角）');
 
   @override
   Widget build(BuildContext context) {

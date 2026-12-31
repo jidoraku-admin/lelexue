@@ -3,7 +3,7 @@
   "format": "question-model v1（章测试专用题）",
   "subject": "physics",
   "unit": "第 1 章 机械运动",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 65 题；盲核后 64 题"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 65 题；盲核后 64 题；12-31 补 2 题（e066、e067 微米纳米换算）后 66 题"
  },
  "items": [
   {
@@ -2196,7 +2196,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "t=s/v=3000 m÷15 m/s=200 s。"
+    "text": "公式 t=s/v；代入 s=3 km=3000 m，v=15 m/s，t=3000 m÷15 m/s；结果 t=200 s。"
    },
    "source": {
     "origin": "original",
@@ -2240,7 +2240,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "s=1800 m，t=360 s，v=1800 m÷360 s=5 m/s。"
+    "text": "公式 v=s/t；代入 s=1.8 km=1800 m，t=6 min=360 s，v=1800 m÷360 s；结果 v=5 m/s。"
    },
    "source": {
     "origin": "original",
@@ -2813,6 +2813,94 @@
    },
    "explanation": {
     "text": "v=s/t=1.0 m÷2 s=0.5 m/s。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e066",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "1 μm 等于多少纳米（nm）？"
+   },
+   "options": [
+    {
+     "text": "10 nm"
+    },
+    {
+     "text": "1000 nm"
+    },
+    {
+     "text": "1000000 nm"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "1 μm=10⁻⁶ m，1 nm=10⁻⁹ m，所以 1 μm=10³ nm=1000 nm。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 1 章 机械运动（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch01.e067",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch01",
+   "knowledgePoints": [
+    "physics.g8.v1.u01.k011"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "1 nm 等于多少米（m）？"
+   },
+   "options": [
+    {
+     "text": "10⁻³ m"
+    },
+    {
+     "text": "10⁻⁶ m"
+    },
+    {
+     "text": "10⁻⁹ m"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "1 nm=10⁻⁹ m；1 μm=10⁻⁶ m。"
    },
    "source": {
     "origin": "original",

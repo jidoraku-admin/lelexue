@@ -169,7 +169,7 @@
     },
     {
       "pattern": "Yes, I do. / No, I don't. I like ___.",
-      "usage": "喜欢答 Yes, I do.，不喜欢答 No, I don't.，再用 I like 说喜欢的。",
+      "usage": "喜欢答 Yes, I do. 不喜欢答 No, I don't. 再用 I like 说喜欢的。",
       "examples": [
         "Yes, I do.",
         "No, I don't. I like bananas.",
@@ -178,7 +178,7 @@
     },
     {
       "pattern": "How can we help? / We can water the flowers.",
-      "usage": "先说 The school gardens need help.（花园需要帮助），再问怎么帮忙用 How can we help?，回答用 We can 加动作。",
+      "usage": "先说 The school gardens need help.（花园需要帮助），再问怎么帮忙用 How can we help? 回答用 We can 加动作。",
       "examples": [
         "The school gardens need help.",
         "How can we help?",

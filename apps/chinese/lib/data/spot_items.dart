@@ -8,11 +8,7 @@ import 'asset_paths.dart';
 List<String> spotAssetKeys({
   String edition = defaultChineseEdition,
   String volume = defaultChineseVolume,
-}) => chineseVolumeFileKeys(
-  'spot-items',
-  edition: edition,
-  volume: volume,
-);
+}) => chineseVolumeFileKeys('spot-items', edition: edition, volume: volume);
 
 /// 短文里的一个错字：第 [at] 个字应改为 [right]；[options] 含 [right]。
 class SpotError {

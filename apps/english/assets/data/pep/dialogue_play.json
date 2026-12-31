@@ -465,7 +465,7 @@
     },
     {
      "title": "全家福",
-     "role": "你是 Mike；照片里第一张是你的姐姐，第二张是你的堂哥（cousin）",
+     "role": "你是 Mike；照片里第一张是你的姐姐，第二张是你的表哥（cousin）",
      "lesson": 2,
      "steps": [
       {
@@ -493,13 +493,13 @@
         {
          "text": "No, it's my cousin.",
          "correct": true,
-         "result": "Sarah 说：原来是你的堂哥。",
+         "result": "Sarah 说：原来是你的表哥。",
          "anim": "smile"
         },
         {
          "text": "Yes, it is.",
          "correct": false,
-         "result": "Sarah 说：你不是说他是堂哥吗？",
+         "result": "Sarah 说：你不是说他是表哥吗？",
          "anim": "confused"
         }
        ]
@@ -591,13 +591,13 @@
         {
          "text": "Hello, Grandpa!",
          "correct": false,
-         "result": "Mike 说：这是我堂姐，不是爷爷哦。",
+         "result": "Mike 说：这是我表姐，不是爷爷哦。",
          "anim": "confused"
         },
         {
          "text": "Hi, Grandma!",
          "correct": false,
-         "result": "Mike 说：这是我堂姐，不是奶奶哦。",
+         "result": "Mike 说：这是我表姐，不是奶奶哦。",
          "anim": "confused"
         }
        ]
@@ -606,7 +606,7 @@
     },
     {
      "title": "照片问答",
-     "role": "你是 Mike；第一张照片是你的姐姐，第二张是你的堂姐（cousin）",
+     "role": "你是 Mike；第一张照片是你的姐姐，第二张是你的表姐（cousin）",
      "lesson": 3,
      "steps": [
       {
@@ -634,7 +634,7 @@
         {
          "text": "No, it's my cousin.",
          "correct": true,
-         "result": "Sarah 说：原来是堂姐。",
+         "result": "Sarah 说：原来是表姐。",
          "anim": "smile"
         },
         {

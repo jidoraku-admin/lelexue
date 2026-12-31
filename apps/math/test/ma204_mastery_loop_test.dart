@@ -84,7 +84,7 @@ void main() {
     expect(find.text('题a1'), findsOneWidget);
     await t.tap(find.byKey(const Key('option-错')));
     await t.pump();
-    expect(find.textContaining('解析：因为从正面看是这样'), findsOneWidget);
+    expect(find.textContaining('因为从正面看是这样'), findsOneWidget);
     await t.tap(find.byKey(const Key('learn-back')));
     await t.pump();
     expect(backs, [1]);

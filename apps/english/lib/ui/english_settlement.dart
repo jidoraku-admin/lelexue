@@ -5,6 +5,9 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/lx_ui.dart';
 import 'package:shared/widgets/settlement_panel.dart';
+import 'package:shared/widgets/unit_templates.dart'
+    show kTemplateWideBreakpoint;
+import 'package:shared/widgets/settlement_templates.dart';
 
 import '../data/mastery_publisher.dart';
 import '../data/progress_store.dart';
@@ -45,7 +48,15 @@ class EnglishSettlement extends StatelessWidget {
     this.onResult,
     this.onEmbeddedFinish,
     this.onNext,
+    this.title = '练习结算',
+    this.hasDare = false,
   });
+
+  /// 顶栏标题。
+  final String title;
+
+  /// 这一课有没有「闯」（LessonLampFacts.hasDare）；没有就隐藏环节条里的「闯」。
+  final bool hasDare;
 
   /// 「下一步」（EN-T-682）：默认回到课，由课页的「下一步」接着走。
   final VoidCallback? onNext;
@@ -88,84 +99,95 @@ class EnglishSettlement extends StatelessWidget {
     return _build();
   }
 
-  /// 矮屏（高度不足 700，如 360×640）：面板自带的按钮在内容末尾，
-  /// 和下面固定的「再练一次」挤在一起，「下一步」只露半截；
-  /// 改为三个按钮都固定在底部、内容区单独滚动，永远够得着（重玩复验，v17 走查）。
-  static const double _shortScreen = 700;
-
+  /// 版面走共通模板（settlement_templates）：主区 [SettlementLayout]（宽屏左乐乐星级、右错题卡），
+  /// 底栏 [LessonBottomBar]：没到 1★ 主按钮是「再练一组」，到了 1★ 主按钮是「下一步」。
   Widget _build() => _ResultOnce(
     onResult: () => onResult?.call(firstTryCorrect, total),
-    child: Scaffold(
-      body: LayoutBuilder(
-        builder: (context, box) {
-          final short =
-              box.maxHeight.isFinite &&
-              (box.maxHeight < _shortScreen ||
-                  // 1905×840 这类不算矮的屏，学到的内容多（≥6 条）时面板内按钮也会叠，同样固定底栏
-                  (box.maxWidth >= 1200 &&
-                      box.maxHeight < 900 &&
-                      learned.length >= 6));
-          return Column(
-            children: [
-              Expanded(
-                child: SettlementPanel(
-                  firstTryCorrect: firstTryCorrect,
-                  total: total,
-                  completed: completed,
-                  learned: learned,
-                  nextLabel: '下一步',
-                  onNext: short ? null : (onNext ?? onBack),
-                  onBackToLesson: short ? null : onBack,
+    // 与各科结算一致：顶部返回箭头 + 标题 + 「学 / 练 / 闯」环节条（结算属于「练」）。
+    child: LessonScaffold(
+      subject: 'english',
+      title: title,
+      phase: 1,
+      // 英语目前没有「闯」：与学习页一致，不显示（有闯的课传 hasDare: true）。
+      hiddenPhases: hasDare ? const {} : const {2},
+      onClose: onBack,
+      body: Builder(
+        builder: (context) {
+          final reached = settlementStars(firstTryCorrect, total) >= 1;
+          // 调用方没改过按钮名（默认「再来一组」）时，按模板规则：没到 1★ 再练、到了 1★ 再玩。
+          final replayText = replayLabel != '再来一组'
+              ? replayLabel
+              : (reached ? '再玩一组' : '再练一组');
+          const learnedTitle = '这一局学到了什么';
+          final wide =
+              MediaQuery.sizeOf(context).width >= kTemplateWideBreakpoint;
+          Widget main;
+          if (wide && learned.isNotEmpty) {
+            // 电脑：左右两块垂直居中，错题卡高度随内容（共用 SettlementLayout 会把卡拉满整屏）。
+            main = Center(
+              child: SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1100),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        flex: 5,
+                        child: SizedBox(
+                          height: 400,
+                          child: SettlementPanel(
+                            firstTryCorrect: firstTryCorrect,
+                            total: total,
+                            completed: completed,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 20),
+                      Expanded(
+                        flex: 6,
+                        child: LxCard(
+                          key: const Key('english-settlement-learned-card'),
+                          padding: const EdgeInsets.all(20),
+                          child: SettlementLearnedList(
+                            items: learned,
+                            title: learnedTitle,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              SafeArea(
-                top: false,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 420),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (short) ...[
-                          LxButton.primary(
-                            key: const ValueKey('english-settlement-next'),
-                            label: '下一步',
-                            onPressed: onNext ?? onBack,
-                          ),
-                          const SizedBox(height: 8),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: LxButton.secondary(
-                                  key: const ValueKey(
-                                    'english-settlement-replay',
-                                  ),
-                                  label: replayLabel,
-                                  onPressed: onReplay,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: LxButton.secondary(
-                                  key: const ValueKey(
-                                    'english-settlement-back',
-                                  ),
-                                  label: '回到课',
-                                  onPressed: onBack,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ] else
-                          LxButton.secondary(
-                            key: const ValueKey('english-settlement-replay'),
-                            label: replayLabel,
-                            onPressed: onReplay,
-                          ),
-                      ],
-                    ),
-                  ),
+            );
+          } else {
+            main = SettlementLayout(
+              firstTryCorrect: firstTryCorrect,
+              total: total,
+              learned: learned,
+              learnedTitle: learnedTitle,
+              completed: completed,
+              learnedCardKey: const Key('english-settlement-learned-card'),
+            );
+          }
+          return Column(
+            children: [
+              Expanded(child: main),
+              LessonBottomBar(
+                reached: reached,
+                replay: (
+                  label: replayText,
+                  key: const ValueKey('english-settlement-replay'),
+                  onTap: onReplay,
+                ),
+                forward: (
+                  label: '下一步',
+                  key: const ValueKey('english-settlement-next'),
+                  onTap: onNext ?? onBack,
+                ),
+                backToLesson: (
+                  label: '回到课',
+                  key: const ValueKey('english-settlement-back'),
+                  onTap: onBack,
                 ),
               ),
             ],

@@ -58,6 +58,7 @@ Future<void> openPhysicsExam(
   required List<ExamQuestion> bank,
   required ExamReadiness readiness,
   required void Function(String lessonKey) onStudyLesson,
+  ExamSync? sync,
 }) {
   return Navigator.of(context).push<void>(
     MaterialPageRoute(
@@ -70,6 +71,7 @@ Future<void> openPhysicsExam(
         userId: userId,
         storage: storage,
         readiness: readiness,
+        sync: sync,
         onStudyLesson: (id) {
           Navigator.of(ctx).pop();
           onStudyLesson(id);

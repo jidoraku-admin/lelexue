@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 // EN-T-784：宽屏（1905×840）首页右上角图标旁的文字要完整显示在标题栏里，不被裁掉。
 void main() {
-  testWidgets('宽屏首页顶栏：图标文字都在标题栏内，没有溢出', (tester) async {
+  testWidgets('首页顶栏：只有「我」，菜单里入口齐全', (tester) async {
     SharedPreferences.setMockInitialValues({});
     tester.view.physicalSize = const Size(1905, 840);
     tester.view.devicePixelRatio = 1;
@@ -13,11 +13,17 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: UnitListPage()));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pump(const Duration(milliseconds: 300));
-    final bar = tester.getRect(find.byType(AppBar));
-    for (final label in ['家长登录', '学生登录', '账号管理', '学习情况', '隐私协议']) {
+    // 页头只留一个「我」，其余入口收在菜单里（与 hub 顶栏同款），宽屏窄屏一致。
+    expect(find.byKey(const Key('me-menu')), findsOneWidget);
+    expect(find.text('家长登录'), findsNothing);
+    tester
+        .state<PopupMenuButtonState<String>>(find.byKey(const Key('me-menu')))
+        .showButtonMenu();
+    await tester.pumpAndSettle();
+    final screen = tester.view.physicalSize;
+    for (final label in ['家长登录', '学生登录', '账号管理', '学习情况', '隐私政策', '用户协议']) {
       final r = tester.getRect(find.text(label));
-      expect(r.bottom, lessThanOrEqualTo(bar.bottom), reason: label);
-      expect(r.right, lessThanOrEqualTo(bar.right), reason: label);
+      expect(r.bottom, lessThanOrEqualTo(screen.height), reason: label);
     }
     expect(tester.takeException(), isNull);
   });

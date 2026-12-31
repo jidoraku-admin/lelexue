@@ -12,6 +12,7 @@ import 'package:lelexue_math/units/lesson_manifest.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:lelexue_math/unit01/practice_layout.dart' show PracticeOption;
 import 'package:shared/widgets/widgets.dart' show ChoiceTile;
 
 import 'lesson_nav.dart';
@@ -45,14 +46,15 @@ void main() {
       expect(find.text('第 ${l.lessonNo} 课 ${l.name}'), findsOneWidget);
     }
     expect(find.byIcon(Icons.menu_book), findsOneWidget);
-    expect(find.byIcon(Icons.lock), findsNWidgets(2));
+    // 第 3 课有课图，缩略图代替图标块，所以只剩第 2 课显示锁图标。
+    expect(find.byIcon(Icons.lock), findsOneWidget);
     expect(
       tester.widget<Text>(find.byKey(const Key('lesson-stars-1-1'))).data,
-      '☆☆',
+      '☆☆☆',
     );
 
     // 点锁定的课：只提示，不进入。
-    await tester.tap(find.byKey(const Key('math-lesson-1-2')));
+    await tapVisible(tester, find.byKey(const Key('math-lesson-1-2')));
     await tester.pump();
     expect(find.byKey(const Key('lesson-locked-toast')), findsOneWidget);
     expect(find.byKey(const Key('lesson-step-observe')), findsNothing);
@@ -62,7 +64,7 @@ void main() {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
     await _openUnit(tester, 1);
-    await tester.tap(find.byKey(const Key('math-lesson-1-1')));
+    await tapVisible(tester, find.byKey(const Key('math-lesson-1-1')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('lesson-step-observe')), findsOneWidget);
     expect(find.byKey(const Key('lesson-step-apply')), findsOneWidget);
@@ -82,7 +84,7 @@ void main() {
       await tester.tap(
         find
             .byWidgetPredicate(
-              (w) => w is ChoiceTile && w.key.toString().contains('option-'),
+              (w) => (w is ChoiceTile || w is PracticeOption) && w.key.toString().contains('option-'),
             )
             .first,
       );
@@ -121,7 +123,7 @@ void main() {
       await tester.tap(
         find
             .byWidgetPredicate(
-              (w) => w is ChoiceTile && w.key.toString().contains('option-'),
+              (w) => (w is ChoiceTile || w is PracticeOption) && w.key.toString().contains('option-'),
             )
             .first,
       );
@@ -151,10 +153,10 @@ void main() {
     await _openUnit(tester, 1);
     expect(
       tester.widget<Text>(find.byKey(const Key('lesson-stars-1-1'))).data,
-      '★★',
+      '★★☆', // 老记录：本课累计 2 级垫底，不会比以前少
     );
-    // 第 1 课已 ≥1★，第 2 课开放；第 3 课仍锁。
-    expect(find.byIcon(Icons.lock), findsOneWidget);
+    // 第 1 课已 ≥1★，第 2 课开放；第 3 课仍锁（它有课图缩略图，不画锁图标）。
+    expect(find.byIcon(Icons.lock), findsNothing);
     expect(find.byIcon(Icons.menu_book), findsNWidgets(2));
   });
 
@@ -184,9 +186,9 @@ void main() {
     expect(find.byKey(const Key('lesson-list-1')), findsOneWidget);
     expect(
       tester.widget<Text>(find.byKey(const Key('lesson-stars-1-1'))).data,
-      '★☆',
+      '★★★', // 这一轮全部首次答对＝结算 3 星；课卡显示本课最好的一次
     );
-    // 第 2 课随之开放，第 3 课仍锁。
-    expect(find.byIcon(Icons.lock), findsOneWidget);
+    // 第 2 课随之开放，第 3 课仍锁（有课图缩略图，不画锁图标）。
+    expect(find.byIcon(Icons.lock), findsNothing);
   });
 }

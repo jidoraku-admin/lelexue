@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/progress/lesson_flow.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'chemistry_result.dart' show ChemSettlementScaffold;
+
 /// 课内「下一步」的来源（可选）。列表页把本课的步骤顺序和「打开某一步／下一课」交给它，
 /// 结算页的主按钮就能直达下一活动；没人提供时主按钮是「完成，回到课」。
 class ChemLessonFlow extends InheritedWidget {
@@ -30,9 +32,9 @@ class ChemLessonFlow extends InheritedWidget {
       openNextLesson != old.openNextLesson;
 }
 
-/// 化学各玩法过关后的统一结算页（共通 [SettlementPanel]）。
-/// 乐乐按成绩给表情、星级随首次正确率、「下一步／回到课」、「这一局学到了什么」点开看讲解。
-/// 讲解文字只用本玩法已有的讲解，不另写。
+/// 化学各玩法过关后的统一结算页：共用 [SettlementLayout] + 固定底栏 [LessonBottomBar]。
+/// 乐乐按成绩给表情、星级随首次正确率；没到 1★ 主按钮是「再练一组」，到了是「下一步」；
+/// 右栏「这一局的错题」点开看讲解。讲解文字只用本玩法已有的讲解，不另写。
 class ChemSettlement extends StatelessWidget {
   const ChemSettlement({
     super.key,
@@ -68,19 +70,27 @@ class ChemSettlement extends StatelessWidget {
             },
       back: back,
     );
-    return SettlementPanel(
+    final reached = settlementStars(firstTryCorrect, total) >= 1;
+    return KeyedSubtree(
       key: const Key('chem-settlement'),
-      firstTryCorrect: firstTryCorrect,
-      completed: true, // 进入结算即做完一组；中途退出不会到这里（S-76-g）
-      total: total,
-      learned: learned,
-      onNext: next.go,
-      nextLabel: next.label,
-      onReplay: onReplay,
-      onBackToLesson: back,
-      backAsLink: true,
-      replayLabel: UxLabels.replay,
-      backLabel: UxLabels.backToLesson,
+      child: ChemSettlementScaffold(
+        firstTryCorrect: firstTryCorrect,
+        total: total,
+        learned: learned,
+        learnedTitle: '这一局的错题',
+        rewardText: reached ? null : '还要再练一组',
+        reached: reached,
+        replay: (
+          label: reached ? '再玩一组' : '再练一组',
+          key: const Key('chem-replay'),
+          onTap: onReplay ?? back,
+        ),
+        forward: (
+          label: next.label,
+          key: const Key('chem-settlement-next'),
+          onTap: next.go ?? back,
+        ),
+      ),
     );
   }
 }

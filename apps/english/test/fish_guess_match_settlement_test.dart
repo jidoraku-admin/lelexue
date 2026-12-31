@@ -24,11 +24,11 @@ Finder _keyed(String prefix) => find.byWidgetPredicate((w) {
   return k is ValueKey<String> && k.value.startsWith(prefix);
 });
 
-void _expectSettlement(Finder result, {String again = '再来一组'}) {
+void _expectSettlement(Finder result, {String again = '一组'}) {
   expect(result, findsOneWidget);
   expect(find.byType(Mascot), findsOneWidget);
   expect(find.byIcon(Icons.star_rounded), findsWidgets);
-  expect(find.text(again), findsOneWidget);
+  expect(find.textContaining(again), findsOneWidget);
   expect(find.text('回到课'), findsOneWidget);
   expect(find.text('这一局学到了什么'), findsOneWidget);
 }
@@ -50,7 +50,7 @@ void main() {
         if (result.evaluate().isNotEmpty) break;
       }
     }
-    _expectSettlement(result, again: '再来一组');
+    _expectSettlement(result, again: '一组');
   });
 
   testWidgets('猜词分类：走到统一结算页', (tester) async {
@@ -94,6 +94,6 @@ void main() {
         if (cards.evaluate().length < n) break;
       }
     }
-    _expectSettlement(result, again: '再来一组');
+    _expectSettlement(result, again: '一组');
   });
 }

@@ -52,6 +52,12 @@ Future<void> _toSummary(WidgetTester t) async {
     await t.tap(skip);
     await t.pumpAndSettle();
   }
+  // 舞台卡（小雅 + 气泡）占了顶部，课后题选项可能在屏外：先滑到可见再点。
+  final q = find.byKey(const ValueKey('card-quiz-option-0'));
+  if (q.evaluate().isNotEmpty) {
+    await t.ensureVisible(q);
+    await t.pumpAndSettle();
+  }
 }
 
 void main() {

@@ -659,7 +659,17 @@
             "version": 4,
             "file": "ma/ma-u7-clip-02-8c7de941-v4.mp4",
             "subtitle": "ma/ma-u7-clip-02-8c7de941-v4.vtt"
-          }
+          },
+          "extraFilms": [
+            {
+              "title": "比赛场次",
+              "workId": "math.g3.v1.u07.unit.clip03",
+              "status": "已定稿",
+              "version": 3,
+              "file": "ma/ma-u7-clip-03-fe10f1be-v3.mp4",
+              "subtitle": "ma/ma-u7-clip-03-fe10f1be-v3.vtt"
+            }
+          ]
         }
       ],
       "unitFilms": [

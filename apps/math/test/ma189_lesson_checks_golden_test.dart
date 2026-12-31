@@ -6,6 +6,7 @@ import 'package:lelexue_math/units/lesson_manifest.dart';
 import 'package:lelexue_math/units/lesson_pages.dart';
 import 'package:lelexue_math/units/unit_manifest.dart';
 import 'package:material_ui/material_ui.dart';
+import 'lesson_nav.dart' show tapVisible;
 
 Widget _page(Set<String> learned) => MaterialApp(
   home: Scaffold(
@@ -33,7 +34,7 @@ void main() {
       await t.pumpWidget(const SizedBox());
       await t.pumpWidget(_page(done));
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('math-lesson-1-1')));
+      await tapVisible(t, find.byKey(const Key('math-lesson-1-1')));
       await t.pumpAndSettle();
       for (final k in ['lesson-step-observe', 'lesson-step-challenge']) {
         expect(

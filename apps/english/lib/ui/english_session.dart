@@ -1,3 +1,4 @@
+import 'package:shared/exam.dart' show ExamSpec, ExamSync;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/mastery_publisher.dart';
@@ -11,12 +12,22 @@ class EnglishSession extends InheritedWidget {
     required this.identity,
     required super.child,
     this.masterySender,
+    this.examSyncFor,
   });
 
   final StudentIdentity identity;
 
   /// 掌握事件发送函数（WBS 10.4）；null 表示未配置，事件留在本地队列。
   final MasteryPublisherSender? masterySender;
+
+  /// 考试成绩同步（决定 0099）；开关 LELEXUE_EXAM_SYNC 关闭或无令牌时返回 null。
+  final ExamSync? Function(ExamSpec spec)? examSyncFor;
+
+  static ExamSync? examSyncOf(BuildContext context, ExamSpec spec) =>
+      context
+          .dependOnInheritedWidgetOfExactType<EnglishSession>()
+          ?.examSyncFor
+          ?.call(spec);
 
   static MasteryPublisherSender? masterySenderOf(BuildContext context) =>
       context

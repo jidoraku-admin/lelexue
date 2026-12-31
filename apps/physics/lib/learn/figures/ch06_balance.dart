@@ -255,10 +255,10 @@ void _drawBigScale(Canvas canvas, int rider, double top) {
       strokeOf(kCh06Ink, 1),
     );
     if (t % 10 == 0) {
-      drawLabel(canvas, '${t ~/ 10}', Offset(x, top + 30), size: 13);
+      drawLabel(canvas, '${t ~/ 10}', Offset(x, top + 30), size: 14.5);
     }
   }
-  drawLabel(canvas, 'g', Offset(314, top + 30), size: 13);
+  drawLabel(canvas, 'g', Offset(314, top + 30), size: 14.5);
   final x = riderX(rider, left: left, width: width);
   final body = Rect.fromLTRB(x, top - 20, x + 22, top);
   canvas.drawRect(body, fillOf(kCh06Brass));
@@ -297,7 +297,7 @@ class _PartsState extends State<Ch06BalancePartsFigure> {
       canvas,
       s,
       at,
-      size: 13,
+      size: 14.5,
       color: p == part ? kCh06Accent : kCh06Ink,
       bold: p == part,
     );
@@ -397,28 +397,40 @@ class _ReadState extends State<Ch06BalanceReadFigure> {
         ),
         const Text('点砝码，把它放进或拿出右盘：'),
         Wrap(
-          spacing: 6,
+          spacing: 4,
           children: [
             for (var i = 0; i < kTrayWeights.length; i++)
               FilterChip(
                 key: Key('ch06-weight-$i'),
                 label: Text('${kTrayWeights[i]} g'),
+                showCheckmark: false,
+                visualDensity: VisualDensity.compact,
+                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                labelPadding: const EdgeInsets.symmetric(horizontal: 2),
                 selected: _on.contains(i),
                 onSelected: (v) =>
                     setState(() => v ? _on.add(i) : _on.remove(i)),
               ),
           ],
         ),
-        const Text('拖游码：'),
-        Slider(
-          key: const Key('ch06-rider'),
-          max: kRiderMax.toDouble(),
-          divisions: kRiderMax ~/ kRiderStep,
-          value: _rider.toDouble(),
-          label: gramText(_rider),
-          semanticFormatterCallback: (v) => '游码 ${gramText(v.round())}',
-          onChanged: (v) =>
-              setState(() => _rider = (v / kRiderStep).round() * kRiderStep),
+        Row(
+          children: [
+            const Text('拖游码：'),
+            Expanded(
+              child: Slider(
+                key: const Key('ch06-rider'),
+                max: kRiderMax.toDouble(),
+                divisions: kRiderMax ~/ kRiderStep,
+                value: _rider.toDouble(),
+                label: gramText(_rider),
+                semanticFormatterCallback: (v) =>
+                    '游码 ${gramText(v.round())}',
+                onChanged: (v) => setState(
+                  () => _rider = (v / kRiderStep).round() * kRiderStep,
+                ),
+              ),
+            ),
+          ],
         ),
         Ch06Readout(
           balanceReadLine(
@@ -502,7 +514,7 @@ class _CompareState extends State<Ch06BalanceCompareFigure> {
       Rect.fromLTRB(p.dx - 18, p.dy - 36, p.dx + 18, p.dy),
       kCh06Iron,
     );
-    drawLabel(c, '铁块', p + const Offset(0, -18), color: Colors.white, size: 13);
+    drawLabel(c, '铁块', p + const Offset(0, -18), color: Colors.white, size: 14.5);
   }
 
   void _second(Canvas c, Offset p) {
@@ -526,7 +538,7 @@ class _CompareState extends State<Ch06BalanceCompareFigure> {
         }
       }
     }
-    drawLabel(c, _other, p + const Offset(0, -18), size: 13);
+    drawLabel(c, _other, p + const Offset(0, -18), size: 14.5);
   }
 
   @override
@@ -626,12 +638,12 @@ class _UnitState extends State<Ch06MassUnitFigure> {
               strokeOf(kCh06Ink, 1),
             );
             if (t % 10 == 0) {
-              drawLabel(c, '${t ~/ 10}', Offset(x(t), 18), size: 13);
-              drawLabel(c, '${t * 100}', Offset(x(t), 66), size: 13);
+              drawLabel(c, '${t ~/ 10}', Offset(x(t), 18), size: 14.5);
+              drawLabel(c, '${t * 100}', Offset(x(t), 66), size: 14.5);
             }
           }
-          drawLabel(c, 'kg', const Offset(14, 18), size: 13);
-          drawLabel(c, 'g', const Offset(14, 66), size: 13);
+          drawLabel(c, 'kg', const Offset(14, 18), size: 14.5);
+          drawLabel(c, 'g', const Offset(14, 66), size: 14.5);
           c.drawLine(
             Offset(x(_t), 26),
             Offset(x(_t), 58),

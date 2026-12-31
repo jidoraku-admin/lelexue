@@ -10,7 +10,9 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../data/english_assets.dart';
 import '../data/english_edition.dart';
+import '../domain/learn_pictures.dart';
 import 'explain_screens.dart';
+import 'lesson_scene_image.dart';
 
 /// 英语讲解清单位置（EN-T-322）。
 String explainManifestAsset() =>
@@ -67,11 +69,83 @@ ExplainLesson applyFilmManifest(ExplainLesson lesson, Object? filmManifest) {
                 // 决定 0095：单元片挂到多课时只放本课这一段；没填就从头放。
                 start: ExplainClip.secToDuration(f['startSec']),
                 end: ExplainClip.secToDuration(f['endSec']),
+                // 一课在片里被别的课隔开时，后面还有几段（第一段放完自动接下一段）。
+                more: ExplainSegment.listFromJson(f['moreSegments']),
               ),
             ],
     );
   }
   return lesson;
+}
+
+/// 单元里「字母」那部讲解片（成片清单 unitFilms，kind=字母）；没有、没定稿或读不到返回 null。
+/// 字母页不属于任何一课，所以单独成一部，不挂到三课里。
+Future<ExplainLesson?> loadLettersFilm(String unitCode) =>
+    loadUnitFilm(unitCode, '字母');
+
+/// 单元里 Reading time 那部讲解片（kind=阅读），选看。
+Future<ExplainLesson?> loadReadingFilm(String unitCode) =>
+    loadUnitFilm(unitCode, '阅读');
+
+/// 第 7 单元「复习单元」那部讲解片（kind=复习单元），放在复习与附录页，选看。
+Future<ExplainLesson?> loadReviewFilm() => loadUnitFilm(null, '复习单元');
+
+const _unitFilmWhy = {
+  '字母': ('letters', '先听老师讲字母的名称和发音，再回到页面里练。'),
+  '阅读': ('reading', '先听老师带着读一遍短文，再回到页面里读、做题。'),
+  '复习单元': ('review', '先听老师带着回顾一遍，再回到页面里练。'),
+};
+
+/// 成片清单 unitFilms 里按「单元＋类别」取一部已定稿的单元片；这些片不属于任何一课，选看、不影响进度。
+/// [unitCode] 为空时取清单里这一类别的第一部（复习单元片不挂在某个单元页下）。
+Future<ExplainLesson?> loadUnitFilm(String? unitCode, String kind) async {
+  final m = unitCode == null
+      ? null
+      : RegExp(
+          r'^unit\s*(\d+)$',
+          caseSensitive: false,
+        ).firstMatch(unitCode.trim());
+  final meta = _unitFilmWhy[kind];
+  if (meta == null || (unitCode != null && m == null)) return null;
+  try {
+    final raw = jsonDecode(await englishBundle.loadString(filmManifestAsset()));
+    if (raw is! Map) return null;
+    for (final e in (raw['unitFilms'] as List? ?? const [])) {
+      if (e is! Map || e['kind'] != kind) continue;
+      final unit = (e['unit'] as String?) ?? '';
+      if (m != null && unit != 'u${m.group(1)}') continue;
+      final f = e['film'];
+      final file = f is Map ? f['fileName'] as String? : null;
+      if (f is! Map || f['status'] != '已定稿' || file == null || file.isEmpty) {
+        return null;
+      }
+      final title = (e['title'] as String?) ?? kind;
+      final id = '$unit-${meta.$1}';
+      return ExplainLesson(
+        lessonId: id,
+        title: title,
+        script: ExplainScript(
+          what: title,
+          why: meta.$2,
+          demo: '跟着片子读一读，再回到页面里练一练。',
+        ),
+        clips: [
+          ExplainClip(
+            id: '$id-v${f['version']}',
+            lessonId: id,
+            scriptPath: '',
+            videoPath: file,
+            duration: Duration.zero,
+            reviewedBy: englishSelfCheckMark,
+            reviewedAt: DateTime.tryParse((raw['updated'] as String?) ?? ''),
+            start: ExplainClip.secToDuration(f['startSec']),
+            end: ExplainClip.secToDuration(f['endSec']),
+          ),
+        ],
+      );
+    }
+  } catch (_) {}
+  return null;
 }
 
 /// 读讲解清单取一课，再按成片清单改写；读不到、解析失败或没有这一课都返回 null（直接进分屏学习）。
@@ -199,6 +273,15 @@ class _ExplainPageState extends State<ExplainPage> {
                   key: const Key('english-explain'),
                   lesson: lesson,
                   backendFactory: _backend,
+                  // 封面用本课课图（同一单元三课共用一张片子封面会对不上课）。
+                  coverBuilder: lessonSceneAsset(lesson.lessonId) == null
+                      ? null
+                      : (_) => Center(
+                          child: LessonSceneImage(
+                            key: const Key('explain-cover-scene'),
+                            lessonId: lesson.lessonId,
+                          ),
+                        ),
                   onDone: () => Navigator.of(context).pop(true),
                 ),
         ),

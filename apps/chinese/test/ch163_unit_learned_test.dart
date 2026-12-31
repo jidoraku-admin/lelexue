@@ -15,7 +15,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
 
-// CH-163：单元页顶部「这个单元学了 N / M 课」。
+// CH-163：单元页顶部「已完成 N / M 课」。
 
 Map<String, dynamic> _json(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
@@ -49,7 +49,7 @@ Widget _app(ProgressStorage storage) => MaterialApp(
 
 void main() {
   test('说法与英语同口径，不含倒计时、落后、排名', () {
-    expect(unitLearnedLabel(0, 4), '这个单元学了 0 / 4 课');
+    expect(unitLearnedLabel(0, 4), '已完成 0 / 4 课');
     for (final bad in ['还剩', '落后', '排名']) {
       expect(unitLearnedLabel(2, 4), isNot(contains(bad)));
     }

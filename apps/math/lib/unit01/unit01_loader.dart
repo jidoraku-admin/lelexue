@@ -45,7 +45,11 @@ class Unit01Loader extends StatefulWidget {
     this.initialApplyCorrect = 0,
     this.initialApplyTotal = 0,
     this.onApplyCarryChanged,
+    this.lessonNo,
   });
+
+  /// 课号（场景图与考点文字用）。
+  final int? lessonNo;
 
   /// 应用挑战分局：前面各局累计的首次答对数、作答数，及变化回调（续做时不丢星）。
   final int initialApplyCorrect;
@@ -223,6 +227,7 @@ class _Unit01LoaderState extends State<Unit01Loader> {
             onItemResult: widget.onItemResult,
             onItemAnswered: widget.onItemAnswered,
             onSettled: widget.onSettled,
+            lessonNo: widget.lessonNo,
           ),
         );
       },

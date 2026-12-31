@@ -89,7 +89,7 @@ void main() {
         }
         expect(result, findsOneWidget, reason: '$width $side 没到结算');
         expect(find.text('这一局学到了什么'), findsOneWidget);
-        await tester.tap(find.text('再来一组'));
+        await tester.tap(find.textContaining('一组'));
         await tester.pump();
       }
     }
