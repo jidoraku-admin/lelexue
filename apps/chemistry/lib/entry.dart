@@ -1553,6 +1553,66 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       );
 
   /// 一节课：标题与星级，下面列出该课的掌握步骤按钮（题组按课筛选）。
+
+  /// 「练」灯没亮时写明还差什么：1★（或当前未达标的星级）知识点达标数。
+  String? _practiceNeedText(ChemistryLesson lesson, List<Question> unitQs) {
+    final need = lessonPracticeNeed(lesson, unitQs, _scoring);
+    if (need == null) return null;
+    return '「练」点亮条件：本课 ${need.level}★ 的知识点都答对达标，'
+        '现在 ${need.done}/${need.total}，还差：';
+  }
+
+  /// 「练」灯还差的知识点：每个给出题干摘要，点一下就用该点该星级的题开练。
+  List<MissingPoint> _practiceMissing(
+    ChemistryLesson lesson,
+    List<Question> unitQs,
+  ) {
+    final need = lessonPracticeNeed(lesson, unitQs, _scoring);
+    if (need == null) return const [];
+    final byKp = <String, List<Question>>{};
+    for (final q in unitQs) {
+      if (q.level == need.level && lesson.ownsPoint(q.knowledgePointId)) {
+        byKp.putIfAbsent(q.knowledgePointId, () => []).add(q);
+      }
+    }
+    return [
+      for (final e in byKp.entries)
+        if (!_scoring.isMastered(e.key, need.level))
+          MissingPoint(
+            label: _pointLabel(e.value.first.prompt),
+            onTap: () => _open(
+              () => QuizPage(
+                title: '${lesson.title} · ${need.level}★ 补练',
+                questions: e.value,
+                scoring: _scoring,
+              ),
+            ),
+          ),
+    ];
+  }
+
+  String _pointLabel(String prompt) {
+    final t = prompt.replaceAll(RegExp(r'\s+'), ' ').trim();
+    return t.length > 16 ? '${t.substring(0, 16)}…' : t;
+  }
+
+  /// 「闯」灯没亮时写明条件：集齐本单元知识卡（再通关本课实验配方才亮）。
+  String? _challengeNeedText(
+    int unit,
+    ChemistryLesson lesson,
+    ChemistryUnitGate gate,
+  ) {
+    final recipe = recipeIn(_recipes, lesson.id);
+    if (recipe == null || _challenge.isCleared(recipe.lessonShortId)) {
+      return null;
+    }
+    final cardsDone = lessonsOfUnit(unit)
+        .every((l) => _learnLib[l.id] == null || _learn.isLearned(l.id));
+    return cardsDone || gate.unlockAll
+        ? '「闯」点亮条件：通关「闯 · ${recipe.title}」'
+        : '「闯」点亮条件：先集齐本单元知识卡，再通关「闯 · ${recipe.title}」';
+  }
+
   List<Widget> _lessonSection(
     BuildContext context,
     UnitManifestEntry unit,
@@ -2113,9 +2173,20 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           onPractice: practiceGated
               ? null
               : _firstEntryTap([...buttons, ...practiceButtons]),
-          practiceHint: practiceGated ? '先学完再练' : '本课练习准备中',
+          practiceHint: practiceGated
+              ? '先学完再练'
+              : (stars >= 1
+                    ? '本课练习准备中'
+                    : _practiceNeedText(lesson, unitQs) ?? '本课练习准备中'),
+          practiceNeed: practiceGated || stars >= 1
+              ? null
+              : _practiceNeedText(lesson, unitQs),
+          practiceMissing: practiceGated || stars >= 1
+              ? const []
+              : _practiceMissing(lesson, unitQs),
           onChallenge: _firstEntryTap(challengeButtons),
           challengeHint: '先学完本单元知识卡再闯',
+          challengeNeed: _challengeNeedText(n, lesson, gate),
         ),
       if (learnLesson != null)
         learnButton(learned ? '学 · 重看本课（已学完）' : '学 · 先看本课'),

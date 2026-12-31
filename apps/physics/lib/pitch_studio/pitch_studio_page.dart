@@ -356,7 +356,10 @@ class _PitchStudioPageState extends State<PitchStudioPage>
           _ => _timbre(),
         },
         const SizedBox(height: 12),
-        if (_wrongId != null && _wrongId != 'heard' && !_solved)
+        if (_wrongId != null &&
+            _wrongId != 'heard' &&
+            _wrongId != 'tune' &&
+            !_solved)
           Text(
             _locked
                 ? '${_d.text('wrongTip')}${_d.text('retryWait')}'

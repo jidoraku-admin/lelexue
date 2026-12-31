@@ -50,6 +50,7 @@ flutter:
     - assets/art/
     - assets/art/pep/words/
     - assets/art/pep/units/
+    - assets/art/pep/scenes/
     - assets/art/story/u1/
     - assets/art/story/opening/
     - assets/art/story/pep/

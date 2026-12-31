@@ -82,10 +82,14 @@ void main() {
     await tester.pumpAndSettle();
     final more = find.byKey(const ValueKey<String>('more-1'));
     await tester.ensureVisible(more);
+    await tester.ensureVisible(more);
+    await tester.pump();
     await tester.tap(more);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey<String>('learn-1')), findsOneWidget);
     final step = find.byKey(const ValueKey<String>('practice-1'));
+    await tester.ensureVisible(step);
+    await tester.pump();
     await tester.ensureVisible(step);
     await tester.pump();
     await tester.tap(step);
@@ -99,6 +103,8 @@ void main() {
     await tester.tap(find.byKey(const Key('learn-skip')));
     await tester.pumpAndSettle();
     final done = find.byKey(const Key('learn-complete'));
+    await tester.ensureVisible(done);
+    await tester.pump();
     await tester.ensureVisible(done);
     await tester.pump();
     await tester.tap(done);
