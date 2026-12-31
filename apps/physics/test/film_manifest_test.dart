@@ -92,9 +92,9 @@ void main() {
         reason: '$where endSec 须大于 startSec');
   }
 
-  test('清单逐课覆盖 22 课与 6 个单元，课键与讲解稿一致', () {
+  test('清单逐课覆盖 24 课（含两节跨学科实践）与 6 个单元，课键与讲解稿一致', () {
     expect(lessons.map((e) => e['lessonId']).toSet(), scripts.keys.toSet());
-    expect(lessons.length, 22);
+    expect(lessons.length, 24);
     expect(units.map((e) => e['unit']).toList(), [1, 2, 3, 4, 5, 6]);
   });
 
@@ -119,7 +119,25 @@ void main() {
     }
     // ignore: avoid_print
     print('已接入 ${done.length} 课：$done；待片 ${pending.length} 课：$pending');
-    expect(done.length + pending.length, 22);
+    expect(done.length + pending.length, 24);
+  });
+
+  test('两节跨学科实践课（ch02-l5、ch03-l5）接上单元片：整部放，不裁起止', () {
+    final r = applyFilmManifest(
+      scripts,
+      File('assets/pep/g8a/explain/film_manifest.json').readAsStringSync(),
+    );
+    final unitFiles = {
+      for (final f in (m['unitFilms'] as List).cast<Map<String, dynamic>>())
+        f['unit']: (f['film'] as Map)['file'],
+    };
+    for (final (key, unit) in [('ch02-l5', 2), ('ch03-l5', 3)]) {
+      final c = r[key]!.playableClip;
+      expect(c, isNotNull, reason: '$key 应有可播的片');
+      expect(c!.videoPath, unitFiles[unit], reason: key);
+      expect(c.start, isNull, reason: key);
+      expect(c.end, isNull, reason: key);
+    }
   });
 
   test('起止秒数检查能识别不合规条目（决定 0095）', () {
