@@ -38,7 +38,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u01.k006",
-     "name": "实验图标与安全(护目镜、洗手、用电、排风、热烫、明火、锐器)",
+     "name": "实验图标与安全（护目镜、洗手、用电、排风、热烫、明火、锐器）",
      "lessonId": "chemistry.g9.v1.u01.l1",
      "kpClass": "A"
     },
@@ -50,7 +50,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u01.k008",
-     "name": "物理变化(没有新物质)",
+     "name": "物理变化（没有新物质）",
      "lessonId": "chemistry.g9.v1.u01.l1",
      "kpClass": "A"
     },
@@ -62,7 +62,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u01.k010",
-     "name": "化学变化中同时发生物理变化(蜡烛)",
+     "name": "化学变化中同时发生物理变化（蜡烛）",
      "lessonId": "chemistry.g9.v1.u01.l1",
      "kpClass": "A"
     },
@@ -74,7 +74,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u01.k012",
-     "name": "物理性质(颜色、气味、硬度、熔点、沸点、密度)；描述性质要注明条件",
+     "name": "物理性质（颜色、气味、硬度、熔点、沸点、密度）；描述性质要注明条件",
      "lessonId": "chemistry.g9.v1.u01.l1",
      "kpClass": "A"
     },
@@ -104,7 +104,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u01.k017",
-     "name": "常用化学实验仪器(图1-9、附录Ⅰ)",
+     "name": "常用化学实验仪器（图1-9、附录Ⅰ）",
      "lessonId": "chemistry.g9.v1.u01.l2",
      "kpClass": "A"
     },
@@ -116,25 +116,25 @@
     },
     {
      "kpId": "chemistry.g9.v1.u01.k019",
-     "name": "试剂取用规则(不接触/不闻/不尝；节约用量；剩余不放回)",
+     "name": "试剂取用规则（不接触/不闻/不尝；节约用量；剩余不放回）",
      "lessonId": "chemistry.g9.v1.u01.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u01.k020",
-     "name": "固体试剂取用(药匙、镊子、块状横放、粉末纸槽) 实验1-3",
+     "name": "固体试剂取用（药匙、镊子、块状横放、粉末纸槽） 实验1-3",
      "lessonId": "chemistry.g9.v1.u01.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u01.k021",
-     "name": "液体试剂取用(倾倒法：瓶塞倒放、标签向手心、瓶口紧挨)",
+     "name": "液体试剂取用（倾倒法：瓶塞倒放、标签向手心、瓶口紧挨）",
      "lessonId": "chemistry.g9.v1.u01.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u01.k022",
-     "name": "量筒量取与读数(凹液面最低处；仰视俯视)",
+     "name": "量筒量取与读数（凹液面最低处；仰视俯视）",
      "lessonId": "chemistry.g9.v1.u01.l2",
      "kpClass": "A"
     },
@@ -152,25 +152,25 @@
     },
     {
      "kpId": "chemistry.g9.v1.u01.k025",
-     "name": "酒精灯使用(禁止添加/引燃/吹灭；灯帽盖灭；湿抹布扑盖)",
+     "name": "酒精灯使用（禁止添加/引燃/吹灭；灯帽盖灭；湿抹布扑盖）",
      "lessonId": "chemistry.g9.v1.u01.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u01.k026",
-     "name": "加热试管中液体(外焰、不超1/3、试管夹、口不对人、不骤冷) 实验1-5",
+     "name": "加热试管中液体（外焰、不超1/3、试管夹、口不对人、不骤冷） 实验1-5",
      "lessonId": "chemistry.g9.v1.u01.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u01.k027",
-     "name": "仪器装置的连接(导管、橡胶塞的连接方法)",
+     "name": "仪器装置的连接（导管、橡胶塞的连接方法）",
      "lessonId": "chemistry.g9.v1.u01.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u01.k028",
-     "name": "检查装置气密性(手握法)",
+     "name": "检查装置气密性（手握法）",
      "lessonId": "chemistry.g9.v1.u01.l2",
      "kpClass": "A"
     },
@@ -194,7 +194,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u01.k032",
-     "name": "探究(实验)报告格式",
+     "name": "探究（实验）报告格式",
      "lessonId": "chemistry.g9.v1.u01.l2",
      "kpClass": "A"
     }
@@ -224,7 +224,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u02.k015",
-     "name": "测定空气中氧气含量实验(红磷、五氧化二磷、5等份)",
+     "name": "测定空气中氧气含量实验（红磷、五氧化二磷、5等份）",
      "lessonId": "chemistry.g9.v1.u02.l1",
      "kpClass": "A"
     },
@@ -242,43 +242,43 @@
     },
     {
      "kpId": "chemistry.g9.v1.u02.k005",
-     "name": "氧气的用途(呼吸、炼钢、医疗、气焊、航天)",
+     "name": "氧气的用途（呼吸、炼钢、医疗、气焊、航天）",
      "lessonId": "chemistry.g9.v1.u02.l1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u02.k022",
-     "name": "氮气的性质与用途(氮肥、保护气、液氮冷冻)",
+     "name": "氮气的性质与用途（氮肥、保护气、液氮冷冻）",
      "lessonId": "chemistry.g9.v1.u02.l1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u02.k023",
-     "name": "稀有气体性质与用途(通电发光；液氦)",
+     "name": "稀有气体性质与用途（通电发光；液氦）",
      "lessonId": "chemistry.g9.v1.u02.l1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u02.k024",
-     "name": "保护大气环境(有害气体和烟尘；臭氧层、酸雨；清洁能源)",
+     "name": "保护大气环境（有害气体和烟尘；臭氧层、酸雨；清洁能源）",
      "lessonId": "chemistry.g9.v1.u02.l1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u02.k006",
-     "name": "空气质量指数AQI(污染物、分级)",
+     "name": "空气质量指数AQI（污染物、分级）",
      "lessonId": "chemistry.g9.v1.u02.l1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u02.k007",
-     "name": "氧气的物理性质(密度、不易溶于水、液态淡蓝色)",
+     "name": "氧气的物理性质（密度、不易溶于水、液态淡蓝色）",
      "lessonId": "chemistry.g9.v1.u02.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u02.k003",
-     "name": "实验2-1 带火星木条复燃(支持燃烧)",
+     "name": "实验2-1 带火星木条复燃（支持燃烧）",
      "lessonId": "chemistry.g9.v1.u02.l2",
      "kpClass": "A"
     },
@@ -290,13 +290,13 @@
     },
     {
      "kpId": "chemistry.g9.v1.u02.k027",
-     "name": "实验2-3 硫在空气和氧气中燃烧(二氧化硫、通风橱)",
+     "name": "实验2-3 硫在空气和氧气中燃烧（二氧化硫、通风橱）",
      "lessonId": "chemistry.g9.v1.u02.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u02.k028",
-     "name": "实验2-4 铁丝燃烧(火星四射、四氧化三铁、瓶底留水)",
+     "name": "实验2-4 铁丝燃烧（火星四射、四氧化三铁、瓶底留水）",
      "lessonId": "chemistry.g9.v1.u02.l2",
      "kpClass": "A"
     },
@@ -314,37 +314,37 @@
     },
     {
      "kpId": "chemistry.g9.v1.u02.k030",
-     "name": "氧化反应与缓慢氧化(呼吸、腐烂、酿醋)",
+     "name": "氧化反应与缓慢氧化（呼吸、腐烂、酿醋）",
      "lessonId": "chemistry.g9.v1.u02.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u02.k010",
-     "name": "工业制氧(分离液态空气，蓝色钢瓶)",
+     "name": "工业制氧（分离液态空气，蓝色钢瓶）",
      "lessonId": "chemistry.g9.v1.u02.l3",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u02.k032",
-     "name": "实验2-5 加热高锰酸钾制氧(棉花、排水法、气泡连续均匀)",
+     "name": "实验2-5 加热高锰酸钾制氧（棉花、排水法、气泡连续均匀）",
      "lessonId": "chemistry.g9.v1.u02.l3",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u02.k016",
-     "name": "高锰酸钾分解的文字表达式(锰酸钾+二氧化锰+氧气)",
+     "name": "高锰酸钾分解的文字表达式（锰酸钾+二氧化锰+氧气）",
      "lessonId": "chemistry.g9.v1.u02.l3",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u02.k033",
-     "name": "探究：过氧化氢分解中二氧化锰的作用(三组对比)",
+     "name": "探究：过氧化氢分解中二氧化锰的作用（三组对比）",
      "lessonId": "chemistry.g9.v1.u02.l3",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u02.k009",
-     "name": "催化剂(概念：改变速率，质量与化学性质不变)",
+     "name": "催化剂（概念：改变速率，质量与化学性质不变）",
      "lessonId": "chemistry.g9.v1.u02.l3",
      "kpClass": "A"
     },
@@ -356,7 +356,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u02.k034",
-     "name": "分类的科学方法(物质、反应分类)",
+     "name": "分类的科学方法（物质、反应分类）",
      "lessonId": "chemistry.g9.v1.u02.l3",
      "kpClass": "A"
     },
@@ -368,13 +368,13 @@
     },
     {
      "kpId": "chemistry.g9.v1.u02.k017",
-     "name": "STS：催化剂在化工中的应用(合成氨、石油炼制)",
+     "name": "STS：催化剂在化工中的应用（合成氨、石油炼制）",
      "lessonId": "chemistry.g9.v1.u02.l3",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u02.k036",
-     "name": "实验活动1 制氧步骤(气密性→装药放棉花→试管口略向下→预热→气泡均匀再收→水下盖玻片)",
+     "name": "实验活动1 制氧步骤（气密性→装药放棉花→试管口略向下→预热→气泡均匀再收→水下盖玻片）",
      "lessonId": "chemistry.g9.v1.u02.a1",
      "kpClass": "A"
     },
@@ -386,19 +386,19 @@
     },
     {
      "kpId": "chemistry.g9.v1.u02.k004",
-     "name": "实验活动1 氧气性质(木炭→石灰水变浑浊；铁丝瓶底留水)",
+     "name": "实验活动1 氧气性质（木炭→石灰水变浑浊；铁丝瓶底留水）",
      "lessonId": "chemistry.g9.v1.u02.a1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u02.k037",
-     "name": "实验活动1 问题与交流(气密性其他方法、氧气不纯原因、木炭缓慢插入)",
+     "name": "实验活动1 问题与交流（气密性其他方法、氧气不纯原因、木炭缓慢插入）",
      "lessonId": "chemistry.g9.v1.u02.a1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u02.k038",
-     "name": "跨学科1 微型空气质量检测站(传感器组装、数据分析)",
+     "name": "跨学科1 微型空气质量检测站（传感器组装、数据分析）",
      "lessonId": "chemistry.g9.v1.u02.a1",
      "kpClass": "A"
     }
@@ -434,7 +434,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u03.k013",
-     "name": "分子之间有间隔(压缩、热胀冷缩、三态体积差异)",
+     "name": "分子之间有间隔（压缩、热胀冷缩、三态体积差异）",
      "lessonId": "chemistry.g9.v1.u03.l1",
      "kpClass": "A"
     },
@@ -446,7 +446,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u03.k014",
-     "name": "分子由原子构成(氧、氢、二氧化碳、氨分子的构成)",
+     "name": "分子由原子构成（氧、氢、二氧化碳、氨分子的构成）",
      "lessonId": "chemistry.g9.v1.u03.l1",
      "kpClass": "A"
     },
@@ -464,7 +464,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u03.k017",
-     "name": "科学史话 原子的猜想与证实(道尔顿、德谟克利特等)",
+     "name": "科学史话 原子的猜想与证实（道尔顿、德谟克利特等）",
      "lessonId": "chemistry.g9.v1.u03.l1",
      "kpClass": "A"
     },
@@ -476,7 +476,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u03.k004",
-     "name": "原子的构成：原子核(质子、中子)与核外电子；电性",
+     "name": "原子的构成：原子核（质子、中子）与核外电子；电性",
      "lessonId": "chemistry.g9.v1.u03.l2",
      "kpClass": "A"
     },
@@ -500,19 +500,19 @@
     },
     {
      "kpId": "chemistry.g9.v1.u03.k005",
-     "name": "最外层电子数与化学性质(稳定结构、得失电子)",
+     "name": "最外层电子数与化学性质（稳定结构、得失电子）",
      "lessonId": "chemistry.g9.v1.u03.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u03.k006",
-     "name": "离子(阳离子、阴离子；钠与氯形成氯化钠)",
+     "name": "离子（阳离子、阴离子；钠与氯形成氯化钠）",
      "lessonId": "chemistry.g9.v1.u03.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u03.k022",
-     "name": "相对原子质量(碳原子质量的1/12)",
+     "name": "相对原子质量（碳原子质量的1/12）",
      "lessonId": "chemistry.g9.v1.u03.l2",
      "kpClass": "A"
     },
@@ -524,13 +524,13 @@
     },
     {
      "kpId": "chemistry.g9.v1.u03.k025",
-     "name": "元素概念(质子数相同的一类原子)",
+     "name": "元素概念（质子数相同的一类原子）",
      "lessonId": "chemistry.g9.v1.u03.l3",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u03.k007",
-     "name": "地壳中元素含量(氧、硅、铝、铁)",
+     "name": "地壳中元素含量（氧、硅、铝、铁）",
      "lessonId": "chemistry.g9.v1.u03.l3",
      "kpClass": "A"
     },
@@ -542,7 +542,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u03.k027",
-     "name": "元素符号书写(第一个大写第二个小写)；表示意义",
+     "name": "元素符号书写（第一个大写第二个小写）；表示意义",
      "lessonId": "chemistry.g9.v1.u03.l3",
      "kpClass": "A"
     },
@@ -554,7 +554,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u03.k009",
-     "name": "元素周期表简介(7周期、18纵行、16族、原子序数)",
+     "name": "元素周期表简介（7周期、18纵行、16族、原子序数）",
      "lessonId": "chemistry.g9.v1.u03.l3",
      "kpClass": "A"
     },
@@ -566,13 +566,13 @@
     },
     {
      "kpId": "chemistry.g9.v1.u03.k012",
-     "name": "探究：分子运动现象(酚酞与浓氨水)",
+     "name": "探究：分子运动现象（酚酞与浓氨水）",
      "lessonId": "chemistry.g9.v1.u03.l1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u03.k029",
-     "name": "常见元素名称、符号与相对原子质量表(资料卡片)；元素符号由来",
+     "name": "常见元素名称、符号与相对原子质量表（资料卡片）；元素符号由来",
      "lessonId": "chemistry.g9.v1.u03.x2",
      "kpClass": "B"
     }
@@ -596,7 +596,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u04.k010",
-     "name": "保护水资源(节约用水、防治水体污染、污水处理)",
+     "name": "保护水资源（节约用水、防治水体污染、污水处理）",
      "lessonId": "chemistry.g9.v1.u04.l1",
      "kpClass": "A"
     },
@@ -608,7 +608,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u04.k002",
-     "name": "自来水厂净水流程(沉降、过滤、吸附、消毒)",
+     "name": "自来水厂净水流程（沉降、过滤、吸附、消毒）",
      "lessonId": "chemistry.g9.v1.u04.l1",
      "kpClass": "A"
     },
@@ -620,7 +620,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u04.k003",
-     "name": "实验4-2 过滤(滤纸折叠、玻璃棒、漏斗下端靠烧杯内壁)",
+     "name": "实验4-2 过滤（滤纸折叠、玻璃棒、漏斗下端靠烧杯内壁）",
      "lessonId": "chemistry.g9.v1.u04.l1",
      "kpClass": "A"
     },
@@ -632,19 +632,19 @@
     },
     {
      "kpId": "chemistry.g9.v1.u04.k014",
-     "name": "硬水和软水(定义、危害)",
+     "name": "硬水和软水（定义、危害）",
      "lessonId": "chemistry.g9.v1.u04.l1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u04.k004",
-     "name": "蒸馏与实验4-3(沸石、收集约10mL、弃去开始馏出部分)",
+     "name": "蒸馏与实验4-3（沸石、收集约10mL、弃去开始馏出部分）",
      "lessonId": "chemistry.g9.v1.u04.l1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u04.k015",
-     "name": "氢气的性质(无色无臭难溶、密度小、淡蓝色火焰)",
+     "name": "氢气的性质（无色无臭难溶、密度小、淡蓝色火焰）",
      "lessonId": "chemistry.g9.v1.u04.l2",
      "kpClass": "A"
     },
@@ -662,13 +662,13 @@
     },
     {
      "kpId": "chemistry.g9.v1.u04.k005",
-     "name": "探究：水的电解(正负极气体、木条检验)",
+     "name": "探究：水的电解（正负极气体、木条检验）",
      "lessonId": "chemistry.g9.v1.u04.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u04.k018",
-     "name": "科学史话：水的组成揭秘(普里斯特利、卡文迪什、拉瓦锡)",
+     "name": "科学史话：水的组成揭秘（普里斯特利、卡文迪什、拉瓦锡）",
      "lessonId": "chemistry.g9.v1.u04.l2",
      "kpClass": "A"
     },
@@ -704,31 +704,31 @@
     },
     {
      "kpId": "chemistry.g9.v1.u04.k023",
-     "name": "单质化学式书写(稀有气体、金属、气态非金属)",
+     "name": "单质化学式书写（稀有气体、金属、气态非金属）",
      "lessonId": "chemistry.g9.v1.u04.l3",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u04.k007",
-     "name": "化合物化学式书写与读法(某化某)",
+     "name": "化合物化学式书写与读法（某化某）",
      "lessonId": "chemistry.g9.v1.u04.l3",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u04.k024",
-     "name": "化合价概念(正负、代数和为0)",
+     "name": "化合价概念（正负、代数和为0）",
      "lessonId": "chemistry.g9.v1.u04.l3",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u04.k008",
-     "name": "常见元素和根的化合价、原子团(根)",
+     "name": "常见元素和根的化合价、原子团（根）",
      "lessonId": "chemistry.g9.v1.u04.l3",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u04.k025",
-     "name": "根据化合价推求化学式(最小公倍数法)",
+     "name": "根据化合价推求化学式（最小公倍数法）",
      "lessonId": "chemistry.g9.v1.u04.l3",
      "kpClass": "A"
     },
@@ -758,7 +758,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u04.k030",
-     "name": "实验活动2 水的生成与分解(氢气燃烧+电解水，木条检验)",
+     "name": "实验活动2 水的生成与分解（氢气燃烧+电解水，木条检验）",
      "lessonId": "chemistry.g9.v1.u04.a2",
      "kpClass": "A"
     },
@@ -794,7 +794,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u05.k011",
-     "name": "实验5-1 碳酸钠与盐酸(敞口/密闭称量)",
+     "name": "实验5-1 碳酸钠与盐酸（敞口/密闭称量）",
      "lessonId": "chemistry.g9.v1.u05.l1",
      "kpClass": "A"
     },
@@ -812,19 +812,19 @@
     },
     {
      "kpId": "chemistry.g9.v1.u05.k013",
-     "name": "科学史话：质量守恒定律的发现(波义耳、罗蒙诺索夫)",
+     "name": "科学史话：质量守恒定律的发现（波义耳、罗蒙诺索夫）",
      "lessonId": "chemistry.g9.v1.u05.l1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u05.k007",
-     "name": "化学方程式概念(用化学式表示反应)",
+     "name": "化学方程式概念（用化学式表示反应）",
      "lessonId": "chemistry.g9.v1.u05.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u05.k008",
-     "name": "方程式含义(物质转化关系与质量比例关系)",
+     "name": "方程式含义（物质转化关系与质量比例关系）",
      "lessonId": "chemistry.g9.v1.u05.l2",
      "kpClass": "A"
     },
@@ -848,7 +848,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u05.k014",
-     "name": "根据化学方程式进行简单计算(设、写、找、列、答)",
+     "name": "根据化学方程式进行简单计算（设、写、找、列、答）",
      "lessonId": "chemistry.g9.v1.u05.l2",
      "kpClass": "A"
     },
@@ -860,7 +860,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u05.k016",
-     "name": "配平方法：最小公倍数法(资料卡片)",
+     "name": "配平方法：最小公倍数法（资料卡片）",
      "lessonId": "chemistry.g9.v1.u05.x4",
      "kpClass": "A"
     }
@@ -896,13 +896,13 @@
     },
     {
      "kpId": "chemistry.g9.v1.u06.k014",
-     "name": "碳单质常温化学性质不活泼(古代字画)",
+     "name": "碳单质常温化学性质不活泼（古代字画）",
      "lessonId": "chemistry.g9.v1.u06.l1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u06.k003",
-     "name": "碳与氧气反应(充分→CO2，不充分→CO)",
+     "name": "碳与氧气反应（充分→CO2，不充分→CO）",
      "lessonId": "chemistry.g9.v1.u06.l1",
      "kpClass": "A"
     },
@@ -926,13 +926,13 @@
     },
     {
      "kpId": "chemistry.g9.v1.u06.k021",
-     "name": "CO2的物理性质(无色无味、密度比空气大、能溶于水)",
+     "name": "CO2的物理性质（无色无味、密度比空气大、能溶于水）",
      "lessonId": "chemistry.g9.v1.u06.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u06.k007",
-     "name": "实验6-5 二氧化碳与水反应生成碳酸(石蕊纸花)",
+     "name": "实验6-5 二氧化碳与水反应生成碳酸（石蕊纸花）",
      "lessonId": "chemistry.g9.v1.u06.l2",
      "kpClass": "A"
     },
@@ -950,19 +950,19 @@
     },
     {
      "kpId": "chemistry.g9.v1.u06.k024",
-     "name": "干冰及其用途(制冷、人工增雨)",
+     "name": "干冰及其用途（制冷、人工增雨）",
      "lessonId": "chemistry.g9.v1.u06.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u06.k025",
-     "name": "CO2的用途(光合作用、灭火、化工原料)",
+     "name": "CO2的用途（光合作用、灭火、化工原料）",
      "lessonId": "chemistry.g9.v1.u06.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u06.k026",
-     "name": "CO2对人体健康的影响(浓度)；不能供给呼吸",
+     "name": "CO2对人体健康的影响（浓度）；不能供给呼吸",
      "lessonId": "chemistry.g9.v1.u06.l2",
      "kpClass": "A"
     },
@@ -992,25 +992,25 @@
     },
     {
      "kpId": "chemistry.g9.v1.u06.k028",
-     "name": "一氧化碳中毒及防治(通风、烟囱)",
+     "name": "一氧化碳中毒及防治（通风、烟囱）",
      "lessonId": "chemistry.g9.v1.u06.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u06.k029",
-     "name": "实验室制CO2反应原理(石灰石/大理石+稀盐酸，方程式)",
+     "name": "实验室制CO2反应原理（石灰石/大理石+稀盐酸，方程式）",
      "lessonId": "chemistry.g9.v1.u06.l3",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u06.k030",
-     "name": "确定发生装置的依据(反应物状态、反应条件)",
+     "name": "确定发生装置的依据（反应物状态、反应条件）",
      "lessonId": "chemistry.g9.v1.u06.l3",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u06.k031",
-     "name": "确定收集装置的依据(密度、溶解性；向上/向下排空气法、排水法)",
+     "name": "确定收集装置的依据（密度、溶解性；向上/向下排空气法、排水法）",
      "lessonId": "chemistry.g9.v1.u06.l3",
      "kpClass": "A"
     },
@@ -1034,19 +1034,19 @@
     },
     {
      "kpId": "chemistry.g9.v1.u06.k008",
-     "name": "实验活动3 制CO2(查气密性→装石灰石→加稀盐酸→向上排空气法收集→验满)",
+     "name": "实验活动3 制CO2（查气密性→装石灰石→加稀盐酸→向上排空气法收集→验满）",
      "lessonId": "chemistry.g9.v1.u06.a3",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u06.k035",
-     "name": "实验活动3 性质(蜡烛倾倒、石蕊+CO2后加热变回紫色、石灰水)",
+     "name": "实验活动3 性质（蜡烛倾倒、石蕊+CO2后加热变回紫色、石灰水）",
      "lessonId": "chemistry.g9.v1.u06.a3",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u06.k036",
-     "name": "实验活动3 问题与交流(证明汽水含CO2)",
+     "name": "实验活动3 问题与交流（证明汽水含CO2）",
      "lessonId": "chemistry.g9.v1.u06.a3",
      "kpClass": "A"
     },
@@ -1058,13 +1058,13 @@
     },
     {
      "kpId": "chemistry.g9.v1.u06.k004",
-     "name": "实验6-3 倾倒二氧化碳(蜡烛熄灭)",
+     "name": "实验6-3 倾倒二氧化碳（蜡烛熄灭）",
      "lessonId": "chemistry.g9.v1.u06.l1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u06.k020",
-     "name": "实验6-4 CO2溶于水(塑料瓶变瘪)",
+     "name": "实验6-4 CO2溶于水（塑料瓶变瘪）",
      "lessonId": "chemistry.g9.v1.u06.l2",
      "kpClass": "A"
     }
@@ -1076,7 +1076,7 @@
    "points": [
     {
      "kpId": "chemistry.g9.v1.u07.k001",
-     "name": "探究燃烧条件(铜片白磷红磷、热水白磷、通氧气)",
+     "name": "探究燃烧条件（铜片白磷红磷、热水白磷、通氧气）",
      "lessonId": "chemistry.g9.v1.u07.l1",
      "kpClass": "A"
     },
@@ -1094,25 +1094,25 @@
     },
     {
      "kpId": "chemistry.g9.v1.u07.k010",
-     "name": "灭火的原理和方法(清除可燃物、隔绝氧气、降温至着火点以下)",
+     "name": "灭火的原理和方法（清除可燃物、隔绝氧气、降温至着火点以下）",
      "lessonId": "chemistry.g9.v1.u07.l1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u07.k002",
-     "name": "探究：简易灭火器的设计与制作(碳酸钠+盐酸)",
+     "name": "探究：简易灭火器的设计与制作（碳酸钠+盐酸）",
      "lessonId": "chemistry.g9.v1.u07.l1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u07.k004",
-     "name": "灭火器种类(干粉、二氧化碳、水基型)与适用范围",
+     "name": "灭火器种类（干粉、二氧化碳、水基型）与适用范围",
      "lessonId": "chemistry.g9.v1.u07.l1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u07.k011",
-     "name": "火险处理(119、沉着、湿毛巾捂口鼻、自救)",
+     "name": "火险处理（119、沉着、湿毛巾捂口鼻、自救）",
      "lessonId": "chemistry.g9.v1.u07.l1",
      "kpClass": "A"
     },
@@ -1124,13 +1124,13 @@
     },
     {
      "kpId": "chemistry.g9.v1.u07.k005",
-     "name": "燃料充分燃烧(足够空气、足够接触面积)",
+     "name": "燃料充分燃烧（足够空气、足够接触面积）",
      "lessonId": "chemistry.g9.v1.u07.l1",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u07.k013",
-     "name": "化学反应中的能量变化(放热、吸热)；乙醇燃烧",
+     "name": "化学反应中的能量变化（放热、吸热）；乙醇燃烧",
      "lessonId": "chemistry.g9.v1.u07.l1",
      "kpClass": "A"
     },
@@ -1148,13 +1148,13 @@
     },
     {
      "kpId": "chemistry.g9.v1.u07.k007",
-     "name": "煤的组成与综合利用(焦炭、煤焦油、煤气)",
+     "name": "煤的组成与综合利用（焦炭、煤焦油、煤气）",
      "lessonId": "chemistry.g9.v1.u07.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u07.k015",
-     "name": "石油炼制与分馏(沸点不同)",
+     "name": "石油炼制与分馏（沸点不同）",
      "lessonId": "chemistry.g9.v1.u07.l2",
      "kpClass": "A"
     },
@@ -1178,13 +1178,13 @@
     },
     {
      "kpId": "chemistry.g9.v1.u07.k020",
-     "name": "降低化石能源利用对环境的影响(酸雨、尾气、温室效应、脱硫)",
+     "name": "降低化石能源利用对环境的影响（酸雨、尾气、温室效应、脱硫）",
      "lessonId": "chemistry.g9.v1.u07.l2",
      "kpClass": "A"
     },
     {
      "kpId": "chemistry.g9.v1.u07.k008",
-     "name": "氢能源(优点、实验室制氢Zn+H2SO4、成本)",
+     "name": "氢能源（优点、实验室制氢Zn+H2SO4、成本）",
      "lessonId": "chemistry.g9.v1.u07.l2",
      "kpClass": "A"
     },
@@ -1208,7 +1208,7 @@
     },
     {
      "kpId": "chemistry.g9.v1.u07.k017",
-     "name": "天然气与甲烷；实验7-2 甲烷燃烧(点燃前检验纯度)",
+     "name": "天然气与甲烷；实验7-2 甲烷燃烧（点燃前检验纯度）",
      "lessonId": "chemistry.g9.v1.u07.l2",
      "kpClass": "A"
     }
