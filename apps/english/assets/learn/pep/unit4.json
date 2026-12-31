@@ -165,7 +165,7 @@
         },
         {
           "type": "pattern",
-          "text": "先问 Do you like ___? 再答 Yes, I do. / No, I don't. 想帮忙就说 How can we help?",
+          "text": "先问 Do you like ___? 再答 Yes, I do. / No, I don't. 想问「我们怎样帮忙」，就说 How can we help?",
           "words": [
             "apple",
             "flower"
