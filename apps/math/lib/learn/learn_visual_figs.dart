@@ -71,6 +71,20 @@ const _figLabels = {
   'masstable': '质量小调查表：物品名称和质量',
 };
 
+/// 当前画面的缩放倍数与「动一动」进度（0～1，1 为整幅）；由 _StaticPainter 在画之前写入。
+double _figScale = 1;
+double _figReveal = 1;
+
+/// 第 [k] 步（共 [n] 步）是否已经点到。
+bool _stepAt(int k, int n) => _figReveal >= k / n - 1e-6;
+
+/// 画面缩小后，把偏小的字放大一点，保证屏上最小的字不小于约 12.6 像素。
+double _fs(double size) {
+  final onScreen = size * _figScale;
+  if (onScreen >= 12.6) return size;
+  return math.min(size * 1.25, 12.6 / _figScale);
+}
+
 // ───────── 配色：数学主题色（青绿）、深蓝灰线条 ─────────
 
 final Color _ink = LxColors.text;
@@ -111,7 +125,7 @@ double _tw(String s, double size) {
   final tp = TextPainter(
     text: TextSpan(
       text: s,
-      style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: size),
+      style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: _fs(size)),
     ),
     textDirection: TextDirection.ltr,
   )..layout();
@@ -132,7 +146,7 @@ void _tx(
       style: TextStyle(
         fontFamily: LxTheme.fontFamily,
         color: col ?? _ink,
-        fontSize: size,
+        fontSize: _fs(size),
         fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
       ),
     ),
@@ -154,7 +168,7 @@ void _txL(
       style: TextStyle(
         fontFamily: LxTheme.fontFamily,
         color: col ?? _ink,
-        fontSize: size,
+        fontSize: _fs(size),
       ),
     ),
     textDirection: TextDirection.ltr,
@@ -377,14 +391,19 @@ bool _paintFigure(String id, Canvas c, Size s) {
       _txL(c, '30', Offset(x0, 52), size: size);
       _txL(c, '  −  ', Offset(x0 + a, 52), size: size);
       _txL(c, '6 × 2', Offset(x0 + a + b, 52), size: size);
-      c.drawOval(Rect.fromLTWH(x0 + a + b - 12, 28, d + 24, 48), _ln(3, _warn));
-      _arr(
-        c,
-        Offset(x0 + a + b + d / 2, 112),
-        Offset(x0 + a + b + d / 2, 82),
-        col: _warn,
-      );
-      _tx(c, '先算乘法', Offset(x0 + a + b + d / 2 - 70, 100), size: 15);
+      if (_stepAt(2, 3)) {
+        c.drawOval(
+          Rect.fromLTWH(x0 + a + b - 12, 28, d + 24, 48),
+          _ln(3, _warn),
+        );
+        _arr(
+          c,
+          Offset(x0 + a + b + d / 2, 112),
+          Offset(x0 + a + b + d / 2, 82),
+          col: _warn,
+        );
+        _tx(c, '先算乘法', Offset(x0 + a + b + d / 2 - 70, 100), size: 15);
+      }
     case 'rows':
       for (var i = 0; i < 4; i++) {
         for (var j = 0; j < 6; j++) {
@@ -520,6 +539,7 @@ bool _paintFigure(String id, Canvas c, Size s) {
       const subs = ['约一大步', '约一间教室长', '约操场的直跑道', '1000 个 1 米首尾相接'];
       const lens = [10.0, 30.0, 60.0, 100.0];
       for (var i = 0; i < 4; i++) {
+        if (!_stepAt(i + 1, 4) && !(i == 0 && _figReveal == 0)) continue;
         final y = 16 + i * 26.0;
         _txL(c, labels[i], Offset(10, y), size: 14);
         c.drawLine(Offset(78, y), Offset(78 + lens[i], y), _ln(7, _acc));
@@ -538,6 +558,11 @@ bool _paintFigure(String id, Canvas c, Size s) {
       }
       _icon(c, 'coin', const Offset(96, 70), s: 20);
       _tx(c, '硬币', const Offset(96, 22), size: 14);
+      if (_figReveal < 1) {
+        _tx(c, '放上砝码，称一称', const Offset(264, 22), size: 14);
+        _tx(c, '一枚硬币有多重？', const Offset(mid, 128), size: 15);
+        break;
+      }
       final w5 = Rect.fromLTWH(236, 62, 28, 20);
       final w1 = Rect.fromLTWH(266, 66, 22, 16);
       _rrect(c, w5, _accMid, radius: 3);
@@ -737,6 +762,7 @@ bool _paintFigure(String id, Canvas c, Size s) {
       _txL(c, '写作 ∠AOB', const Offset(238, 60), size: 16);
     case 'anglecmp':
       for (var i = 0; i < 2; i++) {
+        if (i == 1 && !_stepAt(2, 4)) continue;
         final o = Offset(34 + i * 170.0, 100);
         final len = i == 0 ? 80.0 : 132.0;
         const ang = .62;
@@ -755,7 +781,16 @@ bool _paintFigure(String id, Canvas c, Size s) {
         );
         _tx(c, i == 0 ? '边短' : '边画长了', Offset(o.dx + len / 2, 124), size: 14);
       }
-      _tx(c, '角的大小不变', const Offset(mid, 14), size: 15, col: _acc, bold: true);
+      if (_stepAt(2, 4)) {
+        _tx(
+          c,
+          '角的大小不变',
+          const Offset(mid, 14),
+          size: 15,
+          col: _acc,
+          bold: true,
+        );
+      }
     case 'crossangles':
       const o = Offset(120, 70);
       c.drawLine(
@@ -774,11 +809,13 @@ bool _paintFigure(String id, Canvas c, Size s) {
         Offset(0, 28),
         Offset(-52, 0),
       ];
-      for (var i = 0; i < 4; i++) {
-        _tx(c, '${i + 1}', o + pos[i], size: 17, col: _warn, bold: true);
+      if (_stepAt(3, 4)) {
+        for (var i = 0; i < 4; i++) {
+          _tx(c, '${i + 1}', o + pos[i], size: 17, col: _warn, bold: true);
+        }
+        _txL(c, '相交成', const Offset(246, 52), size: 16);
+        _txL(c, '4 个角', const Offset(246, 82), size: 16);
       }
-      _txL(c, '相交成', const Offset(246, 52), size: 16);
-      _txL(c, '4 个角', const Offset(246, 82), size: 16);
     case 'segcount':
       for (var i = 0; i < 4; i++) {
         _pt(c, Offset(100 + i * 53.0, 28), r: 5, col: _acc);
@@ -817,6 +854,7 @@ bool _paintFigure(String id, Canvas c, Size s) {
       }
       c.drawRect(rr, _ln(1.8));
       _tx(c, '1 份是 1/10 米', const Offset(100, 94), size: 14);
+      if (!_stepAt(4, 5)) break;
       const cc = Offset(278, 66);
       c.drawCircle(cc, 46, _fl(_paper));
       for (var i = 0; i < 12; i++) {
@@ -849,15 +887,18 @@ bool _paintFigure(String id, Canvas c, Size s) {
     case 'chain':
       const ns = ['数的组成', '加减', '乘法', '混合运算'];
       for (var i = 0; i < 4; i++) {
+        if (i > 0 && !_stepAt(i + 1, 4)) continue;
         final r = Rect.fromLTWH(10 + i * 88.0, 42, 72, 44);
         _rrect(c, r, i == 0 ? _accMid : _paper);
         _tx(c, ns[i], r.center, size: 14);
-        if (i < 3) {
+        if (i < 3 && _stepAt(i + 2, 4)) {
           _arr(c, Offset(r.right + 2, 64), Offset(r.right + 14, 64), w: 1.8);
         }
       }
       _tx(c, '一步一步连起来', const Offset(mid, 18), size: 15, bold: true);
-      _tx(c, '几个几相加，就是乘法', const Offset(mid, 116), size: 15);
+      if (_stepAt(3, 4)) {
+        _tx(c, '几个几相加，就是乘法', const Offset(mid, 116), size: 15);
+      }
     case 'seg360':
       const x0 = 20.0, uw = 320.0;
       final r1 = Rect.fromLTWH(x0, 74, uw * 150 / 360, 30);
@@ -955,6 +996,7 @@ bool _paintFigure(String id, Canvas c, Size s) {
       _tx(c, '十位', const Offset(104, 10), size: 13);
       _tx(c, '个位', const Offset(178, 10), size: 13);
       for (var i = 0; i < 3; i++) {
+        if (!_stepAt(i + 1, 4)) continue;
         final parent = Offset(104, 40 + i * 38.0);
         c.drawLine(root, parent - const Offset(13, 0), _ln(1.4));
         c.drawCircle(parent, 13, _fl(_accMid));
@@ -974,8 +1016,10 @@ bool _paintFigure(String id, Canvas c, Size s) {
         }
       }
       _pt(c, root, r: 5);
-      _txL(c, '一共 6 个', const Offset(262, 62), size: 15, col: _warn);
-      _txL(c, '两位数', const Offset(262, 88), size: 15, col: _warn);
+      if (_stepAt(4, 4)) {
+        _txL(c, '一共 6 个', const Offset(262, 62), size: 15, col: _warn);
+        _txL(c, '两位数', const Offset(262, 88), size: 15, col: _warn);
+      }
     case 'topviews':
       const xs = [62.0, 180.0, 298.0];
       for (var i = 0; i < 3; i++) {

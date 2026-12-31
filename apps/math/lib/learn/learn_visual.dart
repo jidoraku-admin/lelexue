@@ -23,9 +23,19 @@ const learnVisualIds = {
 /// 可拖演示编号。
 const learnDraggableIds = {'viewpoint', 'unfold'};
 
+/// 用图片拼成的配图（曹冲称象：三格图，竖排或横排，图下配短句）；自己决定尺寸，不套 360×140 画布。
+const learnPanelIds = {'caochong', 'caochong3'};
+
 /// 一屏是否有图或演示：visual 非空且是已知编号。
 bool learnVisualKnown(String? v) =>
-    v != null && (learnVisualIds.contains(v) || learnDraggableIds.contains(v));
+    v != null &&
+    (learnVisualIds.contains(v) ||
+        learnDraggableIds.contains(v) ||
+        learnPanelIds.contains(v));
+
+/// 这类配图不按静态画布等比缩放（可拖演示、图片拼图）。
+bool learnVisualSelfSized(String? v) =>
+    learnDraggableIds.contains(v) || learnPanelIds.contains(v);
 
 const _labels = {
   ..._figLabels,
@@ -41,13 +51,17 @@ const _labels = {
 };
 
 class LearnVisual extends StatelessWidget {
-  const LearnVisual({super.key, required this.id});
+  const LearnVisual({super.key, required this.id, this.reveal});
   final String id;
+
+  /// 「动一动」演示的进度 0～1：随步骤一点点画出来，不先把答案摆出来；null 表示整幅都画。
+  final double? reveal;
 
   @override
   Widget build(BuildContext context) {
     if (id == 'viewpoint') return const ViewpointDemo();
     if (id == 'unfold') return const UnfoldDemo();
+    if (learnPanelIds.contains(id)) return CaochongPanels(only3: id == 'caochong3');
     return Semantics(
       label: '配图：${_labels[id] ?? id}',
       child: LayoutBuilder(
@@ -68,7 +82,7 @@ class LearnVisual extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
             ),
             clipBehavior: Clip.antiAlias,
-            child: CustomPaint(painter: _StaticPainter(id, k)),
+            child: CustomPaint(painter: _StaticPainter(id, k, reveal ?? 1)),
           );
         },
       ),
@@ -106,9 +120,10 @@ void _box(Canvas c, Rect r, Color col) {
 }
 
 class _StaticPainter extends CustomPainter {
-  _StaticPainter(this.id, this.k);
+  _StaticPainter(this.id, this.k, this.rv);
   final String id;
   final double k;
+  final double rv;
 
   @override
   void paint(Canvas c, Size size) {
@@ -116,6 +131,8 @@ class _StaticPainter extends CustomPainter {
     c.save();
     c.translate((size.width - _designW * k) / 2, 0);
     c.scale(k);
+    _figScale = k;
+    _figReveal = rv;
     _paintDesign(c);
     c.restore();
   }
@@ -217,13 +234,17 @@ class _StaticPainter extends CustomPainter {
         final r5 = Rect.fromLTWH(x0 + 3 * w, h * .42, w * .7, 30);
         _box(c, r5, Colors.white);
         _text(c, '5', r5.center, size: 14);
-        _bracketAbove(c, x0, x0 + 3 * w, h * .42 - 4, '先求 12 × 3 = 36');
-        _text(
-          c,
-          '一共 36 + 5 = 41（支）',
-          Offset(s.width / 2, h * .42 + 54),
-          size: 14,
-        );
+        if (_figReveal >= .6) {
+          _bracketAbove(c, x0, x0 + 3 * w, h * .42 - 4, '先求 12 × 3 = 36');
+        }
+        if (_figReveal >= .99) {
+          _text(
+            c,
+            '一共 36 + 5 = 41（支）',
+            Offset(s.width / 2, h * .42 + 54),
+            size: 14,
+          );
+        }
       case 'segmap2':
         // 上：红花 2 行、黄花 3 行（每行 6）；下：一共 5 行（每行 6）。
         final w = math.min(36.0, (s.width - 24) / 5.4);
@@ -233,21 +254,25 @@ class _StaticPainter extends CustomPainter {
           _box(c, r, i < 2 ? LxColors.sun : Colors.white);
           _text(c, '6', r.center, size: 13);
         }
-        _bracketAbove(c, x0, x0 + 2 * w, h * .34 - 3, '红 6×2', size: 12);
-        _bracketAbove(
-          c,
-          x0 + 2 * w,
-          x0 + 5 * w,
-          h * .34 - 3,
-          '黄 6×3',
-          size: 12,
-        );
-        for (var i = 0; i < 5; i++) {
-          final r = Rect.fromLTWH(x0 + i * w, h * .72, w, 24);
-          _box(c, r, LxColors.sun);
-          _text(c, '6', r.center, size: 13);
+        if (_figReveal >= .5) {
+          _bracketAbove(c, x0, x0 + 2 * w, h * .34 - 3, '红 6×2', size: 12);
+          _bracketAbove(
+            c,
+            x0 + 2 * w,
+            x0 + 5 * w,
+            h * .34 - 3,
+            '黄 6×3',
+            size: 12,
+          );
         }
-        _bracketAbove(c, x0, x0 + 5 * w, h * .72 - 3, '先求 2+3=5 行', size: 12);
+        if (_figReveal >= .7) {
+          for (var i = 0; i < 5; i++) {
+            final r = Rect.fromLTWH(x0 + i * w, h * .72, w, 24);
+            _box(c, r, LxColors.sun);
+            _text(c, '6', r.center, size: 13);
+          }
+          _bracketAbove(c, x0, x0 + 5 * w, h * .72 - 3, '先求 2+3=5 行', size: 12);
+        }
       case 'fraclabel':
         final cx = s.width / 2;
         _text(c, '3', Offset(cx, h * .26), size: 30);
@@ -261,7 +286,7 @@ class _StaticPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_StaticPainter o) => o.id != id || o.k != k;
+  bool shouldRepaint(_StaticPainter o) => o.id != id || o.k != k || o.rv != rv;
 }
 
 /// 在 [x1, x2] 上方画一个括号，括号上写 [label]。
@@ -419,4 +444,97 @@ class _UnfoldPainter extends CustomPainter {
       _drawBoxNet(c, Offset(s.width / 2 - 94, 8), t);
   @override
   bool shouldRepaint(_UnfoldPainter o) => o.t != t;
+}
+
+/// 曹冲称象的三格图：宽屏横排，窄屏竖排（图在左、短句在右）；[only3] 只画「装石头」一格。
+class CaochongPanels extends StatelessWidget {
+  const CaochongPanels({super.key, this.only3 = false});
+  final bool only3;
+
+  static const _captions = [
+    '大象上船，画水面线',
+    '大象下船，船浮起',
+    '装石头，线回水面',
+  ];
+
+  Widget _img(int i, {double? size}) => ClipRRect(
+    borderRadius: BorderRadius.circular(12),
+    child: size == null
+        ? AspectRatio(
+            aspectRatio: 1,
+            child: Image.asset(
+              'assets/pep/g3a/art/caochong_${i + 1}.jpg',
+              fit: BoxFit.cover,
+              semanticLabel: _captions[i],
+            ),
+          )
+        : Image.asset(
+            'assets/pep/g3a/art/caochong_${i + 1}.jpg',
+            width: size,
+            height: size,
+            fit: BoxFit.cover,
+            semanticLabel: _captions[i],
+          ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final idx = only3 ? const [2] : const [0, 1, 2];
+    return LayoutBuilder(
+      builder: (context, box) {
+        final maxW = box.maxWidth.isFinite ? box.maxWidth : 360.0;
+        final wide = maxW >= 480 && !only3;
+        return Container(
+          key: Key(only3 ? 'learn-visual-caochong3' : 'learn-visual-caochong'),
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: LxColors.subjectTint('math'),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: wide
+              ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final i in idx) ...[
+                      if (i > 0) const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          children: [
+                            _img(i),
+                            const SizedBox(height: 6),
+                            Text(
+                              _captions[i],
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(fontSize: 15),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ],
+                )
+              : Column(
+                  children: [
+                    for (final i in idx)
+                      Padding(
+                        padding: EdgeInsets.only(bottom: i == idx.last ? 0 : 8),
+                        child: Row(
+                          children: [
+                            _img(i, size: 96),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                _captions[i],
+                                style: const TextStyle(fontSize: 16),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+        );
+      },
+    );
+  }
 }
