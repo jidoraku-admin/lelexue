@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:shared/explain/explain.dart';
+import 'package:shared/story_film/story_film.dart';
 
 import '../content/chemistry_edition.dart';
 
@@ -35,6 +36,22 @@ Map<String, Map> parseFilmManifest(String? raw) {
   } catch (_) {}
   return out;
 }
+
+/// 绪论片（u00，选看）：清单里的 introFilm；没有或字段不对时为 null，不显示入口。
+/// 与 docs/data/chemistry-film-manifest.json 的 unitFilms[u00] 同一部片，换版本两处同改。
+StoryFilm? parseIntroFilm(String? raw) {
+  if (raw == null) return null;
+  try {
+    final root = jsonDecode(raw);
+    if (root is! Map) return null;
+    return StoryFilm.tryFromJson(root['introFilm']);
+  } catch (_) {
+    return null;
+  }
+}
+
+/// 绪论片挂在哪一课的学页上（第一课题的第一屏）。
+const chemistryIntroFilmLessonShortId = 'u01.l1';
 
 ExplainLibrary parseExplainScripts(
   String raw,
