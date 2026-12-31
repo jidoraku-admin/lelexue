@@ -637,6 +637,7 @@
 | C-IN-349 | 重查修补 | 化学「学」页配音登记：287 条录音（未经真人听过）放进 assets/narration/chemistry/ 并登记 manifest；讲解卡朗读按录音原稿；加指纹对照测试 | assets/narration/chemistry/；learn/learn_page.dart；test/learn_narration_fingerprints_test.dart | C-IN-347 | 化学-881 | 12/31 | 12/31 | 进行中（PR #9030） | 无 | 并行 | 化学 | 待估 |
 | C-IN-351 | 重查修补 | 「学」页配图第五批：电解水装置（u04.l2 第 2 屏、u04.a2 第 2 屏；对照课本书页 92 图 4-17 的带刻度两管电解器、铁架台、直流电源，拖滑块通电并分别检验两管气体）；依据见 docs/product/chemistry-learn-figures-u4-7.md | figures/u04/electrolysis_*.dart、figures_u4_7.dart；test/figures_u04_test.dart | 无 | 化学-883 | 12/31 | 12/31 | 进行中（PR #9040） | 无 | 并行 | 化学 | 待估 |
 | C-IN-354 | 重查修补 | 按课本对照结果改「学」页配图：铁丝螺旋加火柴、木炭坩埚钳不放水加倒石灰水检验、「止水夹」统一为「弹簧夹」、氢氯原子大小比约 1:2 并注明示意图、离子结构示意图与冷热对比标注拓展、对照清单更新页码 | lib/slices/learn/figures/；lib/content/atom_palette.dart；assets/rj/exam/chemistry-g9a-u02-exam-items.json；docs/product/chemistry-learn-figures*.md | C-IN-350 | 化学-884 | 12/31 | 12/31 | 进行中（PR #9038） | 无 | 并行 | 化学 | 待估 |
+| C-IN-358 | 重查修补 | 「学」页酒精灯使用图（u01.l2#6）：两对三错，对照课本图 1-17、1-18，错误操作中课本只有文字的两条标注 | lib/slices/learn/figures/u01/fig_u01_l2_s6.dart；lib/slices/learn/figures/figures_u1_3.dart；test/learn_figures_batch2_test.dart；docs/product/chemistry-learn-figures.md | C-IN-354 | 化学-888 | 12/31 | 12/31 | 进行中（PR #TBD） | 无 | 并行 | 化学 | 待估 |
 | C-RV-310 | 审核与合并 | 审核 | C-IN-310 产出审核（决定 0094：对照本行要求逐条核对，须有修前修后与测试输出） | 化学-841 | 12/31 | 1/2 | 未开始 | C-IN-310 | 与其他审核泳道并行 | 总监（审核） | 待估 |
 
 ## 待裁定事项（化学本地编号）

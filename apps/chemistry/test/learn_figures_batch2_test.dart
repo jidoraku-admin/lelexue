@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/figures_u1_3.dart';
+import 'package:lelexue_chemistry/slices/learn/figures/u01/fig_u01_l2_s6.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/u01/fig_u01_l2_s7.dart';
 import 'package:lelexue_chemistry/slices/learn/figures/u02/fig_u02_l2_burn.dart';
 
@@ -82,5 +83,32 @@ void main() {
     expect(find.textContaining('水柱'), findsOneWidget);
     final chips = t.widgetList<ChoiceChip>(find.byType(ChoiceChip)).toList();
     expect(chips.map((c) => c.selected).toList(), [false, false, true]);
+  });
+
+  test('酒精灯：两对三错，对错标记与说明一致，并登记在 u01.l2 第 6 屏', () {
+    expect(kFiguresU1to3.containsKey('u01.l2#6'), isTrue);
+    expect(LampCase.values.where(lampIsRight).length, 2);
+    for (final c in LampCase.values) {
+      expect(lampCaption(c).startsWith(lampIsRight(c) ? '对' : '错'), isTrue);
+    }
+    expect(lampCaption(LampCase.otherLamp), isNot(contains('课本只有文字')));
+    expect(lampCaption(LampCase.addAlcohol), contains('课本只有文字'));
+    expect(lampCaption(LampCase.blow), contains('课本只有文字'));
+  });
+
+  testWidgets('酒精灯：点选五种做法，说明文字跟着变', (t) async {
+    t.view.physicalSize = const Size(420, 520);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      const MaterialApp(home: Scaffold(body: AlcoholLampFigure())),
+    );
+    expect(find.textContaining('用火柴点燃酒精灯'), findsWidgets);
+    await t.tap(find.textContaining('用嘴吹灭'));
+    await t.pump();
+    expect(find.textContaining('要用灯帽盖灭'), findsOneWidget);
+    await t.tap(find.textContaining('用另一盏灯引燃'));
+    await t.pump();
+    expect(find.textContaining('酒精会洒出着火'), findsOneWidget);
   });
 }
