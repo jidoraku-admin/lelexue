@@ -93,10 +93,14 @@ void main() {
       findsOneWidget,
     );
     expect(progress.remediationPending, isFalse);
-    // EN-T-400：走到统一结算页，能看到乐乐、星级、下一步。
+    // 补一补结算：有乐乐、不给星，写补好了几个知识点，只有「返回验收」「再练一次」两个按钮。
     expect(find.byType(Mascot), findsOneWidget);
-    expect(find.byIcon(Icons.star_rounded), findsWidgets);
+    expect(find.byIcon(Icons.star_rounded), findsNothing);
+    expect(find.textContaining('补好了'), findsWidgets);
     expect(find.text('返回验收'), findsOneWidget);
+    expect(find.text('再练一次'), findsOneWidget);
+    expect(find.text('回到课'), findsNothing);
+    expect(find.text('下一步'), findsNothing);
     expect(find.text('这一局学到了什么'), findsOneWidget);
   });
 

@@ -27,8 +27,8 @@ void main() {
     expect(find.text('Unit 1'), findsOneWidget);
     expect(find.text('已掌握知识点 3/5'), findsOneWidget);
     expect(find.text('星星 7/15'), findsOneWidget);
-    expect(find.text('验收：需要补救后再验收'), findsOneWidget);
-    expect(find.text('需要补救：问候、颜色'), findsOneWidget);
+    expect(find.text('验收：需要补一补后再验收'), findsOneWidget);
+    expect(find.text('需要补一补：问候、颜色'), findsOneWidget);
   });
 
   testWidgets('加载失败显示提示', (tester) async {

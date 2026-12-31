@@ -1,4 +1,5 @@
 import 'support/spell_test_helper.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -490,7 +491,12 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 1));
     debugPrint('[playtest] 首次启动｜点击 $taps 次点亮首个据点｜估算 $seconds 秒');
     expect(seconds, lessThanOrEqualTo(60));
-    // 点亮后进入入门诊断（可随时停下），停下后看报告，返回即回到单元列表。
+    // 点亮后不再自动弹入门小测：直接回到单元列表，顶部有可选的「先测一测」小卡；
+    // 点开小测可随时停下，停下后看报告，返回即回到单元列表。
+    expect(find.byKey(const Key('diagnostic-stop')), findsNothing);
+    expect(find.byKey(const ValueKey('diagnostic-card')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('diagnostic-start')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('diagnostic-stop')), findsOneWidget);
     await tester.tap(find.byKey(const Key('diagnostic-stop')));
     await tester.pumpAndSettle();

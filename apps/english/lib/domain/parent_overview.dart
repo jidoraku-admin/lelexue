@@ -39,7 +39,7 @@ class ParentOverview {
 
   String get acceptanceLabel => switch (acceptance) {
     AcceptanceStatus.notAttempted => '尚未验收',
-    AcceptanceStatus.remediation => '需要补救后再验收',
+    AcceptanceStatus.remediation => '需要补一补后再验收',
     AcceptanceStatus.passed => '验收通过',
   };
 
