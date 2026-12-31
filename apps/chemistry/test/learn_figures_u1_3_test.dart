@@ -144,7 +144,7 @@ void main() {
     expect(kAirParts.map((e) => e.parts).fold<int>(0, (a, b) => a + b), 100);
     expect(kAirParts[0].parts, 78);
     expect(kAirParts[1].parts, 21);
-    // 红磷测氧：止水夹打开前水不动，打开后升到 1/5；火焰只在燃烧阶段
+    // 红磷测氧：弹簧夹打开前水不动，打开后升到 1/5；火焰只在燃烧阶段
     expect(waterRise(0), 0);
     expect(waterRise(0.5), 0);
     expect(waterRise(0.6), 0);
@@ -168,7 +168,7 @@ void main() {
     await t.drag(find.byType(Slider), const Offset(400, 0));
     await t.pump();
     expect(find.textContaining('约占瓶内空气体积的 1/5'), findsOneWidget);
-    expect(find.textContaining('止水夹（已打开）'), findsNothing); // 字画在画布上
+    expect(find.textContaining('弹簧夹（已打开）'), findsNothing); // 字画在画布上
     await expectLater(
       find.byKey(const Key('shot')),
       matchesGoldenFile('goldens/fig_u02_l1_s3.png'),

@@ -122,8 +122,8 @@ class AtomFigureState extends State<AtomFigure> {
       AtomFigureMode.ion =>
         changed
             ? (sym == 'Na'
-                  ? '钠离子：质子 11 个，电子 10 个，带 1 个单位正电荷（Na⁺）'
-                  : '氯离子：质子 17 个，电子 18 个，带 1 个单位负电荷（Cl⁻）')
+                  ? '钠离子：质子 11 个，电子 10 个，带 1 个单位正电荷（Na⁺）。离子的结构示意图是拓展，课本只讲电子的得失'
+                  : '氯离子：质子 17 个，电子 18 个，带 1 个单位负电荷（Cl⁻）。离子的结构示意图是拓展，课本只讲电子的得失')
             : '${_names[sym]}原子：质子 ${info.protons} 个，电子 $e 个，不显电性',
     };
     return Column(
