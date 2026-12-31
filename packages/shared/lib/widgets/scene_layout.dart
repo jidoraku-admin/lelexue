@@ -4,6 +4,7 @@
 /// 全部参数化：颜色、背景图、文字、数据都由调用方传入，组件内不含学科或真实数据。
 library scene_layout;
 
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'lx_ui.dart';
@@ -77,6 +78,8 @@ class SceneBanner extends StatelessWidget {
           ),
         ),
         child: Stack(
+          // 外层给了定高（两栏同高）时，内容区拿到同样的定高并垂直居中。
+          fit: StackFit.passthrough,
           children: [
             if (background != null)
               Positioned.fill(child: ExcludeSemantics(child: background!)),
@@ -196,7 +199,11 @@ class TwoColumnLayout extends StatelessWidget {
     this.sideFlex = 5,
     this.gap = 24,
     this.sideOnTopWhenNarrow = true,
+    this.equalHeight = false,
   });
+
+  /// 宽屏两栏同高：两栏都撑到较高的那一栏的高度（底边对齐）。
+  final bool equalHeight;
 
   final Widget main;
   final Widget side;
@@ -213,7 +220,15 @@ class TwoColumnLayout extends StatelessWidget {
           c.hasBoundedWidth ? c.maxWidth : MediaQuery.sizeOf(context).width;
       if (width >= breakpoint) {
         // 不用 IntrinsicHeight（子组件含 LayoutBuilder 时不支持）；
-        // 想两栏等高，给两侧组件传同一个 minHeight。
+        // 想两栏等高：[equalHeight]（自定义布局，两栏撑到较高者），或给两侧传同一个 minHeight。
+        if (equalHeight) {
+          return _EqualHeightRow(
+            mainFlex: mainFlex,
+            sideFlex: sideFlex,
+            gap: gap,
+            children: [main, side],
+          );
+        }
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -233,6 +248,108 @@ class TwoColumnLayout extends StatelessWidget {
   }
 }
 
+/// 两栏同高的行：先按宽度量出两栏，再把较矮的一栏撑到较高者的高度。
+/// 不用 IntrinsicHeight（子组件含 LayoutBuilder 时不支持）。
+class _EqualHeightRow extends MultiChildRenderObjectWidget {
+  const _EqualHeightRow({
+    required this.mainFlex,
+    required this.sideFlex,
+    required this.gap,
+    required super.children,
+  });
+
+  final int mainFlex;
+  final int sideFlex;
+  final double gap;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderEqualHeightRow(mainFlex, sideFlex, gap);
+
+  @override
+  void updateRenderObject(
+      BuildContext context, _RenderEqualHeightRow renderObject) {
+    renderObject
+      ..mainFlex = mainFlex
+      ..sideFlex = sideFlex
+      ..gap = gap;
+  }
+}
+
+class _EqualHeightParentData extends ContainerBoxParentData<RenderBox> {}
+
+class _RenderEqualHeightRow extends RenderBox
+    with
+        ContainerRenderObjectMixin<RenderBox, _EqualHeightParentData>,
+        RenderBoxContainerDefaultsMixin<RenderBox, _EqualHeightParentData> {
+  _RenderEqualHeightRow(this._mainFlex, this._sideFlex, this._gap);
+
+  int _mainFlex;
+  int _sideFlex;
+  double _gap;
+
+  set mainFlex(int v) {
+    if (v == _mainFlex) return;
+    _mainFlex = v;
+    markNeedsLayout();
+  }
+
+  set sideFlex(int v) {
+    if (v == _sideFlex) return;
+    _sideFlex = v;
+    markNeedsLayout();
+  }
+
+  set gap(double v) {
+    if (v == _gap) return;
+    _gap = v;
+    markNeedsLayout();
+  }
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _EqualHeightParentData) {
+      child.parentData = _EqualHeightParentData();
+    }
+  }
+
+  @override
+  void performLayout() {
+    final main = firstChild!;
+    final side = childAfter(main)!;
+    final avail = constraints.maxWidth - _gap;
+    final mainW = avail * _mainFlex / (_mainFlex + _sideFlex);
+    final sideW = avail - mainW;
+    main.layout(BoxConstraints(minWidth: mainW, maxWidth: mainW),
+        parentUsesSize: true);
+    side.layout(BoxConstraints(minWidth: sideW, maxWidth: sideW),
+        parentUsesSize: true);
+    final h = main.size.height > side.size.height
+        ? main.size.height
+        : side.size.height;
+    if (main.size.height != h) {
+      main.layout(BoxConstraints.tightFor(width: mainW, height: h),
+          parentUsesSize: true);
+    }
+    if (side.size.height != h) {
+      side.layout(BoxConstraints.tightFor(width: sideW, height: h),
+          parentUsesSize: true);
+    }
+    (main.parentData! as _EqualHeightParentData).offset = Offset.zero;
+    (side.parentData! as _EqualHeightParentData).offset =
+        Offset(mainW + _gap, 0);
+    size = constraints.constrain(Size(constraints.maxWidth, h));
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) =>
+      defaultPaint(context, offset);
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      defaultHitTestChildren(result, position: position);
+}
+
 /// 场景舞台：上半场景（[scene]，可带情景气泡 [bubble]），下半内容区 [child] 放大占满。
 /// 高度有界时按 [sceneFlex]:[contentFlex] 分配；无界时场景取 [sceneHeight]，内容自适应。
 class StageCard extends StatelessWidget {
@@ -248,11 +365,20 @@ class StageCard extends StatelessWidget {
     this.contentPadding = const EdgeInsets.all(20),
     this.bubbleBeside = false,
     this.characterSize = 96,
+    this.characterAbove = false,
+    this.sceneAction,
     this.bubbleFontSize = 18,
   });
 
-  /// 气泡字号；缺省 18，各科不变（矮屏可调小）。
+  /// 气泡文字字号（矮屏可收到 16，不小于 14）。
   final double bubbleFontSize;
+
+  /// true（与 [bubbleBeside] 一起用）：窄屏矮屏用——小头像排在气泡上方（一行，右侧可放 [sceneAction]），
+  /// 气泡占满整行宽度，文字不再被头像挤成窄窄一列。
+  final bool characterAbove;
+
+  /// [characterAbove] 时头像同一行右侧的小按钮（如朗读）。
+  final Widget? sceneAction;
 
   /// true：气泡与 [scene]（角色）并排排在场景里（角色在左、气泡在右，场景高度随文字自适应），
   /// 气泡不再浮在场景上方盖住角色或背景；false：气泡浮在场景顶部居中。
@@ -284,9 +410,41 @@ class StageCard extends StatelessWidget {
         child: Text(bubble!,
             style: TextStyle(
                 fontSize: bubbleFontSize,
-                height: 1.5,
+                height: 1.45,
                 fontWeight: FontWeight.w700,
                 color: LxColors.text)),
+      );
+
+  Widget _sceneAbove() => DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: colors.length >= 2 ? colors : [colors.first, colors.first],
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  if (scene != null)
+                    SizedBox(
+                        width: characterSize,
+                        height: characterSize,
+                        child: ExcludeSemantics(child: scene!)),
+                  const Spacer(),
+                  if (sceneAction != null) sceneAction!,
+                ],
+              ),
+              const SizedBox(height: 4),
+              _bubbleBox(),
+            ],
+          ),
+        ),
       );
 
   Widget _sceneBeside() => DecoratedBox(
@@ -342,8 +500,8 @@ class StageCard extends StatelessWidget {
                     ),
                     child: Text(bubble!,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                            fontSize: bubbleFontSize,
+                        style: const TextStyle(
+                            fontSize: 18,
                             fontWeight: FontWeight.w700,
                             color: LxColors.text)),
                   ),
@@ -366,7 +524,7 @@ class StageCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (bubbleBeside && bubble != null)
-                _sceneBeside()
+                (characterAbove ? _sceneAbove() : _sceneBeside())
               else if (bounded)
                 Expanded(flex: sceneFlex, child: _scene())
               else
@@ -483,8 +641,8 @@ class GrowthCard extends StatelessWidget {
     this.masteredPoints,
     this.title = '我的成长',
     this.starsLabel = '星星',
-    this.lessonsLabel = '已学课',
-    this.masteredLabel = '已掌握知识点',
+    this.lessonsLabel = '已完成',
+    this.masteredLabel,
     this.emptyTitle = '完成第一课，这里就会亮起来',
     this.emptyHint = '学完一课，星星和知识点会在这里记下来',
     this.emptyIllustration,
@@ -511,7 +669,8 @@ class GrowthCard extends StatelessWidget {
   final String title;
   final String starsLabel;
   final String lessonsLabel;
-  final String masteredLabel;
+  /// 缺省：窄屏紧凑版「已掌握」（一行放得下），宽屏「已掌握知识点」。
+  final String? masteredLabel;
   final String emptyTitle;
   final String emptyHint;
 
@@ -627,8 +786,9 @@ class GrowthCard extends StatelessWidget {
               const SizedBox(width: 10),
               _tile(learnedLessons ?? 0, lessonsLabel, accent),
               const SizedBox(width: 10),
-              _tile(
-                  masteredPoints ?? 0, masteredLabel, const Color(0xFF157A3C)),
+              _tile(masteredPoints ?? 0,
+                  masteredLabel ?? (compact ? '已掌握' : '已掌握知识点'),
+                  const Color(0xFF157A3C)),
             ],
           ));
     final due = reviewDue ?? 0;

@@ -169,7 +169,7 @@
     },
     {
       "pattern": "How old are you? I'm ___ years old.",
-      "usage": "问年龄用 How old are you?，回答用 I am 加岁数 years old。",
+      "usage": "问年龄用 How old are you? 回答用 I am 加岁数 years old。",
       "examples": [
         "How old are you?",
         "I'm five years old.",
@@ -221,7 +221,7 @@
     {
       "id": "g-pay",
       "point": "付钱与递东西",
-      "explanation": "店员说 That's … yuan, please.，你递钱说 Here you are.",
+      "explanation": "店员说 That's … yuan, please. 你递钱说 Here you are.",
       "patterns": [
         "That's ten yuan, please. / Here you are."
       ]

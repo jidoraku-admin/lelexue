@@ -104,7 +104,19 @@ class SettlementLayout extends StatelessWidget {
     this.learnedCardKey = const Key('settlement-learned-card'),
     this.completed = true,
     this.note,
+    this.replayLabel = '再玩一组',
+    this.backLabel = '回到课',
+    this.backAsLink = false,
   });
+
+  /// 再玩一次按钮的文案（传给 [SettlementPanel.replayLabel]）。
+  final String replayLabel;
+
+  /// 回到课按钮文案。
+  final String backLabel;
+
+  /// 「回到课」是否做成小字链接。
+  final bool backAsLink;
 
   /// 这一轮是否打完（传给 [SettlementPanel.completed]）；默认 true。
   final bool completed;
@@ -150,6 +162,9 @@ class SettlementLayout extends StatelessWidget {
         onBackToLesson: onBackToLesson,
         completed: completed,
         pinActions: true,
+        replayLabel: replayLabel,
+        backLabel: backLabel,
+        backAsLink: backAsLink,
       );
     }
     return Row(
@@ -165,6 +180,9 @@ class SettlementLayout extends StatelessWidget {
             onBackToLesson: onBackToLesson,
             completed: completed,
             pinActions: true,
+            replayLabel: replayLabel,
+            backLabel: backLabel,
+            backAsLink: backAsLink,
           ),
         ),
         const SizedBox(width: 20),

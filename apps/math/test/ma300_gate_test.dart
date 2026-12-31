@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'back_helper.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'lesson_nav.dart' show tapVisible;
 import 'package:lelexue_math/build/math_settlement.dart';
 import 'package:lelexue_math/unit01/items_loader.dart';
 import 'package:lelexue_math/unit01/judge.dart';
@@ -128,7 +129,7 @@ void main() {
       MaterialApp(
         home: FinalMapPage(
           stages: stages,
-          stageLabels: const ['应用挑战'],
+          stageTitle: (_) => '应用挑战',
           doneText: '这一课的闯关都通过啦！',
           stageBuilder: (ctx, s, onDone) => Scaffold(
             body: TextButton(
@@ -140,20 +141,20 @@ void main() {
         ),
       ),
     );
-    await t.tap(find.text('去闯关'));
+    await tapVisible(t, find.text('去闯关'));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('finish')));
     await t.pumpAndSettle();
     expect(find.textContaining('还没过，再试一次'), findsOneWidget);
-    expect(find.textContaining('已通过'), findsNothing);
+    expect(find.textContaining('（已通过）'), findsNothing);
     expect(find.byKey(const Key('map-volume-done')), findsNothing);
 
     result = true;
-    await t.tap(find.text('去闯关'));
+    await tapVisible(t, find.text('去闯关'));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('finish')));
     await t.pumpAndSettle();
-    expect(find.textContaining('已通过'), findsOneWidget);
+    expect(find.textContaining('（已通过）'), findsOneWidget);
     expect(find.text('这一课的闯关都通过啦！'), findsOneWidget);
     expect(find.textContaining('本册学完啦'), findsNothing);
   });
@@ -181,10 +182,10 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const Key('math-lesson-1-1')));
+    await tapVisible(t, find.byKey(const Key('math-lesson-1-1')));
     await t.pumpAndSettle();
     await t.ensureVisible(find.byKey(const Key('lesson-step-challenge')));
-    await t.tap(find.byKey(const Key('lesson-step-challenge')));
+    await tapVisible(t, find.byKey(const Key('lesson-step-challenge')));
     await t.pumpAndSettle();
     expect(finish, isNotNull, reason: '点「闯」直接打开这一关');
     expect(find.textContaining('闯一闯'), findsNothing);
@@ -215,7 +216,7 @@ void main() {
     final first = lessonsOfUnit(1).first;
     await t.pumpWidget(listPage({learnLessonId(first), practiceDoneId(first)}));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const Key('math-lesson-1-1')));
+    await tapVisible(t, find.byKey(const Key('math-lesson-1-1')));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('lesson-next')), findsNothing);
     await goBack(t);
@@ -230,11 +231,10 @@ void main() {
       }),
     );
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const Key('math-lesson-1-1')));
+    await tapVisible(t, find.byKey(const Key('math-lesson-1-1')));
     await t.pumpAndSettle();
-    await t.ensureVisible(find.byKey(const Key('lesson-next')));
-    expect(find.textContaining('下一课：第 2 课'), findsOneWidget);
-    await t.tap(find.byKey(const Key('lesson-next')));
+    expect(find.textContaining('下一课：第 2 课', skipOffstage: false), findsOneWidget);
+    await tapVisible(t, find.byKey(const Key('lesson-next'), skipOffstage: false));
     await t.pumpAndSettle();
     expect(find.textContaining('第 2 课'), findsWidgets);
     expect(find.byKey(const Key('lesson-step-challenge')), findsOneWidget);

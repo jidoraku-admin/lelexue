@@ -21,14 +21,14 @@ void main() {
   final texts = parseLearnTexts(
     File('assets/pep/g8a/learn/ui.json').readAsStringSync(),
   );
-  test('22 课讲解数据都能解析，三问非空', () {
-    expect(scripts.length, 22);
+  test('24 课讲解数据都能解析，三问非空', () {
+    expect(scripts.length, 24);
     for (final l in scripts.values) {
       expect(l.script.what, isNotEmpty);
       expect(l.script.demo, isNotEmpty);
     }
   });
-  test('22 课都带演示模板数据，且通过共通校验', () {
+  test('24 课都带演示模板数据，且通过共通校验', () {
     for (final l in scripts.values) {
       expect(l.demo, isNotNull, reason: l.lessonId);
       expect(validateExplainDemo(l.demo!), isEmpty, reason: l.lessonId);

@@ -1,7 +1,6 @@
 import 'exam/physics_exam.dart';
-
-import 'package:shared/exam.dart' show ExamReadiness, ExamScope;
-
+import 'exam/physics_exam_sync.dart';
+import 'package:shared/exam.dart' show ExamReadiness, ExamScope, ExamSpec, ExamSync;
 import 'dart:async';
 import 'dart:convert';
 
@@ -170,6 +169,15 @@ Widget buildSubjectEntry({
         client: httpClient,
       ),
       unlockAll: unlockAll,
+      examSyncFor: (spec) => createPhysicsExamSync(
+        storage: storage ?? ProgressStorageHolder.current,
+        userId: userId,
+        bookId: spec.bookId,
+        sessionToken: sessionToken,
+        renewToken: renewToken,
+        baseUrl: dataPlatformBaseUrl,
+        client: httpClient,
+      ),
       learnData: learnData,
       learnTexts: learnTexts,
       hubTexts: hubTexts,
@@ -190,6 +198,7 @@ class _PhysicsEntry extends StatefulWidget {
     this.masterySender,
     this.progressSync,
     this.progressPull,
+    this.examSyncFor,
     this.unlockAll = physicsUnlockAll,
     this.learnData,
     this.learnTexts,
@@ -218,6 +227,9 @@ class _PhysicsEntry extends StatefulWidget {
 
   /// 进度取回（S-53-a）：进入后取一次服务端进度并合并，不清空本地。
   final PhysicsProgressPull? progressPull;
+
+  /// 考试成绩与薄弱点同步（决定 0099）；开关 LELEXUE_EXAM_SYNC 关闭或无令牌时返回 null。
+  final ExamSync? Function(ExamSpec spec)? examSyncFor;
 
   /// 全部章与关卡直接开放（测试环境）。
   final bool unlockAll;
@@ -724,8 +736,6 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       physicsRoute<bool>(
         LearnLessonPage(
           title: lessonTitle(ch, lesson),
-          chapter: ch,
-          lessonNo: lesson,
           lesson: data,
           initialScreen: screen,
           texts: _learnTexts,
@@ -1159,6 +1169,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         spec: spec,
         bank: bank,
         readiness: _examReadiness(chapters),
+        sync: widget.examSyncFor?.call(spec),
         onStudyLesson: (key) {
           for (final ch in chapters) {
             for (var l = 1; l <= physicsLessons[ch]!.length; l++) {

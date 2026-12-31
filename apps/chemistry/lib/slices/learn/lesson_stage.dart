@@ -189,7 +189,7 @@ Widget _withLegend(ApparatusKind kind, Widget painter) {
   final (items, note) = switch (kind) {
     ApparatusKind.microHcl => (
       [(atomColorOf('H'), '氢原子'), (atomColorOf('Cl'), '氯原子')],
-      '示意图，原子大小按比例',
+      '示意图，原子大小只表示相对大小，不表示真实比例',
     ),
     ApparatusKind.microCarbon => (
       [(kProtonColor, '质子'), (kNeutronColor, '中子'), (kElectronColor, '电子')],

@@ -332,16 +332,26 @@ Widget figChips({
   required List<String> labels,
   required int selected,
   required ValueChanged<int> onSelected,
+  // 紧凑：不画对勾、去掉多余内边距，竖向更矮，宽屏右栏里六个按钮能排成一行（选中仍用底色区分）。
+  bool compact = false,
 }) => Padding(
-  padding: const EdgeInsets.only(top: 6),
+  padding: EdgeInsets.only(top: compact ? 4 : 6),
   child: Wrap(
-    spacing: 6,
+    spacing: compact ? 4 : 6,
     children: [
       for (var i = 0; i < labels.length; i++)
         ChoiceChip(
           key: Key('$keyPrefix-$i'),
           label: Text(labels[i]),
           selected: selected == i,
+          showCheckmark: !compact,
+          visualDensity: compact ? VisualDensity.compact : null,
+          materialTapTargetSize: compact
+              ? MaterialTapTargetSize.shrinkWrap
+              : null,
+          labelPadding: compact
+              ? const EdgeInsets.symmetric(horizontal: 2)
+              : null,
           onSelected: (_) => onSelected(i),
         ),
     ],

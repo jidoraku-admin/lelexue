@@ -269,7 +269,7 @@ class _UniformPainter extends CustomPainter {
         Paint()..color = kFigOrange,
       );
     }
-    figText(canvas, '圆点：每隔 1 s 的位置', Offset(size.width, 0), align: 1, size: 12);
+    figText(canvas, '圆点：每隔 1 s 的位置', Offset(size.width, 0), align: 1, size: 14);
     figCar(canvas, Offset(right, road), kFigBlue, w: 30);
     _StAxes(size, top: 108, bottom: 242, maxT: 20, stepT: 5, maxS: 5, stepS: 1)
       ..draw(canvas)

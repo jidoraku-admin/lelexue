@@ -173,18 +173,18 @@ class SettlementPanel extends StatelessWidget {
   }
 
   List<Widget> _content(int stars, int shown, {bool compact = false}) => [
-        Mascot(settlementPose(stars), size: compact ? 72 : 140),
-        const SizedBox(height: 12),
+        Mascot(settlementPose(stars), size: compact ? 56 : 140),
+        SizedBox(height: compact ? 6 : 12),
         Text(
           headlineOverride ?? settlementHeadline(stars, completed: completed),
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 24,
+          style: TextStyle(
+            fontSize: compact ? 20 : 24,
             fontWeight: FontWeight.w800,
             color: LxColors.text,
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: compact ? 6 : 12),
         if ((headlineOverride == null && showStars
                 ? settlementSubline(stars, completed: completed)
                 : null)
@@ -194,20 +194,20 @@ class SettlementPanel extends StatelessWidget {
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 16, color: LxColors.textSecondary),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: compact ? 4 : 8),
         ],
         if (showStars) ...[
           LxStars(count: stars, size: 44),
-          const SizedBox(height: 8),
+          SizedBox(height: compact ? 4 : 8),
         ],
         Text(
           '一次答对 $shown / $total 题',
           style: const TextStyle(fontSize: 16, color: LxColors.textSecondary),
         ),
         if (rewardText != null && rewardText!.isNotEmpty) ...[
-          const SizedBox(height: 16),
+          SizedBox(height: compact ? 8 : 16),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: compact ? 6 : 10),
             decoration: BoxDecoration(
               color: LxColors.explainBg,
               borderRadius: BorderRadius.circular(LxTheme.cardRadius),
@@ -287,7 +287,7 @@ class SettlementPanel extends StatelessWidget {
         Expanded(
           child: Center(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
+              padding: EdgeInsets.fromLTRB(24, compact ? 8 : 24, 24, 12),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 420),
                 child: Column(

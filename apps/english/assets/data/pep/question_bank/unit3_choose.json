@@ -56,7 +56,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "朋友问 Do you have a pet?，你没有宠物，应该答："
+    "text": "朋友问 Do you have a pet? 你没有宠物，应该答："
    },
    "options": [
     {
@@ -116,7 +116,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "说拥有用 I have a ___.，这里是 I have a cat."
+    "text": "说拥有用 I have a ___. 这里是 I have a cat."
    },
    "source": {
     "origin": "original",
@@ -182,7 +182,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "指着一只老虎，别人问 What's this?，应该答："
+    "text": "指着一只老虎，别人问 What's this? 应该答："
    },
    "options": [
     {
@@ -480,7 +480,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "别人指着猴子问 What's this?，应该答："
+    "text": "别人指着猴子问 What's this? 应该答："
    },
    "options": [
     {
@@ -608,7 +608,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "听到口令 Swim!，应该做什么动作？"
+    "text": "听到口令 Swim! 应该做什么动作？"
    },
    "options": [
     {
@@ -794,7 +794,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "近处的用 What's this?，远处的用 What's that?。"
+    "text": "近处的用 What's this? 远处的用 What's that?。"
    },
    "source": {
     "origin": "original",
@@ -1070,7 +1070,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "介绍图画书里的动物，同学问 What's this?，你可以答？"
+    "text": "介绍图画书里的动物，同学问 What's this? 你可以答？"
    },
    "options": [
     {

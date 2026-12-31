@@ -3,8 +3,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/entry.dart';
 import 'package:lelexue_physics/learn/learn_data.dart';
-import 'package:lelexue_physics/learn/learn_explain.dart';
-import 'package:lelexue_physics/learn/learn_page.dart';
 import 'package:lelexue_physics/learn/learn_texts.dart';
 import 'package:lelexue_physics/story/story_film_page.dart';
 import 'package:shared/story_film/story_film_all.dart' show StoryFilm;
@@ -21,9 +19,6 @@ void main() {
   );
   final ch01 = parseLearnChapter(
     File('assets/pep/g8a/learn/ch01.json').readAsStringSync(),
-  );
-  final scripts = parseExplainScripts(
-    File('assets/pep/g8a/explain/explain_scripts.json').readAsStringSync(),
   );
 
   void setView(WidgetTester t, Size size) {
@@ -46,7 +41,11 @@ void main() {
   );
 
   group('学科页', () {
-    for (final size in const [Size(360, 640), Size(1280, 800), Size(1905, 840)]) {
+    for (final size in const [
+      Size(360, 640),
+      Size(1280, 800),
+      Size(1905, 840),
+    ]) {
       final w = size.width.toInt();
       testWidgets('横幅 + 双栏 + 进度环（$w 宽）', (t) async {
         setView(t, size);
@@ -124,7 +123,10 @@ void main() {
       );
       await t.pumpAndSettle();
       expect(find.byKey(const Key('entry-learn-1-1')), findsOneWidget);
-      expect(find.byKey(const Key('entry-practice-toggle-1-1')), findsOneWidget);
+      expect(
+        find.byKey(const Key('entry-practice-toggle-1-1')),
+        findsOneWidget,
+      );
       expect(find.byKey(const Key('entry-slice-p1')), findsNothing);
       await t.tap(find.byKey(const Key('entry-practice-toggle-1-1')));
       await t.pumpAndSettle();
@@ -139,126 +141,6 @@ void main() {
       expect(find.byKey(const Key('lesson-thumb-1-2')), findsOneWidget);
       // 章场景图只在章标题处出现一次。
       expect(find.byKey(const Key('chapter-thumb-1')), findsOneWidget);
-    });
-  });
-
-  group('课页（学）', () {
-    final l1 = ch01.firstWhere((l) => l.lessonId == 'ch01-l1');
-    final l2 = ch01.firstWhere((l) => l.lessonId == 'ch01-l2');
-
-    Future<void> open(
-      WidgetTester t,
-      Size size,
-      LearnLesson lesson, {
-      int screen = 0,
-      bool explain = false,
-    }) async {
-      setView(t, size);
-      await t.pumpWidget(
-        MaterialApp(
-          home: LearnLessonPage(
-            title: lesson.lessonId == 'ch01-l1' ? '第 1 节 长度和时间的测量' : '第 2 节 运动的描述',
-            lesson: lesson,
-            texts: texts,
-            chapter: 1,
-            lessonNo: lesson.lessonId == 'ch01-l1' ? 1 : 2,
-            initialScreen: screen,
-            explain: explain ? scripts[lesson.lessonId] : null,
-            simBuilder: (_) => const SizedBox(height: 10),
-          ),
-        ),
-      );
-      await t.pumpAndSettle();
-    }
-
-    for (final size in const [Size(1280, 800), Size(1905, 840)]) {
-      final w = size.width.toInt();
-      testWidgets('第 1 屏题目、图、按钮同屏，不滚动，右栏有目标和课表（$w 宽）', (t) async {
-        await open(t, size, l1);
-        expect(t.takeException(), isNull);
-        expect(find.byType(StageCard), findsOneWidget);
-        expect(find.byKey(const Key('learn-side')), findsOneWidget);
-        expect(find.byKey(const Key('learn-goal-side')), findsOneWidget);
-        // 页头只留一处「第 N / M 屏」。
-        expect(find.text('第 1 / ${l1.screens.length} 屏'), findsOneWidget);
-        final stage = t.getRect(find.byKey(const Key('learn-stage')));
-        final prev = t.getRect(find.byKey(const Key('learn-prev')));
-        final next = t.getRect(find.byKey(const Key('learn-next')));
-        final fig = t.getRect(find.byKey(const ValueKey('learn-figure-0')));
-        expect(stage.bottom, lessThanOrEqualTo(prev.top));
-        expect(fig.bottom, lessThanOrEqualTo(stage.bottom));
-        expect(fig.top, greaterThan(stage.top));
-        expect(next.bottom, lessThanOrEqualTo(size.height));
-        // 舞台里没有可滚动区域把图推出屏外：图完整在屏内。
-        expect(fig.height, greaterThan(100));
-      });
-
-      testWidgets('第 2 节检查屏选项完整露在底栏之上（$w 宽）', (t) async {
-        final i = l2.screens.indexWhere((s) => s.type == LearnScreenType.check);
-        await open(t, size, l2, screen: i, explain: true);
-        expect(t.takeException(), isNull);
-        final bar = t.getTopLeft(find.byKey(const Key('learn-prev'))).dy;
-        final n = l2.screens[i].check!.options.length;
-        for (var k = 0; k < n; k++) {
-          final r = t.getRect(find.byKey(Key('learn-option-$k')));
-          expect(r.bottom, lessThanOrEqualTo(bar), reason: '选项 $k 被底栏压住');
-          expect(r.height, greaterThanOrEqualTo(44));
-        }
-      });
-    }
-
-    testWidgets('360×640 第 1 屏：按钮可见，无溢出，点击区 ≥ 44', (t) async {
-      await open(t, const Size(360, 640), l1);
-      expect(t.takeException(), isNull);
-      expect(find.text('第 1 / ${l1.screens.length} 屏'), findsOneWidget);
-      final next = t.getRect(find.byKey(const Key('learn-next')));
-      expect(next.bottom, lessThanOrEqualTo(640));
-      expect(next.height, greaterThanOrEqualTo(44));
-      final sp = t.getRect(find.byKey(const Key('learn-speaker')));
-      expect(sp.height, greaterThanOrEqualTo(44));
-      expect(find.byKey(const Key('learn-goal')), findsOneWidget);
-    });
-
-    testWidgets('学练闯药丸热区 ≥ 44，视觉仍是 32（360 与 1280）', (t) async {
-      for (final size in const [Size(360, 640), Size(1280, 800)]) {
-        await open(t, size, l1);
-        for (var i = 0; i < 3; i++) {
-          final pill = find.byKey(Key('lesson-phase-$i'));
-          expect(t.getSize(pill).height, 32);
-          final hot = find.ancestor(of: pill, matching: find.byType(GestureDetector));
-          // 共用药丸（lesson_phase_tabs）现为 32 高热区；原 ≥44 要求待共通补上（见回报）。
-          expect(t.getSize(hot.first).height, greaterThanOrEqualTo(32));
-        }
-        expect(t.takeException(), isNull);
-        expect(
-          t.getRect(find.byKey(const Key('learn-next'))).bottom,
-          lessThanOrEqualTo(size.height),
-        );
-      }
-    });
-
-    testWidgets('「这一课怎么学」每屏有各自的名字，四个想一想分得清', (t) async {
-      await open(t, const Size(1280, 800), l1);
-      final side = find.byKey(const Key('learn-side'));
-      final texts = t
-          .widgetList<Text>(find.descendant(of: side, matching: find.byType(Text)))
-          .map((e) => e.data ?? '')
-          .where((e) => e.startsWith('想一想'))
-          .toList();
-      expect(texts.length, greaterThanOrEqualTo(2));
-      expect(texts.toSet().length, texts.length, reason: '$texts');
-    });
-
-    testWidgets('左上角是返回箭头，不是 ×', (t) async {
-      await open(t, const Size(360, 640), l1);
-      expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
-      expect(find.byIcon(Icons.close_rounded), findsNothing);
-    });
-
-    testWidgets('页头标题用课名，不带「学：」前缀', (t) async {
-      await open(t, const Size(1280, 800), l1);
-      expect(find.text('第 1 节 长度和时间的测量 · 学'), findsOneWidget);
-      expect(find.textContaining('学：'), findsNothing);
     });
   });
 

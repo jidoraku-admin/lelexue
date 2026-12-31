@@ -70,7 +70,7 @@ void main() {
   double barTop(WidgetTester t) =>
       t.getTopLeft(find.byKey(const Key('learn-prev'))).dy;
 
-  testWidgets('学第 3 屏（v=s/t）矮屏用缩小字号，高屏恢复正常字号', (t) async {
+  testWidgets('学第 3 屏（v=s/t）矮屏用缩小字号，宽屏仍是大字', (t) async {
     await open(t, 2);
     final text = find.textContaining('测速度要用刻度尺');
     expect(t.widget<Text>(text).style!.fontSize, 16);
@@ -80,7 +80,7 @@ void main() {
     );
     t.view.physicalSize = const Size(390, 1100);
     await t.pumpAndSettle();
-    expect(t.widget<Text>(text).style!.fontSize, 18); // 舞台气泡：矮屏 16、正常 18
+    expect(t.widget<Text>(text).style!.fontSize, 24);
   });
 
   testWidgets('学第 4 屏选项全部露在底栏之上', (t) async {
