@@ -92,15 +92,9 @@ void main() {
         reason: '$where endSec 须大于 startSec');
   }
 
-<<<<<<< HEAD
   test('清单逐课覆盖学页 28 课与 6 个单元，课键与讲解稿一致', () {
     expect(lessons.map((e) => e['lessonId']).toSet(), scripts.keys.toSet());
     expect(lessons.length, 28);
-=======
-  test('清单逐课覆盖 24 课（含两节跨学科实践）与 6 个单元，课键与讲解稿一致', () {
-    expect(lessons.map((e) => e['lessonId']).toSet(), scripts.keys.toSet());
-    expect(lessons.length, 24);
->>>>>>> origin/main
     expect(units.map((e) => e['unit']).toList(), [1, 2, 3, 4, 5, 6]);
   });
 
@@ -125,7 +119,6 @@ void main() {
     }
     // ignore: avoid_print
     print('已接入 ${done.length} 课：$done；待片 ${pending.length} 课：$pending');
-<<<<<<< HEAD
     expect(done.length + pending.length, 28);
   });
 
@@ -165,9 +158,6 @@ void main() {
         );
       }
     }
-=======
-    expect(done.length + pending.length, 24);
->>>>>>> origin/main
   });
 
   test('两节跨学科实践课（ch02-l5、ch03-l5）接上单元片：整部放，不裁起止', () {
