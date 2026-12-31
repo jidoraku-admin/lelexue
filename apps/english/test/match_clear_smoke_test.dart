@@ -80,7 +80,7 @@ void main() {
       }
       expect(tester.takeException(), isNull);
       expect(result, findsOneWidget);
-      expect(find.text('再来一组'), findsOneWidget);
+      expect(find.textContaining('一组'), findsWidgets); // 再练一组 / 再玩一组（按是否到 1★）
       expect(find.textContaining('配成一对'), findsNothing);
     });
   }

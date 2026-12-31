@@ -19,6 +19,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey<String>('lesson-1')));
+    await tester.pumpAndSettle();
     final hint = find.byKey(const ValueKey<String>('lesson-1-partial'));
     await tester.scrollUntilVisible(hint, 200);
     expect(hint, findsOneWidget);

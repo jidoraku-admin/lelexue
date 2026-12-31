@@ -17,6 +17,9 @@ void main() {
   });
 
   testWidgets('卡册页：已学显示要点，未学显示提示', (tester) async {
+    tester.view.physicalSize = const Size(800, 1800); // 单列课页，窗口高一点才建全步骤卡
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       const MaterialApp(
         home: KnowledgeAlbumPage(unitTitle: 'Unit 1', cards: [a, b]),
@@ -30,6 +33,9 @@ void main() {
   });
 
   testWidgets('课页：学完一课后卡册计数加一，可打开卡册', (tester) async {
+    tester.view.physicalSize = const Size(800, 1800); // 单列课页，窗口高一点才建全步骤卡
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(
       const MaterialApp(
@@ -40,8 +46,8 @@ void main() {
     final album = find.byKey(const ValueKey<String>('open-knowledge-album'));
     expect(album, findsOneWidget);
     expect(find.text('卡册 0/3'), findsOneWidget);
-    await tester.ensureVisible(find.byKey(const ValueKey<String>('next-1')));
-    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey<String>('lesson-1')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey<String>('next-1')));
     await tester.pumpAndSettle();
     // EN-T-322：从头学先出讲解页，点「学会了」再进分屏学习。
@@ -55,6 +61,8 @@ void main() {
     await tester.ensureVisible(find.byKey(const Key('learn-complete')));
     await tester.pump();
     await tester.tap(find.byKey(const Key('learn-complete')));
+    await tester.pumpAndSettle();
+    await tester.pageBack(); // 从课页回单元页，卡册 chip 在课后
     await tester.pumpAndSettle();
     expect(find.text('卡册 1/3'), findsOneWidget);
     await tester.tap(album);
