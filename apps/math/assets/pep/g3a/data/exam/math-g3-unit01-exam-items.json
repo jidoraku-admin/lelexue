@@ -3,7 +3,7 @@
     "format": "question-model v1（单元测试专用题，MA-201，决定 0096）",
     "subject": "math",
     "unit": "第 1 单元 观察物体",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；每个知识点 3 题，共 12 题"
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；每个知识点 3 题，共 12 题；漏讲补缺（MA-300）：k004、k006 各补 2 题（e013–e016），共 16 题"
   },
   "items": [
     {
@@ -525,6 +525,182 @@
       },
       "explanation": {
         "text": "长方体相对的两个面完全相同，6 个面正好分成 3 对。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.e013",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "只看到一个物体的一个面，是正方形。这个物体可能是什么？"
+      },
+      "options": [
+        {
+          "text": "只可能是正方体"
+        },
+        {
+          "text": "可能是正方体，也可能是长方体"
+        },
+        {
+          "text": "一定是圆柱"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "长方体也可以有正方形的面，所以只看一个正方形的面，不能确定一定是正方体。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.e014",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "先看到一个面是正方形，再看到另一个面是长方形。这个物体是什么？"
+      },
+      "options": [
+        {
+          "text": "正方体"
+        },
+        {
+          "text": "长方体"
+        },
+        {
+          "text": "圆柱"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "正方体的 6 个面都是正方形，出现长方形的面就不是正方体；圆柱的面是圆，所以是长方体。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.e015",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个展开图中间一排有 4 个面，从左往右依次是 1、2、3、4 号。和 1 号面相对的是几号面？"
+      },
+      "options": [
+        {
+          "text": "2 号"
+        },
+        {
+          "text": "3 号"
+        },
+        {
+          "text": "4 号"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "1 号和 3 号隔着 2 号，折起来相对；2 号和 4 号也相对。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.e016",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个展开图中间一排有 4 个面，从左往右依次是甲、乙、丙、丁。和丁相对的是哪个面？"
+      },
+      "options": [
+        {
+          "text": "甲"
+        },
+        {
+          "text": "乙"
+        },
+        {
+          "text": "丙"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "丁和乙隔着丙，折起来相对。"
       },
       "source": {
         "origin": "original",

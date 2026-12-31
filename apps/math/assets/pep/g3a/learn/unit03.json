@@ -93,7 +93,8 @@
           "kps": [
             "math.g3.v1.u03.k003",
             "math.g3.v1.u03.k005"
-          ]
+          ],
+          "visual": "unitladder"
         },
         {
           "type": "method",
@@ -101,7 +102,8 @@
           "kps": [
             "math.g3.v1.u03.k004",
             "math.g3.v1.u03.k005"
-          ]
+          ],
+          "visual": "rulerdraw"
         },
         {
           "type": "method",
@@ -194,7 +196,8 @@
           ],
           "kps": [
             "math.g3.v1.u03.k006"
-          ]
+          ],
+          "visual": "lenscale"
         },
         {
           "type": "method",
@@ -342,7 +345,8 @@
           "text": "点「动一动」，往天平里放物品，看克、千克用在哪些物体上。",
           "kps": [
             "math.g3.v1.u03.k008"
-          ]
+          ],
+          "visual": "balance"
         },
         {
           "type": "method",
@@ -351,7 +355,8 @@
             "math.g3.v1.u03.k008",
             "math.g3.v1.u03.k009",
             "math.g3.v1.u03.k013"
-          ]
+          ],
+          "visual": "massgroups"
         },
         {
           "type": "method",
@@ -367,6 +372,15 @@
           "kps": [
             "math.g3.v1.u03.k008",
             "math.g3.v1.u03.k010"
+          ],
+          "visual": "scaleface"
+        },
+        {
+          "type": "method",
+          "text": "质量小调查：用表格记下物品的名称和质量，一目了然。例如硬币约 6 克，一袋米约 5 千克，大卡车约 5 吨。",
+          "visual": "masstable",
+          "kps": [
+            "math.g3.v1.u03.k013"
           ]
         },
         {
@@ -435,6 +449,13 @@
         {
           "type": "method",
           "text": "大象和石头把船压到同一位置，它们一样重：等量的等量相等。",
+          "kps": [
+            "math.g3.v1.u03.k011"
+          ]
+        },
+        {
+          "type": "method",
+          "text": "再把石头一块一块称出来，把质量加起来，就是大象的质量。总量等于各部分的和。",
           "kps": [
             "math.g3.v1.u03.k011"
           ]

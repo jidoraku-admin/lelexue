@@ -3,7 +3,7 @@
     "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
     "subject": "math",
     "unit": "第 2 单元 混合运算（人教版三年级上册，书页 6–19）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 74 题（k004 9 题，k008 11 题；MA-74 增 2.15 方案选择 2 题），不依赖图片"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 74 题（k004 9 题，k008 11 题；MA-74 增 2.15 方案选择 2 题），不依赖图片；漏讲补缺（MA-300）：新增 4 题（i075、i076、i077、i078）"
   },
   "items": [
     {
@@ -3327,6 +3327,186 @@
       },
       "explanation": {
         "text": "先算两种各花多少钱：8 × 4 = 32，6 × 4 = 24，再算差：32 − 24 = 8（元）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.i075",
+      "legacyId": "math.g3.v1.u02.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 3,
+      "stem": {
+        "text": "算 (2 + 3 × 4) ÷ 7，括号里先算什么？"
+      },
+      "options": [
+        {
+          "text": "2 + 3"
+        },
+        {
+          "text": "3 × 4"
+        },
+        {
+          "text": "4 ÷ 7"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：括号里既有乘又有加，也是先乘后加。"
+      },
+      "explanation": {
+        "text": "括号里有乘有加，先算乘法 3 × 4 = 12，再算 2 + 12 = 14。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.i076",
+      "legacyId": "math.g3.v1.u02.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 3,
+      "stem": {
+        "text": "(2 + 3 × 4) ÷ 7 = ？"
+      },
+      "options": [
+        {
+          "text": "2"
+        },
+        {
+          "text": "5"
+        },
+        {
+          "text": "14"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先算括号里的，括号里先乘后加。"
+      },
+      "explanation": {
+        "text": "括号里 3 × 4 = 12，2 + 12 = 14，14 ÷ 7 = 2。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.i077",
+      "legacyId": "math.g3.v1.u02.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 3,
+      "stem": {
+        "text": "(20 − 4 × 3) ÷ 2 = ？"
+      },
+      "options": [
+        {
+          "text": "4"
+        },
+        {
+          "text": "8"
+        },
+        {
+          "text": "24"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：括号里先算 4 × 3。"
+      },
+      "explanation": {
+        "text": "括号里 4 × 3 = 12，20 − 12 = 8，8 ÷ 2 = 4。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.i078",
+      "legacyId": "math.g3.v1.u02.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 3,
+      "stem": {
+        "text": "100 − (6 + 4 × 5) = ？"
+      },
+      "options": [
+        {
+          "text": "74"
+        },
+        {
+          "text": "50"
+        },
+        {
+          "text": "80"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先算括号，括号里先乘后加。"
+      },
+      "explanation": {
+        "text": "括号里 4 × 5 = 20，6 + 20 = 26，100 − 26 = 74。"
       },
       "source": {
         "origin": "original",
