@@ -71,6 +71,7 @@ import 'slices/unit_story_page.dart';
 import 'package:shared/story_film/story_film_widgets.dart';
 
 import 'slices/lesson_lights.dart';
+import 'slices/lesson_picture.dart';
 import 'slices/recipe/recipe_page.dart';
 import 'content/sort_loader.dart';
 import 'content/step_flow_adapter.dart';
@@ -1847,21 +1848,26 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
 
   /// 本课场景图（没有本课图退回单元图），没有就 null。
   Widget? _sceneOf(ChemistryLesson lesson) {
-    final m = RegExp(r'^u0?(\d+)\.l(\d+)$').firstMatch(lesson.id);
+    final own = chemLessonPicture(context, lesson.id);
+    if (own != null) return own;
+    final m = RegExp(r'^u0?(\d+)\.').firstMatch(lesson.id);
     if (m == null) return null;
-    final u = int.parse(m.group(1)!);
-    return SceneAssets.lesson('chemistry', u, int.parse(m.group(2)!)) ??
-        SceneAssets.unit('chemistry', u, alignment: const Alignment(0.7, 0));
+    return SceneAssets.unit(
+      'chemistry',
+      int.parse(m.group(1)!),
+      alignment: const Alignment(0.7, 0),
+    );
   }
 
-  /// 课卡左图：本课图，没有就用本单元场景图；电脑上放大。都没有才用图标块。
+  /// 课卡左图：本课情景图，没有就用本单元场景图；电脑上放大。都没有才用图标块。
   Widget _lessonThumb(int n, ChemistryLesson lesson) {
     final wide = MediaQuery.sizeOf(context).width >= kTemplateWideBreakpoint;
-    final m = RegExp(r'\.l(\d+)$').firstMatch(lesson.id);
     final img =
-        (m == null
-            ? null
-            : SceneAssets.lesson('chemistry', n, int.parse(m.group(1)!))) ??
+        chemLessonPicture(
+          context,
+          lesson.id,
+          alignment: const Alignment(0.6, 1),
+        ) ??
         SceneAssets.unit('chemistry', n, alignment: const Alignment(0.75, 0.7));
     if (img == null) {
       return LessonCard.iconBlock('chemistry', Icons.science_rounded);
@@ -1895,13 +1901,14 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     ChemistryUnitGate gate,
   ) {
     final n = unit.unit;
-    final m = RegExp(r'\.l(\d+)$').firstMatch(lesson.id);
     final art = LessonStepsLayout.artImage(
       'chemistry',
-      m == null
-          ? SceneAssets.unit('chemistry', n)
-          : SceneAssets.lesson('chemistry', n, int.parse(m.group(1)!)) ??
-                SceneAssets.unit('chemistry', n),
+      chemLessonPicture(
+            context,
+            lesson.id,
+            alignment: Alignment.bottomCenter,
+          ) ??
+          SceneAssets.unit('chemistry', n),
       key: Key('chem-lesson-art-${lesson.id}'),
     );
     return FutureBuilder<Map<int, _PlayEntries>>(

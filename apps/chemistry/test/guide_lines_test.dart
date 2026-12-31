@@ -45,11 +45,12 @@ void main() {
     expect(find.text('向导：慢慢看题，选一个你觉得对的答案。'), findsOneWidget);
     expect(find.text('向导：$guideOpeningLine'), findsNothing);
 
-    // 第一题答错：方法提示和出错台词才出现。
+    // 第一题答错：只留一句出错台词（不再叠一句与做题无关的开场白）。
     await tester.tap(find.text('乙'));
     await tester.pump();
-    expect(find.text('向导：$guideOpeningLine'), findsOneWidget);
+    expect(find.text('向导：$guideOpeningLine'), findsNothing);
     expect(find.byKey(const Key('guide-wrong')), findsOneWidget);
+    expect(find.textContaining('向导：'), findsOneWidget);
     await tester.tap(find.text('下一题'));
     await tester.pump();
 
@@ -80,7 +81,7 @@ void main() {
     expect(find.text('向导：$unit2OpeningLine'), findsNothing);
     await tester.tap(find.text('乙'));
     await tester.pump();
-    expect(find.text('向导：$unit2OpeningLine'), findsOneWidget);
+    expect(find.text('向导：$unit2OpeningLine'), findsNothing);
     await tester.tap(find.text('下一题'));
     await tester.pump();
     await tester.tap(find.text('丙'));

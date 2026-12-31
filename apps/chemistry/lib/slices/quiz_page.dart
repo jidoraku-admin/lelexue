@@ -414,7 +414,6 @@ class _QuizPageState extends State<QuizPage> {
     final last = _index + 1 >= _queue.length;
     final narrow = !practiceIsWide(context);
     final maxText = narrow ? MediaQuery.sizeOf(context).height * 0.26 : 220.0;
-    final opening = widget.guideOpening ?? guideOpeningLine;
     final next = LxButton.primary(
       key: const Key('quiz-next'),
       label: last ? '查看结果' : '下一题',
@@ -470,27 +469,14 @@ class _QuizPageState extends State<QuizPage> {
             ),
             if (!right) ...[
               const SizedBox(height: 4),
-              // 方法提示放在答错之后（作答前不提示）。
-              Wrap(
-                spacing: 16,
-                children: [
-                  Text(
-                    '向导：$opening',
-                    key: const Key('guide-opening'),
-                    style: TextStyle(
-                      fontSize: narrow ? 13 : 14,
-                      color: LxColors.text,
-                    ),
-                  ),
-                  Text(
-                    '向导：${widget.experiment ? guideWrongLine : '看看上面的解释，找到这道题的关键，下次就能答对。'}',
-                    key: const Key('guide-wrong'),
-                    style: TextStyle(
-                      fontSize: narrow ? 13 : 14,
-                      color: LxColors.text,
-                    ),
-                  ),
-                ],
+              // 答错后只留一句向导（作答前不提示方法）。
+              Text(
+                '向导：${widget.experiment ? guideWrongLine : '看看上面的解释，找到这道题的关键，下次就能答对。'}',
+                key: const Key('guide-wrong'),
+                style: TextStyle(
+                  fontSize: narrow ? 13 : 14,
+                  color: LxColors.text,
+                ),
               ),
             ],
             if (_linked && !right && _wrongRun >= 2)

@@ -463,7 +463,7 @@ void main() {
       find.byKey(const Key('chem-lesson-u01.l2-light-practice')),
       findsOneWidget,
     );
-    expect(find.text('闯 未亮'), findsWidgets);
+    expect(lightOff('u01.l2', 'challenge'), findsWidgets);
     await tester.tap(challenge);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('recipe-tier-basic')));
@@ -479,6 +479,6 @@ void main() {
       tester,
       find.byKey(const Key('chem-lesson-u01.l2-light-challenge')),
     );
-    expect(find.text('闯 已亮'), findsOneWidget);
+    expect(lightOn('u01.l2', 'challenge'), findsOneWidget);
   });
 }

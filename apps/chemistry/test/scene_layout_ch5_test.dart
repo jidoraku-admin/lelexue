@@ -83,7 +83,7 @@ void main() {
       expect(tester.getSize(find.byKey(const Key('chem-unit-1-thumb'))), const Size(88, 52));
     });
 
-    testWidgets('课页 $w：舞台 + 目标，页头只一处「第 N / M 屏」', (tester) async {
+    testWidgets('课页 $w：舞台 + 目标，页头只一处「第 N / M 题」', (tester) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -101,22 +101,18 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(find.byKey(const Key('learn-stage')), findsOneWidget);
-      expect(find.byKey(const Key('learn-text')), findsOneWidget);
-      expect(find.textContaining('第 1 / 3 屏'), findsOneWidget);
+      // 学页由 main 的学页舞台版面接管（情景图/舞台 + 页头进度只一处）。
+      expect(
+        find.byKey(const Key('learn-stage')).evaluate().length +
+            find.byKey(const Key('learn-illustration')).evaluate().length,
+        1,
+      );
+      expect(find.textContaining('第 1 / 3 题'), findsOneWidget);
       expect(find.text('课题1 物质的变化和性质'), findsWidgets);
       expect(find.byKey(const Key('learn-next')), findsOneWidget);
-      if (w >= 960) {
-        expect(find.byKey(const Key('learn-side')), findsOneWidget);
-        expect(find.byKey(const Key('learn-goal-side')), findsOneWidget);
-        expect(find.byKey(const Key('learn-goal')), findsNothing);
-        // 题目、图、按钮同屏：下一屏按钮完整在屏内。
-        final b = tester.getRect(find.byKey(const Key('learn-next')));
-        expect(b.bottom, lessThanOrEqualTo(size.height));
-      } else {
-        expect(find.byKey(const Key('learn-side')), findsNothing);
-        expect(find.byKey(const Key('learn-goal')), findsOneWidget);
-      }
+      // 下一屏按钮完整在屏内。
+      final b = tester.getRect(find.byKey(const Key('learn-next')));
+      expect(b.bottom, lessThanOrEqualTo(size.height));
       expect(tester.takeException(), isNull);
     });
   }

@@ -51,10 +51,10 @@ void main() {
         1,
         reason: '有场景图的课出场景图，否则出主插画',
       );
-      expect(find.text('第 1 / 2 屏'), findsOneWidget);
+      expect(find.text('第 1 / 2 题'), findsOneWidget);
       await tester.tap(find.byKey(const Key('learn-next')));
       await tester.pumpAndSettle();
-      expect(find.text('第 2 / 2 屏'), findsOneWidget);
+      expect(find.text('第 2 / 2 题'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

@@ -253,3 +253,14 @@ Future<void> _tapTile(WidgetTester tester, Finder tile) async {
   );
   await tester.pumpAndSettle();
 }
+
+/// 「学/练/闯」灯：亮是实心灯泡，没亮是空心灯泡（灯旁只写「学」「练」「闯」，不再写「未亮」）。
+Finder lightOn(String lessonId, String key) => find.descendant(
+  of: find.byKey(Key('chem-lesson-$lessonId-light-$key')),
+  matching: find.byIcon(Icons.lightbulb_rounded),
+);
+
+Finder lightOff(String lessonId, String key) => find.descendant(
+  of: find.byKey(Key('chem-lesson-$lessonId-light-$key')),
+  matching: find.byIcon(Icons.lightbulb_outline_rounded),
+);

@@ -64,7 +64,7 @@ void main() {
     expect(missing, isEmpty);
   });
 
-  for (final size in const [Size(390, 1400), Size(1280, 1400)]) {
+  for (final size in const [Size(390, 844), Size(1280, 800)]) {
     testWidgets('u01.l1 每屏有喇叭可点 ${size.width.toInt()}', (tester) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
@@ -101,8 +101,6 @@ void main() {
         ),
       );
       await tester.pump();
-      // 讲解卡默认就是展开的（产品规则：课页第一屏讲解默认展开），不用再点。
-      await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('丙一句描述'), findsNothing);
       expect(find.textContaining('点下面的演示'), findsWidgets);
       await tester.tap(find.byKey(const Key('learn-explain-speak')));

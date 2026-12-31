@@ -151,7 +151,7 @@ class LessonLights extends StatelessWidget {
             Wrap(
               spacing: 6,
               children: [
-                for (var i = 0; i < practiceMissing.length; i++)
+                for (var i = 0; i < practiceMissing.length && i < 3; i++)
                   ActionChip(
                     key: Key('chem-lesson-$lessonId-missing-$i'),
                     label: Text(
@@ -161,6 +161,15 @@ class LessonLights extends StatelessWidget {
                     onPressed: practiceMissing[i].onTap,
                   ),
               ],
+            ),
+          if (practiceMissing.length > 3)
+            Text(
+              '还有 ${practiceMissing.length - 3} 个，先练上面这几个',
+              key: Key('chem-lesson-$lessonId-missing-more'),
+              style: const TextStyle(
+                fontSize: 12,
+                color: LxColors.textSecondary,
+              ),
             ),
         ] else if (showNeed &&
             !challenged &&
