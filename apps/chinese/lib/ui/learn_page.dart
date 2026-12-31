@@ -20,7 +20,9 @@ import '../domain/lesson_learn.dart';
 import '../domain/option_shuffle.dart';
 import 'char_card_view.dart';
 import 'lesson_art.dart';
+import '../data/explain_loader.dart' show filmClock, lessonFilmSegment;
 import '../feedback_entry.dart';
+import 'unit_explain_page.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
@@ -34,6 +36,7 @@ class LearnPage extends StatefulWidget {
     this.startScreen = 0,
     this.onSpeak,
     this.explain,
+    this.segments = const [],
     this.backendFactory,
     this.cardQuiz,
     this.cardClaimed = false,
@@ -51,6 +54,9 @@ class LearnPage extends StatefulWidget {
 
   /// CH-88：本课讲解（共通讲解播放器）；为空时不显示讲解块。缺片时播放器自动显示文字讲解。
   final ExplainLesson? explain;
+
+  /// 本课要点所在的单元园地片段（口语交际、习作等）；本课要点页给入口，点开才播。
+  final List<ExplainLesson> segments;
 
   /// 讲解成片的播放后端工厂；缺省不播片（打开失败即走文字讲解兜底）。
   final StoryFilmBackendFactory? backendFactory;
@@ -206,6 +212,60 @@ class _LearnPageState extends State<LearnPage> {
     });
   }
 
+  /// 本屏配了本课成片片段（古诗三首每首一屏）：给「看这一段讲解」入口，点开才播放。
+  List<Widget> _screenFilm(LearnScreen s) {
+    final f = s.film;
+    if (f == null) return const [];
+    final seg = lessonFilmSegment(
+      widget.explain,
+      id: 'l${widget.lesson.lesson}-screen-$_i',
+      title: f.title,
+      startSec: f.startSec,
+      endSec: f.endSec,
+    );
+    if (seg == null) return const [];
+    return [
+      const SizedBox(height: 12),
+      _segmentButton(
+        key: ValueKey('learn-film-$_i'),
+        seg: seg,
+        label: '看这一段讲解：${f.title}',
+        range: '${filmClock(f.startSec)}～${filmClock(f.endSec)}',
+      ),
+    ];
+  }
+
+  /// 点开一段讲解片（课里的单元园地片段、古诗每首的讲解）；不自动播放。
+  Widget _segmentButton({
+    required Key key,
+    required ExplainLesson seg,
+    required String label,
+    String? range,
+  }) {
+    final c = seg.playableClip ?? (seg.clips.isEmpty ? null : seg.clips.first);
+    final r =
+        range ??
+        (c != null && c.hasRange && c.start != null && c.end != null
+            ? '${filmClock(c.start!.inMilliseconds / 1000)}～${filmClock(c.end!.inMilliseconds / 1000)}'
+            : null);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: OutlinedButton.icon(
+        key: key,
+        icon: const Icon(Icons.play_circle_outline),
+        label: Text(r == null ? label : '$label（$r）'),
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => UnitExplainPage(
+              lesson: seg,
+              backendFactory: widget.backendFactory ?? _noBackend,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _body() {
     if (_isSummary) {
       return Column(
@@ -224,6 +284,12 @@ class _LearnPageState extends State<LearnPage> {
                 '• $p',
                 style: const TextStyle(fontSize: 16, color: LxColors.text),
               ),
+            ),
+          for (var k = 0; k < widget.segments.length; k++)
+            _segmentButton(
+              key: ValueKey('learn-segment-$k'),
+              seg: widget.segments[k],
+              label: widget.segments[k].title,
             ),
           ..._cardQuizBody(),
         ],
@@ -281,6 +347,7 @@ class _LearnPageState extends State<LearnPage> {
             ),
           ],
         ),
+        ..._screenFilm(s),
         ..._visual(s),
         if (widget.lesson.cardsFor(s).isNotEmpty) ...[
           const SizedBox(height: 12),
