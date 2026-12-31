@@ -7,7 +7,8 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
-import 'package:shared/exam.dart' show ExamScope, ExamSpec, ExamSync;
+import 'package:shared/exam.dart'
+    show ExamHistoryStore, ExamScope, ExamSpec, ExamSync;
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/lesson_lamps.dart';
@@ -16,6 +17,8 @@ import 'package:shared/progress/resume_target.dart';
 import 'package:shared/widgets/widgets.dart'
     show
         LessonCard,
+        VolumeDoneCard,
+        settlementStars,
         LessonPhaseNav,
         LessonScaffold,
         LessonStepsLayout,
@@ -44,6 +47,7 @@ import 'exam/chinese_exam_sync.dart';
 import 'domain/chinese_growth.dart';
 import 'domain/chinese_progress.dart';
 import 'domain/unit_data.dart';
+import 'ui/chinese_settlement.dart' show ChineseSettlementHook;
 import 'ui/lesson_lights.dart';
 import 'ui/subject_scene.dart';
 import 'ui/unit_thumb.dart';
@@ -785,6 +789,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
         if (_growth.totalXp == 0 && _growth.states.isEmpty) _growth = g;
       });
       _applyResume(toc);
+      _loadFinalScore();
       await _pullMerge();
     }();
   }
@@ -963,6 +968,50 @@ class _ChineseEntryState extends State<ChineseEntry> {
     if (widget.masterySender != null) _publisher.flush();
   }
 
+  /// 期末考试最近一次成绩（没考过为 null）：给「本册学完啦」卡显示成绩与「换题重考」。
+  int? _finalScore;
+
+  Future<void> _loadFinalScore() async {
+    try {
+      final spec = await loadChineseExamSpec(
+        edition: widget.edition,
+        volume: widget.volume,
+      );
+      final h = await ExamHistoryStore(
+        storage: widget.storage ?? ProgressStorageHolder.current,
+        subject: SubjectCode.chinese,
+        userId: widget.userId,
+        bookId: spec.bookId,
+      ).load(const ExamScope.final_());
+      final score = h.combinedScore ?? h.latest?.score;
+      if (mounted && score != _finalScore) setState(() => _finalScore = score);
+    } catch (_) {}
+  }
+
+  /// 整册的课都学完、练到 1★（闯不计）：「本册学完啦」卡出现的条件。
+  bool _volumeDone(ChineseUnitData data) {
+    final toc = _toc;
+    if (toc == null) return false;
+    for (final u in toc.unitNumbers) {
+      final n = toc.lessonsOf(u).length;
+      if (n == 0 || _completedIn(u, u == _unit ? data : null) < n) return false;
+    }
+    return true;
+  }
+
+  Widget _volumeDoneCard() => Padding(
+    padding: const EdgeInsets.only(bottom: 16),
+    child: VolumeDoneCard(
+      subject: 'chinese',
+      message: '本册学完啦！休息一下，看看远处吧。',
+      examLabel: '去期末考试',
+      onExam: () => _openExam(const ExamScope.final_(), '期末考试'),
+      score: _finalScore,
+      scoreLabel: _finalScore == null ? null : '期末考试 $_finalScore 分',
+      retakeLabel: '换题重考',
+    ),
+  );
+
   /// 考试：本课是否「学」过且「练」过（≈2★）。
   bool _lessonReadyForExam(int unit, int lesson) {
     final done = _done[unit] ?? const <String>{};
@@ -1011,6 +1060,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
           _loadRounds(ref.unit);
         },
       );
+      _loadFinalScore();
     } catch (_) {
       _lampHint('考试题暂时读不到，稍后再试');
     }
@@ -1056,8 +1106,19 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ),
   ];
 
-  void _push(Widget page) =>
-      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+  void _push(Widget page) {
+    // 课内玩法：结算页出现时记「这一课单局最佳星」；退出后恢复。
+    final unit = _unit;
+    final lesson = _lesson;
+    final previous = ChineseSettlementHook.onSettled;
+    if (lesson != null) {
+      ChineseSettlementHook.onSettled = (firstTry, total) =>
+          _recordBestStars(unit, lesson, firstTry, total);
+    }
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => page))
+        .whenComplete(() => ChineseSettlementHook.onSettled = previous);
+  }
 
   /// 练习页：有本课学习数据时顶部带「先去学」，点后进学习关（学完回到练习页）。
   void _pushPractice(int lesson, Widget page) {
@@ -1339,9 +1400,25 @@ class _ChineseEntryState extends State<ChineseEntry> {
     return min;
   }
 
-  int _lessonStarsOf(ChineseUnitData data, int lesson) => lessonStars([
-    for (final s in chineseLessonSteps) _lessonStepStars(data, lesson, s),
-  ]);
+  /// 课卡星：单局最佳星（与结算页同一算法），旧用户取旧聚合星与最佳星较大者，只升不降。
+  int _lessonStarsOf(ChineseUnitData data, int lesson) => lessonBestStars(
+    _done[_unit] ?? const <String>{},
+    lesson,
+    cumulative: lessonStars([
+      for (final s in chineseLessonSteps) _lessonStepStars(data, lesson, s),
+    ]),
+  );
+
+  /// 课内某一局结算：记下这一课最好的一次得星（只增不减）。
+  void _recordBestStars(int unit, int lesson, int firstTry, int total) {
+    final stars = settlementStars(firstTry, total);
+    if (stars <= 0) return;
+    final done = _done[unit] ?? const <String>{};
+    for (var s = 3; s >= stars; s--) {
+      if (done.contains(lessonBestStarKey(lesson, s))) return;
+    }
+    _complete(unit, 'best$stars', lesson: lesson);
+  }
 
   Widget _stepButton(
     String step,
@@ -1420,7 +1497,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
           chineseLessonSteps.any(
             (s) => _lessonStepStars(data, lesson, s) >= 1,
           ) ||
-          lessonPracticeDone(done, lesson),
+          lessonPracticeDone(done, lesson) ||
+          lessonBestStars(done, lesson, cumulative: 0) >= 1,
       hasChallenge: _storiesOfLesson(_unit, lesson).isNotEmpty,
       challenged:
           _storiesOfLesson(_unit, lesson).isNotEmpty &&
@@ -1670,7 +1748,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
     for (final l in _toc!.lessonsOf(unit)) {
       final practiced = unit == _unit && data != null
           ? _lessonLamps(data, l.no).practiced
-          : lessonPracticeDone(done, l.no);
+          : lessonPracticeDone(done, l.no) ||
+                lessonBestStars(done, l.no, cumulative: 0) >= 1;
       if (lessonCompleted(
         learned: lessonLearned(done, l.no),
         practiced: practiced,
@@ -1973,7 +2052,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                       SentenceFillPage(
                         unitTitle: chineseUnitLabel(_unit),
                         knowledge: _pointName(garden.garden),
-                        title: '${garden.garden} · 练习',
+                        title: garden.garden,
                         hint: '读一读题目，选出正确的答案',
                         config: cfg,
                         onExit: () => Navigator.of(context).maybePop(),
@@ -2012,7 +2091,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                       SentenceFillPage(
                         unitTitle: chineseUnitLabel(_unit),
                         lessonName: _lessonLabel(_unit, l.lesson),
-                        title: '课后题要点 · 第 ${l.lesson} 课',
+                        title: '课后题要点',
                         hint: '读一读题目，选出正确的答案',
                         config: cfg,
                         onComplete: () => _complete(
@@ -2565,6 +2644,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       ...notice,
+                      if (_volumeDone(data)) _volumeDoneCard(),
                       _subjectBanner(data),
                       const SizedBox(height: 16),
                       unitHeading,

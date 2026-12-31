@@ -87,7 +87,7 @@ void main() {
       expect(find.text('读一读题目，选出正确的答案'), findsWidgets);
       expect(find.textContaining('填进空缺处'), findsNothing);
       var attempt = 0;
-      while (find.byKey(const ValueKey('session-summary')).evaluate().isEmpty &&
+      while (find.byKey(const ValueKey('sf-settlement')).evaluate().isEmpty &&
           attempt < 400) {
         final cont = find.byKey(const ValueKey('feedback-continue'));
         if (cont.evaluate().isNotEmpty) {
@@ -104,7 +104,7 @@ void main() {
         await t.tap(opts.at(attempt++ % n));
         await t.pumpAndSettle();
       }
-      expect(find.byKey(const ValueKey('session-summary')), findsOneWidget);
+      expect(find.byKey(const ValueKey('sf-settlement')), findsOneWidget);
     });
   }
 }
