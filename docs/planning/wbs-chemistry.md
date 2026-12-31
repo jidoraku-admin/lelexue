@@ -634,6 +634,7 @@
 | C-IN-350 | 重查修补 | 「学」页配图第四批（第一到三单元）：加热高锰酸钾制取氧气并用排水法收集的装置（u02.l3 第 3 屏，装好、加热、收集、收工四步，按通行规范画法：试管口略向下、铁夹夹在离管口约三分之一处、管口一团棉花、导管刚露出橡胶塞、外焰加热、先移出导管再熄灯）；装置细节待对课本图，见 docs/product/chemistry-learn-figures-verify.md | figures/u02、figures_u1_3.dart；learn_figures_kmno4_test | 无 | 化学-880 | 12/31 | 12/31 | 进行中（PR #9024） | 无 | 并行 | 化学 | 待估 |
 | C-IN-348 | 重查修补 | 「学」页配图第三批（第一到三单元）：常见元素符号配对（u03.l3 第 4 屏，课本表 3-3 的 17 个元素，每组 6 个，配对对了变绿、错了提示）；依据见 docs/product/chemistry-learn-figures.md | figures/u03、figures_u1_3.dart；learn_figures_batch3_test | 无 | 化学-878 | 12/31 | 12/31 | 进行中（PR #9020） | 无 | 并行 | 化学 | 待估 |
 | C-IN-347 | 重查修补 | 化学「学」页配音接入（共通 PackagedNarrationClips，同物理 PH-IN-223）：按原文指纹找打包 mp3，没有退回设备朗读（念法）；清单先留空，录音交付后再登记 | learn/learn_speaker.dart、learn_narration_backend.dart；assets/narration/chemistry/；test/learn_narration_clips_test.dart；docs/data/narration/chemistry-narration.json | 无 | 化学-879 | 12/31 | 12/31 | 进行中（PR #9026） | 无 | 并行 | 化学 | 待估 |
+| C-IN-349 | 重查修补 | 化学「学」页配音登记：287 条录音（未经真人听过）放进 assets/narration/chemistry/ 并登记 manifest；讲解卡朗读按录音原稿；加指纹对照测试 | assets/narration/chemistry/；learn/learn_page.dart；test/learn_narration_fingerprints_test.dart | C-IN-347 | 化学-881 | 12/31 | 12/31 | 进行中（PR #9030） | 无 | 并行 | 化学 | 待估 |
 | C-RV-310 | 审核与合并 | 审核 | C-IN-310 产出审核（决定 0094：对照本行要求逐条核对，须有修前修后与测试输出） | 化学-841 | 12/31 | 1/2 | 未开始 | C-IN-310 | 与其他审核泳道并行 | 总监（审核） | 待估 |
 
 ## 待裁定事项（化学本地编号）

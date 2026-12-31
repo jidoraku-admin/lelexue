@@ -146,7 +146,9 @@ class _LearnPageState extends State<LearnPage> {
             Align(
               alignment: Alignment.centerRight,
               child: _speak(
-                '${script.what}。${script.why}。${script.demo}',
+                // 朗读原稿（e.script），不是屏上换成「点下面的演示」的那句：配音按原稿指纹录制，
+                // 换了字就对不上，只能退回设备朗读。
+                '${e.script.what}。${e.script.why}。${e.script.demo}',
                 key: const Key('learn-explain-speak'),
               ),
             ),

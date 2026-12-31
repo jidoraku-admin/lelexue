@@ -1,7 +1,7 @@
 name: PR Flutter 检查
 
 # 每个 PR 的新 head 上运行 flutter analyze 与 flutter test，结果以评论附在 PR 上。
-# 只测改动涉及的包；改动 packages/shared 时测全部。
+# 只测改动涉及的包；改动 packages/shared 时测全部（按包拆成并行作业 test，汇总作业仍叫 flutter，供审核与合并脚本识别）。
 on:
   pull_request:
     types: [opened, synchronize, reopened]
@@ -16,11 +16,93 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  flutter:
-    # 按作业分流到 Lisa 自托管运行器：仓库变量 SELF_HOSTED_JOBS 为逗号分隔、无空格的清单（本作业的名字是 flutter），
-    # 命中的作业用 [self-hosted, lelexue]，其余照旧托管；清空变量即全部退回托管。fork 的 PR 一律托管。
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      pkgs: ${{ steps.pk.outputs.pkgs }}
+      matrix: ${{ steps.pk.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: 找出需要测试的包
+        id: pk
+        env:
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          CH=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "$SHA")
+          ALL="apps/hub apps/chinese apps/english apps/math apps/physics apps/chemistry packages/shared"
+          if echo "$CH" | grep -qE '^(packages/shared/|\.github/workflows/pr-flutter-checks\.yml$)'; then PKGS="$ALL"; else
+            PKGS=""
+            for d in $ALL; do echo "$CH" | grep -q "^$d/" && PKGS="$PKGS $d" || true; done
+            case " $PKGS " in *" apps/chinese "*|*" apps/english "*|*" apps/math "*|*" apps/physics "*|*" apps/chemistry "*) case " $PKGS " in *" apps/hub "*) ;; *) PKGS="apps/hub $PKGS";; esac;; esac
+            # 改了任何学科 assets（题库、考试题、音标等数据），加跑 packages/shared（缺字、字体覆盖测试在那里；#8866 曾因此漏测）
+            if echo "$CH" | grep -Eq '^apps/(chinese|english|math|physics|chemistry)/assets/'; then case " $PKGS " in *" packages/shared "*) ;; *) PKGS="$PKGS packages/shared";; esac; fi
+          fi
+          PKGS=$(echo $PKGS | xargs)
+          echo "pkgs=$PKGS" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(python3 -c 'import json,sys;print(json.dumps({"pkg":sys.argv[1].split()}))' "$PKGS")" >> "$GITHUB_OUTPUT"
+          echo "测试包：${PKGS:-无}"
+
+  test:
+    # 每个包一个并行作业；analyze、test、Web 洗牌测试都照旧全跑，只是不再串行。
+    needs: plan
+    if: needs.plan.outputs.pkgs != ''
     runs-on: ${{ (contains(format(',{0},', vars.SELF_HOSTED_JOBS), ',flutter,') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","lelexue"]') || 'ubuntu-latest' }}
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: ${{ runner.environment == 'github-hosted' }}
+      - name: 资源目录必须登记进 pubspec
+        run: |
+          pip install pyyaml >/dev/null 2>&1 || true
+          # 脚本取 main 上的版本：PR 分支若还没合并 main，自己的 checkout 里没有它
+          git fetch -q --depth=1 origin main
+          git show FETCH_HEAD:scripts/check_pubspec_assets.py > "$RUNNER_TEMP/check_pubspec_assets.py"
+          python3 "$RUNNER_TEMP/check_pubspec_assets.py" ${{ matrix.pkg }}
+      - name: analyze 与 test
+        id: run
+        run: |
+          d="${{ matrix.pkg }}"; OUT="$RUNNER_TEMP/result.txt"; : > "$OUT"; FAIL=0
+          echo "===== $d =====" | tee -a "$OUT"
+          ( cd "$d" && flutter pub get && flutter analyze lib test && flutter test ) >> "$OUT" 2>&1 || { FAIL=1; echo "FAILED: $d" | tee -a "$OUT"; }
+          # S-69-c：洗牌在 Web（dart2js）与 VM 序列须一致，只在 Web 平台跑洗牌相关测试以控制耗时。
+          T=""
+          [ -d "$d/test/web_platform" ] && T="$T test/web_platform"
+          [ -f "$d/test/option_shuffle_web_test.dart" ] && T="$T test/option_shuffle_web_test.dart"
+          [ "$d" = "packages/shared" ] && T="$T test/question/choice_shuffle_test.dart"
+          if [ -n "$T" ]; then
+            echo "--- web $d:$T" | tee -a "$OUT"
+            ( cd "$d" && flutter test --platform chrome $T ) >> "$OUT" 2>&1 || { FAIL=1; echo "WEB FAILED: $d" | tee -a "$OUT"; }
+          fi
+          echo "$FAIL" > "$RUNNER_TEMP/fail.txt"
+          mkdir -p "$RUNNER_TEMP/out"; cp "$OUT" "$RUNNER_TEMP/out/result.txt"; cp "$RUNNER_TEMP/fail.txt" "$RUNNER_TEMP/out/fail.txt"
+          exit $FAIL
+      - name: 上传结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/out
+          if-no-files-found: ignore
+
+  # 汇总作业：名字必须保持 flutter（审核队列与自动合并脚本按此名识别）。
+  flutter:
+    needs: [plan, test]
+    if: always()
+    runs-on: ${{ (contains(format(',{0},', vars.SELF_HOSTED_JOBS), ',flutter,') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","lelexue"]') || 'ubuntu-latest' }}
+    timeout-minutes: 30
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PR: ${{ github.event.pull_request.number }}
@@ -30,74 +112,19 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
-
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: ${{ runner.environment == 'github-hosted' }}
-
-      - name: 找出需要测试的包
-        id: pk
-        run: |
-          set -euo pipefail
-          CH=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "$SHA")
-          ALL="apps/hub apps/chinese apps/english apps/math apps/physics apps/chemistry packages/shared"
-          if echo "$CH" | grep -q '^packages/shared/'; then PKGS="$ALL"; else
-            PKGS=""
-            for d in $ALL; do echo "$CH" | grep -q "^$d/" && PKGS="$PKGS $d" || true; done
-            # 改了任何学科 app，都要加跑 apps/hub（五科首页/入口联测在 hub 里，换册 PR 曾因此漏测）
-            case " $PKGS " in *" apps/chinese "*|*" apps/english "*|*" apps/math "*|*" apps/physics "*|*" apps/chemistry "*) case " $PKGS " in *" apps/hub "*) ;; *) PKGS="apps/hub $PKGS";; esac;; esac
-            # 改了任何学科 assets（题库、考试题、音标等数据），加跑 packages/shared（缺字、字体覆盖测试在那里；#8866 曾因此漏测）
-            if echo "$CH" | grep -Eq '^apps/(chinese|english|math|physics|chemistry)/assets/'; then case " $PKGS " in *" packages/shared "*) ;; *) PKGS="$PKGS packages/shared";; esac; fi
-          fi
-          echo "pkgs=$(echo $PKGS | xargs)" >> "$GITHUB_OUTPUT"
-          echo "测试包：${PKGS:-无}"
-
-      - name: 资源目录必须登记进 pubspec
-        if: steps.pk.outputs.pkgs != ''
-        run: |
-          pip install pyyaml >/dev/null 2>&1 || true
-          # 检查脚本取 main 上的版本：PR 分支若还没合并 main，自己的 checkout 里没有这个脚本
-          git fetch -q --depth=1 origin main
-          git show FETCH_HEAD:scripts/check_pubspec_assets.py > "$RUNNER_TEMP/check_pubspec_assets.py"
-          python3 "$RUNNER_TEMP/check_pubspec_assets.py" ${{ steps.pk.outputs.pkgs }}
-
-      - name: analyze 与 test
-        id: run
-        if: steps.pk.outputs.pkgs != ''
-        run: |
-          : > "$RUNNER_TEMP/result.txt"
-          FAIL=0
-          for d in ${{ steps.pk.outputs.pkgs }}; do
-            echo "===== $d =====" | tee -a "$RUNNER_TEMP/result.txt"
-            ( cd "$d" && flutter pub get && flutter analyze lib test && flutter test ) >> "$RUNNER_TEMP/result.txt" 2>&1 || { FAIL=1; echo "FAILED: $d" | tee -a "$RUNNER_TEMP/result.txt"; }
-          done
-          exit $FAIL
-
-      # S-69-c：洗牌在 Web（dart2js）与 VM 序列须一致，只在 Web 平台跑洗牌相关测试以控制耗时。
-      # packages/shared 的 choice_shuffle_test、各科 test/web_platform、英语 option_shuffle_web_test。
-      - name: Web 平台洗牌测试
-        id: web
-        if: steps.pk.outputs.pkgs != ''
-        run: |
-          set -uo pipefail
-          FAIL=0
-          echo "===== web 平台洗牌测试 =====" >> "$RUNNER_TEMP/result.txt"
-          for d in ${{ steps.pk.outputs.pkgs }}; do
-            T=""
-            [ -d "$d/test/web_platform" ] && T="$T test/web_platform"
-            [ -f "$d/test/option_shuffle_web_test.dart" ] && T="$T test/option_shuffle_web_test.dart"
-            [ "$d" = "packages/shared" ] && T="$T test/question/choice_shuffle_test.dart"
-            [ -z "$T" ] && continue
-            echo "--- $d:$T" | tee -a "$RUNNER_TEMP/result.txt"
-            ( cd "$d" && flutter test --platform chrome $T ) >> "$RUNNER_TEMP/result.txt" 2>&1 || { FAIL=1; echo "WEB FAILED: $d" | tee -a "$RUNNER_TEMP/result.txt"; }
-          done
-          exit $FAIL
-
-      # S-76-f：任何 apps/ 或 packages/ 的改动都跑「禁止依赖 Google 地址」扫描测试（扫描全仓库 lib），
-      # 否则只改学科 app 时不会触发 packages/shared 的测试。
+      - name: 取各包结果
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/all
+      # S-76-f：任何 apps/ 或 packages/ 的改动都跑「禁止依赖 Google 地址」扫描测试（扫描全仓库 lib）。
       - name: Google 依赖扫描
         id: gscan
+        continue-on-error: true
         run: |
           set -uo pipefail
           CH=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "$SHA")
@@ -106,32 +133,45 @@ jobs:
           else
             echo "无 apps/packages 改动，跳过"
           fi
-
-      - name: 把结果附到 PR
+      - name: 汇总并附到 PR
+        id: sum
         if: always()
         run: |
           set -uo pipefail
-          STATUS="${{ steps.run.outcome }}"
-          WEB="${{ steps.web.outcome }}"
-          PKGS="${{ steps.pk.outputs.pkgs }}"
+          PKGS="${{ needs.plan.outputs.pkgs }}"
+          TEST="${{ needs.test.result }}"
+          PLAN="${{ needs.plan.result }}"
+          if [ "$PLAN" != success ]; then STATUS=failure
+          elif [ -z "$PKGS" ]; then STATUS=skipped
+          else STATUS=$TEST; fi
+          # 每个包的结果文件都必须在、且 fail=0，缺了也算失败（防止某个作业没跑完被漏掉）
+          if [ -n "$PKGS" ]; then
+            N=$(echo $PKGS | wc -w); GOT=$(find "$RUNNER_TEMP/all" -name fail.txt 2>/dev/null | wc -l)
+            BAD=$(find "$RUNNER_TEMP/all" -name fail.txt -exec grep -L '^0$' {} + 2>/dev/null | wc -l)
+            if [ "$GOT" != "$N" ] || [ "$BAD" != 0 ]; then STATUS=failure; fi
+          fi
+          [ "${{ steps.gscan.outcome }}" = failure ] && STATUS=failure
           if [ -z "$PKGS" ]; then BODY="本次改动不涉及 Flutter 包，未运行测试。head: $SHA"
           else
-            TAIL=$(tail -c 6000 "$RUNNER_TEMP/result.txt" 2>/dev/null || echo "无输出")
+            # 失败信息优先：先列出各包的 FAILED 行和失败用例（[E]），再接各包输出末尾，避免被 Web 测试的浏览器日志淹没
+            FAILS=$(for f in $(find "$RUNNER_TEMP/all" -name result.txt | sort); do grep -hE '^(FAILED|WEB FAILED):|\[E\]|Some tests failed|^Error:|error •' "$f" | head -20; done | head -c 2500 || true)
+            TAIL=$(echo "$FAILS"; echo ----; for f in $(find "$RUNNER_TEMP/all" -name result.txt | sort); do tail -c 800 "$f"; echo; done)
+            TAIL=$(echo "$TAIL" | head -c 6000)
             BODY="## Flutter 检查（head \`$SHA\`）
           - 测试包：$PKGS
           - 结论：$STATUS
-          - Web 平台洗牌测试：$WEB
+          - Web 平台洗牌测试：含在各包作业内（失败则结论为 failure）
 
-          <details><summary>输出（末尾 6000 字节）</summary>
+          <details><summary>输出（各包末尾，合计末尾 6000 字节）</summary>
 
           \`\`\`
           $TAIL
           \`\`\`
           </details>"
           fi
-          # 贴评论失败（如仓库 GITHUB_TOKEN 每小时额度耗尽）不影响检查结论：结论只看上一步测试结果
           for TRY in 1 2 3; do
             gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$BODY" >/dev/null && break
             echo "贴结果评论失败（第 $TRY 次），稍后重试。"; sleep $((TRY * 20))
           done
-          exit 0
+          echo "status=$STATUS" >> "$GITHUB_OUTPUT"
+          [ "$STATUS" = success ] || [ "$STATUS" = skipped ]
