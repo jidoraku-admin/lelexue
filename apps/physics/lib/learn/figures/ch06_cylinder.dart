@@ -177,7 +177,7 @@ class _DisplacementState extends State<Ch06DisplacementFigure> {
       c,
       'V1',
       Offset(140, y1 + 11),
-      size: 13,
+      size: 14.5,
       color: kCh06Accent,
       bold: true,
     );
@@ -185,12 +185,12 @@ class _DisplacementState extends State<Ch06DisplacementFigure> {
       c,
       'V2',
       Offset(164, y2),
-      size: 13,
+      size: 14.5,
       color: kCh06Accent,
       bold: true,
     );
-    drawLabel(c, '放入前', const Offset(62, 250), size: 13);
-    drawLabel(c, '放入后', const Offset(234, 250), size: 13);
+    drawLabel(c, '放入前', const Offset(62, 250), size: 14.5);
+    drawLabel(c, '放入后', const Offset(234, 250), size: 14.5);
   }
 
   @override
@@ -291,7 +291,7 @@ class _SightState extends State<Ch06CylinderSightFigure> {
       c,
       kSights[_sight].$1,
       Offset(eyeX + 15, eye.dy + 20),
-      size: 13,
+      size: 14.5,
       bold: true,
     );
   }
@@ -385,8 +385,8 @@ class _SceneState extends State<Ch06MeasureSceneFigure> {
       numbers: false,
     );
     c.restore();
-    drawLabel(c, '天平：测质量 m', const Offset(112, 168), size: 13);
-    drawLabel(c, '量筒：测体积 V', const Offset(262, 168), size: 13);
+    drawLabel(c, '天平：测质量 m', const Offset(112, 168), size: 14.5);
+    drawLabel(c, '量筒：测体积 V', const Offset(262, 168), size: 14.5);
   }
 
   @override

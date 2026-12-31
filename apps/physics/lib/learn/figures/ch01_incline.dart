@@ -255,7 +255,7 @@ class _InclinePainter extends CustomPainter {
         canvas,
         '路程 s：用什么量？',
         Offset(x(45), 19),
-        size: 13,
+        size: 14.5,
         bold: true,
         color: LxColors.brandEdge,
       );
@@ -272,7 +272,7 @@ class _InclinePainter extends CustomPainter {
         '滑到底的时间 t：用什么测？',
         Offset(w, 4),
         align: 1,
-        size: 13,
+        size: 14.5,
         bold: true,
         color: kFigBlue,
       );

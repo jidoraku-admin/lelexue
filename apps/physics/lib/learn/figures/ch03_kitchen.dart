@@ -45,7 +45,7 @@ void _drop(Canvas c, double x, double y, double r) {
 
 void _tag(Canvas c, Offset o, String s, bool on) {
   c.drawCircle(o, 11, fill(on ? cHeat : cSoft));
-  label(c, s, o.dx, o.dy, size: 13, bold: true, color: Colors.white);
+  label(c, s, o.dx, o.dy, size: 14.5, bold: true, color: Colors.white);
 }
 
 /// 斜着揭开的锅盖，内壁挂水珠。左端 a、右端 b。
