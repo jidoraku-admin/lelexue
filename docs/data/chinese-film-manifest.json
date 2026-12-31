@@ -2,7 +2,7 @@
   "version": 1,
   "edition": "tongbian",
   "volume": "g3a",
-  "note": "CH-145 成片清单（0086：成片存对象存储，仓库只登记清单）。状态只有「已定稿」「待片」；已定稿必须带 version、带版本号或哈希的 file、captions 字幕文件（与片子同名的 WebVTT，播放器默认不显示，决定 0095）、reviewedBy/reviewedAt（都须是非空字符串）；待片这些字段为 null，页面走文字讲解兜底。按决定 0095 第 4 条，语文讲解片与数学、英语、物理、化学一致，凭自查定稿放行：reviewedBy 写固定标记「自查定稿，未经真人签字」（不是人名，不代填真人签名），reviewedAt 写定稿日期 2026-12-26 占位，这是定稿日期，不是真人审核时间；正式对外上线前仍须真人看过（S-45-z，0078 第 1 条）。讲解片一课一部，文件放在 films/ch/，文件名带 sha256 前 8 位与版本，来源与体积登记在 docs/data/media/chinese-SOURCES.md。各课是否已接以本文件逐条状态为准。导读、园地等单元级讲解片语文页面暂无入口，未登记（unit1Clips 仍为待片）。换版本只改本文件。",
+  "note": "CH-145 成片清单（0086：成片存对象存储，仓库只登记清单）。状态只有「已定稿」「待片」；已定稿必须带 version、带版本号或哈希的 file、captions 字幕文件（与片子同名的 WebVTT，播放器默认不显示，决定 0095）、reviewedBy/reviewedAt（都须是非空字符串）；待片这些字段为 null，页面走文字讲解兜底。按决定 0095 第 4 条，语文讲解片与数学、英语、物理、化学一致，凭自查定稿放行：reviewedBy 写固定标记「自查定稿，未经真人签字」（不是人名，不代填真人签名），reviewedAt 写定稿日期 2026-12-26 占位，这是定稿日期，不是真人审核时间；正式对外上线前仍须真人看过（S-45-z，0078 第 1 条）。讲解片一课一部，文件放在 films/ch/，文件名带 sha256 前 8 位与版本，来源与体积登记在 docs/data/media/chinese-SOURCES.md。各课是否已接以本文件逐条状态为准。导读、园地等单元级讲解片登记在 unitFilms（单元页入口）；课里要点所在的园地片段登记在 lessonSegments（课页入口，按起止秒播）。换版本只改本文件。",
   "lessons": [
     {
       "lessonNo": 1,
@@ -494,33 +494,26 @@
     }
   ],
   "unit1Clips": {
-    "note": "第一单元用按课分的片：导读、第1～3课（见 lessons）、园地篇；《会说话的种子坡》讲解片停用，不登记、不播放。",
+    "note": "第一单元用按课分的片：第1～3课（见 lessons）；导读、园地篇已定稿，登记在 unitFilms；《会说话的种子坡》讲解片停用，不登记、不播放。",
     "retired": [
       "会说话的种子坡"
-    ],
-    "clips": [
-      {
-        "clipId": "ch.explain.u1-guide",
-        "title": "导读",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
-      },
-      {
-        "clipId": "ch.explain.u1-garden",
-        "title": "园地篇",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
-      }
     ]
   },
+  "lessonSegments": [
+    {"lesson": 3, "unit": 1, "clipId": "ch.unit.ch-u1-garden-01", "title": "口语交际：讲讲自己的暑假", "startSec": 5.6, "endSec": 29.4},
+    {"lesson": 3, "unit": 1, "clipId": "ch.unit.ch-u1-garden-01", "title": "习作：猜猜他是谁", "startSec": 29.4, "endSec": 72.8},
+    {"lesson": 7, "unit": 2, "clipId": "ch.unit.ch-u2-garden-01", "title": "习作：写日记", "startSec": 4.2, "endSec": 34.2},
+    {"lesson": 10, "unit": 3, "clipId": "ch.unit.ch-u3-garden-01", "title": "口语交际：讲名字的故事", "startSec": 4.5, "endSec": 30.8},
+    {"lesson": 10, "unit": 3, "clipId": "ch.unit.ch-u3-garden-01", "title": "习作：续写故事", "startSec": 30.8, "endSec": 59.9},
+    {"lesson": 12, "unit": 4, "clipId": "ch.unit.ch-u4-garden-01", "title": "咬、咽、嚼等表示动作的字", "startSec": 138.9, "endSec": 166.3},
+    {"lesson": 13, "unit": 4, "clipId": "ch.unit.ch-u4-garden-01", "title": "习作：编童话", "startSec": 14.6, "endSec": 77.8},
+    {"lesson": 15, "unit": 5, "clipId": "ch.unit.ch-u5-garden-01", "title": "习作：写观察", "startSec": 147.4, "endSec": 183.2},
+    {"lesson": 19, "unit": 6, "clipId": "ch.unit.ch-u6-garden-01", "title": "习作：这儿真美", "startSec": 14.0, "endSec": 64.5},
+    {"lesson": 22, "unit": 7, "clipId": "ch.unit.ch-u7-garden-01", "title": "口语交际：谈身边的小事", "startSec": 12.8, "endSec": 58.5},
+    {"lesson": 22, "unit": 7, "clipId": "ch.unit.ch-u7-garden-01", "title": "习作：我有一个想法", "startSec": 58.5, "endSec": 93.9},
+    {"lesson": 26, "unit": 8, "clipId": "ch.unit.ch-u8-garden-01", "title": "口语交际：请教", "startSec": 10.9, "endSec": 69.4},
+    {"lesson": 26, "unit": 8, "clipId": "ch.unit.ch-u8-garden-01", "title": "习作：那次经历真难忘", "startSec": 69.4, "endSec": 128.4}
+  ],
   "unitFilms": [
     {
       "unit": 1,
