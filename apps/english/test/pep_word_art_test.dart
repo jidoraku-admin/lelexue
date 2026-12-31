@@ -45,7 +45,17 @@ const _words = [
   'go', 'zoo', 'giraffe', 'fast', //
   'school', 'garden', 'us', 'them', 'sea', 'draw', //
   'old', 'year', 'oclock', 'cut', 'eat', 'colour',
+  'run', 'swim', 'sleep', 'turn_around', 'jump', 'touch',
 ];
+
+/// 2026-12-31 换成成套的新小图（512×512 jpg，缩到 256 后嵌进 SVG，路径与索引不变）；
+/// 这些词的图允许含位图，体积放宽到 16KB，其余词仍是纯矢量。
+const _rasterWords = {
+  'grandmother', 'grandma', 'grandfather', 'grandpa', 'mother', 'mum', //
+  'dad', 'father', 'uncle', 'brother', 'boy', 'sing', 'happy_birthday', //
+  'cut', 'eat', 'run', 'swim', 'sleep', 'turn_around', //
+  'sister', 'aunt', 'cousin', 'jump', 'touch',
+};
 
 void main() {
   final dir = Directory('assets/art/pep/words');
@@ -59,8 +69,13 @@ void main() {
       expect(s.trimRight().endsWith('</svg>'), isTrue, reason: w);
       expect(s.contains('viewBox="0 0 256 256"'), isTrue, reason: w);
       expect(s.contains('<text'), isFalse, reason: '$w 不得含文字');
-      expect(s.contains('<image'), isFalse, reason: '$w 不得嵌位图');
-      expect(f.lengthSync() < 8 * 1024, isTrue, reason: '$w 过大');
+      final raster = _rasterWords.contains(w);
+      expect(s.contains('<image'), raster, reason: '$w 嵌位图与否与清单不符');
+      expect(
+        f.lengthSync() < (raster ? 16 : 8) * 1024,
+        isTrue,
+        reason: '$w 过大',
+      );
     }
   });
 
