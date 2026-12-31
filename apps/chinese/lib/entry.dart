@@ -350,6 +350,7 @@ class ChineseEntry extends StatefulWidget {
     this.unitLearnLoader,
     this.explainLoader,
     this.unitFilmLoader,
+    this.lessonSegmentLoader,
     this.storyFilmBackendFactory,
   });
 
@@ -358,6 +359,9 @@ class ChineseEntry extends StatefulWidget {
 
   /// 单元级讲解片（导读、园地、习作）；测试可注入。
   final Future<Map<int, List<ExplainLesson>>> Function()? unitFilmLoader;
+
+  /// 课里的单元园地片段（口语交际、习作等要点所在的那一段）；缺省读成片清单。
+  final Future<Map<int, List<ExplainLesson>>> Function()? lessonSegmentLoader;
 
   /// 单元故事片播放后端（CH-78；缺省用 video_player，测试可注入假后端）。
   final StoryFilmBackendFactory? storyFilmBackendFactory;
@@ -500,6 +504,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
   /// CH-88：课号 → 讲解（共通讲解播放器数据）；读不到为空表，学习页不显示讲解块。
   Map<int, ExplainLesson> _explain = const {};
   Map<int, List<ExplainLesson>> _unitFilms = const {};
+  Map<int, List<ExplainLesson>> _lessonSegments = const {};
 
   void _loadLearn(int unit) {
     if (_learn.containsKey(unit)) return;
@@ -542,6 +547,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       lesson: l,
       startScreen: startScreen,
       explain: _explain[lesson],
+      segments: _lessonSegments[lesson] ?? const [],
       backendFactory:
           widget.storyFilmBackendFactory ?? VideoPlayerStoryFilmBackend.new,
       onSpeak: CharVoice.ready ? _charVoice.play : null,
@@ -690,6 +696,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
             () => loadChineseUnitFilms(null, widget.edition, widget.volume))()
         .then((m) {
           if (mounted) setState(() => _unitFilms = m);
+        }, onError: (_) {});
+    (widget.lessonSegmentLoader ??
+            () => loadChineseLessonSegments(
+              null,
+              widget.edition,
+              widget.volume,
+            ))()
+        .then((m) {
+          if (mounted) setState(() => _lessonSegments = m);
         }, onError: (_) {});
     widget.tocLoader().then(
       _onToc,
@@ -980,7 +995,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
   /// 打开单元测试、期中、期末：读 spec 与题库，算还差几课，不锁死（全解锁恒开放）。
   Future<void> _openExam(ExamScope scope, String title) async {
     try {
-      final spec = await loadChineseExamSpec(edition: widget.edition, volume: widget.volume);
+      final spec = await loadChineseExamSpec(
+        edition: widget.edition,
+        volume: widget.volume,
+      );
       final unitIds = [for (final u in spec.unitsIn(scope)) u.unitId];
       final bank = await loadChineseExamBank(unitIds, volume: widget.volume);
       var remaining = 0;
@@ -1021,15 +1039,16 @@ class _ChineseEntryState extends State<ChineseEntry> {
     }
   }
 
-  Widget _examButton(Key key, String label, ExamScope scope, String title) => Padding(
-    padding: const EdgeInsets.only(right: 8, bottom: 8),
-    child: LxButton.secondary(
-      key: key,
-      label: label,
-      expand: false,
-      onPressed: () => _openExam(scope, title),
-    ),
-  );
+  Widget _examButton(Key key, String label, ExamScope scope, String title) =>
+      Padding(
+        padding: const EdgeInsets.only(right: 8, bottom: 8),
+        child: LxButton.secondary(
+          key: key,
+          label: label,
+          expand: false,
+          onPressed: () => _openExam(scope, title),
+        ),
+      );
 
   /// 单元页末尾：本单元的单元测试，以及期中、期末。
   List<Widget> _examEntries(int unit) => [
@@ -1042,8 +1061,18 @@ class _ChineseEntryState extends State<ChineseEntry> {
           ExamScope.unit('u${unit.toString().padLeft(2, '0')}'),
           '第 $unit 单元 单元测试',
         ),
-        _examButton(const ValueKey('open-midterm-exam'), '期中考试', const ExamScope.midterm(), '期中考试'),
-        _examButton(const ValueKey('open-final-exam'), '期末考试', const ExamScope.final_(), '期末考试'),
+        _examButton(
+          const ValueKey('open-midterm-exam'),
+          '期中考试',
+          const ExamScope.midterm(),
+          '期中考试',
+        ),
+        _examButton(
+          const ValueKey('open-final-exam'),
+          '期末考试',
+          const ExamScope.final_(),
+          '期末考试',
+        ),
       ],
     ),
   ];

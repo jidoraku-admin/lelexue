@@ -149,6 +149,104 @@ Map<int, List<ExplainLesson>> parseUnitFilms(Map<String, dynamic>? manifest) {
   return out;
 }
 
+/// 秒数显示成 m:ss（片段入口上的起止提示）。
+String filmClock(double sec) {
+  final t = sec.round();
+  return '${t ~/ 60}:${(t % 60).toString().padLeft(2, '0')}';
+}
+
+/// 从整部片里截一段做成讲解（只放起止秒之间）。文字兜底只有一句说明，不含课本原文。
+/// [file] 为整部片的文件；没有 [file]、起止不成立或审核信息不全时返回 null。
+ExplainLesson? explainSegment({
+  required String id,
+  required String title,
+  required String? file,
+  required String? reviewedBy,
+  required String? reviewedAt,
+  required double startSec,
+  required double endSec,
+}) {
+  if (file == null || file.trim().isEmpty || endSec <= startSec) return null;
+  return ExplainLesson.tryFromJson({
+    'lessonId': id,
+    'title': title,
+    'script': {
+      'what': '这一段讲「$title」。',
+      'why': '先看这一段，再回到课里练，心里更有数。',
+      'demo': '边看边想，看不明白可以暂停、重看。',
+    },
+    'clips': [
+      {
+        'id': id,
+        'lessonId': id,
+        'scriptPath': '',
+        'videoPath': file,
+        'reviewedBy': reviewedBy,
+        'reviewedAt': reviewedAt,
+        'durationSec': (endSec - startSec).round(),
+        'startSec': startSec,
+        'endSec': endSec,
+      },
+    ],
+  });
+}
+
+/// 本课讲解片里的一段（如古诗三首，每首一屏）；本课没有已定稿的片时返回 null。
+ExplainLesson? lessonFilmSegment(
+  ExplainLesson? base, {
+  required String id,
+  required String title,
+  required double startSec,
+  required double endSec,
+}) {
+  final c = base?.playableClip;
+  if (c == null) return null;
+  return explainSegment(
+    id: id,
+    title: title,
+    file: c.videoPath,
+    reviewedBy: c.reviewedBy,
+    reviewedAt: c.reviewedAt?.toIso8601String(),
+    startSec: startSec,
+    endSec: endSec,
+  );
+}
+
+/// 清单 `lessonSegments` →「课号 → 本课要点所在的单元园地片段」。
+/// 每条用 `clipId` 找到 `unitFilms` 里已定稿的整部片，再取 startSec～endSec 一段；
+/// 找不到片、片未定稿或起止不成立的条目跳过，不进表。
+Map<int, List<ExplainLesson>> parseLessonSegments(
+  Map<String, dynamic>? manifest,
+) {
+  final films = <String, Map>{};
+  for (final f in (manifest?['unitFilms'] as List? ?? const [])) {
+    if (f is! Map || f['film'] is! Map) continue;
+    final e = f['film'] as Map;
+    if (_isFinalEntry(e) && e['clipId'] is String) {
+      films[e['clipId'] as String] = e;
+    }
+  }
+  final out = <int, List<ExplainLesson>>{};
+  for (final s in (manifest?['lessonSegments'] as List? ?? const [])) {
+    if (s is! Map || s['lesson'] is! int || s['title'] is! String) continue;
+    final e = films[s['clipId']];
+    final a = s['startSec'], b = s['endSec'];
+    if (e == null || a is! num || b is! num) continue;
+    final lesson = s['lesson'] as int;
+    final seg = explainSegment(
+      id: 'l$lesson-segment-${(out[lesson]?.length ?? 0) + 1}',
+      title: s['title'] as String,
+      file: e['file'] as String?,
+      reviewedBy: e['reviewedBy'] as String?,
+      reviewedAt: e['reviewedAt'] as String?,
+      startSec: a.toDouble(),
+      endSec: b.toDouble(),
+    );
+    if (seg != null) (out[lesson] ??= []).add(seg);
+  }
+  return out;
+}
+
 /// 成片清单的资源键。
 List<String> filmManifestAssetKeys({
   String edition = defaultChineseEdition,
@@ -178,6 +276,23 @@ Future<Map<int, ExplainLesson>> loadChineseExplain([
       return parseChineseExplain(
         jsonDecode(await b.loadString(key)) as Map<String, dynamic>,
         manifest: manifest,
+      );
+    } catch (_) {}
+  }
+  return const {};
+}
+
+/// 读取「课里的园地片段」；没有数据或读取失败时返回空表（课页只是没有这一栏）。
+Future<Map<int, List<ExplainLesson>>> loadChineseLessonSegments([
+  AssetBundle? bundle,
+  String edition = defaultChineseEdition,
+  String volume = defaultChineseVolume,
+]) async {
+  final b = bundle ?? rootBundle;
+  for (final key in filmManifestAssetKeys(edition: edition, volume: volume)) {
+    try {
+      return parseLessonSegments(
+        jsonDecode(await b.loadString(key)) as Map<String, dynamic>,
       );
     } catch (_) {}
   }
