@@ -14,6 +14,45 @@ import 'package:shared/widgets/widgets.dart'
         SettlementLearnedItem,
         settlementStars;
 
+/// 结算页出现时通知的回调（课内玩法用它记「这一课单局最佳星」，口径与结算页同一套 settlementStars）。
+/// 入口在打开课内玩法前设置，页面退出后恢复；不在课内时为空。
+class ChineseSettlementHook {
+  static void Function(int firstTryCorrect, int total)? onSettled;
+}
+
+/// 结算页挂上去：出现时（initState，一次）通知 [ChineseSettlementHook.onSettled]。
+class SettlementReport extends StatefulWidget {
+  const SettlementReport({
+    super.key,
+    required this.firstTryCorrect,
+    required this.total,
+    required this.child,
+  });
+  final int firstTryCorrect;
+  final int total;
+  final Widget child;
+
+  @override
+  State<SettlementReport> createState() => _SettlementReportState();
+}
+
+class _SettlementReportState extends State<SettlementReport> {
+  @override
+  void initState() {
+    super.initState();
+    final cb = ChineseSettlementHook.onSettled;
+    if (cb != null) {
+      // 不在构建期间改状态：下一帧再通知。
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => cb(widget.firstTryCorrect, widget.total),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
 /// 语文答题页答完后的结算：内容区自己滚动，按钮固定在底栏。
 ///
 /// [onReplay] 为空时（如分组中途）不放「再练」，只留 [onForward]。
@@ -39,26 +78,30 @@ Widget chineseSettlement({
     key: const ValueKey('settlement-replay'),
     onTap: onReplay ?? onForward,
   );
-  return Column(
-    key: key,
-    children: [
-      Expanded(
-        child: Builder(
-          builder: (context) => _body(
-            context,
-            firstTryCorrect: firstTryCorrect,
-            total: total,
-            rewardText: rewardText,
-            learned: learned,
-            learnedTitle: learnedTitle,
+  return SettlementReport(
+    firstTryCorrect: firstTryCorrect,
+    total: total,
+    child: Column(
+      key: key,
+      children: [
+        Expanded(
+          child: Builder(
+            builder: (context) => _body(
+              context,
+              firstTryCorrect: firstTryCorrect,
+              total: total,
+              rewardText: rewardText,
+              learned: learned,
+              learnedTitle: learnedTitle,
+            ),
           ),
         ),
-      ),
-      if (onReplay == null)
-        _SingleBar(forward: forward)
-      else
-        LessonBottomBar(reached: reached, replay: replay, forward: forward),
-    ],
+        if (onReplay == null)
+          _SingleBar(forward: forward)
+        else
+          LessonBottomBar(reached: reached, replay: replay, forward: forward),
+      ],
+    ),
   );
 }
 

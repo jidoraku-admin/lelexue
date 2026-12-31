@@ -110,12 +110,15 @@ void main() {
     expect(find.text('下一步'), findsOneWidget);
     expect(find.text('这一局学到了什么'), findsOneWidget);
     final first = data.questions.first;
-    await tester.ensureVisible(find.text(first.question));
-    await tester.tap(find.text(first.question));
-    await tester.pump();
-    expect(
-      find.text('答案：${first.options[first.answerIndex]}。'),
-      findsOneWidget,
+    // 题目和答案分两行写在同一条里：「题目\n答案：xxx」。
+    final item = find.text(
+      '${first.question}\n答案：${first.options[first.answerIndex]}',
     );
+    await tester.ensureVisible(item);
+    expect(item, findsOneWidget);
+    await tester.tap(item);
+    await tester.pump();
+    final why = (first.why?.isNotEmpty ?? false) ? first.why! : '再读一读短文，找找依据。';
+    expect(find.text(why), findsOneWidget);
   });
 }

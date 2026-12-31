@@ -20,6 +20,7 @@ import '../domain/match_session.dart';
 import 'match_page.dart' show fillWordBlank;
 import '../domain/streak.dart';
 import '../feedback_entry.dart';
+import 'chinese_settlement.dart' show SettlementReport;
 import 'learn_page.dart' show BackToLearnButton;
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
@@ -507,20 +508,29 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
           const SizedBox(height: 12),
           Expanded(
             child: _done
-                ? SettlementPanel(
-                    key: const ValueKey('session-result'),
-                    completed: true,
+                ? SettlementReport(
                     firstTryCorrect: total - _misses,
                     total: total,
-                    rewardText: _streak.summary(total),
-                    learned: _learnedItems(),
-                    onNext:
-                        widget.onExit ??
-                        () => Navigator.maybeOf(context)?.maybePop(),
-                    onReplay: () => setState(_begin),
-                    onBackToLesson:
-                        widget.onExit ??
-                        () => Navigator.maybeOf(context)?.maybePop(),
+                    child: SettlementPanel(
+                      key: const ValueKey('session-result'),
+                      completed: true,
+                      firstTryCorrect: total - _misses,
+                      total: total,
+                      rewardText:
+                          _streak
+                              .summary(total, firstTry: total - _misses)
+                              .isEmpty
+                          ? null
+                          : _streak.summary(total, firstTry: total - _misses),
+                      learned: _learnedItems(),
+                      onNext:
+                          widget.onExit ??
+                          () => Navigator.maybeOf(context)?.maybePop(),
+                      onReplay: () => setState(_begin),
+                      onBackToLesson:
+                          widget.onExit ??
+                          () => Navigator.maybeOf(context)?.maybePop(),
+                    ),
                   )
                 : _hasNextGroup
                 ? Center(

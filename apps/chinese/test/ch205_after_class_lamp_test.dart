@@ -84,7 +84,7 @@ void main() {
     await t.tap(go);
     await t.pumpAndSettle();
     var attempt = 0;
-    while (find.byKey(const ValueKey('session-summary')).evaluate().isEmpty &&
+    while (find.byKey(const ValueKey('sf-settlement')).evaluate().isEmpty &&
         attempt < 400) {
       final cont = find.byKey(const ValueKey('feedback-continue'));
       if (cont.evaluate().isNotEmpty) {
@@ -100,7 +100,7 @@ void main() {
       await t.tap(opts.at(attempt++ % opts.evaluate().length));
       await t.pumpAndSettle();
     }
-    expect(find.byKey(const ValueKey('session-summary')), findsOneWidget);
+    expect(find.byKey(const ValueKey('sf-settlement')), findsOneWidget);
     expect(
       lessonPracticeDone({lessonStepKey(1, chineseAfterClassStep)}, 1),
       isTrue,
@@ -122,10 +122,7 @@ void main() {
     );
     // 总监决定：做完该步骤即得 1★ 并记经验，hub 据此计已学。
     final g = await t.runAsync(
-      () => ChineseGrowthRepository(
-        storage,
-        userId: UserId('ch205-ac'),
-      ).load(),
+      () => ChineseGrowthRepository(storage, userId: UserId('ch205-ac')).load(),
     );
     expect(g!.states.values.any((s) => s.stars >= 1), isTrue);
     expect(g.totalXp, greaterThan(0));
