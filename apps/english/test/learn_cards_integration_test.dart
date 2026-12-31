@@ -59,8 +59,17 @@ void main() {
   testWidgets('从 main.dart 进入 Unit 1 地图可打开讲解卡页', (t) async {
     await t.pumpWidget(const LelexueEnglishApp());
     await pumpUntil(t, find.text('Unit 1 Making friends'));
+    await t.ensureVisible(find.text('Unit 1 Making friends'));
+    await t.pump();
     await t.tap(find.text('Unit 1 Making friends'));
     await t.pumpAndSettle(const Duration(seconds: 1));
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await t.ensureVisible(find.byKey(const ValueKey<String>('open-unit-overview')));
+    await t.pump();
     await t.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await pumpUntil(t, find.byKey(const ValueKey<String>('unit-menu')));
     await t.pumpAndSettle();
@@ -143,8 +152,17 @@ void main() {
   testWidgets('讲解卡页进入跟读：无麦克风权限时提示且不影响学习', (t) async {
     await t.pumpWidget(const LelexueEnglishApp());
     await pumpUntil(t, find.text('Unit 1 Making friends'));
+    await t.ensureVisible(find.text('Unit 1 Making friends'));
+    await t.pump();
     await t.tap(find.text('Unit 1 Making friends'));
     await t.pumpAndSettle(const Duration(seconds: 1));
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await t.ensureVisible(find.byKey(const ValueKey<String>('open-unit-overview')));
+    await t.pump();
     await t.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await pumpUntil(t, find.byKey(const ValueKey<String>('unit-menu')));
     await t.pumpAndSettle();

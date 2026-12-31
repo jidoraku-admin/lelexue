@@ -93,7 +93,13 @@ void main() {
     await t.pump(const Duration(milliseconds: 300));
   }
 
-  for (final size in const [Size(360, 640), Size(1280, 800), Size(1905, 840)]) {
+  for (final size in const [
+    Size(360, 640),
+    Size(390, 844),
+    Size(768, 1024),
+    Size(1280, 800),
+    Size(1905, 840),
+  ]) {
     testWidgets('课页 ${size.width.toInt()}：舞台卡、按钮可见、不溢出', (t) async {
       for (var screen = 0; screen < scripts[1]!.screens.length + 1; screen++) {
         await pumpLearn(t, size, screen);

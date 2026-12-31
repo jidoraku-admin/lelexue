@@ -50,6 +50,8 @@ void main() {
     expect(find.textContaining('一组'), findsOneWidget);
     expect(find.text('回到课'), findsOneWidget);
     expect(find.text('这一局学到了什么'), findsOneWidget);
+    await tester.ensureVisible(find.text('点开看').first);
+    await tester.pump();
     await tester.tap(find.text('点开看').first);
     await tester.pump();
     expect(find.text('收起'), findsOneWidget);

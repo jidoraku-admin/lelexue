@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '../feedback_entry.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -138,8 +140,11 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
       body: LayoutBuilder(
         builder: (context, box) {
           final wide = box.maxWidth >= 960;
-          // 矮屏（如 360×640）内容区只剩约 400 高：放不下才允许滚动，按钮仍固定在底部。
-          final compact = box.maxHeight < 470;
+          // 舞台卡真正可用的高 = 内容区高 − 右上「跳过」− 底栏（约 100）；放不下才允许滚动，
+          // 按钮仍固定在底部。手机窄屏（<600）情景句折行多（最长约 180 字要 17 行），
+          // 卡高固定会把下半内容挤成 0 并溢出，所以窄屏一律让卡内容自己撑高、整体可滚。
+          final compact =
+              box.maxHeight - 100 < 470 || (!wide && box.maxWidth < 600);
           final main = _stage(context, compact: compact, wide: wide);
           return Column(
             children: [
@@ -615,20 +620,13 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
       return Padding(
         key: const Key('learn-pictures'),
         padding: const EdgeInsets.only(top: 8, bottom: 12),
-        // 有限高时按剩余高度 [h] 等比缩小，课图 960×400 整张显示、不裁。
-        child: SizedBox(
-          height: h,
-          child: FittedBox(
-            fit: BoxFit.contain,
-            child: SizedBox(
-              width: 960,
-              child: LessonSceneImage(
-                key: const Key('learn-scene-image'),
-                lessonId: widget.script.lessonId,
-                learn: _index == 0,
-              ),
-            ),
-          ),
+        // 课图 960×400 整张显示、不裁：高度不超过剩余高 [h]，宽屏也不超过屏高的 34%
+        //（图下面的情景句和「下一屏」一眼可见）。
+        child: LessonSceneImage(
+          key: const Key('learn-scene-image'),
+          lessonId: widget.script.lessonId,
+          learn: _index == 0,
+          maxHeight: math.min(h, MediaQuery.sizeOf(context).height * 0.34),
         ),
       );
     }

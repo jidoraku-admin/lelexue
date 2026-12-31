@@ -111,8 +111,17 @@ void main() {
 
   Future<void> openUnit1(WidgetTester tester) async {
     await openApp(tester);
+    await tester.ensureVisible(find.text('Unit 1 Making friends'));
+    await tester.pump();
     await tester.tap(find.text('Unit 1 Making friends'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.byKey(const ValueKey<String>('open-unit-overview')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await waitFor(tester, find.text('认词关 1'));
     await tester.pumpAndSettle();
@@ -435,6 +444,13 @@ void main() {
     expect(afterRestart, isTrue, reason: '通过第 1 单元验收后第 2 单元应解锁');
     await tester.tap(find.text('Unit 2 Different families'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.byKey(const ValueKey<String>('open-unit-overview')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await waitFor(tester, find.text('认词关 1'));
     expect(find.text('完成上一单元的单元验收（90% 通过）后解锁本单元。'), findsNothing);

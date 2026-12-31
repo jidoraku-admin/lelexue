@@ -922,8 +922,9 @@ class _LessonListPageState extends State<LessonListPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ClipRRect(
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(20),
+              // 圆角与另四科课卡同一个值（LxTheme.cardRadius）。
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(LxTheme.cardRadius),
               ),
               child: AspectRatio(
                 aspectRatio: 960 / 400,
@@ -949,7 +950,7 @@ class _LessonListPageState extends State<LessonListPage> {
                           lesson.title,
                           style: const TextStyle(
                             fontFamily: LxTheme.fontFamily,
-                            fontSize: 26,
+                            fontSize: 24,
                             fontWeight: FontWeight.w800,
                             color: LxColors.text,
                           ),
@@ -959,6 +960,7 @@ class _LessonListPageState extends State<LessonListPage> {
                         stars > 0 ? '★' * stars : '☆☆☆',
                         key: ValueKey<String>('lesson-stars-${lesson.number}'),
                         style: TextStyle(
+                          fontFamily: LxTheme.fontFamily,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
                           color: stars > 0 ? LxColors.sun : LxColors.starOff,
@@ -979,7 +981,7 @@ class _LessonListPageState extends State<LessonListPage> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  _lights(d, lesson, scale: 1.3),
+                  _lights(d, lesson, scale: 1.15),
                 ],
               ),
             ),
@@ -1426,23 +1428,26 @@ class _LessonListPageState extends State<LessonListPage> {
 
   /// 三盏灯（学、玩、小测）：亮灯用图标与文字区分，不只靠颜色，静态不闪烁（0043）。
   Widget _lights(_Loaded d, Lesson lesson, {double scale = 1}) {
+    // 灯样式与共用模板 LessonLampRow 一致（图标 18、字 14、亮＝太阳色、灭＝星灭色、灯间距 12）；
+    // 英语的三盏灯叫「学/玩/小测」，没有小测的课只有两盏，LessonLampRow 固定三盏放不下，故自写。
     Widget lamp(String name, bool on) => Padding(
-      padding: EdgeInsets.only(right: 8 * scale),
+      padding: EdgeInsets.only(right: 12 * scale),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
             on ? Icons.lightbulb : Icons.lightbulb_outline,
             size: 18 * scale,
-            color: on ? LxColors.brandEdge : LxColors.textSecondary,
+            color: on ? LxColors.sun : LxColors.starOff,
             semanticLabel: on ? '$name 已完成' : '$name 未完成',
           ),
-          const SizedBox(width: 2),
+          SizedBox(width: 2 * scale),
           Text(
             name,
             style: TextStyle(
               fontFamily: LxTheme.fontFamily,
-              fontSize: 13 * scale,
+              fontSize: 14 * scale,
+              color: LxColors.textSecondary,
             ),
           ),
         ],
@@ -1722,6 +1727,7 @@ class _StepCard extends StatelessWidget {
                   child: Text(
                     trailing!,
                     style: TextStyle(
+                      fontFamily: LxTheme.fontFamily,
                       fontSize: 20,
                       fontWeight: FontWeight.w800,
                       color: LxColors.subjectColor('english'),
