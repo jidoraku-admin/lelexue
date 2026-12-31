@@ -22,6 +22,7 @@ import 'package:shared/game_kit/game_kit.dart';
 import '../domain/word_chain_session.dart';
 import 'learn_page.dart';
 import '../feedback_entry.dart';
+import 'reveal_on_show.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
@@ -171,10 +172,12 @@ class _WordChainPageState extends State<WordChainPage> {
     if (done && _last) return _settlement();
     final Widget? sheet;
     if (_wrongNow) {
-      sheet = FeedbackSheet.explain(
-        key: const ValueKey('chain-continue'),
-        message: _feedback,
-        onContinue: _continueAfterWrong,
+      sheet = RevealOnShow(
+        child: FeedbackSheet.explain(
+          key: const ValueKey('chain-continue'),
+          message: _feedback,
+          onContinue: _continueAfterWrong,
+        ),
       );
     } else if (done) {
       sheet = FeedbackSheet.correct(

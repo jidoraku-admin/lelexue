@@ -24,6 +24,7 @@ import 'package:shared/widgets/widgets.dart'
 import '../domain/streak.dart';
 import 'learn_page.dart';
 import '../feedback_entry.dart';
+import 'reveal_on_show.dart';
 import 'chinese_settlement.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
@@ -159,11 +160,13 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
                           // 讲解框在格子（题卡）下面、同宽，随内容滚动，按钮完整可见。
                           if (_wrongNow && !_engine.finished) ...[
                             const SizedBox(height: 16),
-                            FeedbackSheet.explain(
-                              key: const ValueKey('pick-feedback'),
-                              message: _feedback,
-                              onContinue: () =>
-                                  setState(() => _wrongNow = false),
+                            RevealOnShow(
+                              child: FeedbackSheet.explain(
+                                key: const ValueKey('pick-feedback'),
+                                message: _feedback,
+                                onContinue: () =>
+                                    setState(() => _wrongNow = false),
+                              ),
                             ),
                             const BackToLearnButton(kind: 'char'),
                           ],

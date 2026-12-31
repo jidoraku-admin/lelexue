@@ -18,6 +18,7 @@ import 'package:shared/widgets/widgets.dart'
 import '../domain/word_chain_session.dart';
 import 'word_road_board.dart';
 import '../feedback_entry.dart';
+import 'reveal_on_show.dart';
 import 'chinese_settlement.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
@@ -275,10 +276,12 @@ class _WordRoadPageState extends State<WordRoadPage> {
           const SizedBox(height: 8),
           // 讲解框在路板（题卡）下面、同宽，按钮完整可见。
           if (_bounce && !done)
-            FeedbackSheet.explain(
-              key: const ValueKey('road-bounce'),
-              message: '「$_lastWrong」里没有「${_round.start.key}」，接不上，弹回来了，换一张试试',
-              onContinue: () => setState(() => _bounce = false),
+            RevealOnShow(
+              child: FeedbackSheet.explain(
+                key: const ValueKey('road-bounce'),
+                message: '「$_lastWrong」里没有「${_round.start.key}」，接不上，弹回来了，换一张试试',
+                onContinue: () => setState(() => _bounce = false),
+              ),
             ),
           const SizedBox(height: 16),
           Wrap(

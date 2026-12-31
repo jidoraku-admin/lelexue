@@ -26,6 +26,7 @@ import '../domain/sentence_fill_session.dart';
 import 'chinese_settlement.dart';
 import 'learn_page.dart';
 import '../feedback_entry.dart';
+import 'reveal_on_show.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
@@ -170,10 +171,12 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
     final q = _session.current;
     final Widget? sheet;
     if (_wrongNow) {
-      sheet = FeedbackSheet.explain(
-        key: const ValueKey('sf-feedback-sheet'),
-        message: _feedback,
-        onContinue: _continue,
+      sheet = RevealOnShow(
+        child: FeedbackSheet.explain(
+          key: const ValueKey('sf-feedback-sheet'),
+          message: _feedback,
+          onContinue: _continue,
+        ),
       );
     } else if (_feedback != _hintIdle) {
       sheet = FeedbackSheet.correct(
