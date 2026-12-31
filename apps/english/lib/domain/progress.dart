@@ -412,7 +412,7 @@ class Progress {
           Level(
             id: remediationId,
             stage: Stage.remediation,
-            title: '补救关',
+            title: '补一补',
             questions: [
               for (final id in remediation)
                 if (index[id] != null) index[id]!,
