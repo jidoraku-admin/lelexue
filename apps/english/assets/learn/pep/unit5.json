@@ -17,7 +17,7 @@
         {"type": "pattern", "text": "课本开头的几个小活动：开篇页看图想一想，跟着 chant 和颜色歌说一说；猜一猜、查一查颜色，再跟着 chant 说一说颜色歌谣。是热身和游戏，不考。"},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "有人问 What colour is it?，天空是蓝色，应该说？", "options": ["It's blue.", "I like pink.", "What colour is it?"], "answer": 0, "replayScreen": 3}}
       ],
-      "keyPoints": ["blue 蓝，black 黑，white 白。", "orange 是橙红色。", "What colour is it? 它是什么颜色？", "回答用 It's ___.", "Red and blue make purple."]
+      "keyPoints": ["blue 蓝，green 绿，red 红。", "orange 是橙红色。", "What colour is it? 它是什么颜色？", "回答用 It's ___.", "Red and blue make purple."]
     },
     {
       "lessonId": "u5-b",
