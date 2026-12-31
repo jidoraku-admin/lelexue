@@ -97,9 +97,9 @@
         },
         {
           "type": "pattern",
-          "text": "想知道是什么动物，问 What's this? 回答用教材整句：It's a lion. It's an elephant.",
+          "text": "想知道是什么动物，问 What's this? 回答用教材整句：It's a lion. It's an elephant.（lion 的第一个音是辅音，前面用 a；elephant 的第一个音是元音，前面用 an。）",
           "words": [
-            "tiger",
+            "lion",
             "elephant"
           ]
         },
