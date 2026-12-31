@@ -143,7 +143,7 @@ void main() {
     test('熔点标尺按刻度落点，状态判断正确', () {
       for (final (_, m) in kLowMelt) {
         final f = (m - kRulerMin) / (kRulerMax - kRulerMin);
-        expect(meltRulerY(m), closeTo(268 - 240 * f, 1e-9));
+        expect(meltRulerY(m), closeTo(232 - 204 * f, 1e-9));
       }
       expect(meltPointLine(-50), '−50 ℃ 时：海波是固态，冰是固态，水银是固态，酒精是液态。');
       expect(meltPointLine(20), '20 ℃ 时：海波是固态，冰是液态，水银是液态，酒精是液态。');
