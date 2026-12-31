@@ -11,6 +11,7 @@ import '../data/english_assets.dart';
 import '../domain/learn_pictures.dart';
 import '../domain/learn_script.dart';
 import '../domain/phonics_split.dart';
+import 'learn_figures.dart';
 import 'lesson_scene_image.dart';
 import 'phonics_split_view.dart';
 
@@ -244,6 +245,15 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
 
   /// 每屏一排图（EN-T-702）：词图或本单元插图，没有只剩文字的屏。
   Widget _pictures(LearnScreen s) {
+    // 需要精确、带文字的图（对话气泡、思维导图、家庭树等）用代码画。
+    final figure = learnFigureFor(widget.script.lessonId, _index + 1);
+    if (figure != null) {
+      return Padding(
+        key: const Key('learn-pictures'),
+        padding: const EdgeInsets.only(top: 8, bottom: 12),
+        child: figure,
+      );
+    }
     final assets = learnPictureAssets(s, widget.script.lessonId);
     // 没有词图、只剩单元抽象小图的屏（第 1 屏场景屏、小活动屏）：改用本课课图。
     final onlyUnitArt = assets.length == 1 && assets.first.contains('/units/');
@@ -293,5 +303,5 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
 String _lessonTitle(String lessonId) {
   final m = RegExp(r'^u(\d+)-([a-z])$').firstMatch(lessonId);
   if (m == null) return '学习';
-  return 'Unit ${m.group(1)} · Lesson ${m.group(2)!.codeUnitAt(0) - 0x60}';
+  return 'U${m.group(1)} · Lesson ${m.group(2)!.codeUnitAt(0) - 0x60}';
 }
