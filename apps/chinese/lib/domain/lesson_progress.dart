@@ -67,3 +67,15 @@ bool lessonPracticeDone(Set<String> done, int lesson) => [
   ...chineseLessonSteps,
   chineseAfterClassStep,
 ].any((s) => done.contains(lessonStepKey(lesson, s)));
+
+/// 某课「单局最佳星」的事实键：`lesson<课>.best<星>`（与结算页同一口径 settlementStars，随进度上传）。
+String lessonBestStarKey(int lesson, int stars) => 'lesson$lesson.best$stars';
+
+/// 课卡显示的星（0–3）：单局最佳星；旧用户的旧值（[cumulative]，按知识点累计的聚合星）取较大者，只升不降。
+int lessonBestStars(Set<String> done, int lesson, {required int cumulative}) {
+  var best = cumulative.clamp(0, 3);
+  for (var s = 3; s > best; s--) {
+    if (done.contains(lessonBestStarKey(lesson, s))) return s;
+  }
+  return best;
+}

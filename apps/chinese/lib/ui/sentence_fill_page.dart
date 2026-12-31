@@ -86,13 +86,19 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
   /// 答错过的题（按题干），用于结算页的「一次答对」题数。
   final _missed = <String>{};
 
+  String get _summary => _streak.summary(
+    _session.total,
+    firstTry: _session.total - _missed.length,
+  );
+
   SentenceFillSession _newSession() => SentenceFillSession(widget.config);
 
   void _pick(int index) {
+    final asked = _session.current;
     setState(() {
       switch (_session.pick(index)) {
         case SentenceFillOutcome.correct:
-          _streak.hit();
+          _streak.hit(retry: asked != null && _missed.contains(asked.sentence));
           _wrongNow = false;
           _feedback = _session.isComplete ? '全部答完！' : _streak.decorate('对了！');
           if (_session.isComplete) widget.onComplete?.call();
@@ -202,11 +208,12 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
         onClose: onExit,
         body: Column(
           children: [
-            Text(
-              _streak.summary(_session.total),
-              key: const ValueKey('session-summary'),
-              style: const TextStyle(color: LxColors.text),
-            ),
+            if (_summary.isNotEmpty)
+              Text(
+                _summary,
+                key: const ValueKey('session-summary'),
+                style: const TextStyle(color: LxColors.text),
+              ),
             Expanded(
               child: chineseSettlement(
                 key: const ValueKey('sf-settlement'),
@@ -217,8 +224,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
                   for (final q in widget.config.questions)
                     if (_missed.contains(q.sentence))
                       SettlementLearnedItem(
-                        title:
-                            '错题：${q.sentence.replaceFirst('___', q.answer.prompt)}',
+                        title: '${q.sentence}\n答案：${q.answer.prompt}',
                         explanation: q.explain?.isNotEmpty == true
                             ? q.explain!
                             : (q.answer.hint?.isNotEmpty == true
@@ -244,7 +250,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
         kind: FeedbackTargetKind.game,
       ),
       phase: 1,
-      step: _session.solvedCount,
+      step: (_session.solvedCount + 1).clamp(1, _session.total),
       total: _session.total,
       onClose: onExit,
       body: PracticeCardLayout(
