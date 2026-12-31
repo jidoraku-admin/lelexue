@@ -317,20 +317,6 @@ class _LessonListPageState extends State<LessonListPage> {
                 script: script,
                 onComplete: done,
                 initialScreen: _screenIndexOf(script, startAt),
-                // 页头短课名「U1 · Lesson 1」：手机窄屏页头只占一行。
-                title:
-                    '${d.unit.code.replaceFirst('Unit ', 'U')} · ${lesson.title}',
-                unitLessons: [
-                  for (final l in lessonsOf(d.unit, banks: d.banks))
-                    LearnSideLesson(
-                      l.title,
-                      lessonLearned(d.progress, l, unit: d.unit),
-                    ),
-                ],
-                currentLesson: lessonsOf(
-                  d.unit,
-                  banks: d.banks,
-                ).indexWhere((l) => l.number == lesson.number),
               )
             : LearnCardsPage(content: content, onComplete: done),
       ),
@@ -802,6 +788,7 @@ class _LessonListPageState extends State<LessonListPage> {
           userId: UserId(userId ?? 'local'),
           storage: ProgressStorageHolder.current,
           readiness: readiness,
+          sync: EnglishSession.examSyncOf(context, spec),
           onExit: () => Navigator.of(ctx).pop(),
           onStudyLesson: (lessonId) {
             Navigator.of(ctx).pop();

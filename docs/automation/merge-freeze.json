@@ -1,6 +1,0 @@
-{
-  "until": "2026-12-30T20:35:00Z",
-  "reason": "#8860 合并前压住涉及 apps/ 与 packages/shared 的合并，避免它反复冲突；协调者定，合并后删本文件",
-  "allow_prs": [8860],
-  "paths": ["apps/", "packages/shared/"]
-}

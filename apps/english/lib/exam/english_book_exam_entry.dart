@@ -90,6 +90,7 @@ class _EnglishBookExamEntryState extends State<EnglishBookExamEntry> {
           userId: UserId(userId ?? 'local'),
           storage: ProgressStorageHolder.current,
           readiness: _readiness(spec, scope),
+          sync: EnglishSession.examSyncOf(context, spec),
           onExit: () => Navigator.of(ctx).pop(),
           onStudyLesson: (lessonId) {
             Navigator.of(ctx).pop();

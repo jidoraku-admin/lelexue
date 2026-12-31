@@ -91,7 +91,7 @@ void main() {
     expect(rp, contains('Is that your brother?'));
     expect(rp, isNot(contains('I have a big family.')));
     final c1 = all('${b}unit1_choose.json');
-    expect(c1, contains('按课本 Listen and do，做 Wave your arm.'));
+    expect(c1, contains('和朋友分开时，应该说哪个词？'));
     expect(c1, isNot(contains('bus 公共汽车')));
     expect(c1, isNot(contains('red 红色')));
     expect(

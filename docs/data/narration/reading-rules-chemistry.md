@@ -3,7 +3,7 @@
 由 `scripts/narration/export_narration.py` 按 `scripts/narration/reading_rules.py` 生成。
 核对办法：直接改 `reading_rules.py` 里的规则表，重跑脚本，本页和清单一起更新。
 
-共 287 条不同文字，17775 字。
+共 287 条不同文字，17786 字。
 
 ## 已用到的规则（次数，例子 → 读法）
 

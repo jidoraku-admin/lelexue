@@ -183,76 +183,56 @@ class _ExplainPageState extends State<ExplainPage> {
 
   @override
   Widget build(BuildContext context) {
-    // 与分屏学习页同一套页头（课名 + 学练闯），讲解是「学」的第一步，不另写进度。
-    return LessonScaffold(
-      subject: 'english',
-      title: lesson.title,
-      phase: 0,
-      onClose: () => Navigator.of(context).maybePop(),
-      report: englishReportButton(gameId: 'explain'),
-      body: !_canPlay
-          ? _screens(context)
-          : ExplainPlayer(
-              key: const Key('english-explain'),
-              lesson: lesson,
-              backendFactory: _backend,
-              onDone: () => Navigator.of(context).pop(true),
-            ),
+    final wide = MediaQuery.of(context).size.width > 800;
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('先听讲解'),
+        actions: [englishReportButton(gameId: 'explain')],
+      ),
+      body: LxContentFrame(
+        maxWidth: 960,
+        child: Padding(
+          padding: EdgeInsets.all(wide ? 32 : 16),
+          child: !_canPlay
+              ? _screens(context)
+              : ExplainPlayer(
+                  key: const Key('english-explain'),
+                  lesson: lesson,
+                  backendFactory: _backend,
+                  onDone: () => Navigator.of(context).pop(true),
+                ),
+        ),
+      ),
     );
   }
 
-  /// 缺片时的分屏讲解（EN-T-451）：青蛙与气泡并排的舞台卡，三屏讲解（宽屏并排）与演示在卡内，
-  /// 「学会了」固定在底部居中，不盖内容；矮屏放不下才在页内滚动。
+  /// 缺片时的分屏讲解（EN-T-451）：每屏配图＋喇叭，演示可点，最后「学会了」。
   Widget _screens(BuildContext context) {
     final demo = lesson.demo;
-    final frog =
-        SceneAssets.character('en_frog_explain') ??
-        const Mascot(MascotPose.think);
-    return LayoutBuilder(
-      builder: (context, box) {
-        final wide = box.maxWidth >= 960;
-        final compact = box.maxHeight < 470;
-        Widget inner() => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            EnglishExplainScreens(lesson: lesson, horizontal: wide),
-            if (demo != null) ExplainDemoView(spec: demo),
-          ],
-        );
-        final card = StageCard(
-          key: const Key('explain-stage'),
-          bubble: '先看一遍讲解，再动手试一试',
-          bubbleBeside: true,
-          characterSize: compact ? 56 : (wide ? 112 : 80),
-          colors: const [Color(0xFFE8ECFF), Color(0xFFD3DBFF)],
-          scene: frog,
-          contentPadding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-          child: LayoutBuilder(
-            builder: (context, c) => c.hasBoundedHeight
-                ? SingleChildScrollView(child: inner())
-                : inner(),
+    return SingleChildScrollView(
+      key: const Key('english-explain'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            lesson.title,
+            style: TextStyle(
+              fontFamily: LxTheme.fontFamily,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: LxColors.text,
+            ),
           ),
-        );
-        return Column(
-          key: const Key('english-explain'),
-          children: [
-            Expanded(
-              child: compact ? SingleChildScrollView(child: card) : card,
-            ),
-            const SizedBox(height: 8),
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 360),
-                child: LxButton.primary(
-                  key: const Key('explain-done'),
-                  label: '学会了',
-                  onPressed: () => Navigator.of(context).pop(true),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
+          const SizedBox(height: 8),
+          EnglishExplainScreens(lesson: lesson),
+          if (demo != null) ExplainDemoView(spec: demo),
+          const SizedBox(height: 12),
+          LxButton.primary(
+            label: '学会了',
+            onPressed: () => Navigator.of(context).pop(true),
+          ),
+        ],
+      ),
     );
   }
 }

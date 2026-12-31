@@ -47,7 +47,9 @@ void main() {
           test('屏数 4～6（字卡超过 10 个的课每多 5 字可多 1 屏），首屏导读，含小检查', () {
             final cardCount = (l['charCards'] as Map).length;
             final extra = cardCount > 10 ? ((cardCount - 10) + 4) ~/ 5 : 0;
-            expect(screens.length, inInclusiveRange(4, 6 + extra));
+            // 古诗课每首诗一屏（带成片片段的屏，CH-272）可多出相应屏数。
+            final poems = screens.where((s) => s['film'] != null).length;
+            expect(screens.length, inInclusiveRange(4, 6 + extra + poems));
             expect(screens.first['type'], 'intro');
             expect(screens.any((s) => s['type'] == 'check'), isTrue);
           });

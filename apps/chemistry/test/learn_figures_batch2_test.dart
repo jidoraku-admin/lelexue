@@ -44,6 +44,28 @@ void main() {
     ]);
   });
 
+  testWidgets('木炭在氧气里才出现「倒石灰水」，点后说明石灰水变浑浊', (t) async {
+    t.view.physicalSize = const Size(420, 380);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: BurnCompareFigure(initial: BurnSubstance.charcoal),
+        ),
+      ),
+    );
+    expect(find.text('倒石灰水'), findsNothing);
+    await t.tap(find.text('氧气'));
+    await t.pump();
+    await t.tap(find.text('倒石灰水'));
+    await t.pump();
+    expect(find.textContaining('石灰水变浑浊'), findsWidgets);
+    await t.tap(find.text('空气'));
+    await t.pump();
+    expect(find.text('倒石灰水'), findsNothing);
+  });
+
   testWidgets('气密性：三步依次点选，说明文字对应', (t) async {
     t.view.physicalSize = const Size(420, 380);
     t.view.devicePixelRatio = 1;

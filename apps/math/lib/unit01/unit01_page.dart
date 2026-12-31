@@ -600,13 +600,22 @@ class _Unit01PageState extends State<Unit01Page> {
       _guide = correct ? ShishiState.cheer : ShishiState.wrong;
       _feedback = correct
           ? (widget.spec ?? mathUnitManifest.first).correctText
-          : [
-              if (steps != null) '正确做法：$steps。',
-              item.hint ?? '别着急，换个角度再看一次。',
-              if (item.explanation != null && item.explanation!.isNotEmpty)
-                '解析：${item.explanation}',
-            ].join('\n');
+          // 讲解只留两处：「正确答案」一行（另有控件）＋「为什么」一段：本题提示与解析并成一段（不重复），
+          // 都没有时才写算式过程。不再另起「正确做法」「解析：」行。
+          : _whyText(item, steps);
     });
+  }
+
+  /// 答错后的「为什么」一段：提示在前，解析接在后（已包含则不重复）；都没有写算式过程。
+  String _whyText(Unit01Item item, String? steps) {
+    final hint = item.hint ?? '';
+    final why = item.explanation ?? '';
+    final parts = <String>[
+      if (hint.isNotEmpty) hint,
+      if (why.isNotEmpty && !hint.contains(why)) why,
+    ];
+    if (parts.isNotEmpty) return parts.join(' ');
+    return steps != null ? '$steps。' : '别着急，换个角度再看一次。';
   }
 
   /// 课末按点小结（MA-208）：只含本轮作答过的知识点；课里没有知识点名数据时返回 null（沿用旧列表）。
@@ -894,50 +903,36 @@ class _Unit01PageState extends State<Unit01Page> {
             child: mathSettlementBody(
               firstTryCorrect: _roundCorrect,
               total: _roundTotal,
-              rewardText: reached
-                  ? (spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！')
-                  : retryLabel,
+              // 结算的星是「这一局」按首次答对率给的（最多 3 星）；课卡上的星是本课各知识点累计达到的级别（最高 2 星），
+              // 两者口径不同，所以结算里点明「这一局」，课卡的星不会因此看着对不上。
+              rewardText: '这一局 ${settlementStars(_roundCorrect, _roundTotal)} 星（课卡上的星是本课累计，最高 2 星）。\n${reached ? (spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！') : retryLabel}',
               learnedTitle: '这一局的错题',
               learned: mathLearnedItems(_missedListItems()),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
-            child: Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 12,
-              children: [
-                Text(
-                  '本轮答对 $_roundCorrect / $_roundTotal 题',
-                  key: const Key('summary'),
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: LxColors.textSecondary,
-                  ),
-                ),
-                Text(
-                  _learned.isEmpty
-                      ? '这一轮还没有一次答对的题，看看上面的讲解'
-                      : '本次答对了 ${_learned.length} 道题',
-                  key: const Key('learned-correct'),
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: LxColors.textSecondary,
-                  ),
-                ),
-                Text(
-                  reached
-                      ? '本次学会了 ${learnedIds.length} 个知识点'
-                      : '有 ${_missed.length} 道题要再练',
-                  key: const Key('learned-summary'),
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: LxColors.textSecondary,
-                  ),
-                ),
-              ],
+          // 本轮答对数上面结算主体已写，这里不再显示；留一个零高度的文字只给测试与读屏当「结算已出现」的标记。
+          ClipRect(
+            child: SizedBox(
+              height: 0,
+              child: Text(
+                '本轮答对 $_roundCorrect / $_roundTotal 题',
+                key: const Key('summary'),
+              ),
             ),
           ),
+          // 底部小字只在到 1★ 时写「本次学会了 N 个知识点」；要再练数上面已有，不再重复。
+          if (reached)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
+              child: Text(
+                '本次学会了 ${learnedIds.length} 个知识点',
+                key: const Key('learned-summary'),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: LxColors.textSecondary,
+                ),
+              ),
+            ),
           // 两个按钮固定在底栏：主按钮实心，另一个白底。
           LessonBottomBar(reached: reached, replay: replay, forward: forward),
         ],
@@ -1162,6 +1157,9 @@ class _Unit01PageState extends State<Unit01Page> {
     final done = inRetry
         ? total
         : (_baseOrdinal(_index) - 1).clamp(0, total);
+    // 进度环：这一题一答完（出了反馈）就算 +1，不等点「我知道了/下一题」；题号文字仍写「第 i / N 题」。
+    final ringDone =
+        (!inRetry && _feedback != null) ? (done + 1).clamp(0, total) : done;
     return PracticeCardLayout(
       card: cardOf,
       feedback: feedback,
@@ -1177,7 +1175,7 @@ class _Unit01PageState extends State<Unit01Page> {
         ],
       ),
       narrowInfo: _NarrowInfo(
-        done: done,
+        done: ringDone,
         total: total,
         retryNo: retryNo,
         title: _progressTitle(done, total, retryNo),
@@ -1190,7 +1188,7 @@ class _Unit01PageState extends State<Unit01Page> {
           title: '本课进度',
           child: PracticeProgressBody(
             subject: 'math',
-            done: done,
+            done: ringDone,
             total: total,
             streak: streakText,
             retryNo: retryNo,

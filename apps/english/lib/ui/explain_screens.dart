@@ -8,6 +8,7 @@ import 'package:shared/narration/narration_speaker.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/word_art_index.dart';
+import 'learn_figures.dart';
 import 'word_icon.dart';
 
 /// 英语「学」页讲明白分屏（EN-T-451）：是什么、为什么、演示每屏都有配图和朗读喇叭，
@@ -23,6 +24,16 @@ class ExplainScreenVisual {
 }
 
 final RegExp _enChunk = RegExp(r"[A-Za-z][A-Za-z' ,.!?]*[A-Za-z!?.]|[A-Za-z]");
+
+/// 讲解页里意思固定的词用专门画：cut=切蛋糕，seven（讲几点钟时）=七点的钟面。
+String? _explainArtOverride(String w, String text) {
+  final k = w.toLowerCase().replaceAll(RegExp(r"[!?.,]"), '');
+  if (k == 'cut') return 'assets/art/pep/explain/cut-cake.svg';
+  if (k == 'seven' && text.toLowerCase().contains("o'clock")) {
+    return 'assets/art/pep/explain/seven-oclock.svg';
+  }
+  return null;
+}
 
 /// 从一段中文讲解文字里取出英文词句（去重、保序）。
 List<String> explainEnglishChunks(String text) {
@@ -51,6 +62,16 @@ ExplainScreenVisual explainScreenVisual(String text, IconData fallback) {
     ];
     for (final w in cands) {
       if (isNoPictureWord(w)) continue;
+      // 讲解里的 cut 是切蛋糕、seven 是几点钟：用对应的画，不用剪刀和七个橘子。
+      final over = _explainArtOverride(w, text);
+      if (over != null) {
+        if (!arts.contains(over)) {
+          icons.add(Icons.image_outlined);
+          arts.add(over);
+          words.add(w.replaceAll(RegExp(r'[!?.,]'), ''));
+        }
+        break;
+      }
       final i = wordIcon(w);
       if (i != null && !icons.contains(i)) {
         icons.add(i);
@@ -130,13 +151,9 @@ class EnglishExplainScreens extends StatelessWidget {
     this.speak,
     this.audioKeys,
     this.deviceSpeak,
-    this.horizontal = false,
   });
 
   final ExplainLesson lesson;
-
-  /// true：三屏（是什么、为什么、演示）并排成一行（宽屏同屏用）；默认竖排。
-  final bool horizontal;
 
   /// 朗读回调；默认用 [SpeechPlayer]。
   final ExplainSpeak? speak;
@@ -152,37 +169,25 @@ class EnglishExplainScreens extends StatelessWidget {
     final all = lesson.script.sections
         .expand((s) => explainEnglishChunks(s.value))
         .toList();
-    final cards = [
-      for (final s in lesson.script.sections)
-        _ScreenCard(
-          title: s.key,
-          text: s.key == '演示' ? explainDemoHint(s.value) : s.value,
-          visual: explainLessonVisual(
-            lesson,
-            s.value,
-            _sectionIcon[s.key] ?? Icons.menu_book,
-          ),
-          speakTexts: _speakTexts(explainEnglishChunks(s.value), all),
-          speak: speak,
-          deviceSpeak: deviceSpeak,
-        ),
-    ];
-    if (horizontal) {
-      return Row(
-        key: const Key('explainTextFallback'),
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (var i = 0; i < cards.length; i++) ...[
-            if (i > 0) const SizedBox(width: 12),
-            Expanded(child: cards[i]),
-          ],
-        ],
-      );
-    }
     return Column(
       key: const Key('explainTextFallback'),
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: cards,
+      children: [
+        for (final s in lesson.script.sections)
+          _ScreenCard(
+            title: s.key,
+            text: s.key == '演示' ? explainDemoHint(s.value) : s.value,
+            visual: explainLessonVisual(
+              lesson,
+              s.value,
+              _sectionIcon[s.key] ?? Icons.menu_book,
+            ),
+            extra: s.key == '演示' ? explainDemoExtra(lesson.lessonId) : null,
+            speakTexts: _speakTexts(explainEnglishChunks(s.value), all),
+            speak: speak,
+            deviceSpeak: deviceSpeak,
+          ),
+      ],
     );
   }
 
@@ -202,7 +207,11 @@ class _ScreenCard extends StatefulWidget {
     required this.speakTexts,
     required this.speak,
     required this.deviceSpeak,
+    this.extra,
   });
+
+  /// 演示屏的动手演示（变色物体、七点大钟）。
+  final Widget? extra;
   final String title;
   final String text;
   final ExplainScreenVisual visual;
@@ -306,52 +315,42 @@ class _ScreenCardState extends State<_ScreenCard> {
                   for (var i = 0; i < v.icons.length; i++)
                     InkWell(
                       key: Key('explainTap-${widget.title}-$i'),
-                      borderRadius: BorderRadius.circular(8),
                       onTap: i < v.words.length
                           ? () => _playOne(v.words[i])
                           : null,
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          minWidth: 48,
-                          minHeight: 64,
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
-                          child: Column(
-                            children: [
-                              if (i < v.arts.length && v.arts[i] != null)
-                                SvgPicture.asset(
-                                  v.arts[i]!,
-                                  bundle: englishBundle,
-                                  width: 40,
-                                  height: 40,
-                                  errorBuilder: (_, _, _) =>
-                                      Icon(v.icons[i], size: 40),
-                                )
-                              else
-                                Icon(
-                                  v.icons[i],
-                                  size: 40,
-                                  color: LxColors.text,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: Column(
+                          children: [
+                            if (i < v.arts.length && v.arts[i] != null)
+                              SvgPicture.asset(
+                                v.arts[i]!,
+                                bundle: englishBundle,
+                                width: 40,
+                                height: 40,
+                                errorBuilder: (_, _, _) =>
+                                    Icon(v.icons[i], size: 40),
+                              )
+                            else
+                              Icon(v.icons[i], size: 40, color: LxColors.text),
+                            if (i < v.words.length)
+                              Text(
+                                v.words[i],
+                                style: TextStyle(
+                                  fontFamily: LxTheme.fontFamily,
+                                  fontSize: 12,
                                 ),
-                              if (i < v.words.length)
-                                Text(
-                                  v.words[i],
-                                  style: TextStyle(
-                                    fontFamily: LxTheme.fontFamily,
-                                    fontSize: 14,
-                                  ),
-                                ),
-                            ],
-                          ),
+                              ),
+                          ],
                         ),
                       ),
                     ),
                 ],
               ),
+              if (widget.extra != null) ...[
+                const SizedBox(height: 8),
+                widget.extra!,
+              ],
               const SizedBox(height: 8),
               Text(
                 widget.text,
@@ -363,6 +362,93 @@ class _ScreenCardState extends State<_ScreenCard> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 演示屏的动手演示：u5-a、u5-c 点一点物体变色并出问句答句；u6-c 摆一个 7:00 的大钟。
+Widget? explainDemoExtra(String lessonId) {
+  switch (lessonId) {
+    case 'u5-a':
+      return const _ColorChangeDemo(
+        key: Key('explain-color-demo'),
+        colors: ['red', 'yellow', 'green', 'blue', 'pink'],
+      );
+    case 'u5-c':
+      return const _ColorChangeDemo(
+        key: Key('explain-color-demo'),
+        colors: ['blue', 'black', 'white', 'orange', 'pink'],
+      );
+    case 'u6-c':
+      return const ClockFigure(key: Key('explain-clock-7'), hour: 7);
+  }
+  return null;
+}
+
+const _demoColor = {
+  'red': Color(0xFFE53935),
+  'yellow': Color(0xFFFDD835),
+  'green': Color(0xFF43A047),
+  'blue': Color(0xFF1E88E5),
+  'pink': Color(0xFFF48FB1),
+  'black': Color(0xFF212121),
+  'white': Color(0xFFFFFFFF),
+  'orange': Color(0xFFFB8C00),
+};
+
+/// 点一下，气球换一种颜色，同时写出 What colour is it? It's ___.（不用定时器，点才变）。
+class _ColorChangeDemo extends StatefulWidget {
+  const _ColorChangeDemo({super.key, required this.colors});
+  final List<String> colors;
+
+  @override
+  State<_ColorChangeDemo> createState() => _ColorChangeDemoState();
+}
+
+class _ColorChangeDemoState extends State<_ColorChangeDemo> {
+  var _i = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = widget.colors[_i];
+    return Center(
+      child: InkWell(
+        key: const Key('explain-color-tap'),
+        onTap: () => setState(() => _i = (_i + 1) % widget.colors.length),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              width: 72,
+              height: 72,
+              decoration: BoxDecoration(
+                color: _demoColor[name],
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFF2B2118), width: 3),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              "What colour is it? It's $name.",
+              style: TextStyle(
+                fontFamily: LxTheme.fontFamily,
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: LxColors.text,
+              ),
+            ),
+            Text(
+              '点一点，换个颜色',
+              style: TextStyle(
+                fontFamily: LxTheme.fontFamily,
+                fontSize: 12,
+                color: LxColors.text,
+              ),
+            ),
+          ],
         ),
       ),
     );

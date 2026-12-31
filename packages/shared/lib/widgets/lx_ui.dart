@@ -1080,26 +1080,17 @@ class UnitTile extends StatelessWidget {
                     color: LxColors.text,
                   ),
                 ),
-                // 状态只写一处：有右侧状态标签时副行不再重复；锁定时右侧是锁图标，副行写「未开放」。
-                if ((detail ??
-                        (lessonCount != null || locked
-                            ? [
-                                if (lessonCount != null) '$lessonCount 课',
-                                if (locked) _statusText,
-                              ].join(' · ')
-                            : null)) !=
-                    null)
-                  Text(
-                    detail ??
-                        [
-                          if (lessonCount != null) '$lessonCount 课',
-                          if (locked) _statusText,
-                        ].join(' · '),
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: LxColors.textSecondary,
-                    ),
+                Text(
+                  detail ??
+                      [
+                        if (lessonCount != null) '$lessonCount 课',
+                        _statusText,
+                      ].join(' · '),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: LxColors.textSecondary,
                   ),
+                ),
                 if (stars != null) LxStars(count: stars!),
                 if (lights != null)
                   _Lights(
@@ -1139,7 +1130,7 @@ class UnitTile extends StatelessWidget {
     final row = locked ? Opacity(opacity: 0.55, child: card) : card;
     // 宽屏行宽 ≤560，状态标签紧随标题，文字与标签间距不超过 48。
     return LayoutBuilder(
-      builder: (context, c) => (fullWidth || c.maxWidth <= maxRowWidth)
+      builder: (context, c) => fullWidth || c.maxWidth <= maxRowWidth
           ? row
           : Align(
               alignment: Alignment.centerLeft,

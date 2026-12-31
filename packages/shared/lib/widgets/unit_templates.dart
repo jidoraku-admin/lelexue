@@ -465,29 +465,50 @@ class LessonStepsLayout extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       if (box.maxWidth >= kTemplateWideBreakpoint) {
-        return Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: LxContentFrame.maxWidthFor(box.maxWidth),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: 11,
-                    child: SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [art, const SizedBox(height: 16), heading],
+        // 电脑版：文字和卡片放大一档（×1.2），内容整体在屏内垂直居中，下半屏不空着。
+        final mq = MediaQuery.of(context);
+        return MediaQuery(
+          data: mq.copyWith(
+            textScaler: TextScaler.linear(mq.textScaler.scale(1) * 1.2),
+          ),
+          child: Align(
+            alignment: Alignment.center,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: LxContentFrame.maxWidthFor(box.maxWidth),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      flex: 11,
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [art, const SizedBox(height: 16), heading],
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 24),
-                  Expanded(flex: 9, child: ListView(scrollCacheExtent: const ScrollCacheExtent.pixels(3000), children: steps)),
-                ],
+                    const SizedBox(width: 24),
+                    Expanded(
+                      flex: 9,
+                      child: ListView(
+                        shrinkWrap: true,
+                        scrollCacheExtent: const ScrollCacheExtent.pixels(3000),
+                        children: [
+                          for (final s in steps) ...[
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 4),
+                              child: s,
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
