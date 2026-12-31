@@ -427,7 +427,46 @@ class _FinalMapPageState extends State<FinalMapPage> {
               children: [
                 banner,
                 const SizedBox(height: 16),
-                if (wide)
+                if (wide && big && bigImage != null)
+                  // 一两关的宽屏：左图（限高）右关卡卡，首屏就能看到「第 N 关」和「去闯关」。
+                  Row(
+                    key: const Key('map-wide-big'),
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 6,
+                        child: ClipRRect(
+                          borderRadius:
+                              BorderRadius.circular(LxTheme.cardRadius),
+                          child: AspectRatio(
+                            aspectRatio: 960 / 400,
+                            child: scene,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 20),
+                      Expanded(
+                        flex: 5,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (var i = 0; i < widget.stages.length; i++)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 10),
+                                child: _bigStageCard(i, color, wide),
+                              ),
+                            if (all)
+                              LxCard(
+                                key: const Key('map-volume-done'),
+                                child: Text(widget.doneText),
+                              ),
+                            progress,
+                          ],
+                        ),
+                      ),
+                    ],
+                  )
+                else if (wide)
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
