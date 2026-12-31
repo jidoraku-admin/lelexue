@@ -1,6 +1,4 @@
 // MA-316：「看讲解」入口的 golden 图（决定 0094：截图 = golden）：第一屏带入口，以及点开后的页内播放视图。
-import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/learn/learn_data.dart';
@@ -36,12 +34,6 @@ class _FailBackend implements StoryFilmBackend {
 }
 
 void main() {
-  final explain = ExplainManifest.tryFromJson(
-    jsonDecode(
-      File('assets/pep/g3a/learn/explain_manifest.json').readAsStringSync(),
-    ),
-  )!;
-
   setUp(rootBundle.clear);
 
   Future<void> open(WidgetTester t, String id, Size size) async {
