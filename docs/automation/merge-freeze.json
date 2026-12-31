@@ -1,6 +1,0 @@
-{
-  "until": "2026-12-31T05:00:00Z",
-  "reason": "#9029（数学新版页面）合并前，压住涉及 apps/math、apps/hub、packages/shared 的自动合并；协调者定，#9029 合并后删本文件",
-  "allow_prs": [9029],
-  "paths": ["apps/math/", "apps/hub/", "packages/shared/"]
-}
