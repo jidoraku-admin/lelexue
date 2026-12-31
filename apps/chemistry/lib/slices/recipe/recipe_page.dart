@@ -3,6 +3,8 @@ import '../../content/option_shuffle.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../lesson_picture.dart';
+
 import '../../content/recipe_data.dart';
 import '../../learn/challenge_progress.dart';
 import '../chem_settlement.dart';
@@ -262,27 +264,43 @@ class _RecipePageState extends State<RecipePage> {
     );
   }
 
+  /// 闯关入口页（共用 [LessonStepsLayout]）：第一屏是本课现象画面 + 关名与一句介绍，
+  /// 下面是三档（自选，不排名）的 [LessonCard]；没有本课图时退回单元图、再退回学科渐变。
   Widget _buildTierChoice(Recipe r) {
-    return ListView(
-      children: [
-        LxCard(
-          child: Text(
-            r.intro,
-            key: const Key('recipe-intro'),
-            style: const TextStyle(color: LxColors.text),
-          ),
+    final um = RegExp(r'^u0?(\d+)\.').firstMatch(r.lessonShortId);
+    final img =
+        chemLessonPicture(
+          context,
+          r.lessonShortId,
+          alignment: Alignment.bottomCenter,
+        ) ??
+        (um == null
+            ? null
+            : SceneAssets.unit('chemistry', int.parse(um.group(1)!)));
+    return LessonStepsLayout(
+      art: LessonStepsLayout.artImage(
+        'chemistry',
+        img,
+        key: const Key('recipe-art'),
+      ),
+      heading: KeyedSubtree(
+        key: const Key('recipe-intro'),
+        child: LessonStepsLayout.headingText(
+          ordinal: '闯一闯 · 选一档（自选，不排名）',
+          title: r.title,
+          goal: r.intro,
         ),
-        const SizedBox(height: 12),
-        const Text('选一档（自选，不排名）：', style: TextStyle(color: LxColors.text)),
-        const SizedBox(height: 8),
+      ),
+      steps: [
         for (final t in RecipeTier.values)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: LxButton.subject(
-              'chemistry',
-              key: Key('recipe-tier-${t.name}'),
-              label: t.label,
-              onPressed: () => setState(() {
+          KeyedSubtree(
+            key: Key('recipe-tier-${t.name}'),
+            child: LessonCard(
+              subject: 'chemistry',
+              lead: LessonCard.iconBlock('chemistry', Icons.flag_rounded),
+              title: t.label,
+              trailing: '去闯关',
+              onTap: () => setState(() {
                 _tier = t;
                 _hintShown = t == RecipeTier.basic;
               }),
@@ -417,7 +435,10 @@ class _RecipePageState extends State<RecipePage> {
           // 宽屏（电脑）有地方，台面放大到屏高的一半，示意图和标签才看得清。
           final media = MediaQuery.sizeOf(context);
           final screenH = media.height;
-          final maxH = media.width >= 700
+          // 电脑上台面撑满主区：屏高减去上面的标题、步骤说明和下面的卡片区。
+          final maxH = media.width >= 900
+              ? (screenH - 430).clamp(340.0, 900.0)
+              : media.width >= 700
               ? screenH * 0.5
               : (screenH < 1000 ? screenH * 0.28 : double.infinity);
           final w = box.maxWidth

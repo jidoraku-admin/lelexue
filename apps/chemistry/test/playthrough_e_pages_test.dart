@@ -58,6 +58,7 @@ void main() {
           final wrong = (q.answerIndex + 1) % q.options.length;
           final w = find.text(q.options[wrong]);
           await t.ensureVisible(w.first);
+          await t.pumpAndSettle();
           await t.tap(w.first);
           await t.pump();
           expect(

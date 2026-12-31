@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/services.dart'
     show ByteData, CachingAssetBundle, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
+import 'support/unlocked_storage.dart';
 import 'package:lelexue_chemistry/chemistry.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_drop_content.dart';
 import 'package:material_ui/material_ui.dart';
@@ -65,6 +66,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.textContaining('下落选择'), findsNothing);
+    // 入口在课页里（科目页 → 单元页 → 课页）。
+    await findInEntry(tester, find.text('认识 1★ · 分类篮 物理变化与化学变化'));
     expect(find.text('认识 1★ · 分类篮 物理变化与化学变化'), findsWidgets);
   });
 }

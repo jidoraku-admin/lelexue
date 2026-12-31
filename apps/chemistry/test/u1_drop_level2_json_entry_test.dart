@@ -64,6 +64,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.textContaining('下落选择'), findsNothing);
+    // 入口在课页里（科目页 → 单元页 → 课页）。
+    await findInEntry(tester, find.text('认识 1★ · 分类篮 物理变化与化学变化'));
     expect(find.text('认识 1★ · 分类篮 物理变化与化学变化'), findsWidgets);
   });
 }
