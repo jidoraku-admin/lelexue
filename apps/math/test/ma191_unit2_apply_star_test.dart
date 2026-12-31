@@ -124,5 +124,9 @@ void main() {
     await tester.tap(find.byKey(const Key('math-island-2')));
     await tester.pumpAndSettle();
     expect(_stars(tester), '★★★');
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ma191_unit2_refresh_stars.png'),
+    );
   });
 }
