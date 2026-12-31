@@ -24,7 +24,7 @@
     ]
    },
    "explanation": {
-    "text": "告别时用 Bye!，Hello 只用来打招呼。"
+    "text": "告别时用 Bye! Hello 只用来打招呼。"
    },
    "source": {
     "origin": "original",
@@ -94,7 +94,7 @@
     ]
    },
    "explanation": {
-    "text": "回应用 Nice to meet you too.，too 放在最后（逗号可有可无）。"
+    "text": "回应用 Nice to meet you too. too 放在最后（逗号可有可无）。"
    },
    "source": {
     "origin": "original",

@@ -251,6 +251,17 @@
    }
   },
   {
+   "lessonId": "ch03-l5",
+   "topic": "跨学科实践：探索厨房中的物态变化",
+   "explain": {
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch03.unit.clip02",
+    "version": 4,
+    "file": "ph/ph-ch3-clip-02-31b769ee-v4.mp4",
+    "subtitleFile": "ph/ph-ch3-clip-02-31b769ee-v4.vtt"
+   }
+  },
+  {
    "lessonId": "ch04-l1",
    "topic": "光的直线传播",
    "explain": {

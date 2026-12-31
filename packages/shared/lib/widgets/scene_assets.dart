@@ -31,6 +31,21 @@ class SceneAssets {
     'scenes/math/unit06.webp',
     'scenes/math/unit07.webp',
     'scenes/math/lesson_u02_l1.webp',
+    'scenes/math/lesson_u02_l2.webp',
+    'scenes/math/lesson_u02_l3.webp',
+    'scenes/math/lesson_u02_l4.webp',
+    'scenes/math/lesson_u02_l5.webp',
+    'scenes/math/lesson_u02_l6.webp',
+    'scenes/math/lesson_u03_l1.webp',
+    'scenes/math/lesson_u03_l2.webp',
+    'scenes/math/lesson_u03_l3.webp',
+    'scenes/math/lesson_u03_l4.webp',
+    'scenes/math/lesson_u03_l5.webp',
+    'scenes/math/lesson_u03_l6.webp',
+    'scenes/math/lesson_u04_l1.webp',
+    'scenes/math/lesson_u04_l6.webp',
+    'scenes/math/lesson_u04_l8.webp',
+    'scenes/math/lesson_u07_l5.webp',
     'scenes/english/banner.webp',
     'scenes/english/unit01.webp',
     'scenes/english/unit02.webp',
@@ -169,6 +184,19 @@ class SceneAssets {
   }) =>
       _image(lessonPath(subject, unitIndex, lessonIndex),
           fit: fit, alignment: alignment);
+
+  /// 某一课的情境舞台；该课没登记时退回所在单元场景图（再没有就 null，由调用方用学科渐变）。
+  /// 化学、英语等课图还没做齐的科目用这个取图，登记课图后自动换成课图，不用改调用方。
+  /// 课图登记位置：在 [registered] 里加 `scenes/<科>/lesson_uNN_lM.webp`。
+  static Widget? lessonOrUnit(
+    String subject,
+    int unitIndex,
+    int lessonIndex, {
+    BoxFit fit = BoxFit.cover,
+    AlignmentGeometry alignment = Alignment.center,
+  }) =>
+      lesson(subject, unitIndex, lessonIndex, fit: fit, alignment: alignment) ??
+      unit(subject, unitIndex, fit: fit, alignment: alignment);
 
   /// 角色（透明背景）；按 [height] 或 [width] 缩放，等比。无图 null。
   static Widget? character(

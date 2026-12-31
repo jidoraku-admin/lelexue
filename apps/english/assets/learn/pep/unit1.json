@@ -34,7 +34,7 @@
         },
         {
           "type": "pattern",
-          "text": "听指令做动作，每条指令配一个要说的词：Wave your hand.（挥挥手）——Hello!；Look into my eyes.（看着我的眼睛）——Hi!；Point to your ear.（指耳朵）——Listen!（听！）；Point to your mouth.（指嘴巴）——Smile!（笑一笑！）；Wave your arm.（挥挥手臂）——Bye!。"
+          "text": "听指令做动作，听到什么就做什么：Wave your hand.（挥挥手）；Look into my eyes.（看着我的眼睛）；Point to your ear.（指耳朵）；Point to your mouth.（指嘴巴）；Wave your arm.（挥挥手臂）。要说话的时候：见面说 Hello! 或 Hi!；分开说 Bye!；让大家认真听说 Listen!（听！）；让大家笑一笑说 Smile!（笑一笑！）。"
         },
         {
           "type": "pattern",

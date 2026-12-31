@@ -90,8 +90,9 @@ void main() {
         await t.tap(find.text('下一题'));
         await t.pump();
       }
-      // 数学已换共通统一结算页（SettlementPanel）：按钮为「再来一次」「回到课」。
-      expect(find.text('再来一次'), findsOneWidget);
+      // 数学已换共通统一结算页（SettlementPanel）：全对（≥1★）时主按钮是下一步（本例没有后续步骤与应用题，
+      // 即「回到课」），白底次按钮是「再玩一组」；没到 1★ 时主按钮才是「再练一组」。
+      expect(find.text('再玩一组'), findsOneWidget);
       expect(find.text('回到课'), findsOneWidget);
       expect(find.byType(LxStars), findsOneWidget);
       expect(find.byType(SettlementPanel), findsOneWidget);

@@ -53,7 +53,7 @@
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
-            "prompt": "有人问 How old are you?，你五岁，应该说？",
+            "prompt": "有人问 How old are you? 你五岁，应该说？",
             "options": [
               "I'm five years old.",
               "I have five yuan.",
@@ -207,7 +207,7 @@
         },
         {
           "type": "pattern",
-          "text": "Project 生日卡：先读生日卡，圈出卡上的数字（日期、时间、岁数）；再自己做一张生日卡送给朋友，说 Happy birthday!，对方答 Thanks!",
+          "text": "Project 生日卡：先读生日卡，圈出卡上的数字（日期、时间、岁数）；再自己做一张生日卡送给朋友，说 Happy birthday! 对方答 Thanks!",
           "words": [
             "cake",
             "old"
@@ -228,7 +228,7 @@
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
-            "prompt": "朋友收到你的生日卡，你说 Happy birthday!，他会答？",
+            "prompt": "朋友收到你的生日卡，你说 Happy birthday! 他会答？",
             "options": [
               "Thanks!",
               "How many?",
