@@ -242,6 +242,8 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
     final ch = widget.chapter;
     final no = widget.lessonNo;
     if (ch == null || no == null) return null;
+    // 本屏自带情景图时不再重复画一张。
+    if (widget.lesson.screens[_i].scene != null) return null;
     final img = SceneAssets.lessonOrUnit('physics', ch, no);
     if (img == null) return null;
     return ClipRRect(
