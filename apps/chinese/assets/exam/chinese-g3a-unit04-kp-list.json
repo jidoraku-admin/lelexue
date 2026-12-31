@@ -8,77 +8,77 @@
  },
  "knowledgePoints": [
   {
-   "id": "zh.g3a.u04.l01.pinyin",
+   "id": "chinese.g3.v1.u04.k201",
    "name": "第11课 宝葫芦的秘密·字音",
    "lesson": "11",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u04.l01.word",
+   "id": "chinese.g3.v1.u04.k202",
    "name": "第11课 宝葫芦的秘密·词语",
    "lesson": "11",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u04.l01.sentence",
+   "id": "chinese.g3.v1.u04.k203",
    "name": "第11课 宝葫芦的秘密·句子",
    "lesson": "11",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u04.l02.pinyin",
+   "id": "chinese.g3.v1.u04.k204",
    "name": "第12课 在牛肚子里旅行·字音",
    "lesson": "12",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u04.l02.word",
+   "id": "chinese.g3.v1.u04.k205",
    "name": "第12课 在牛肚子里旅行·词语",
    "lesson": "12",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u04.l02.sentence",
+   "id": "chinese.g3.v1.u04.k206",
    "name": "第12课 在牛肚子里旅行·句子",
    "lesson": "12",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u04.l03.pinyin",
+   "id": "chinese.g3.v1.u04.k207",
    "name": "第13课 一块奶酪·字音",
    "lesson": "13",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u04.l03.word",
+   "id": "chinese.g3.v1.u04.k208",
    "name": "第13课 一块奶酪·词语",
    "lesson": "13",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u04.l03.sentence",
+   "id": "chinese.g3.v1.u04.k209",
    "name": "第13课 一块奶酪·句子",
    "lesson": "13",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u04.l04.extend",
+   "id": "chinese.g3.v1.u04.k210",
    "name": "语文园地四·积累运用",
    "lesson": "园地四",
    "type": "extend",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u04.l04.element",
+   "id": "chinese.g3.v1.u04.k211",
    "name": "语文园地四·语文要素（感受童话的想象）",
    "lesson": "园地四",
    "type": "element",

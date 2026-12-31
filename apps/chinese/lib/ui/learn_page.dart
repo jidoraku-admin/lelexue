@@ -11,12 +11,7 @@ import 'package:shared/widgets/widgets.dart'
         LxCard,
         LxColors,
         LxEmptyState,
-        LxTheme,
-        Mascot,
-        MascotPose,
-        ProgressRing,
-        SceneAssets,
-        StageCard;
+        LxTheme;
 
 import '../data/after_class_items.dart';
 import '../data/textbook_point_items.dart' show TextbookPointItem;
@@ -43,13 +38,7 @@ class LearnPage extends StatefulWidget {
     this.cardQuiz,
     this.cardClaimed = false,
     this.onClaimCard,
-    this.unitTitle,
-    this.unitLessons = const [],
   });
-
-  /// 宽屏右栏的「本单元课表」：单元名与各课（课名、是否本课、是否已学）；为空不显示课表。
-  final String? unitTitle;
-  final List<({String label, bool current, bool learned})> unitLessons;
 
   /// CH-201：本课课后题（要点卡的来源）；末屏答对其中一题才领本课要点卡。为空则末屏不出题。
   final AfterClassLesson? cardQuiz;
@@ -83,16 +72,6 @@ class LearnPage extends StatefulWidget {
 
 class _LearnPageState extends State<LearnPage> {
   late int _i = widget.startScreen.clamp(0, widget.lesson.screens.length);
-
-  /// 宽屏舞台内容的滚动（内容偶尔比舞台高，如讲解文字；常显滚动条提示还有内容）。
-  final _wideScroll = ScrollController();
-
-  @override
-  void dispose() {
-    _wideScroll.dispose();
-    super.dispose();
-  }
-
   int? _chosen;
   int? _tapped;
   int _wrong = 0;
@@ -205,7 +184,6 @@ class _LearnPageState extends State<LearnPage> {
   bool get _isSummary => _i == _count - 1;
 
   void _go(int i) => setState(() {
-    if (_wideScroll.hasClients) _wideScroll.jumpTo(0);
     _i = i.clamp(0, _count - 1);
     _chosen = null;
     _tapped = null;
@@ -228,62 +206,7 @@ class _LearnPageState extends State<LearnPage> {
     });
   }
 
-  static const _typeLabels = {
-    'intro': '开场',
-    'char': '认字',
-    'word': '学词',
-    'skill': '本领',
-    'check': '小检查',
-  };
-
-  String _screenLabel(int k) => k == _count - 1
-      ? '本课要点'
-      : (_typeLabels[widget.lesson.screens[k].type] ?? '学一学');
-
-  Widget _speakerRow(LearnScreen s) => Align(
-    alignment: Alignment.centerLeft,
-    child: IconButton(
-      key: const ValueKey('learn-speaker'),
-      tooltip: '朗读',
-      icon: const Icon(Icons.volume_up),
-      onPressed: widget.onSpeak == null || s.speak.isEmpty
-          ? null
-          : () => _speakAll(s.speak),
-    ),
-  );
-
-  /// 场景舞台：小雅（开场与要点屏笑脸，其余讲解）+ 并排的气泡（本屏文字），下面是内容。
-  /// 气泡与角色并排，不盖图；窄屏随内容增高（外层可滑），宽屏占满剩余高度。
-  Widget _stage({required bool wide, required bool compact}) {
-    final happy = _i == 0 || _isSummary;
-    final s = _isSummary ? null : widget.lesson.screens[_i];
-    return StageCard(
-      key: const ValueKey('learn-stage'),
-      bubble: s?.text ?? '看看这一课你学会了什么',
-      bubbleBeside: true,
-      characterSize: wide ? 96 : (compact ? 44 : 72),
-      bubbleFontSize: compact ? 16 : 18,
-      colors: const [Color(0xFFFFF1DC), Color(0xFFFFE3BC)],
-      scene:
-          SceneAssets.character(
-            happy ? 'zh_xiaoya_happy' : 'zh_xiaoya_explain',
-          ) ??
-          const Mascot(MascotPose.think),
-      contentPadding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-      child: wide
-          ? Scrollbar(
-              controller: _wideScroll,
-              thumbVisibility: true,
-              child: SingleChildScrollView(
-                controller: _wideScroll,
-                child: _body(wide: wide),
-              ),
-            )
-          : _body(wide: wide, compact: compact),
-    );
-  }
-
-  Widget _body({bool wide = false, bool compact = false}) {
+  Widget _body() {
     if (_isSummary) {
       return Column(
         key: const ValueKey('learn-summary'),
@@ -311,68 +234,53 @@ class _LearnPageState extends State<LearnPage> {
       key: ValueKey('learn-screen-$_i'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _speakerRow(s),
-        if (_i == 0 && wide && widget.explain != null)
-          // 宽屏：配图在左、讲解在右并排，题、图、讲解、按钮同屏不滚动。
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  flex: 4,
-                  child: Center(
-                    child: LessonArt(
-                      key: const ValueKey('learn-art'),
-                      lesson: widget.lesson.lesson,
-                      height: 160,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  flex: 6,
-                  child: Container(
-                    key: const ValueKey('learn-explain'),
-                    child: ExplainPlayer(
-                      lesson: widget.explain!,
-                      backendFactory: widget.backendFactory ?? _noBackend,
-                    ),
-                  ),
-                ),
-              ],
+        if (_i == 0) ...[
+          Center(
+            child: LessonArt(
+              key: const ValueKey('learn-art'),
+              lesson: widget.lesson.lesson,
             ),
-          )
-        else ...[
-          if (_i == 0) ...[
-            Center(
-              child: LessonArt(
-                key: const ValueKey('learn-art'),
-                lesson: widget.lesson.lesson,
-                height: wide ? 160 : (compact ? 96 : 120),
-              ),
+          ),
+          const SizedBox(height: 12),
+          if (widget.lesson.goal != null) ...[
+            Text(
+              widget.lesson.goal!,
+              key: const ValueKey('learn-goal'),
+              style: const TextStyle(fontSize: 16, color: LxColors.text),
             ),
             const SizedBox(height: 12),
-            // 宽屏目标放右栏，主区不重复。
-            if (!wide && widget.lesson.goal != null) ...[
-              Text(
-                widget.lesson.goal!,
-                key: const ValueKey('learn-goal'),
-                style: const TextStyle(fontSize: 16, color: LxColors.text),
-              ),
-              const SizedBox(height: 12),
-            ],
           ],
-          if (_i == 0 && widget.explain != null)
-            Container(
-              key: const ValueKey('learn-explain'),
-              margin: const EdgeInsets.only(bottom: 12),
-              child: ExplainPlayer(
-                lesson: widget.explain!,
-                backendFactory: widget.backendFactory ?? _noBackend,
+        ],
+        if (_i == 0 && widget.explain != null) ...[
+          Container(
+            key: const ValueKey('learn-explain'),
+            margin: const EdgeInsets.only(bottom: 12),
+            child: ExplainPlayer(
+              lesson: widget.explain!,
+              backendFactory: widget.backendFactory ?? _noBackend,
+            ),
+          ),
+        ],
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Text(
+                s.text,
+                style: const TextStyle(fontSize: 18, color: LxColors.text),
               ),
             ),
-        ],
+            IconButton(
+              key: const ValueKey('learn-speaker'),
+              tooltip: _playable(s.speak).isEmpty ? '这几个字的读音还没录好' : '朗读',
+              icon: const Icon(Icons.volume_up),
+              // CH-260：没有录音的读法（如第 15 课「蒲」）不再点了没声音：没有可播的字就置灰。
+              onPressed: widget.onSpeak == null || _playable(s.speak).isEmpty
+                  ? null
+                  : () => _speakAll(_playable(s.speak)),
+            ),
+          ],
+        ),
         ..._visual(s),
         if (widget.lesson.cardsFor(s).isNotEmpty) ...[
           const SizedBox(height: 12),
@@ -408,179 +316,14 @@ class _LearnPageState extends State<LearnPage> {
     );
   }
 
-  /// 宽屏右栏：本课目标、本课路线（当前屏高亮）、本单元课表。
-  Widget _sidePanel() {
-    final color = LxColors.subjectColor('chinese');
-    final goal = widget.lesson.goal;
-    final lessons = widget.unitLessons;
-    final done = lessons.where((l) => l.learned).length;
-    return Column(
-      key: const ValueKey('learn-side'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (goal != null && goal.trim().isNotEmpty) ...[
-          Container(
-            key: const ValueKey('learn-goal-side'),
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              gradient: LxColors.subjectGradient('chinese'),
-              borderRadius: BorderRadius.circular(LxTheme.largeCardRadius),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  '本课学习目标',
-                  style: TextStyle(fontSize: 14, color: Colors.white),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  goal,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    height: 1.5,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-        ],
-        LxCard(
-          padding: const EdgeInsets.all(18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const Expanded(
-                    child: Text(
-                      '这一课怎么学',
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
-                        color: LxColors.text,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    '共 $_count 屏',
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: LxColors.textSecondary,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (var k = 0; k < _count; k++)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        color: k == _i
-                            ? color
-                            : (k < _i
-                                  ? LxColors.subjectTint('chinese')
-                                  : const Color(0xFFEEF1F8)),
-                      ),
-                      child: Text(
-                        '${k + 1} ${_screenLabel(k)}',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: k == _i
-                              ? FontWeight.w800
-                              : FontWeight.w500,
-                          color: k == _i ? Colors.white : LxColors.text,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ],
-          ),
-        ),
-        if (lessons.isNotEmpty) ...[
-          const SizedBox(height: 14),
-          LxCard(
-            key: const ValueKey('learn-unit-table'),
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    ProgressRing(
-                      done: done,
-                      total: lessons.length,
-                      size: 44,
-                      color: color,
-                      trackColor: LxColors.subjectTint('chinese'),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        '${widget.unitTitle ?? '本单元'} · ${lessons.length} 课',
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w800,
-                          color: LxColors.text,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                for (final l in lessons)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Row(
-                      children: [
-                        Icon(
-                          l.current
-                              ? Icons.play_circle_fill_rounded
-                              : (l.learned
-                                    ? Icons.check_circle_rounded
-                                    : Icons.circle_outlined),
-                          size: 20,
-                          color: l.current || l.learned
-                              ? color
-                              : LxColors.textSecondary,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            l.label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: l.current
-                                  ? FontWeight.w800
-                                  : FontWeight.w500,
-                              color: LxColors.text,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ],
-    );
-  }
+  /// 这一屏要读的字里，有录音可播的（字卡上的读法没停用）。
+  List<String> _playable(List<String> chars) => [
+    for (final c in chars)
+      if (CharVoice.hasVoice(c) &&
+          (widget.lesson.charCards[c] == null ||
+              CharVoice.hasReading(widget.lesson.charCards[c]!.pinyin)))
+        c,
+  ];
 
   /// 逐字播放读音（间隔稍长，避免后一个打断前一个）。
   Future<void> _speakAll(List<String> chars) async {
@@ -702,11 +445,13 @@ class _LearnPageState extends State<LearnPage> {
       report: chineseReportButton(
         targetId: 'learn',
         kind: FeedbackTargetKind.game,
+        // 带上课和第几屏：反馈收到后能对到具体哪一屏（单元由学习位置补）。
+        lesson: '${widget.lesson.lesson}',
+        sceneId: () => 'learn:s${_i + 1}',
       ),
       phase: 0,
       step: _i + 1,
       total: _count,
-      stepUnit: '屏',
       onClose: () => Navigator.maybeOf(context)?.maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -729,73 +474,46 @@ class _LearnPageState extends State<LearnPage> {
               ),
             const SizedBox(height: 12),
             Expanded(
+              // CH-141：内容靠上排，顶部不留大块空白（原 CH-91 垂直居中会把内容推到屏中）。
               child: LayoutBuilder(
-                builder: (context, c) {
-                  // 宽屏：左舞台（题、图、选项同屏，不整页滚动）+ 右栏（目标、路线、课表）。
-                  if (c.maxWidth >= 960) {
-                    return Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          flex: 7,
-                          child: KeyedSubtree(
-                            key: ValueKey('learn-scroll-$_i'),
-                            child: _stage(wide: true, compact: false),
-                          ),
-                        ),
-                        const SizedBox(width: 20),
-                        Expanded(
-                          flex: 5,
-                          child: SingleChildScrollView(child: _sidePanel()),
-                        ),
-                      ],
-                    );
-                  }
-                  return _ScrollWithMoreHint(
-                    key: ValueKey('learn-scroll-$_i'),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(minHeight: c.maxHeight),
-                      child: Align(
-                        alignment: Alignment.topCenter,
-                        child: _stage(wide: false, compact: c.maxHeight < 470),
-                      ),
+                builder: (context, c) => _ScrollWithMoreHint(
+                  key: ValueKey('learn-scroll-$_i'),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: c.maxHeight),
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      child: _body(),
                     ),
-                  );
-                },
-              ),
-            ),
-            const SizedBox(height: 8),
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 560),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: _LearnNavButton(
-                        key: const ValueKey('learn-prev'),
-                        label: '上一屏',
-                        secondary: true,
-                        onPressed: _i == 0 ? null : () => _go(_i - 1),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      flex: 2,
-                      child: _isSummary
-                          ? _LearnNavButton(
-                              key: const ValueKey('learn-finish'),
-                              label: '完成',
-                              onPressed: _finish,
-                            )
-                          : _LearnNavButton(
-                              key: const ValueKey('learn-next'),
-                              label: '下一屏',
-                              onPressed: () => _go(_i + 1),
-                            ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: _LearnNavButton(
+                    key: const ValueKey('learn-prev'),
+                    label: '上一屏',
+                    secondary: true,
+                    onPressed: _i == 0 ? null : () => _go(_i - 1),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  flex: 2,
+                  child: _isSummary
+                      ? _LearnNavButton(
+                          key: const ValueKey('learn-finish'),
+                          label: '完成',
+                          onPressed: _finish,
+                        )
+                      : _LearnNavButton(
+                          key: const ValueKey('learn-next'),
+                          label: '下一屏',
+                          onPressed: () => _go(_i + 1),
+                        ),
+                ),
+              ],
             ),
           ],
         ),
@@ -837,33 +555,40 @@ class _ScrollWithMoreHintState extends State<_ScrollWithMoreHint> {
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) => _check());
-    // 提示放在滚动区下方、单独占一行（不再浮在内容上面压住图和选项）。
-    return Column(
+    return Stack(
       children: [
-        Expanded(
-          child: NotificationListener<ScrollNotification>(
-            onNotification: (_) {
-              _check();
-              return false;
-            },
-            child: SingleChildScrollView(
-              controller: _controller,
-              // 底部留白：滑到底时最后一项完整露出，不贴着底栏。
-              padding: const EdgeInsets.only(bottom: _bottomGap),
-              child: widget.child,
-            ),
+        NotificationListener<ScrollNotification>(
+          onNotification: (_) {
+            _check();
+            return false;
+          },
+          child: SingleChildScrollView(
+            controller: _controller,
+            // 底部留白：滑到底时最后一项完整露出，不贴着底栏。
+            padding: const EdgeInsets.only(bottom: _bottomGap),
+            child: widget.child,
           ),
         ),
         if (_more)
-          const Padding(
+          const Positioned(
             key: ValueKey('learn-more-hint'),
-            padding: EdgeInsets.only(top: 2),
+            left: 0,
+            right: 0,
+            bottom: 0,
             child: IgnorePointer(
-              child: Text(
-                '↓ 往下滑，还有',
-                style: TextStyle(
-                  fontSize: 13,
-                  color: LxColors.textSecondary,
+              child: Center(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Color(0xF2FFFFFF),
+                    borderRadius: BorderRadius.all(Radius.circular(12)),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                    child: Text(
+                      '↓ 往下滑，还有',
+                      style: TextStyle(color: LxColors.textSecondary),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -949,6 +674,7 @@ class KnowledgeCardBookPage extends StatelessWidget {
       report: chineseReportButton(
         targetId: 'learn',
         kind: FeedbackTargetKind.game,
+        sceneId: () => 'learn:cards',
       ),
       phase: 0,
       onClose: () => Navigator.maybeOf(context)?.maybePop(),

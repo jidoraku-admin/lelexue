@@ -88,7 +88,7 @@ class _ValenceBuildPageState extends State<ValenceBuildPage> {
       return LessonScaffold(
         subject: 'chemistry',
         title: lv.title,
-        report: ChemReportButton(targetId: lv.title),
+        report: ChemReportButton(targetId: lv.title, questionId: 'valence-L${lv.level}'),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
@@ -124,7 +124,7 @@ class _ValenceBuildPageState extends State<ValenceBuildPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: lv.title,
-      report: ChemReportButton(targetId: lv.title),
+      report: ChemReportButton(targetId: lv.title, questionId: 'valence-L${lv.level}'),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(

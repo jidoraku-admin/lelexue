@@ -280,6 +280,9 @@ void main() {
     await t.drag(find.byType(ListView).first, const Offset(0, 5000));
     await t.pumpAndSettle();
     expect(find.textContaining('单元阅读已完成'), findsOneWidget);
+    // 单元页末尾多了考试入口，页面更长；单元选择在最上面，先滚回顶部再核对。
+    await t.drag(find.byType(Scrollable).first, const Offset(0, 5000));
+    await t.pumpAndSettle();
     expect(
       find.text('${chineseUnitLabel(_toc.unitNumbers[0])} ✓'),
       findsOneWidget,

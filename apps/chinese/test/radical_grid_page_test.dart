@@ -86,6 +86,28 @@ void main() {
     );
   });
 
+  testWidgets('结算页 360×640：「再玩一组」不被截断，按钮不并排', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pump(tester);
+    for (final t in cfg.targets) {
+      await tester.ensureVisible(card(t.id));
+      await tester.tap(card(t.id));
+      await tester.pump();
+    }
+    expect(find.byKey(const ValueKey('pick-settlement')), findsOneWidget);
+    final label = find.text('再玩一组');
+    await tester.ensureVisible(label);
+    // 小屏不再把「再玩一组」和「回到课」并排（并排时每个按钮只剩半宽，字被截断）。
+    final back = find.text('回到课');
+    await tester.ensureVisible(back);
+    expect(
+      (tester.getCenter(back).dy - tester.getCenter(label).dy).abs(),
+      greaterThan(20),
+    );
+  });
+
   testWidgets('点错干扰字扣生命并上报错误，同一字不能重复点', (tester) async {
     await pump(tester);
     final d = cfg.distractors.first;

@@ -1,5 +1,7 @@
 // 学习关播放（PH-IN-15）：一屏一件事，可暂停重看；小检查答错只重放对应屏，不出失败画面。
 import '../core/catalog.dart';
+import 'learn_code_figure.dart';
+import 'learn_scene.dart';
 import '../core/physics_assets.dart';
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -19,6 +21,19 @@ import 'learn_sim.dart';
 import 'learn_speaker.dart';
 import 'learn_texts.dart';
 
+/// 点「朗读这一屏」时交给设备朗读的文字（每屏必须有可读内容，见 learn_speaker_test）。
+String learnSpokenText(LearnScreen s) {
+  switch (s.type) {
+    case LearnScreenType.check:
+      // 只念题干：选项在屏幕上洗过牌，录音按固定顺序念会和屏幕对不上，还会先念出正确答案。
+      return s.check!.stem;
+    case LearnScreenType.keypoints:
+      return '本节要点。${s.keyPoints.join('；')}';
+    default:
+      return s.text;
+  }
+}
+
 class LearnLessonPage extends StatefulWidget {
   const LearnLessonPage({
     super.key,
@@ -30,7 +45,11 @@ class LearnLessonPage extends StatefulWidget {
     this.texts,
     this.explain,
     this.explainBackendFactory,
+    this.speaker,
   });
+
+  /// 测试用：换掉设备朗读，查每屏点喇叭是否真的交出了可读的文字。
+  final LearnSpeaker? speaker;
 
   final String title;
   final LearnLesson lesson;
@@ -67,7 +86,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
   LearnTexts? _tx;
   Object? _txError;
 
-  final LearnSpeaker _speaker = createDeviceSpeaker();
+  late final LearnSpeaker _speaker = widget.speaker ?? createDeviceSpeaker();
   bool _speakerHint = false;
 
   @override
@@ -78,16 +97,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
   }
 
   /// 本屏朗读内容：设备朗读兜底，文字只交给本机，不上传（PH-IN-102）。
-  String _spoken(LearnScreen s) {
-    switch (s.type) {
-      case LearnScreenType.check:
-        return '${s.check!.stem}。${s.check!.options.join('；')}';
-      case LearnScreenType.keypoints:
-        return '本节要点。${s.keyPoints.join('；')}';
-      default:
-        return s.text;
-    }
-  }
+  String _spoken(LearnScreen s) => learnSpokenText(s);
 
   void _readAloud() {
     if (!_speaker.supported) {
@@ -164,18 +174,17 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       report: physicsReportButton(
         targetId: widget.lesson.lessonId,
         kind: FeedbackTargetKind.video,
-        sceneId: () => '${widget.lesson.lessonId}#${_i + 1}',
+        unit: widget.lesson.lessonId.split('-').first,
+        lesson: widget.lesson.lessonId,
+        // 第几屏：服务端标识只收字母数字和 _.:-，不能带 #。
+        sceneId: () => '${widget.lesson.lessonId}:s${_i + 1}',
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              tx.fill('progress', {'n': _i + 1, 'total': total}),
-              key: const Key('learn-progress'),
-            ),
-            const SizedBox(height: 12),
+            // 进度只在页头进度条旁显示一处（原先这里又写一遍「第 n 屏」，与页头重复）。
             if (_i == 0 && widget.lesson.goal != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
@@ -211,19 +220,32 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                               : MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            if (s.scene != null) ...[
+                              KeyedSubtree(
+                                key: ValueKey('learn-scene-$_i'),
+                                child: learnScene(s.scene!),
+                              ),
+                              const SizedBox(height: 12),
+                            ],
                             if (s.figure != null &&
                                 !(compact &&
                                     s.type == LearnScreenType.check)) ...[
-                              SizedBox(
-                                height: compact ? 104 : 140,
-                                child: SvgPicture.asset(
-                                  '${PhysicsCatalog.current.root}${s.figure}',
+                              if (isCodeFigure(s.figure))
+                                KeyedSubtree(
                                   key: ValueKey('learn-figure-$_i'),
-                                  fit: BoxFit.contain,
-                                  placeholderBuilder: (_) =>
-                                      const SizedBox.shrink(),
+                                  child: learnCodeFigure(s.figure!),
+                                )
+                              else
+                                SizedBox(
+                                  height: compact ? 104 : 140,
+                                  child: SvgPicture.asset(
+                                    '${PhysicsCatalog.current.root}${s.figure}',
+                                    key: ValueKey('learn-figure-$_i'),
+                                    fit: BoxFit.contain,
+                                    placeholderBuilder: (_) =>
+                                        const SizedBox.shrink(),
+                                  ),
                                 ),
-                              ),
                               const SizedBox(height: 12),
                             ],
                             if (_i == 0 && widget.explain != null)

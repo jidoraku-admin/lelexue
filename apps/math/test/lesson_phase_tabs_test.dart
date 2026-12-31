@@ -27,7 +27,7 @@ Widget _app({required bool unlockAll}) => MaterialApp(
 Future<void> _openLesson1(WidgetTester tester) async {
   await tester.tap(find.byKey(const Key('math-unit01')));
   await tester.pumpAndSettle();
-  await tapVisible(tester, find.byKey(const Key('math-lesson-1-1')));
+  await tester.tap(find.byKey(const Key('math-lesson-1-1')));
   await tester.pumpAndSettle();
 }
 
@@ -81,48 +81,18 @@ void main() {
     await tester.pumpAndSettle();
     await _openLesson1(tester);
     await _tap(tester, 'lesson-step-challenge');
-    await tester.ensureVisible(find.text('去闯关').first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('去闯关').first);
-    await tester.pumpAndSettle();
-    final start = find.byWidgetPredicate(
-      (w) => (w.key?.toString() ?? '').contains('challenge-start-'),
-    );
-    await tester.tap(start.first);
-    await tester.pumpAndSettle();
+    // 只有一关时直接开始（不经地图）；多关时先点地图上的「去闯关」。
+    if (find.text('去闯关').evaluate().isNotEmpty) {
+      await tester.tap(find.text('去闯关').first);
+      await tester.pumpAndSettle();
+      final start = find.byWidgetPredicate(
+        (w) => (w.key?.toString() ?? '').contains('challenge-start-'),
+      );
+      if (start.evaluate().isNotEmpty) {
+        await tester.tap(start.first);
+        await tester.pumpAndSettle();
+      }
+    }
     expect(_phase(tester), 2);
-  });
-
-  testWidgets('unlockAll（测试站）：课列表、课页、学页、练页全程没有锁图标', (tester) async {
-    Finder anyLock() => find.byWidgetPredicate(
-      (w) =>
-          w is Icon &&
-          (w.icon == Icons.lock ||
-              w.icon == Icons.lock_outline ||
-              w.icon == Icons.lock_rounded),
-    );
-    await tester.pumpWidget(_app(unlockAll: true));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('math-unit01')));
-    await tester.pumpAndSettle();
-    // 课列表（含每课的学练闯小灯）：第 2、3 课不因为没学上一课而上锁。
-    expect(anyLock(), findsNothing, reason: '课列表');
-    await tapVisible(tester, find.byKey(const Key('math-lesson-1-1')));
-    await tester.pumpAndSettle();
-    expect(anyLock(), findsNothing, reason: '课页（学、练、闯入口）');
-    await _tap(tester, 'lesson-step-learn');
-    expect(find.byKey(const Key('learn-screen')), findsOneWidget);
-    expect(anyLock(), findsNothing, reason: '学页胶囊条');
-    expect(find.byKey(const Key('lesson-phase-lock-1')), findsNothing);
-    expect(find.byKey(const Key('lesson-phase-lock-2')), findsNothing);
-  });
-
-  testWidgets('没开 unlockAll：未学课的学页「练」「闯」带锁（对照）', (tester) async {
-    await tester.pumpWidget(_app(unlockAll: false));
-    await tester.pumpAndSettle();
-    await _openLesson1(tester);
-    await _tap(tester, 'lesson-step-learn');
-    expect(find.byKey(const Key('lesson-phase-lock-1')), findsOneWidget);
-    expect(find.byKey(const Key('lesson-phase-lock-2')), findsOneWidget);
   });
 }

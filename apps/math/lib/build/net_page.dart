@@ -11,6 +11,7 @@ import '../mastery/mastery_tracker.dart';
 import 'learned_knowledge.dart';
 import 'math_settlement.dart';
 import 'net_judge.dart';
+import 'math_verdict.dart';
 
 String netFeedback(NetItem item, {required bool correct, List<String>? open}) {
   if (correct) return item.foldable ? '折成盒啦！' : '没错，这张折不成盒。';
@@ -220,7 +221,10 @@ class _NetPageState extends State<NetPracticePage>
         learned: knowledgeItems([
           for (var i = 0; i < _count; i++) widget.items[i].prompt,
         ], netKnowledge),
-        onBack: widget.onBackToLearn,
+        // MA-301：结算页「回到课」是回课页（退出本页），不是再开一层「学」页叠在结算上。
+        onBack: widget.onBackToLearn == null
+            ? null
+            : () => Navigator.of(context).maybePop(),
       );
     }
     final item = _item;
@@ -274,15 +278,22 @@ class _NetPageState extends State<NetPracticePage>
           if (_feedback != null) ...[
             const SizedBox(height: 8),
             MathEnsureVisible(
-              child: Text(_feedback!, key: const Key('net-feedback')),
+              child: (_solved || _checked)
+                  ? MathVerdict(
+                      ok: _solved,
+                      child: Text(_feedback!, key: const Key('net-feedback')),
+                    )
+                  : Text(_feedback!, key: const Key('net-feedback')),
             ),
             if (!_solved && _checked && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('net-hint')),
             if (!_solved && _checked && widget.onBackToLearn != null)
-              LxButton.secondary(
-                key: const Key('net-learn'),
-                label: '回去看讲解',
-                onPressed: widget.onBackToLearn,
+              MathEnsureVisible(
+                child: LxButton.secondary(
+                  key: const Key('net-learn'),
+                  label: '回去看讲解',
+                  onPressed: widget.onBackToLearn,
+                ),
               ),
           ],
         ],

@@ -95,8 +95,11 @@ Future<void> _finishLearn(WidgetTester t) async {
       return;
     }
     if (_k('learn-option-0').evaluate().isNotEmpty) {
-      final tag =
-          (t.widget(_k('learn-progress')) as Text).data ?? 'progress';
+      // 物理学页已去掉页内「第 n 屏」文字（页头已有进度），没有这个控件时按同一个标签轮换。
+      final prog = _k('learn-progress');
+      final tag = prog.evaluate().isEmpty
+          ? 'progress'
+          : (t.widget(prog) as Text).data ?? 'progress';
       final start = (seen[tag] = (seen[tag] ?? -1) + 1) % 3;
       for (var o = start; o < 3; o++) {
         final opt = _k('learn-option-$o');

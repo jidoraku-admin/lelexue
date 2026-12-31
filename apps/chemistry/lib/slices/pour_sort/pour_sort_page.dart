@@ -135,6 +135,13 @@ class _PourSortPageState extends State<PourSortPage>
           questionId: item.id,
           newContext: widget.level.level == 3,
         );
+        widget.scoring.recordAppliedToo(
+          knowledgePointId: widget.level.knowledgePointId,
+          level: widget.level.level,
+          correct: r.ok,
+          answeredAt: DateTime.now().toUtc(),
+          questionId: item.id,
+        );
       }
       _selected = null;
       _wrongRun.record(r.ok);
@@ -167,7 +174,7 @@ class _PourSortPageState extends State<PourSortPage>
       return LessonScaffold(
         subject: 'chemistry',
         title: lv.title,
-        report: ChemReportButton(targetId: lv.title),
+        report: ChemReportButton(targetId: lv.title, questionId: lv.id),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
@@ -184,7 +191,7 @@ class _PourSortPageState extends State<PourSortPage>
     return LessonScaffold(
       subject: 'chemistry',
       title: lv.title,
-      report: ChemReportButton(targetId: lv.title),
+      report: ChemReportButton(targetId: lv.title, questionId: lv.id),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       // 说明与瓶子固定在上方，物品在下面滚动：答错后的讲解和瓶子始终完整可见。

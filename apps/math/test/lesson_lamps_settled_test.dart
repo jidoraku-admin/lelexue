@@ -178,4 +178,28 @@ void main() {
       findsOneWidget,
     );
   });
+
+  // MA-304：高级的过了，低级的也要勾（2★ 包含 1★）。灯仍只由各自事实点亮，只改步骤行的 ✓。
+  testWidgets('课程页：只有应用挑战/闯的事实时，「基础练习」行也打 ✓，灯「练」不被推断', (t) async {
+    await openLesson(t, () => {learnLessonId(first), dareDoneId(first)});
+    for (final key in ['lesson-step-observe', 'lesson-step-challenge']) {
+      expect(
+        find.descendant(
+          of: find.byKey(Key(key)),
+          matching: find.text('✓'),
+        ),
+        findsOneWidget,
+        reason: key,
+      );
+    }
+    final s = lessonLampState(first, 0, {dareDoneId(first)});
+    expect([s.practice, s.dare], [false, true]);
+  });
+
+  test('课行星星只画 2 颗，2 颗是满星，不出现第 3 颗', () {
+    expect(starText(0), '☆☆');
+    expect(starText(1), '★☆');
+    expect(starText(2), '★★');
+    expect(starText(3), '★★');
+  });
 }

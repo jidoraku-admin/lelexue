@@ -222,3 +222,19 @@ List<SettlementLearnedItem> mathLearnedItems(
     if (i.hint != null && i.hint!.isNotEmpty)
       SettlementLearnedItem(title: i.title, explanation: i.hint!),
 ];
+
+/// 闯关小关「过没过」（MA-303）：一般局首次答对至少拿 1 星才算过；
+/// 只有 1～2 题的小关按比例会出 0 星，不合理——能走到结算（最后做对了）就算过，
+/// 一次过记 3 星、错过再做对记 2 星（[mathDareStars]），不出现 0 星。只在数学的闯里算，不动共通结算页。
+bool mathDarePassed(int firstTryCorrect, int total) {
+  if (total <= 0) return false;
+  if (total <= 2) return true;
+  return settlementStars(firstTryCorrect, total) > 0;
+}
+
+/// 闯关小关的星数：1～2 题一次全对 3 星，否则 2 星；其他局沿用全站口径。
+int mathDareStars(int firstTryCorrect, int total) {
+  if (total <= 0) return 0;
+  if (total <= 2) return firstTryCorrect >= total ? 3 : 2;
+  return settlementStars(firstTryCorrect, total);
+}

@@ -124,9 +124,7 @@ Future<List<LessonRef>> englishLessonRefs() async {
   return out;
 }
 
-/// 本机已「完成」的课（键 `单元-课`）：完成＝学完且练到 1★（五科统一口径）。
-/// 课步骤（词、句、用）拿到过星即是练到 1★；练习须先学（lessonLearned：有学习记录，或老用户已有星视为已学），
-/// 所以只看星。只学没练不算完成。
+/// 本机已「学」过的课（键 `单元-课`）：与课列表「学」灯同源——有学习记录，或该课步骤已拿过星。
 Future<Set<String>> englishLearnedLessonKeys(String userId) async {
   final out = <String>{};
   final units = await const UnitIndex().load();
@@ -139,7 +137,7 @@ Future<Set<String>> englishLearnedLessonKeys(String userId) async {
       if (m != null && e.value > 0) seen.add(int.parse(m.group(1)!));
     }
     for (var n = 1; n <= 12; n++) {
-      if (seen.contains(n)) {
+      if (seen.contains(n) || progress.hasLearned(n)) {
         out.add(LessonRef.lessonKey(i + 1, n));
       }
     }

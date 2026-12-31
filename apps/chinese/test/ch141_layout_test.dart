@@ -119,7 +119,7 @@ void main() {
     // CH-143：「跳到要点」一行（高度不超过单行按钮）。
     expect(skip.height, lessThan(60), reason: '跳到要点折成两行');
     // 进度只在页头画一处；内容靠上排，离页头进度条不远。
-    final content = t.getTopLeft(find.byKey(const ValueKey('learn-stage')));
+    final content = t.getTopLeft(find.byKey(const ValueKey('learn-screen-0')));
     final bar = t.getRect(find.byType(LessonProgressBar).first);
     expect(content.dy - bar.bottom, lessThan(100));
     expect(find.byKey(const ValueKey('learn-progress')), findsNothing);
