@@ -16,7 +16,7 @@
 
 ## 2. 打包产物检查
 
-沿用 `scripts/web/check_external_requests.py <构建产物目录>`（S-68-f）。
+沿用 `scripts/web/check_external_requests.py <构建产物目录>`（S-68-f）。联调自测工作流 integration-selftest 在 E-3 构建后新增 E-3b 步骤，对每个产物目录跑此脚本，结果写入汇总（出现未登记外链即红）。
 
 ## 3. 断 Google 实测（待做）
 

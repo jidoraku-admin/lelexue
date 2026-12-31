@@ -77,6 +77,17 @@ jobs:
           echo "--- base href ---" | tee -a "$RUNNER_TEMP/e3.txt"
           grep -h "<base href" "$RUNNER_TEMP"/web/index.html "$RUNNER_TEMP"/web/*/index.html 2>&1 | tee -a "$RUNNER_TEMP/e3.txt"
 
+      - name: E-3b 打包产物外链检查（S-76-f）
+        id: e3b
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          for d in "$RUNNER_TEMP"/web "$RUNNER_TEMP"/web/*/; do
+            [ -f "$d/index.html" ] || continue
+            echo "== $d" | tee -a "$RUNNER_TEMP/e3b.txt"
+            python3 -I scripts/web/check_external_requests.py "$d" 2>&1 | tee -a "$RUNNER_TEMP/e3b.txt" || exit 1
+          done
+
       - name: E-4 Android debug apk
         id: e4
         continue-on-error: true
@@ -96,6 +107,7 @@ jobs:
             echo
             sec "E-1 Web 契约" "${{ steps.e1.outcome }}" e1.txt
             sec "E-3 Web 构建" "${{ steps.e3.outcome }}" e3.txt
+            sec "E-3b 外链检查" "${{ steps.e3b.outcome }}" e3b.txt
             sec "E-4 Android debug apk" "${{ steps.e4.outcome }}" e4.txt
             sec "F-3 密钥扫描" "${{ steps.f3.outcome }}" f3.txt
           } > "$RUNNER_TEMP/body.md"
