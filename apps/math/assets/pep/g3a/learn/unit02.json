@@ -89,7 +89,8 @@
           ],
           "kps": [
             "math.g3.v1.u02.k002"
-          ]
+          ],
+          "visual": "circlemul"
         },
         {
           "type": "method",
@@ -232,7 +233,8 @@
           ],
           "kps": [
             "math.g3.v1.u02.k007"
-          ]
+          ],
+          "visual": "rows"
         },
         {
           "type": "method",
@@ -297,7 +299,8 @@
           ],
           "kps": [
             "math.g3.v1.u02.k008"
-          ]
+          ],
+          "visual": "segmap"
         },
         {
           "type": "method",
@@ -311,7 +314,8 @@
           "text": "题里有「几倍」时，先用乘法求出倍数那部分，再加减。例：一盒 6 支，另一盒是它的 3 倍多 2 支，先算 6 × 3 = 18，再算 18 + 2 = 20（支）。",
           "kps": [
             "math.g3.v1.u02.k008"
-          ]
+          ],
+          "visual": "segtimes"
         },
         {
           "type": "method",
@@ -379,7 +383,8 @@
           ],
           "kps": [
             "math.g3.v1.u02.k009"
-          ]
+          ],
+          "visual": "segmap2"
         },
         {
           "type": "method",
@@ -462,7 +467,8 @@
           "kps": [
             "math.g3.v1.u02.k005",
             "math.g3.v1.u02.k006"
-          ]
+          ],
+          "visual": "faretable"
         },
         {
           "type": "method",

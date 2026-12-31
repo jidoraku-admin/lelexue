@@ -8,6 +8,7 @@ library;
 import 'dart:convert';
 
 import 'package:shared/progress/lesson_lamps.dart';
+import 'package:shared/widgets/star_rating.dart' show starsForAccuracy;
 
 import 'progress.dart';
 import 'unit.dart';
@@ -264,7 +265,34 @@ int lessonOwnStars(Progress p, Lesson lesson) {
   return min;
 }
 
-/// 课星级 ＝ 各步星级的最小值。
+/// 课卡上的星「单局最佳星」存在进度的 stars 表里的键：`lesson-<课号>#best`（随进度一起存取、上传）。
+String lessonBestKey(int lessonNumber) => 'lesson-$lessonNumber#best';
+
+/// 记下这一局的得星（与结算页同一算法 [starsForAccuracy]：按首次正确率 0～3 星）；只升不降。
+/// 返回是否有变化（要存盘）。
+bool recordLessonBest(
+  Progress p,
+  Lesson lesson,
+  int firstTryCorrect,
+  int total,
+) {
+  if (total <= 0) return false;
+  final s = starsForAccuracy(firstTryCorrect, total);
+  final key = lessonBestKey(lesson.number);
+  if (s <= (p.stars[key] ?? 0)) return false;
+  p.stars[key] = s;
+  return true;
+}
+
+/// 课卡显示的星（0～3）：单局最佳星与旧口径（各步取最小）取较大者，旧用户的星只升不降。
+/// 掌握程度（完成与否）不看它，只看灯和进度条。
+int lessonBestStars(Progress p, Lesson lesson, {Unit? unit}) {
+  final best = p.stars[lessonBestKey(lesson.number)] ?? 0;
+  final old = lessonStars(p, lesson, unit: unit);
+  return (best > old ? best : old).clamp(0, 3);
+}
+
+/// 课星级 ＝ 各步星级的最小值（掌握口径，灯、解锁、完成判定用；课卡显示的星用 [lessonBestStars]）。
 int lessonStars(Progress p, Lesson lesson, {Unit? unit}) {
   if (lesson.steps.isEmpty) return 0;
   var min = 3;
