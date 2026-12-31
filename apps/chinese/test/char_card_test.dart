@@ -253,6 +253,10 @@ void main() {
       keyPoints: const ['x'],
       charCards: {'扬': withStrokes},
     );
+    // 第 1 课现有情景图（CH-269），页面更高：用高视口，避免按钮落在屏外。
+    t.view.physicalSize = const Size(800, 1400);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
     await t.pumpWidget(_page(l, onSpeak: spoken.add));
     expect(find.byKey(const ValueKey('char-card-strokes')), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('char-card-play')));
