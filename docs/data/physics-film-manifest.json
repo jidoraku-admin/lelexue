@@ -95,7 +95,7 @@
     "file": "ph/ph-ch1-clip-01-907d6d4e-v4.mp4",
     "subtitleFile": "ph/ph-ch1-clip-01-907d6d4e-v4.vtt",
     "startSec": 157.95,
-    "endSec": 206.71
+    "endSec": 204.29
    }
   },
   {
@@ -107,7 +107,7 @@
     "version": 4,
     "file": "ph/ph-ch1-clip-01-907d6d4e-v4.mp4",
     "subtitleFile": "ph/ph-ch1-clip-01-907d6d4e-v4.vtt",
-    "startSec": 206.71,
+    "startSec": 204.29,
     "endSec": 300.38
    }
   },
@@ -147,7 +147,7 @@
     "file": "ph/ph-ch2-clip-01-f2d7443e-v6.mp4",
     "subtitleFile": "ph/ph-ch2-clip-01-f2d7443e-v6.vtt",
     "startSec": 127.41,
-    "endSec": 225.35
+    "endSec": 225.38
    }
   },
   {
@@ -159,8 +159,8 @@
     "version": 6,
     "file": "ph/ph-ch2-clip-01-f2d7443e-v6.mp4",
     "subtitleFile": "ph/ph-ch2-clip-01-f2d7443e-v6.vtt",
-    "startSec": 225.35,
-    "endSec": 279.03
+    "startSec": 225.38,
+    "endSec": 279.04
    }
   },
   {
@@ -172,7 +172,7 @@
     "version": 6,
     "file": "ph/ph-ch2-clip-01-f2d7443e-v6.mp4",
     "subtitleFile": "ph/ph-ch2-clip-01-f2d7443e-v6.vtt",
-    "startSec": 279.03,
+    "startSec": 279.04,
     "endSec": 354.5
    }
   },
@@ -223,7 +223,7 @@
     "file": "ph/ph-ch3-clip-01-4247fe29-v9.mp4",
     "subtitleFile": "ph/ph-ch3-clip-01-4247fe29-v9.vtt",
     "startSec": 317.27,
-    "endSec": 516.77
+    "endSec": 516.79
    }
   },
   {
@@ -235,7 +235,7 @@
     "version": 9,
     "file": "ph/ph-ch3-clip-01-4247fe29-v9.mp4",
     "subtitleFile": "ph/ph-ch3-clip-01-4247fe29-v9.vtt",
-    "startSec": 516.77,
+    "startSec": 516.79,
     "endSec": 614.04
    }
   },
@@ -364,7 +364,7 @@
     "file": "ph/ph-ch5-clip-01-71951133-v5.mp4",
     "subtitleFile": "ph/ph-ch5-clip-01-71951133-v5.vtt",
     "startSec": 335.77,
-    "endSec": 466.26
+    "endSec": 466.29
    }
   },
   {
@@ -376,7 +376,7 @@
     "version": 5,
     "file": "ph/ph-ch5-clip-01-71951133-v5.mp4",
     "subtitleFile": "ph/ph-ch5-clip-01-71951133-v5.vtt",
-    "startSec": 466.26,
+    "startSec": 466.29,
     "endSec": 533.58
    }
   },
