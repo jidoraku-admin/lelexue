@@ -170,6 +170,7 @@ class _Ch04ReflectionObservationPageState
                   _relation = null;
                   _degree = null;
                   _angle = null;
+                  _aim = null;
                   _tried.clear();
                   _compared = false;
                 }),
