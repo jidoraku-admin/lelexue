@@ -1,4 +1,4 @@
-// MA-133：单元页顶部「这个单元学了 N / M 课」：0 课、部分、全部学完三种；只说已学。
+// MA-133：单元页横幅「已完成 N / M 课」（完成＝学完且练到 1★，与首页同口径）：0 课、部分、全部三种。
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -28,8 +28,11 @@ Widget _page(Set<String> awarded, Set<String> learned) => MaterialApp(
   ),
 );
 
-String _text(WidgetTester t) =>
-    (t.widget(find.byKey(const Key('unit-learned-progress'))) as Text).data!;
+String _text(WidgetTester t) => (t.widget(
+  find.byWidgetPredicate(
+    (w) => w is Text && RegExp(r'^已完成 \d+ / \d+ 课$').hasMatch(w.data ?? ''),
+  ),
+) as Text).data!;
 
 void main() {
   final lessons = lessonsOfUnit(1);
@@ -39,21 +42,21 @@ void main() {
     await t.pumpWidget(_page(<String>{}, <String>{}));
     await t.pumpAndSettle();
     final s = _text(t);
-    expect(s, startsWith('这个单元学了 0 / '));
+    expect(s, startsWith('已完成 0 / '));
     expect(s, endsWith(' 课'));
     expect(s.contains('还差') || s.contains('落后') || s.contains('排名'), isFalse);
   });
 
-  testWidgets('部分：学、练、闯都过的第一课算 1 课；只学没练不算', (t) async {
+  testWidgets('部分：学完且练到 1★ 的第一课算 1 课；只学没练不算', (t) async {
     await t.pumpWidget(_page(_keys([lessons.first]), {ids[0], ids[1]}));
     await t.pumpAndSettle();
-    expect(_text(t), startsWith('这个单元学了 1 / '));
+    expect(_text(t), startsWith('已完成 1 / '));
   });
 
   testWidgets('全部学完：N 等于 M', (t) async {
     await t.pumpWidget(_page(_keys(lessons), ids.toSet()));
     await t.pumpAndSettle();
-    final m = RegExp(r'学了 (\d+) / (\d+) 课').firstMatch(_text(t))!;
+    final m = RegExp(r'已完成 (\d+) / (\d+) 课').firstMatch(_text(t))!;
     expect(m.group(1), m.group(2));
     expect(int.parse(m.group(2)!) > 0, isTrue);
   });

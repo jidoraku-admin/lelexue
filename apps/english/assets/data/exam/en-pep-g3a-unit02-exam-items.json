@@ -1624,7 +1624,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "Tom 回答 No, it's my dad.，所以那个人是他的爸爸。"
+    "text": "Tom 回答 No, it's my dad. 所以那个人是他的爸爸。"
    },
    "source": {
     "origin": "original",
@@ -1712,7 +1712,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "Mia 说 It's my baby sister.，所以是她的小妹妹。"
+    "text": "Mia 说 It's my baby sister. 所以是她的小妹妹。"
    },
    "source": {
     "origin": "original",
@@ -1779,7 +1779,7 @@
    "itemType": "english.exam_choice",
    "difficulty": 1,
    "stem": {
-    "text": "向朋友介绍“这是我的家人”，用 This is my ___.，空格里填："
+    "text": "向朋友介绍“这是我的家人”，用 This is my ___. 空格里填："
    },
    "options": [
     {

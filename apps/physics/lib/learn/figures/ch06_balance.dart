@@ -397,28 +397,40 @@ class _ReadState extends State<Ch06BalanceReadFigure> {
         ),
         const Text('点砝码，把它放进或拿出右盘：'),
         Wrap(
-          spacing: 6,
+          spacing: 4,
           children: [
             for (var i = 0; i < kTrayWeights.length; i++)
               FilterChip(
                 key: Key('ch06-weight-$i'),
                 label: Text('${kTrayWeights[i]} g'),
+                showCheckmark: false,
+                visualDensity: VisualDensity.compact,
+                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                labelPadding: const EdgeInsets.symmetric(horizontal: 2),
                 selected: _on.contains(i),
                 onSelected: (v) =>
                     setState(() => v ? _on.add(i) : _on.remove(i)),
               ),
           ],
         ),
-        const Text('拖游码：'),
-        Slider(
-          key: const Key('ch06-rider'),
-          max: kRiderMax.toDouble(),
-          divisions: kRiderMax ~/ kRiderStep,
-          value: _rider.toDouble(),
-          label: gramText(_rider),
-          semanticFormatterCallback: (v) => '游码 ${gramText(v.round())}',
-          onChanged: (v) =>
-              setState(() => _rider = (v / kRiderStep).round() * kRiderStep),
+        Row(
+          children: [
+            const Text('拖游码：'),
+            Expanded(
+              child: Slider(
+                key: const Key('ch06-rider'),
+                max: kRiderMax.toDouble(),
+                divisions: kRiderMax ~/ kRiderStep,
+                value: _rider.toDouble(),
+                label: gramText(_rider),
+                semanticFormatterCallback: (v) =>
+                    '游码 ${gramText(v.round())}',
+                onChanged: (v) => setState(
+                  () => _rider = (v / kRiderStep).round() * kRiderStep,
+                ),
+              ),
+            ),
+          ],
         ),
         Ch06Readout(
           balanceReadLine(

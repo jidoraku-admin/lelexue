@@ -202,7 +202,7 @@
     "index": 1
    },
    "explanation": {
-    "text": "回应说 Nice to meet you too.，意思是我也很高兴认识你。"
+    "text": "回应说 Nice to meet you too. 意思是我也很高兴认识你。"
    },
    "source": {
     "origin": "original",
@@ -1284,17 +1284,17 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "text": "按课本 Listen and do，做 Point to your ear.（指耳朵）这个动作时，要说哪个词？"
+    "text": "Listen! 是什么意思？"
    },
    "options": [
     {
-     "text": "Listen!"
+     "text": "听！"
     },
     {
-     "text": "Smile!"
+     "text": "笑一笑！"
     },
     {
-     "text": "Bye!"
+     "text": "再见！"
     }
    ],
    "answer": {
@@ -1302,12 +1302,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "Point to your ear. 配的词是 Listen!（听！）。"
+    "text": "Listen! 是“听！”，要大家认真听时说。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据教材 p5 Listen and do 应答词（EN-T-335）"
+    "reference": "人工编写，依据教材 p5 Listen and do（EN-T-364，已去掉指令与词的硬配对）"
    },
    "version": 1,
    "status": "draft",
@@ -1326,17 +1326,17 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "text": "按课本 Listen and do，做 Point to your mouth.（指嘴巴）这个动作时，要说哪个词？"
+    "text": "Smile! 是什么意思？"
    },
    "options": [
     {
-     "text": "Hello!"
+     "text": "你好！"
     },
     {
-     "text": "Smile!"
+     "text": "笑一笑！"
     },
     {
-     "text": "Hi!"
+     "text": "再见！"
     }
    ],
    "answer": {
@@ -1344,12 +1344,12 @@
     "index": 1
    },
    "explanation": {
-    "text": "Point to your mouth. 配的词是 Smile!（笑一笑！）。"
+    "text": "Smile! 是“笑一笑！”。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据教材 p5 Listen and do 应答词（EN-T-335）"
+    "reference": "人工编写，依据教材 p5 Listen and do（EN-T-364，已去掉指令与词的硬配对）"
    },
    "version": 1,
    "status": "draft",
@@ -1368,17 +1368,17 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "text": "按课本 Listen and do，做 Look into my eyes.（看着我的眼睛）这个动作时，要说哪个词？"
+    "text": "听到 Look into my eyes. 应该做什么？"
    },
    "options": [
     {
-     "text": "Bye!"
+     "text": "指耳朵"
     },
     {
-     "text": "Hi!"
+     "text": "看着对方的眼睛"
     },
     {
-     "text": "Listen!"
+     "text": "挥挥手臂"
     }
    ],
    "answer": {
@@ -1386,12 +1386,12 @@
     "index": 1
    },
    "explanation": {
-    "text": "Look into my eyes. 配的词是 Hi!（你好）。"
+    "text": "Look into my eyes. 是“看着我的眼睛”。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据教材 p5 Listen and do 应答词（EN-T-364）"
+    "reference": "人工编写，依据教材 p5 Listen and do（EN-T-364，已去掉指令与词的硬配对）"
    },
    "version": 1,
    "status": "draft",
@@ -1410,17 +1410,17 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "text": "按课本 Listen and do，做 Wave your arm.（挥挥手臂）这个动作时，要说哪个词？"
+    "text": "和朋友分开时，应该说哪个词？"
    },
    "options": [
     {
      "text": "Bye!"
     },
     {
-     "text": "Listen!"
+     "text": "Hello!"
     },
     {
-     "text": "Smile!"
+     "text": "Hi!"
     }
    ],
    "answer": {
@@ -1428,12 +1428,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "Wave your arm. 配的词是 Bye!（再见）。"
+    "text": "分开时说 Bye!（再见）。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据教材 p5 Listen and do 应答词（EN-T-364）"
+    "reference": "人工编写，依据教材 p5 Listen and do（EN-T-364，已去掉指令与词的硬配对）"
    },
    "version": 1,
    "status": "draft",

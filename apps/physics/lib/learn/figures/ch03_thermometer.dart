@@ -280,7 +280,7 @@ class _Ch03HandFeelFigureState extends State<Ch03HandFeelFigure> {
   Widget build(BuildContext context) {
     final hot = _i == 0;
     return FigureFrame(
-      height: 270,
+      height: 230,
       canvasKey: const Key('ch03-hand-canvas'),
       token: _i,
       semantics:
@@ -288,24 +288,24 @@ class _Ch03HandFeelFigureState extends State<Ch03HandFeelFigure> {
       draw: (c) {
         beaker(
           c,
-          const Rect.fromLTRB(16, 176, 104, 236),
-          190,
+          const Rect.fromLTRB(16, 142, 104, 202),
+          156,
           water: hot ? cHotWater : cWater,
           edge: hot ? cHeat : cWaterEdge,
         );
-        label(c, hot ? '热水' : '冷水', 60, 250, size: 14, bold: true);
-        label(c, '① 先放这里', 60, 160, color: cSoft);
+        label(c, hot ? '热水' : '冷水', 60, 216, size: 14, bold: true);
+        label(c, '① 先放这里', 60, 126, color: cSoft);
         beaker(
           c,
-          const Rect.fromLTRB(138, 176, 312, 236),
-          190,
+          const Rect.fromLTRB(138, 142, 312, 202),
+          156,
           water: const Color(0xFFFFF0DF),
           edge: const Color(0xFFC98B4B),
         );
-        label(c, '温水', 225, 250, size: 14, bold: true);
-        arrow(c, const Offset(108, 132), const Offset(150, 132), cSoft, 2.5);
-        label(c, '② 再放这里', 116, 112, color: cSoft);
-        _hand(c, 188, 185);
+        label(c, '温水', 225, 216, size: 14, bold: true);
+        arrow(c, const Offset(108, 104), const Offset(150, 104), cSoft, 2.5);
+        label(c, '② 再放这里', 116, 84, color: cSoft);
+        _hand(c, 188, 151);
         final b = RRect.fromLTRBR(134, 24, 238, 60, const Radius.circular(12));
         c.drawRRect(b, fill(hot ? const Color(0xFFE8F1FC) : cHotWater));
         c.drawPath(
@@ -320,7 +320,7 @@ class _Ch03HandFeelFigureState extends State<Ch03HandFeelFigure> {
         thermometer(
           c,
           x: 262,
-          yMin: 186,
+          yMin: 152,
           yMax: 36,
           min: 0,
           max: 50,
@@ -331,6 +331,7 @@ class _Ch03HandFeelFigureState extends State<Ch03HandFeelFigure> {
       controls: [
         figChips(
           keyPrefix: 'ch03-hand',
+          compact: true,
           labels: const ['先摸热水', '先摸冷水'],
           selected: _i,
           onSelected: (i) => setState(() => _i = i),

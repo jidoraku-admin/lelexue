@@ -29,6 +29,16 @@ List<FigureScenario> figureScenarios() => [
 ];
 
 List<FigureScenario> extraScenarios() => [
+  FigureScenario('pur_book', () => Builder(builder: kFiguresU4to7['u04.x3#2']!), act: (t) async {
+    await _tap(t, 'pur-k-0');
+    await t.drag(find.byType(Slider), const Offset(450, 0));
+  }),
+  FigureScenario('pur_home', () => Builder(builder: kFiguresU4to7['u04.x3#2']!), act: (t) => t.drag(find.byType(Slider), const Offset(450, 0))),
+  FigureScenario('o2s_on', () => Builder(builder: kFiguresU4to7['u05.x4#3']!), act: (t) => t.drag(find.byType(Slider), const Offset(900, 0))),
+  FigureScenario('o2s_off', () => Builder(builder: kFiguresU4to7['u05.x4#3']!), act: (t) async {
+    await _tap(t, 'o2s-m-0');
+    await t.drag(find.byType(Slider), const Offset(900, 0));
+  }),
   FigureScenario('elec_mid', () => Builder(builder: kFiguresU4to7['u04.l2#2']!), act: (t) => t.drag(find.byType(Slider), const Offset(450, 0))),
   FigureScenario('elec_h2', () => Builder(builder: kFiguresU4to7['u04.l2#2']!), act: (t) async {
     await t.drag(find.byType(Slider), const Offset(900, 0));

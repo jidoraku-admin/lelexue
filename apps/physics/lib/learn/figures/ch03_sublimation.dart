@@ -343,22 +343,22 @@ class _Ch03SixChangesFigureState extends State<Ch03SixChangesFigure> {
   late int _i = widget.initial;
 
   static const Map<String, Offset> _pos = {
-    '气态': Offset(164, 36),
-    '固态': Offset(48, 246),
-    '液态': Offset(280, 246),
+    '气态': Offset(164, 34),
+    '固态': Offset(48, 204),
+    '液态': Offset(280, 204),
   };
 
   @override
   Widget build(BuildContext context) {
     return FigureFrame(
-      height: 296,
+      height: 252,
       canvasKey: const Key('ch03-six-canvas'),
       token: _i,
       semantics:
           '物态变化图：固态到液态是熔化，液态到气态是汽化，固态到气态是升华，这三种吸热；'
           '反过来的凝固、液化、凝华放热',
       draw: (c) {
-        const center = Offset(164, 176);
+        const center = Offset(164, 148);
         for (var i = 0; i < kSixChanges.length; i++) {
           final (name, from, to, heat, _, _) = kSixChanges[i];
           final a = _pos[from]!, b = _pos[to]!;
@@ -411,6 +411,7 @@ class _Ch03SixChangesFigureState extends State<Ch03SixChangesFigure> {
       controls: [
         figChips(
           keyPrefix: 'ch03-six',
+          compact: true,
           labels: [for (final e in kSixChanges) e.$1],
           selected: _i,
           onSelected: (i) => setState(() => _i = i),

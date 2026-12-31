@@ -15,7 +15,7 @@
         {"type": "pattern", "text": "两种颜色放在一起会变出新颜色：Red and blue make purple.（红和蓝变成紫）", "words": ["red", "blue", "make"]},
         {"type": "pattern", "text": "chant 里还有小动物和大海：duck 是鸭子，bear 是熊，sea 是大海。", "words": ["duck", "bear", "sea"]},
         {"type": "pattern", "text": "课本开头的几个小活动：开篇页看图想一想，跟着 chant 和颜色歌说一说；猜一猜、查一查颜色，再跟着 chant 说一说颜色歌谣。是热身和游戏，不考。"},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "有人问 What colour is it?，天空是蓝色，应该说？", "options": ["It's blue.", "I like pink.", "What colour is it?"], "answer": 0, "replayScreen": 3}}
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "有人问 What colour is it? 天空是蓝色，应该说？", "options": ["It's blue.", "I like pink.", "What colour is it?"], "answer": 0, "replayScreen": 3}}
       ],
       "keyPoints": ["blue 蓝，green 绿，red 红。", "orange 是橙红色。", "What colour is it? 它是什么颜色？", "回答用 It's ___.", "Red and blue make purple."]
     },
@@ -26,11 +26,11 @@
         {"type": "vocab", "text": "先认三种颜色：pink 是粉色，white 是白色，black 是黑色。", "words": ["pink", "white", "black"]},
         {"type": "pattern", "text": "想问对方喜欢什么颜色，用 What colours do you like?（你喜欢什么颜色？）想说喜欢的颜色，用 I like ___. 比如 I like pink. 喜欢两种颜色用 and：I like red and pink. 想画画：draw 是画，some 是一些，draw some colours 就是画些颜色。", "words": ["pink"]},
         {"type": "pattern", "text": "Start to read 小阅读：颜色有含义。红色 red 说 No!（不行！）绿色 green 说 Go!（走！）黄色 yellow 说 Be careful!（小心！）蓝色 blue 说 Use again!（再用！）混色：yellow 加 red，会变成 orange。", "words": ["red", "green", "yellow", "blue"]},
-        {"type": "pattern", "text": "想约朋友一起画画，用 Let's draw some ___.（我们来画些___吧。）比如 Let's draw some red and pink. 朋友说 Let's draw some blue.，你可以接着画蓝色。", "words": ["red", "pink", "blue"]},
+        {"type": "pattern", "text": "想约朋友一起画画，用 Let's draw some ___.（我们来画些___吧。）比如 Let's draw some red and pink. 朋友说 Let's draw some blue. 你可以接着画蓝色。", "words": ["red", "pink", "blue"]},
         {"type": "pattern", "text": "这一课的小活动：给图涂颜色并说一说；再读一读，圈出颜色、给混色涂上颜色。用到的词都学过，边玩边说，不考。"},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "你喜欢粉色，应该说？", "options": ["I like pink.", "It's black.", "What colour is it?"], "answer": 0, "replayScreen": 2}}
       ],
-      "keyPoints": ["pink 粉，white 白，black 黑。", "I like ___. 我喜欢___。", "Let's draw some ___. 画些___吧。", "红 No!，绿 Go!，黄 Be careful!。"]
+      "keyPoints": ["pink 粉，white 白，black 黑。", "I like ___. 我喜欢___。", "Let's draw some ___. 画些___吧。", "红 No! 绿 Go! 黄 Be careful!。"]
     },
     {
       "lessonId": "u5-c",
@@ -44,7 +44,7 @@
         {"type": "pattern", "text": "做完介绍给大家：This is my book. I like yellow, red and blue.（我喜欢黄色、红色和蓝色。）", "words": []},
         {"type": "pattern", "text": "Listen and do 听口令做动作：Sit down.（坐下）Turn around.（转身）Touch the ground.（摸地面）Jump up and down.（上下跳）", "words": []},
         {"type": "pattern", "text": "Self-check 自我检查：我会说自己看到和喜欢的颜色吗？我会说东西的颜色吗？我会说颜色的含义吗？我会读写 Qq–Uu 吗？翻到课本这一页，对着四条，在书上选一个小怪物表情评一评自己：还要帮忙 / 基本会了 / 我会了。"},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "朋友指着一个橙红色的东西问 What colour is it?，应该答？", "options": ["It's orange.", "I like pink.", "Yes, I do."], "answer": 0, "replayScreen": 1}}
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "朋友指着一个橙红色的东西问 What colour is it? 应该答？", "options": ["It's orange.", "I like pink.", "Yes, I do."], "answer": 0, "replayScreen": 1}}
       ],
       "keyPoints": ["先问 What colour is it?", "再答 It's ___.", "最后说喜欢 I like ___.", "duck 鸭，bear 熊，sea 海。", "Sit down. 坐下。Turn around. 转身。"]
     }
