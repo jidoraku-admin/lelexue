@@ -183,9 +183,9 @@
      "zh": "姐妹"
     },
     {
-     "id": "brother",
-     "label": "brother",
-     "zh": "兄弟"
+     "id": "grandpa",
+     "label": "grandpa",
+     "zh": "爷爷"
     },
     {
      "id": "grandma",
@@ -203,7 +203,7 @@
       "mum",
       "dad",
       "sister",
-      "brother",
+      "grandpa",
       "grandma"
      ]
     },
@@ -216,7 +216,7 @@
       "mum",
       "dad",
       "sister",
-      "brother",
+      "grandpa",
       "grandma"
      ]
     },
@@ -229,20 +229,20 @@
       "mum",
       "dad",
       "sister",
-      "brother",
+      "grandpa",
       "grandma"
      ]
     },
     {
-     "item": "brother",
-     "slot": "brother",
-     "prompt": "This is my brother.",
-     "audio": "This is my brother.",
+     "item": "grandpa",
+     "slot": "grandpa",
+     "prompt": "This is my grandpa.",
+     "audio": "This is my grandpa.",
      "options": [
       "mum",
       "dad",
       "sister",
-      "brother",
+      "grandpa",
       "grandma"
      ]
     },
@@ -255,7 +255,7 @@
       "mum",
       "dad",
       "sister",
-      "brother",
+      "grandpa",
       "grandma"
      ]
     },
@@ -268,7 +268,7 @@
       "mum",
       "dad",
       "sister",
-      "brother",
+      "grandpa",
       "grandma"
      ]
     },
@@ -281,7 +281,7 @@
       "mum",
       "dad",
       "sister",
-      "brother",
+      "grandpa",
       "grandma"
      ]
     },
@@ -294,20 +294,7 @@
       "mum",
       "dad",
       "sister",
-      "brother",
-      "grandma"
-     ]
-    },
-    {
-     "item": "brother",
-     "slot": "brother",
-     "prompt": "I have a brother.",
-     "audio": "I have a brother.",
-     "options": [
-      "mum",
-      "dad",
-      "sister",
-      "brother",
+      "grandpa",
       "grandma"
      ]
     }

@@ -49,6 +49,22 @@ Widget? learnFigureFor(String lessonId, int screenNo) {
       return const ColorChipsFigure(
         chips: [('green', Color(0xFF43A047)), ('orange', Color(0xFFFB8C00))],
       );
+    case 'u3-a#5':
+      return const PicsFigure(
+        items: [('come-in', 'Come in.'), ('pat-dog', 'I like your dog.')],
+      );
+    case 'u4-b#4':
+      return const PicsFigure(
+        items: [('water-flowers', 'We can water the flowers.')],
+      );
+    case 'u5-c#8':
+      return const PicsFigure(
+        items: [
+          ('turn-around', 'Turn around.'),
+          ('touch-ground', 'Touch the ground.'),
+          ('jump', 'Jump up and down.'),
+        ],
+      );
     case 'u6-b#7':
       return const _PartsRow();
     case 'u6-c#2':
@@ -412,22 +428,26 @@ class ColorMixFigure extends StatelessWidget {
   Widget build(BuildContext context) {
     final op = _ts(fontSize: 32, fontWeight: FontWeight.w800);
     return Center(
-      child: Row(
-        key: const Key('figure-color-mix'),
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _dot(const Color(0xFFE53935), 'red'),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            child: Text('+', style: op),
-          ),
-          _dot(const Color(0xFF1E88E5), 'blue'),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            child: Text('=', style: op),
-          ),
-          _dot(const Color(0xFF8E24AA), 'purple'),
-        ],
+      // 窄屏（360 宽）放不下时整体缩小，不溢出。
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          key: const Key('figure-color-mix'),
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _dot(const Color(0xFFE53935), 'red'),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: Text('+', style: op),
+            ),
+            _dot(const Color(0xFF1E88E5), 'blue'),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: Text('=', style: op),
+            ),
+            _dot(const Color(0xFF8E24AA), 'purple'),
+          ],
+        ),
       ),
     );
   }
@@ -751,3 +771,53 @@ TextStyle _ts({double? fontSize, FontWeight? fontWeight, Color? color}) =>
       fontWeight: fontWeight,
       color: color,
     );
+
+/// 句子配图：每张小图下面写对应的英文句子（图是 assets/art/pep/pics 下的 jpg）。
+class PicsFigure extends StatelessWidget {
+  const PicsFigure({super.key, required this.items});
+
+  /// （图文件名，不含 .jpg；英文句子）
+  final List<(String, String)> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final pic = items.length >= 3 ? 112.0 : 136.0;
+    return Center(
+      child: Wrap(
+        key: const Key('figure-pics'),
+        alignment: WrapAlignment.center,
+        spacing: 14,
+        runSpacing: 12,
+        children: [
+          for (final (name, caption) in items)
+            SizedBox(
+              width: pic + 16,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: Image.asset(
+                      'assets/art/pep/pics/$name.jpg',
+                      bundle: englishBundle,
+                      width: pic,
+                      height: pic,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) =>
+                          SizedBox(width: pic, height: pic),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    caption,
+                    textAlign: TextAlign.center,
+                    style: _ts(fontSize: 15, fontWeight: FontWeight.w700),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
