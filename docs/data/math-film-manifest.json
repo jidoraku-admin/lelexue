@@ -424,7 +424,13 @@
             "file": "ma/ma-u5-clip-01-1c60683f-v5.mp4",
             "subtitle": "ma/ma-u5-clip-01-1c60683f-v5.vtt",
             "startSec": 0,
-            "endSec": 114.24
+            "endSec": 114.24,
+            "moreSegments": [
+              {
+                "startSec": 153.8,
+                "endSec": 161.79
+              }
+            ]
           }
         },
         {
@@ -438,7 +444,7 @@
             "file": "ma/ma-u5-clip-01-1c60683f-v5.mp4",
             "subtitle": "ma/ma-u5-clip-01-1c60683f-v5.vtt",
             "startSec": 114.24,
-            "endSec": 161.79
+            "endSec": 153.8
           }
         },
         {

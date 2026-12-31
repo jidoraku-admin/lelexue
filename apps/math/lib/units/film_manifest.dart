@@ -73,6 +73,8 @@ ExplainLesson applyFilmEntry(ExplainLesson lesson, Map<String, dynamic>? e) {
         // 决定 0095：单元片挂到多课时只放本课这一段；没填就从头放。
         start: ExplainClip.secToDuration(e['startSec']),
         end: ExplainClip.secToDuration(e['endSec']),
+        // 一课的内容在片里被别的课隔开时，清单写 moreSegments，放完第一段自动接下一段。
+        more: ExplainSegment.listFromJson(e['moreSegments']),
       ),
     ],
   );
