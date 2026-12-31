@@ -69,7 +69,9 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
     setState(() {
       switch (_session.pick(index)) {
         case RadicalOutcome.correct:
-          _streak.hit();
+          _streak.hit(
+            retry: asked != null && _missed.contains(asked.answer.id),
+          );
           _wrongNow = false;
           _feedback = _session.isComplete ? '全部答完！' : _streak.decorate('对了！');
           if (_session.isComplete) widget.onComplete?.call();
@@ -129,7 +131,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
         kind: FeedbackTargetKind.game,
       ),
       phase: 1,
-      step: _session.solvedCount,
+      step: (_session.solvedCount + 1).clamp(1, _session.total),
       total: _session.total,
       onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
       body: _session.isComplete
@@ -210,13 +212,19 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
     );
   }
 
+  String get _summary => _streak.summary(
+    _session.total,
+    firstTry: (_session.total - _missed.length).clamp(0, _session.total),
+  );
+
   Widget _doneBody() => Column(
     children: [
-      Text(
-        _streak.summary(_session.total),
-        key: const ValueKey('session-summary'),
-        style: const TextStyle(color: LxColors.text),
-      ),
+      if (_summary.isNotEmpty)
+        Text(
+          _summary,
+          key: const ValueKey('session-summary'),
+          style: const TextStyle(color: LxColors.text),
+        ),
       Expanded(
         child: chineseSettlement(
           key: const ValueKey('rp-settlement'),
@@ -231,8 +239,8 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
               if (_missed.contains(q.answer.id))
                 SettlementLearnedItem(
                   title: q.sound
-                      ? '错题：读「${q.radical}」的字是「${q.answer.prompt}」'
-                      : '错题：偏旁「${q.radical}」配「${q.answer.prompt}」',
+                      ? '读「${q.radical}」的字是哪个？\n答案：${q.answer.prompt}'
+                      : '偏旁「${q.radical}」配哪个字？\n答案：${q.answer.prompt}',
                   explanation: q.answer.hint?.isNotEmpty == true
                       ? q.answer.hint!
                       : (q.sound

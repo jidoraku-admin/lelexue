@@ -217,7 +217,7 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
   }
 
   Widget _wordTiles(LearnScreen s, {bool wide = false}) {
-    final tileW = wide ? 128.0 : 100.0;
+    final tileW = wide ? 148.0 : 112.0;
     final pic = wide ? 96.0 : 72.0;
     return Padding(
       key: const Key('learn-pictures'),
@@ -239,15 +239,18 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
                       InkWell(
                         key: Key('learn-tile-pic-$w'),
                         onTap: () => _speech.speak(w),
-                        child: SvgPicture.asset(
-                          wordArtAssetFor(w)!,
-                          bundle: englishBundle,
-                          width: pic,
-                          height: pic,
-                          placeholderBuilder: (_) =>
-                              SizedBox(width: pic, height: pic),
-                          errorBuilder: (_, _, _) =>
-                              SizedBox(width: pic, height: pic),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: SvgPicture.asset(
+                            wordArtAssetFor(w)!,
+                            bundle: englishBundle,
+                            width: pic,
+                            height: pic,
+                            placeholderBuilder: (_) =>
+                                SizedBox(width: pic, height: pic),
+                            errorBuilder: (_, _, _) =>
+                                SizedBox(width: pic, height: pic),
+                          ),
                         ),
                       ),
                     const SizedBox(height: 6),
@@ -268,15 +271,19 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
                             width: 2,
                           ),
                         ),
-                        child: Text(
-                          w,
-                          maxLines: 1,
-                          softWrap: false,
-                          style: TextStyle(
-                            fontFamily: LxTheme.fontFamily,
-                            fontSize: 17,
-                            fontWeight: FontWeight.w800,
-                            color: LxColors.text,
+                        // 长词（grandfather）缩小一点也要完整显示，不截断。
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            w,
+                            maxLines: 1,
+                            softWrap: false,
+                            style: TextStyle(
+                              fontFamily: LxTheme.fontFamily,
+                              fontSize: 17,
+                              fontWeight: FontWeight.w800,
+                              color: LxColors.text,
+                            ),
                           ),
                         ),
                       ),

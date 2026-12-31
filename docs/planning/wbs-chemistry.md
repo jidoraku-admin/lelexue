@@ -647,6 +647,7 @@
 | C-IN-357 | 重查修补 | 按课本着火点表改红磷着火点 240℃→260℃（实验记录 recipes.json 两处）；全库核对白磷40、红磷260、木材240～270、木炭320～400、无烟煤600～700，其余无具体数值，无「红磷与木材比高低」的题 | assets/rj/g9a/data/recipes.json；docs/planning/wbs-chemistry.md | 无 | 化学-889 | 12/31 | 12/31 | 进行中（PR #9054） | 无 | 并行 | 化学 | 待估 |
 | C-IN-363 | 重查修补 | 化学第二、三、五单元讲解片换成改过错句的新版（u2 v8→v9、u3 v6→v7、u5 v6→v7），只换文件名，秒数与字幕条数不变；新地址 mp4/vtt 已在 films 站点确认可取；来源表更新哈希和大小 | assets/rj/g9a/learn/film_manifest.json；docs/data/chemistry-film-manifest.json；docs/data/media/chemistry-explain-SOURCES.md | 无 | 化学-895 | 12/31 | 12/31 | 进行中（PR #9075） | 无 | 并行 | 化学 | 待估 |
 | C-IN-364 | 重查修补 | 按字幕核对结果改成片清单切点（两处同改）：u04.l2 末尾与 u04.l3 起点 322.97→323.00、u02.a1 起点 365.79→368.29（去掉课题3开头与性质段不属于本页的部分）、u06.a3 终点 495.64→495.67 | assets/rj/g9a/learn/film_manifest.json；docs/data/chemistry-film-manifest.json | 无 | 化学-894 | 12/31 | 12/31 | 进行中（PR #9104） | 无 | 并行 | 化学 | 待估 |
+| C-IN-360 | 重查修补 | 「学」页取药三屏配图（u01.l2 第 14、15、16 屏）：固体取用（镊子、药匙、纸槽，横放送药再竖起）、液体倾倒（瓶塞倒放、标签朝手心）、胶头滴管（取液、悬空滴加），对照课本图 1-12 至 1-16 | lib/slices/learn/figures/u01/fig_u01_l2_dispense.dart；lib/slices/learn/figures/figures_u1_3.dart；test/learn_figures_batch2_test.dart；docs/product/chemistry-learn-figures*.md | C-IN-358 | 化学-890 | 12/31 | 12/31 | 进行中（PR #9100） | 无 | 并行 | 化学 | 待估 |
 | C-RV-310 | 审核与合并 | 审核 | C-IN-310 产出审核（决定 0094：对照本行要求逐条核对，须有修前修后与测试输出） | 化学-841 | 12/31 | 1/2 | 未开始 | C-IN-310 | 与其他审核泳道并行 | 总监（审核） | 待估 |
 
 ## 待裁定事项（化学本地编号）

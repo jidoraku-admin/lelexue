@@ -124,6 +124,9 @@ class _LearnPageState extends State<LearnPage> {
 
   /// 当前看的是第几部：0 是本课主片，其后是 [_extraExplain]。
   int _film = 0;
+
+  /// 第一屏同屏版里点了「看讲解」：页内播放讲解片（看不看都能往下学，点「回到这一屏」返回）。
+  bool _filmOpen = false;
   late final LearnSpeaker _speaker = widget.speaker ?? createDeviceSpeaker();
   final ScrollController _scroll = ScrollController();
   bool _speakerHint = false;
@@ -260,6 +263,7 @@ class _LearnPageState extends State<LearnPage> {
     _stepsShown = 0;
     _framesStep = 0;
     _speakerHint = false;
+    _filmOpen = false;
     _speaker.stop();
     // MA-300：换屏回到顶部，不带着上一屏的滚动位置（否则新屏开头几行被顶栏盖住）。
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -380,6 +384,65 @@ class _LearnPageState extends State<LearnPage> {
                       key: Key('learn-speaker-hint'),
                     ),
                   Expanded(child: stage),
+                  if (_i == 0 && _explain?.playableClip != null)
+                    Padding(
+                      padding: EdgeInsets.only(top: compact ? 4 : 8),
+                      child: SizedBox(
+                        height: 44,
+                        child: FilledButton.tonalIcon(
+                          key: const Key('learn-film-entry'),
+                          onPressed: () => setState(() => _filmOpen = true),
+                          icon: const Icon(Icons.play_circle_fill_rounded),
+                          label: Text(
+                            '看讲解：${_explain!.title.replaceFirst('讲解：', '')}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 第一屏点「看讲解」后的页内播放视图：切换条（两部片的课）、播放器、「回到这一屏」。
+  Widget _filmView(BoxConstraints box, {bool compact = false}) {
+    final w = math.min(box.maxWidth - 32, 480.0);
+    return Padding(
+      key: const Key('learn-screen'),
+      padding: EdgeInsets.all(compact ? 8 : 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              key: const Key('learn-film-back'),
+              onPressed: () => setState(() => _filmOpen = false),
+              icon: const Icon(Icons.arrow_back_rounded),
+              label: const Text('回到这一屏'),
+            ),
+          ),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  ..._filmTabs(),
+                  SizedBox(
+                    key: const Key('learn-explain'),
+                    width: w,
+                    height: math.max(420.0, w * 9 / 16 + 190),
+                    child: ExplainPlayer(
+                      lesson: _shownExplain,
+                      key: ValueKey('learn-explain-film-$_film'),
+                      backendFactory: widget.explainBackendFactory,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -642,7 +705,9 @@ class _LearnPageState extends State<LearnPage> {
                 final stage = (_i == 0 && s.type == 'scene') ? _stageArt() : null;
                 final fit = stage != null;
                 final main = fit
-                    ? _fitMain(stage, s, wide: wide, compact: compact)
+                    ? (_filmOpen && _explain?.playableClip != null
+                        ? _filmView(box, compact: compact)
+                        : _fitMain(stage, s, wide: wide, compact: compact))
                     : Scrollbar(
                   controller: _scroll,
                   thumbVisibility: true,

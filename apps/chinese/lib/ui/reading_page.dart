@@ -72,7 +72,7 @@ class _ReadingPageState extends State<ReadingPage> {
     setState(() {
       switch (outcome) {
         case ReadingOutcome.correct:
-          _streak.hit();
+          _streak.hit(retry: _missed.contains(q.id));
           _feedback = _session.isComplete ? '全部答完！' : _streak.decorate('对了！');
           if (_session.isComplete) widget.onComplete?.call();
           _watch
@@ -142,7 +142,7 @@ class _ReadingPageState extends State<ReadingPage> {
         kind: FeedbackTargetKind.game,
       ),
       phase: 1,
-      step: _session.solvedCount,
+      step: (_session.solvedCount + 1).clamp(1, _session.total),
       total: _session.total,
       onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
       body: _session.isComplete
@@ -202,13 +202,19 @@ class _ReadingPageState extends State<ReadingPage> {
     );
   }
 
+  String get _summary => _streak.summary(
+    _session.total,
+    firstTry: (_session.total - _missed.length).clamp(0, _session.total),
+  );
+
   Widget _doneBody() => Column(
     children: [
-      Text(
-        _streak.summary(_session.total),
-        key: const ValueKey('session-summary'),
-        style: const TextStyle(color: LxColors.text),
-      ),
+      if (_summary.isNotEmpty)
+        Text(
+          _summary,
+          key: const ValueKey('session-summary'),
+          style: const TextStyle(color: LxColors.text),
+        ),
       Expanded(
         child: chineseSettlement(
           key: const ValueKey('reading-settlement'),
@@ -219,10 +225,13 @@ class _ReadingPageState extends State<ReadingPage> {
           total: _session.total,
           learnedTitle: '这一局学到了什么',
           learned: [
+            // 题目和答案分两行。
             for (final q in widget.data.questions)
               SettlementLearnedItem(
-                title: q.question,
-                explanation: '答案：${q.options[q.answerIndex]}。',
+                title: '${q.question}\n答案：${q.options[q.answerIndex]}',
+                explanation: (q.why?.isNotEmpty ?? false)
+                    ? q.why!
+                    : '再读一读短文，找找依据。',
               ),
           ],
           onReplay: _restart,
