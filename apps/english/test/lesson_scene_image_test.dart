@@ -33,7 +33,9 @@ void main() {
       await t.pump();
       final img = find.byKey(const Key('learn-scene-image'));
       expect(img, findsOneWidget);
-      final box = t.getSize(img);
+      final box = t.getSize(
+        find.descendant(of: img, matching: find.byType(AspectRatio)),
+      );
       expect(box.width / box.height, closeTo(960 / 400, 0.01));
       expect(t.takeException(), isNull);
     });

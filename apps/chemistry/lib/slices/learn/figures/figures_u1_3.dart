@@ -7,6 +7,7 @@ import 'u01/fig_u01_l2_s7.dart';
 import 'u02/fig_u02_l1_air.dart';
 import 'u02/fig_u02_l1_phosphorus.dart';
 import 'u02/fig_u02_l2_burn.dart';
+import 'u02/fig_u02_l3_kmno4.dart';
 import 'u03/fig_u03_l1_react.dart';
 import 'u03/fig_u03_l1_s3.dart';
 import 'u03/fig_u03_l1_s4.dart';
@@ -22,6 +23,7 @@ final Map<String, ScreenFigureBuilder> kFiguresU1to3 = {
   'u02.l2#3': (c) => const BurnCompareFigure(initial: BurnSubstance.charcoal),
   'u02.l2#4': (c) => const BurnCompareFigure(initial: BurnSubstance.iron),
   'u02.l2#5': (c) => const BurnCompareFigure(),
+  'u02.l3#3': (c) => const Kmno4Figure(),
   'u03.l1#3': (c) => const HeatMotionFigure(),
   'u03.l1#4': (c) => const DiffusionFigure(),
   'u03.l1#5': (c) => const StageDiagramFigure(lessonId: 'u03.l1'),

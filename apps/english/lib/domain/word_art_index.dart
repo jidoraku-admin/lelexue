@@ -172,3 +172,38 @@ String? wordArtAssetFor(String en) {
       .replaceAll(RegExp(r'\s+'), '_');
   return wordArtSlugs.contains(slug) ? 'assets/art/pep/words/$slug.svg' : null;
 }
+
+/// 没有具体形象的词（代词、be 动词、冠词、连词、介词、疑问词、指示词）：
+/// 「学」页和讲解页不给它们配图，只留文字，免得图和词义对不上误导孩子。
+/// 有具体形象的词（mum、dad、apple 等）才配图。
+const Set<String> noPictureWords = {
+  'a',
+  'am',
+  'and',
+  'are',
+  'but',
+  'for',
+  'he',
+  'his',
+  'i',
+  'is',
+  'it',
+  'me',
+  'my',
+  'or',
+  'some',
+  'that',
+  'them',
+  'they',
+  'this',
+  'too',
+  'us',
+  'what',
+  'you',
+  'your',
+};
+
+/// 词 [en] 是不是不配图的抽象词。
+bool isNoPictureWord(String en) => noPictureWords.contains(
+  en.toLowerCase().replaceAll(RegExp(r"[!?.,']"), '').trim(),
+);
