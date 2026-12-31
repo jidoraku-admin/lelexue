@@ -6,7 +6,8 @@
 double oxygenRate(bool withMno2) => withMno2 ? 1.0 : 0.08;
 
 /// 反应进度 [t]（0..1）→ 累计产生氧气（示意单位 0..1）。
-double oxygenOut(double t, bool withMno2) => (t.clamp(0.0, 1.0)) * oxygenRate(withMno2);
+double oxygenOut(double t, bool withMno2) =>
+    (t.clamp(0.0, 1.0)) * oxygenRate(withMno2);
 
 String oxygenSupplyNote(double t, bool withMno2) {
   if (t <= 0) return '拓展、示意：课本没有供氧器装置图。反应仓里是过氧化氢溶液，拖动「反应时间」，看加不加二氧化锰的区别。';

@@ -10,8 +10,11 @@ const Map<PurifierKind, String> kPurifierName = {
 };
 
 /// 水流过的进度 [t]（0..1）→ 出水的颜色：从浑黄逐渐变清（颜色只是示意）。
-Color outletColor(double t) =>
-    Color.lerp(const Color(0xFFB8935A), const Color(0xFFD8EEF8), t.clamp(0.0, 1.0))!;
+Color outletColor(double t) => Color.lerp(
+  const Color(0xFFB8935A),
+  const Color(0xFFD8EEF8),
+  t.clamp(0.0, 1.0),
+)!;
 
 String purifierNote(PurifierKind k, double t) {
   final base = switch (k) {

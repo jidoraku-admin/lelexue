@@ -636,6 +636,7 @@
 | C-IN-347 | 重查修补 | 化学「学」页配音接入（共通 PackagedNarrationClips，同物理 PH-IN-223）：按原文指纹找打包 mp3，没有退回设备朗读（念法）；清单先留空，录音交付后再登记 | learn/learn_speaker.dart、learn_narration_backend.dart；assets/narration/chemistry/；test/learn_narration_clips_test.dart；docs/data/narration/chemistry-narration.json | 无 | 化学-879 | 12/31 | 12/31 | 进行中（PR #9026） | 无 | 并行 | 化学 | 待估 |
 | C-IN-349 | 重查修补 | 化学「学」页配音登记：287 条录音（未经真人听过）放进 assets/narration/chemistry/ 并登记 manifest；讲解卡朗读按录音原稿；加指纹对照测试 | assets/narration/chemistry/；learn/learn_page.dart；test/learn_narration_fingerprints_test.dart | C-IN-347 | 化学-881 | 12/31 | 12/31 | 进行中（PR #9030） | 无 | 并行 | 化学 | 待估 |
 | C-IN-354 | 重查修补 | 按课本对照结果改「学」页配图：铁丝螺旋加火柴、木炭坩埚钳不放水加倒石灰水检验、「止水夹」统一为「弹簧夹」、氢氯原子大小比约 1:2 并注明示意图、离子结构示意图与冷热对比标注拓展、对照清单更新页码 | lib/slices/learn/figures/；lib/content/atom_palette.dart；assets/rj/exam/chemistry-g9a-u02-exam-items.json；docs/product/chemistry-learn-figures*.md | C-IN-350 | 化学-884 | 12/31 | 12/31 | 进行中（PR #9038） | 无 | 并行 | 化学 | 待估 |
+| C-IN-353 | 重查修补 | 「学」页配图第五批（第四到七单元）：净水器（课本图4-12活性炭、下进上出；自制分层标拓展）、简易供氧器原理示意（拓展）、实验室制二氧化碳装置按图6-19补细节（集气瓶+玻璃片、乳胶管、导管位置） | learn/figures/u04/、u05/、u06/gas_prep_figure.dart、figures_u4_7.dart；test/figures_u04_x3_u05_x4_test.dart；docs/product/chemistry-learn-figures-u4-7.md | 无 | 化学-885 | 12/31 | 12/31 | 进行中（PR #待填） | 无 | 并行 | 化学 | 待估 |
 | C-RV-310 | 审核与合并 | 审核 | C-IN-310 产出审核（决定 0094：对照本行要求逐条核对，须有修前修后与测试输出） | 化学-841 | 12/31 | 1/2 | 未开始 | C-IN-310 | 与其他审核泳道并行 | 总监（审核） | 待估 |
 
 ## 待裁定事项（化学本地编号）

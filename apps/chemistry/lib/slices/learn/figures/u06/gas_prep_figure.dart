@@ -276,8 +276,8 @@ class _GasPainter extends CustomPainter {
         _jarOpenUp(canvas, jar);
         // 玻璃片只盖住一部分瓶口，留出导管的位置
         canvas.drawLine(
-          Offset(jarX + jarW * .08, jarTop - 3),
-          Offset(jar.right + jarW * .12, jarTop - 3),
+          Offset(jarX + jarW * .1, jarTop - 1.5),
+          Offset(jar.right + jarW * .05, jarTop - 1.5),
           strokeP(const Color(0xFF9FB4C8), 3),
         );
         _airDots(canvas, jar, fill, fromBottom: true);

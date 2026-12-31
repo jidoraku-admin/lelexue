@@ -22,7 +22,10 @@ class _OxygenSupplyFigureState extends State<OxygenSupplyFigure> {
     children: [
       FigurePanel(
         caption: '拓展、示意：简易供氧器原理（课本没有这张图，不考结构）',
-        child: CustomPaint(size: Size.infinite, painter: _SupplyPainter(_mno2, _t)),
+        child: CustomPaint(
+          size: Size.infinite,
+          painter: _SupplyPainter(_mno2, _t),
+        ),
       ),
       const SizedBox(height: 6),
       FigureChips(
@@ -54,24 +57,76 @@ class _SupplyPainter extends CustomPainter {
     final rate = oxygenOut(t, mno2);
     // 反应仓
     final chamber = Rect.fromLTWH(w * .12, h * .38, w * .26, h * .44);
-    drawBeaker(canvas, chamber, liquidColor: const Color(0xFFD6EAF4), liquid: .55);
+    drawBeaker(
+      canvas,
+      chamber,
+      liquidColor: const Color(0xFFD6EAF4),
+      liquid: .55,
+    );
     if (mno2) {
       canvas.drawOval(
-        Rect.fromCenter(center: Offset(chamber.center.dx, chamber.bottom - h * .03), width: chamber.width * .5, height: h * .04),
+        Rect.fromCenter(
+          center: Offset(chamber.center.dx, chamber.bottom - h * .03),
+          width: chamber.width * .5,
+          height: h * .04,
+        ),
         fillP(const Color(0xFF3B3B3B)),
       );
     }
-    drawLabel(canvas, '反应仓', Offset(chamber.center.dx, chamber.bottom + h * .07), size: h * .05, bold: true);
-    drawLabel(canvas, '过氧化氢溶液${mno2 ? '＋二氧化锰' : ''}', Offset(chamber.center.dx, chamber.top - h * .06), size: h * .045);
+    drawLabel(
+      canvas,
+      '反应仓',
+      Offset(chamber.center.dx, chamber.bottom + h * .07),
+      size: h * .05,
+      bold: true,
+    );
+    drawLabel(
+      canvas,
+      '过氧化氢溶液${mno2 ? '＋二氧化锰' : ''}',
+      Offset(chamber.center.dx, chamber.bottom + h * .14),
+      size: h * .04,
+    );
+    // 瓶口塞子：导管从塞子穿出
+    final stopP = fillP(const Color(0xFFB07D4F));
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(
+          chamber.left + chamber.width * .12,
+          chamber.top - h * .03,
+          chamber.width * .76,
+          h * .05,
+        ),
+        const Radius.circular(3),
+      ),
+      stopP,
+    );
     // 加湿瓶
     final bottle = Rect.fromLTWH(w * .56, h * .45, w * .22, h * .37);
     drawBeaker(canvas, bottle, liquidColor: kWater, liquid: .6);
-    drawLabel(canvas, '加湿瓶（水）', Offset(bottle.center.dx, bottle.bottom + h * .07), size: h * .05, bold: true);
+    drawLabel(
+      canvas,
+      '加湿瓶（水）',
+      Offset(bottle.center.dx, bottle.bottom + h * .07),
+      size: h * .05,
+      bold: true,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(
+          bottle.left + bottle.width * .1,
+          bottle.top - h * .03,
+          bottle.width * .8,
+          h * .05,
+        ),
+        const Radius.circular(3),
+      ),
+      stopP,
+    );
     // 管道：反应仓上方 → 加湿瓶水里 → 出口
     final p = strokeP(kGlass, 2.4);
     canvas.drawPath(
       Path()
-        ..moveTo(chamber.center.dx, chamber.top + h * .02)
+        ..moveTo(chamber.center.dx, chamber.top + h * .08)
         ..lineTo(chamber.center.dx, h * .22)
         ..lineTo(bottle.center.dx - w * .04, h * .22)
         ..lineTo(bottle.center.dx - w * .04, bottle.bottom - h * .1),
@@ -79,24 +134,37 @@ class _SupplyPainter extends CustomPainter {
     );
     canvas.drawPath(
       Path()
-        ..moveTo(bottle.center.dx + w * .04, bottle.top + h * .08)
+        ..moveTo(bottle.center.dx + w * .04, bottle.top + h * .04)
         ..lineTo(bottle.center.dx + w * .04, h * .22)
         ..lineTo(w * .92, h * .22),
       p,
     );
-    drawLabel(canvas, '氧气出口', Offset(w * .92, h * .15), size: h * .05, anchor: 1, bold: true);
+    drawLabel(
+      canvas,
+      '氧气出口',
+      Offset(w * .92, h * .15),
+      size: h * .05,
+      anchor: 1,
+      bold: true,
+    );
     // 气泡：反应仓里，其次加湿瓶水里
     final n = (rate * 7).round();
     for (var i = 0; i < n; i++) {
       canvas.drawCircle(
-        Offset(chamber.center.dx + (i % 3 - 1) * chamber.width * .18, chamber.bottom - h * (.1 + .05 * (i ~/ 3 + (i % 3)))),
+        Offset(
+          chamber.center.dx + (i % 3 - 1) * chamber.width * .18,
+          chamber.bottom - h * (.1 + .05 * (i ~/ 3 + (i % 3))),
+        ),
         3,
         strokeP(Colors.white, 1.4),
       );
     }
     for (var i = 0; i < (rate * 4).round(); i++) {
       canvas.drawCircle(
-        Offset(bottle.center.dx - w * .04 + (i % 2 == 0 ? -6 : 6), bottle.bottom - h * (.14 + .05 * i)),
+        Offset(
+          bottle.center.dx - w * .04 + (i % 2 == 0 ? -6 : 6),
+          bottle.bottom - h * (.14 + .05 * i),
+        ),
         2.6,
         strokeP(Colors.white, 1.3),
       );

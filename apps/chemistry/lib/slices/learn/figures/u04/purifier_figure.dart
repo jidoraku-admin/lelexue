@@ -13,7 +13,7 @@ class PurifierFigure extends StatefulWidget {
 }
 
 class _PurifierFigureState extends State<PurifierFigure> {
-  PurifierKind _k = PurifierKind.textbook;
+  PurifierKind _k = PurifierKind.homemade; // 本屏文字讲自制净水器，先看它；再切到课本图 4-12 对照
   double _t = 0;
 
   @override
@@ -24,7 +24,10 @@ class _PurifierFigureState extends State<PurifierFigure> {
         caption: _k == PurifierKind.textbook
             ? '示意图（课本图 4-12）：下进上出，中间一层活性炭'
             : '拓展：课本没有这张图，不作考试内容',
-        child: CustomPaint(size: Size.infinite, painter: _PurifierPainter(_k, _t)),
+        child: CustomPaint(
+          size: Size.infinite,
+          painter: _PurifierPainter(_k, _t),
+        ),
       ),
       const SizedBox(height: 6),
       FigureChips(
@@ -72,31 +75,103 @@ class _PurifierPainter extends CustomPainter {
     final total = layers.fold<double>(0, (a, l) => a + l.$3);
     var y = col.top + col.height * (1 - total) / 2;
     for (final l in layers) {
-      final r = Rect.fromLTWH(col.left + 2, y, col.width - 4, col.height * l.$3);
+      final r = Rect.fromLTWH(
+        col.left + 2,
+        y,
+        col.width - 4,
+        col.height * l.$3,
+      );
       canvas.drawRect(r, fillP(l.$2));
-      drawLabel(canvas, l.$1, Offset(col.right + w * .03, r.center.dy), size: h * .05, anchor: -1);
+      drawLabel(
+        canvas,
+        l.$1,
+        Offset(col.right + w * .03, r.center.dy),
+        size: h * .05,
+        anchor: -1,
+      );
       y += r.height;
     }
-    canvas.drawRRect(RRect.fromRectAndRadius(col, const Radius.circular(8)), strokeP(kGlass, 2.5));
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(col, const Radius.circular(8)),
+      strokeP(kGlass, 2.5),
+    );
     final inColor = dirty;
     final outC = clean;
     if (k == PurifierKind.textbook) {
       // 进水口左下、出水口左上；水从下往上
-      canvas.drawLine(Offset(w * .22, col.bottom - h * .08), Offset(col.left, col.bottom - h * .08), strokeP(inColor, 7));
-      canvas.drawLine(Offset(col.left, col.top + h * .08), Offset(w * .22, col.top + h * .08), strokeP(outC, 7));
-      drawLabel(canvas, '进水口', Offset(w * .2, col.bottom - h * .08), size: h * .05, anchor: 1);
-      drawLabel(canvas, '出水口', Offset(w * .2, col.top + h * .08), size: h * .05, anchor: 1);
-      drawArrowUp(canvas, Offset(col.left + col.width * .22, col.bottom - h * .12), h * .38, kAccent);
+      canvas.drawLine(
+        Offset(w * .22, col.bottom - h * .08),
+        Offset(col.left, col.bottom - h * .08),
+        strokeP(inColor, 7),
+      );
+      canvas.drawLine(
+        Offset(col.left, col.top + h * .08),
+        Offset(w * .22, col.top + h * .08),
+        strokeP(outC, 7),
+      );
+      drawLabel(
+        canvas,
+        '进水口',
+        Offset(w * .2, col.bottom - h * .08),
+        size: h * .05,
+        anchor: 1,
+      );
+      drawLabel(
+        canvas,
+        '出水口',
+        Offset(w * .2, col.top + h * .08),
+        size: h * .05,
+        anchor: 1,
+      );
+      drawArrowUp(
+        canvas,
+        Offset(col.left + col.width * .22, col.bottom - h * .12),
+        h * .38,
+        kAccent,
+      );
     } else {
       // 上面倒入浑水，底部流出清水；水从上往下
-      canvas.drawLine(Offset(col.center.dx, col.top - h * .12), Offset(col.center.dx, col.top), strokeP(inColor, 7));
-      canvas.drawLine(Offset(col.center.dx, col.bottom), Offset(col.center.dx, col.bottom + h * .1), strokeP(outC, 7));
-      drawLabel(canvas, '浑水', Offset(col.center.dx - w * .04, col.top - h * .12), size: h * .05, anchor: 1);
-      drawLabel(canvas, '出水', Offset(col.center.dx - w * .04, col.bottom + h * .1), size: h * .05, anchor: 1);
-      drawArrowDown(canvas, Offset(col.left + col.width * .15, col.top + h * .04), h * .5, kAccent);
+      canvas.drawLine(
+        Offset(col.center.dx, col.top - h * .12),
+        Offset(col.center.dx, col.top),
+        strokeP(inColor, 7),
+      );
+      canvas.drawLine(
+        Offset(col.center.dx, col.bottom),
+        Offset(col.center.dx, col.bottom + h * .1),
+        strokeP(outC, 7),
+      );
+      drawLabel(
+        canvas,
+        '浑水',
+        Offset(col.center.dx - w * .04, col.top - h * .12),
+        size: h * .05,
+        anchor: 1,
+      );
+      drawLabel(
+        canvas,
+        '出水',
+        Offset(col.center.dx - w * .04, col.bottom + h * .1),
+        size: h * .05,
+        anchor: 1,
+      );
+      drawArrowDown(
+        canvas,
+        Offset(col.left + col.width * .15, col.top + h * .04),
+        h * .5,
+        kAccent,
+      );
     }
     if (k == PurifierKind.homemade) {
-      drawLabel(canvas, '拓展', Offset(w * .06, h * .1), size: h * .06, color: kAccent, bold: true, anchor: -1);
+      drawLabel(
+        canvas,
+        '拓展',
+        Offset(w * .06, h * .1),
+        size: h * .06,
+        color: kAccent,
+        bold: true,
+        anchor: -1,
+      );
     }
   }
 
