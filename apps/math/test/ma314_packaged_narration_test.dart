@@ -85,11 +85,12 @@ void main() {
     expect(jsonDecode(raw), isA<Map>());
   });
 
-  test('喇叭：没有配音、测试环境没有朗读能力时不假装能读', () async {
+  test('喇叭：打包了配音就能放；没有配音又没有朗读能力的才不假装能读', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final sp = createDeviceSpeaker();
     await Future<void>.delayed(const Duration(milliseconds: 50));
-    expect(sp.supported, isFalse);
+    // 清单里已有补录的配音：能放配音，喇叭可用；空清单且无设备朗读时才不可用。
+    expect(sp.supported, isTrue);
     expect(NarrationSpeaker().supported, isFalse);
   });
 }

@@ -1453,7 +1453,11 @@ class LessonScaffold extends StatelessWidget {
     this.hiddenPhases = const {},
     this.progressTrailing,
     this.contentMaxWidth,
+    this.showPhases = true,
   });
+
+  /// false 时不画「学练闯」药丸条（故事片页等不属于某一环节的页面）；缺省 true，各科不变。
+  final bool showPhases;
 
   /// 版心最大宽；缺省按 [LxContentFrame] 的标准（≥1000 为 1200）。
   /// 宽屏要一屏放下左右两栏的课页（如物理学页）可放宽。
@@ -1562,10 +1566,11 @@ class LessonScaffold extends StatelessWidget {
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: _phaseBar(context),
-              ),
+              if (showPhases)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: _phaseBar(context),
+                ),
               if (total > 0)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),

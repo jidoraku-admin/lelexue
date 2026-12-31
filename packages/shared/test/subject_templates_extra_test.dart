@@ -167,8 +167,10 @@ void main() {
   });
 
   testWidgets('SceneAssets.lessonOrUnit：没有课图时退回单元图，没有单元图也不抛错', (t) async {
-    expect(SceneAssets.lessonPath('chemistry', 1, 1), isNull);
-    expect(SceneAssets.lessonOrUnit('chemistry', 1, 1), isNotNull, reason: '退回单元图');
+    // 化学 28 课课图已登记（lesson_uNN_lM）；用一个没有登记的课序号验证退回单元图。
+    expect(SceneAssets.lessonPath('chemistry', 1, 1), isNotNull);
+    expect(SceneAssets.lessonPath('chemistry', 1, 99), isNull);
+    expect(SceneAssets.lessonOrUnit('chemistry', 1, 99), isNotNull, reason: '退回单元图');
     expect(SceneAssets.lessonOrUnit('english', 99, 1), isNull);
     expect(SceneAssets.lessonOrUnit('math', 2, 1), isNotNull);
   });

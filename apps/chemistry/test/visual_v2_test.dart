@@ -10,7 +10,7 @@ import 'unit1_fixture.dart';
 /// 视觉 v2（C-IN-25）：课内外框、选项大卡、反馈面板改用共通组件，主路径无 Material 默认按钮。
 void main() {
   for (final w in [390.0, 1280.0]) {
-    testWidgets('宽 $w：题页用 LessonScaffold 与 ChoiceTile，无默认灰按钮，不溢出', (
+    testWidgets('宽 $w：题页用 LessonScaffold 与共用选项 PracticeOption，无默认灰按钮，不溢出', (
       tester,
     ) async {
       tester.view.physicalSize = Size(w, 900);
@@ -24,7 +24,7 @@ void main() {
       );
       await tester.pump();
       expect(find.byType(LessonScaffold), findsOneWidget);
-      expect(find.byType(ChoiceTile), findsWidgets);
+      expect(find.byType(PracticeOption), findsWidgets);
       expect(find.byType(OutlinedButton), findsNothing);
       expect(find.byType(ElevatedButton), findsNothing);
 
@@ -32,14 +32,16 @@ void main() {
       final wrong = (q.answerIndex + 1) % q.options.length;
       await tester.tap(find.text(q.options[wrong]));
       await tester.pump();
+      // 讲解框是题卡下面与题卡同宽的一块，不再是底部浮层 FeedbackSheet。
       expect(find.byType(FeedbackSheet), findsNothing);
+      expect(find.byKey(const Key('quiz-feedback')), findsOneWidget);
       expect(find.textContaining('再想想。正确答案是：'), findsOneWidget);
       expect(find.byType(Mascot), findsWidgets);
       expect(tester.takeException(), isNull);
     });
   }
 
-  testWidgets('答对：浅绿反馈面板 FeedbackSheet.correct', (tester) async {
+  testWidgets('答对：题卡下面出绿色讲解框', (tester) async {
     final scoring = ChemistryScoring(userId: UserId('v2-user2'));
     await tester.pumpWidget(
       MaterialApp(
@@ -49,7 +51,7 @@ void main() {
     final q = e1Questions.first;
     await tester.tap(find.text(q.options[q.answerIndex]));
     await tester.pump();
-    expect(find.byType(FeedbackSheet), findsOneWidget);
-    expect(find.text('✓ 答对了！'), findsOneWidget);
+    expect(find.byKey(const Key('quiz-feedback')), findsOneWidget);
+    expect(find.textContaining('答对了！'), findsOneWidget);
   });
 }
