@@ -8907,6 +8907,48 @@
       "explanation": "甲烷也是温室气体，泄漏会加剧温室效应，所以开采要严防泄漏。"
     },
     {
+      "id": "lq-u05-l2-g02",
+      "lesson": "u05.l2",
+      "knowledgePointId": "chemistry.g9.v1.u05.k006",
+      "level": 2,
+      "prompt": "加热高锰酸钾制氧气的方程式 2KMnO₄ 加热 K₂MnO₄ + MnO₂ + O₂↑ 中，O₂ 右边为什么要标“↑”？",
+      "options": [
+        "O₂ 是气体，反应物里没有气体",
+        "O₂ 是催化剂",
+        "表示反应需要加热"
+      ],
+      "answerIndex": 0,
+      "explanation": "反应物里没有气体、生成物里有气体时，才在气体的化学式右边标“↑”；“加热”是反应条件，写在等号上面。"
+    },
+    {
+      "id": "lq-u05-l2-g03",
+      "lesson": "u05.l2",
+      "knowledgePointId": "chemistry.g9.v1.u05.k014",
+      "level": 2,
+      "prompt": "高温煅烧石灰石的方程式 CaCO₃ 高温 CaO + CO₂↑ 中，CaCO₃、CaO、CO₂ 的质量比是？",
+      "options": [
+        "100 : 56 : 44",
+        "100 : 44 : 56",
+        "56 : 100 : 44"
+      ],
+      "answerIndex": 0,
+      "explanation": "质量比等于相对分子质量乘化学计量数之比：100 : 56 : 44。"
+    },
+    {
+      "id": "lq-u05-l2-g04",
+      "lesson": "u05.l2",
+      "knowledgePointId": "chemistry.g9.v1.u05.k014",
+      "level": 3,
+      "prompt": "高温煅烧 10 t 碳酸钙（CaCO₃ 100，CaO 56），完全分解最多得到氧化钙多少吨？",
+      "options": [
+        "4.4 t",
+        "5.6 t",
+        "10 t"
+      ],
+      "answerIndex": 1,
+      "explanation": "设得到 CaO 的质量为 x，100 : 56 = 10 t : x，x = 5.6 t。"
+    },
+    {
       "id": "lq-u04-l1-g01",
       "lesson": "u04.l1",
       "knowledgePointId": "chemistry.g9.v1.u04.k014",
