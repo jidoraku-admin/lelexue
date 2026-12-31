@@ -29,7 +29,7 @@ class _DiffusionFigureState extends State<DiffusionFigure> {
       children: [
         FigurePanel(
           ratio: 1.9,
-          caption: '示意图：不搅拌，品红向四周扩散；热水里扩散得更快',
+          caption: '示意图：不搅拌，品红向四周扩散；热水里扩散得更快（课本文字提到，冷热对比图是拓展）',
           child: CustomPaint(
             painter: _DiffusionPainter(t),
             child: const SizedBox.expand(),
