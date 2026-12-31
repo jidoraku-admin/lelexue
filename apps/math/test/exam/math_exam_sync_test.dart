@@ -80,5 +80,6 @@ void main() {
     await mk(other).pull();
     final h = await ExamHistoryStore(storage: other, subject: SubjectCode.math, userId: UserId('stu-sync')).load(scope);
     expect(h.latest!.score, 100);
+    expect(h.latest!.kp, isNotEmpty, reason: '各知识点对错随成绩同步，没掌握的点换设备后仍可得');
   });
 }
