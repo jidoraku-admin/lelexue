@@ -3,6 +3,7 @@
 
 import 'figure_kit.dart';
 import 'u01/fig_u01_l2_s5.dart';
+import 'u01/fig_u01_l2_s6.dart';
 import 'u01/fig_u01_l2_s7.dart';
 import 'u02/fig_u02_l1_air.dart';
 import 'u02/fig_u02_l1_phosphorus.dart';
@@ -19,6 +20,7 @@ import 'u03/fig_u03_l3_symbols.dart';
 
 final Map<String, ScreenFigureBuilder> kFiguresU1to3 = {
   'u01.l2#5': (c) => const CylinderReadingFigure(),
+  'u01.l2#6': (c) => const AlcoholLampFigure(),
   'u01.l2#7': (c) => const TightnessFigure(),
   'u02.l1#2': (c) => const AirCompositionFigure(),
   'u02.l1#3': (c) => const PhosphorusAirFigure(),
