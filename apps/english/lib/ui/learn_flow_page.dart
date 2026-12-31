@@ -128,6 +128,8 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
       step: _index + 1,
       total: total,
       stepUnit: '屏',
+      // 英语没有「闯」：与结算页一致，环节条不画闯。
+      hiddenPhases: const {2},
       onClose: () => Navigator.of(context).maybePop(),
       report: englishReportButton(gameId: 'learn_flow'),
       body: LayoutBuilder(
@@ -138,6 +140,7 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
           final main = _stage(context, compact: compact, wide: wide);
           return Column(
             children: [
+              if (!_onPoints) _skip(),
               Expanded(
                 child: wide
                     ? Row(
@@ -159,6 +162,7 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
     );
   }
 
+  /// 底栏固定：左「上一屏」、右「下一屏」（模板规则，五科一致）；「跳过」是右上角小字。
   Widget _bottomBar({required bool wide}) {
     final prev = LxButton.secondary(
       key: const Key('learn-prev'),
@@ -166,39 +170,40 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
       expand: false,
       onPressed: _index == 0 ? null : () => _go(_index - 1),
     );
-    final skip = LxButton.secondary(
-      key: const Key('learn-skip'),
-      onPressed: _onPoints ? null : () => _go(_screens.length),
-      label: wide ? '跳过本课学习' : '跳过',
-      expand: false,
-    );
     final next = _onPoints
-        ? const SizedBox.shrink()
+        ? const SizedBox(width: 1)
         : LxButton.primary(
             key: const Key('learn-next'),
             label: '下一屏',
             expand: false,
             onPressed: _canNext ? () => _go(_index + 1) : null,
           );
-    if (!wide) {
-      return Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [prev, next, skip],
-      );
-    }
-    // 宽屏：下一屏固定在底部居中，上一屏、跳过分居两侧。
     return Row(
-      children: [
-        Expanded(
-          child: Align(alignment: Alignment.centerLeft, child: prev),
-        ),
-        next,
-        Expanded(
-          child: Align(alignment: Alignment.centerRight, child: skip),
-        ),
-      ],
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [prev, next],
     );
   }
+
+  /// 右上角小字「跳过」：不占底栏，不抢「下一屏」。
+  Widget _skip() => Align(
+    alignment: Alignment.centerRight,
+    child: TextButton(
+      key: const Key('learn-skip'),
+      onPressed: _onPoints ? null : () => _go(_screens.length),
+      style: TextButton.styleFrom(
+        minimumSize: const Size(48, 28),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        foregroundColor: LxColors.textSecondary,
+        textStyle: const TextStyle(
+          fontFamily: LxTheme.fontFamily,
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      child: const Text('跳过'),
+    ),
+  );
 
   Widget _frog({bool happy = false}) =>
       SceneAssets.character(happy ? 'en_frog_happy' : 'en_frog_explain') ??
@@ -403,40 +408,57 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
     );
   }
 
-  /// 每屏一排图（EN-T-702）：词图或本单元插图，没有只剩文字的屏。
-  Widget _pictures(LearnScreen s) {
-    final assets = learnPictureAssets(s, widget.script.lessonId);
-    // 没有词图、只剩单元抽象小图的屏（第 1 屏场景屏、小活动屏）：改用本课课图。
-    final onlyUnitArt = assets.length == 1 && assets.first.contains('/units/');
-    if (onlyUnitArt && lessonSceneAsset(widget.script.lessonId) != null) {
-      return Padding(
-        key: const Key('learn-pictures'),
-        padding: const EdgeInsets.only(top: 8, bottom: 12),
-        child: LessonSceneImage(
-          key: const Key('learn-scene-image'),
-          lessonId: widget.script.lessonId,
-          learn: _index == 0,
-        ),
-      );
+  /// 右栏（宽屏）：本课目标、本课路线、本单元课表（高亮当前课）。
+  Widget _side() {
+    final color = LxColors.subjectColor('english');
+    final goal = widget.script.goal ?? '';
+    Widget card(Widget child) =>
+        LxCard(large: true, padding: const EdgeInsets.all(20), child: child);
+    TextStyle h = const TextStyle(
+      fontFamily: LxTheme.fontFamily,
+      fontSize: 18,
+      fontWeight: FontWeight.w800,
+      color: LxColors.text,
+    );
+    // 连续同类的屏合成一行（如「2–6 学句型」），当前屏所在行高亮。
+    final groups = <(int, int, String)>[];
+    for (var i = 0; i <= _screens.length; i++) {
+      final label = i == _screens.length
+          ? '本课要点'
+          : _typeLabel(_screens[i].type);
+      if (groups.isNotEmpty && groups.last.$3 == label && i < _screens.length) {
+        groups[groups.length - 1] = (groups.last.$1, i, label);
+      } else {
+        groups.add((i, i, label));
+      }
     }
-    final size = assets.length == 1 ? 160.0 : 96.0;
-    return Padding(
-      key: const Key('learn-pictures'),
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Center(
-        child: Wrap(
-          spacing: 12,
-          runSpacing: 8,
-          alignment: WrapAlignment.center,
-          children: [
-            for (final a in assets)
-              SvgPicture.asset(
-                a,
-                bundle: englishBundle,
-                width: size,
-                height: size,
-                placeholderBuilder: (_) => SizedBox(width: size, height: size),
-                errorBuilder: (_, _, _) => SizedBox(width: size, height: size),
+    final route = <Widget>[
+      for (final g in groups)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 5),
+          child: Row(
+            children: [
+              Container(
+                constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: (_index >= g.$1 && _index <= g.$2)
+                      ? color
+                      : LxColors.subjectTint('english'),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Text(
+                  g.$1 == g.$2 ? '${g.$1 + 1}' : '${g.$1 + 1}–${g.$2 + 1}',
+                  style: TextStyle(
+                    fontFamily: LxTheme.fontFamily,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: (_index >= g.$1 && _index <= g.$2)
+                        ? Colors.white
+                        : LxColors.subjectTextColor('english'),
+                  ),
+                ),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -575,6 +597,29 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
   /// 每屏一排图（EN-T-702）：词图或本单元插图；有限高时按 [h] 等比缩放，不撑破同屏。
   Widget _pictures(LearnScreen s, double h) {
     final assets = learnPictureAssets(s, widget.script.lessonId);
+    // 没有词图、只剩单元抽象小图的屏（第 1 屏场景屏、小活动屏）：改用本课课图。
+    final onlyUnitArt = assets.length == 1 && assets.first.contains('/units/');
+    if (onlyUnitArt && lessonSceneAsset(widget.script.lessonId) != null) {
+      return Padding(
+        key: const Key('learn-pictures'),
+        padding: const EdgeInsets.only(top: 8, bottom: 12),
+        // 有限高时按剩余高度 [h] 等比缩小，课图 960×400 整张显示、不裁。
+        child: SizedBox(
+          height: h,
+          child: FittedBox(
+            fit: BoxFit.contain,
+            child: SizedBox(
+              width: 960,
+              child: LessonSceneImage(
+                key: const Key('learn-scene-image'),
+                lessonId: widget.script.lessonId,
+                learn: _index == 0,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return SizedBox(
       key: const Key('learn-pictures'),
       height: h,

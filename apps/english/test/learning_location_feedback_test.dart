@@ -37,6 +37,8 @@ void main() {
     final fake = FakeFeedbackClient();
     englishFeedbackClient = fake;
     await openList(t);
+    await t.tap(find.byKey(const ValueKey<String>('lesson-1')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey<String>('next-1')));
     await t.pumpAndSettle();
     await _submitOne(t);

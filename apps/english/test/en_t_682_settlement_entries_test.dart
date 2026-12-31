@@ -8,7 +8,7 @@ import 'package:shared/widgets/widgets.dart' show Mascot;
 /// EN-T-682：各玩法入口共用的结算页都有乐乐、星级、下一步、回到课、再来一组，
 /// 且各入口页面确实走统一结算（上报由结算页出现时统一补传，见 progress_sync_settlement_test）。
 void main() {
-  testWidgets('统一结算页：乐乐、星级、下一步/回到课/再来一组各自回调', (tester) async {
+  testWidgets('统一结算页：乐乐、星级、下一步/回到课/再玩一组各自回调', (tester) async {
     var next = 0;
     var back = 0;
     var replay = 0;
@@ -29,7 +29,7 @@ void main() {
     expect(find.byIcon(Icons.star_rounded), findsWidgets);
     await tester.tap(find.text('下一步'));
     await tester.tap(find.text('回到课'));
-    await tester.tap(find.text('再来一组'));
+    await tester.tap(find.text('再玩一组'));
     expect([next, back, replay], [1, 1, 1]);
   });
 

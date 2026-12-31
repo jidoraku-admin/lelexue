@@ -1000,9 +1000,17 @@ class UnitTile extends StatelessWidget {
     this.stars,
     this.current = false,
     this.lights,
+    this.detail,
+    this.fullWidth = false,
     this.lightsApplicable,
     this.unlockAll = lessonUnlockAllBuild,
   });
+
+  /// true：不按 [maxRowWidth] 封顶，铺满所在列（放在双栏的左栏里时用）。
+  final bool fullWidth;
+
+  /// 副行文字（如「已完成 2 / 3 课」）；不为空时代替默认的「N 课 · 状态」。
+  final String? detail;
 
   /// [学, 练, 闯] 三盏灯各自是否存在（来自 LessonLampState.applicableFlags）；
   /// 不存在的灯整个不画（如没有闯的课只显示学、练两盏）。null＝全部存在。

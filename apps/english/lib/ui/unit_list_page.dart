@@ -485,7 +485,7 @@ class _UnitListPageState extends State<UnitListPage> {
     var total = 0;
     for (final s in sums) {
       if (s == null) continue;
-      done += s.lessonsLearned;
+      done += s.lessonsDone;
       total += s.lessonsTotal;
     }
     return (done, total);
@@ -519,7 +519,7 @@ class _UnitListPageState extends State<UnitListPage> {
               minHeight: 220,
               colors: LxColors.gradientOf('english'),
               title: e.title,
-              subtitle: total > 0 ? '${e.code} · 已学 $done / $total 课' : e.code,
+              subtitle: total > 0 ? '${e.code} · 已完成 $done / $total 课' : e.code,
               background: bg,
               textBackdrop: bg == null ? null : const Color(0xCCFFFFFF),
               titleColor: ink,
@@ -544,38 +544,23 @@ class _UnitListPageState extends State<UnitListPage> {
                                   ? const Color(0x4DFFFFFF)
                                   : const Color(0x331B2160),
                             ),
-                          ),
-                        );
-                      },
-                    ),
-                  for (var i = 0; i < units.length; i++)
-                    _UnitTile(
-                      entry: units[i],
-                      // 进度读取完成前，非首单元按锁定处理，避免误入。
-                      locked: _firstLevelLocked(units, i),
-                      // 从单元地图返回时重读锁定状态：刚通过验收，下一单元当场解锁。
-                      onReturn: () {
-                        if (mounted) setState(_locks.clear);
-                      },
-                    ),
-                  // 全书统一的复习与附录（Revision、歌曲、歌谣、表达法、字母表）放在册首页，
-                  // 不再挂在每个单元下（避免 U4 里出现 U1 的 Revision）。
-                  const SizedBox(height: 8),
-                  EnglishBookExamEntry(
-                    key: ValueKey<int>(_pullGeneration),
-                    units: units,
-                    // 补学：打开该单元的课程页（课程页里有各课入口）。
-                    onStudyLesson: (unit, _) => _openUnit(unit, false),
-                  ),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: LxButton.secondary(
-                      key: const ValueKey<String>('open-pep-appendix'),
-                      label: '全书复习与附录',
-                      expand: false,
-                      onPressed: () => Navigator.of(context).push<void>(
-                        MaterialPageRoute(
-                          builder: (_) => const PepAppendixPage(),
+                            FractionallySizedBox(
+                              widthFactor: (done / total).clamp(0.0, 1.0),
+                              child: Container(height: 10, color: ink),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                    ],
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 360),
+                        child: LxButton.secondary(
+                          key: const Key('english-continue'),
+                          label: done > 0 ? '继续学习' : '开始学习',
+                          onPressed: () => _openUnit(e, false),
                         ),
                       ),
                     ),
@@ -618,6 +603,12 @@ class _UnitListPageState extends State<UnitListPage> {
       // 全书统一的复习与附录（Revision、歌曲、歌谣、表达法、字母表）放在册首页，
       // 不再挂在每个单元下（避免 U4 里出现 U1 的 Revision）。
       const SizedBox(height: 4),
+      EnglishBookExamEntry(
+        key: ValueKey<int>(_pullGeneration),
+        units: units,
+        // 补学：打开该单元的课程页（课程页里有各课入口）。
+        onStudyLesson: (unit, _) => _openUnit(unit, false),
+      ),
       Align(
         alignment: Alignment.centerLeft,
         child: LxButton.secondary(
@@ -668,7 +659,7 @@ class _UnitListPageState extends State<UnitListPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '已学 $done / $total 课',
+                            '已完成 $done / $total 课',
                             style: const TextStyle(
                               fontFamily: LxTheme.fontFamily,
                               fontSize: 18,
@@ -846,7 +837,7 @@ class _UnitTile extends StatelessWidget {
                 stars: s == null ? null : unitStarsOf(s),
                 detail: (s == null || s.lessonsTotal <= 0)
                     ? null
-                    : '已学 ${s.lessonsLearned} / ${s.lessonsTotal} 课',
+                    : '已完成 ${s.lessonsDone} / ${s.lessonsTotal} 课',
                 onTap: () => Navigator.of(context)
                     .push(
                       MaterialPageRoute(

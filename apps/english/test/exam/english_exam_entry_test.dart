@@ -19,6 +19,7 @@ void main() {
     final open = find.byKey(const ValueKey<String>('english-unit-exam-open-u01'));
     await t.scrollUntilVisible(open, 300, scrollable: find.byType(Scrollable).first);
     await t.ensureVisible(open);
+    await t.pumpAndSettle();
     expect(find.textContaining('没到 2★'), findsOneWidget);
     await t.tap(open);
     await t.pumpAndSettle();

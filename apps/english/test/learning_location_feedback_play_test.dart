@@ -37,7 +37,7 @@ void main() {
     final fake = FakeFeedbackClient();
     englishFeedbackClient = fake;
     await openList(t);
-    await t.tap(find.byKey(const ValueKey<String>('more-1')));
+    await t.tap(find.byKey(const ValueKey<String>('lesson-1')));
     await t.pumpAndSettle();
     final play = find.byWidgetPredicate(
       (w) => w.key is ValueKey<String> &&
