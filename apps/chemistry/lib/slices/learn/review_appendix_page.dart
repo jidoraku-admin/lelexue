@@ -49,8 +49,8 @@ class _ReviewAppendixPageState extends State<ReviewAppendixPage> {
                   children: [
                     LxIconButton(
                       key: const Key('lesson-close'),
-                      icon: Icons.close_rounded,
-                      tooltip: '退出',
+                      icon: Icons.arrow_back_rounded,
+                      tooltip: '返回',
                       onPressed: () => Navigator.of(context).maybePop(),
                     ),
                     const Expanded(

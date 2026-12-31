@@ -77,7 +77,88 @@ Future<void> scrollToEntry(WidgetTester tester, Finder finder) async {
 }
 
 /// 等入口的数据读完（真实异步），再把 [finder] 滚到可见。
+///
+/// 化学入口现在是 科目页 → 单元页 → 课页 三级（共用模板）：[finder] 不在当前页时，
+/// 自动从科目页进到对应的单元页、课页去找（key 里带 `chem-lesson-uXX.yy` 的按课 id 直达，
+/// 其余的逐单元、逐课找）。找到后停在找到它的那一页。
 Future<void> findInEntry(WidgetTester tester, Finder finder) async {
+  await _waitLoaded(tester);
+  if (await _scrollFind(tester, finder, 8)) {
+    await tester.ensureVisible(finder.first);
+    await tester.pumpAndSettle();
+    return;
+  }
+  // 不在当前页：先退回科目页，再逐级往里找。
+  await _backToSubjectPage(tester);
+  if (await _scrollFind(tester, finder, 8)) {
+    await tester.ensureVisible(finder.first);
+    await tester.pumpAndSettle();
+    return;
+  }
+  final m = RegExp(r'chem-lesson-(u(\d+)\.[a-z0-9]+)').firstMatch(
+    finder.toString(),
+  );
+  final units = m != null
+      ? [int.parse(m.group(2)!)]
+      : [for (var u = 1; u <= 7; u++) u];
+  for (final u in units) {
+    if (find.byKey(Key('chem-unit-$u')).evaluate().isEmpty) continue;
+    await _scrollFind(tester, find.byKey(Key('chem-unit-$u')), 40);
+    await tester.ensureVisible(find.byKey(Key('chem-unit-$u')).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(Key('chem-unit-$u')).first, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    await _waitLoaded(tester);
+    final ids = m != null
+        ? [m.group(1)!]
+        : [
+            for (final k in find
+                .byWidgetPredicate((w) {
+                  final key = w.key;
+                  return key is ValueKey<String> &&
+                      RegExp(r'^chem-lesson-u\d+\.[a-z0-9]+$')
+                          .hasMatch(key.value);
+                })
+                .evaluate()
+                .map((e) => (e.widget.key as ValueKey<String>).value))
+              k.substring('chem-lesson-'.length),
+          ];
+    if (await _scrollFind(tester, finder, 8)) {
+      await tester.ensureVisible(finder.first);
+      await tester.pumpAndSettle();
+      return;
+    }
+    await _toTop(tester);
+    for (final id in ids) {
+      final tile = find.byKey(Key('chem-lesson-$id'));
+      if (!await _scrollFind(tester, tile, 20)) {
+        await _toTop(tester);
+        continue;
+      }
+      await tester.ensureVisible(tile.first);
+      await tester.pumpAndSettle();
+      await _tapTile(tester, tile);
+      if (await _scrollFind(tester, finder, 30)) {
+        await tester.ensureVisible(finder.first);
+        await tester.pumpAndSettle();
+        return;
+      }
+      // 课页默认把多出来的入口折叠在「更多练习」「更多练一练」里：展开后再找。
+      if (await _expandUntilFound(tester, finder)) {
+        await tester.ensureVisible(finder.first);
+        await tester.pumpAndSettle();
+        return;
+      }
+      await _back(tester);
+      await tester.pumpAndSettle();
+    }
+    await _back(tester);
+    await tester.pumpAndSettle();
+  }
+  // 找不到：交给调用方的 expect 报错。
+}
+
+Future<void> _waitLoaded(WidgetTester tester) async {
   for (var i = 0; i < 60; i++) {
     if (find.byType(Scrollable).evaluate().isNotEmpty &&
         find.byType(LxSkeleton).evaluate().isEmpty) {
@@ -88,18 +169,98 @@ Future<void> findInEntry(WidgetTester tester, Finder finder) async {
     );
     await tester.pump(const Duration(milliseconds: 50));
   }
-  // C-IN-120 ③：入口多的课把后面的入口折进「更多练习」；沿途遇到就展开，再继续找。
-  final scrollable = find.byType(Scrollable).first;
-  for (var i = 0; i < 400 && finder.evaluate().isEmpty; i++) {
-    final more = find.textContaining('更多练');
-    if (more.evaluate().isNotEmpty) {
-      await tester.tap(more.first, warnIfMissed: false);
-      await tester.pumpAndSettle();
-      if (finder.evaluate().isNotEmpty) break;
-    }
-    await tester.drag(scrollable, const Offset(0, -200));
+}
+
+Future<void> _backToSubjectPage(WidgetTester tester) async {
+  for (var i = 0; i < 3; i++) {
+    final deeper = find
+        .byWidgetPredicate((w) {
+          final k = w.key;
+          return k is ValueKey<String> &&
+              (k.value.startsWith('chem-unit-page-') ||
+                  k.value.startsWith('chem-lesson-page-'));
+        })
+        .evaluate()
+        .isNotEmpty;
+    if (!deeper) return;
+    await _back(tester);
     await tester.pumpAndSettle();
   }
-  await tester.ensureVisible(finder.first);
+}
+
+/// 在当前页滚着找 [finder]（沿途展开「更多练习」）；[tries] 次内找到返回 true。
+Future<bool> _scrollFind(WidgetTester tester, Finder finder, int tries) async {
+  final scrollables = find.byWidgetPredicate(
+    (w) => w is Scrollable && w.axis == Axis.vertical,
+  );
+  for (var i = 0; i < tries && finder.evaluate().isEmpty; i++) {
+    if (scrollables.evaluate().isEmpty) break;
+    await tester.drag(scrollables.last, const Offset(0, -200));
+    await tester.pumpAndSettle();
+  }
+  return finder.evaluate().isNotEmpty;
+}
+
+/// 点当前页顶栏的返回箭头。
+Future<void> _back(WidgetTester tester) async {
+  await tester.tap(find.byIcon(Icons.arrow_back_rounded).last);
   await tester.pumpAndSettle();
 }
+
+Future<void> _toTop(WidgetTester tester) async {
+  final sc = find.byType(Scrollable);
+  if (sc.evaluate().isEmpty) return;
+  await tester.drag(sc.last, const Offset(0, 6000));
+  await tester.pumpAndSettle();
+}
+
+/// 逐层展开课页上的折叠入口（「更多练习（n）」→「更多练一练（n）」），每展开一层就找一次；
+/// 找到就停（不多展开）。
+Future<bool> _expandUntilFound(WidgetTester tester, Finder finder) async {
+  for (var round = 0; round < 6; round++) {
+    var any = false;
+    for (final label in const ['更多练习（', '更多练一练（']) {
+      final f = find.textContaining(label);
+      if (f.evaluate().isEmpty && !await _scrollFind(tester, f, 20)) continue;
+      await tester.ensureVisible(f.first);
+      await tester.tap(f.first, warnIfMissed: false);
+      await tester.pumpAndSettle();
+      any = true;
+      if (await _scrollFind(tester, finder, 30)) return true;
+    }
+    if (!any) break;
+  }
+  return false;
+}
+
+/// 进到某一课的课页（先在单元页找到课卡再点开）。
+Future<void> openLessonPage(WidgetTester tester, String lessonId) async {
+  final tile = find.byKey(Key('chem-lesson-$lessonId'));
+  await findInEntry(tester, tile);
+  await tester.ensureVisible(tile.first);
+  await tester.pumpAndSettle();
+  await _tapTile(tester, tile);
+}
+
+/// 点课卡左上角（课图处）：课卡中部有「学/练/闯」灯的点击热区，点中间会直接进某一步。
+Future<void> _tapTile(WidgetTester tester, Finder tile) async {
+  final r = tester.getRect(tile.first);
+  await tester.tapAt(r.topLeft + const Offset(14, 14));
+  await tester.pumpAndSettle();
+  // 课页的玩法列表依赖异步读取的题库：等读完再找，免得列表中途变短。
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 500)),
+  );
+  await tester.pumpAndSettle();
+}
+
+/// 「学/练/闯」灯：亮是实心灯泡，没亮是空心灯泡（灯旁只写「学」「练」「闯」，不再写「未亮」）。
+Finder lightOn(String lessonId, String key) => find.descendant(
+  of: find.byKey(Key('chem-lesson-$lessonId-light-$key')),
+  matching: find.byIcon(Icons.lightbulb_rounded),
+);
+
+Finder lightOff(String lessonId, String key) => find.descendant(
+  of: find.byKey(Key('chem-lesson-$lessonId-light-$key')),
+  matching: find.byIcon(Icons.lightbulb_outline_rounded),
+);

@@ -20,39 +20,37 @@ void main() {
       expect(find.byKey(ValueKey<String>('lesson-$n')), findsOneWidget);
     }
     expect(find.text('Lesson 1'), findsOneWidget);
-    // EN-T-455：每课一个主按钮（未学时是「学」），其余收进「更多玩法」，点开才有。
+    // 单元页只放课（共用 LessonCard）；入口做成课后的小 chip，没有「单元进度 0%」。
+    expect(find.text('已完成 0 / 3 课'), findsOneWidget);
+    expect(find.byKey(const ValueKey<String>('unit-progress')), findsNothing);
+    expect(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+      findsOneWidget,
+    );
+    expect(find.byType(ActionChip), findsWidgets);
+    expect(find.byKey(const ValueKey<String>('next-1')), findsNothing);
+    // 点开第 1 课进课页：一个主按钮（未学时是「学」）+ 学、练一练、玩、各步骤卡。
+    await tester.tap(find.byKey(const ValueKey<String>('lesson-1')));
+    await tester.pumpAndSettle();
     final next = tester.widget<LxButton>(
       find.byKey(const ValueKey<String>('next-1')),
     );
     expect(next.label, '下一步：学');
     expect(next.onPressed, isNotNull);
-    expect(find.byKey(const ValueKey<String>('learn-1')), findsNothing);
-    expect(find.byKey(const ValueKey<String>('practice-1')), findsNothing);
-    for (final n in [1, 2]) {
-      final more = find.byKey(ValueKey<String>('more-$n'));
-      tester.widget<LxButton>(more).onPressed!();
-      await tester.pumpAndSettle();
-    }
-    // EN-T-494：认读/听选/补全对话/本课小测并成一个「练一练」，后一课未解锁时点不开。
-    final locked = tester.widget<LxButton>(
-      find.byKey(const ValueKey<String>('practice-2')),
-    );
-    expect(locked.onPressed, isNull);
-    expect(locked.label.contains('🔒'), isFalse);
-    expect(find.byKey(const ValueKey<String>('step-2-listen')), findsNothing);
-    final open = tester.widget<LxButton>(
-      find.byKey(const ValueKey<String>('practice-1')),
-    );
-    expect(open.onPressed, isNotNull);
-    expect(
-      find.byKey(const ValueKey<String>('open-unit-overview')),
-      findsOneWidget,
-    );
-    // 再点一次收起。
-    tester
-        .widget<LxButton>(find.byKey(const ValueKey<String>('more-1')))
-        .onPressed!();
+    expect(find.byKey(const ValueKey<String>('learn-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey<String>('practice-1')), findsOneWidget);
+    // 第 2 课的「练一练」未解锁，点不开（课卡压淡，无回调）。
+    await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey<String>('practice-1')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey<String>('lesson-2')));
+    await tester.pumpAndSettle();
+    final locked = tester.widget<LessonCard>(
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('practice-2')),
+        matching: find.byType(LessonCard),
+      ),
+    );
+    expect(locked.onTap, isNull);
+    expect(locked.locked, isTrue);
   });
 }

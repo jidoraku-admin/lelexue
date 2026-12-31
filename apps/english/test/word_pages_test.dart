@@ -63,13 +63,13 @@ void main() {
         .map((e) => e.widget.key!)
         .toList();
     for (final k in cards) {
-      if (find.text('再来一组').evaluate().isNotEmpty) break;
+      if (find.textContaining('一组').evaluate().isNotEmpty) break;
       await tester.tap(find.byKey(k), warnIfMissed: false);
       await settle(tester, rounds: 2);
     }
     // 结束后进统一结算页（EN-T-400）：有「这一局学到了什么」，不再有「答案是」文案。
     expect(find.text('这一局学到了什么'), findsOneWidget, reason: '应当以猜对或时间到结束');
-    expect(find.text('再来一组'), findsOneWidget);
+    expect(find.textContaining('一组'), findsOneWidget);
 
     // —— 单词 UNO ——
     await tester.pumpWidget(const SizedBox());

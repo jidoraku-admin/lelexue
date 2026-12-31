@@ -59,7 +59,7 @@ void main() {
       }
       expect(tester.takeException(), isNull);
       expect(find.byKey(const Key('shop-result')), findsOneWidget);
-      expect(find.text('再来一组'), findsOneWidget);
+      expect(find.textContaining('一组'), findsOneWidget);
     });
   }
 

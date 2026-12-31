@@ -27,6 +27,7 @@ class LessonLights extends StatelessWidget {
     this.practiceNeed,
     this.practiceMissing = const [],
     this.challengeNeed,
+    this.showNeed = true,
   });
 
   final String lessonId;
@@ -48,6 +49,9 @@ class LessonLights extends StatelessWidget {
   final List<MissingPoint> practiceMissing;
   final String? challengeNeed;
 
+  /// false 时只画三盏灯（单元页课卡里用）；课页上才写「还差什么」。
+  final bool showNeed;
+
   Widget _light(
     BuildContext context,
     String key,
@@ -56,9 +60,8 @@ class LessonLights extends StatelessWidget {
     VoidCallback? go,
     String hint,
   ) {
-    final text = on ? '$label 已亮' : '$label 未亮';
     return Padding(
-      padding: const EdgeInsets.only(right: 12),
+      padding: const EdgeInsets.only(right: 2),
       child: InkWell(
         key: Key('chem-lesson-$lessonId-light-$key-tap'),
         onTap: () {
@@ -76,24 +79,29 @@ class LessonLights extends StatelessWidget {
             ),
           );
         },
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          key: Key('chem-lesson-$lessonId-light-$key'),
-          children: [
-            Icon(
-              on ? Icons.lightbulb_rounded : Icons.lightbulb_outline_rounded,
-              size: 18,
-              color: on ? LxColors.sun : LxColors.textSecondary,
-            ),
-            const SizedBox(width: 2),
-            Text(
-              text,
-              style: const TextStyle(
-                fontSize: 13,
-                color: LxColors.textSecondary,
+        // 点击热区至少 44 高（灯与字本身仍小）。
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            key: Key('chem-lesson-$lessonId-light-$key'),
+            children: [
+              Icon(
+                on ? Icons.lightbulb_rounded : Icons.lightbulb_outline_rounded,
+                size: 16,
+                color: on ? LxColors.sun : LxColors.textSecondary,
               ),
-            ),
-          ],
+              const SizedBox(width: 2),
+              Text(
+                label,
+                semanticsLabel: on ? '$label 已亮' : '$label 未亮',
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: LxColors.textSecondary,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -101,33 +109,39 @@ class LessonLights extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
+    padding: const EdgeInsets.only(bottom: 4),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Wrap(
-          children: [
-            _light(context, 'learn', '学', learned, onLearn, learnHint),
-            _light(
-              context,
-              'practice',
-              '练',
-              practiced,
-              onPractice,
-              practiceHint,
-            ),
-            if (challengeOpen)
+        // 一行放下：放不下时缩灯图标和间距，字号保持 12。
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _light(context, 'learn', '学', learned, onLearn, learnHint),
               _light(
                 context,
-                'challenge',
-                '闯',
-                challenged,
-                onChallenge,
-                challengeHint,
+                'practice',
+                '练',
+                practiced,
+                onPractice,
+                practiceHint,
               ),
-          ],
+              if (challengeOpen)
+                _light(
+                  context,
+                  'challenge',
+                  '闯',
+                  challenged,
+                  onChallenge,
+                  challengeHint,
+                ),
+            ],
+          ),
         ),
-        if (!practiced && practiceNeed != null) ...[
+        if (showNeed && !practiced && practiceNeed != null) ...[
           Text(
             practiceNeed!,
             key: Key('chem-lesson-$lessonId-practice-need'),
@@ -137,7 +151,7 @@ class LessonLights extends StatelessWidget {
             Wrap(
               spacing: 6,
               children: [
-                for (var i = 0; i < practiceMissing.length; i++)
+                for (var i = 0; i < practiceMissing.length && i < 3; i++)
                   ActionChip(
                     key: Key('chem-lesson-$lessonId-missing-$i'),
                     label: Text(
@@ -148,7 +162,19 @@ class LessonLights extends StatelessWidget {
                   ),
               ],
             ),
-        ] else if (!challenged && challengeOpen && challengeNeed != null)
+          if (practiceMissing.length > 3)
+            Text(
+              '还有 ${practiceMissing.length - 3} 个，先练上面这几个',
+              key: Key('chem-lesson-$lessonId-missing-more'),
+              style: const TextStyle(
+                fontSize: 12,
+                color: LxColors.textSecondary,
+              ),
+            ),
+        ] else if (showNeed &&
+            !challenged &&
+            challengeOpen &&
+            challengeNeed != null)
           Text(
             challengeNeed!,
             key: Key('chem-lesson-$lessonId-challenge-need'),
