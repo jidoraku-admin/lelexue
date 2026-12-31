@@ -3,6 +3,7 @@
 // 独立运行的 main.dart 保留，不受影响；hub 注册表由共通负责登记。
 import 'exam/math_exam_data.dart';
 import 'exam/math_exam_flow.dart';
+import 'exam/math_exam_sync.dart';
 import 'exam/math_exam_gate.dart';
 import 'exam/math_exam_launch.dart';
 import 'feedback/math_feedback.dart';
@@ -500,6 +501,14 @@ class _MathEntryState extends State<MathEntry> {
           userId: widget.userId,
           storage: storage,
           readiness: launch.readiness,
+          sync: createMathExamSync(
+            storage: storage,
+            userId: widget.userId,
+            bookId: (loaded[0] as ExamSpec).bookId,
+            sessionToken: widget.sessionToken,
+            renewToken: widget.renewToken,
+            baseUrl: widget.dataPlatformBaseUrl,
+          ),
           onStudyLesson: (lessonId) {
             Navigator.of(ctx).pop();
             launch.openLesson(lessonId);
@@ -543,6 +552,14 @@ class _MathEntryState extends State<MathEntry> {
           userId: widget.userId,
           storage: storage,
           readiness: readiness,
+          sync: createMathExamSync(
+            storage: storage,
+            userId: widget.userId,
+            bookId: spec.bookId,
+            sessionToken: widget.sessionToken,
+            renewToken: widget.renewToken,
+            baseUrl: widget.dataPlatformBaseUrl,
+          ),
           onStudyLesson: (lessonId) {
             Navigator.of(ctx).pop();
             for (final n in unitNos) {

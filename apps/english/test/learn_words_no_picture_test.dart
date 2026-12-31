@@ -61,7 +61,7 @@ void main() {
     );
     await t.pumpWidget(MaterialApp(home: LearnFlowPage(script: scripts[1]!)));
     await t.pump();
-    expect(find.textContaining('Unit 1 · Lesson 1'), findsWidgets);
+    expect(find.textContaining('U1 · Lesson 1'), findsWidgets);
     expect(find.textContaining('屏'), findsWidgets);
     expect(find.textContaining('题'), findsNothing);
     final h = t
