@@ -2682,7 +2682,7 @@
       "骨",
       "尾"
      ],
-     "hint": "胃、骨、齿、尾都是身体的一部分。",
+     "hint": "胃、齿、尾都是身体的一部分；骨在本课是「骨碌」，读 gū。",
      "visual": {
       "kind": "cards"
      },
@@ -3707,7 +3707,7 @@
      "pinyin": "jiáo",
      "radical": "口",
      "radicalName": "口字旁",
-     "strokeCount": 18,
+     "strokeCount": 20,
      "structure": "左右",
      "meaning": "用牙齿把食物咬碎",
      "words": [
@@ -4831,7 +4831,7 @@
      "radicalName": "骨字旁",
      "strokeCount": 9,
      "structure": "上下",
-     "meaning": "身体里硬硬的支架（骨头）；骨碌是圆圆的东西滚动",
+     "meaning": "「骨碌」：圆圆的东西滚动、转动，读 gū；「骨头」的骨读 gǔ，本课不学",
      "words": [
       "骨碌"
      ],

@@ -19,9 +19,13 @@ Future<void> _openPractice(WidgetTester tester) async {
   await tester.pumpAndSettle();
   final more = find.byKey(const ValueKey<String>('more-1'));
   await tester.ensureVisible(more);
+  await tester.ensureVisible(more);
+  await tester.pump();
   await tester.tap(more);
   await tester.pumpAndSettle();
   final step = find.byKey(const ValueKey<String>('practice-1'));
+  await tester.ensureVisible(step);
+  await tester.pump();
   await tester.ensureVisible(step);
   await tester.pump();
   await tester.tap(step);

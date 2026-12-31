@@ -1701,13 +1701,16 @@ class ChoiceTile extends StatelessWidget {
                 SizedBox(height: 80, child: image),
                 const SizedBox(height: 8),
               ],
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: LxColors.text,
+              // 读屏：整块已有 semanticLabel，里面的文字不再重复读一遍。
+              ExcludeSemantics(
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
                 ),
               ),
             ],

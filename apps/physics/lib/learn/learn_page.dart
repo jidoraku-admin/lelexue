@@ -199,11 +199,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              tx.fill('progress', {'n': _i + 1, 'total': total}),
-              key: const Key('learn-progress'),
-            ),
-            const SizedBox(height: 12),
+            // 进度只在页头进度条旁显示一处（原先这里又写一遍「第 n 屏」，与页头重复）。
             if (_i == 0 && widget.lesson.goal != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),

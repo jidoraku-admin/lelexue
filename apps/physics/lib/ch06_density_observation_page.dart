@@ -2,6 +2,7 @@
 // 先做预测小题（提交后不可更改），再逐题排序测量步骤，全对后对照读数，最后结算。
 // 答错不扣经验，无计时。
 import 'dart:math' as math;
+
 import 'core/common_texts.dart';
 import 'core/physics_assets.dart';
 
@@ -124,10 +125,13 @@ class _Ch06DensityObservationPageState
             ),
           ),
         if (_picked != null) ...[
-          Text(
-            p.isCorrect(_picked!)
-                ? d.text('predRight')
-                : d.text('predWrong', {'answer': p.options[p.answer]}),
+          Semantics(
+            liveRegion: true, // 读屏：选完立即读出对错与解释
+            child: Text(
+              p.isCorrect(_picked!)
+                  ? d.text('predRight')
+                  : d.text('predWrong', {'answer': p.options[p.answer]}),
+            ),
           ),
           LxButton.primary(
             key: const Key('dens-pred-next'),
@@ -175,9 +179,12 @@ class _Ch06DensityObservationPageState
         ),
         if (_sortDone) ...[
           const SizedBox(height: 8),
-          Text(
-            d.text('conclusion', {'text': densityConclusion(s, d)}),
-            key: const Key('dens-conclusion'),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              d.text('conclusion', {'text': densityConclusion(s, d)}),
+              key: const Key('dens-conclusion'),
+            ),
           ),
           LxButton.primary(
             key: const Key('dens-sort-next'),
@@ -237,11 +244,21 @@ class DensityBenchPainter extends CustomPainter {
   final Color ink;
   final Color accent;
 
-  void _text(Canvas c, String t, Offset at, {double size = 11, bool center = true}) {
+  void _text(
+    Canvas c,
+    String t,
+    Offset at, {
+    double size = 11,
+    bool center = true,
+  }) {
     final tp = TextPainter(
       text: TextSpan(
         text: t,
-        style: TextStyle(fontFamily: LxTheme.fontFamily, color: ink, fontSize: size),
+        style: TextStyle(
+          fontFamily: LxTheme.fontFamily,
+          color: ink,
+          fontSize: size,
+        ),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -294,12 +311,15 @@ class DensityBenchPainter extends CustomPainter {
     }
     // 左盘：被测物（石块用圆，液体用杯）。
     if (reading.m != null) {
-      canvas.drawCircle(const Offset(-55, 14), 8, Paint()..color = ink.withValues(alpha: 0.7));
+      canvas.drawCircle(
+        const Offset(-55, 14),
+        8,
+        Paint()..color = ink.withValues(alpha: 0.7),
+      );
     } else {
       canvas.drawRect(
         Rect.fromCenter(center: const Offset(-55, 12), width: 16, height: 20),
-        Paint()
-          ..color = accent.withValues(alpha: 0.5),
+        Paint()..color = accent.withValues(alpha: 0.5),
       );
     }
     // 右盘：砝码（称出之后才放上去）。
@@ -323,18 +343,28 @@ class DensityBenchPainter extends CustomPainter {
     // —— 量筒 ——
     final top = reading.v2 != null ? 8.0 : 8.0;
     final bottom = 124.0;
-    final maxMl = ((math.max(reading.v ?? 0, reading.v2 ?? 0) / 25).ceil() + 1) * 25.0;
+    final maxMl =
+        ((math.max(reading.v ?? 0, reading.v2 ?? 0) / 25).ceil() + 1) * 25.0;
     double y(double ml) => bottom - (bottom - top) * ml / maxMl;
     final cx = size.width * 0.72;
     const w = 46.0;
     final v1 = reading.v1 ?? reading.v ?? 0;
     canvas.drawRect(
-      Rect.fromLTRB(cx - w / 2, y(show && reading.v2 != null ? reading.v2! : v1), cx + w / 2, bottom),
+      Rect.fromLTRB(
+        cx - w / 2,
+        y(show && reading.v2 != null ? reading.v2! : v1),
+        cx + w / 2,
+        bottom,
+      ),
       Paint()..color = accent.withValues(alpha: 0.35),
     );
     canvas.drawLine(Offset(cx - w / 2, top), Offset(cx - w / 2, bottom), line);
     canvas.drawLine(Offset(cx + w / 2, top), Offset(cx + w / 2, bottom), line);
-    canvas.drawLine(Offset(cx - w / 2, bottom), Offset(cx + w / 2, bottom), line);
+    canvas.drawLine(
+      Offset(cx - w / 2, bottom),
+      Offset(cx + w / 2, bottom),
+      line,
+    );
     final tick = Paint()
       ..color = ink
       ..strokeWidth = 1;
@@ -346,11 +376,20 @@ class DensityBenchPainter extends CustomPainter {
         tick,
       );
       if (major) {
-        _text(canvas, '${ml.toInt()}', Offset(cx + w / 2 + 14, y(ml)), size: 10);
+        _text(
+          canvas,
+          '${ml.toInt()}',
+          Offset(cx + w / 2 + 14, y(ml)),
+          size: 10,
+        );
       }
     }
     if (show && reading.v2 != null) {
-      canvas.drawCircle(Offset(cx, bottom - 8), 8, Paint()..color = ink.withValues(alpha: 0.7));
+      canvas.drawCircle(
+        Offset(cx, bottom - 8),
+        8,
+        Paint()..color = ink.withValues(alpha: 0.7),
+      );
     }
     _text(canvas, '量筒（mL）', Offset(cx, 142));
     if (show) {

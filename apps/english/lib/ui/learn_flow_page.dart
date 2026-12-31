@@ -4,11 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/speech_player.dart';
+
 import 'package:flutter_svg/flutter_svg.dart';
+
 import '../data/english_assets.dart';
 import '../domain/learn_pictures.dart';
 import '../domain/learn_script.dart';
 import '../domain/phonics_split.dart';
+import 'lesson_scene_image.dart';
 import 'phonics_split_view.dart';
 
 /// 学习关分屏播放（EN-T-244，设计 §1）：一屏只做一件事，可上一屏、下一屏、跳过。
@@ -89,7 +92,8 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
     // EN-T-326：用共通 LessonScaffold，顶部带「学」环节与进度游标（第几屏/共几屏）。
     return LessonScaffold(
       subject: 'english',
-      title: '学习',
+      title: _lessonTitle(widget.script.lessonId),
+      stepUnit: '屏',
       phase: 0,
       step: _index + 1,
       total: total,
@@ -241,6 +245,24 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
   /// 每屏一排图（EN-T-702）：词图或本单元插图，没有只剩文字的屏。
   Widget _pictures(LearnScreen s) {
     final assets = learnPictureAssets(s, widget.script.lessonId);
+    // 没有词图、只剩单元抽象小图的屏（第 1 屏场景屏、小活动屏）：改用本课课图。
+    final onlyUnitArt = assets.length == 1 && assets.first.contains('/units/');
+    if (onlyUnitArt && lessonSceneAsset(widget.script.lessonId) != null) {
+      return Padding(
+        key: const Key('learn-pictures'),
+        padding: const EdgeInsets.only(top: 8, bottom: 12),
+        child: LessonSceneImage(
+          key: const Key('learn-scene-image'),
+          lessonId: widget.script.lessonId,
+          learn: _index == 0,
+          // 宽屏把图收矮一点，图下面的情景句和「下一屏」一眼可见。
+          maxHeight: (MediaQuery.sizeOf(context).height * 0.34).clamp(
+            140.0,
+            400.0,
+          ),
+        ),
+      );
+    }
     final size = assets.length == 1 ? 160.0 : 96.0;
     return Padding(
       key: const Key('learn-pictures'),
@@ -265,4 +287,11 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
       ),
     );
   }
+}
+
+/// 页头课名：`u1-a` → `Unit 1 · Lesson 1`；认不出就写「学习」。
+String _lessonTitle(String lessonId) {
+  final m = RegExp(r'^u(\d+)-([a-z])$').firstMatch(lessonId);
+  if (m == null) return '学习';
+  return 'Unit ${m.group(1)} · Lesson ${m.group(2)!.codeUnitAt(0) - 0x60}';
 }

@@ -21,7 +21,7 @@
       "lessonId": "u2-b",
       "screens": [
         {"type": "scene", "text": "朋友的家人更多：有叔叔阿姨，还有小宝宝。每个家都不一样，Mike想一个个问清楚。"},
-        {"type": "vocab", "text": "uncle 是叔叔或舅舅，aunt 是阿姨或姑姑，cousin 是堂兄弟姐妹或表兄弟姐妹。", "words": ["uncle", "aunt", "cousin"]},
+        {"type": "vocab", "text": "uncle 是叔叔、伯伯、舅舅、姑父、姨父，爸爸妈妈的兄弟和姐妹的丈夫都叫 uncle；aunt 是阿姨、姑姑、伯母、舅妈、婶婶，爸爸妈妈的姐妹和兄弟的妻子都叫 aunt。中文分得细，英文只有这两个词。cousin 是堂兄弟姐妹或表兄弟姐妹。", "words": ["uncle", "aunt", "cousin"]},
         {"type": "vocab", "text": "brother 是哥哥或弟弟。baby sister 是还在襁褓里的小妹妹。", "words": ["brother", "baby", "sister"]},
         {"type": "pattern", "text": "说自己有什么亲人，用 I have ___.，比如 I have a brother. I have an uncle.，整句直接记。", "words": ["brother", "uncle"]},
         {"type": "pattern", "text": "想确认是谁，就问 Is this your ___?（人离得远就用 Is that your ___?）答对说 Yes, it is. 答错说 No, it's my ___. 换词多问几遍。", "words": ["brother", "cousin"]},
