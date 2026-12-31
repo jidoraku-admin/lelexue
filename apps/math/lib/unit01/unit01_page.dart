@@ -1249,9 +1249,7 @@ class _NarrowInfo extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Text(
-            retryNo > 0
-                ? '再练 $retryNo 题'
-                : '第 ${(done + 1).clamp(1, total)} / $total 题',
+            title,
             key: const Key('item-progress'),
             style: const TextStyle(fontSize: 13, color: LxColors.textSecondary),
           ),
