@@ -68,6 +68,9 @@ void main() {
 
   test('兴：xīng，提示语用「兴奋」，不用读 xìng 的「兴趣」', () {
     expect(_card(6, 18, '兴')['pinyin'], 'xīng');
+    // 释义里「高兴」读 xìng，只能作为「本课不学」的对照出现，不能当作 xīng 的义项。
+    expect(_card(6, 18, '兴')['meaning'], isNot(startsWith('高兴')));
+    expect(_card(6, 18, '兴')['meaning'], contains('xìng，本课不学'));
     expect(_hints(6, 18), contains('兴奋'));
     expect(_hints(6, 18), isNot(contains('兴趣')));
   });

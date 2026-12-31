@@ -23,6 +23,7 @@ String learnUnitArt(String lessonId) {
 List<String> learnPictureAssets(LearnScreen s, String lessonId) {
   final out = <String>[];
   void add(String w) {
+    if (isNoPictureWord(w)) return;
     final a = wordArtAssetFor(w);
     if (a != null && !out.contains(a) && out.length < learnPictureMax) {
       out.add(a);
