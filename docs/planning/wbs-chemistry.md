@@ -646,7 +646,7 @@
 | C-IN-361 | 重查修补 | u05.l2 补方程式：方程式组成图加「高锰酸钾」示例讲「↑」只标在生成物的气体上（课本书页119）；碳酸钙高温分解已在计算图中（书页121 例题2）；练习补 3 题；不改旁白文字 | learn/figures/u05/eq_parts_figure.dart；assets/rj/g9a/data/chemistry_lesson_questions.json；test/figures_u05_test.dart | 无 | 化学-893 | 12/31 | 12/31 | 进行中（PR #9067） | 无 | 并行 | 化学 | 待估 |
 | C-IN-357 | 重查修补 | 按课本着火点表改红磷着火点 240℃→260℃（实验记录 recipes.json 两处）；全库核对白磷40、红磷260、木材240～270、木炭320～400、无烟煤600～700，其余无具体数值，无「红磷与木材比高低」的题 | assets/rj/g9a/data/recipes.json；docs/planning/wbs-chemistry.md | 无 | 化学-889 | 12/31 | 12/31 | 进行中（PR #9054） | 无 | 并行 | 化学 | 待估 |
 | C-IN-363 | 重查修补 | 化学第二、三、五单元讲解片换成改过错句的新版（u2 v8→v9、u3 v6→v7、u5 v6→v7），只换文件名，秒数与字幕条数不变；新地址 mp4/vtt 已在 films 站点确认可取；来源表更新哈希和大小 | assets/rj/g9a/learn/film_manifest.json；docs/data/chemistry-film-manifest.json；docs/data/media/chemistry-explain-SOURCES.md | 无 | 化学-895 | 12/31 | 12/31 | 进行中（PR #9075） | 无 | 并行 | 化学 | 待估 |
-| C-IN-362 | 重查修补 | 化学目录与考试规格里半角括号紧贴汉字统一为全角（共 316 处；化学式、单位、英文缩写里的括号不动，旁白文字未涉及）：chemistry_catalog.json、chemistry-g9a-exam-spec.json、chemistry-g9a-kp-map.json | assets/rj/g9a/data/chemistry_catalog.json；assets/rj/exam/chemistry-g9a-exam-spec.json；docs/data/chemistry-g9a-kp-map.json | 无 | 化学-892 | 12/31 | 12/31 | 进行中（PR #TBD） | 无 | 并行 | 化学 | 待估 |
+| C-IN-362 | 重查修补 | 化学目录与考试规格里半角括号紧贴汉字统一为全角（共 316 处；化学式、单位、英文缩写里的括号不动，旁白文字未涉及）：chemistry_catalog.json、chemistry-g9a-exam-spec.json、chemistry-g9a-kp-map.json | assets/rj/g9a/data/chemistry_catalog.json；assets/rj/exam/chemistry-g9a-exam-spec.json；docs/data/chemistry-g9a-kp-map.json | 无 | 化学-892 | 12/31 | 12/31 | 进行中（PR #9103） | 无 | 并行 | 化学 | 待估 |
 | C-RV-310 | 审核与合并 | 审核 | C-IN-310 产出审核（决定 0094：对照本行要求逐条核对，须有修前修后与测试输出） | 化学-841 | 12/31 | 1/2 | 未开始 | C-IN-310 | 与其他审核泳道并行 | 总监（审核） | 待估 |
 
 ## 待裁定事项（化学本地编号）
