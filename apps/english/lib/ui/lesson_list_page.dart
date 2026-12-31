@@ -1103,7 +1103,8 @@ class _LessonListPageState extends State<LessonListPage> {
         lead: LessonCard.thumb(_lessonArt(d, lesson, unitNo)),
         title: lesson.title,
         subtitle: script?.goal ?? '点开看这一课怎么学',
-        trailing: '★' * stars + '☆' * (3 - stars),
+        // 手机课卡右侧很窄：0 星时不画「☆☆☆」（免得挤窄目标文字），有星才显示 0～3 星。
+        trailing: stars > 0 ? '★' * stars + '☆' * (3 - stars) : null,
         trailingKey: ValueKey<String>('lesson-stars-${lesson.number}'),
         bottom: _lights(d, lesson),
         onTap: () => _openLessonSteps(i),
