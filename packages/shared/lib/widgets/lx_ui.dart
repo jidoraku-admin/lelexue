@@ -1442,10 +1442,15 @@ class LessonScaffold extends StatelessWidget {
     this.report,
     this.onPhaseSelect,
     this.hiddenPhases = const {},
+    this.progressTrailing,
   });
 
   /// 本课不存在的环节序号（如没有闯：{2}）。登记了 [LessonPhaseNav] 时以其 states 为准。
   final Set<int> hiddenPhases;
+
+  /// 进度条右侧「第 N / M 题」后面的插槽（如「跳到要点」小按钮）；null 不显示，默认外观不变。
+  /// 只在有进度条（[total] > 0）时显示。
+  final Widget? progressTrailing;
 
   /// 页头进度「第 N / M ▢」里的量词（题、屏、组、关…）。进度只在页头画一处，页内不再重复。
   final String stepUnit;
@@ -1566,6 +1571,10 @@ class LessonScaffold extends StatelessWidget {
                           color: LxColors.textSecondary,
                         ),
                       ),
+                      if (progressTrailing != null) ...[
+                        const SizedBox(width: 8),
+                        progressTrailing!,
+                      ],
                     ],
                   ),
                 ),
