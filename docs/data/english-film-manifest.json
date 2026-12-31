@@ -3,7 +3,7 @@
  "subject": "english",
  "edition": "pep-g3a",
  "note": "EN-T-412 逐课成片清单。仓库只登记清单，成片在对象存储。status 取值：已定稿/待片。已定稿条目必须填 workId、version（整数）、fileName（文件名带 _v<version> 或哈希）、subtitleFile；待片条目这些字段为 null，不得假装已有。换版本只改本文件，不改代码。2026-12-26 接入定稿成片（定稿总表 2026-12-26）：讲解片按单元一部，挂到该单元各课，startSec/endSec 为本课对应的那几段（决定 0095，按分段数据算出）；不属于某一课的整部片登记在 unitFilms。文件放在 films/<学科缩写>/，文件名带哈希与版本，旁边是同名 WebVTT 字幕（与画面字幕逐句一致，播放器默认不显示）。",
- "updated": "2026-12-26",
+ "updated": "2026-12-31",
  "storyFilms": [
   {
    "unit": "u1",
@@ -77,7 +77,13 @@
     "fileName": "en/en-u1-clip-01-a39ff609-v4.mp4",
     "subtitleFile": "en/en-u1-clip-01-a39ff609-v4.vtt",
     "startSec": 0,
-    "endSec": 74.57
+    "endSec": 74.57,
+    "moreSegments": [
+     {
+      "startSec": 96.57,
+      "endSec": 134.3
+     }
+    ]
    }
   },
   {
@@ -91,7 +97,7 @@
     "version": 4,
     "fileName": "en/en-u1-clip-01-a39ff609-v4.mp4",
     "subtitleFile": "en/en-u1-clip-01-a39ff609-v4.vtt",
-    "startSec": 74.57,
+    "startSec": 54.7,
     "endSec": 96.57
    }
   },
@@ -213,7 +219,7 @@
     "fileName": "en/en-u4-clip-01-d963d154-v5.mp4",
     "subtitleFile": "en/en-u4-clip-01-d963d154-v5.vtt",
     "startSec": 148.31,
-    "endSec": 206.5
+    "endSec": 215.58
    }
   },
   {
@@ -252,7 +258,7 @@
     "fileName": "en/en-u5-clip-01-dad555b0-v5.mp4",
     "subtitleFile": "en/en-u5-clip-01-dad555b0-v5.vtt",
     "startSec": 136.43,
-    "endSec": 204.16
+    "endSec": 227.67
    }
   },
   {

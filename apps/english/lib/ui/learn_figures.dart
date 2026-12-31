@@ -258,20 +258,20 @@ class FamilyTreeFigure extends StatelessWidget {
     'me': 'me',
     'brother': 'brother',
     'sister': 'sister',
-    'cousin': 'cousin',
+    'cousin': 'boy', // 一个人；专画头像到位后换
   };
 
   /// 每个人的位置：横向占宽度的比例，纵向第几行。
   static const _pos = <String, (double, int)>{
-    'grandfather': (0.2, 0),
-    'grandmother': (0.55, 0),
+    'grandfather': (0.17, 0),
+    'grandmother': (0.57, 0),
     'father': (0.125, 1),
     'mother': (0.375, 1),
     'uncle': (0.625, 1),
     'aunt': (0.875, 1),
-    'me': (0.08, 2),
-    'brother': (0.25, 2),
-    'sister': (0.42, 2),
+    'me': (0.06, 2),
+    'brother': (0.26, 2),
+    'sister': (0.46, 2),
     'cousin': (0.75, 2),
   };
 
@@ -304,6 +304,7 @@ class FamilyTreeFigure extends StatelessWidget {
               width: w,
               height: 2 * rowGap + av + 36,
               child: Stack(
+                clipBehavior: Clip.none,
                 children: [
                   Positioned.fill(
                     child: CustomPaint(

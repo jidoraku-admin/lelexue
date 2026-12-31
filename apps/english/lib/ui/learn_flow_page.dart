@@ -185,7 +185,7 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
                   key: const Key('learn-wide-picture'),
                   fit: BoxFit.contain,
                   child: SizedBox(
-                    width: 440,
+                    width: _tileScreen(s) ? 440 : 520,
                     child: _tileScreen(s)
                         ? _wordTiles(s, wide: true)
                         : _pictures(s, wide: true),
