@@ -28,11 +28,15 @@ class _FakeBundle extends CachingAssetBundle {
 }
 
 void main() {
-  final manifestText = File('assets/pep/g3a/learn/explain_manifest.json')
-      .readAsStringSync();
+  // 40 课都有课图后，第一屏一律走「图下带看讲解入口」的同屏版，清单里没有可播片时不显示讲解；
+  // 这里验的是清单经哪条资源路径读到，所以把首课的讲解挂到一个没有课图的课号（第 9 单元）上，仍走整页滚动版。
+  const firstId = 'math.g3.v1.u09.l01';
+  final manifestJson = jsonDecode(
+    File('assets/pep/g3a/learn/explain_manifest.json').readAsStringSync(),
+  );
+  (manifestJson['lessons'] as List).first['lessonId'] = firstId;
+  final manifestText = jsonEncode(manifestJson);
   const manifestPath = 'assets/pep/g3a/learn/explain_manifest.json';
-  final firstId =
-      (jsonDecode(manifestText)['lessons'] as List).first['lessonId'] as String;
 
   for (final prefix in ['packages/lelexue_math/', '']) {
     final label = prefix.isEmpty ? '独立运行路径' : 'hub 包路径';

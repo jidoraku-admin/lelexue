@@ -7,6 +7,10 @@ import 'package:lelexue_math/learn/learn_data.dart';
 import 'package:lelexue_math/learn/learn_page.dart';
 import 'package:shared/explain/explain_all.dart';
 
+// 40 课都有自己的课图后，第一屏一律走「图下带看讲解入口」的同屏版；缺片文字兜底和版心这两条
+// 验的是不带舞台图的整页滚动版，所以学习数据用一个没有课图的课号（第 9 单元），讲解清单仍用首课的。
+const _noArtId = 'math.g3.v1.u09.l01';
+
 void main() {
   final manifest = ExplainManifest.tryFromJson(
     jsonDecode(
@@ -34,7 +38,7 @@ void main() {
       MaterialApp(
         home: LearnPage(
           title: '学',
-          lesson: LearnLesson(first.lessonId, const [
+          lesson: LearnLesson(_noArtId, const [
             LearnScreen(type: 'scene', text: '情境'),
             LearnScreen(type: 'keypoints', text: '要点', keyPoints: ['a']),
           ]),
@@ -56,7 +60,7 @@ void main() {
       MaterialApp(
         home: LearnPage(
           title: '学',
-          lesson: LearnLesson(first.lessonId, const [
+          lesson: LearnLesson(_noArtId, const [
             LearnScreen(type: 'scene', text: '情境'),
           ]),
           onLearned: () {},

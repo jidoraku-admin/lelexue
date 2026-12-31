@@ -30,6 +30,8 @@ class SceneAssets {
     'scenes/math/unit05.webp',
     'scenes/math/unit06.webp',
     'scenes/math/unit07.webp',
+    'scenes/math/lesson_u01_l1.webp',
+    'scenes/math/lesson_u01_l2.webp',
     'scenes/math/lesson_u01_l3.webp',
     'scenes/math/lesson_u02_l1.webp',
     'scenes/math/lesson_u02_l2.webp',

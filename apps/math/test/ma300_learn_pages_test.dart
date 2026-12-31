@@ -61,10 +61,18 @@ const _lesson = LearnLesson('math.g3.v1.u01.l01', [
   LearnScreen(type: 'keypoints', text: '本课要点', keyPoints: ['要点甲', '要点乙']),
 ]);
 
-Widget _learn(_Speaker sp, {ExplainLesson? explain}) => MaterialApp(
+// 40 课都有课图后，第一屏一律走「图下带看讲解入口」的同屏版（整屏不滚动）；
+// 要验整页滚动版（讲解片卡限宽、换屏回顶）时，用一个没有课图的课号（第 9 单元）。
+const _noArtId = 'math.g3.v1.u09.l01';
+
+Widget _learn(
+  _Speaker sp, {
+  ExplainLesson? explain,
+  LearnLesson lesson = _lesson,
+}) => MaterialApp(
   home: LearnPage(
     title: '学',
-    lesson: _lesson,
+    lesson: lesson,
     onLearned: () {},
     speaker: sp,
     explain: explain,
@@ -123,7 +131,15 @@ void main() {
         File('assets/pep/g3a/learn/explain_manifest.json').readAsStringSync(),
       ),
     )!;
-    await t.pumpWidget(_learn(_Speaker(), explain: manifest.lessons.first));
+    await t.pumpWidget(
+      _learn(
+        _Speaker(),
+        explain: manifest.lessons.first,
+        lesson: const LearnLesson(_noArtId, [
+          LearnScreen(type: 'scene', text: '情境屏文字'),
+        ]),
+      ),
+    );
     final box = t.getRect(find.byKey(const Key('learn-explain')));
     expect(box.width, lessThanOrEqualTo(480));
     expect(box.height, lessThan(520));
@@ -156,7 +172,7 @@ void main() {
 
   testWidgets('换屏回到顶部：不带着上一屏的滚动位置', (t) async {
     _size(t, 360, 640);
-    final long = LearnLesson('math.g3.v1.u01.l01', [
+    final long = LearnLesson(_noArtId, [
       LearnScreen(type: 'scene', text: List.filled(60, '很长的一屏文字。').join()),
       const LearnScreen(type: 'method', text: '第二屏开头一行'),
     ]);

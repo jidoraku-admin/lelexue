@@ -45,9 +45,9 @@ void main() {
       expect(find.byKey(Key('math-lesson-1-${l.lessonNo}')), findsOneWidget);
       expect(find.text('第 ${l.lessonNo} 课 ${l.name}'), findsOneWidget);
     }
-    expect(find.byIcon(Icons.menu_book), findsOneWidget);
-    // 第 3 课有课图，缩略图代替图标块，所以只剩第 2 课显示锁图标。
-    expect(find.byIcon(Icons.lock), findsOneWidget);
+    // 40 课都有课图，缩略图代替图标块：课卡上不再画书本、锁图标；锁定与否由下面的点击提示验证。
+    expect(find.byIcon(Icons.menu_book), findsNothing);
+    expect(find.byIcon(Icons.lock), findsNothing);
     expect(
       tester.widget<Text>(find.byKey(const Key('lesson-stars-1-1'))).data,
       '☆☆☆',
@@ -60,7 +60,9 @@ void main() {
     expect(find.byKey(const Key('lesson-step-observe')), findsNothing);
   });
 
-  testWidgets('课页只列该课有题的步骤：第 1 单元第 1 课有基础、应用，无方块搭建与找被挡方块（MA-69）', (tester) async {
+  testWidgets('课页只列该课有题的步骤：第 1 单元第 1 课有基础、应用，无方块搭建与找被挡方块（MA-69）', (
+    tester,
+  ) async {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
     await _openUnit(tester, 1);
@@ -84,7 +86,9 @@ void main() {
       await tester.tap(
         find
             .byWidgetPredicate(
-              (w) => (w is ChoiceTile || w is PracticeOption) && w.key.toString().contains('option-'),
+              (w) =>
+                  (w is ChoiceTile || w is PracticeOption) &&
+                  w.key.toString().contains('option-'),
             )
             .first,
       );
@@ -123,7 +127,9 @@ void main() {
       await tester.tap(
         find
             .byWidgetPredicate(
-              (w) => (w is ChoiceTile || w is PracticeOption) && w.key.toString().contains('option-'),
+              (w) =>
+                  (w is ChoiceTile || w is PracticeOption) &&
+                  w.key.toString().contains('option-'),
             )
             .first,
       );
@@ -142,10 +148,7 @@ void main() {
     await MathProgressRepository(storage, userId: user).save(
       const MathProgress(
         xp: 60,
-        awarded: {
-          'math.g3.v1.u01.k001|1',
-          'math.g3.v1.u01.k001|2',
-        },
+        awarded: {'math.g3.v1.u01.k001|1', 'math.g3.v1.u01.k001|2'},
       ).toLedger(),
     );
     await tester.pumpWidget(_app(storage: storage));
@@ -155,9 +158,14 @@ void main() {
       tester.widget<Text>(find.byKey(const Key('lesson-stars-1-1'))).data,
       '★★☆', // 老记录：本课累计 2 级垫底，不会比以前少
     );
-    // 第 1 课已 ≥1★，第 2 课开放；第 3 课仍锁（它有课图缩略图，不画锁图标）。
+    // 第 1 课已 ≥1★，第 2 课开放；第 3 课仍锁。课卡一律是课图缩略图，不画书本、锁图标，
+    // 所以用点击验证：第 2 课能进，第 3 课只提示。
     expect(find.byIcon(Icons.lock), findsNothing);
-    expect(find.byIcon(Icons.menu_book), findsNWidgets(2));
+    expect(find.byIcon(Icons.menu_book), findsNothing);
+    await tapVisible(tester, find.byKey(const Key('math-lesson-1-3')));
+    await tester.pump();
+    expect(find.byKey(const Key('lesson-locked-toast')), findsOneWidget);
+    expect(find.byKey(const Key('lesson-step-observe')), findsNothing);
   });
 
   testWidgets('做完一课回到课列表，星级刷新且下一课开放', (tester) async {

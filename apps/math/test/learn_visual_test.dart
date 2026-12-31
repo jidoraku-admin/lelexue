@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/learn/learn_data.dart';
 import 'package:lelexue_math/learn/learn_page.dart';
+import 'package:lelexue_math/learn/lesson_stage.dart';
 import 'package:lelexue_math/learn/learn_visual.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -54,7 +55,14 @@ void main() {
       for (final s in lesson.screens) {
         await t.pump();
         expect(find.byKey(const Key('learn-speaker')), findsOneWidget);
-        expect(find.byType(LearnVisual), findsOneWidget);
+        // 第一屏（情景屏）有课图时，图位是该课的舞台图（MathLessonStageArt），其余屏是 LearnVisual。
+        final stage = find.byType(MathLessonStageArt);
+        if (stage.evaluate().isNotEmpty) {
+          expect(s.type, 'scene');
+          expect(find.byType(LearnVisual), findsNothing);
+        } else {
+          expect(find.byType(LearnVisual), findsOneWidget);
+        }
         if (s.type == 'demo') {
           await t.drag(
             find.byKey(const Key('viewpoint-slider')),
