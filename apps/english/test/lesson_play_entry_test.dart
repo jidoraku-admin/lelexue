@@ -35,7 +35,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final more = find.byKey(const ValueKey<String>('more-1'));
+    final more = find.byKey(const ValueKey<String>('lesson-1'));
     await tester.ensureVisible(more);
     await tester.ensureVisible(more);
     await tester.pump();
@@ -100,7 +100,7 @@ void activityEntryTests() {
         ),
       );
       await tester.pumpAndSettle();
-      final more = find.byKey(ValueKey<String>('more-$lesson'));
+      final more = find.byKey(ValueKey<String>('lesson-$lesson'));
       await tester.ensureVisible(more);
       await tester.ensureVisible(more);
       await tester.pump();

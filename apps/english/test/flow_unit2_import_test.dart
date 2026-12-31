@@ -1,4 +1,5 @@
 import 'support/spell_test_helper.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -32,6 +33,7 @@ void main() {
   testWidgets('第 2 单元仅靠数据导入即可按顺序通关', (tester) async {
     SharedPreferences.setMockInitialValues({
       'english.firstExperience.done.v1': true,
+      'english.diagnostic.done.v1': true,
     });
     // 单元解锁规则（#25 中事决定 A）：Unit 1 验收通过后 Unit 2 首关解锁。
     await const ProgressStore(unitCode: 'Unit 1')
@@ -43,8 +45,19 @@ void main() {
 
     await tester.pumpWidget(const LelexueEnglishApp());
     await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.ensureVisible(find.text('Unit 2 Different families'));
+    await tester.pump();
     await tester.tap(find.text('Unit 2 Different families'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+    );
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await tester.pumpAndSettle(const Duration(seconds: 1));
 

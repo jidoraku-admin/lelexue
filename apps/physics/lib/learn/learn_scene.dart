@@ -1,6 +1,7 @@
 // 学页第 1 屏的情景图：整张按原比例显示（960×400），不裁、不盖字。
 // 只有 ch04-l1（树下光斑）在图上用代码补画光斑，因为光斑必须落在树的右下方，由图上的太阳方向决定。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LxTheme;
 
 import '../core/catalog.dart';
 
@@ -9,18 +10,22 @@ const double kSceneAspect = 960 / 400;
 String learnScenePath(String key) =>
     '${PhysicsCatalog.current.root}learn/scenes/$key.jpg';
 
-/// 宽屏上最宽 560，免得整张图撑满一屏、把示意图挤到屏外；手机上整张宽度显示。
+/// 单栏宽屏时最宽 560，免得整张图撑满一屏；两栏时由左栏宽度决定。
 const double kSceneMaxWidth = 560;
 
-Widget learnScene(String key, {Key? imageKey}) => Center(
-  child: ConstrainedBox(
-    constraints: const BoxConstraints(maxWidth: kSceneMaxWidth),
-    child: _scene(key, imageKey),
-  ),
-);
+Widget learnScene(String key, {Key? imageKey, double? maxWidth}) {
+  final scene = _scene(key, imageKey);
+  if (maxWidth == null) return scene;
+  return Center(
+    child: ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: maxWidth),
+      child: scene,
+    ),
+  );
+}
 
 Widget _scene(String key, Key? imageKey) => ClipRRect(
-  borderRadius: BorderRadius.circular(12),
+  borderRadius: BorderRadius.circular(LxTheme.largeCardRadius),
   child: AspectRatio(
     aspectRatio: kSceneAspect,
     child: Stack(

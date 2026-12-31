@@ -73,6 +73,9 @@ void main() {
   });
 
   testWidgets('课页：未学时首次点练习进入学习关，学完后返回课页', (tester) async {
+    tester.view.physicalSize = const Size(800, 1800); // 单列课页，窗口高一点才建全步骤卡
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(
       const MaterialApp(
@@ -80,7 +83,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final more = find.byKey(const ValueKey<String>('more-1'));
+    final more = find.byKey(const ValueKey<String>('lesson-1'));
     await tester.ensureVisible(more);
     await tester.ensureVisible(more);
     await tester.pump();
@@ -110,6 +113,7 @@ void main() {
     await tester.tap(done);
     await tester.pumpAndSettle();
     expect(find.byType(LearnFlowPage), findsNothing);
-    expect(find.byType(LessonListPage), findsOneWidget);
+    // 回到课页（步骤页，仍叠在单元页上面）：「学」卡已打勾。
+    expect(find.byKey(const ValueKey<String>('learn-1')), findsOneWidget);
   });
 }

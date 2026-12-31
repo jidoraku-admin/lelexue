@@ -130,4 +130,27 @@ void main() {
     await tester.pump();
     expect(find.textContaining('反应前示数 100.6'), findsOneWidget);
   });
+
+  testWidgets('方程式组成图：切到高锰酸钾，说明「↑」只标在生成物的气体上', (t) async {
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 900,
+            height: 700,
+            child: Builder(builder: kFiguresU4to7['u05.l2#2']!),
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.byKey(const ValueKey('eqp-ex-1')));
+    await t.pump();
+    await t.tap(find.byKey(const ValueKey('eqp-chip-4')));
+    await t.pump();
+    expect(find.textContaining('反应物里没有气体'), findsOneWidget);
+    expect(find.text('K₂MnO₄ + MnO₂ + O₂'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('eqp-ex-0')));
+    await t.pump();
+    expect(find.text('2H₂O + O₂'), findsOneWidget);
+  });
 }

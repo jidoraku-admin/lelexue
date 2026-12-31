@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'support/unlocked_storage.dart';
 import 'package:lelexue_chemistry/slices/lesson_lights.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,8 +18,8 @@ Widget _wrap(bool open) => MaterialApp(
 void main() {
   testWidgets('没有闯的课不画闯灯（0081 第 17 条）', (tester) async {
     await tester.pumpWidget(_wrap(false));
-    expect(find.text('学 已亮'), findsOneWidget);
-    expect(find.text('练 未亮'), findsOneWidget);
+    expect(lightOn('u01.l1', 'learn'), findsOneWidget);
+    expect(lightOff('u01.l1', 'practice'), findsOneWidget);
     expect(find.textContaining('闯'), findsNothing);
     expect(
       find.byKey(const Key('chem-lesson-u01.l1-light-challenge')),
@@ -28,7 +29,7 @@ void main() {
 
   testWidgets('有闯的课画闯灯', (tester) async {
     await tester.pumpWidget(_wrap(true));
-    expect(find.text('闯 未亮'), findsOneWidget);
+    expect(lightOff('u01.l1', 'challenge'), findsOneWidget);
   });
 
   testWidgets('点灯：能进就进对应环节，不能进显示一行提示（C-IN-170）', (tester) async {
@@ -47,12 +48,12 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('学 未亮'));
+    await tester.tap(find.byKey(const Key('chem-lesson-u01.l1-light-learn-tap')));
     expect(hits, ['learn']);
-    await tester.tap(find.text('练 未亮'));
+    await tester.tap(find.byKey(const Key('chem-lesson-u01.l1-light-practice-tap')));
     await tester.pump();
     expect(find.text('先学完再练'), findsOneWidget);
-    await tester.tap(find.text('闯 未亮'));
+    await tester.tap(find.byKey(const Key('chem-lesson-u01.l1-light-challenge-tap')));
     await tester.pump();
     expect(find.text('先练再闯'), findsOneWidget);
   });
@@ -74,8 +75,8 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('练 已亮'));
-    await tester.tap(find.text('闯 未亮'));
+    await tester.tap(find.byKey(const Key('chem-lesson-u01.l1-light-practice-tap')));
+    await tester.tap(find.byKey(const Key('chem-lesson-u01.l1-light-challenge-tap')));
     expect(hits, ['practice', 'challenge']);
   });
 

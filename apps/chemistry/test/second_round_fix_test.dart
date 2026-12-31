@@ -29,7 +29,7 @@ void main() {
 
   testWidgets('全部解锁时单元标题不显示锁图标；每课至少有 1★、2★ 两步', (tester) async {
     final storage = await unlockedStorage(UserId('c-in-8'));
-    tester.view.physicalSize = const Size(800, 20000);
+    tester.view.physicalSize = const Size(800, 8000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
@@ -60,9 +60,12 @@ void main() {
       );
     }
     // C-IN-316：知识点细分后，u02.l1 有的细点玩法作答不足 5 次，1★ 三选一入口保留（补齐前不撤）。
+    await findInEntry(tester, find.byKey(const Key('chem-lesson-u02.l1-extra-1')));
     expect(find.byKey(const Key('chem-lesson-u02.l1-extra-1')), findsOneWidget);
     // C-IN-281：u02.l1 的 2★ 有的点玩法作答不足 5 次，三选一入口恢复。
+    await findInEntry(tester, find.byKey(const Key('chem-lesson-u02.l1-extra-2')));
     expect(find.byKey(const Key('chem-lesson-u02.l1-extra-2')), findsOneWidget);
+    await findInEntry(tester, find.byKey(const Key('chem-lesson-u03.l1-extra-2')));
     expect(find.byKey(const Key('chem-lesson-u03.l1-extra-2')), findsOneWidget);
     expect(find.textContaining('先让本组'), findsNothing);
   });

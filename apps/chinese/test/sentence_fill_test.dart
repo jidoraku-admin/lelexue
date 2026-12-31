@@ -212,7 +212,7 @@ void main() {
     expect(find.byKey(const ValueKey('feedback-continue')), findsNothing);
   });
 
-  testWidgets('连错 2 题后下一题给提示（CH-66-b 降档），答对后恢复', (tester) async {
+  testWidgets('连错 2 题后下一题也不提示方法、不框出答案（总监规则：作答前不提示）', (tester) async {
     final config = buildSentenceFillConfig(loadData(), (_) {});
     await tester.pumpWidget(
       MaterialApp(home: SentenceFillPage(config: config)),
@@ -226,7 +226,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('feedback-continue')));
       await tester.pump();
     }
-    expect(find.byKey(const ValueKey('hint-note')), findsOneWidget);
+    expect(find.byKey(const ValueKey('hint-note')), findsNothing);
     final q3 = config.questions[2];
     await tester.tap(find.byKey(ValueKey('sf-option-${q3.answer.id}')));
     await tester.pump();
@@ -249,7 +249,8 @@ void main() {
     }
     await tester.pumpAndSettle();
     expect(find.byType(SettlementPanel), findsOneWidget);
-    expect(find.text('这一局学到了什么'), findsOneWidget);
+    // 全部一次答对：只列错题，没有错题就没有这一栏。
+    expect(find.text('这一局的错题'), findsNothing);
     await expectLater(
       find.byType(SettlementPanel),
       matchesGoldenFile('goldens/ch139_sentence_fill_settlement.png'),

@@ -51,7 +51,7 @@
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
-            "prompt": "朋友问 Do you have a pet?，你养了一只兔子，应该答？",
+            "prompt": "朋友问 Do you have a pet? 你养了一只兔子，应该答？",
             "options": [
               "Yes, I do. I have a rabbit.",
               "No, it's my cousin.",
@@ -110,12 +110,12 @@
             "animal"
           ]
         },
-        {"type": "pattern", "text": "这一课的小活动：用手影变出动物，跟着 chant 问 What's this?，再读一读、圈出动物并分组。用到的词都学过，边玩边说，不考。"},
+        {"type": "pattern", "text": "这一课的小活动：用手影变出动物，跟着 chant 问 What's this? 再读一读、圈出动物并分组。用到的词都学过，边玩边说，不考。"},
         {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
-            "prompt": "指着一头大象，别人问 What's this?，应该答？",
+            "prompt": "指着一头大象，别人问 What's this? 应该答？",
             "options": [
               "It's an elephant.",
               "Yes, I do.",
@@ -177,7 +177,7 @@
         },
         {
           "type": "pattern",
-          "text": "做完介绍给大家：先说 This is my book.，再翻到一页说 This is a monkey. It's cute."
+          "text": "做完介绍给大家：先说 This is my book. 再翻到一页说 This is a monkey. It's cute."
         },
         {
           "type": "pattern",

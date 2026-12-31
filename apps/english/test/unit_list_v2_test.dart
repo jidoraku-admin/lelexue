@@ -35,7 +35,7 @@ void main() {
     // 学科页顶部是 v2 横幅与继续学习入口（进度读取走真实异步，轮询等待）。
     for (
       var i = 0;
-      i < 100 && find.byType(SubjectBanner).evaluate().isEmpty;
+      i < 100 && find.byType(SceneBanner).evaluate().isEmpty;
       i++
     ) {
       await tester.runAsync(
@@ -43,7 +43,7 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 100));
     }
-    expect(find.byType(SubjectBanner), findsOneWidget);
-    expect(find.text('继续学习'), findsWidgets);
+    expect(find.byType(SceneBanner), findsOneWidget);
+    expect(find.byKey(const Key('english-continue')), findsOneWidget);
   });
 }

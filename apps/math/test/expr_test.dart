@@ -64,6 +64,28 @@ void main() {
     expect(exprFeedback(paren, paren.order, null), contains('括号'));
   });
 
+  test('MA-308：同级换序结果一样（7×4÷2）时，不再说「看看结果会不会不一样」', () {
+    final it = _all().firstWhere((i) => i.id.endsWith('.e013'));
+    final fb = exprFeedback(it, [1, 0], null);
+    expect(fb, contains('14'));
+    expect(fb, contains('碰巧一样'));
+    expect(fb, isNot(contains('会不会不一样')));
+    // 结果真的不同的题仍用原提示。
+    final first = _all().first;
+    expect(exprFeedback(first, [0, 1], null), contains('会不会不一样'));
+  });
+
+  testWidgets('MA-308：括号没选对时不列步骤结果（不和正确答案一样）', (t) async {
+    final paren = _all().firstWhere((i) => i.parens != null);
+    await _pump(t, [paren]);
+    for (var k = 0; k < paren.order.length; k++) {
+      await _tapKey(t, 'expr-card-${paren.order[k]}');
+    }
+    await _tapKey(t, 'expr-run');
+    expect(_feedbackText(t), contains('括号'));
+    expect(find.byKey(const Key('expr-trace')), findsNothing);
+  });
+
   test('括号选项：不含整式，每项至少两个数', () {
     final it = _all().firstWhere((i) => i.operandCount == 3);
     final c = exprParenChoices(it);

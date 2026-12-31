@@ -30,7 +30,16 @@ void main() {
     );
     await tester.pump();
     await tester.pump();
-    expect(find.textContaining('看动画 · '), findsNWidgets(6));
+    // 动画入口现在在各单元页顶部（科目页 → 单元页）：第 2–7 单元各有一个，共 6 个。
+    var count = 0;
+    for (var n = 2; n <= 7; n++) {
+      await findInEntry(tester, find.byKey(Key('chem-unit-$n-animation')));
+      expect(find.textContaining('看动画 · '), findsOneWidget, reason: '第 $n 单元');
+      count++;
+      await tester.tap(find.byIcon(Icons.arrow_back_rounded).last);
+      await tester.pumpAndSettle();
+    }
+    expect(count, 6);
     await findInEntry(tester, find.text('看动画 · 氧气的助燃性与制取'));
     await tester.tap(find.text('看动画 · 氧气的助燃性与制取'));
     await tester.pump();

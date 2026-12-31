@@ -84,6 +84,19 @@ Future<void> _tapKey(WidgetTester t, String key) async {
   await t.pump(const Duration(milliseconds: 300));
 }
 
+/// 键在可滚动列表里、还没建出来时，先往下滚到它再点（语文课页的练习入口多，列表按需建）。
+Future<void> _tapKeyScrolling(WidgetTester t, String key) async {
+  final f = _k(key);
+  if (f.evaluate().isEmpty) {
+    await t.scrollUntilVisible(
+      f,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+  }
+  await _tapKey(t, key);
+}
+
 /// 学的页：逐屏点下一屏；小检查屏按选项依次试到答对（答错回到学习会退几屏，所以每次换下一个选项）。
 Future<void> _finishLearn(WidgetTester t) async {
   final seen = <String, int>{};
@@ -172,6 +185,10 @@ void main() {
     await openFromHub(t, 'chemistry');
     // 先读 editions.json 再读目录与学习库，都是真实异步读取。
     await _settleReal(t);
+    // 化学是三级页：科目页 → 单元页 → 课页；先点第 1 单元，再点本课「练」灯。
+    await _tapKey(t, 'chem-unit-1');
+    await _settleReal(t);
+    await _settle(t);
     await _tapKey(t, 'chem-lesson-u01.l1-light-practice-tap');
     await _settleReal(t);
     await _settle(t);
@@ -206,7 +223,7 @@ void main() {
     await _tapKey(t, 'lamp-tap-练');
     await _settle(t);
     await _settleReal(t);
-    await _tapKey(t, 'step-sentence');
+    await _tapKeyScrolling(t, 'step-sentence');
     await _settle(t);
     await _settleReal(t);
     final before = storage.writes.length;
@@ -224,12 +241,15 @@ void main() {
 
   testWidgets('英语：从 hub 入口学完第 1 课，进拼词游戏，答错一次、答对一次，记分有变化', (t) async {
     await openFromHub(t, 'english');
-    // 开场故事 → 首个据点 → 诊断 → 学习报告，一路退到单元列表。
+    // 开场故事 → 首个据点 → 单元列表。
     await _tapKey(t, 'story-skip-all');
     await _settle(t);
     await t.tap(find.text('返回'));
     await _settle(t);
     await _tapKey(t, 'fo-option-0');
+    await _settle(t);
+    // 入门小测不再自动弹出，改成单元列表上可选的「先测一测」卡：点开后随时可停。
+    await _tapKey(t, 'diagnostic-start');
     await _settle(t);
     await _tapKey(t, 'diagnostic-stop');
     await _settle(t);
@@ -237,6 +257,9 @@ void main() {
     await _settle(t);
     await t.tap(find.text('Unit 1 Making friends'));
     await _settleReal(t);
+    // 单元页先放课（共用版面）：点第 1 课进课页，主按钮 next-1 在课页上。
+    await _tapKey(t, 'lesson-1');
+    await _settle(t);
     await _tapKey(t, 'next-1'); // 下一步：学
     await _settle(t);
     await t.tap(find.text('下一步'));
@@ -270,6 +293,13 @@ void main() {
     }
     await _settle(t);
     expect(_k('word-drag-next'), findsOneWidget, reason: '拼对后出现「下一个」');
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    // 本页没有按单词写进度；可见的存档变化来自屏幕时间每 30 秒落一次盘。
+    // 英语页面改成共用版面后，进游戏前已经跑过一次 tick，所以这里再走满一个 tick，
+    // 让「作答期间存档确有写入」这一检查不依赖前面页面停留了多久。
+    await t.pump(const Duration(seconds: 31));
     await t.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 300)),
     );

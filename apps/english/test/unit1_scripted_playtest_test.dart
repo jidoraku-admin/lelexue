@@ -1,4 +1,5 @@
 import 'support/spell_test_helper.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -110,8 +111,19 @@ void main() {
 
   Future<void> openUnit1(WidgetTester tester) async {
     await openApp(tester);
+    await tester.ensureVisible(find.text('Unit 1 Making friends'));
+    await tester.pump();
     await tester.tap(find.text('Unit 1 Making friends'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+    );
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await waitFor(tester, find.text('认词关 1'));
     await tester.pumpAndSettle();
@@ -432,8 +444,17 @@ void main() {
     );
     expect(sameSession, isTrue, reason: '通过验收回到单元列表，第 2 单元应当场解锁');
     expect(afterRestart, isTrue, reason: '通过第 1 单元验收后第 2 单元应解锁');
-    await tester.tap(find.textContaining('Unit 2').first);
+    await tester.tap(find.text('Unit 2 Different families'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+    );
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await waitFor(tester, find.text('认词关 1'));
     expect(find.text('完成上一单元的单元验收（90% 通过）后解锁本单元。'), findsNothing);
@@ -490,7 +511,12 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 1));
     debugPrint('[playtest] 首次启动｜点击 $taps 次点亮首个据点｜估算 $seconds 秒');
     expect(seconds, lessThanOrEqualTo(60));
-    // 点亮后进入入门诊断（可随时停下），停下后看报告，返回即回到单元列表。
+    // 点亮后不再自动弹入门小测：直接回到单元列表，顶部有可选的「先测一测」小卡；
+    // 点开小测可随时停下，停下后看报告，返回即回到单元列表。
+    expect(find.byKey(const Key('diagnostic-stop')), findsNothing);
+    expect(find.byKey(const ValueKey('diagnostic-card')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('diagnostic-start')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('diagnostic-stop')), findsOneWidget);
     await tester.tap(find.byKey(const Key('diagnostic-stop')));
     await tester.pumpAndSettle();

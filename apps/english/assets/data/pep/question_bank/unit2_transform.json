@@ -23,7 +23,7 @@
     ]
    },
    "explanation": {
-    "text": "介绍家人用 This is my ___.，换成 dad。"
+    "text": "介绍家人用 This is my ___. 换成 dad。"
    },
    "source": {
     "origin": "original",
@@ -114,7 +114,7 @@
    "level": 3,
    "difficulty": 3,
    "stem": {
-    "text": "用 No 回答 Is this your uncle?，说这是我的爸爸（dad）。"
+    "text": "用 No 回答 Is this your uncle? 说这是我的爸爸（dad）。"
    },
    "answer": {
     "kind": "text",

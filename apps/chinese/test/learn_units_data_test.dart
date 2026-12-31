@@ -45,7 +45,9 @@ void main() {
           final screens = (l['screens'] as List).cast<Map<String, dynamic>>();
           final points = (l['keyPoints'] as List).cast<String>();
           test('屏数 4～6，首屏导读，含小检查', () {
-            expect(screens.length, inInclusiveRange(4, 6));
+            // 古诗课每首诗一屏（带成片片段的屏，CH-272）可多出相应屏数。
+            final poems = screens.where((s) => s['film'] != null).length;
+            expect(screens.length, inInclusiveRange(4, 6 + poems));
             expect(screens.first['type'], 'intro');
             expect(screens.any((s) => s['type'] == 'check'), isTrue);
           });
