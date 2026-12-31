@@ -46,7 +46,8 @@ void main() {
       expect(find.text('第 ${l.lessonNo} 课 ${l.name}'), findsOneWidget);
     }
     expect(find.byIcon(Icons.menu_book), findsOneWidget);
-    expect(find.byIcon(Icons.lock), findsNWidgets(2));
+    // 第 3 课有课图，缩略图代替图标块，所以只剩第 2 课显示锁图标。
+    expect(find.byIcon(Icons.lock), findsOneWidget);
     expect(
       tester.widget<Text>(find.byKey(const Key('lesson-stars-1-1'))).data,
       '☆☆',
@@ -154,8 +155,8 @@ void main() {
       tester.widget<Text>(find.byKey(const Key('lesson-stars-1-1'))).data,
       '★★',
     );
-    // 第 1 课已 ≥1★，第 2 课开放；第 3 课仍锁。
-    expect(find.byIcon(Icons.lock), findsOneWidget);
+    // 第 1 课已 ≥1★，第 2 课开放；第 3 课仍锁（它有课图缩略图，不画锁图标）。
+    expect(find.byIcon(Icons.lock), findsNothing);
     expect(find.byIcon(Icons.menu_book), findsNWidgets(2));
   });
 
@@ -187,7 +188,7 @@ void main() {
       tester.widget<Text>(find.byKey(const Key('lesson-stars-1-1'))).data,
       '★☆',
     );
-    // 第 2 课随之开放，第 3 课仍锁。
-    expect(find.byIcon(Icons.lock), findsOneWidget);
+    // 第 2 课随之开放，第 3 课仍锁（有课图缩略图，不画锁图标）。
+    expect(find.byIcon(Icons.lock), findsNothing);
   });
 }
