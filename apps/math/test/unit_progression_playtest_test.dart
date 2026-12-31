@@ -11,7 +11,6 @@ import 'package:lelexue_math/unit01/judge.dart';
 import 'package:lelexue_math/units/unit_manifest.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
-import 'lesson_nav.dart' show tapVisible;
 
 // 全面自评（0053 第 2 条）脚本化试玩（非真人，0069）：
 // 从数学入口开始，按默认设置（过场、概念动画、升级特效全部开启，一出现就跳过），
@@ -87,14 +86,14 @@ class _Run {
 
   /// MA-43-c：做完一课的基础练习（和可选的应用挑战），回到课列表。
   Future<void> playLesson(int unit, int lesson, {bool apply = false}) async {
-    await tapVisible(tester, find.byKey(Key('math-lesson-$unit-$lesson')));
+    await tester.tap(find.byKey(Key('math-lesson-$unit-$lesson')));
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.byKey(const Key('lesson-step-observe')));
+    await tester.tap(find.byKey(const Key('lesson-step-observe')));
     await playUntil('summary');
     await goBack(tester); // 步骤页
     await tester.pumpAndSettle();
     if (apply) {
-      await tapVisible(tester, find.byKey(const Key('lesson-step-apply')));
+      await tester.tap(find.byKey(const Key('lesson-step-apply')));
       await playUntil('apply-summary');
       await goBack(tester);
       await tester.pumpAndSettle();

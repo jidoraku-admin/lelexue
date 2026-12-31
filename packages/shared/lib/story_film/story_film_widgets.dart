@@ -10,7 +10,7 @@ String _fmt(Duration d) {
   return '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
 }
 
-const Widget _defaultCoverFallback = ColoredBox(
+const Widget _coverFallback = ColoredBox(
     color: LxColors.outline,
     child: Icon(Icons.play_circle_fill, color: LxColors.text, size: 32));
 
@@ -34,7 +34,6 @@ class StoryFilmCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final f = film;
     if (f == null) return const SizedBox.shrink();
-    final fallback = fallbackCover ?? _defaultCoverFallback;
     final coverPath = f.effectiveCoverUrl;
     final cover = coverPath == null ? null : StoryFilmConfig.resolve(coverPath);
     return Semantics(
@@ -57,10 +56,11 @@ class StoryFilmCard extends StatelessWidget {
                 width: 96,
                 height: 60,
                 child: cover == null
-                    ? fallback
+                    ? (fallbackCover ?? _coverFallback)
                     : Image.network(cover.toString(),
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => fallback),
+                        errorBuilder: (_, __, ___) =>
+                            fallbackCover ?? _coverFallback),
               ),
             ),
             const SizedBox(width: 12),

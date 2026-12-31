@@ -103,7 +103,6 @@ Widget mathSettlementBody({
   required int total,
   String? rewardText,
   List<SettlementLearnedItem> learned = const [],
-  String learnedTitle = '这一局学到了什么',
   VoidCallback? onReplay,
   VoidCallback? onBackToLesson,
   bool pinActions = true,
@@ -142,36 +141,80 @@ Widget mathSettlementBody({
       ),
     );
   }
-  return _panelArea(
+  return SettlementPanel(
     firstTryCorrect: firstTryCorrect,
     total: total,
     rewardText: rewardText,
     learned: learned,
-    learnedTitle: learnedTitle,
     onReplay: onReplay,
     onBackToLesson: onBackToLesson,
+    completed: true, // 进入结算＝做完了一组
+    pinActions: pinActions,
+    // 统一操作体验：主按钮（下一步）固定在底部，「再来一次」次按钮，「回到课」小字链接。
+    backAsLink: true,
+    replayLabel: UxLabels.replay,
+    backLabel: UxLabels.backToLesson,
   );
 }
 
-/// 结算主区：版面由共通 [SettlementLayout] 负责（宽屏左乐乐星级、右错题卡；窄屏单列）。
-Widget _panelArea({
-  required int firstTryCorrect,
-  required int total,
-  String? rewardText,
-  required List<SettlementLearnedItem> learned,
-  required String learnedTitle,
-  VoidCallback? onReplay,
-  VoidCallback? onBackToLesson,
-}) => SettlementLayout(
-  firstTryCorrect: firstTryCorrect,
-  total: total,
-  rewardText: rewardText,
-  learned: learned,
-  learnedTitle: learnedTitle,
-  onReplay: onReplay,
-  onBackToLesson: onBackToLesson,
-  learnedCardKey: const Key('math-settlement-learned-card'),
-);
+/// 手机竖屏且矮（如 360×640）：结算页内容、再玩一组、小结、应用挑战放进同一个滚动区，
+/// 只把「下一步」固定在底部，免得固定区把滚动区挤成一小条、「学到了什么」和「再玩一组」看不到。
+bool mathCompactSettlement(BuildContext context) {
+  final s = MediaQuery.sizeOf(context);
+  return s.width < 500 && s.height < 700;
+}
+
+class MathCompactSettlement extends StatefulWidget {
+  const MathCompactSettlement({
+    super.key,
+    required this.body,
+    required this.extras,
+    required this.pinned,
+  });
+
+  /// 结算主体（不固定按钮的那种，自己会随外层滚动）。
+  final Widget body;
+  final List<Widget> extras;
+  final Widget pinned;
+
+  @override
+  State<MathCompactSettlement> createState() => _MathCompactSettlementState();
+}
+
+class _MathCompactSettlementState extends State<MathCompactSettlement> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    key: const Key('math-compact-settlement'),
+    children: [
+      Expanded(
+        child: Scrollbar(
+          controller: _scroll,
+          thumbVisibility: true,
+          child: SingleChildScrollView(
+            controller: _scroll,
+            child: Column(
+              children: [
+                widget.body,
+                ...widget.extras,
+                const SizedBox(height: 12),
+              ],
+            ),
+          ),
+        ),
+      ),
+      widget.pinned,
+      const SizedBox(height: 8),
+    ],
+  );
+}
 
 /// 固定在结算页底部的「下一步 / 完成，回到课」。
 Widget mathSettlementNextButton(MathStepFlow? flow) {
@@ -205,14 +248,18 @@ Widget _settlement({
       child: Column(
         children: [
           Expanded(
-            child: _panelArea(
+            child: SettlementPanel(
               firstTryCorrect: firstTryCorrect ?? tracker.totalCorrect,
               total: total ?? tracker.totalAttempts,
               learned: learned,
-              learnedTitle: '这一局学到了什么',
               onReplay: onReplay,
               // 最后一步的「完成，回到课」就是回课，不再另放一个「回到课」（MA-106，C5）。
               onBackToLesson: (isLast && onNext != null) ? null : onBack,
+              completed: true, // 进入结算＝做完了一组
+              pinActions: true,
+              backAsLink: true,
+              replayLabel: UxLabels.replay,
+              backLabel: UxLabels.backToLesson,
             ),
           ),
           // MA-108：休息提示放在「下一步」上方，「下一步」固定在底部，不随内容滚走、不被遮。

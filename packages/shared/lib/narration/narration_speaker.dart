@@ -16,11 +16,6 @@ abstract class NarrationClips {
   Future<void> stop();
 }
 
-/// 可选：[NarrationClips] 同时实现它，没有配音改由设备朗读时就念「念法」（公式、单位读成汉字）而不是原文。
-abstract class NarrationSpokenText {
-  String spoken(String text);
-}
-
 class NarrationSpeaker {
   NarrationSpeaker({
     DeviceVoice? voice,
@@ -39,9 +34,6 @@ class NarrationSpeaker {
   /// 有配音或设备有朗读对象时为 true；都没有时页面要提示，不假装在读。
   bool get supported => clips != null || _voice.supported;
 
-  /// 设备本身能不能朗读（不算打包配音）。
-  bool get deviceSupported => _voice.supported;
-
   static String _label(String text) =>
       '朗读「${text.length > 12 ? '${text.substring(0, 12)}…' : text}」';
 
@@ -55,18 +47,15 @@ class NarrationSpeaker {
     }
     c.play(text).then((played) {
       if (mine != _seq) return;
-      if (!played) _device(_spokenOf(c, text), mine, label: text);
+      if (!played) _device(text, mine);
     }, onError: (Object e) {
       if (mine != _seq) return;
-      _device(_spokenOf(c, text), mine, label: text);
+      _device(text, mine);
     });
   }
 
-  static String _spokenOf(NarrationClips c, String text) =>
-      c is NarrationSpokenText ? (c as NarrationSpokenText).spoken(text) : text;
-
-  void _device(String text, int mine, {String? label}) {
-    final what = _label(label ?? text);
+  void _device(String text, int mine) {
+    final what = _label(text);
     if (!_voice.supported) {
       AudioFailureReporter.report(what, '本机没有朗读能力');
       return;

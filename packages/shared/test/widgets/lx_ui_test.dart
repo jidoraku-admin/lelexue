@@ -104,7 +104,7 @@ void main() {
           onTap: () {}),
       SubjectGradientCard(subject: 'math', name: '数学', onTap: () {}),
     ])));
-    expect(find.text('已完成 3 / 12 课'), findsOneWidget);
+    expect(find.text('已学 3 / 12 课'), findsOneWidget);
     expect(find.text('还没开始'), findsOneWidget);
     expect(find.textContaining('落后'), findsNothing);
   });
@@ -166,7 +166,7 @@ void main() {
         feedback: const FeedbackSheet.correct(message: '很好'),
       ),
     ));
-    expect(find.text('加法'), findsOneWidget);
+    expect(find.text('加法 · 练'), findsOneWidget);
     expect(find.text('第 2 / 5 题'), findsOneWidget);
     expect(find.text('题干'), findsOneWidget);
     expect(find.text('✓ 答对了！'), findsOneWidget);

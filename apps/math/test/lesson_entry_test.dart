@@ -12,7 +12,6 @@ import 'package:lelexue_math/units/lesson_manifest.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
-import 'package:lelexue_math/unit01/practice_layout.dart' show PracticeOption;
 import 'package:shared/widgets/widgets.dart' show ChoiceTile;
 
 import 'lesson_nav.dart';
@@ -53,7 +52,7 @@ void main() {
     );
 
     // 点锁定的课：只提示，不进入。
-    await tapVisible(tester, find.byKey(const Key('math-lesson-1-2')));
+    await tester.tap(find.byKey(const Key('math-lesson-1-2')));
     await tester.pump();
     expect(find.byKey(const Key('lesson-locked-toast')), findsOneWidget);
     expect(find.byKey(const Key('lesson-step-observe')), findsNothing);
@@ -63,7 +62,7 @@ void main() {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
     await _openUnit(tester, 1);
-    await tapVisible(tester, find.byKey(const Key('math-lesson-1-1')));
+    await tester.tap(find.byKey(const Key('math-lesson-1-1')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('lesson-step-observe')), findsOneWidget);
     expect(find.byKey(const Key('lesson-step-apply')), findsOneWidget);
@@ -83,7 +82,7 @@ void main() {
       await tester.tap(
         find
             .byWidgetPredicate(
-              (w) => (w is ChoiceTile || w is PracticeOption) && w.key.toString().contains('option-'),
+              (w) => w is ChoiceTile && w.key.toString().contains('option-'),
             )
             .first,
       );
@@ -122,7 +121,7 @@ void main() {
       await tester.tap(
         find
             .byWidgetPredicate(
-              (w) => (w is ChoiceTile || w is PracticeOption) && w.key.toString().contains('option-'),
+              (w) => w is ChoiceTile && w.key.toString().contains('option-'),
             )
             .first,
       );
