@@ -3,3 +3,6 @@ dist/
 # Python 编译缓存
 __pycache__/
 *.pyc
+
+# flutter golden 测试失败产物
+**/test/**/failures/

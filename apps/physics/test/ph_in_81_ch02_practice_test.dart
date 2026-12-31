@@ -13,6 +13,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(MaterialApp(
       home: buildSubjectEntry(
+        expandPractice: true,
         userId: UserId('test-student'),
         storage: unlockedPhysicsStorage(UserId('test-student')),
         subject: SubjectCode.physics,
@@ -37,6 +38,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(MaterialApp(
       home: buildSubjectEntry(
+        expandPractice: true,
         userId: UserId('test-student'),
         storage: unlockedPhysicsStorage(UserId('test-student')),
         subject: SubjectCode.physics,
@@ -63,6 +65,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       debugShowCheckedModeBanner: false,
       home: buildSubjectEntry(
+        expandPractice: true,
         userId: UserId('test-student'),
         storage: unlockedPhysicsStorage(UserId('test-student')),
         subject: SubjectCode.physics,
@@ -73,6 +76,7 @@ void main() {
     await tester.pumpAndSettle();
     final entry = find.byKey(const Key('entry-ch02-pitch-console-l1'));
     await tester.scrollUntilVisible(entry, 200);
+    await tester.ensureVisible(entry); // 左栏整列一次建好，再滚到该入口
     await tester.pumpAndSettle();
     await expectLater(
       find.byType(MaterialApp),

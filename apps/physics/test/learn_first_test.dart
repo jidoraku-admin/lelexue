@@ -7,7 +7,7 @@ import 'package:lelexue_physics/learn/learn_page.dart';
 import 'package:lelexue_physics/learn/learn_texts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
-import 'package:shared/widgets/widgets.dart' show UnitTile;
+import 'package:shared/widgets/widgets.dart' show LessonLampRow;
 import 'package:shared/progress/progress_store.dart';
 
 // PH-IN-15：先学后练框架（学习关播放、门槛、知识卡册、答错重放）。
@@ -24,6 +24,7 @@ LearnTexts _texts() =>
 
 Widget _app({required bool unlockAll}) => MaterialApp(
   home: buildSubjectEntry(
+    expandPractice: true,
     userId: UserId('learn-first'),
     subject: SubjectCode.physics,
     onExit: () {},
@@ -36,8 +37,15 @@ Widget _app({required bool unlockAll}) => MaterialApp(
   ),
 );
 
-List<bool>? _lights(WidgetTester t) =>
-    t.widget<UnitTile>(find.byKey(const Key('lesson-1-1'))).lights;
+List<bool> _lights(WidgetTester t) {
+  final row = t.widget<LessonLampRow>(
+    find.descendant(
+      of: find.byKey(const Key('lesson-1-1')),
+      matching: find.byType(LessonLampRow),
+    ),
+  );
+  return [row.learned, row.practiced, row.challenged];
+}
 
 void main() {
   testWidgets('单元地图课站点「学、练、闯」三盏灯随进度点亮（PH-IN-18）', (t) async {
@@ -70,7 +78,7 @@ void main() {
     addTearDown(t.view.reset);
     await t.pumpWidget(_app(unlockAll: false));
     await t.pumpAndSettle();
-    await t.tap(find.text('继续学习'));
+    await t.tap(find.byKey(const Key('physics-continue')));
     t.view.physicalSize = const Size(800, 900);
     await t.pumpAndSettle();
     expect(find.byKey(const Key('learn-next')), findsOneWidget);
@@ -85,7 +93,7 @@ void main() {
     await t.tap(find.byKey(const Key('lesson-close')));
     t.view.physicalSize = const Size(800, 6000);
     await t.pumpAndSettle();
-    await t.tap(find.text('继续学习'));
+    await t.tap(find.byKey(const Key('physics-continue')));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('learn-next')), findsNothing);
   });

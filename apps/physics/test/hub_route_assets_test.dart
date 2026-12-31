@@ -32,6 +32,7 @@ Widget _hub() => DefaultAssetBundle(
   bundle: _HubOuterBundle(),
   child: MaterialApp(
     home: buildSubjectEntry(
+      expandPractice: true,
       userId: UserId('hub-route-test'),
       storage: unlockedPhysicsStorage(UserId('hub-route-test')),
       subject: SubjectCode.physics,

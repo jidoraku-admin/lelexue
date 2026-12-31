@@ -3,6 +3,7 @@
 // 两种路径依次尝试，页面代码继续写 `assets/...` 即可。
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LxColors;
 
 import 'catalog.dart';
 
@@ -92,9 +93,12 @@ Future<String> resolvePhysicsKey(AssetBundle bundle, String key) async {
 }
 
 /// 给物理入口包一层资源包，使 DefaultAssetBundle、Image.asset、SvgPicture.asset 在 hub 中也能读到物理资源。
-Widget withPhysicsAssets(Widget child) => DefaultAssetBundle(
+///
+/// [wide] 为 true 时不套 [PhysicsContentWidth] 的 840 窄版心：学科页、课页（学）自己按共通版心分档
+/// （1000–1599 为 1200，≥1600 为 1580）铺满；其余玩法页仍是 840，不受影响。
+Widget withPhysicsAssets(Widget child, {bool wide = false}) => DefaultAssetBundle(
   bundle: PhysicsAssetBundle(),
-  child: PhysicsContentWidth(child: child),
+  child: wide ? child : PhysicsContentWidth(child: child),
 );
 
 /// 本册数据文件路径：`<册根>/data/<name>`；册根来自目录（`catalog.json` 的 `root`），代码不写死版本与册。
@@ -113,15 +117,19 @@ class PhysicsContentWidth extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: physicsMaxContentWidth),
-      child: child,
+  Widget build(BuildContext context) => ColoredBox(
+    // 两侧空白与中间同一底色（不再是白底）。
+    color: LxColors.background,
+    child: Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: physicsMaxContentWidth),
+        child: child,
+      ),
     ),
   );
 }
 
 /// 物理内部打开新页面用的路由：新页面挂在外层（hub）Navigator 下，
 /// 不在 [withPhysicsAssets] 之内，须在路由里再包一层，否则 hub 中读不到题库。
-MaterialPageRoute<T> physicsRoute<T>(Widget page) =>
-    MaterialPageRoute<T>(builder: (_) => withPhysicsAssets(page));
+MaterialPageRoute<T> physicsRoute<T>(Widget page, {bool wide = false}) =>
+    MaterialPageRoute<T>(builder: (_) => withPhysicsAssets(page, wide: wide));
