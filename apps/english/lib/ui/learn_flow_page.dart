@@ -92,7 +92,8 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
     // EN-T-326：用共通 LessonScaffold，顶部带「学」环节与进度游标（第几屏/共几屏）。
     return LessonScaffold(
       subject: 'english',
-      title: '学习',
+      title: _lessonTitle(widget.script.lessonId),
+      stepUnit: '屏',
       phase: 0,
       step: _index + 1,
       total: total,
@@ -254,6 +255,11 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
           key: const Key('learn-scene-image'),
           lessonId: widget.script.lessonId,
           learn: _index == 0,
+          // 宽屏把图收矮一点，图下面的情景句和「下一屏」一眼可见。
+          maxHeight: (MediaQuery.sizeOf(context).height * 0.34).clamp(
+            140.0,
+            400.0,
+          ),
         ),
       );
     }
@@ -281,4 +287,11 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
       ),
     );
   }
+}
+
+/// 页头课名：`u1-a` → `Unit 1 · Lesson 1`；认不出就写「学习」。
+String _lessonTitle(String lessonId) {
+  final m = RegExp(r'^u(\d+)-([a-z])$').firstMatch(lessonId);
+  if (m == null) return '学习';
+  return 'Unit ${m.group(1)} · Lesson ${m.group(2)!.codeUnitAt(0) - 0x60}';
 }
