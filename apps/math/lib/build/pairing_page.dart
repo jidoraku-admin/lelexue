@@ -507,6 +507,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
                 hat: hat,
                 meal: _item.theme != PairingTheme.clothes,
                 dish: _item.theme == PairingTheme.lunch,
+                food: name,
                 color: _garmentColor(name, index),
               ),
             ),
@@ -538,6 +539,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
               top: true,
               meal: meal,
               dish: dish,
+              food: item.groupA[i],
               color: _garmentColor(item.groupA[i], i),
             ),
           ),
@@ -587,6 +589,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
               top: true,
               meal: meal,
               dish: dish,
+              food: a,
               color: _garmentColor(a, p.$1),
             ),
           ),
@@ -663,8 +666,12 @@ class _GarmentPainter extends CustomPainter {
     this.hat = false,
     this.meal = false,
     this.dish = false,
+    this.food = '',
   });
   final bool meal;
+
+  /// 主食名：面包、米饭、面条各画各的样子，不再都是同一只碗（MA-308）。
+  final String food;
 
   /// 主食×菜：第二组画盘子而不是杯子。
   final bool dish;
@@ -682,7 +689,16 @@ class _GarmentPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
     final path = Path();
-    if (meal && top) {
+    if (meal && top && food.contains('面包')) {
+      // 面包：圆顶长条，顶上两道刀口
+      path
+        ..moveTo(w * .08, h * .85)
+        ..lineTo(w * .08, h * .50)
+        ..quadraticBezierTo(w * .08, h * .18, w * .50, h * .18)
+        ..quadraticBezierTo(w * .92, h * .18, w * .92, h * .50)
+        ..lineTo(w * .92, h * .85)
+        ..close();
+    } else if (meal && top) {
       // 碗：半圆加碗沿
       path
         ..moveTo(w * .08, h * .40)
@@ -738,6 +754,42 @@ class _GarmentPainter extends CustomPainter {
     }
     canvas.drawPath(path, fill);
     canvas.drawPath(path, line);
+    if (meal && top) {
+      final mark = Paint()
+        ..color = const Color(0xFF616161)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5;
+      if (food.contains('面包')) {
+        canvas
+          ..drawLine(Offset(w * .35, h * .30), Offset(w * .42, h * .50), mark)
+          ..drawLine(Offset(w * .55, h * .28), Offset(w * .62, h * .48), mark);
+      } else if (food.contains('面条')) {
+        // 碗口上冒出几根弯弯的面条
+        for (final dx in [.30, .48, .66]) {
+          canvas.drawPath(
+            Path()
+              ..moveTo(w * dx, h * .40)
+              ..quadraticBezierTo(w * (dx + .08), h * .28, w * dx, h * .16),
+            mark,
+          );
+        }
+      } else if (food.contains('米饭')) {
+        // 碗口堆起一小丘白米饭
+        canvas.drawPath(
+          Path()
+            ..moveTo(w * .16, h * .40)
+            ..quadraticBezierTo(w * .50, h * .02, w * .84, h * .40)
+            ..close(),
+          Paint()..color = const Color(0xFFFFFFFF),
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(w * .16, h * .40)
+            ..quadraticBezierTo(w * .50, h * .02, w * .84, h * .40),
+          mark,
+        );
+      }
+    }
   }
 
   @override
@@ -746,5 +798,6 @@ class _GarmentPainter extends CustomPainter {
       old.hat != hat ||
       old.meal != meal ||
       old.dish != dish ||
+      old.food != food ||
       old.color != color;
 }

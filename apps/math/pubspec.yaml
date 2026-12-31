@@ -7,6 +7,7 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
+  audioplayers: ^6.8.1
   flutter:
     sdk: flutter
   flutter_svg: ^2.5.0
@@ -38,6 +39,7 @@ flutter:
     - assets/pep/g3a/learn/
     - assets/pep/g3a/art/
     - assets/pep/g3a/growth/
+    - assets/narration/math/
     - assets/images/shishi/
     - assets/images/shishi/2.0x/
     - assets/images/shishi/3.0x/
