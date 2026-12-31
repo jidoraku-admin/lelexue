@@ -3,6 +3,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'fig_ch04.dart';
+import 'ch245_drag.dart';
 import 'fig_core.dart';
 
 final Map<String, Widget Function()> ch04CodeFigures = {
@@ -24,4 +25,7 @@ final Map<String, Widget Function()> ch04CodeFigures = {
   'ch04_rf_ask': () => FigureCanvas(painter: const RefractionPainter(focus: 'ask'), semanticLabel: '图：光线斜射向水面，进入水里会怎样待判断'),
   'ch04_ds_rainbow': () => FigureCanvas(painter: const DispersionPainter(focus: 'rainbow'), semanticLabel: '图：太阳光经水滴色散形成彩虹'),
   'ch04_ds_prism': () => FigureCanvas(painter: const DispersionPainter(focus: 'prism'), semanticLabel: '图：白光经三棱镜分解成红橙黄绿蓝靛紫七色光'),
+  'ch04_ref_drag': reflectionDragFig,
+  'ch04_rf_drag': refractionDragFig,
+  'ch04_mir_drag': mirrorDragFig,
 };

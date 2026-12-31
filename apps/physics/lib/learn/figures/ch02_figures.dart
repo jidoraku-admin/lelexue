@@ -3,6 +3,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'fig_ch02.dart';
+import 'ch245_drag.dart';
 import 'fig_core.dart';
 
 final Map<String, Widget Function()> ch02CodeFigures = {
@@ -21,4 +22,5 @@ final Map<String, Widget Function()> ch02CodeFigures = {
   'ch02_route_scene': () => FigureCanvas(painter: const SoundPainter(focus: 'route_scene'), semanticLabel: '图：马路边的车辆、隔音板和住宅'),
   'ch02_routes': () => FigureCanvas(painter: const SoundPainter(focus: 'routes'), semanticLabel: '图：声源、传播途径、人耳三处分别控制噪声'),
   'ch02_box': () => FigureCanvas(painter: const SoundPainter(focus: 'box'), semanticLabel: '图：隔音盒里的闹钟，盒外听到的声音变弱'),
+  'ch02_wave_drag': () => const WaveDragFig(),
 };

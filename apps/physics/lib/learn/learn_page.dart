@@ -25,7 +25,8 @@ import 'learn_texts.dart';
 String learnSpokenText(LearnScreen s) {
   switch (s.type) {
     case LearnScreenType.check:
-      return '${s.check!.stem}。${s.check!.options.join('；')}';
+      // 只念题干：选项在屏幕上洗过牌，录音按固定顺序念会和屏幕对不上，还会先念出正确答案。
+      return s.check!.stem;
     case LearnScreenType.keypoints:
       return '本节要点。${s.keyPoints.join('；')}';
     default:
@@ -183,11 +184,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              tx.fill('progress', {'n': _i + 1, 'total': total}),
-              key: const Key('learn-progress'),
-            ),
-            const SizedBox(height: 12),
+            // 进度只在页头进度条旁显示一处（原先这里又写一遍「第 n 屏」，与页头重复）。
             if (_i == 0 && widget.lesson.goal != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
