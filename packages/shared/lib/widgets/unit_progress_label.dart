@@ -9,8 +9,8 @@ String unitProgressText(int learned, int total) {
   if (total <= 0) return '还没开始';
   final done = learned.clamp(0, total);
   if (done <= 0) return '还没开始';
-  if (done >= total) return '已学完';
-  return '已学 $done/$total 课';
+  if (done >= total) return '已全部完成';
+  return '已完成 $done/$total 课';
 }
 
 class UnitProgressLabel extends StatelessWidget {
