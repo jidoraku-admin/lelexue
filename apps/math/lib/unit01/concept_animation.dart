@@ -6,10 +6,9 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
-import 'package:shared/widgets/widgets.dart' show LxColors, PracticeConceptFrame;
+import 'package:shared/widgets/widgets.dart' show LxButton, LxColors;
 
 import '../unlock/island1_intro.dart';
-import 'practice_layout.dart';
 
 final AnimationKey viewpointConceptKey = AnimationKey('math.concept.viewpoint');
 final AnimationKey topviewConceptKey = AnimationKey('math.concept.topview');
@@ -71,6 +70,7 @@ AnimationKey conceptKey(ConceptKind k) => switch (k) {
 
 final Color _teal = LxColors.subjectColor('math');
 const Color _lamp = LxColors.sun;
+const Color _navy = LxColors.text;
 final Color _mid = LxColors.gradientOf('math').last;
 
 /// 概念动画：播完或点「跳过」后回调 [onDone]，仅一次。播放期间题干尚未显示，不遮挡题干。
@@ -81,13 +81,8 @@ class ConceptAnimation extends StatefulWidget {
     required this.onDone,
     this.service,
     this.duration,
-    this.unitNo,
-    this.lessonNo,
   });
 
-  /// 场景图用的单元号、课号（缺省第 1 单元）。
-  final int? unitNo;
-  final int? lessonNo;
   final ConceptKind kind;
   final VoidCallback onDone;
   final AnimationService? service;
@@ -137,18 +132,56 @@ class _ConceptAnimationState extends State<ConceptAnimation>
   @override
   Widget build(BuildContext context) {
     final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-    return PracticeConceptFrame(
-      frameKey: const Key('concept-animation'),
-      canvasKey: const Key('concept-canvas'),
-      skipKey: const Key('concept-skip'),
-      subject: 'math',
-      image: practiceSceneImage(widget.unitNo ?? 1, widget.lessonNo),
-      captionKey: const Key('concept-caption'),
-      animation: _c,
-      caption: (shot) => conceptCaptions[widget.kind]![shot],
-      shots: conceptShotCount(widget.kind),
-      reduce: reduce,
-      onSkip: _finish,
+    return Container(
+      key: const Key('concept-animation'),
+      color: _navy,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: AnimatedBuilder(
+              animation: _c,
+              builder: (context, _) {
+                final n = conceptShotCount(widget.kind);
+                final shot = (_c.value * n).floor().clamp(0, n - 1);
+                final t = reduce ? (shot + 0.5) / n : _c.value;
+                return CustomPaint(
+                  key: const Key('concept-canvas'),
+                  painter: ConceptPainter(widget.kind, t),
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Container(
+                      key: const Key('concept-caption'),
+                      margin: const EdgeInsets.only(bottom: 24),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 8,
+                      ),
+                      color: _navy,
+                      child: Text(
+                        conceptCaptions[widget.kind]![shot],
+                        style: TextStyle(
+                          color: LxColors.background,
+                          fontSize: 24,
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          Positioned(
+            top: 0,
+            right: 0,
+            child: LxButton.secondary(
+              key: const Key('concept-skip'),
+              label: '跳过',
+              expand: false,
+              onPressed: _finish,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -338,7 +371,8 @@ class ConceptPainter extends CustomPainter {
       canvas.drawPath(rightFace, _fill(hi == 2 ? _lamp : _teal, a * 0.8));
       if (_shot == 2) {
         final dash = Paint()
-          ..color = LxColors.starOff.withValues(alpha: (k * 2).clamp(0.0, 1.0))
+          ..color = LxColors.starOff
+              .withValues(alpha: (k * 2).clamp(0.0, 1.0))
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2;
         canvas.drawRect(front.shift(Offset(d, -d)), dash);
