@@ -81,7 +81,7 @@ void main() {
   });
 
   testWidgets('课题1：「练一练」区单列，默认 2 关，其余折叠，展开后关卡都在', (tester) async {
-    tester.view.physicalSize = const Size(390, 30000);
+    tester.view.physicalSize = const Size(390, 10000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final storage = await unlockedStorage(UserId('u-practice'));
