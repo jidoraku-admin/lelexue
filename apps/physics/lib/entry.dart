@@ -1108,6 +1108,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   Widget _locate(int ch, int l, Widget child) => Listener(
     behavior: HitTestBehavior.translucent,
     onPointerDown: (_) {
+      debugPrint('LOCATE $ch $l');
       final unit = 'ch${ch.toString().padLeft(2, '0')}';
       // 章末的复习、Boss 等不属于某一课：课记为「<单元>-end」，反馈里不留空。
       LearningLocation.enterLesson(

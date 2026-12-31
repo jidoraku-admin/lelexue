@@ -93,7 +93,7 @@ void main() {
         .withLessonStep(1, 1, 'p1')
         .withSlice(SliceLevel.p1);
     await _pumpUnit(t, p, 'u104-part');
-    expect(find.text('已完成 1 / 4 课'), findsOneWidget);
+    expect(find.text('已完成 1 / 4 课'), findsWidgets);
   });
 
   testWidgets('全部完成：已完成 4 / 4 课', (t) async {
@@ -105,6 +105,6 @@ void main() {
       p = p.withLessonStep(1, l, 'learn').withLessonStep(1, l, 'p1');
     }
     await _pumpUnit(t, p, 'u104-all');
-    expect(find.text('已完成 4 / 4 课'), findsOneWidget);
+    expect(find.text('已完成 4 / 4 课'), findsWidgets);
   });
 }

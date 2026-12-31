@@ -231,34 +231,25 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
   );
 
   /// 角色：讲解屏是陈老师，动手屏是紫萱拿着器材；没有图退回乐乐。
-  Widget _character(LearnScreen s) {
-    final who =
-        SceneAssets.character(
-          s.type == LearnScreenType.sim ? 'ph_zixuan_hand' : 'ph_chen_explain',
-        ) ??
-        const Mascot(MascotPose.think);
-    // 每课第一屏：本课情景大图做背景（没有课图退回本章场景图），角色站在左下。
+  Widget _character(LearnScreen s) =>
+      SceneAssets.character(
+        s.type == LearnScreenType.sim ? 'ph_zixuan_hand' : 'ph_chen_explain',
+      ) ??
+      const Mascot(MascotPose.think);
+
+  /// 本课情景大图（没有课图退回本章场景图）；不知道是哪一课就不画。
+  Widget? _lessonScene({double? height}) {
     final ch = widget.chapter;
     final no = widget.lessonNo;
-    if (_i != 0 || ch == null || no == null) return who;
-    final bg = SceneAssets.lessonOrUnit('physics', ch, no);
-    if (bg == null) return who;
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(LxTheme.cardRadius),
-          child: KeyedSubtree(key: const Key('learn-lesson-scene'), child: bg),
-        ),
-        Align(
-          alignment: Alignment.bottomLeft,
-          child: FractionallySizedBox(
-            heightFactor: 0.9,
-            widthFactor: 0.4,
-            child: who,
-          ),
-        ),
-      ],
+    if (ch == null || no == null) return null;
+    final img = SceneAssets.lessonOrUnit('physics', ch, no);
+    if (img == null) return null;
+    return ClipRRect(
+      key: const Key('learn-lesson-scene'),
+      borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+      child: height == null
+          ? AspectRatio(aspectRatio: 960 / 400, child: img)
+          : SizedBox(height: height, width: double.infinity, child: img),
     );
   }
 
@@ -382,6 +373,25 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
           } else if (vis != null) {
             hero = SingleChildScrollView(child: Center(child: vis));
           }
+          // 本屏有情景图：放在示意图上方，高度不超过舞台的三成，其余仍同屏。
+          if (s.scene != null) {
+            hero = Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: c.maxHeight * 0.3),
+                  child: Center(
+                    child: KeyedSubtree(
+                      key: ValueKey('learn-scene-$_i'),
+                      child: learnScene(s.scene!),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                if (hero != null) Expanded(child: hero),
+              ],
+            );
+          }
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -424,6 +434,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       bubble: _bubble(s, tx),
       bubbleBeside: true,
       characterSize: compact ? 52 : 96,
+      bubbleFontSize: compact ? 16 : 18,
       colors: const [Color(0xFFE3F0FF), Color(0xFFCFE4FF)],
       scene: _character(s),
       contentPadding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
@@ -483,6 +494,10 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       key: const Key('learn-side'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (_lessonScene() case final scene?) ...[
+          scene,
+          const SizedBox(height: 12),
+        ],
         if (goal.isNotEmpty) ...[
           Container(
             key: const Key('learn-goal-side'),
@@ -645,11 +660,15 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
 
   /// 整页滚动版的顶行：左边本课目标（只在第一屏、窄屏），右边朗读按钮；朗读提示在其下。
   /// 朗读放在舞台卡外面，气泡再长它也不会被挤到屏外。
-  Widget _topBar({required bool showGoal}) => Padding(
+  Widget _topBar({required bool showGoal, bool withScene = false}) => Padding(
     padding: const EdgeInsets.only(bottom: 8),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (withScene && _i == 0) ...[
+          if (_lessonScene(height: 96) case final scene?) scene,
+          const SizedBox(height: 8),
+        ],
         Row(
           children: [
             Expanded(
@@ -727,7 +746,6 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                     wide &&
                     c.maxHeight >= 470 &&
                     s.type != LearnScreenType.sim &&
-                    s.scene == null &&
                     // 气泡话太长（>120 字）时同屏放不下，退回整页可滚动。
                     _bubble(s, tx).length <= 120;
                 final Widget main;
@@ -757,7 +775,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          _topBar(showGoal: !wide && hasGoal),
+                          _topBar(showGoal: !wide && hasGoal, withScene: !wide),
                           if (_replayHint)
                             Padding(
                               padding: const EdgeInsets.only(bottom: 8),

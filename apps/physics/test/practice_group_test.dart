@@ -43,7 +43,7 @@ void main() {
     await t.pump();
     await t.tap(find.byKey(const Key('choice-option-0'))); // 乙答对
     await t.pump(const Duration(milliseconds: 1300));
-    expect(find.text('第 3 / 3 题'), findsOneWidget); // 甲排到末尾
+    expect(find.textContaining('再练 1 题'), findsWidgets); // 甲排到末尾
     await t.tap(find.byKey(const Key('choice-option-0')));
     await t.pump(const Duration(milliseconds: 1300));
     expect(find.byKey(const Key('practice-learned')), findsOneWidget);
@@ -54,7 +54,7 @@ void main() {
     await t.pumpWidget(MaterialApp(home: ChoiceLevelPage(lampTexts: testLampTexts, level: _level)));
     await t.tap(find.byKey(const Key('choice-option-0')));
     await t.pump(const Duration(seconds: 2));
-    expect(find.text('第 1 / 2 题'), findsOneWidget);
+    expect(find.byKey(const Key('practice-next')), findsOneWidget); // 仍停在第 1 题，等点「下一题」
   });
 
   testWidgets('随时可停不丢进度：回调已答题数，并从该题继续', (t) async {

@@ -29,8 +29,8 @@ void main() {
     await tester.tap(find.byKey(const Key('lesson-close')));
     await tester.pumpAndSettle();
 
-    await tester.scrollUntilVisible(
-        find.byKey(const Key('entry-ch03-temperature')), 200);
+    await tester.ensureVisible(find.byKey(const Key('entry-ch03-temperature')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('entry-ch03-temperature')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('entry-ch03-temperature')), findsNothing);

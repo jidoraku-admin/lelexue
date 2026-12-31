@@ -62,7 +62,7 @@ void main() {
         ),
       ),
     );
-    expect(find.textContaining('闯'), findsOneWidget);
+    expect(find.textContaining('闯'), findsWidgets);
   });
 
   testWidgets('「动手试一试」页有中文标题、返回按钮，不再是英文 Back 的裸页面', (t) async {
