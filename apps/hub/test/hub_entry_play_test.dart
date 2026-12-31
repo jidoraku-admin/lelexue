@@ -240,6 +240,9 @@ void main() {
     await _settle(t);
     await t.tap(find.text('Unit 1 Making friends'));
     await _settleReal(t);
+    // 单元页先放课（共用版面）：点第 1 课进课页，主按钮 next-1 在课页上。
+    await _tapKey(t, 'lesson-1');
+    await _settle(t);
     await _tapKey(t, 'next-1'); // 下一步：学
     await _settle(t);
     await t.tap(find.text('下一步'));
@@ -273,6 +276,13 @@ void main() {
     }
     await _settle(t);
     expect(_k('word-drag-next'), findsOneWidget, reason: '拼对后出现「下一个」');
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    // 本页没有按单词写进度；可见的存档变化来自屏幕时间每 30 秒落一次盘。
+    // 英语页面改成共用版面后，进游戏前已经跑过一次 tick，所以这里再走满一个 tick，
+    // 让「作答期间存档确有写入」这一检查不依赖前面页面停留了多久。
+    await t.pump(const Duration(seconds: 31));
     await t.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 300)),
     );
