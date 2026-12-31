@@ -151,6 +151,17 @@
    }
   },
   {
+   "lessonId": "ch02-l5",
+   "topic": "跨学科实践：制作隔音房间模型",
+   "explain": {
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch02.unit.clip02",
+    "version": 5,
+    "file": "ph/ph-ch2-clip-02-77d56a53-v5.mp4",
+    "subtitleFile": "ph/ph-ch2-clip-02-77d56a53-v5.vtt"
+   }
+  },
+  {
    "lessonId": "ch03-l1",
    "topic": "温度计原理与摄氏温度",
    "explain": {
@@ -200,6 +211,17 @@
     "subtitleFile": "ph/ph-ch3-clip-01-4247fe29-v9.vtt",
     "startSec": 516.77,
     "endSec": 640.5
+   }
+  },
+  {
+   "lessonId": "ch03-l5",
+   "topic": "跨学科实践：探索厨房中的物态变化",
+   "explain": {
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch03.unit.clip02",
+    "version": 4,
+    "file": "ph/ph-ch3-clip-02-31b769ee-v4.mp4",
+    "subtitleFile": "ph/ph-ch3-clip-02-31b769ee-v4.vtt"
    }
   },
   {
