@@ -1,0 +1,389 @@
+{
+  "key": "math-g8b",
+  "subject": "math",
+  "volume": "八年级下册",
+  "stage": "初中",
+  "source": {
+    "file": "初中_数学_人教版_八年级_（根据2022年版课程标准修订）义务教育教科书·数学八年级下册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订",
+    "pdf_pages": 206,
+    "page_offset": 7
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第十九章 二次根式",
+      "book_pages": "1-21",
+      "knowledge": [
+        {
+          "code": "math.g8b.v1.u1.k1",
+          "point": "二次根式的概念与有意义的条件",
+          "pages": "2-3"
+        },
+        {
+          "code": "math.g8b.v1.u1.k2",
+          "point": "二次根式的性质（含被开方数的平方）",
+          "pages": "3-5"
+        },
+        {
+          "code": "math.g8b.v1.u1.k3",
+          "point": "二次根式乘除与最简二次根式",
+          "pages": "6-12"
+        },
+        {
+          "code": "math.g8b.v1.u1.k4",
+          "point": "二次根式加减与混合运算",
+          "pages": "13-16"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g8b.v1.u1.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出使根式有意义的取值"
+        },
+        {
+          "knowledge": "math.g8b.v1.u1.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断化简结果是否正确"
+        },
+        {
+          "knowledge": "math.g8b.v1.u1.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出最简二次根式"
+        },
+        {
+          "knowledge": "math.g8b.v1.u1.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 算序笔：先化简再合并同类二次根式"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第二十章 勾股定理",
+      "book_pages": "22-44",
+      "knowledge": [
+        {
+          "code": "math.g8b.v1.u2.k1",
+          "point": "勾股定理及其面积拼图证明",
+          "pages": "23-26"
+        },
+        {
+          "code": "math.g8b.v1.u2.k2",
+          "point": "用勾股定理求距离和在数轴上作根号数",
+          "pages": "26-31"
+        },
+        {
+          "code": "math.g8b.v1.u2.k3",
+          "point": "互逆命题与互逆定理",
+          "pages": "34-36"
+        },
+        {
+          "code": "math.g8b.v1.u2.k4",
+          "point": "勾股定理的逆定理与勾股数",
+          "pages": "36-38"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g8b.v1.u2.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：弦图拼图：拖动四个直角三角形拼出弦图验证定理"
+        },
+        {
+          "knowledge": "math.g8b.v1.u2.k2",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出求斜边或直角边的算式"
+        },
+        {
+          "knowledge": "math.g8b.v1.u2.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：写出命题的逆命题并判断真假"
+        },
+        {
+          "knowledge": "math.g8b.v1.u2.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断三边能否构成直角三角形"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第二十一章 四边形",
+      "book_pages": "45-88",
+      "knowledge": [
+        {
+          "code": "math.g8b.v1.u3.k1",
+          "point": "多边形内角和与外角和",
+          "pages": "46-53"
+        },
+        {
+          "code": "math.g8b.v1.u3.k2",
+          "point": "用多边形镶嵌平面（探究与发现）",
+          "pages": "54"
+        },
+        {
+          "code": "math.g8b.v1.u3.k3",
+          "point": "平行四边形的性质",
+          "pages": "55-61"
+        },
+        {
+          "code": "math.g8b.v1.u3.k4",
+          "point": "平行四边形的判定",
+          "pages": "61-65"
+        },
+        {
+          "code": "math.g8b.v1.u3.k5",
+          "point": "三角形中位线定理",
+          "pages": "65-67"
+        },
+        {
+          "code": "math.g8b.v1.u3.k6",
+          "point": "矩形的性质与判定、直角三角形斜边中线",
+          "pages": "68-73"
+        },
+        {
+          "code": "math.g8b.v1.u3.k7",
+          "point": "菱形的性质、判定与面积",
+          "pages": "73-78"
+        },
+        {
+          "code": "math.g8b.v1.u3.k8",
+          "point": "正方形的性质与判定",
+          "pages": "78-81"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g8b.v1.u3.k1",
+          "type": "复用",
+          "suggestion": "复用 角卡拼搭（angle）：把多边形分成三角形统计内角和"
+        },
+        {
+          "knowledge": "math.g8b.v1.u3.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：密铺拼贴：拖动多边形瓷砖，看能否无缝铺满"
+        },
+        {
+          "knowledge": "math.g8b.v1.u3.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：已知一角或一边选出其他量"
+        },
+        {
+          "knowledge": "math.g8b.v1.u3.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：补充条件使之成为平行四边形"
+        },
+        {
+          "knowledge": "math.g8b.v1.u3.k5",
+          "type": "复用",
+          "suggestion": "复用 条块搭长度（length）：用条块比较中位线与第三边"
+        },
+        {
+          "knowledge": "math.g8b.v1.u3.k6",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断四边形是否为矩形"
+        },
+        {
+          "knowledge": "math.g8b.v1.u3.k7",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：用对角线求菱形面积"
+        },
+        {
+          "knowledge": "math.g8b.v1.u3.k8",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：按条件判断特殊四边形"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "第二十二章 函数",
+      "book_pages": "89-112",
+      "knowledge": [
+        {
+          "code": "math.g8b.v1.u4.k1",
+          "point": "变量与常量",
+          "pages": "90-92"
+        },
+        {
+          "code": "math.g8b.v1.u4.k2",
+          "point": "函数的概念与自变量取值范围",
+          "pages": "92-97"
+        },
+        {
+          "code": "math.g8b.v1.u4.k3",
+          "point": "函数的解析式、列表与图象表示",
+          "pages": "100-106"
+        },
+        {
+          "code": "math.g8b.v1.u4.k4",
+          "point": "从函数图象读取信息",
+          "pages": "104-108"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g8b.v1.u4.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：在情境中指出变量与常量"
+        },
+        {
+          "knowledge": "math.g8b.v1.u4.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：函数机器：输入x看输出y，判断是否唯一对应"
+        },
+        {
+          "knowledge": "math.g8b.v1.u4.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：坐标描点：在坐标网格中点出指定点或描点连线画图象"
+        },
+        {
+          "knowledge": "math.g8b.v1.u4.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：看图象回答变化情况"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "第二十三章 一次函数",
+      "book_pages": "113-147",
+      "knowledge": [
+        {
+          "code": "math.g8b.v1.u5.k1",
+          "point": "正比例函数与一次函数的概念",
+          "pages": "114-116"
+        },
+        {
+          "code": "math.g8b.v1.u5.k2",
+          "point": "一次函数的图象及k、b的作用",
+          "pages": "117-124"
+        },
+        {
+          "code": "math.g8b.v1.u5.k3",
+          "point": "待定系数法求一次函数解析式",
+          "pages": "122-124"
+        },
+        {
+          "code": "math.g8b.v1.u5.k4",
+          "point": "一次函数与方程（组）、不等式的关系",
+          "pages": "127-130"
+        },
+        {
+          "code": "math.g8b.v1.u5.k5",
+          "point": "一次函数解实际问题与方案选择",
+          "pages": "131-139"
+        },
+        {
+          "code": "math.g8b.v1.u5.k6",
+          "point": "音乐与数学（综合与实践）",
+          "pages": "143-147"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g8b.v1.u5.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断哪个是一次函数"
+        },
+        {
+          "knowledge": "math.g8b.v1.u5.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：参数滑杆：拖动参数滑杆，实时观察图象如何变化"
+        },
+        {
+          "knowledge": "math.g8b.v1.u5.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由两点选出解析式"
+        },
+        {
+          "knowledge": "math.g8b.v1.u5.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：看图找交点：拖动直线，读出交点即方程组的解"
+        },
+        {
+          "knowledge": "math.g8b.v1.u5.k5",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：比较两个方案选出更省的一个"
+        },
+        {
+          "knowledge": "math.g8b.v1.u5.k6",
+          "type": "新玩法",
+          "suggestion": "新玩法：弦长音高：调节弦长听音高，探索比例关系"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "第二十四章 数据的分析",
+      "book_pages": "148-191",
+      "knowledge": [
+        {
+          "code": "math.g8b.v1.u6.k1",
+          "point": "平均数与加权平均数",
+          "pages": "149-155"
+        },
+        {
+          "code": "math.g8b.v1.u6.k2",
+          "point": "中位数与众数",
+          "pages": "155-165"
+        },
+        {
+          "code": "math.g8b.v1.u6.k3",
+          "point": "方差与数据的离散程度",
+          "pages": "168-175"
+        },
+        {
+          "code": "math.g8b.v1.u6.k4",
+          "point": "四分位数与箱线图",
+          "pages": "176-181"
+        },
+        {
+          "code": "math.g8b.v1.u6.k5",
+          "point": "数据的分组与频数分布",
+          "pages": "182-186"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g8b.v1.u6.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：平衡尺：移动数据块，平衡点即平均数"
+        },
+        {
+          "knowledge": "math.g8b.v1.u6.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出一组数据的中位数或众数"
+        },
+        {
+          "knowledge": "math.g8b.v1.u6.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：比较两组数据谁更稳定"
+        },
+        {
+          "knowledge": "math.g8b.v1.u6.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：箱线图拼装：排序数据后拖出四分位数和箱线图"
+        },
+        {
+          "knowledge": "math.g8b.v1.u6.k5",
+          "type": "新玩法",
+          "suggestion": "新玩法：分组装箱：把数据卡拖入各组距箱子，生成频数分布直方图"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "函数图象（描点、k与b变化、交点即解）：需坐标描点和参数滑杆新玩法，现有玩法无坐标系。",
+    "勾股定理弦图、平面镶嵌：需可拖动拼接的平面拼图，现有方块搭建为立体视图。",
+    "四分位数与箱线图、加权平均：需数据排序和图表交互的新玩法。"
+  ],
+  "notes": [
+    "页码核对：目录所列各章、节首页与正文页码逐一核对，偏移均为 7（PDF 第 8 页为书页 P1）。",
+    "知识点页码在节内为粗略细分，以节的起止页为准。",
+    "2022 修订版新增「数据的四分位数」「数据的分组」两节。"
+  ]
+}

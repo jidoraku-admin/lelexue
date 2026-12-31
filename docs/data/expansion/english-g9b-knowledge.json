@@ -1,0 +1,1423 @@
+{
+  "key": "english-g9b",
+  "subject": "english",
+  "volume": "九年级下册",
+  "stage": "初中",
+  "source": {
+    "file": "最新【人教版】9年级英语课本•下册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2024 审定（依据 2022 年版课标）",
+    "pdf_pages": 109,
+    "page_offset": 7
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit 1 Let’s Celebrate!",
+      "book_pages": "1-10",
+      "knowledge": [
+        {
+          "code": "english.g9b.v1.u1.k1",
+          "point": "谈论中外节日的时间、习俗与含义",
+          "pages": "2-4"
+        },
+        {
+          "code": "english.g9b.v1.u1.k2",
+          "point": "比较不同文化中目的相近的节日",
+          "pages": "2-3"
+        },
+        {
+          "code": "english.g9b.v1.u1.k3",
+          "point": "分辨简单句、并列句与复合句",
+          "pages": "5"
+        },
+        {
+          "code": "english.g9b.v1.u1.k4",
+          "point": "用连接词把短句连成并列句或复合句",
+          "pages": "5"
+        },
+        {
+          "code": "english.g9b.v1.u1.k5",
+          "point": "读说明文了解世界各地迎新年的方式",
+          "pages": "6-7"
+        },
+        {
+          "code": "english.g9b.v1.u1.k6",
+          "point": "积累与节日相关的词汇",
+          "pages": "8"
+        },
+        {
+          "code": "english.g9b.v1.u1.k7",
+          "point": "写信介绍自己最喜欢的节日",
+          "pages": "9"
+        },
+        {
+          "code": "english.g9b.v1.u1.k8",
+          "point": "做节日主题展示，思考节日的意义",
+          "pages": "10"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "lantern",
+          "zh": "n. 灯笼；提灯",
+          "core": true
+        },
+        {
+          "word": "eve",
+          "zh": "n. 前夜；前夕"
+        },
+        {
+          "word": "tomb",
+          "zh": "n. 坟墓；冢"
+        },
+        {
+          "word": "parade",
+          "zh": "n. 游行；阅兵"
+        },
+        {
+          "word": "ancestor",
+          "zh": "n. 祖宗；祖先"
+        },
+        {
+          "word": "costume",
+          "zh": "n. 戏装；服装"
+        },
+        {
+          "word": "row",
+          "zh": "v. 划（船） n. 一排；一列",
+          "core": true
+        },
+        {
+          "word": "wash away",
+          "zh": "洗掉；冲走"
+        },
+        {
+          "word": "princess",
+          "zh": "n. 公主",
+          "core": true
+        },
+        {
+          "word": "pale",
+          "zh": "adj. 苍白的；白皙的",
+          "core": true
+        },
+        {
+          "word": "policeman",
+          "zh": "n.（pl. policemen）（男）警察",
+          "core": true
+        },
+        {
+          "word": "shame",
+          "zh": "n. 让人遗憾的事；羞愧",
+          "core": true
+        },
+        {
+          "word": "president",
+          "zh": "n.（公司）董事长；主席；总统",
+          "core": true
+        },
+        {
+          "word": "go all out",
+          "zh": "全力以赴；竭尽全力"
+        },
+        {
+          "word": "regret",
+          "zh": "v. & n. 遗憾；懊悔",
+          "core": true
+        },
+        {
+          "word": "sofa",
+          "zh": "n. 长沙发",
+          "core": true
+        },
+        {
+          "word": "compound",
+          "zh": "adj. 复合的 n. 复合词；混合物"
+        },
+        {
+          "word": "complex",
+          "zh": "adj. 复杂的"
+        },
+        {
+          "word": "lunar",
+          "zh": "adj. 月亮的"
+        },
+        {
+          "word": "reunite",
+          "zh": "v.（使）再次团聚"
+        },
+        {
+          "word": "mooncake",
+          "zh": "n. 月饼"
+        },
+        {
+          "word": "steal",
+          "zh": "v.（stole, stolen）偷；窃取",
+          "core": true
+        },
+        {
+          "word": "bring together",
+          "zh": "把……召集起来"
+        },
+        {
+          "word": "couplet",
+          "zh": "n. 对联"
+        },
+        {
+          "word": "firework",
+          "zh": "n. 烟火；烟花",
+          "core": true
+        },
+        {
+          "word": "gather",
+          "zh": "v. 聚集；集合"
+        },
+        {
+          "word": "count down",
+          "zh": "倒计时"
+        },
+        {
+          "word": "midnight",
+          "zh": "n. 午夜；子夜",
+          "core": true
+        },
+        {
+          "word": "Scottish",
+          "zh": "adj. 苏格兰的；苏格兰人的"
+        },
+        {
+          "word": "set off",
+          "zh": "点燃；动身"
+        },
+        {
+          "word": "Chinese lunar calendar",
+          "zh": "中国农历"
+        },
+        {
+          "word": "sweep out",
+          "zh": "清扫干净（房间等）"
+        },
+        {
+          "word": "dust",
+          "zh": "n. 尘土 v. 掸去"
+        },
+        {
+          "word": "breeze",
+          "zh": "n. 微风；和风"
+        },
+        {
+          "word": "throughout",
+          "zh": "prep. & adv. 遍及；自始至终"
+        },
+        {
+          "word": "fool",
+          "zh": "n. 蠢人；傻瓜 v. 欺骗",
+          "core": true
+        },
+        {
+          "word": "powder",
+          "zh": "n. 粉末；细面"
+        },
+        {
+          "word": "background",
+          "zh": "n. 背景",
+          "core": true
+        },
+        {
+          "word": "carnival",
+          "zh": "n. 狂欢节；嘉年华"
+        },
+        {
+          "word": "samba",
+          "zh": "n. 桑巴舞"
+        },
+        {
+          "word": "Tomb-sweeping Day",
+          "zh": "清明节"
+        },
+        {
+          "word": "Victor",
+          "zh": "维克托"
+        },
+        {
+          "word": "Malaysia",
+          "zh": "马来西亚"
+        },
+        {
+          "word": "Italy",
+          "zh": "意大利"
+        },
+        {
+          "word": "Mid-Autumn Festival",
+          "zh": "中秋节"
+        },
+        {
+          "word": "Big Ben",
+          "zh": "大本钟"
+        },
+        {
+          "word": "Auld Lang Syne",
+          "zh": "《友谊地久天长》"
+        },
+        {
+          "word": "Times Square",
+          "zh": "时代广场"
+        },
+        {
+          "word": "Sham El-Nessim",
+          "zh": "（埃及）闻风节"
+        },
+        {
+          "word": "April Fool’s Day",
+          "zh": "愚人节"
+        },
+        {
+          "word": "Holi",
+          "zh": "（印度）洒红节"
+        },
+        {
+          "word": "Rio de Janeiro",
+          "zh": "里约热内卢（巴西城市）"
+        },
+        {
+          "word": "Brazil",
+          "zh": "巴西"
+        },
+        {
+          "word": "Jason",
+          "zh": "贾森"
+        }
+      ],
+      "patterns": [
+        "How do people celebrate ...? — People usually ... / They ...",
+        "... is celebrated on/in ... to remember/honour ...",
+        "What do you know about ...? — It is said that ...",
+        "..., and/but/so ... （并列句）",
+        "... when/because/if/although ... （复合句）"
+      ],
+      "topics": [
+        "中外传统节日",
+        "节日习俗与庆祝方式",
+        "节日的意义"
+      ],
+      "grammar": [
+        "简单句、并列句、复合句三种句子类型",
+        "并列连词 and / but / so 连接分句",
+        "从属连词 when / if / although / whom 引导从句"
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit 2 A Look into the Past",
+      "book_pages": "11-20",
+      "knowledge": [
+        {
+          "code": "english.g9b.v1.u2.k1",
+          "point": "介绍历史文物与古迹",
+          "pages": "12-14"
+        },
+        {
+          "code": "english.g9b.v1.u2.k2",
+          "point": "用情态动词推测可能性：must、might、may、could、can't",
+          "pages": "15"
+        },
+        {
+          "code": "english.g9b.v1.u2.k3",
+          "point": "按把握程度高低排列情态动词",
+          "pages": "15"
+        },
+        {
+          "code": "english.g9b.v1.u2.k4",
+          "point": "读说明文了解三星堆的发现与价值",
+          "pages": "16-17"
+        },
+        {
+          "code": "english.g9b.v1.u2.k5",
+          "point": "积累名动同形词与文物古迹词汇",
+          "pages": "18"
+        },
+        {
+          "code": "english.g9b.v1.u2.k6",
+          "point": "写一段介绍文物或古迹的讲解稿",
+          "pages": "19"
+        },
+        {
+          "code": "english.g9b.v1.u2.k7",
+          "point": "探讨让历史“活起来”的办法",
+          "pages": "20"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "site",
+          "zh": "n. 场所；地方"
+        },
+        {
+          "word": "artefact",
+          "zh": "(=artifact) n.（有史学价值的）人工制品"
+        },
+        {
+          "word": "horn",
+          "zh": "n.（羊、牛等动物的）角"
+        },
+        {
+          "word": "Egyptian",
+          "zh": "adj. 埃及的；埃及人的 n. 埃及人"
+        },
+        {
+          "word": "empress",
+          "zh": "n. 女皇；皇后",
+          "core": true
+        },
+        {
+          "word": "queen",
+          "zh": "n. 女王；王后",
+          "core": true
+        },
+        {
+          "word": "mummy",
+          "zh": "n. 木乃伊；（儿语）妈妈"
+        },
+        {
+          "word": "archaeologist",
+          "zh": "(=archeologist) n. 考古学家"
+        },
+        {
+          "word": "wealthy",
+          "zh": "adj. 富有的；富裕的",
+          "core": true
+        },
+        {
+          "word": "clothing",
+          "zh": "n. 衣物；服装",
+          "core": true
+        },
+        {
+          "word": "cotton",
+          "zh": "n. 棉；棉花；棉织物",
+          "core": true
+        },
+        {
+          "word": "gram",
+          "zh": "(=gramme) n. 克（重量单位）"
+        },
+        {
+          "word": "pound",
+          "zh": "n. 磅（重量单位）；镑（货币单位）",
+          "core": true
+        },
+        {
+          "word": "matchbox",
+          "zh": "n. 火柴盒"
+        },
+        {
+          "word": "ash",
+          "zh": "n. 灰；灰烬"
+        },
+        {
+          "word": "unlikely",
+          "zh": "adj. 不大可能发生的",
+          "core": true
+        },
+        {
+          "word": "jade",
+          "zh": "n. 玉；翡翠"
+        },
+        {
+          "word": "wealth",
+          "zh": "n. 财产；财富",
+          "core": true
+        },
+        {
+          "word": "trade",
+          "zh": "n. 贸易；买卖",
+          "core": true
+        },
+        {
+          "word": "repair",
+          "zh": "v. & n. 修理；修补",
+          "core": true
+        },
+        {
+          "word": "bring ... to life",
+          "zh": "使……鲜活起来；赋予生命"
+        },
+        {
+          "word": "archaeological",
+          "zh": "(=archeological) adj. 考古学的"
+        },
+        {
+          "word": "millions (of ...)",
+          "zh": "数百万的；大量的"
+        },
+        {
+          "word": "gate",
+          "zh": "n. 门；大门",
+          "core": true
+        },
+        {
+          "word": "aware",
+          "zh": "adj. 知道的；意识到的",
+          "core": true
+        },
+        {
+          "word": "aware of",
+          "zh": "知道；意识到"
+        },
+        {
+          "word": "underground",
+          "zh": "adv. 在地（面）下 adj. 地（面）下的 n. 地铁",
+          "core": true
+        },
+        {
+          "word": "pit",
+          "zh": "n. 深坑；深洞",
+          "core": true
+        },
+        {
+          "word": "world-famous",
+          "zh": "adj. 举世闻名的"
+        },
+        {
+          "word": "dig",
+          "zh": "v.（dug, dug）挖（土）；掘（地）",
+          "core": true
+        },
+        {
+          "word": "remains",
+          "zh": "n.（pl.）遗迹；残留物",
+          "core": true
+        },
+        {
+          "word": "era",
+          "zh": "n. 时代；年代",
+          "core": true
+        },
+        {
+          "word": "highly",
+          "zh": "adv. 非常；极",
+          "core": true
+        },
+        {
+          "word": "skilled",
+          "zh": "adj. 有技能的；熟练的",
+          "core": true
+        },
+        {
+          "word": "skilled in",
+          "zh": "善于；精通"
+        },
+        {
+          "word": "metal",
+          "zh": "n. 金属"
+        },
+        {
+          "word": "carve",
+          "zh": "v. 雕刻"
+        },
+        {
+          "word": "style",
+          "zh": "n. 样式；款式",
+          "core": true
+        },
+        {
+          "word": "unique",
+          "zh": "adj. 独特的；罕见的"
+        },
+        {
+          "word": "evidence",
+          "zh": "n. 证据；证明"
+        },
+        {
+          "word": "aim",
+          "zh": "n. 目的；目标 v. 力求达到；力争做到",
+          "core": true
+        },
+        {
+          "word": "dollar",
+          "zh": "n. 元（美国、加拿大等国的货币单位）",
+          "core": true
+        },
+        {
+          "word": "cent",
+          "zh": "n. 分；分币",
+          "core": true
+        },
+        {
+          "word": "statue",
+          "zh": "n. 雕塑；雕像"
+        },
+        {
+          "word": "Mayan",
+          "zh": "adj. 玛雅人的；玛雅语的 n. 玛雅人；玛雅语"
+        },
+        {
+          "word": "shadow",
+          "zh": "n. 影子；阴影"
+        },
+        {
+          "word": "crawl",
+          "zh": "v. 爬行"
+        },
+        {
+          "word": "interestingly",
+          "zh": "adv. 有趣地",
+          "core": true
+        },
+        {
+          "word": "Asia",
+          "zh": "亚洲"
+        },
+        {
+          "word": "Sphinx",
+          "zh": "斯芬克斯"
+        },
+        {
+          "word": "King Tut",
+          "zh": "图坦卡蒙国王"
+        },
+        {
+          "word": "Great Pyramid",
+          "zh": "大金字塔"
+        },
+        {
+          "word": "CT scan",
+          "zh": "计算机层析成像扫描"
+        },
+        {
+          "word": "DNA test",
+          "zh": "脱氧核糖核酸检测"
+        },
+        {
+          "word": "Cairo",
+          "zh": "开罗（埃及首都）"
+        },
+        {
+          "word": "Terracotta Army",
+          "zh": "兵马俑"
+        },
+        {
+          "word": "Stonehenge",
+          "zh": "巨石阵"
+        },
+        {
+          "word": "Central America",
+          "zh": "中美洲"
+        },
+        {
+          "word": "Kukulkan",
+          "zh": "库库尔坎"
+        }
+      ],
+      "patterns": [
+        "It must/might/could be ... ； It can't be ...",
+        "What do you think it is? — I guess it might be ...",
+        "... was found/discovered in ...",
+        "This ... tells us that ..."
+      ],
+      "topics": [
+        "历史文物与古迹",
+        "考古发现",
+        "让历史活起来"
+      ],
+      "grammar": [
+        "情态动词表推测：must > may/might/could > can't",
+        "情态动词 + 动词原形（含 + have done 推测过去）",
+        "名词与动词同形的词"
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit 3 A Taste of Art",
+      "book_pages": "21-30",
+      "knowledge": [
+        {
+          "code": "english.g9b.v1.u3.k1",
+          "point": "描述一件艺术作品并说出喜欢的理由",
+          "pages": "22-24"
+        },
+        {
+          "code": "english.g9b.v1.u3.k2",
+          "point": "复习动词不定式作宾语",
+          "pages": "25"
+        },
+        {
+          "code": "english.g9b.v1.u3.k3",
+          "point": "复习动词不定式作状语表目的",
+          "pages": "25"
+        },
+        {
+          "code": "english.g9b.v1.u3.k4",
+          "point": "复习动词不定式作宾语补足语",
+          "pages": "25"
+        },
+        {
+          "code": "english.g9b.v1.u3.k5",
+          "point": "读书法学习经历，理解艺术如何启发人",
+          "pages": "26-27"
+        },
+        {
+          "code": "english.g9b.v1.u3.k6",
+          "point": "积累与艺术相关的词汇",
+          "pages": "28"
+        },
+        {
+          "code": "english.g9b.v1.u3.k7",
+          "point": "写一段简短的艺术家介绍",
+          "pages": "29"
+        },
+        {
+          "code": "english.g9b.v1.u3.k8",
+          "point": "策划班级艺术展",
+          "pages": "30"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "shrimp",
+          "zh": "n. 虾"
+        },
+        {
+          "word": "burst",
+          "zh": "v.（burst, burst）冲；（使）爆裂 n. 迸发"
+        },
+        {
+          "word": "brushstroke",
+          "zh": "n. 一笔；一画"
+        },
+        {
+          "word": "lifelike",
+          "zh": "adj. 生动的；逼真的"
+        },
+        {
+          "word": "combine",
+          "zh": "v.（使）结合；（使）组合"
+        },
+        {
+          "word": "combine ... with ...",
+          "zh": "把……与……结合起来"
+        },
+        {
+          "word": "opposite",
+          "zh": "adj. 截然相反的；对立的 n. 反面",
+          "core": true
+        },
+        {
+          "word": "scene",
+          "zh": "n. 景色；情景"
+        },
+        {
+          "word": "empty",
+          "zh": "adj. 空的 v. 倒空",
+          "core": true
+        },
+        {
+          "word": "cover ... in",
+          "zh": "覆盖"
+        },
+        {
+          "word": "perfectly",
+          "zh": "adv. 完美地；完全地",
+          "core": true
+        },
+        {
+          "word": "beauty",
+          "zh": "n. 美人；美丽",
+          "core": true
+        },
+        {
+          "word": "sculptor",
+          "zh": "n. 雕塑家"
+        },
+        {
+          "word": "skin",
+          "zh": "n. 皮肤；皮"
+        },
+        {
+          "word": "lab",
+          "zh": "(=laboratory) n. 实验室",
+          "core": true
+        },
+        {
+          "word": "diet",
+          "zh": "n. 节食；规定饮食",
+          "core": true
+        },
+        {
+          "word": "on a diet",
+          "zh": "节食"
+        },
+        {
+          "word": "knock",
+          "zh": "v. 敲门（窗）；碰撞 n. 敲击",
+          "core": true
+        },
+        {
+          "word": "model",
+          "zh": "v. 做模特儿；模拟 n. 模特、模型",
+          "core": true
+        },
+        {
+          "word": "porcelain",
+          "zh": "n. 瓷器"
+        },
+        {
+          "word": "rare",
+          "zh": "adj. 稀有的；罕见的"
+        },
+        {
+          "word": "commonly",
+          "zh": "adv. 通常；一般",
+          "core": true
+        },
+        {
+          "word": "china",
+          "zh": "n. 瓷；瓷器"
+        },
+        {
+          "word": "artistic",
+          "zh": "adj. 美术的；艺术的",
+          "core": true
+        },
+        {
+          "word": "on show",
+          "zh": "在展出"
+        },
+        {
+          "word": "calligrapher",
+          "zh": "n. 书法家"
+        },
+        {
+          "word": "recreate",
+          "zh": "v. 使再现",
+          "core": true
+        },
+        {
+          "word": "pity",
+          "zh": "n. & v. 遗憾；同情",
+          "core": true
+        },
+        {
+          "word": "original",
+          "zh": "adj. 真迹的；最初的"
+        },
+        {
+          "word": "version",
+          "zh": "n. 版本"
+        },
+        {
+          "word": "copy",
+          "zh": "v. 模仿；复制 n. 复制件",
+          "core": true
+        },
+        {
+          "word": "apart",
+          "zh": "adv. 除外；分开",
+          "core": true
+        },
+        {
+          "word": "apart from",
+          "zh": "除了……（还有）；除了……（别无）"
+        },
+        {
+          "word": "postman",
+          "zh": "n.（pl. postmen）邮递员",
+          "core": true
+        },
+        {
+          "word": "packet",
+          "zh": "n. 小件包装；小袋",
+          "core": true
+        },
+        {
+          "word": "chalk",
+          "zh": "n. 粉笔",
+          "core": true
+        },
+        {
+          "word": "boss",
+          "zh": "n. 老板；上司",
+          "core": true
+        },
+        {
+          "word": "within",
+          "zh": "prep. 在……时间之内；不到……",
+          "core": true
+        },
+        {
+          "word": "noisy",
+          "zh": "adj. 嘈杂的；吵闹的",
+          "core": true
+        },
+        {
+          "word": "pond",
+          "zh": "n. 池塘"
+        },
+        {
+          "word": "sunflower",
+          "zh": "n. 向日葵"
+        },
+        {
+          "word": "starry",
+          "zh": "adj. 布满星星的"
+        },
+        {
+          "word": "passion",
+          "zh": "n. 激情；热爱"
+        },
+        {
+          "word": "Joe",
+          "zh": "乔"
+        },
+        {
+          "word": "Betty",
+          "zh": "贝蒂"
+        },
+        {
+          "word": "Dave",
+          "zh": "戴夫"
+        },
+        {
+          "word": "Venus de Milo",
+          "zh": "《米洛的维纳斯》（雕塑）"
+        },
+        {
+          "word": "Mona Lisa",
+          "zh": "《蒙娜丽莎》（油画）"
+        },
+        {
+          "word": "Da Vinci",
+          "zh": "达·芬奇"
+        },
+        {
+          "word": "Hong Kong SAR, China",
+          "zh": "中华人民共和国香港特别行政区"
+        },
+        {
+          "word": "Orchid Pavilion",
+          "zh": "兰亭"
+        },
+        {
+          "word": "Astor Garden Court",
+          "zh": "明轩"
+        },
+        {
+          "word": "Metropolitan Museum of Art",
+          "zh": "大都会艺术博物馆"
+        },
+        {
+          "word": "Vincent van Gogh",
+          "zh": "文森特·梵高"
+        },
+        {
+          "word": "Netherlands",
+          "zh": "荷兰"
+        }
+      ],
+      "patterns": [
+        "What do you like about ...? — I like the way ...",
+        "want/hope/decide to do ...",
+        "ask/tell/expect sb (not) to do ...",
+        "(in order) to do ... （表目的）",
+        "It reminds me of ..."
+      ],
+      "topics": [
+        "艺术作品欣赏",
+        "中国书法与瓷器",
+        "艺术家与艺术展"
+      ],
+      "grammar": [
+        "不定式作宾语",
+        "不定式作目的状语",
+        "不定式作宾语补足语（ask/tell/expect sb to do）"
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit 4 Reduce, Reuse, Recycle",
+      "book_pages": "31-40",
+      "knowledge": [
+        {
+          "code": "english.g9b.v1.u4.k1",
+          "point": "谈论污染的种类、原因和危害",
+          "pages": "32-34"
+        },
+        {
+          "code": "english.g9b.v1.u4.k2",
+          "point": "在日常生活中践行减量、再用、回收",
+          "pages": "32-34"
+        },
+        {
+          "code": "english.g9b.v1.u4.k3",
+          "point": "复习状语从句：原因、时间、条件、让步、结果",
+          "pages": "35"
+        },
+        {
+          "code": "english.g9b.v1.u4.k4",
+          "point": "复习宾语从句：that、if/whether、疑问词引导",
+          "pages": "35"
+        },
+        {
+          "code": "english.g9b.v1.u4.k5",
+          "point": "读新闻报道了解长江保护行动",
+          "pages": "36-37"
+        },
+        {
+          "code": "english.g9b.v1.u4.k6",
+          "point": "积累污染与环保措施相关词汇",
+          "pages": "38"
+        },
+        {
+          "code": "english.g9b.v1.u4.k7",
+          "point": "写帖子表达对某个环境问题的关注",
+          "pages": "39"
+        },
+        {
+          "code": "english.g9b.v1.u4.k8",
+          "point": "小组制作环保“3R”宣传单",
+          "pages": "40"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "reuse",
+          "zh": "v. 再次使用；重复使用"
+        },
+        {
+          "word": "recycle",
+          "zh": "v. 回收利用"
+        },
+        {
+          "word": "pollution",
+          "zh": "n. 污染；污染物",
+          "core": true
+        },
+        {
+          "word": "chemical",
+          "zh": "n. 化学制品；化学品 adj. 化学的；化学品的"
+        },
+        {
+          "word": "smog",
+          "zh": "n. 烟雾"
+        },
+        {
+          "word": "global",
+          "zh": "adj. 全球的；全世界的"
+        },
+        {
+          "word": "global warming",
+          "zh": "全球（气候）变暖；地球大气层变暖"
+        },
+        {
+          "word": "pollute",
+          "zh": "v. 污染；弄脏",
+          "core": true
+        },
+        {
+          "word": "disposal",
+          "zh": "n. 去掉；清除"
+        },
+        {
+          "word": "package",
+          "zh": "v. 把……包装好 n. 包裹；包装好的东西"
+        },
+        {
+          "word": "environmental",
+          "zh": "adj. 自然环境的；生态环境的",
+          "core": true
+        },
+        {
+          "word": "well-known",
+          "zh": "adj. 众所周知的；著名的"
+        },
+        {
+          "word": "disturb",
+          "zh": "v. 打扰；使焦虑"
+        },
+        {
+          "word": "trap",
+          "zh": "v. 设陷阱捕捉；卡住 n. 陷阱；罗网"
+        },
+        {
+          "word": "lamp",
+          "zh": "n. 台灯"
+        },
+        {
+          "word": "bother",
+          "zh": "v. 使（某人）烦恼；花费时间精力（做某事）"
+        },
+        {
+          "word": "loss",
+          "zh": "n. 丧失；亏损；丢失",
+          "core": true
+        },
+        {
+          "word": "guardian",
+          "zh": "n. 保护者；守卫者",
+          "core": true
+        },
+        {
+          "word": "smelly",
+          "zh": "adj. 有难闻气味的；有臭味的"
+        },
+        {
+          "word": "ban",
+          "zh": "n. 明令禁止；禁止做某事"
+        },
+        {
+          "word": "riverbank",
+          "zh": "n. 河岸；河堤"
+        },
+        {
+          "word": "steady",
+          "zh": "adj. 稳定的；持续的"
+        },
+        {
+          "word": "income",
+          "zh": "n. 收入；收益"
+        },
+        {
+          "word": "clean-up",
+          "zh": "n. 清扫；清除"
+        },
+        {
+          "word": "generation",
+          "zh": "n. 一代人；同代人"
+        },
+        {
+          "word": "protection",
+          "zh": "n. 保护；保护物",
+          "core": true
+        },
+        {
+          "word": "tyre",
+          "zh": "(=tire) n. 轮胎"
+        },
+        {
+          "word": "bury",
+          "zh": "v. 埋葬；掩埋"
+        },
+        {
+          "word": "landfill",
+          "zh": "n. 垃圾填埋地（或场）；垃圾填埋"
+        },
+        {
+          "word": "leave behind",
+          "zh": "丢下；忘了带"
+        },
+        {
+          "word": "come up with",
+          "zh": "找到；想到"
+        },
+        {
+          "word": "outdoor",
+          "zh": "adj. 户外的；室外的"
+        },
+        {
+          "word": "wash up",
+          "zh": "把……冲到陆地上；洗刷"
+        },
+        {
+          "word": "bin",
+          "zh": "n. 垃圾箱；（有盖）大容器",
+          "core": true
+        }
+      ],
+      "patterns": [
+        "What causes ... pollution? — It is caused by ...",
+        "We can reduce/reuse/recycle ... by doing ...",
+        "I don't know whether/why/how ...",
+        "... so ... that ...",
+        "Unless ..., ... ； As soon as ..., ..."
+      ],
+      "topics": [
+        "环境污染",
+        "垃圾分类与回收",
+        "保护长江与生态"
+      ],
+      "grammar": [
+        "状语从句复习：because / while / as soon as / unless / if / so ... that",
+        "宾语从句复习：that / whether / if / wh- 引导，用陈述语序"
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit 5 Open to New Beginnings",
+      "book_pages": "41-50",
+      "knowledge": [
+        {
+          "code": "english.g9b.v1.u5.k1",
+          "point": "回顾初中生活并谈论毕业后的计划",
+          "pages": "42-44"
+        },
+        {
+          "code": "english.g9b.v1.u5.k2",
+          "point": "复习六种常用时态并能辨认",
+          "pages": "45"
+        },
+        {
+          "code": "english.g9b.v1.u5.k3",
+          "point": "根据时间标志选择正确时态",
+          "pages": "45"
+        },
+        {
+          "code": "english.g9b.v1.u5.k4",
+          "point": "读毕业典礼讲话，体会感谢与寄语",
+          "pages": "46-47"
+        },
+        {
+          "code": "english.g9b.v1.u5.k5",
+          "point": "积累毕业与计划相关词汇及构词法",
+          "pages": "48"
+        },
+        {
+          "code": "english.g9b.v1.u5.k6",
+          "point": "写一篇毕业演讲稿",
+          "pages": "49"
+        },
+        {
+          "code": "english.g9b.v1.u5.k7",
+          "point": "合作制作班级纪念册",
+          "pages": "50"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "graduation",
+          "zh": "n. 毕业"
+        },
+        {
+          "word": "vote",
+          "zh": "v. & n. 投票；选举",
+          "core": true
+        },
+        {
+          "word": "leader",
+          "zh": "n. 领导者；领袖",
+          "core": true
+        },
+        {
+          "word": "presentation",
+          "zh": "n. 演出；介绍"
+        },
+        {
+          "word": "lifelong",
+          "zh": "adj. 终身的；毕生的"
+        },
+        {
+          "word": "projector",
+          "zh": "n. 放映机；投影仪",
+          "core": true
+        },
+        {
+          "word": "vocational",
+          "zh": "adj. 职业的；职业技术的"
+        },
+        {
+          "word": "whatever",
+          "zh": "pron. & adv. 任何；无论什么",
+          "core": true
+        },
+        {
+          "word": "path",
+          "zh": "n. 路线；道路"
+        },
+        {
+          "word": "mainly",
+          "zh": "adv. 主要地；首要地",
+          "core": true
+        },
+        {
+          "word": "silent",
+          "zh": "adj. 不说话的；沉默的",
+          "core": true
+        },
+        {
+          "word": "pronounce",
+          "zh": "v. 发（音）；读（音）",
+          "core": true
+        },
+        {
+          "word": "abroad",
+          "zh": "adv. 在国外；到国外",
+          "core": true
+        },
+        {
+          "word": "graduate",
+          "zh": "v. 毕业 n. 毕业生",
+          "core": true
+        },
+        {
+          "word": "continuous",
+          "zh": "adj. 持续的；连续的",
+          "core": true
+        },
+        {
+          "word": "madam",
+          "zh": "n. 女士；夫人",
+          "core": true
+        },
+        {
+          "word": "translate",
+          "zh": "v. 翻译",
+          "core": true
+        },
+        {
+          "word": "part-time",
+          "zh": "adj. 兼职的"
+        },
+        {
+          "word": "full-time",
+          "zh": "adj. 全职的"
+        },
+        {
+          "word": "senior",
+          "zh": "adj. 高级别的；年纪大的"
+        },
+        {
+          "word": "technical",
+          "zh": "adj. 技术的；技能的"
+        },
+        {
+          "word": "grateful",
+          "zh": "adj. 感激的；表示感谢的"
+        },
+        {
+          "word": "encouragement",
+          "zh": "n. 鼓舞；鼓励",
+          "core": true
+        },
+        {
+          "word": "line of work",
+          "zh": "行业"
+        },
+        {
+          "word": "bear ... in mind",
+          "zh": "记住；将……记在心中"
+        },
+        {
+          "word": "diligence",
+          "zh": "n. 勤勉；勤奋"
+        },
+        {
+          "word": "equally",
+          "zh": "adv. 平等地；同样地"
+        },
+        {
+          "word": "cherish",
+          "zh": "v. 珍视；珍爱"
+        },
+        {
+          "word": "lemon",
+          "zh": "n. 柠檬",
+          "core": true
+        },
+        {
+          "word": "lemonade",
+          "zh": "n. 柠檬水；柠檬汽水",
+          "core": true
+        },
+        {
+          "word": "cheat",
+          "zh": "v. 欺骗；作弊",
+          "core": true
+        },
+        {
+          "word": "till",
+          "zh": "prep. & conj. 直到；到……为止",
+          "core": true
+        },
+        {
+          "word": "inform",
+          "zh": "v. 通知；告知",
+          "core": true
+        },
+        {
+          "word": "vocation",
+          "zh": "n. 职业；工作"
+        },
+        {
+          "word": "patience",
+          "zh": "n. 耐心；忍耐力",
+          "core": true
+        },
+        {
+          "word": "honestly",
+          "zh": "adv. 真的；诚实地",
+          "core": true
+        },
+        {
+          "word": "fall behind",
+          "zh": "落在后面"
+        },
+        {
+          "word": "achievable",
+          "zh": "adj. 可达到的",
+          "core": true
+        },
+        {
+          "word": "fellow",
+          "zh": "adj. 同……的"
+        },
+        {
+          "word": "unforgettable",
+          "zh": "adj. 难以忘怀的；令人难忘的",
+          "core": true
+        },
+        {
+          "word": "from the (bottom of one’s) heart",
+          "zh": "真诚地；从内心（深处）"
+        },
+        {
+          "word": "worth doing sth",
+          "zh": "值得做某事"
+        },
+        {
+          "word": "Hauptschule",
+          "zh": "普通中学（德语）"
+        },
+        {
+          "word": "Gymnasium",
+          "zh": "文理中学（德语）"
+        },
+        {
+          "word": "Realschule",
+          "zh": "实科中学（德语）"
+        }
+      ],
+      "patterns": [
+        "How has junior high changed you? — It has helped me ...",
+        "What will you do after graduation? — I'm going to / I plan to / I hope to ...",
+        "I'll never forget ...",
+        "I'd like to thank ... for ..."
+      ],
+      "topics": [
+        "初中生活回顾",
+        "毕业与未来规划",
+        "感恩与告别"
+      ],
+      "grammar": [
+        "时态复习：一般现在时、现在进行时、现在完成时、一般过去时、过去进行时、一般将来时",
+        "构词法：前缀、后缀、转化、缩写（书后 Grammar 有总结）"
+      ]
+    }
+  ],
+  "gaps": [
+    "句子类型分辨与合并（简单句/并列句/复合句）及状语从句、宾语从句的连接词选择，需要“句子合并/拆分”题型，现有单句改写难以承载。",
+    "情态动词按把握程度排序、六种时态按时间标志选择，适合做“程度刻度/时间轴拖放”玩法，现有选择填空只能部分覆盖。",
+    "讲解稿、帖子、毕业演讲等写作与项目展示（节日展示、艺术展、宣传单、纪念册）属开放输出，现有玩法无法评测。",
+    "Reading Plus 与 Drama（课本剧）篇幅长、有角色分配，缺少长篇分段阅读和角色朗读支持。"
+  ],
+  "notes": [
+    "原文为扫描版 PDF（无文字层），来源 Lisa 电脑 10.collection/dzskb_quark_pdfs；目录、单元首页、Grammar Focus 与书后词表均通过渲染图片目读录入。",
+    "本册与 english-g9（九年级上册）合为九年级全册。",
+    "页码偏移：PDF 第 7–9 页为书页 1–3（偏移 6）；PDF 第 10 页是插入的广告页（非教材内容）；PDF 第 11 页起为书页 4 起，偏移 7，至 PDF 109 = 书页 102 一致。page_offset 取 7（对 P4 及以后成立）。",
+    "已核对：5 个单元首页（Unit 1 P1、Unit 2 P11 等）、5 个 Grammar Focus 页（P5/15/25/35/45）、Unit 1 与 Unit 4 的 Project 页（P10、P40）、Reading Plus（P51）、Listening Scripts（P74）、Grammar 附录（P86 = PDF 93）、Vocabulary in Each Unit（P88–93）、Irregular Verbs（P99–102）。Section B 起始页（P6 等）与 Drama（P60）按目录和固定版式推定，未逐页核对。",
+    "vocabulary 取自书后「Vocabulary in Each Unit」，按单元完整录入（含人名、地名等专有名词）；词表注明重点词汇用粗体，已据粗体标 core。",
+    "扫描图像经过增强处理，部分中文释义字形失真（如“中国农历”显示成错字），已按词条常规释义校正，个别释义可能与原书略有出入，有正版时宜复核。",
+    "Unit 3 词表中 shrimp 标注页码 p.15，疑为 p.25（Grammar Focus 例句出现）。",
+    "目录 Unit 3 Section A 问题印作“What by you like about art?”，应为排印错误（What do you like about art?）。",
+    "书后附录：*Reading Plus P51、*Drama P60、Listening Scripts P74、Grammar P81、Vocabulary in Each Unit P88、Vocabulary A–Z P94、Irregular Verbs P99；本册无 Vocabulary from Primary School。"
+  ]
+}

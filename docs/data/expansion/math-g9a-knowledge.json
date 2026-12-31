@@ -1,0 +1,389 @@
+{
+  "key": "math-g9a",
+  "subject": "math",
+  "volume": "九年级上册",
+  "stage": "初中",
+  "source": {
+    "file": "初中_数学_人教版_九年级_（根据2022年版课程标准修订）义务教育教科书·数学九年级上册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订",
+    "pdf_pages": 186,
+    "page_offset": 7
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第二十五章 一元二次方程",
+      "book_pages": "1-28",
+      "knowledge": [
+        {
+          "code": "math.g9a.v1.u1.k1",
+          "point": "一元二次方程的概念与一般形式",
+          "pages": "2-4"
+        },
+        {
+          "code": "math.g9a.v1.u1.k2",
+          "point": "直接开平方法与配方法",
+          "pages": "5-10"
+        },
+        {
+          "code": "math.g9a.v1.u1.k3",
+          "point": "公式法与根的判别式",
+          "pages": "10-14"
+        },
+        {
+          "code": "math.g9a.v1.u1.k4",
+          "point": "因式分解法解方程",
+          "pages": "14-16"
+        },
+        {
+          "code": "math.g9a.v1.u1.k5",
+          "point": "根与系数的关系",
+          "pages": "16-17"
+        },
+        {
+          "code": "math.g9a.v1.u1.k6",
+          "point": "列一元二次方程解实际问题",
+          "pages": "20-25"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g9a.v1.u1.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：指出二次项系数、一次项系数和常数项"
+        },
+        {
+          "knowledge": "math.g9a.v1.u1.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：配方拼图：用面积块补成完全平方，看出需补的常数"
+        },
+        {
+          "knowledge": "math.g9a.v1.u1.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由判别式判断根的情况"
+        },
+        {
+          "knowledge": "math.g9a.v1.u1.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出合适的分解方法"
+        },
+        {
+          "knowledge": "math.g9a.v1.u1.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由方程直接选出两根之和与积"
+        },
+        {
+          "knowledge": "math.g9a.v1.u1.k6",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：增长率、面积问题选出正确方程"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第二十六章 二次函数",
+      "book_pages": "29-62",
+      "knowledge": [
+        {
+          "code": "math.g9a.v1.u2.k1",
+          "point": "二次函数的概念",
+          "pages": "30-32"
+        },
+        {
+          "code": "math.g9a.v1.u2.k2",
+          "point": "二次项系数对抛物线开口和形状的影响",
+          "pages": "33-36"
+        },
+        {
+          "code": "math.g9a.v1.u2.k3",
+          "point": "顶点式与抛物线的平移",
+          "pages": "36-41"
+        },
+        {
+          "code": "math.g9a.v1.u2.k4",
+          "point": "一般式配方求顶点和对称轴",
+          "pages": "41-45"
+        },
+        {
+          "code": "math.g9a.v1.u2.k5",
+          "point": "二次函数与一元二次方程的关系",
+          "pages": "46-50"
+        },
+        {
+          "code": "math.g9a.v1.u2.k6",
+          "point": "用二次函数求实际问题的最值",
+          "pages": "51-55"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g9a.v1.u2.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断哪个是二次函数"
+        },
+        {
+          "knowledge": "math.g9a.v1.u2.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：参数滑杆：拖动参数滑杆，实时观察图象如何变化"
+        },
+        {
+          "knowledge": "math.g9a.v1.u2.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：参数滑杆：拖动参数滑杆，实时观察图象如何变化"
+        },
+        {
+          "knowledge": "math.g9a.v1.u2.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出抛物线的顶点坐标"
+        },
+        {
+          "knowledge": "math.g9a.v1.u2.k5",
+          "type": "新玩法",
+          "suggestion": "新玩法：看图找根：拖动抛物线，读出与x轴的交点"
+        },
+        {
+          "knowledge": "math.g9a.v1.u2.k6",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出取得最大利润时的取值"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第二十七章 反比例函数",
+      "book_pages": "63-90",
+      "knowledge": [
+        {
+          "code": "math.g9a.v1.u3.k1",
+          "point": "反比例函数的概念",
+          "pages": "64-66"
+        },
+        {
+          "code": "math.g9a.v1.u3.k2",
+          "point": "反比例函数的图象与性质",
+          "pages": "67-73"
+        },
+        {
+          "code": "math.g9a.v1.u3.k3",
+          "point": "比例系数k的几何意义",
+          "pages": "70-73"
+        },
+        {
+          "code": "math.g9a.v1.u3.k4",
+          "point": "用反比例函数解实际问题",
+          "pages": "74-81"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g9a.v1.u3.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断哪个是反比例函数"
+        },
+        {
+          "knowledge": "math.g9a.v1.u3.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：参数滑杆：拖动参数滑杆，实时观察图象如何变化"
+        },
+        {
+          "knowledge": "math.g9a.v1.u3.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由矩形面积选出k的值"
+        },
+        {
+          "knowledge": "math.g9a.v1.u3.k4",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：压强、速度等情境选出关系式"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "第二十八章 旋转",
+      "book_pages": "91-112",
+      "knowledge": [
+        {
+          "code": "math.g9a.v1.u4.k1",
+          "point": "旋转的三要素与性质",
+          "pages": "92-96"
+        },
+        {
+          "code": "math.g9a.v1.u4.k2",
+          "point": "中心对称及其性质",
+          "pages": "99-102"
+        },
+        {
+          "code": "math.g9a.v1.u4.k3",
+          "point": "中心对称图形",
+          "pages": "102-104"
+        },
+        {
+          "code": "math.g9a.v1.u4.k4",
+          "point": "关于原点对称的点的坐标",
+          "pages": "104-105"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g9a.v1.u4.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：旋转台：设定旋转中心和角度，把图形转到目标位置"
+        },
+        {
+          "knowledge": "math.g9a.v1.u4.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：旋转台：设定旋转中心和角度，把图形转到目标位置"
+        },
+        {
+          "knowledge": "math.g9a.v1.u4.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断图形是否中心对称"
+        },
+        {
+          "knowledge": "math.g9a.v1.u4.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出对称点坐标"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "第二十九章 圆",
+      "book_pages": "113-146",
+      "knowledge": [
+        {
+          "code": "math.g9a.v1.u5.k1",
+          "point": "圆的有关概念（弦、弧、圆心角等）",
+          "pages": "114-120"
+        },
+        {
+          "code": "math.g9a.v1.u5.k2",
+          "point": "垂径定理及其推论",
+          "pages": "123-126"
+        },
+        {
+          "code": "math.g9a.v1.u5.k3",
+          "point": "弧、弦、圆心角的关系",
+          "pages": "126-128"
+        },
+        {
+          "code": "math.g9a.v1.u5.k4",
+          "point": "圆周角定理及推论",
+          "pages": "128-133"
+        },
+        {
+          "code": "math.g9a.v1.u5.k5",
+          "point": "弧长、扇形面积与圆锥侧面积",
+          "pages": "134-140"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g9a.v1.u5.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：在图中指认弦和弧"
+        },
+        {
+          "knowledge": "math.g9a.v1.u5.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出求弦长的算式"
+        },
+        {
+          "knowledge": "math.g9a.v1.u5.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断三者对应相等"
+        },
+        {
+          "knowledge": "math.g9a.v1.u5.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：拖动圆上点：观察同弧所对圆周角始终不变"
+        },
+        {
+          "knowledge": "math.g9a.v1.u5.k5",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出弧长或扇形面积"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "第三十章 直线与圆的位置关系",
+      "book_pages": "147-176",
+      "knowledge": [
+        {
+          "code": "math.g9a.v1.u6.k1",
+          "point": "直线与圆的三种位置关系",
+          "pages": "148-151"
+        },
+        {
+          "code": "math.g9a.v1.u6.k2",
+          "point": "切线的判定与性质",
+          "pages": "151-155"
+        },
+        {
+          "code": "math.g9a.v1.u6.k3",
+          "point": "切线长定理",
+          "pages": "155-157"
+        },
+        {
+          "code": "math.g9a.v1.u6.k4",
+          "point": "三角形内切圆与内心",
+          "pages": "158-160"
+        },
+        {
+          "code": "math.g9a.v1.u6.k5",
+          "point": "正多边形与圆的有关计算",
+          "pages": "161-165"
+        },
+        {
+          "code": "math.g9a.v1.u6.k6",
+          "point": "生活中的优化问题（综合与实践）",
+          "pages": "173-176"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g9a.v1.u6.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：滑动直线：拖动直线，看交点个数与距离半径关系"
+        },
+        {
+          "knowledge": "math.g9a.v1.u6.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出能证明切线的条件"
+        },
+        {
+          "knowledge": "math.g9a.v1.u6.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由切线长求线段长"
+        },
+        {
+          "knowledge": "math.g9a.v1.u6.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：尺规作图：按步骤拖动圆规和直尺完成作图，逐步判定"
+        },
+        {
+          "knowledge": "math.g9a.v1.u6.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：求正多边形的中心角"
+        },
+        {
+          "knowledge": "math.g9a.v1.u6.k6",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：比较方案选出最优"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "二次函数、反比例函数图象随参数变化：需参数滑杆和坐标图象新玩法。",
+    "图形旋转与中心对称：现有无旋转操作，需新做旋转台。",
+    "圆周角、直线与圆位置关系：需拖动点或直线的动态几何玩法。"
+  ],
+  "notes": [
+    "页码核对：目录所列各章、节首页与正文页码逐一核对，偏移均为 7（PDF 第 8 页为书页 P1）。",
+    "知识点页码在节内为粗略细分，以节的起止页为准。",
+    "2022 修订版九上为第二十五至三十章，反比例函数（第二十七章）在本册；与本次九下旧版（第二十六章 反比例函数）内容重复、章号冲突，见 math-g9b 备注。"
+  ]
+}

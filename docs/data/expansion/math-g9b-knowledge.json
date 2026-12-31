@@ -1,0 +1,241 @@
+{
+  "key": "math-g9b",
+  "subject": "math",
+  "volume": "九年级下册",
+  "stage": "初中",
+  "source": {
+    "file": "初中_数学_人教版_九年级_义务教育教科书·数学九年级下册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "未标修订（旧版）",
+    "pdf_pages": 122,
+    "page_offset": 7
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第二十六章 反比例函数",
+      "book_pages": "1-22",
+      "knowledge": [
+        {
+          "code": "math.g9b.v1.u1.k1",
+          "point": "反比例函数的概念与解析式",
+          "pages": "2-4"
+        },
+        {
+          "code": "math.g9b.v1.u1.k2",
+          "point": "反比例函数的图象与性质",
+          "pages": "4-10"
+        },
+        {
+          "code": "math.g9b.v1.u1.k3",
+          "point": "用反比例函数解实际问题（含物理情境）",
+          "pages": "12-16"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g9b.v1.u1.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断哪个是反比例函数"
+        },
+        {
+          "knowledge": "math.g9b.v1.u1.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：参数滑杆：拖动参数滑杆，实时观察图象如何变化"
+        },
+        {
+          "knowledge": "math.g9b.v1.u1.k3",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出符合情境的关系式"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第二十七章 相似",
+      "book_pages": "23-59",
+      "knowledge": [
+        {
+          "code": "math.g9b.v1.u2.k1",
+          "point": "相似图形与比例线段",
+          "pages": "24-28"
+        },
+        {
+          "code": "math.g9b.v1.u2.k2",
+          "point": "相似三角形的判定",
+          "pages": "29-37"
+        },
+        {
+          "code": "math.g9b.v1.u2.k3",
+          "point": "相似三角形的性质（周长比、面积比）",
+          "pages": "37-40"
+        },
+        {
+          "code": "math.g9b.v1.u2.k4",
+          "point": "利用相似测量高度和距离",
+          "pages": "40-44"
+        },
+        {
+          "code": "math.g9b.v1.u2.k5",
+          "point": "位似图形及坐标变化",
+          "pages": "47-53"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g9b.v1.u2.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断两图形是否相似"
+        },
+        {
+          "knowledge": "math.g9b.v1.u2.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出能判定相似的条件"
+        },
+        {
+          "knowledge": "math.g9b.v1.u2.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由相似比选出面积比"
+        },
+        {
+          "knowledge": "math.g9b.v1.u2.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：影子测高：移动标杆，用影长比算出旗杆高"
+        },
+        {
+          "knowledge": "math.g9b.v1.u2.k5",
+          "type": "新玩法",
+          "suggestion": "新玩法：位似放大镜：拖动位似中心和比例，放缩图形"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第二十八章 锐角三角函数",
+      "book_pages": "60-85",
+      "knowledge": [
+        {
+          "code": "math.g9b.v1.u3.k1",
+          "point": "正弦的定义",
+          "pages": "61-64"
+        },
+        {
+          "code": "math.g9b.v1.u3.k2",
+          "point": "余弦与正切的定义",
+          "pages": "64-67"
+        },
+        {
+          "code": "math.g9b.v1.u3.k3",
+          "point": "特殊角的三角函数值",
+          "pages": "67-69"
+        },
+        {
+          "code": "math.g9b.v1.u3.k4",
+          "point": "解直角三角形",
+          "pages": "72-74"
+        },
+        {
+          "code": "math.g9b.v1.u3.k5",
+          "point": "仰角、俯角、坡度、方位角的应用",
+          "pages": "74-79"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g9b.v1.u3.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：在直角三角形中选出正弦比"
+        },
+        {
+          "knowledge": "math.g9b.v1.u3.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出余弦或正切的比"
+        },
+        {
+          "knowledge": "math.g9b.v1.u3.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：特殊角与函数值配对"
+        },
+        {
+          "knowledge": "math.g9b.v1.u3.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：已知两个元素求其余元素"
+        },
+        {
+          "knowledge": "math.g9b.v1.u3.k5",
+          "type": "新玩法",
+          "suggestion": "新玩法：测高仪：拖动测角仪读出仰角，算出楼高"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "第二十九章 投影与视图",
+      "book_pages": "86-111",
+      "knowledge": [
+        {
+          "code": "math.g9b.v1.u4.k1",
+          "point": "平行投影与中心投影",
+          "pages": "87-90"
+        },
+        {
+          "code": "math.g9b.v1.u4.k2",
+          "point": "正投影",
+          "pages": "90-93"
+        },
+        {
+          "code": "math.g9b.v1.u4.k3",
+          "point": "简单几何体的三视图",
+          "pages": "94-99"
+        },
+        {
+          "code": "math.g9b.v1.u4.k4",
+          "point": "由三视图想象并还原立体图形",
+          "pages": "99-103"
+        },
+        {
+          "code": "math.g9b.v1.u4.k5",
+          "point": "制作立体模型（课题学习）",
+          "pages": "105-106"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g9b.v1.u4.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：移动光源：拖动太阳或灯，观察影子的方向与长短"
+        },
+        {
+          "knowledge": "math.g9b.v1.u4.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断物体正投影的形状"
+        },
+        {
+          "knowledge": "math.g9b.v1.u4.k3",
+          "type": "复用",
+          "suggestion": "复用 match_viewpoint（视角配对）：几何体与三视图配对"
+        },
+        {
+          "knowledge": "math.g9b.v1.u4.k4",
+          "type": "复用",
+          "suggestion": "复用 方块搭建（dragbuild）：按三视图摆出小方块组合体"
+        },
+        {
+          "knowledge": "math.g9b.v1.u4.k5",
+          "type": "新玩法",
+          "suggestion": "新玩法：展开图折叠：拖动展开图各面，看能否折成目标立体"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "相似测高、三角函数测量：需拖动标杆或测角仪的测量模拟玩法。",
+    "位似与投影光源：需可移动中心或光源的变换玩法。",
+    "三视图可直接复用方块搭建与视角配对，是本册复用度最高的一章。"
+  ],
+  "notes": [
+    "页码核对：各节首页与正文页码一致，偏移为 7（PDF 第 8 页为书页 P1）。",
+    "版本疑点：本册文件名未标修订，为旧版（第二十六至二十九章）；2022 修订版九上已含反比例函数（第二十七章），两册内容重复、章号不衔接。修订版九下应以国家平台为准重新核对（可能含相似、锐角三角函数、投影与视图及概率等）。",
+    "知识点页码在节内为粗略细分，以节的起止页为准。"
+  ]
+}

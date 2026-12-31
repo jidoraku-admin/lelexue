@@ -1,0 +1,401 @@
+{
+  "key": "chinese-sh-x3",
+  "subject": "chinese",
+  "volume": "选择性必修下册",
+  "stage": "高中",
+  "source": {
+    "file": "高中_语文_统编版_(默认首项)_全学段_普通高中教科书·语文选择性必修_下册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "普通高中现行版",
+    "pdf_pages": 126,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第一单元",
+      "book_pages": "1-20",
+      "knowledge": [
+        {
+          "code": "chinese.sh-x3.v1.u1.k1",
+          "point": "学习任务群：古代诗歌研习（诗意的探寻）",
+          "pages": "1-20"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u1.k2",
+          "point": "《诗经》与《楚辞》开启现实主义与浪漫主义传统",
+          "pages": "2-6"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u1.k3",
+          "point": "赋比兴手法与香草美人的象征传统",
+          "pages": "2-6"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u1.k4",
+          "point": "乐府叙事诗的铺陈、对话与人物塑造",
+          "pages": "7-13"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u1.k5",
+          "point": "李白、杜甫诗风比较：浪漫与沉郁",
+          "pages": "14-16"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u1.k6",
+          "point": "慢词的铺叙与今昔对比",
+          "pages": "17-19"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u1.k7",
+          "point": "梳理古典诗歌体式与发展脉络",
+          "pages": "1-20"
+        }
+      ],
+      "texts": [
+        {
+          "title": "氓",
+          "author": "《诗经·卫风》",
+          "type": "诗经",
+          "page": 2
+        },
+        {
+          "title": "离骚（节选）",
+          "author": "屈原",
+          "type": "楚辞",
+          "page": 3
+        },
+        {
+          "title": "孔雀东南飞并序",
+          "author": "汉乐府",
+          "type": "乐府叙事诗（自读）",
+          "page": 7
+        },
+        {
+          "title": "蜀道难",
+          "author": "李白",
+          "type": "古诗（歌行）",
+          "page": 14
+        },
+        {
+          "title": "蜀相",
+          "author": "杜甫",
+          "type": "古诗（七律）（自读）",
+          "page": 16
+        },
+        {
+          "title": "望海潮（东南形胜）",
+          "author": "柳永",
+          "type": "宋词（慢词）（自读）",
+          "page": 17
+        },
+        {
+          "title": "扬州慢（淮左名都）",
+          "author": "姜夔",
+          "type": "宋词（慢词）（自读）",
+          "page": 18
+        },
+        {
+          "title": "单元研习任务",
+          "author": "",
+          "type": "单元研习任务",
+          "page": 20
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第二单元",
+      "book_pages": "21-70",
+      "knowledge": [
+        {
+          "code": "chinese.sh-x3.v1.u2.k1",
+          "point": "学习任务群：中国现当代作家作品研习",
+          "pages": "21-70"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u2.k2",
+          "point": "典型人物与国民性批判（阿Q形象）",
+          "pages": "22-28"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u2.k3",
+          "point": "乡土抒情小说的风俗描写与人性美",
+          "pages": "29-40"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u2.k4",
+          "point": "新月派诗歌的“三美”主张",
+          "pages": "45-46"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u2.k5",
+          "point": "散文中的地域文化与象征意味",
+          "pages": "47-56"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u2.k6",
+          "point": "话剧中“以小见大”的人物群像结构",
+          "pages": "57-68"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u2.k7",
+          "point": "撰写作家作品专题研习报告",
+          "pages": "69-70"
+        }
+      ],
+      "texts": [
+        {
+          "title": "阿Q正传（节选）",
+          "author": "鲁迅",
+          "type": "小说",
+          "page": 22
+        },
+        {
+          "title": "边城（节选）",
+          "author": "沈从文",
+          "type": "小说（自读）",
+          "page": 29
+        },
+        {
+          "title": "大堰河——我的保姆",
+          "author": "艾青",
+          "type": "现代诗",
+          "page": 41
+        },
+        {
+          "title": "再别康桥",
+          "author": "徐志摩",
+          "type": "现代诗（自读）",
+          "page": 45
+        },
+        {
+          "title": "风景谈",
+          "author": "茅盾",
+          "type": "散文",
+          "page": 47
+        },
+        {
+          "title": "秦腔",
+          "author": "贾平凹",
+          "type": "散文（自读）",
+          "page": 51
+        },
+        {
+          "title": "茶馆（节选）",
+          "author": "老舍",
+          "type": "话剧",
+          "page": 57
+        },
+        {
+          "title": "单元研习任务",
+          "author": "",
+          "type": "单元研习任务",
+          "page": 69
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第三单元",
+      "book_pages": "71-90",
+      "knowledge": [
+        {
+          "code": "chinese.sh-x3.v1.u3.k1",
+          "point": "学习任务群：中国古代作品研习（古代散文）",
+          "pages": "71-90"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u3.k2",
+          "point": "古代散文中的情感表达：至情至性、以情动人",
+          "pages": "72-82"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u3.k3",
+          "point": "借事说理的写法（托传寓理、实地考察）",
+          "pages": "83-88"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u3.k4",
+          "point": "文言知识：古代文化常识（谦敬辞、官职称谓）",
+          "pages": "72-88"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u3.k5",
+          "point": "文言知识：一词多义与偏义复词",
+          "pages": "72-88"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u3.k6",
+          "point": "文言知识：虚词“以”“而”“其”的辨析",
+          "pages": "72-88"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u3.k7",
+          "point": "骈散结合与韵文形式的辞赋特点",
+          "pages": "77-82"
+        }
+      ],
+      "texts": [
+        {
+          "title": "陈情表",
+          "author": "李密",
+          "type": "文言文（表）",
+          "page": 72
+        },
+        {
+          "title": "项脊轩志",
+          "author": "归有光",
+          "type": "文言文（散文）（自读）",
+          "page": 74
+        },
+        {
+          "title": "兰亭集序",
+          "author": "王羲之",
+          "type": "文言文（序）",
+          "page": 77
+        },
+        {
+          "title": "归去来兮辞并序",
+          "author": "陶渊明",
+          "type": "文言文（辞赋）",
+          "page": 79
+        },
+        {
+          "title": "种树郭橐驼传",
+          "author": "柳宗元",
+          "type": "文言文（传）（自读）",
+          "page": 83
+        },
+        {
+          "title": "石钟山记",
+          "author": "苏轼",
+          "type": "文言文（游记/考辨）（自读）",
+          "page": 86
+        },
+        {
+          "title": "单元研习任务",
+          "author": "",
+          "type": "单元研习任务",
+          "page": 89
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "第四单元",
+      "book_pages": "91-114",
+      "knowledge": [
+        {
+          "code": "chinese.sh-x3.v1.u4.k1",
+          "point": "学习任务群：科学与文化论著研习",
+          "pages": "91-114"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u4.k2",
+          "point": "科学论著的证据与推理",
+          "pages": "92-97"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u4.k3",
+          "point": "科普作品中生动的比喻与类比",
+          "pages": "98-104"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u4.k4",
+          "point": "科学史中观点更替与科学精神",
+          "pages": "105-112"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u4.k5",
+          "point": "提取关键信息，梳理概念与论证思路",
+          "pages": "92-112"
+        }
+      ],
+      "texts": [
+        {
+          "title": "自然选择的证明",
+          "author": "达尔文",
+          "type": "科学著作（节选）",
+          "page": 92
+        },
+        {
+          "title": "宇宙的边疆",
+          "author": "卡尔·萨根",
+          "type": "科普作品（自读）",
+          "page": 98
+        },
+        {
+          "title": "天文学上的旷世之争",
+          "author": "关增建",
+          "type": "科学史论文（自读）",
+          "page": 105
+        },
+        {
+          "title": "单元研习任务",
+          "author": "",
+          "type": "单元研习任务",
+          "page": 113
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "古诗词诵读",
+      "book_pages": "115-121",
+      "knowledge": [
+        {
+          "code": "chinese.sh-x3.v1.u5.k1",
+          "point": "诵读中体会古典诗歌的音韵与节奏",
+          "pages": "115-118"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u5.k2",
+          "point": "借景抒怀与仕途感慨",
+          "pages": "115-118"
+        },
+        {
+          "code": "chinese.sh-x3.v1.u5.k3",
+          "point": "七律的对仗与炼字",
+          "pages": "116-118"
+        }
+      ],
+      "texts": [
+        {
+          "title": "拟行路难（其四）",
+          "author": "鲍照",
+          "type": "古诗词诵读",
+          "page": 115
+        },
+        {
+          "title": "客至",
+          "author": "杜甫",
+          "type": "古诗词诵读",
+          "page": 116
+        },
+        {
+          "title": "登快阁",
+          "author": "黄庭坚",
+          "type": "古诗词诵读",
+          "page": 117
+        },
+        {
+          "title": "临安春雨初霁",
+          "author": "陆游",
+          "type": "古诗词诵读",
+          "page": 118
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "古典诗歌体式与源流梳理（诗经—楚辞—乐府—唐诗—宋词）适合做“时间轴归位”玩法，现有玩法无时间轴题型。",
+    "现当代作家作品专题研习、科学论著研习均需研究性写作，现有玩法无法评价。",
+    "古代文化常识与偏义复词可复用 match_page 做配对，但需新增高中文言题库与难度分层。"
+  ],
+  "notes": [
+    "偏移核对：目录 P2《氓》对应 PDF 第 7 页，偏移 5 与 README 一致。",
+    "本册目录无整本书阅读单元。",
+    "高中无字词表，不列 lessons；“学习任务群”名称写入每单元第一条知识点，为整理时据课程标准归纳。古诗词诵读作为最后一个单元记录。"
+  ]
+}

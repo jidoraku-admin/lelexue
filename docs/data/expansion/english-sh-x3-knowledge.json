@@ -1,0 +1,1869 @@
+{
+  "key": "english-sh-x3",
+  "subject": "english",
+  "volume": "选择性必修第三册",
+  "stage": "高中",
+  "source": {
+    "file": "高中_英语_人教版_全学段_普通高中教科书·英语选择性必修_第三册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "普通高中现行版",
+    "pdf_pages": 130,
+    "page_offset": 7
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit 1 Art",
+      "theme": "艺术",
+      "book_pages": "1-12",
+      "sections": [
+        {
+          "name": "Reading and Thinking",
+          "page": 2,
+          "content": "A Short History of Western Painting（Identify change）"
+        },
+        {
+          "name": "Learning About Language",
+          "page": 4,
+          "content": "Build up your vocabulary（P4）；Useful structures（P5）：Infinitives (2) as the predicative"
+        },
+        {
+          "name": "Using Language（听说）",
+          "page": 6,
+          "content": "An ink wash animation film（Listen for signpost markers；Making a presentation）"
+        },
+        {
+          "name": "Using Language（读写）",
+          "page": 8,
+          "content": "Ancient Chinese Art on Show（写作：An announcement for an art exhibition）"
+        },
+        {
+          "name": "Assessing Your Progress",
+          "page": 10,
+          "content": ""
+        },
+        {
+          "name": "*Project",
+          "page": 11,
+          "content": "Do a talk show about an artist"
+        },
+        {
+          "name": "*Video Time",
+          "page": 12,
+          "content": "Qingming Shang He Tu"
+        }
+      ],
+      "knowledge": [
+        {
+          "code": "english.sh-x3.v1.u1.k1",
+          "point": "梳理西方绘画风格的演变",
+          "pages": "2-3"
+        },
+        {
+          "code": "english.sh-x3.v1.u1.k2",
+          "point": "用不定式作表语说明目的与计划",
+          "pages": "5"
+        },
+        {
+          "code": "english.sh-x3.v1.u1.k3",
+          "point": "借助标示语听懂讲解并做展示",
+          "pages": "6-7"
+        },
+        {
+          "code": "english.sh-x3.v1.u1.k4",
+          "point": "写艺术展览通知：时间地点与亮点",
+          "pages": "8-9"
+        },
+        {
+          "code": "english.sh-x3.v1.u1.k5",
+          "point": "角色扮演采访艺术家的脱口秀",
+          "pages": "11"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "precise",
+          "zh": "adj. 准确的；精确的"
+        },
+        {
+          "word": "precisely",
+          "zh": "adv. 准确地；精确地；的确如此"
+        },
+        {
+          "word": "Christianity",
+          "zh": "n. 基督教"
+        },
+        {
+          "word": "realistic",
+          "zh": "adj. 现实的；逼真的"
+        },
+        {
+          "word": "realism",
+          "zh": "n. 逼真；现实主义；务实作风"
+        },
+        {
+          "word": "realist",
+          "zh": "n. 现实主义画家（或作家等）；现实主义者"
+        },
+        {
+          "word": "primitive",
+          "zh": "adj. 发展水平低的；原始的；远古的 n. 文艺复兴前的艺术家（或作品）"
+        },
+        {
+          "word": "two-dimensional",
+          "zh": "adj. 二维的"
+        },
+        {
+          "word": "dimension",
+          "zh": "n. 维；规模；范围"
+        },
+        {
+          "word": "in particular",
+          "zh": "尤其；特别"
+        },
+        {
+          "word": "set apart from",
+          "zh": "使与众不同；使突出；使优于……"
+        },
+        {
+          "word": "humanistic",
+          "zh": "adj. 人文主义的"
+        },
+        {
+          "word": "humanity",
+          "zh": "n. 人性；人道；（统称）人类"
+        },
+        {
+          "word": "breakthrough",
+          "zh": "n. 重大进展；突破"
+        },
+        {
+          "word": "influential",
+          "zh": "adj. 有很大影响力的；有支配力的"
+        },
+        {
+          "word": "reputation",
+          "zh": "n. 名誉；名声"
+        },
+        {
+          "word": "noble",
+          "zh": "n. 贵族成员；出身高贵的人 adj. 崇高的；宏伟的；高贵的"
+        },
+        {
+          "word": "rank",
+          "zh": "n. 地位；级别；行列 vt. & vi. 把……分等级；使排成行"
+        },
+        {
+          "word": "purchase",
+          "zh": "vt. 购买；采购 n. 购买；购买的东西"
+        },
+        {
+          "word": "mythology",
+          "zh": "n. 神话；虚幻的想法"
+        },
+        {
+          "word": "client",
+          "zh": "n. 委托人；当事人；客户"
+        },
+        {
+          "word": "photography",
+          "zh": "n. 照相术；摄影"
+        },
+        {
+          "word": "Impressionism",
+          "zh": "n. 印象主义；印象派（绘画风格）"
+        },
+        {
+          "word": "emerge",
+          "zh": "vi. & vt. 出现；浮现；暴露"
+        },
+        {
+          "word": "sunrise",
+          "zh": "n. 日出"
+        },
+        {
+          "word": "convey",
+          "zh": "vt. 表达；传递（思想、感情等）；传送"
+        },
+        {
+          "word": "subjective",
+          "zh": "adj. 主观的"
+        },
+        {
+          "word": "outer",
+          "zh": "adj. 外表的；外边的；外围的"
+        },
+        {
+          "word": "subsequent",
+          "zh": "adj. 随后的；后来的；之后的"
+        },
+        {
+          "word": "Cubism",
+          "zh": "n. 立体主义；立体派"
+        },
+        {
+          "word": "fond",
+          "zh": "adj. 喜爱"
+        },
+        {
+          "word": "be fond of",
+          "zh": "喜爱；喜欢"
+        },
+        {
+          "word": "fine art (also fine arts)",
+          "zh": "美术（尤指绘画和雕塑）"
+        },
+        {
+          "word": "sculpture",
+          "zh": "n. 雕像；雕刻品；雕刻术"
+        },
+        {
+          "word": "sculptor",
+          "zh": "n. 雕刻家；雕塑家"
+        },
+        {
+          "word": "visual",
+          "zh": "adj. 视觉的；视力的"
+        },
+        {
+          "word": "water lily",
+          "zh": "睡莲"
+        },
+        {
+          "word": "pond",
+          "zh": "n. 池塘；水池"
+        },
+        {
+          "word": "arched",
+          "zh": "adj. 拱形的；弓形的"
+        },
+        {
+          "word": "arch",
+          "zh": "vt. & vi. 呈弧形横跨；（使）成弓形 n. 拱；拱形结构；拱门"
+        },
+        {
+          "word": "investment",
+          "zh": "n. 投资额；投资；（时间、精力的）投入"
+        },
+        {
+          "word": "bride",
+          "zh": "n. 新娘"
+        },
+        {
+          "word": "permanent",
+          "zh": "adj. 永久的；永恒的；长久的"
+        },
+        {
+          "word": "memorial",
+          "zh": "n. 纪念碑（或像等）；纪念物；纪念品 adj. 纪念的；悼念的"
+        },
+        {
+          "word": "humble",
+          "zh": "adj. 谦逊的；虚心的；卑微的"
+        },
+        {
+          "word": "criticise (NAmE -ize)",
+          "zh": "vi. & vt. 批评；指责；评价"
+        },
+        {
+          "word": "criticism",
+          "zh": "n. 批评；指责；评论"
+        },
+        {
+          "word": "representative",
+          "zh": "adj. 典型的；有代表性的 n. 代表"
+        },
+        {
+          "word": "ink",
+          "zh": "n. 墨水；墨汁；油墨"
+        },
+        {
+          "word": "animation",
+          "zh": "n. （电脑、录像）动画制作； 动画片"
+        },
+        {
+          "word": "frame",
+          "zh": "n. 画面；框架 vt. 给……镶框；陷害"
+        },
+        {
+          "word": "symphony",
+          "zh": "n. 交响乐；交响曲"
+        },
+        {
+          "word": "decline",
+          "zh": "n. （数量、价格、质量等的）减少；下降；衰落 vi. & vt. 减少；下降；衰落；谢绝"
+        },
+        {
+          "word": "exhibition",
+          "zh": "n. 展览；（技能、感情或行为的）表演"
+        },
+        {
+          "word": "bronze",
+          "zh": "n. 青铜；深红褐色 adj. 青铜色的；深红褐色的"
+        },
+        {
+          "word": "ceramic",
+          "zh": "n. 陶瓷制品；制陶艺术"
+        },
+        {
+          "word": "vase",
+          "zh": "n. 花瓶；装饰瓶"
+        },
+        {
+          "word": "artistic",
+          "zh": "adj. 艺术的；艺术家的"
+        },
+        {
+          "word": "entry",
+          "zh": "n. 加入；进入；参与"
+        },
+        {
+          "word": "civil",
+          "zh": "adj. 国民的；民用的；民事的"
+        },
+        {
+          "word": "recognition",
+          "zh": "n. 承认；认出；赞誉"
+        },
+        {
+          "word": "Buddhist",
+          "zh": "adj. 佛教的 n. 佛教徒"
+        },
+        {
+          "word": "Buddhism",
+          "zh": "n. 佛教"
+        },
+        {
+          "word": "expansion",
+          "zh": "n. 扩张；扩展；扩大"
+        },
+        {
+          "word": "bring … to life",
+          "zh": "赋予……生命；使……鲜活起来"
+        },
+        {
+          "word": "guarantee",
+          "zh": "vt. 保证；确保；肯定……必然发生 n. 保证；保修单；担保物"
+        },
+        {
+          "word": "contemporary",
+          "zh": "adj. 当代的；现代的；属同时期的 n. 同代人；同辈人"
+        },
+        {
+          "word": "worthy",
+          "zh": "adj. 值得……的；有价值的"
+        },
+        {
+          "word": "be worthy of",
+          "zh": "值得"
+        },
+        {
+          "word": "The Middle Ages",
+          "zh": "中世纪"
+        },
+        {
+          "word": "Giotto di Bondone",
+          "zh": "乔托·迪·邦多纳（意大利画家、雕刻家、建筑师）"
+        },
+        {
+          "word": "the Renaissance",
+          "zh": "文艺复兴（时期）"
+        },
+        {
+          "word": "Masaccio",
+          "zh": "马萨乔（意大利现实主义画家）"
+        },
+        {
+          "word": "Leonardo da Vinci",
+          "zh": "莱昂纳多·达·芬奇（意大利艺术家、学者、发明家）"
+        },
+        {
+          "word": "Michelangelo",
+          "zh": "米开朗琪罗（意大利雕塑家、画家、建筑师、诗人）"
+        },
+        {
+          "word": "Raphael",
+          "zh": "拉斐尔（意大利画家）"
+        },
+        {
+          "word": "Rembrandt",
+          "zh": "伦勃朗（荷兰画家）"
+        },
+        {
+          "word": "Claude Monet",
+          "zh": "克劳德·莫奈（法国印象派画家）"
+        },
+        {
+          "word": "Renoir",
+          "zh": "雷诺阿（法国印象派画家）"
+        },
+        {
+          "word": "Picasso",
+          "zh": "毕加索（西班牙画家、雕塑家）"
+        },
+        {
+          "word": "Giverny",
+          "zh": "吉维尼（法国小镇）"
+        },
+        {
+          "word": "Tadpoles Searching for Mother",
+          "zh": "《小蝌蚪找妈妈》"
+        },
+        {
+          "word": "The Cowboy’s Flute",
+          "zh": "《牧笛》"
+        },
+        {
+          "word": "Feeling from Mountain and Water",
+          "zh": "《山水情》"
+        },
+        {
+          "word": "Clearing After Snow on a Mountain Pass",
+          "zh": "《函关雪霁图》（明代画家唐寅画作）"
+        }
+      ],
+      "patterns": [
+        "First of all, ... / Next, ... / To sum up, ...",
+        "Our aim is to ... / The goal is to ...（不定式作表语）",
+        "The exhibition will be held at ... from ... to ...",
+        "... is regarded as ...",
+        "This painting shows ..."
+      ],
+      "topics": [
+        "西方绘画史",
+        "中国水墨动画",
+        "中国古代艺术展",
+        "艺术家"
+      ],
+      "grammar": [
+        "不定式（二）作表语"
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit 2 Healthy Lifestyle",
+      "theme": "健康生活",
+      "book_pages": "13-24",
+      "sections": [
+        {
+          "name": "Reading and Thinking",
+          "page": 14,
+          "content": "Habits for a Healthy Lifestyle（Find the main idea of a paragraph）"
+        },
+        {
+          "name": "Learning About Language",
+          "page": 16,
+          "content": "Build up your vocabulary（P16）；Useful structures（P17）：Infinitives (3) as the subject"
+        },
+        {
+          "name": "Using Language（听说）",
+          "page": 18,
+          "content": "Breaking and building habits（Distinguish facts from opinions；Asking for and giving advice；Accepting and refusing advice）"
+        },
+        {
+          "name": "Using Language（读写）",
+          "page": 20,
+          "content": "Letters to the Editor（写作：A letter to the editor）"
+        },
+        {
+          "name": "Assessing Your Progress",
+          "page": 22,
+          "content": ""
+        },
+        {
+          "name": "*Project",
+          "page": 23,
+          "content": "Do a health survey"
+        },
+        {
+          "name": "*Video Time",
+          "page": 24,
+          "content": "Did Laughter Evolve to Make Us Healthy?"
+        }
+      ],
+      "knowledge": [
+        {
+          "code": "english.sh-x3.v1.u2.k1",
+          "point": "概括段落大意理解习惯形成机制",
+          "pages": "14-15"
+        },
+        {
+          "code": "english.sh-x3.v1.u2.k2",
+          "point": "用不定式作主语及 it 作形式主语",
+          "pages": "17"
+        },
+        {
+          "code": "english.sh-x3.v1.u2.k3",
+          "point": "区分事实与观点，给出与回应建议",
+          "pages": "18-19"
+        },
+        {
+          "code": "english.sh-x3.v1.u2.k4",
+          "point": "给编辑写信谈改变生活方式",
+          "pages": "20-21"
+        },
+        {
+          "code": "english.sh-x3.v1.u2.k5",
+          "point": "设计并完成健康调查",
+          "pages": "23"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "tobacco",
+          "zh": "n. 烟草；烟叶"
+        },
+        {
+          "word": "alcohol",
+          "zh": "n. 酒；酒精"
+        },
+        {
+          "word": "abuse",
+          "zh": "n. 滥用；虐待；辱骂 vt. 滥用；虐待；辱骂"
+        },
+        {
+          "word": "physical",
+          "zh": "adj. 身体的；客观存在的；物理学的"
+        },
+        {
+          "word": "dominate",
+          "zh": "vt. & vi. 支配；控制；占有优势"
+        },
+        {
+          "word": "repeatedly",
+          "zh": "adv. 重复地"
+        },
+        {
+          "word": "psychology",
+          "zh": "n. 心理学；心理；心理影响"
+        },
+        {
+          "word": "cue",
+          "zh": "n. 提示；暗示；信号 vt. 给（某人）暗示（或提示）"
+        },
+        {
+          "word": "in response to",
+          "zh": "回答；答复"
+        },
+        {
+          "word": "reward",
+          "zh": "n. 回报；奖励；报酬 vt. 奖励；奖赏；给以报酬"
+        },
+        {
+          "word": "rely",
+          "zh": "vi. 依赖；依靠；信赖"
+        },
+        {
+          "word": "rely on",
+          "zh": "依赖；依靠；信赖"
+        },
+        {
+          "word": "facilitate",
+          "zh": "vt. 促进；促使；使便利"
+        },
+        {
+          "word": "examine",
+          "zh": "vt. （仔细）检查；审查；测验"
+        },
+        {
+          "word": "negative",
+          "zh": "adj. 消极的；有害的；否定的"
+        },
+        {
+          "word": "escalator",
+          "zh": "n. 自动扶梯；滚梯"
+        },
+        {
+          "word": "straight away",
+          "zh": "立即；马上"
+        },
+        {
+          "word": "pessimistic",
+          "zh": "adj. 悲观的；悲观主义的"
+        },
+        {
+          "word": "discipline",
+          "zh": "n. 自制力；纪律；学科 vt. 自我控制；管教；处罚"
+        },
+        {
+          "word": "pill",
+          "zh": "n. 药丸；药片"
+        },
+        {
+          "word": "delete",
+          "zh": "v. 删去；删除"
+        },
+        {
+          "word": "decide on",
+          "zh": "决定；选定"
+        },
+        {
+          "word": "make up one’s mind",
+          "zh": "下定决心"
+        },
+        {
+          "word": "compose",
+          "zh": "vt. & vi. 组成；作曲；撰写"
+        },
+        {
+          "word": "be composed of",
+          "zh": "由……组成（或构成）的"
+        },
+        {
+          "word": "surgeon",
+          "zh": "n. 外科医生"
+        },
+        {
+          "word": "surgery",
+          "zh": "n. 外科手术；外科学"
+        },
+        {
+          "word": "liberation",
+          "zh": "n. 解放；摆脱"
+        },
+        {
+          "word": "shave",
+          "zh": "vi., vt. & n. 剃（须发）；刮脸"
+        },
+        {
+          "word": "shave off",
+          "zh": "剃掉；刮去"
+        },
+        {
+          "word": "beard",
+          "zh": "n. 胡须；络腮胡子"
+        },
+        {
+          "word": "disturb",
+          "zh": "vt. 打扰；搅乱；使烦恼"
+        },
+        {
+          "word": "cigarette",
+          "zh": "n. 香烟；卷烟"
+        },
+        {
+          "word": "specialist",
+          "zh": "n. 专科医生；专家"
+        },
+        {
+          "word": "consultant",
+          "zh": "n. 顾问；高级顾问医师"
+        },
+        {
+          "word": "drug",
+          "zh": "n. 毒品；药物"
+        },
+        {
+          "word": "skip",
+          "zh": "vt. 跳过；不参加；悄悄溜走 vi. 蹦蹦跳跳地走；跳绳 n. 蹦跳"
+        },
+        {
+          "word": "dizzy",
+          "zh": "adj. 头晕目眩的"
+        },
+        {
+          "word": "flu",
+          "zh": "n. 流感"
+        },
+        {
+          "word": "stimulate",
+          "zh": "vt. 激发；促进；刺激"
+        },
+        {
+          "word": "dentist",
+          "zh": "n. 牙科医生"
+        },
+        {
+          "word": "sugary",
+          "zh": "adj. 含糖的；甜的"
+        },
+        {
+          "word": "nut",
+          "zh": "n. 坚果"
+        },
+        {
+          "word": "skateboard",
+          "zh": "n. 滑板 vi. 滑滑板"
+        },
+        {
+          "word": "dynamic",
+          "zh": "adj. 充满活力的；精力充沛的；动态的"
+        },
+        {
+          "word": "stressed out",
+          "zh": "焦虑不安；心力交瘁"
+        },
+        {
+          "word": "worn out",
+          "zh": "筋疲力尽的；疲惫的"
+        },
+        {
+          "word": "bowling",
+          "zh": "n. 保龄球运动"
+        },
+        {
+          "word": "comedy",
+          "zh": "n. 喜剧；喜剧片；滑稽节目"
+        },
+        {
+          "word": "monthly",
+          "zh": "adv. & adj. 每月；每月一次的 n. 月刊"
+        },
+        {
+          "word": "enhance",
+          "zh": "vt. 提高；增强；增进"
+        },
+        {
+          "word": "refresh",
+          "zh": "vt. 使恢复精力；使凉爽；刷新"
+        },
+        {
+          "word": "absorb",
+          "zh": "vt. 吸引全部注意力；吸收"
+        },
+        {
+          "word": "Aristotle",
+          "zh": "亚里士多德（古希腊哲学家）"
+        },
+        {
+          "word": "People’s Liberation Army (PLA)",
+          "zh": "中国人民解放军"
+        }
+      ],
+      "patterns": [
+        "You'd better ... / Why don't you ...?",
+        "Thanks, I'll try that. / I'm afraid that won't work for me.",
+        "To do ... is ... / It is ... to do ...",
+        "I'm writing to ...",
+        "The cue—routine—reward loop ..."
+      ],
+      "topics": [
+        "习惯的养成",
+        "戒除坏习惯",
+        "压力管理",
+        "健康调查"
+      ],
+      "grammar": [
+        "不定式（三）作主语；it 作形式主语"
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit 3 Environmental Protection",
+      "theme": "环境保护",
+      "book_pages": "25-36",
+      "sections": [
+        {
+          "name": "Reading and Thinking",
+          "page": 26,
+          "content": "Climate Change Requires the World's Attention（Draw a diagram）"
+        },
+        {
+          "name": "Learning About Language",
+          "page": 28,
+          "content": "Build up your vocabulary（P28）；Useful structures（P29）：Direct speech & indirect speech"
+        },
+        {
+          "name": "Using Language（听说）",
+          "page": 30,
+          "content": "Talking about air pollution（Summarise information；Referring to common knowledge）"
+        },
+        {
+          "name": "Using Language（读写）",
+          "page": 32,
+          "content": "Reducing Water Pollution in the Li River（写作：A report on an environmental issue）"
+        },
+        {
+          "name": "Assessing Your Progress",
+          "page": 34,
+          "content": ""
+        },
+        {
+          "name": "*Project",
+          "page": 35,
+          "content": "Prepare an environmental proposal"
+        },
+        {
+          "name": "*Video Time",
+          "page": 36,
+          "content": "Green School in Uruguay"
+        }
+      ],
+      "knowledge": [
+        {
+          "code": "english.sh-x3.v1.u3.k1",
+          "point": "画图理解温室效应的因果链",
+          "pages": "26-27"
+        },
+        {
+          "code": "english.sh-x3.v1.u3.k2",
+          "point": "将直接引语转换为间接引语",
+          "pages": "29"
+        },
+        {
+          "code": "english.sh-x3.v1.u3.k3",
+          "point": "概括听力信息并引用常识发表看法",
+          "pages": "30-31"
+        },
+        {
+          "code": "english.sh-x3.v1.u3.k4",
+          "point": "写环境问题报告：问题、措施、成效",
+          "pages": "32-33"
+        },
+        {
+          "code": "english.sh-x3.v1.u3.k5",
+          "point": "分组提出一份环保方案",
+          "pages": "35"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "graph",
+          "zh": "n. 图；图表；曲线图"
+        },
+        {
+          "word": "emission",
+          "zh": "n. 排放物；散发物；排放"
+        },
+        {
+          "word": "starve",
+          "zh": "vi. & vt. （使）挨饿；饿死"
+        },
+        {
+          "word": "seal",
+          "zh": "n. 海豹"
+        },
+        {
+          "word": "ecology",
+          "zh": "n. 生态；生态学"
+        },
+        {
+          "word": "release",
+          "zh": "vt. & n. 排放；释放；发布"
+        },
+        {
+          "word": "methane",
+          "zh": "n. 甲烷；沼气"
+        },
+        {
+          "word": "carbon",
+          "zh": "n. 碳"
+        },
+        {
+          "word": "dioxide",
+          "zh": "n. 二氧化物"
+        },
+        {
+          "word": "carbon dioxide",
+          "zh": "二氧化碳"
+        },
+        {
+          "word": "habitable",
+          "zh": "adj. 适合居住的"
+        },
+        {
+          "word": "sustain",
+          "zh": "vt. 维持；遭受；承受住"
+        },
+        {
+          "word": "sustainable",
+          "zh": "adj. 可持续的；合理利用的"
+        },
+        {
+          "word": "fossil",
+          "zh": "n. 化石"
+        },
+        {
+          "word": "fuel",
+          "zh": "n. 燃料；刺激性言行"
+        },
+        {
+          "word": "fossil fuel",
+          "zh": "化石燃料（如煤或石油）"
+        },
+        {
+          "word": "comprehensive",
+          "zh": "adj. 全部的；所有的；详尽的"
+        },
+        {
+          "word": "worldwide",
+          "zh": "adv. 遍及全球地 adj. 世界各地的；影响全世界的"
+        },
+        {
+          "word": "trend",
+          "zh": "n. 趋势；趋向；动向"
+        },
+        {
+          "word": "frequently",
+          "zh": "adv. 频繁地；经常"
+        },
+        {
+          "word": "broadcast",
+          "zh": "vt. & vi. （broadcast, broadcast） 播送；广播； 传播 n. 广播节目；电视节目"
+        },
+        {
+          "word": "policy",
+          "zh": "n. 政策；方针；原则"
+        },
+        {
+          "word": "footprint",
+          "zh": "n. 足迹；（某物所占的）空间量；面积"
+        },
+        {
+          "word": "restrict",
+          "zh": "vt. 限制；限定；束缚"
+        },
+        {
+          "word": "restriction",
+          "zh": "n. 限制规定；限制法规；约束"
+        },
+        {
+          "word": "seize",
+          "zh": "vt. 抓住；夺取；控制"
+        },
+        {
+          "word": "basin",
+          "zh": "n. 流域；盆地；盆"
+        },
+        {
+          "word": "penguin",
+          "zh": "n. 企鹅"
+        },
+        {
+          "word": "reform",
+          "zh": "vi. & vt. 改革；（使）改正；改造 n. 改革；变革；改良"
+        },
+        {
+          "word": "undergo",
+          "zh": "vt. （underwent, undergone） 经历；经受（变化、不快等）"
+        },
+        {
+          "word": "implement",
+          "zh": "vt. 使生效；贯彻；执行"
+        },
+        {
+          "word": "harmonious",
+          "zh": "adj. 和谐的"
+        },
+        {
+          "word": "moderate",
+          "zh": "adj. 适度的；中等的；温和的 vi. & vt. 缓和；使适中"
+        },
+        {
+          "word": "submit",
+          "zh": "vt. & vi. 提交；呈递；屈服"
+        },
+        {
+          "word": "annual",
+          "zh": "adj. 每年的；一年的 n. 年刊；年鉴"
+        },
+        {
+          "word": "tropical",
+          "zh": "adj. 热带的；来自热带的"
+        },
+        {
+          "word": "chaos",
+          "zh": "n. 混乱；杂乱；紊乱"
+        },
+        {
+          "word": "on behalf of",
+          "zh": "代表（代替）某人"
+        },
+        {
+          "word": "nuclear",
+          "zh": "adj. 原子能的；核能的；原子核的"
+        },
+        {
+          "word": "sensitive",
+          "zh": "adj. 敏感的；善解人意的；灵敏的"
+        },
+        {
+          "word": "jungle",
+          "zh": "n. （热带）丛林；密林"
+        },
+        {
+          "word": "smog",
+          "zh": "n. 烟雾（烟与雾混合的空气污染物）"
+        },
+        {
+          "word": "originate",
+          "zh": "vi. & vt. 起源；发源；创立"
+        },
+        {
+          "word": "volume",
+          "zh": "n. 量；体积；（成套书籍中的）一卷"
+        },
+        {
+          "word": "garbage",
+          "zh": "n. 垃圾；废物"
+        },
+        {
+          "word": "enterprise",
+          "zh": "n. 公司；企业；事业"
+        },
+        {
+          "word": "restore",
+          "zh": "vt. 恢复；使复原；修复"
+        },
+        {
+          "word": "conservation",
+          "zh": "n. （对环境、文物等）保护；保持"
+        },
+        {
+          "word": "dozen",
+          "zh": "n. （一）打；十二个"
+        },
+        {
+          "word": "dozens of",
+          "zh": "许多；很多"
+        },
+        {
+          "word": "regulation",
+          "zh": "n. 章程；规章制度"
+        },
+        {
+          "word": "disposal",
+          "zh": "n. 去掉；清除；处理"
+        },
+        {
+          "word": "inspection",
+          "zh": "n. 检查；查看；视察"
+        },
+        {
+          "word": "fine",
+          "zh": "vt. 对……处以罚款"
+        },
+        {
+          "word": "campaign",
+          "zh": "n. 运动；战役 vi. & vt. 参加运动；领导运动"
+        },
+        {
+          "word": "waterway",
+          "zh": "n. 水道；航道"
+        },
+        {
+          "word": "tolerate",
+          "zh": "vt. 忍受；包容；容许"
+        },
+        {
+          "word": "agenda",
+          "zh": "n. 议程表；议事日程"
+        },
+        {
+          "word": "Norway",
+          "zh": "挪威（北欧国家）"
+        },
+        {
+          "word": "Svalbard",
+          "zh": "斯瓦尔巴群岛（挪威）"
+        },
+        {
+          "word": "Hurricane Katrina",
+          "zh": "飓风卡特里娜"
+        }
+      ],
+      "patterns": [
+        "As we all know, ... / It is common knowledge that ...",
+        "He said (that) ... / She asked whether ...",
+        "The main cause of ... is ...",
+        "Measures have been taken to ...",
+        "As a result, ..."
+      ],
+      "topics": [
+        "气候变化",
+        "空气污染",
+        "漓江治理",
+        "环保倡议"
+      ],
+      "grammar": [
+        "直接引语与间接引语（时态、人称、时间地点的变化）"
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit 4 Adversity and Courage",
+      "theme": "逆境与勇气",
+      "book_pages": "37-48",
+      "sections": [
+        {
+          "name": "Reading and Thinking",
+          "page": 38,
+          "content": "A Successful Failure（Infer character traits and emotions）"
+        },
+        {
+          "name": "Learning About Language",
+          "page": 40,
+          "content": "Build up your vocabulary（P40）；Useful structures（P41）：The present perfect continuous tense；Review of tenses"
+        },
+        {
+          "name": "Using Language（听说）",
+          "page": 42,
+          "content": "The rescue（Identify cause and effect；Exploring options）"
+        },
+        {
+          "name": "Using Language（读写）",
+          "page": 44,
+          "content": "The Reward for Perseverance（写作：An essay about Shackleton and his men on Endurance）"
+        },
+        {
+          "name": "Assessing Your Progress",
+          "page": 46,
+          "content": ""
+        },
+        {
+          "name": "*Project",
+          "page": 47,
+          "content": "Give a report on people who persevere"
+        },
+        {
+          "name": "*Video Time",
+          "page": 48,
+          "content": "Antarctic Challenge"
+        }
+      ],
+      "knowledge": [
+        {
+          "code": "english.sh-x3.v1.u4.k1",
+          "point": "推断人物性格与情感变化",
+          "pages": "38-39"
+        },
+        {
+          "code": "english.sh-x3.v1.u4.k2",
+          "point": "用现在完成进行时并复习各时态",
+          "pages": "41"
+        },
+        {
+          "code": "english.sh-x3.v1.u4.k3",
+          "point": "理清因果并讨论可选方案",
+          "pages": "42-43"
+        },
+        {
+          "code": "english.sh-x3.v1.u4.k4",
+          "point": "结合日记与回忆录写人物评论文章",
+          "pages": "44-45"
+        },
+        {
+          "code": "english.sh-x3.v1.u4.k5",
+          "point": "报告逆境中坚持的人物",
+          "pages": "47"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "adversity",
+          "zh": "n. 困境；逆境"
+        },
+        {
+          "word": "wage",
+          "zh": "n. 工资"
+        },
+        {
+          "word": "bitter",
+          "zh": "adj. 严寒的；激烈而不愉快的；味苦的"
+        },
+        {
+          "word": "expedition",
+          "zh": "n. 探险；远征；探险队"
+        },
+        {
+          "word": "endurance",
+          "zh": "n. 忍耐力；耐久力"
+        },
+        {
+          "word": "vigour (NAmE vigor)",
+          "zh": "n. 精力；力量；活力"
+        },
+        {
+          "word": "turn sb down",
+          "zh": "拒绝（某人）"
+        },
+        {
+          "word": "qualified",
+          "zh": "adj. 符合资格；具备……的知识（或技能、学历等）"
+        },
+        {
+          "word": "enthusiastic",
+          "zh": "adj. 热情的；热心的"
+        },
+        {
+          "word": "aboard",
+          "zh": "adv. & prep. 上（船、飞机、公共汽车等）"
+        },
+        {
+          "word": "cupboard",
+          "zh": "n. 橱柜；壁橱；衣柜"
+        },
+        {
+          "word": "assign",
+          "zh": "vt. 分派；布置；分配"
+        },
+        {
+          "word": "steward",
+          "zh": "n. （轮船、飞机或火车上的）乘务员；服务员"
+        },
+        {
+          "word": "envy",
+          "zh": "n. & vt. 羡慕；妒忌"
+        },
+        {
+          "word": "crush",
+          "zh": "vt. 毁坏；压坏；压碎 n. 拥挤的人群"
+        },
+        {
+          "word": "sink",
+          "zh": "vi. （sank or sunk , sunk） 沉没；下沉；下降 vt. 使下沉；使沉没"
+        },
+        {
+          "word": "abandon",
+          "zh": "vt. 舍弃；抛弃；放弃"
+        },
+        {
+          "word": "stove",
+          "zh": "n. 炉具；厨房灶具"
+        },
+        {
+          "word": "blanket",
+          "zh": "n. 毯子"
+        },
+        {
+          "word": "belongings",
+          "zh": "n. ［pl.］ 财物；动产"
+        },
+        {
+          "word": "banjo",
+          "zh": "n. 班卓琴（乐器）"
+        },
+        {
+          "word": "miserable",
+          "zh": "adj. 痛苦的；令人难受的"
+        },
+        {
+          "word": "voyage",
+          "zh": "n. & vi. 航海；航行"
+        },
+        {
+          "word": "navy",
+          "zh": "n. 海军；海军部队"
+        },
+        {
+          "word": "decent",
+          "zh": "adj. 相当不错的；正派的；得体的"
+        },
+        {
+          "word": "cosy (NAmE cozy)",
+          "zh": "adj. 温馨的；舒适的"
+        },
+        {
+          "word": "selfish",
+          "zh": "adj. 自私的"
+        },
+        {
+          "word": "good/bad-tempered",
+          "zh": "adj. 脾气好的/坏的"
+        },
+        {
+          "word": "genuine",
+          "zh": "adj. 真正的；真诚的；可信赖的"
+        },
+        {
+          "word": "perseverance",
+          "zh": "n. 毅力；韧性；不屈不挠的精神"
+        },
+        {
+          "word": "persevere",
+          "zh": "vi. 坚持；孜孜以求"
+        },
+        {
+          "word": "resolve",
+          "zh": "vi. & vt. 决定；决心；解决（问题或困难） n. 决心；坚定的信念"
+        },
+        {
+          "word": "resolution",
+          "zh": "n. 决议；解决；坚定"
+        },
+        {
+          "word": "crew",
+          "zh": "n. （轮船、飞机等上面的）全体工作人员； 专业团队；一群人"
+        },
+        {
+          "word": "cruel",
+          "zh": "adj. 残酷的；残忍的；冷酷的"
+        },
+        {
+          "word": "thorough",
+          "zh": "adj. 深入的；彻底的；细致的"
+        },
+        {
+          "word": "furniture",
+          "zh": "n. 家具"
+        },
+        {
+          "word": "unfortunately",
+          "zh": "adv. 不幸地； 遗憾地"
+        },
+        {
+          "word": "fortunately",
+          "zh": "adv. 幸运地"
+        },
+        {
+          "word": "bark",
+          "zh": "vi. & n. （狗）吠叫；吠叫声"
+        },
+        {
+          "word": "rugby",
+          "zh": "n. 橄榄球运动"
+        },
+        {
+          "word": "bat",
+          "zh": "n. 球拍；蝙蝠 vi. & vt. 用球板击球；挥打；拍打"
+        },
+        {
+          "word": "damp",
+          "zh": "adj. 潮湿的；湿气重的"
+        },
+        {
+          "word": "recreation",
+          "zh": "n. 娱乐；消遣；游戏"
+        },
+        {
+          "word": "guidance",
+          "zh": "n. 指导；引导；导航"
+        },
+        {
+          "word": "nephew",
+          "zh": "n. 侄子；外甥"
+        },
+        {
+          "word": "advertising",
+          "zh": "n. 广告活动；广告业"
+        },
+        {
+          "word": "advertise",
+          "zh": "vt. & vi. 公布；宣传；做广告"
+        },
+        {
+          "word": "corporate",
+          "zh": "adj. 公司的；法人的；社团的"
+        },
+        {
+          "word": "rough",
+          "zh": "adj. 汹涌的；粗糙的；粗略的"
+        },
+        {
+          "word": "navigator",
+          "zh": "n. 领航员；（飞机、船舶等上的）航行者"
+        },
+        {
+          "word": "loyal",
+          "zh": "adj. 忠诚的；忠实的"
+        },
+        {
+          "word": "motor",
+          "zh": "n. 发动机；马达 adj.有引擎的；机动车的"
+        },
+        {
+          "word": "candidate",
+          "zh": "n. 候选人；应试者"
+        },
+        {
+          "word": "make fire",
+          "zh": "生火"
+        },
+        {
+          "word": "give off",
+          "zh": "放出（热、光、气味或气体）"
+        },
+        {
+          "word": "episode",
+          "zh": "n. （人生的）一段经历；（小说的）片段；插曲"
+        },
+        {
+          "word": "commitment",
+          "zh": "n. 承诺；保证；奉献"
+        },
+        {
+          "word": "motive",
+          "zh": "n. 动机；原因；目的"
+        },
+        {
+          "word": "Confucianism",
+          "zh": "n. 孔子学说；儒家（学说）"
+        },
+        {
+          "word": "Ernest Shackleton",
+          "zh": "欧内斯特·沙克尔顿（英国探险家）"
+        },
+        {
+          "word": "Perce Blackborow",
+          "zh": "珀西·布莱克博罗（“坚忍”号服务员）"
+        },
+        {
+          "word": "Antarctica",
+          "zh": "南极洲"
+        },
+        {
+          "word": "the Antarctic",
+          "zh": "南极地区"
+        },
+        {
+          "word": "the South Pole",
+          "zh": "南极"
+        },
+        {
+          "word": "South Georgia Island",
+          "zh": "南乔治亚岛（南极洲）"
+        },
+        {
+          "word": "Frank Wild",
+          "zh": "弗兰克·怀尔德"
+        },
+        {
+          "word": "Thomas Orde-Lees",
+          "zh": "托马斯·奥德利斯"
+        },
+        {
+          "word": "Frank Worsley",
+          "zh": "弗兰克·沃斯利"
+        },
+        {
+          "word": "Tom Crean",
+          "zh": "汤姆·克林"
+        },
+        {
+          "word": "Hubert Hudson",
+          "zh": "休伯特·赫德森"
+        },
+        {
+          "word": "Lionel Greenstreet",
+          "zh": "莱昂内尔·格林斯特里特"
+        }
+      ],
+      "patterns": [
+        "We could either ... or ... / What if we ...?",
+        "have/has been doing（现在完成进行时）",
+        "Because of ..., they had to ...",
+        "Despite ..., he never gave up.",
+        "What I learn from ... is ..."
+      ],
+      "topics": [
+        "沙克尔顿南极探险",
+        "逆境中的选择",
+        "坚持不懈",
+        "克服困难的人物"
+      ],
+      "grammar": [
+        "现在完成进行时 have/has been doing",
+        "时态复习"
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit 5 Poems",
+      "theme": "诗歌",
+      "book_pages": "49-60",
+      "sections": [
+        {
+          "name": "Reading and Thinking",
+          "page": 50,
+          "content": "A Few Simple Forms of English Poems（Poetry comprehension）"
+        },
+        {
+          "name": "Learning About Language",
+          "page": 52,
+          "content": "Build up your vocabulary（P52）；Useful structures（P53）：Review of relative clauses"
+        },
+        {
+          "name": "Using Language（听说）",
+          "page": 54,
+          "content": "Attending a poetry contest（Use your prior knowledge；Praising and encouraging；Pronunciation: read poetry aloud）"
+        },
+        {
+          "name": "Using Language（读写）",
+          "page": 56,
+          "content": "Wind on the Hill / Dream / A Match（写作：A poem）"
+        },
+        {
+          "name": "Assessing Your Progress",
+          "page": 58,
+          "content": ""
+        },
+        {
+          "name": "*Project",
+          "page": 59,
+          "content": "Organise a poetry contest"
+        },
+        {
+          "name": "*Video Time",
+          "page": 60,
+          "content": "The Poet Su Shi"
+        }
+      ],
+      "knowledge": [
+        {
+          "code": "english.sh-x3.v1.u5.k1",
+          "point": "认识童谣、清单诗、五行诗、俳句等",
+          "pages": "50-51"
+        },
+        {
+          "code": "english.sh-x3.v1.u5.k2",
+          "point": "综合复习限制性与非限制性定语从句",
+          "pages": "53"
+        },
+        {
+          "code": "english.sh-x3.v1.u5.k3",
+          "point": "赞扬鼓励他人并有节奏地朗读诗歌",
+          "pages": "54-55"
+        },
+        {
+          "code": "english.sh-x3.v1.u5.k4",
+          "point": "赏析英语短诗并仿写一首诗",
+          "pages": "56-57"
+        },
+        {
+          "code": "english.sh-x3.v1.u5.k5",
+          "point": "组织一次诗歌比赛",
+          "pages": "59"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "drama",
+          "zh": "n. 戏；剧；戏剧艺术"
+        },
+        {
+          "word": "sorrow",
+          "zh": "n. 悲伤；悲痛；伤心事 vi. 感到悲伤"
+        },
+        {
+          "word": "imagery",
+          "zh": "n. 形象的描述；意象；像"
+        },
+        {
+          "word": "literary",
+          "zh": "adj. 文学的；爱好文学的；有文学作品特征的"
+        },
+        {
+          "word": "rhyme",
+          "zh": "n. 押韵词；押韵的短诗 vi. & vt. （使）押韵"
+        },
+        {
+          "word": "rhythm",
+          "zh": "n. 节奏；韵律；规律"
+        },
+        {
+          "word": "nursery",
+          "zh": "adj. 幼儿教育的 n. 托儿所；保育室"
+        },
+        {
+          "word": "nursery rhyme",
+          "zh": "童谣；儿歌"
+        },
+        {
+          "word": "folk",
+          "zh": "adj. 民间的；民俗的；普通百姓的"
+        },
+        {
+          "word": "mockingbird",
+          "zh": "n. 嘲鸫（美洲鸣禽，能模仿别种鸟的鸣叫）"
+        },
+        {
+          "word": "diamond",
+          "zh": "n. 钻石；金刚石；菱形"
+        },
+        {
+          "word": "brass",
+          "zh": "n. 黄铜；黄铜制品；铜管乐器"
+        },
+        {
+          "word": "billy goat",
+          "zh": "公山羊"
+        },
+        {
+          "word": "bull",
+          "zh": "n. 公牛"
+        },
+        {
+          "word": "recite",
+          "zh": "vt. 背诵； 吟诵；列举"
+        },
+        {
+          "word": "bee",
+          "zh": "n. 蜜蜂"
+        },
+        {
+          "word": "dewdrop",
+          "zh": "n. 露珠；水珠"
+        },
+        {
+          "word": "dawn",
+          "zh": "n. 黎明；开端；萌芽"
+        },
+        {
+          "word": "clover",
+          "zh": "n. 三叶草"
+        },
+        {
+          "word": "butterfly",
+          "zh": "n. 蝴蝶"
+        },
+        {
+          "word": "lawn",
+          "zh": "n. 草坪；草地"
+        },
+        {
+          "word": "amateur",
+          "zh": "n. 业余爱好者 adj. 业余的；业余爱好的"
+        },
+        {
+          "word": "cinquain",
+          "zh": "n. 五行诗"
+        },
+        {
+          "word": "be made up of",
+          "zh": "由……组成（构成）"
+        },
+        {
+          "word": "mood",
+          "zh": "n. 情绪；心情；语气"
+        },
+        {
+          "word": "tease",
+          "zh": "vi. & vt. 取笑（某人）；揶揄；逗弄"
+        },
+        {
+          "word": "haiku",
+          "zh": "n. 俳句"
+        },
+        {
+          "word": "syllable",
+          "zh": "n. 音节"
+        },
+        {
+          "word": "format",
+          "zh": "n. 格式；总体安排；（出版物的）版式 vt. 格式化"
+        },
+        {
+          "word": "respectively",
+          "zh": "adv. 分别；各自；依次为"
+        },
+        {
+          "word": "respective",
+          "zh": "adj. 分别的；各自的"
+        },
+        {
+          "word": "blossom",
+          "zh": "n. 花朵；花簇"
+        },
+        {
+          "word": "delicate",
+          "zh": "adj. 精美的；精致的；脆弱的"
+        },
+        {
+          "word": "await",
+          "zh": "vt. 等候；期待；将发生在"
+        },
+        {
+          "word": "revolve",
+          "zh": "vi. 旋转；环绕；转动"
+        },
+        {
+          "word": "utter",
+          "zh": "vt. 出声；说；讲 adj. 完全的；十足的；彻底的"
+        },
+        {
+          "word": "comprehension",
+          "zh": "n. 理解力；领悟力；理解练习"
+        },
+        {
+          "word": "shelf",
+          "zh": "n. （pl. shelves ）架子；搁板"
+        },
+        {
+          "word": "core",
+          "zh": "n. 核心；精髓；（水果的）核儿"
+        },
+        {
+          "word": "cherry",
+          "zh": "n. 樱桃；樱桃树；樱桃色 adj. 樱桃色的；鲜红色的"
+        },
+        {
+          "word": "cherry blossom",
+          "zh": "樱花"
+        },
+        {
+          "word": "blank",
+          "zh": "adj. 空白的；无图画（或韵律、装饰）的；没表情的 n. 空白；空格"
+        },
+        {
+          "word": "verse",
+          "zh": "n. 诗；韵文；诗节"
+        },
+        {
+          "word": "civilian",
+          "zh": "n. 平民；老百姓"
+        },
+        {
+          "word": "prose",
+          "zh": "n. 散文"
+        },
+        {
+          "word": "sympathetic",
+          "zh": "adj. 同情的；有同情心的；赞同的"
+        },
+        {
+          "word": "sympathy",
+          "zh": "n. 同情；赞同"
+        },
+        {
+          "word": "version",
+          "zh": "n. 版本；（从不同角度的）说法"
+        },
+        {
+          "word": "innocence",
+          "zh": "n. 天真；单纯；无罪"
+        },
+        {
+          "word": "innocent",
+          "zh": "adj. 天真无邪的；无辜的；无恶意的"
+        },
+        {
+          "word": "era",
+          "zh": "n. 时代；年代；纪元"
+        },
+        {
+          "word": "correspondence",
+          "zh": "n. 来往信件；通信联系"
+        },
+        {
+          "word": "correspond",
+          "zh": "vi. 相一致；符合；相当于；通信"
+        },
+        {
+          "word": "sow",
+          "zh": "vt. & vi. （sowed, sown or sowed） 播种；种"
+        },
+        {
+          "word": "seed",
+          "zh": "n. 种子；起源；萌芽"
+        },
+        {
+          "word": "dominant",
+          "zh": "adj. 首要的；占支配地位的；显著的"
+        },
+        {
+          "word": "sonnet",
+          "zh": "n. 十四行诗"
+        },
+        {
+          "word": "deadline",
+          "zh": "n. 最后期限；截止日期"
+        },
+        {
+          "word": "contest",
+          "zh": "n. 比赛；竞赛；竞争 vt. 争取赢得（比赛、选举等）；争辩"
+        },
+        {
+          "word": "polish",
+          "zh": "vt. 修改；润色；抛光 n. 上光剂；抛光；擦亮"
+        },
+        {
+          "word": "string",
+          "zh": "n. 细绳；线；一串 vt. （strung , strung）悬挂；系 adj. 弦乐器的；线织的"
+        },
+        {
+          "word": "wherever",
+          "zh": "conj. 在任何地方；在所有……的情况下 adv. （用于问句）究竟在（到）哪里"
+        },
+        {
+          "word": "barren",
+          "zh": "adj. 贫瘠的；不结果实的"
+        },
+        {
+          "word": "grief",
+          "zh": "n. 悲伤；悲痛；伤心事"
+        },
+        {
+          "word": "complicated",
+          "zh": "adj. 复杂的；难懂的"
+        },
+        {
+          "word": "variation",
+          "zh": "n. 变化；变体；变奏曲"
+        },
+        {
+          "word": "racial",
+          "zh": "adj. 种族的；人种的"
+        },
+        {
+          "word": "prejudice",
+          "zh": "n. 偏见；成见 vt. 使怀有（或形成）偏见"
+        },
+        {
+          "word": "Shakespeare",
+          "zh": "莎士比亚 （英国剧作家、诗人）"
+        },
+        {
+          "word": "The Crescent Moon",
+          "zh": "《新月集》"
+        },
+        {
+          "word": "Tagore",
+          "zh": "泰戈尔（印度诗人、文学家）"
+        },
+        {
+          "word": "Elizabeth Barrett Browning",
+          "zh": "伊丽莎白·巴雷特·布朗宁（英国诗人）"
+        },
+        {
+          "word": "Robert Browning",
+          "zh": "罗伯特·布朗宁（英国诗人）"
+        },
+        {
+          "word": "the Victorian era",
+          "zh": "维多利亚时代"
+        },
+        {
+          "word": "Sonnets from the Portuguese",
+          "zh": "《葡萄牙人的十四行诗集》"
+        },
+        {
+          "word": "Langston Hughes",
+          "zh": "兰斯顿·休斯"
+        }
+      ],
+      "patterns": [
+        "Well done! / That was wonderful! / Keep it up!",
+        "The poem, which ..., ...（定语从句复习）",
+        "The poet uses ... to show ...",
+        "This poem makes me feel ...",
+        "Line 1: noun / Line 2: two adjectives ...（五行诗结构）"
+      ],
+      "topics": [
+        "英语诗歌形式",
+        "诗歌朗诵比赛",
+        "诗歌赏析",
+        "中国诗词"
+      ],
+      "grammar": [
+        "定语从句复习（限制性与非限制性）",
+        "诗歌朗读的节奏与韵律"
+      ]
+    }
+  ],
+  "gaps": [
+    "语法转为非谓语动词、名词性从句、长难句等综合分析；现有 transform 只做单句改写，无法标注句子成分或拆分长难句。",
+    "阅读与写作合并为 Using Language 读写板块，要求议论文、书信、演讲稿、简历等文体写作；现有玩法没有写作与文体结构训练。",
+    "单元词表多为学术、抽象词汇和固定搭配（短语占比高）；现有词卡缺少搭配、词族与构词法练习形态。",
+    "听说板块训练争取思考时间、澄清、转换话题等交际策略；现有 dialogue 为固定选项对话，不能开放应答。",
+    "*Project 与 *Video Time 为小组项目和视频观看任务，现有玩法没有视频播放与小组协作形态。",
+    "Unit 5 诗歌单元涉及押韵、格律与仿写诗歌，现有玩法没有韵律识别与创作类形态。"
+  ],
+  "notes": [
+    "偏移核对：README 统计偏移 7；用目录页所列页码与正文页眉、单元首页（各单元板块标题所在 PDF 页）逐一核对，全部一致，偏移取 7。",
+    "书后 Words and Expressions in Each Unit 已按单元完整录入 knowledge.json 的 vocabulary（含专有名词与短语，共 349 条）；音标在 PDF 文字层中为符号字体乱码，未录入。",
+    "词表注明“黑体为课标词和短语、白体为非课标词”，但 PDF 文字层不保留字体粗细，无法区分，故未标 core；如需标注须对照课标词汇表另行补充。",
+    "目录页（PDF 第 5–6 页）为多栏表格，文字层顺序错乱；板块对应关系以正文各页板块标题为准整理。",
+    "patterns、grammar、knowledge 为自写概括，不含课文、对话原句。",
+    "gaps 对照现有 apps/english/lib 玩法：vocab_card / recognize / match_game / falling_round / word_uno / twenty_questions / choose / listen_choose / dialogue / transform / passage / read_along / sentence_card / grammar_note。"
+  ]
+}

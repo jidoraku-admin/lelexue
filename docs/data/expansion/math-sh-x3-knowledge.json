@@ -1,0 +1,254 @@
+{
+  "key": "math-sh-x3",
+  "subject": "math",
+  "volume": "选择性必修第三册",
+  "stage": "高中",
+  "source": {
+    "file": "高中_数学_人教A版_全学段_普通高中教科书·数学（A版）选择性必修_第三册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "普通高中现行版（A 版）",
+    "pdf_pages": 154,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第六章 计数原理",
+      "book_pages": "1-42",
+      "knowledge": [
+        {
+          "code": "math.sh-x3.v1.u1.k1",
+          "point": "分类加法计数原理与分步乘法计数原理",
+          "pages": "2-11"
+        },
+        {
+          "code": "math.sh-x3.v1.u1.k2",
+          "point": "排列的概念与排列数公式",
+          "pages": "14-20"
+        },
+        {
+          "code": "math.sh-x3.v1.u1.k3",
+          "point": "组合的概念与组合数公式及性质",
+          "pages": "21-27"
+        },
+        {
+          "code": "math.sh-x3.v1.u1.k4",
+          "point": "排列组合综合应用（特殊元素、相邻不相邻等）",
+          "pages": "17-27"
+        },
+        {
+          "code": "math.sh-x3.v1.u1.k5",
+          "point": "二项式定理与通项公式",
+          "pages": "29-30"
+        },
+        {
+          "code": "math.sh-x3.v1.u1.k6",
+          "point": "二项式系数的性质与杨辉三角",
+          "pages": "31-35"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.sh-x3.v1.u1.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：路线树：按分类或分步展开树形图，数出所有方案"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u1.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：排座位：把卡片拖进有序座位，比较顺序不同的方案数"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u1.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断问题是排列还是组合并选出算式"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u1.k4",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：分组、站队等情境选出正确计数式"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u1.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由通项公式选出指定项的系数"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u1.k6",
+          "type": "新玩法",
+          "suggestion": "新玩法：杨辉三角搭建：逐行填数并发现对称与求和规律"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第七章 随机变量及其分布",
+      "book_pages": "43-91",
+      "knowledge": [
+        {
+          "code": "math.sh-x3.v1.u2.k1",
+          "point": "条件概率与概率的乘法公式",
+          "pages": "44-48"
+        },
+        {
+          "code": "math.sh-x3.v1.u2.k2",
+          "point": "全概率公式（贝叶斯公式为阅读拓展）",
+          "pages": "49-52"
+        },
+        {
+          "code": "math.sh-x3.v1.u2.k3",
+          "point": "离散型随机变量及其分布列",
+          "pages": "56-61"
+        },
+        {
+          "code": "math.sh-x3.v1.u2.k4",
+          "point": "离散型随机变量的均值",
+          "pages": "62-66"
+        },
+        {
+          "code": "math.sh-x3.v1.u2.k5",
+          "point": "离散型随机变量的方差与标准差",
+          "pages": "67-71"
+        },
+        {
+          "code": "math.sh-x3.v1.u2.k6",
+          "point": "n 重伯努利试验与二项分布",
+          "pages": "72-76"
+        },
+        {
+          "code": "math.sh-x3.v1.u2.k7",
+          "point": "超几何分布及与二项分布的区别",
+          "pages": "77-80"
+        },
+        {
+          "code": "math.sh-x3.v1.u2.k8",
+          "point": "正态分布、正态曲线特点与 3σ 原则",
+          "pages": "83-86"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.sh-x3.v1.u2.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：样本空间面积图：在缩小的样本空间中涂色求条件概率"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u2.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：概率树：沿分支填概率并汇总求全概率"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u2.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出满足分布列性质的表格"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u2.k4",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：游戏、投资等情境选出期望并做决策"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u2.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：比较两组分布的离散程度"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u2.k6",
+          "type": "新玩法",
+          "suggestion": "新玩法：高尔顿板：小球逐层下落，观察二项分布形状"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u2.k7",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断抽样是否放回并选出对应分布"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u2.k8",
+          "type": "新玩法",
+          "suggestion": "新玩法：正态曲线滑杆：改变 μ、σ 观察曲线位置与胖瘦"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第八章 成对数据的统计分析",
+      "book_pages": "92-140",
+      "knowledge": [
+        {
+          "code": "math.sh-x3.v1.u3.k1",
+          "point": "变量的相关关系与散点图（正相关、负相关）",
+          "pages": "93-95"
+        },
+        {
+          "code": "math.sh-x3.v1.u3.k2",
+          "point": "样本相关系数 r 及其意义",
+          "pages": "96-104"
+        },
+        {
+          "code": "math.sh-x3.v1.u3.k3",
+          "point": "一元线性回归模型",
+          "pages": "105-106"
+        },
+        {
+          "code": "math.sh-x3.v1.u3.k4",
+          "point": "最小二乘法求经验回归方程与残差分析",
+          "pages": "107-121"
+        },
+        {
+          "code": "math.sh-x3.v1.u3.k5",
+          "point": "分类变量与 2×2 列联表",
+          "pages": "124-127"
+        },
+        {
+          "code": "math.sh-x3.v1.u3.k6",
+          "point": "独立性检验（χ² 与小概率值）",
+          "pages": "128-136"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.sh-x3.v1.u3.k1",
+          "type": "复用",
+          "suggestion": "复用 match_viewpoint（视角配对）：把散点图与相关类型配对"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u3.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由散点图选出最接近的相关系数"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u3.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：区分确定性函数关系与回归模型"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u3.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：拖动回归直线使残差平方和最小，对照最小二乘结果"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u3.k5",
+          "type": "新玩法",
+          "suggestion": "新玩法：列联表填格：把样本按两个分类变量拖入四格表"
+        },
+        {
+          "knowledge": "math.sh-x3.v1.u3.k6",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：由计算的 χ² 与临界值选出检验结论"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "随机变量分布（二项、正态）需大量模拟试验与分布图动态生成，现有玩法无随机模拟与直方图。",
+    "成对数据需散点图拖点、拖动回归直线看残差，现有玩法无数据作图交互。",
+    "计数原理需树形图和排列组合的枚举可视化，选择题只能考结果，难以呈现计数过程。"
+  ],
+  "notes": [
+    "页码核对：目录所列章、节首页与正文逐一核对，偏移均为 5，与统计值一致。",
+    "单元序号按章号编（u 序号 = 章号），与 A 版选择性必修三册章号连续一致。",
+    "知识点页码在节内按小节粗略划分；综合性知识点（如直线与圆锥曲线、排列组合综合）页码跨小节。",
+    "README 清点表原记「缺（仅有 B 版）」，现 A 版 PDF 与文字已有，需主会话更新清点表。",
+    "贝叶斯公式在本册仅为阅读与思考拓展，已并入全概率公式知识点。"
+  ]
+}
