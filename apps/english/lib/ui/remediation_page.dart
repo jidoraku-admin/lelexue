@@ -70,10 +70,14 @@ class _RemediationPageState extends State<RemediationPage> {
           icon: Icons.arrow_back,
           onPressed: () => Navigator.of(context).pop(_finished),
         ),
-        actions: [englishReportButton(
+        actions: [
+          englishReportButton(
             gameId: 'remediation',
-            questionId: _index < _questions.length ? _questions[_index].id : null,
-          )],
+            questionId: _index < _questions.length
+                ? _questions[_index].id
+                : null,
+          ),
+        ],
       ),
       body: Center(
         child: ConstrainedBox(
@@ -218,8 +222,17 @@ class _RemediationPageState extends State<RemediationPage> {
           for (final q in _questions)
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
-              child: Text(
-                '${q.options[q.answer]}：${q.explanation.isEmpty ? q.prompt : q.explanation}',
+              // 题目和答案分两行：第一行题目，第二行「答案：…」，讲解接在后面。
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(q.prompt),
+                  Text(
+                    q.explanation.isEmpty
+                        ? '答案：${q.options[q.answer]}'
+                        : '答案：${q.options[q.answer]}（${q.explanation}）',
+                  ),
+                ],
               ),
             ),
           const SizedBox(height: 16),

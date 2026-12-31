@@ -533,6 +533,22 @@ class _UnitListPageState extends State<UnitListPage> {
                         children: [
                           if (units.isNotEmpty) _banner(units),
                           const SizedBox(height: 16),
+                          // 整册每一课都完成（学完且练到 1★）：显示「本册学完啦」卡（共用 VolumeDoneCard）。
+                          if (units.isNotEmpty)
+                            FutureBuilder<List<UnitSummary?>>(
+                              future: _allSums(units),
+                              builder: (context, ss) {
+                                final (done, total) = _totals(
+                                  ss.data ?? const [],
+                                );
+                                return EnglishVolumeDoneCard(
+                                  units: units,
+                                  done: total > 0 && done == total,
+                                  onStudyLesson: (unit, _) =>
+                                      _openUnit(unit, false),
+                                );
+                              },
+                            ),
                           // 宽屏：左单元目录、右进度；窄屏：目录在上，进度卡排在目录后面。
                           TwoColumnLayout(
                             sideOnTopWhenNarrow: false,

@@ -29,7 +29,13 @@ void main() {
         matchesGoldenFile('goldens/unit_page_learned_$tag.png'),
       );
       final open = find.byKey(const ValueKey<String>('open-unit-sentences'));
+      await tester.scrollUntilVisible(
+        open,
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.ensureVisible(open);
+      await tester.pumpAndSettle();
       await tester.tap(open);
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey<String>('sentence-0')), findsOneWidget);
