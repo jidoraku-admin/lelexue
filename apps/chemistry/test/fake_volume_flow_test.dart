@@ -180,10 +180,14 @@ void main() {
     await tester.pumpWidget(_app(storage, edition: 'fake', volume: 'g9b'));
 
     // 选到：单元与课来自假册目录，不是缺省册。
+    // 单元页列出本册的课；进到课页再看学/练/闯。
+    await findInEntry(tester, find.byKey(const Key('chem-lesson-u01.l2')));
+    expect(find.textContaining('假课一'), findsWidgets);
+    expect(find.textContaining('假课二'), findsWidgets);
+    expect(find.textContaining('物质的变化和性质'), findsNothing);
     final learn = find.byKey(const Key('chem-lesson-u01.l1-learn'));
     await findInEntry(tester, learn);
     expect(find.textContaining('假课一'), findsWidgets);
-    expect(find.textContaining('假课二'), findsWidgets);
     expect(find.textContaining('物质的变化和性质'), findsNothing);
 
     // 学：先学后练，学完才开放练习。

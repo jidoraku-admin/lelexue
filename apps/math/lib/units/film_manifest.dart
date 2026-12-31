@@ -30,6 +30,26 @@ Map<String, Map<String, dynamic>> parseFilmExplainEntries(Object? raw) {
   return out;
 }
 
+/// 本课另外的讲解片（一课两部片，如第 7 单元第 5 课的「比赛场次」）：lessonId → [{title, status, file, …}]。
+Map<String, List<Map<String, dynamic>>> parseFilmExtraEntries(Object? raw) {
+  final out = <String, List<Map<String, dynamic>>>{};
+  if (raw is! Map) return out;
+  for (final u in (raw['units'] as List? ?? const [])) {
+    if (u is! Map) continue;
+    for (final l in (u['lessons'] as List? ?? const [])) {
+      if (l is! Map) continue;
+      final id = l['lessonId'];
+      final extra = l['extraFilms'];
+      if (id is! String || extra is! List) continue;
+      out[id] = [
+        for (final e in extra)
+          if (e is Map && e['title'] is String) Map<String, dynamic>.from(e),
+      ];
+    }
+  }
+  return out;
+}
+
 /// 条目为「已定稿」且带文件名时，给讲解课补上可播放的片；否则原样返回（文字兜底）。
 ExplainLesson applyFilmEntry(ExplainLesson lesson, Map<String, dynamic>? e) {
   if (e == null || e['status'] != '已定稿') return lesson;

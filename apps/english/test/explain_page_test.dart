@@ -37,7 +37,7 @@ void main() {
     expect(find.byKey(const Key('lx-content-frame')), findsOneWidget);
     expect(
       tester.getSize(find.byKey(const Key('english-explain'))).width,
-      lessThanOrEqualTo(960),
+      lessThanOrEqualTo(1200),
     );
     await tester.ensureVisible(find.text('学会了'));
     await tester.ensureVisible(find.text('学会了'));

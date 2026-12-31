@@ -20,6 +20,8 @@ void main() {
       ),
     );
     await tester.scrollUntilVisible(find.text('第一章 章 Boss：机械运动综合挑战'), 600);
+    await tester.ensureVisible(find.text('第一章 章 Boss：机械运动综合挑战'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('第一章 章 Boss：机械运动综合挑战'));
     await tester.pumpAndSettle();
     expect(LearningLocation.unit, 'ch01');
@@ -50,7 +52,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(LearningLocation.lesson, isNull);
-    await tester.tap(find.textContaining('继续学习'));
+    await tester.tap(find.byKey(const Key('physics-continue')));
     await tester.pump(const Duration(milliseconds: 300));
     expect(LearningLocation.unit, 'ch01');
     expect(LearningLocation.lesson, isNotNull);

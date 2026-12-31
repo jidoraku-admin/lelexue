@@ -10,6 +10,7 @@ import '../data/speech_player.dart';
 import '../domain/pep_extras.dart';
 import '../domain/progress.dart';
 import 'explain_page.dart';
+import 'unit_film_button.dart';
 
 /// EN-T-341：单元的「字母与阅读」——Letters and sounds 一页 + Reading time 一篇，各带练习。
 class PepExtrasPage extends StatefulWidget {
@@ -35,6 +36,9 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
   final SpeechPlayer _speech = SpeechPlayer();
   late final Future<(LettersPage?, ReadingPassage?)> _future = _load();
   late final Future<ExplainLesson?> _film = loadLettersFilm(widget.unitCode);
+  late final Future<ExplainLesson?> _readingFilm = loadReadingFilm(
+    widget.unitCode,
+  );
   final Map<String, int> _picked = {};
   // 索引里还没有语音的词：只显示文字，不做可点的发音按钮。
   final Set<String> _silent = {};
@@ -149,25 +153,10 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
       const SizedBox(height: 4),
       Text(p.goal),
       const SizedBox(height: 8),
-      FutureBuilder<ExplainLesson?>(
-        future: _film,
-        builder: (context, snap) {
-          final film = snap.data;
-          if (film == null) return const SizedBox.shrink();
-          return Align(
-            alignment: Alignment.centerLeft,
-            child: LxButton.secondary(
-              key: const Key('letters-film-button'),
-              label: '先看字母讲解片',
-              expand: false,
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<bool>(
-                  builder: (_) => ExplainPage(lesson: film),
-                ),
-              ),
-            ),
-          );
-        },
+      UnitFilmButton(
+        film: _film,
+        label: '先看字母讲解片',
+        buttonKey: const Key('letters-film-button'),
       ),
       for (final l in p.letters)
         LxCard(
@@ -214,6 +203,11 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
     final t = Theme.of(context).textTheme;
     return [
       Text('Reading time：${p.title}', style: t.titleLarge),
+      UnitFilmButton(
+        film: _readingFilm,
+        label: '选看：Reading time 讲解片',
+        buttonKey: const Key('reading-film-button'),
+      ),
       const SizedBox(height: 8),
       for (final s in p.sentences)
         ListTile(

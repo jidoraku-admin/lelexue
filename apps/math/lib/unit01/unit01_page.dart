@@ -821,6 +821,7 @@ class _Unit01PageState extends State<Unit01Page> {
               child: mathSettlementBody(
                 firstTryCorrect: _applyCorrectAll,
                 total: _applyTotalAll,
+                dare: flow?.dare ?? false,
                 learned: mathLearnedItems([
                   for (final it in widget.applyItems)
                     if (_applyLearned.contains(_k(it)))
@@ -903,8 +904,9 @@ class _Unit01PageState extends State<Unit01Page> {
             child: mathSettlementBody(
               firstTryCorrect: _roundCorrect,
               total: _roundTotal,
+              dare: flow?.dare ?? false,
               // 结算的星按这一局首次答对率给（0～3 星）；课卡上的星是这一课最好的一次得星，同一口径。
-              rewardText: '这一局 ${settlementStars(_roundCorrect, _roundTotal)} 星。\n${reached ? (spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！') : retryLabel}',
+              rewardText: '这一局 ${mathDareStarsOverride(dare: flow?.dare ?? false, firstTryCorrect: _roundCorrect, total: _roundTotal) ?? settlementStars(_roundCorrect, _roundTotal)} 星。\n${reached ? (spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！') : retryLabel}',
               learnedTitle: '这一局的错题',
               learned: mathLearnedItems(_missedListItems()),
             ),

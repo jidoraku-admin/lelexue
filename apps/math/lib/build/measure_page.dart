@@ -206,9 +206,11 @@ class _MassPracticePageState extends State<MassPracticePage> {
           ),
           const SizedBox(height: 8),
           // 提示区固定高度：出现提示时下面的按钮不动（MA-111）。
-          SizedBox(
+          // 最小高度：内容少时按钮位置不动；内容多（✗+提示+回去看讲解）时向下撑开，
+          // 内容区本身可滚，不被固定栏压住（MA-305，360 宽实测）。
+          ConstrainedBox(
             key: const Key('measure-feedback-area'),
-            height: _compact ? 76 : 150,
+            constraints: BoxConstraints(minHeight: _compact ? 76 : 150),
             child: Column(
               children: [
                 if (_feedback != null) ...[

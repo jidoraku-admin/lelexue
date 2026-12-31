@@ -1,4 +1,6 @@
 // 「学」页每屏配图与可拖演示（MA-130，决定 0094）：只用本科已有的通用画法，按 visual 字段填数据。
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' show LxColors, LxTheme;
 
@@ -9,6 +11,10 @@ const learnVisualIds = {
   'topview', // 从正上方往下看
   'dice', // 骰子相对两面和是 7
   'net', // 正方体展开图
+  'boxnet', // 长方体纸盒展开图（相对的面同色同大）
+  'segmap', // 线段图：3 盒每盒 12 支，再加 5 支
+  'segmap2', // 线段图：两种思路各先求什么
+  'fraclabel', // 分数各部分：分子、分数线、分母
 };
 
 /// 可拖演示编号。
@@ -24,6 +30,10 @@ const _labels = {
   'topview': '从正上方往下看',
   'dice': '骰子 2 点与 5 点相对',
   'net': '正方体展开图',
+  'boxnet': '长方体纸盒展开图，相对的面颜色相同',
+  'segmap': '线段图：3 段每段 12，再接 5，先求前面 3 段',
+  'segmap2': '线段图：两种思路，先求红花黄花各多少，或先求共几行',
+  'fraclabel': '五分之三：分数线上面是分子 3，下面是分母 5',
 };
 
 class LearnVisual extends StatelessWidget {
@@ -84,34 +94,39 @@ class _StaticPainter extends CustomPainter {
     final h = s.height;
     switch (id) {
       case 'solids':
-        final y = h / 2 - 8;
+        // 长方体和圆柱并排：上一行从前面看，下一行从上面看。
+        final xs = [s.width * .3, s.width * .7];
+        final y1 = h * .3;
+        final y2 = h * .68;
         _box(
           c,
-          Rect.fromCenter(
-            center: Offset(s.width * .2, y),
-            width: 60,
-            height: 60,
-          ),
+          Rect.fromCenter(center: Offset(xs[0], y1), width: 64, height: 40),
           LxColors.sun,
         );
-        final cyl = Rect.fromCenter(
-          center: Offset(s.width * .5, y),
-          width: 56,
-          height: 64,
+        _box(
+          c,
+          Rect.fromCenter(center: Offset(xs[1], y1), width: 44, height: 40),
+          LxColors.sun,
         );
-        _box(c, cyl, LxColors.sun);
-        _box(c, Rect.fromLTWH(cyl.left, cyl.top - 8, 56, 16), Colors.white);
-        c.drawCircle(Offset(s.width * .8, y), 32, _fill(LxColors.sun));
-        c.drawCircle(Offset(s.width * .8, y), 32, _line());
-        _text(c, '正方体', Offset(s.width * .2, h - 12), size: 14);
-        _text(c, '圆柱', Offset(s.width * .5, h - 12), size: 14);
-        _text(c, '球', Offset(s.width * .8, h - 12), size: 14);
+        _box(
+          c,
+          Rect.fromCenter(center: Offset(xs[0], y2), width: 64, height: 30),
+          LxColors.sun,
+        );
+        c.drawCircle(Offset(xs[1], y2), 20, _fill(LxColors.sun));
+        c.drawCircle(Offset(xs[1], y2), 20, _line());
+        _text(c, '长方体', Offset(xs[0], h - 8), size: 13);
+        _text(c, '圆柱', Offset(xs[1], h - 8), size: 13);
+        _text(c, '前面看', Offset(s.width * .06, y1), size: 12);
+        _text(c, '上面看', Offset(s.width * .06, y2), size: 12);
       case 'views3':
+        // 同一个长方体（长 70、宽 40、高 50）：前面 长×高，左面 宽×高，上面 长×宽。
+        const sizes = [Size(70, 50), Size(40, 50), Size(70, 40)];
         for (var i = 0; i < 3; i++) {
           final r = Rect.fromCenter(
             center: Offset(s.width * (.2 + .3 * i), h / 2 - 8),
-            width: i == 2 ? 70 : 50,
-            height: i == 2 ? 40 : 50,
+            width: sizes[i].width,
+            height: sizes[i].height,
           );
           _box(c, r, LxColors.sun);
           _text(c, const ['前面', '左面', '上面'][i], Offset(r.center.dx, h - 14));
@@ -121,14 +136,14 @@ class _StaticPainter extends CustomPainter {
           c,
           Rect.fromCenter(
             center: Offset(s.width * .6, h * .7),
-            width: 60,
-            height: 36,
+            width: 44,
+            height: 44,
           ),
           LxColors.sun,
         );
         c.drawLine(
           Offset(s.width * .6, 10),
-          Offset(s.width * .6, h * .7 - 24),
+          Offset(s.width * .6, h * .7 - 30),
           _line(),
         );
         _text(c, '从上面往下看', Offset(s.width * .25, h * .35));
@@ -156,11 +171,65 @@ class _StaticPainter extends CustomPainter {
         _text(c, '2 + 5 = 7', Offset(s.width * .5, 14), size: 14);
       case 'net':
         _drawNet(c, Offset(s.width / 2 - 45, 4), 32, 1);
+      case 'boxnet':
+        _drawBoxNet(c, Offset(s.width / 2 - 94, 8), 1);
+      case 'segmap':
+        // 3 小段（每段 12）加 1 小段（5）：括号圈出前面 3 段，先求它。
+        final w = math.min(54.0, (s.width - 32) / 4.6);
+        final x0 = (s.width - w * 3 - w * .7) / 2;
+        for (var i = 0; i < 3; i++) {
+          final r = Rect.fromLTWH(x0 + i * w, h * .42, w, 30);
+          _box(c, r, LxColors.sun);
+          _text(c, '12', r.center, size: 14);
+        }
+        final r5 = Rect.fromLTWH(x0 + 3 * w, h * .42, w * .7, 30);
+        _box(c, r5, Colors.white);
+        _text(c, '5', r5.center, size: 14);
+        _bracketAbove(c, x0, x0 + 3 * w, h * .42 - 4, '先求 12 × 3 = 36');
+        _text(c, '一共 36 + 5 = 41（支）', Offset(s.width / 2, h * .42 + 54), size: 14);
+      case 'segmap2':
+        // 上：红花 2 行、黄花 3 行（每行 6）；下：一共 5 行（每行 6）。
+        final w = math.min(36.0, (s.width - 24) / 5.4);
+        final x0 = (s.width - w * 5) / 2;
+        for (var i = 0; i < 5; i++) {
+          final r = Rect.fromLTWH(x0 + i * w, h * .34, w, 24);
+          _box(c, r, i < 2 ? LxColors.sun : Colors.white);
+          _text(c, '6', r.center, size: 13);
+        }
+        _bracketAbove(c, x0, x0 + 2 * w, h * .34 - 3, '红 6×2', size: 12);
+        _bracketAbove(c, x0 + 2 * w, x0 + 5 * w, h * .34 - 3, '黄 6×3', size: 12);
+        for (var i = 0; i < 5; i++) {
+          final r = Rect.fromLTWH(x0 + i * w, h * .72, w, 24);
+          _box(c, r, LxColors.sun);
+          _text(c, '6', r.center, size: 13);
+        }
+        _bracketAbove(c, x0, x0 + 5 * w, h * .72 - 3, '先求 2+3=5 行', size: 12);
+      case 'fraclabel':
+        final cx = s.width / 2;
+        _text(c, '3', Offset(cx, h * .26), size: 30);
+        c.drawLine(Offset(cx - 22, h * .5), Offset(cx + 22, h * .5), _line());
+        _text(c, '5', Offset(cx, h * .74), size: 30);
+        _text(c, '分子', Offset(cx + 70, h * .26), size: 14);
+        _text(c, '分数线', Offset(cx + 70, h * .5), size: 14);
+        _text(c, '分母', Offset(cx + 70, h * .74), size: 14);
+        _text(c, '读作 五分之三', Offset(cx - 80, h * .5), size: 14);
     }
   }
 
   @override
   bool shouldRepaint(_StaticPainter o) => o.id != id;
+}
+
+/// 在 [x1, x2] 上方画一个括号，括号上写 [label]。
+void _bracketAbove(Canvas c, double x1, double x2, double y, String label,
+    {double size = 13}) {
+  final p = Path()
+    ..moveTo(x1, y)
+    ..lineTo(x1, y - 5)
+    ..lineTo(x2, y - 5)
+    ..lineTo(x2, y);
+  c.drawPath(p, _line());
+  _text(c, label, Offset((x1 + x2) / 2, y - 16), size: size);
 }
 
 /// 十字形展开图：t=1 全部摊开，t=0 叠在一起。
@@ -182,12 +251,35 @@ void _drawNet(Canvas c, Offset o, double u, double t) {
   }
 }
 
+/// 长方体纸盒展开图（长 60、宽 34、高 44）：相对的面颜色相同、大小相同。
+/// 一排四个：前、右、后、左（宽度 长、宽、长、宽），上面在前面上方，下面在前面下方。t=1 摊开，t=0 叠在前面上。
+void _drawBoxNet(Canvas c, Offset o, double t) {
+  const a = 60.0, b = 34.0, h = 44.0;
+  // 每面：左上角 x、y，宽、高，名称，颜色序号。
+  const faces = [
+    (0.0, b, a, h, '前', 0),
+    (a, b, b, h, '右', 1),
+    (a + b, b, a, h, '后', 0),
+    (a + b + a, b, b, h, '左', 1),
+    (0.0, 0.0, a, b, '上', 2),
+    (0.0, b + h, a, b, '下', 2),
+  ];
+  final cols = [LxColors.sun, LxColors.explainBg, Colors.white];
+  for (final f in faces) {
+    final x = f.$1 * t, y = b + (f.$2 - b) * t;
+    final w = a + (f.$3 - a) * t, hh = h + (f.$4 - h) * t;
+    final r = Rect.fromLTWH(o.dx + x, o.dy + y, w, hh);
+    _box(c, r, cols[f.$6]);
+    if (t > .9) _text(c, f.$5, r.center, size: 12);
+  }
+}
+
 const viewpointNames = ['前面', '左面', '上面'];
-// 每个位置看到的：正方体、圆柱、球。
+// 每个位置看到的：正方体、长方体、圆柱、球。
 const viewpointShapes = [
-  ['正方形', '长方形', '圆'],
-  ['正方形', '长方形', '圆'],
-  ['正方形', '圆', '圆'],
+  ['正方形', '长方形', '长方形', '圆'],
+  ['正方形', '长方形', '长方形', '圆'],
+  ['正方形', '长方形', '圆', '圆'],
 ];
 
 /// 可拖演示一：拖滑块换位置（前面、左面、上面），看到的形状跟着变。
@@ -208,7 +300,8 @@ class _ViewpointDemoState extends State<ViewpointDemo> {
       children: [
         Text(
           '站在${viewpointNames[i]}看：正方体是${viewpointShapes[i][0]}，'
-          '圆柱是${viewpointShapes[i][1]}，球是${viewpointShapes[i][2]}。',
+          '长方体是${viewpointShapes[i][1]}，圆柱是${viewpointShapes[i][2]}，'
+          '球是${viewpointShapes[i][3]}。',
           key: const Key('viewpoint-caption'),
           style: const TextStyle(fontSize: 16),
         ),
@@ -259,7 +352,7 @@ class _UnfoldDemoState extends State<UnfoldDemo> {
           onChanged: (x) => setState(() => _t = x),
         ),
         Text(
-          _t > .9 ? '摊开了：一共 6 个面，数一数。' : '拖动滑块，把盒子摊开。',
+          _t > .9 ? '摊开了：一共 6 个面，相对的面颜色相同、形状一样，数一数。' : '拖动滑块，把盒子摊开。',
           key: const Key('unfold-caption'),
           style: const TextStyle(fontSize: 16),
         ),
@@ -273,7 +366,7 @@ class _UnfoldPainter extends CustomPainter {
   final double t;
   @override
   void paint(Canvas c, Size s) =>
-      _drawNet(c, Offset(s.width / 2 - 45, 4), 32, t);
+      _drawBoxNet(c, Offset(s.width / 2 - 94, 8), t);
   @override
   bool shouldRepaint(_UnfoldPainter o) => o.t != t;
 }

@@ -53,7 +53,7 @@ void main() {
       }
       expect(
         (t.widget(find.byKey(const Key('find-angle-tool-label'))) as Text).data,
-        '正好是直角',
+        '现在这个角：正好是直角',
         reason: '点了 $n 次',
       );
     });

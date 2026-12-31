@@ -1,0 +1,49 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_math/learn/learn_data.dart';
+import 'package:lelexue_math/learn/learn_page.dart';
+import 'package:shared/narration/packaged_clips.dart';
+
+/// 配音清单与学页旁白对得上：清单里每个指纹都能在某一屏的朗读原文里找到、文件存在；
+/// 40 课逐屏：每屏朗读原文（页面点喇叭时读的那段）的指纹必须在清单里。
+void main() {
+  const dir = 'assets/narration/math';
+  final manifest = (jsonDecode(
+    File('$dir/manifest.json').readAsStringSync(),
+  ) as Map).cast<String, String>();
+
+  // 逐课逐屏朗读原文的指纹 → 位置
+  final byFp = <String, String>{};
+  final screenFp = <String, String>{};
+  for (var u = 1; u <= 7; u++) {
+    final raw = File('assets/pep/g3a/learn/unit0$u.json').readAsStringSync();
+    parseLearnUnit(raw).forEach((id, lesson) {
+      for (var i = 0; i < lesson.screens.length; i++) {
+        final fp = narrationFingerprint(mathLearnSpeechText(lesson.screens[i]));
+        byFp[fp] = '$id#$i';
+        screenFp['$id#$i'] = fp;
+      }
+    });
+  }
+
+  test('清单里每个指纹：文件存在，并对应学页某一屏的朗读原文', () {
+    expect(manifest, isNotEmpty);
+    manifest.forEach((fp, file) {
+      expect(File('$dir/$file').existsSync(), isTrue, reason: file);
+      expect(byFp.containsKey(fp), isTrue, reason: '$fp 在学页里找不到对应屏');
+    });
+  });
+
+  test('40 课逐屏：每屏朗读原文的指纹都在清单里（点喇叭放的是录音，不退回设备朗读）', () {
+    expect(screenFp.length, greaterThan(200));
+    final lessons = {for (final k in screenFp.keys) k.split('#').first};
+    expect(lessons, hasLength(40));
+    final missing = [
+      for (final e in screenFp.entries)
+        if (!manifest.containsKey(e.value)) e.key,
+    ];
+    expect(missing, isEmpty, reason: '这些屏的朗读原文没有对应录音：$missing');
+  });
+}

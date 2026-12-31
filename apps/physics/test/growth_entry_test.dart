@@ -13,6 +13,7 @@ void main() {
         .save(const PhysicsGrowth(xp: 25, granted: {'a#2'}));
     await tester.pumpWidget(MaterialApp(
       home: buildSubjectEntry(
+        expandPractice: true,
         userId: user,
         storage: storage,
         subject: SubjectCode.physics,

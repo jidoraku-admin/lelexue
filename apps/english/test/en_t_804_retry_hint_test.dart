@@ -33,6 +33,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey<String>('lesson-1')));
+    await tester.pumpAndSettle();
     expect(
       find.byKey(const ValueKey<String>('lesson-1-retry'), skipOffstage: false),
       findsOneWidget,

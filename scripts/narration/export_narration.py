@@ -58,6 +58,9 @@ OPS_AFTER = "=/×÷+−-)）·"
 MEASURE_AFTER_TWO = "倍个只层次条张支本袋颗道种组份块段节"
 _FORMULA_PAREN = re.compile(r"^[0-9A-Za-zρ₀-₉\s×÷+−\-=/.]+$")
 _NOT_TWO_UNITS = {"℃", "°C", "°"}
+# 数学：单独的 2 在这些量词、计量单位前念「两」（两米、两个、两盒、两行、两千克）；
+# 算式里的数、第二、十二、二十、二分之一不受影响（它们不是单独的 2 后跟量词）。
+MATH_TWO_BEFORE = re.compile(r"(?:毫米|厘米|分米|千米|公里|千克|公斤|吨|米|克|盒|行|朵|人|元|角|升|毫升|瓶|筐|排|列|层|格|站|分钟|小时|天|周|年|岁)")
 
 
 def _unit_context(text, m):
@@ -68,7 +71,8 @@ def _unit_context(text, m):
 
 
 class Reader:
-    def __init__(self):
+    def __init__(self, math=False):
+        self.math = math
         self.used = collections.OrderedDict()  # 规则名 -> [次数, 例子]
         self.unresolved = collections.Counter()
 
@@ -76,12 +80,41 @@ class Reader:
         e = self.used.setdefault(rule, [0, example])
         e[0] += 1
 
+    def _n(self, digits: str) -> str:
+        """整数读法；数学里单独的 2 读「两」，2000、200 读两千、两百。"""
+        if self.math:
+            return "两" if digits == "2" else R.cn_num(digits, liang=True)
+        return R.cn_int(int(digits))
+
     # ---- 先整句处理的规则（带上下文）----
     def _pre(self, text: str) -> str:
         def page_range(m):
             self._hit("页码范围 P139-140 → 第一百三十九到一百四十页", m.group(0))
             return "第%s到%s页" % (R.cn_int(int(m.group(1))), R.cn_int(int(m.group(2))))
         text = re.sub(r"P(\d+)\s*[-–]\s*(\d+)", page_range, text)
+
+        # 数学：同一屏里千米和整千的米同时出现（2 千米与 2000 米同音），千米读公里（两公里、四公里）
+        if self.math and re.search(r"\d+\s*千米", text) and re.search(r"(?<![\d.])\d*[1-9]000\s*米|等于多少米", text):
+            self._hit("同屏有整千的米：N 千米 → N公里（两公里）", "2 千米")
+            text = re.sub(r"(\d+)\s*千米", lambda m: self._n(m.group(1)) + "公里", text)
+
+        # 数学：进率读口语（1000 米与 1 千米同音，改读公里、公斤区分）；编号读「型」；比大小的 ○ 读「和…比一比」
+        for pat, sub, why in (
+            (r"1\s*千米\s*=\s*1000\s*米", "一公里等于一千米", "进率 1 千米 = 1000 米 → 一公里等于一千米"),
+            (r"1\s*千米换成\s*1000\s*米", "一公里换成一千米", "换算 1 千米换成 1000 米 → 一公里换成一千米"),
+            (r"1\s*千克\s*=\s*1000\s*克", "一公斤等于一千克", "进率 1 千克 = 1000 克 → 一公斤等于一千克"),
+            (r"(\d+)\s*千米\s*=\s*(\d+)\s*米", lambda m: "%s公里等于%s米" % (self._n(m.group(1)), self._n(m.group(2))), "换算 N 千米 = M 米 → N公里等于M米（同音，读公里）"),
+            (r"(\d+)\s*千克\s*=\s*(\d+)\s*克", lambda m: "%s公斤等于%s克" % (self._n(m.group(1)), self._n(m.group(2))), "换算 N 千克 = M 克 → N公斤等于M克（同音，读公斤）"),
+            (r"[（(]1-4-1[）)]", "，一四一型，", "展开图编号（1-4-1）→ 一四一型"),
+            (r"[（(]3-3[）)]", "，三三型，", "展开图编号（3-3）→ 三三型"),
+            (r"○\s*([^，。；]+)", r"，和 \1，比一比", "比大小 ○ → ，和…比一比"),
+            (r"所以填\s*<", "所以填小于号", "所以填 < → 小于号"),
+            (r"所以填\s*>", "所以填大于号", "所以填 > → 大于号"),
+            (r"所以填\s*=", "所以填等于号", "所以填 = → 等于号"),
+        ):
+            if re.search(pat, text):
+                self._hit(why, why.split(" → ")[0])
+                text = re.sub(pat, sub, text)
 
         def valence(m):
             self._hit("化合价 为 +1 → 为正一价", m.group(0))
@@ -192,7 +225,13 @@ class Reader:
                 nxt = text[m.end():].lstrip()[:1]
                 if t == "2" and nxt and nxt in MEASURE_AFTER_TWO:
                     return "两"
-                return R.cn_num(t, liang=bool(nxt) and nxt in MEASURE_AFTER_TWO)
+                if self.math and t == "2" and MATH_TWO_BEFORE.match(text[m.end():].lstrip()):
+                    self._hit("单独的 2 在量词、单位前读两（两米、两盒、两行）", "2 米")
+                    return "两"
+                liang = bool(nxt) and nxt in MEASURE_AFTER_TWO
+                if self.math and MATH_TWO_BEFORE.match(text[m.end():].lstrip()):
+                    liang = True  # 2000 米、200 克：两千、两百
+                return R.cn_num(t, liang=liang)
             if k == "chem":
                 return self._chem(t, text, m)
             if k == "latin":
@@ -227,6 +266,8 @@ class Reader:
         out = TOKEN.sub(rep, text)
         # 数字与后面的汉字之间不留空格（避免被当成停顿）
         unit_words = "|".join(sorted(set(R.UNITS.values()), key=len, reverse=True)) + "|" + "|".join(MEASURE_AFTER_TWO)
+        if self.math:
+            unit_words += "|" + MATH_TWO_BEFORE.pattern[3:-1]
         out = re.sub(r"(?<=[零一二三四五六七八九十百千万亿点两])[ \t]+(?=(?:%s))" % unit_words, "", out)
         out = re.sub(r"[ \t]{2,}", " ", out).strip()
         # 括号读成逗号后紧挨着别的标点：「，。」「，，」「；，」只留一个
@@ -294,8 +335,15 @@ def items_of(subject):
                     if kp:
                         yield unit, lid, i, "keypoints", "本课题要点。" + "。".join(kp)
                 else:
+                    # 数学：与 apps/math/lib/learn/learn_page.dart 的 mathLearnSpeechText 保持一致。
+                    # 小检查只念屏标题和题干（选项页面上会洗牌，不念）；要点屏念每一条。
                     if s.get("text"):
-                        yield unit, lid, i, t, s["text"]
+                        parts = [s["text"]]
+                        if t == "check" and c:
+                            parts.append(c.get("stem", ""))
+                        if t == "keypoints":
+                            parts.extend(map(str, kp))
+                        yield unit, lid, i, t, "。".join(parts).replace("？。", "？").replace("！。", "！")
     if subject == "chemistry":
         f = os.path.join(ROOT, "apps/chemistry/assets/rj/g9a/learn/explain_scripts.json")
         for l in json.load(open(f, encoding="utf-8"))["lessons"]:
@@ -321,7 +369,7 @@ def variable_unit_violations(spoken: str):
 
 
 def build(subject):
-    rd = Reader()
+    rd = Reader(math=(subject == "math"))
     seen = {}
     for unit, lid, i, kind, text in items_of(subject):
         fp = fingerprint(text)
@@ -349,7 +397,7 @@ def report(subject, doc, rd):
     for it in doc["items"]:
         pass
     for rule, (n, e) in rd.used.items():
-        L.append("| %s | %d | `%s` | %s |" % (rule, n, e, Reader().spoken(e)))
+        L.append("| %s | %d | `%s` | %s |" % (rule, n, e, Reader(math=(subject == "math")).spoken(e)))
     L += ["", "## 没有规则覆盖，需要补（%d 项）" % len(rd.unresolved), ""]
     for tok, n in rd.unresolved.most_common():
         L.append("- `%s` ×%d" % (tok, n))

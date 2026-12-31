@@ -80,7 +80,7 @@ void main() {
     await _open(tester, level);
     final q = level.questions.first;
     await _pick(tester, _wrongIndex(q));
-    expect(find.text(level.wrongFeedback), findsOneWidget);
+    expect(find.textContaining('正确答案：'), findsOneWidget);
     await _pick(tester, q.correctIndex);
     expect(find.text(level.correctFeedback), findsNothing);
     expect(find.text('我知道了'), findsOneWidget);
