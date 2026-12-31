@@ -74,7 +74,7 @@
  "lessons": [
   {
    "lessonId": "ch01-l1",
-   "topic": "刻度尺读数",
+   "topic": "长度和时间的测量",
    "explain": {
     "status": "已定稿",
     "workId": "physics.pep.g8a.ch01-l1.clip",
@@ -95,7 +95,33 @@
     "file": "ph/ph-ch1-clip-01-907d6d4e-v4.mp4",
     "subtitleFile": "ph/ph-ch1-clip-01-907d6d4e-v4.vtt",
     "startSec": 157.95,
-    "endSec": 204.28
+    "endSec": 204.29
+   }
+  },
+  {
+   "lessonId": "ch01-l3",
+   "topic": "速度、匀速直线运动与平均速度",
+   "explain": {
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch01-l3.clip",
+    "version": 4,
+    "file": "ph/ph-ch1-clip-01-907d6d4e-v4.mp4",
+    "subtitleFile": "ph/ph-ch1-clip-01-907d6d4e-v4.vtt",
+    "startSec": 204.29,
+    "endSec": 300.38
+   }
+  },
+  {
+   "lessonId": "ch01-l4",
+   "topic": "测量平均速度",
+   "explain": {
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch01-l4.clip",
+    "version": 4,
+    "file": "ph/ph-ch1-clip-01-907d6d4e-v4.mp4",
+    "subtitleFile": "ph/ph-ch1-clip-01-907d6d4e-v4.vtt",
+    "startSec": 300.38,
+    "endSec": 318.79
    }
   },
   {
@@ -108,7 +134,7 @@
     "file": "ph/ph-ch2-clip-01-f2d7443e-v6.mp4",
     "subtitleFile": "ph/ph-ch2-clip-01-f2d7443e-v6.vtt",
     "startSec": 0,
-    "endSec": 105.39
+    "endSec": 127.41
    }
   },
   {
@@ -121,20 +147,20 @@
     "file": "ph/ph-ch2-clip-01-f2d7443e-v6.mp4",
     "subtitleFile": "ph/ph-ch2-clip-01-f2d7443e-v6.vtt",
     "startSec": 127.41,
-    "endSec": 225.35
+    "endSec": 225.38
    }
   },
   {
    "lessonId": "ch02-l3",
-   "topic": "回声与超声次声",
+   "topic": "声的利用",
    "explain": {
     "status": "已定稿",
     "workId": "physics.pep.g8a.ch02-l3.clip",
     "version": 6,
     "file": "ph/ph-ch2-clip-01-f2d7443e-v6.mp4",
     "subtitleFile": "ph/ph-ch2-clip-01-f2d7443e-v6.vtt",
-    "startSec": 105.39,
-    "endSec": 127.41
+    "startSec": 225.38,
+    "endSec": 279.04
    }
   },
   {
@@ -146,7 +172,7 @@
     "version": 6,
     "file": "ph/ph-ch2-clip-01-f2d7443e-v6.mp4",
     "subtitleFile": "ph/ph-ch2-clip-01-f2d7443e-v6.vtt",
-    "startSec": 279.03,
+    "startSec": 279.04,
     "endSec": 354.5
    }
   },
@@ -176,7 +202,7 @@
   },
   {
    "lessonId": "ch03-l2",
-   "topic": "晶体与非晶体、熔点",
+   "topic": "晶体与非晶体、熔点、熔化与凝固",
    "explain": {
     "status": "已定稿",
     "workId": "physics.pep.g8a.ch03-l2.clip",
@@ -189,7 +215,7 @@
   },
   {
    "lessonId": "ch03-l3",
-   "topic": "沸腾与液化",
+   "topic": "汽化（沸腾与蒸发）与液化",
    "explain": {
     "status": "已定稿",
     "workId": "physics.pep.g8a.ch03-l3.clip",
@@ -197,7 +223,7 @@
     "file": "ph/ph-ch3-clip-01-4247fe29-v9.mp4",
     "subtitleFile": "ph/ph-ch3-clip-01-4247fe29-v9.vtt",
     "startSec": 317.27,
-    "endSec": 516.77
+    "endSec": 516.79
    }
   },
   {
@@ -209,8 +235,8 @@
     "version": 9,
     "file": "ph/ph-ch3-clip-01-4247fe29-v9.mp4",
     "subtitleFile": "ph/ph-ch3-clip-01-4247fe29-v9.vtt",
-    "startSec": 516.77,
-    "endSec": 640.5
+    "startSec": 516.79,
+    "endSec": 614.04
    }
   },
   {
@@ -278,7 +304,7 @@
   },
   {
    "lessonId": "ch04-l5",
-   "topic": "色散与三原色",
+   "topic": "色散与三原色、红外线紫外线",
    "explain": {
     "status": "已定稿",
     "workId": "physics.pep.g8a.ch04-l5.clip",
@@ -338,7 +364,20 @@
     "file": "ph/ph-ch5-clip-01-71951133-v5.mp4",
     "subtitleFile": "ph/ph-ch5-clip-01-71951133-v5.vtt",
     "startSec": 335.77,
-    "endSec": 466.26
+    "endSec": 466.29
+   }
+  },
+  {
+   "lessonId": "ch05-l5",
+   "topic": "望远镜",
+   "explain": {
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch05-l5.clip",
+    "version": 5,
+    "file": "ph/ph-ch5-clip-01-71951133-v5.mp4",
+    "subtitleFile": "ph/ph-ch5-clip-01-71951133-v5.vtt",
+    "startSec": 466.29,
+    "endSec": 533.58
    }
   },
   {
@@ -377,7 +416,20 @@
     "file": "ph/ph-ch6-clip-01-6e98ec70-v6.mp4",
     "subtitleFile": "ph/ph-ch6-clip-01-6e98ec70-v6.vtt",
     "startSec": 311.66,
-    "endSec": 473.5
+    "endSec": 374.79
+   }
+  },
+  {
+   "lessonId": "ch06-l4",
+   "topic": "密度的应用",
+   "explain": {
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch06-l4.clip",
+    "version": 6,
+    "file": "ph/ph-ch6-clip-01-6e98ec70-v6.mp4",
+    "subtitleFile": "ph/ph-ch6-clip-01-6e98ec70-v6.vtt",
+    "startSec": 374.79,
+    "endSec": 447.83
    }
   }
  ],
