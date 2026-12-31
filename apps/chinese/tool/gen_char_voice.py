@@ -22,7 +22,12 @@ TOTAL_BYTES = 2 * 1024 * 1024
 
 
 def run(cmd, **kw):
-    return subprocess.run(cmd, check=True, **kw)
+    try:
+        return subprocess.run(cmd, check=True, **kw)
+    except subprocess.CalledProcessError as e:
+        err = e.stderr.decode('utf-8', 'replace') if isinstance(e.stderr, bytes) else (e.stderr or '')
+        print('命令失败：', ' '.join(map(str, cmd)), '\n', err[-1500:], file=sys.stderr)
+        raise
 
 
 def collect(data_dir):
@@ -45,8 +50,11 @@ def main():
     ap.add_argument("--voices-dir", required=True)
     ap.add_argument("--data-dir", default="apps/chinese/assets/tongbian/g3a")
     ap.add_argument("--out-root", default="apps/chinese/assets/tongbian/g3a/voice/chars")
+    ap.add_argument("--only", default="", help="只生成这些字（如 叼含啃），其余已有读音不动")
     a = ap.parse_args()
     chars = collect(a.data_dir)
+    if a.only:
+        chars = [c for c in a.only if '\u4e00' <= c <= '\u9fff']
     if not chars:
         print("未找到任何 charCards", file=sys.stderr)
         sys.exit(1)
@@ -74,6 +82,13 @@ def main():
             rows.append((ch, name, dur, size))
     if total > TOTAL_BYTES:
         errors.append(f"总大小 {total} 字节超过上限")
+    if a.only:
+        print("只补字模式，不改 SOURCES.md：" + "".join(c for c, *_ in rows))
+        for ch, n, d, s in rows:
+            print(f"{ch} {n} {d:.2f}s {s}B")
+        if errors:
+            print("\n".join(errors), file=sys.stderr); sys.exit(1)
+        return
     with open(os.path.join(a.out_root, "SOURCES.md"), "w", encoding="utf-8") as f:
         f.write("# 生字单字读音来源（0026、0068）\n\n")
         f.write(f"工具：Piper TTS（MIT，离线），声线 {MODEL}；人工修改：无。\n\n")
