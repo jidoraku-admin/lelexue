@@ -32,7 +32,7 @@
         },
         {
           "type": "pattern",
-          "text": "问喜不喜欢，用 Do you like ___? 喜欢答 Yes, I do. 不喜欢答 No, I don't. 再说 I like ___.",
+          "text": "问喜不喜欢，用 Do you like ___? 喜欢答 Yes, I do. 不喜欢答 No, I don't. 再说 I like ___.泛指喜欢的水果要用复数，比如 Do you like apples? I like bananas.",
           "words": [
             "apple",
             "banana"
@@ -71,7 +71,7 @@
         },
         {
           "type": "vocab",
-          "text": "植物长大需要三样东西：air 是空气，water 是水，sun 是太阳。",
+          "text": "这一课先认识植物长大要用到的三样：air 是空气，water 是水，sun 是太阳。",
           "words": [
             "air",
             "water",
@@ -80,7 +80,7 @@
         },
         {
           "type": "vocab",
-          "text": "plant 是植物，need 是需要；tree 是树，flower 是花，grass 是草。",
+          "text": "plant 是植物（名词），也可以是「种」（动词），后面的 We can plant new trees. 里就是「种」；need 是需要；tree 是树，flower 是花，grass 是草。",
           "words": [
             "plant",
             "need",
@@ -173,7 +173,7 @@
         },
         {
           "type": "pattern",
-          "text": "Let's learn 里反复问答水果：Do you like apples? Yes, I do. / No, I don't. I like bananas。水果这里写成 apples、bananas、grapes、oranges。",
+          "text": "Let's learn 里反复问答水果：Do you like apples? Yes, I do. / No, I don't. I like bananas. 说喜欢的水果用复数，所以写成 apples、bananas、grapes、oranges，词尾要变成复数。",
           "words": [
             "apple",
             "grape"

@@ -42,6 +42,12 @@ class WeakPointStore {
 
   Future<void> _save(Map<String, String> m) => storage.write(_key, jsonEncode(m));
 
+  /// 点号到来源（practice / exam）的快照，跨设备同步用。
+  Future<Map<String, String>> snapshot() => _load();
+
+  /// 跨设备取回：整份替换（服务端较新时调用）。
+  Future<void> replaceAll(Map<String, String> m) => _save(Map.of(m));
+
   /// 需要再练的全部点（来源：practice 或 exam）。
   Future<Set<String>> all() async => (await _load()).keys.toSet();
 

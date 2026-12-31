@@ -357,7 +357,7 @@ class _UnitLadderPainter extends CustomPainter {
         final x = pad + w * i / 10;
         canvas.drawLine(Offset(x, top), Offset(x, top + 30), figStroke(color));
       }
-      figText(canvas, cell, Offset(pad + w / 20, top + 8), size: 12);
+      figText(canvas, cell, Offset(pad + w / 20, top + 8), size: 14);
       if (r < 2) {
         // 取第一格放大成下一条
         figDash(

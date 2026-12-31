@@ -852,4 +852,11 @@ jobs:
         if: always() && steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
         env:
           GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
-        run: python3 scripts/wbs/auto_merge.py ${{ github.event.pull_request.number }}
+        run: |
+          # 合并判定一律用 main 上的脚本与冻结文件：本步骤的 checkout 是 PR 分支，旧分支没有新脚本或 merge-freeze.json，
+          # 冻结会被绕过（#8977 在冻结期内合并）。
+          git fetch -q origin main
+          D="$RUNNER_TEMP/am"; mkdir -p "$D/scripts/wbs" "$D/docs/automation"
+          git show origin/main:scripts/wbs/auto_merge.py > "$D/scripts/wbs/auto_merge.py"
+          git show origin/main:docs/automation/merge-freeze.json > "$D/docs/automation/merge-freeze.json" 2>/dev/null || rm -f "$D/docs/automation/merge-freeze.json"
+          python3 "$D/scripts/wbs/auto_merge.py" ${{ github.event.pull_request.number }}

@@ -201,7 +201,7 @@ class Ch06UnitCubesFigure extends StatelessWidget {
               c,
               '每小格 1 cm³',
               Offset(kCh06DesignWidth / 2, h + 42),
-              size: 13,
+              size: 14.5,
             );
           },
         ),
@@ -244,7 +244,7 @@ class _TableState extends State<Ch06DensityTableFigure> {
               final (n, d, color) = kCh06Density[i];
               final y = 32.0 + i * 23;
               final hot = i == _i;
-              drawLabel(c, n, Offset(50, y), align: 1, size: 13, bold: hot);
+              drawLabel(c, n, Offset(50, y), align: 1, size: 14.5, bold: hot);
               final bar = Rect.fromLTWH(58, y - 8, densityBar(d), 16);
               c.drawRect(bar, fillOf(color));
               c.drawRect(
@@ -256,7 +256,7 @@ class _TableState extends State<Ch06DensityTableFigure> {
                 d.toStringAsFixed(1),
                 Offset(bar.right + 6, y),
                 align: -1,
-                size: 13,
+                size: 14.5,
                 bold: hot,
               );
             }
@@ -333,14 +333,14 @@ class _BlocksState extends State<Ch06BlocksFigure> {
         ),
         color,
       );
-      drawLabel(c, n, Offset(cx, 113), size: 13, bold: true);
+      drawLabel(c, n, Offset(cx, 113), size: 14.5, bold: true);
       drawLabel(
         c,
         _sameMass
             ? '${volumeOf(rhoOf(n), _x * 1.0).toStringAsFixed(1)} cm³'
             : '${massOf(rhoOf(n), _x * 1.0).toStringAsFixed(1)} g',
         Offset(cx, 130),
-        size: 13,
+        size: 14.5,
       );
       x += slots[i] + math.max(0.0, gap);
     }
@@ -502,7 +502,7 @@ class _AppSceneState extends State<Ch06ApplicationSceneFigure> {
     final r = RRect.fromLTRBR(150, y, 322, y + 34, const Radius.circular(6));
     c.drawRRect(r, fillOf(const Color(0xFFFFF6E0)));
     c.drawRRect(r, strokeOf(kCh06Line, 1));
-    drawLabel(c, s, Offset(236, y + 17), size: 13);
+    drawLabel(c, s, Offset(236, y + 17), size: 14.5);
   }
 
   void _draw(Canvas c) {
@@ -756,7 +756,7 @@ class _MaterialsState extends State<Ch06MaterialsFigure> {
               c,
               kMaterials[i].$1,
               Offset(x, 93),
-              size: 13,
+              size: 14.5,
               bold: i == _i,
             );
           }

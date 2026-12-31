@@ -25,4 +25,23 @@ class FirstLaunchStore {
       // 存储不可用时忽略，不影响学习流程。
     }
   }
+
+  static const String diagnosticKey = 'english.diagnostic.done.v1';
+
+  /// 入门小测是否已做过或已忽略。读取失败按「已做」处理，不再提示。
+  Future<bool> isDiagnosticDone() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getBool(diagnosticKey) ?? false;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  Future<void> markDiagnosticDone() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(diagnosticKey, true);
+    } catch (_) {}
+  }
 }
