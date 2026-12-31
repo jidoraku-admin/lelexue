@@ -29,6 +29,15 @@ List<FigureScenario> figureScenarios() => [
 ];
 
 List<FigureScenario> extraScenarios() => [
+  FigureScenario('elec_mid', () => Builder(builder: kFiguresU4to7['u04.l2#2']!), act: (t) => t.drag(find.byType(Slider), const Offset(450, 0))),
+  FigureScenario('elec_h2', () => Builder(builder: kFiguresU4to7['u04.l2#2']!), act: (t) async {
+    await t.drag(find.byType(Slider), const Offset(900, 0));
+    await _tap(t, 'elec-test-1');
+  }),
+  FigureScenario('elec_o2', () => Builder(builder: kFiguresU4to7['u04.l2#2']!), act: (t) async {
+    await t.drag(find.byType(Slider), const Offset(900, 0));
+    await _tap(t, 'elec-test-2');
+  }),
   FigureScenario('co2t_lime', () => Builder(builder: kFiguresU4to7['u06.a3#3']!), act: (t) => t.drag(find.byType(Slider), const Offset(900, 0))),
   FigureScenario('co2t_litmus', () => Builder(builder: kFiguresU4to7['u06.a3#3']!), act: (t) async {
     await _tap(t, 'co2t-r-1');
