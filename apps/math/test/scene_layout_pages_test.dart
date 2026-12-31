@@ -118,8 +118,9 @@ void main() {
     await t.pumpWidget(MaterialApp(
       home: LearnPage(
         title: '学',
-        unitNo: 1,
-        lessonNo: 1,
+        // 第 9 单元不存在，必然没有课图（40 课课图齐全后不能再用真实课号）。
+        unitNo: 9,
+        lessonNo: 9,
         lesson: LearnLesson('x', const [
           LearnScreen(type: 'scene', text: '情境'),
           LearnScreen(type: 'keypoints', text: '要点', keyPoints: ['a']),
