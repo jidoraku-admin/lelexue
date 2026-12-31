@@ -22,6 +22,7 @@ void main() {
       await t.pumpWidget(
         MaterialApp(
           home: buildSubjectEntry(
+            expandPractice: true,
             userId: UserId('test-student'),
             subject: SubjectCode.physics,
             onExit: () {},
@@ -35,7 +36,11 @@ void main() {
         final thumb = find.byKey(Key('chapter-thumb-$ch'));
         expect(thumb, findsOneWidget, reason: '第 $ch 章缺缩略图');
         expect(
-          find.descendant(of: thumb, matching: find.byType(SvgPicture)),
+          // 章场景图（Image）优先，缺图回退目录登记的 SVG。
+          find.descendant(
+            of: thumb,
+            matching: find.byWidgetPredicate((w) => w is SvgPicture || w is Image),
+          ),
           findsOneWidget,
         );
         seen.add(cat.thumbAsset(ch));

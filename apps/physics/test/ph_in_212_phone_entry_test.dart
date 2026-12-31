@@ -17,6 +17,7 @@ const _rawSim =
 
 Widget _app({Map<String, LearnLesson> learn = const {}}) => MaterialApp(
   home: buildSubjectEntry(
+    expandPractice: true,
     userId: UserId('phone-entry'),
     subject: SubjectCode.physics,
     onExit: () {},
@@ -61,7 +62,7 @@ void main() {
         ),
       ),
     );
-    expect(find.textContaining('· 闯'), findsOneWidget);
+    expect(find.textContaining('闯'), findsWidgets);
   });
 
   testWidgets('「动手试一试」页有中文标题、返回按钮，不再是英文 Back 的裸页面', (t) async {

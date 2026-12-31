@@ -23,6 +23,7 @@ Future<void> _openFakeVolume(
   await tester.pumpWidget(
     MaterialApp(
       home: buildSubjectEntry(
+        expandPractice: true,
         userId: UserId('zq7'),
         storage: storage,
         subject: SubjectCode.physics,
@@ -73,6 +74,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: buildSubjectEntry(
+          expandPractice: true,
           userId: UserId('zq7'),
           storage: InMemoryProgressStorage(),
           subject: SubjectCode.physics,

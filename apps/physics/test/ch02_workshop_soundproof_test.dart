@@ -110,7 +110,7 @@ void main() {
     await tester.pump();
     expect(find.text('一次答对 0 / 2 题'), findsNothing);
     expect(find.text('一次答对 0 / 1 题'), findsOneWidget);
-    final replay = find.textContaining('再玩');
+    final replay = find.byKey(const Key('physics-replay'));
     expect(replay, findsWidgets);
     await tester.tap(replay.first);
     expect(replayed, 1);

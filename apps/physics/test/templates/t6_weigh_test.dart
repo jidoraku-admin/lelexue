@@ -204,8 +204,8 @@ void main() {
       find.byType(MaterialApp),
       matchesGoldenFile('../goldens/ph_in_83_weigh_settlement.png'),
     );
-    await t.ensureVisible(find.text('再玩一组'));
-    await t.tap(find.text('再玩一组'));
+    await t.ensureVisible(find.byKey(const Key('physics-replay')));
+    await t.tap(find.byKey(const Key('physics-replay')));
     await t.pump();
     expect(find.byKey(const Key('w-goal')), findsOneWidget);
     expect(done.length, 1);
