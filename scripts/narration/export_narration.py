@@ -37,7 +37,7 @@ _unit_alt = "|".join(re.escape(u) for u in sorted(R.UNITS, key=len, reverse=True
 _word_alt = "|".join(re.escape(w) for w in sorted(R.WORDS, key=len, reverse=True))
 _sub = "".join(R.SUB)
 _sup = "".join(R.SUP)
-_cunit_alt = "|".join(re.escape(u) for u in sorted(R.UNITS, key=len, reverse=True) if "/" in u)
+_cunit_alt = "|".join(re.escape(u) for u in sorted(R.UNITS, key=len, reverse=True) if "/" in u or "³" in u)
 TOKEN = re.compile(
     r"(?P<page>P\d+)"
     r"|(?P<word>%s)" % _word_alt

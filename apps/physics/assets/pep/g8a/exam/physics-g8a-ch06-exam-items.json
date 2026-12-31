@@ -3,7 +3,7 @@
   "format": "question-model v1（章测试专用题）",
   "subject": "physics",
   "unit": "第 6 章 质量与密度",
-  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 75 题；盲核后 74 题"
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录；盲核后 75 题；盲核后 74 题；12-31 补 1 题（e076 垫纸）后 75 题"
  },
  "items": [
   {
@@ -862,10 +862,10 @@
      "text": "把粉末直接倒在托盘上，读出示数"
     },
     {
-     "text": "把粉末放在纸上称，示数直接记为粉末质量"
+     "text": "只在左盘垫一张纸，示数直接记为粉末质量"
     },
     {
-     "text": "盘中放纸，先称纸，再称纸和粉末，求差"
+     "text": "两盘各垫一张相同的纸，再把粉末放在左盘称"
     }
    ],
    "answer": {
@@ -876,7 +876,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "粉末不能直接放盘上，需用容器或纸。"
+    "text": "粉末不能直接放在盘上，要在两盘各垫一张相同的纸，既保护托盘，两张纸的质量又互相抵消。"
    },
    "source": {
     "origin": "original",
@@ -3253,6 +3253,50 @@
    },
    "explanation": {
     "text": "新材料推动科技与社会进步。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第 6 章 质量与密度（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.ch06.e076",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "ch06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k016"
+   ],
+   "itemType": "physics.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "称粉末状物体的质量时，为什么要在天平两盘各垫一张相同的纸？"
+   },
+   "options": [
+    {
+     "text": "纸能让粉末变轻"
+    },
+    {
+     "text": "保护托盘，并让两张纸的质量互相抵消"
+    },
+    {
+     "text": "纸越厚称得越准"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "两盘各垫一张相同的纸，粉末不直接接触托盘，两张纸的质量互相抵消，不影响称量结果。"
    },
    "source": {
     "origin": "original",
