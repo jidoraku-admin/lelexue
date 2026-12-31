@@ -59,12 +59,36 @@ class VideoPlayerStoryFilmBackend
                         },
                         child: v.isPlaying
                             ? const SizedBox.expand()
-                            : const ColoredBox(
-                                color: Color(0x66000000),
-                                child: Center(
-                                  child: Icon(Icons.play_circle_fill,
-                                      size: 72, color: Color(0xFFFFFFFF)),
-                                ),
+                            // 播放键放在左下角、底部一条渐变，不盖住画面中间的算式与人物。
+                            : const Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  Align(
+                                    alignment: Alignment.bottomCenter,
+                                    child: FractionallySizedBox(
+                                      heightFactor: 0.28,
+                                      widthFactor: 1,
+                                      child: DecoratedBox(
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            begin: Alignment.bottomCenter,
+                                            end: Alignment.topCenter,
+                                            colors: [
+                                              Color(0x99000000),
+                                              Color(0x00000000),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  Positioned(
+                                    left: 12,
+                                    bottom: 10,
+                                    child: Icon(Icons.play_circle_fill,
+                                        size: 52, color: Color(0xFFFFFFFF)),
+                                  ),
+                                ],
                               ),
                       );
                     },

@@ -46,12 +46,12 @@ void main() {
 
     expect(find.textContaining('第1题'), findsWidgets);
     await finish();
-    await t.tap(find.text('再来一次'));
+    await t.tap(find.byKey(const Key('math-replay')));
     await t.pumpAndSettle();
     expect(find.textContaining('第2题'), findsWidgets);
     expect(find.textContaining('第1题'), findsNothing);
     await finish();
-    await t.tap(find.text('再来一次'));
+    await t.tap(find.byKey(const Key('math-replay')));
     await t.pumpAndSettle();
     expect(find.textContaining('第1题'), findsWidgets);
   });

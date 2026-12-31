@@ -5,8 +5,8 @@ import 'package:shared/widgets/unit_progress_label.dart';
 void main() {
   const cases = [
     (0, 3, '还没开始'),
-    (2, 3, '已学 2/3 课'),
-    (3, 3, '已学完'),
+    (2, 3, '已完成 2/3 课'),
+    (3, 3, '已全部完成'),
   ];
   for (final w in [360.0, 390.0]) {
     for (final c in cases) {
@@ -25,7 +25,7 @@ void main() {
   }
   test('边界：总数 0、超出总数', () {
     expect(unitProgressText(0, 0), '还没开始');
-    expect(unitProgressText(5, 3), '已学完');
+    expect(unitProgressText(5, 3), '已全部完成');
     expect(unitProgressText(-1, 3), '还没开始');
   });
 }

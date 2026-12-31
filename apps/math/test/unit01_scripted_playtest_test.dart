@@ -216,10 +216,10 @@ class Player {
       } else if (has('prompt')) {
         await question();
       } else if (has('lesson-step-observe')) {
-        await tester.tap(find.byKey(const Key('lesson-step-observe')));
+        await tapVisible(tester, find.byKey(const Key('lesson-step-observe')));
         await wait(const Duration(milliseconds: 500));
       } else if (has('math-lesson-1-${lesson + 1}')) {
-        await tester.tap(find.byKey(Key('math-lesson-1-${lesson + 1}')));
+        await tapVisible(tester, find.byKey(Key('math-lesson-1-${lesson + 1}')));
         await wait(const Duration(milliseconds: 500));
       } else {
         await wait(const Duration(milliseconds: 500));
