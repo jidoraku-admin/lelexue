@@ -16,6 +16,7 @@ import 'package:shared/widgets/widgets.dart'
     show
         ChoiceState,
         ChoiceTile,
+        FeedbackSheet,
         LessonScaffold,
         LxColors,
         SettlementLearnedItem;
@@ -142,17 +143,32 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
                     key: const ValueKey('pick-status'),
                     style: const TextStyle(color: LxColors.textSecondary),
                   ),
-                  Text(
-                    _feedback,
-                    key: const ValueKey('pick-feedback'),
-                    style: const TextStyle(color: LxColors.text),
-                  ),
-                  if (_wrongNow && !_engine.finished)
-                    const BackToLearnButton(kind: 'char'),
+                  if (!_wrongNow)
+                    Text(
+                      _feedback,
+                      key: const ValueKey('pick-feedback'),
+                      style: const TextStyle(color: LxColors.text),
+                    ),
                   const SizedBox(height: 12),
                   Expanded(
                     child: SingleChildScrollView(
-                      child: Column(children: [_grid(context)]),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _grid(context),
+                          // 讲解框在格子（题卡）下面、同宽，随内容滚动，按钮完整可见。
+                          if (_wrongNow && !_engine.finished) ...[
+                            const SizedBox(height: 16),
+                            FeedbackSheet.explain(
+                              key: const ValueKey('pick-feedback'),
+                              message: _feedback,
+                              onContinue: () =>
+                                  setState(() => _wrongNow = false),
+                            ),
+                            const BackToLearnButton(kind: 'char'),
+                          ],
+                        ],
+                      ),
                     ),
                   ),
                 ],

@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
     show
+        FeedbackSheet,
         LessonScaffold,
         LxButton,
         LxCard,
@@ -272,12 +273,12 @@ class _WordRoadPageState extends State<WordRoadPage> {
             ),
           ),
           const SizedBox(height: 8),
+          // 讲解框在路板（题卡）下面、同宽，按钮完整可见。
           if (_bounce && !done)
-            Text(
-              '「$_lastWrong」里没有「${_round.start.key}」，接不上，弹回来了，换一张试试',
+            FeedbackSheet.explain(
               key: const ValueKey('road-bounce'),
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: LxColors.textSecondary),
+              message: '「$_lastWrong」里没有「${_round.start.key}」，接不上，弹回来了，换一张试试',
+              onContinue: () => setState(() => _bounce = false),
             ),
           const SizedBox(height: 16),
           Wrap(

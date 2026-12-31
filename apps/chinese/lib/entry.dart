@@ -988,41 +988,43 @@ class _ChineseEntryState extends State<ChineseEntry> {
     }
   }
 
-  Widget _examButton(Key key, String label, ExamScope scope, String title) =>
-      Padding(
-        padding: const EdgeInsets.only(right: 8, bottom: 8),
-        child: LxButton.secondary(
-          key: key,
-          label: label,
-          expand: false,
-          onPressed: () => _openExam(scope, title),
-        ),
-      );
+  /// 考试入口：整行卡片（与课卡、练习卡同款），不再是小胶囊按钮。
+  Widget _examCard(
+    Key key,
+    String label,
+    String subtitle,
+    ExamScope scope,
+    String title,
+  ) => _tile(
+    key: key,
+    title: label,
+    subtitle: subtitle,
+    icon: Icons.assignment_outlined,
+    onTap: () => _openExam(scope, title),
+  );
 
-  /// 单元页末尾：本单元的单元测试，以及期中、期末。
+  /// 单元页「练一练」里的考试入口：本单元的单元测试，以及期中、期末。
   List<Widget> _examEntries(int unit) => [
-    const SizedBox(height: 8),
-    Wrap(
-      children: [
-        _examButton(
-          const ValueKey('open-unit-exam'),
-          '单元测试',
-          ExamScope.unit('u${unit.toString().padLeft(2, '0')}'),
-          '第 $unit 单元 单元测试',
-        ),
-        _examButton(
-          const ValueKey('open-midterm-exam'),
-          '期中考试',
-          const ExamScope.midterm(),
-          '期中考试',
-        ),
-        _examButton(
-          const ValueKey('open-final-exam'),
-          '期末考试',
-          const ExamScope.final_(),
-          '期末考试',
-        ),
-      ],
+    _examCard(
+      const ValueKey('open-unit-exam'),
+      '单元测试',
+      '第 $unit 单元',
+      ExamScope.unit('u${unit.toString().padLeft(2, '0')}'),
+      '第 $unit 单元 单元测试',
+    ),
+    _examCard(
+      const ValueKey('open-midterm-exam'),
+      '期中考试',
+      '前几个单元的综合题',
+      const ExamScope.midterm(),
+      '期中考试',
+    ),
+    _examCard(
+      const ValueKey('open-final-exam'),
+      '期末考试',
+      '全册综合题',
+      const ExamScope.final_(),
+      '期末考试',
     ),
   ];
 
@@ -1982,7 +1984,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
                       SentenceFillPage(
                         unitTitle: chineseUnitLabel(_unit),
                         lessonName: _lessonLabel(_unit, l.lesson),
-                        knowledge: '课后题要点',
                         title: '课后题要点 · 第 ${l.lesson} 课',
                         hint: '读一读题目，选出正确的答案',
                         config: cfg,

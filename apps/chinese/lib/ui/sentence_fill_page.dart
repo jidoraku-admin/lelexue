@@ -256,14 +256,16 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
               total: _session.total,
             ),
           ),
-          PracticeSideCard(
-            title: '本题考的知识点',
-            child: PracticeKnowledgeBody(
-              unitTitle: widget.unitTitle ?? widget.title,
-              lessonName: widget.lessonName,
-              goal: widget.knowledge ?? widget.lessonGoal,
+          // 没有具体的知识点名就整块不显示，不留空标签。
+          if (widget.knowledge != null && widget.knowledge!.isNotEmpty)
+            PracticeSideCard(
+              title: '本题考的知识点',
+              child: PracticeKnowledgeBody(
+                unitTitle: widget.unitTitle ?? widget.title,
+                lessonName: widget.lessonName,
+                goal: widget.knowledge,
+              ),
             ),
-          ),
         ],
         narrowInfo: Text(
           '已完成 ${_session.solvedCount} / ${_session.total}',
