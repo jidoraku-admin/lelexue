@@ -118,7 +118,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "别人说 Nice to meet you.，你说 Nice to meet you too. 回应。"
+    "text": "别人说 Nice to meet you. 你说 Nice to meet you too. 回应。"
    },
    "source": {
     "origin": "original",
@@ -203,7 +203,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "安慰别人先说 It's OK.，再说 We can share.。"
+    "text": "安慰别人先说 It's OK. 再说 We can share.。"
    },
    "source": {
     "origin": "original",
@@ -245,7 +245,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "别人说 We can share.，你说 Thank you.（谢谢）。"
+    "text": "别人说 We can share. 你说 Thank you.（谢谢）。"
    },
    "source": {
     "origin": "original",

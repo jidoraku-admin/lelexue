@@ -107,7 +107,7 @@ class _WorkshopPageState extends State<WorkshopPage> {
         targetId: 'workshop',
         kind: FeedbackTargetKind.game,
       ),
-      phase: 1,
+      phase: 2, // 汉字工坊是「闯」
       step: s?.solvedCount ?? 0,
       total: s?.total ?? 0,
       onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),

@@ -1,6 +1,7 @@
 // 每课学习页配图（CH-71，视觉 v2 §4「学习内容图」）：每课 1 张原创扁平矢量图，
 // 放在册目录 lesson/ 下；缺图时回退学科主插画，不显示占位字。
 import 'package:flutter/widgets.dart';
+import 'package:shared/widgets/scene_assets.dart';
 
 import '../data/asset_paths.dart';
 import 'resolved_svg.dart';
@@ -56,10 +57,34 @@ class LessonArt extends StatelessWidget {
   final double height;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    height: height,
-    // 单独运行时资源在本包根下；被 hub 引用时在 packages/lelexue_chinese 下，
-    // 按 AssetManifest 一次选对键（CH-204），缺图回退主插画，不再先 404。
-    child: ResolvedSvg(paths: [lessonArtAsset(lesson), unitThumbFallback]),
-  );
+  Widget build(BuildContext context) {
+    // 登记了本课情景图（960×400）时按原比例完整显示，不裁主体；没有的课回退单元图（矢量）。
+    final scene = lessonSceneArt(lesson);
+    if (scene != null) {
+      return ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 560),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: AspectRatio(
+            key: const ValueKey('lesson-scene-art'),
+            aspectRatio: 960 / 400,
+            child: ExcludeSemantics(child: scene),
+          ),
+        ),
+      );
+    }
+    return SizedBox(
+      height: height,
+      // 单独运行时资源在本包根下；被 hub 引用时在 packages/lelexue_chinese 下，
+      // 按 AssetManifest 一次选对键（CH-204），缺图回退主插画，不再先 404。
+      child: ResolvedSvg(paths: [lessonArtAsset(lesson), unitThumbFallback]),
+    );
+  }
+}
+
+/// 本课情景图（SceneAssets 登记：scenes/chinese/lesson_uNN_lM.webp，M 为全册课号）；未登记返回 null。
+Widget? lessonSceneArt(int lesson) {
+  final u = lessonUnit[lesson];
+  if (u == null) return null;
+  return SceneAssets.lesson('chinese', u, lesson, fit: BoxFit.fill);
 }

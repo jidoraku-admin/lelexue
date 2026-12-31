@@ -11,6 +11,7 @@ import 'package:lelexue_math/units/lesson_manifest.dart';
 import 'package:lelexue_math/units/lesson_pages.dart';
 import 'package:lelexue_math/units/unit_manifest.dart';
 import 'package:material_ui/material_ui.dart';
+import 'lesson_nav.dart' show tapVisible;
 
 Unit01Item _item(int i) => Unit01Item(
   id: 'math.g3.v1.u01.k${100 + i}',
@@ -90,7 +91,7 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const Key('math-lesson-1-1')));
+    await tapVisible(t, find.byKey(const Key('math-lesson-1-1')));
     await t.pumpAndSettle();
     final net = find.byKey(const Key('lesson-step-net'));
     if (net.evaluate().isNotEmpty) {

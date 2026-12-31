@@ -13,6 +13,7 @@ import 'exam_history.dart';
 import 'exam_models.dart';
 import 'exam_pages.dart';
 import 'exam_scorer.dart';
+import 'exam_sync.dart';
 import 'exam_weak_points.dart';
 
 class ExamFlow extends StatefulWidget {
@@ -31,6 +32,7 @@ class ExamFlow extends StatefulWidget {
     this.figureBuilder,
     this.seedOf = _clockSeed,
     this.nowIso = _nowIso,
+    this.sync,
   });
 
   /// 学科（决定成绩与「还需再练」的存储分区，也决定入口页的学科插画）。
@@ -55,6 +57,9 @@ class ExamFlow extends StatefulWidget {
   /// 取种子与当前时间：默认用时钟，测试注入固定值。
   final int Function() seedOf;
   final String Function() nowIso;
+
+  /// 跨设备同步（成绩与「还需再练」）；不给就只存本机。进入时先取回，交卷后上传，失败不影响考试。
+  final ExamSync? sync;
 
   static int _clockSeed() => DateTime.now().millisecondsSinceEpoch & 0x7fffffff;
   static String _nowIso() => DateTime.now().toUtc().toIso8601String();
@@ -87,13 +92,25 @@ class _ExamFlowState extends State<ExamFlow> {
   @override
   void initState() {
     super.initState();
-    _store.load(widget.scope).then((h) {
+    _initialLoad().then((h) {
       if (!mounted) return;
       setState(() {
         _history = h;
         _stage = _Stage.intro;
       });
     });
+  }
+
+  Future<ExamHistory> _initialLoad() async {
+    final sync = widget.sync;
+    if (sync != null) {
+      try {
+        await sync.pull().timeout(const Duration(seconds: 5));
+      } on Object {
+        // 断网或超时：用本机记录
+      }
+    }
+    return _store.load(widget.scope);
   }
 
   Future<ExamPaper> _compose(int seed, {Set<String>? only}) async {
@@ -138,6 +155,14 @@ class _ExamFlowState extends State<ExamFlow> {
       ExamAttempt.fromResult(seed: paper.seed, takenAt: widget.nowIso(), paper: paper, result: r),
     );
     await _weak.recordExam(r); // 没掌握的点标「还需再练」，掌握的点移出
+    final sync = widget.sync;
+    if (sync != null) {
+      try {
+        await sync.afterSubmit(widget.scope).timeout(const Duration(seconds: 5));
+      } on Object {
+        // 补传在下次进入时继续
+      }
+    }
     final h = await _store.load(widget.scope);
     if (!mounted) return;
     setState(() {
@@ -145,6 +170,16 @@ class _ExamFlowState extends State<ExamFlow> {
       _result = r;
       _stage = _Stage.result;
     });
+  }
+
+  /// 范围内题库的题型分布，给入口页展示。
+  Map<String, int> _kindCounts() {
+    final unitIds = {for (final u in widget.spec.unitsIn(widget.scope)) u.unitId};
+    final out = <String, int>{};
+    for (final q in widget.bank) {
+      if (unitIds.contains(q.unitId)) out[q.kind] = (out[q.kind] ?? 0) + 1;
+    }
+    return out;
   }
 
   @override
@@ -161,6 +196,7 @@ class _ExamFlowState extends State<ExamFlow> {
           lastAttempt: _history.latest,
           hasDraft: _history.draft != null,
           subjectCode: widget.subject.wireName,
+          kindCounts: _kindCounts(),
           onResumeDraft: _resume,
           onStart: () async {
             if (_history.draft != null) await _store.clearDraft(widget.scope);

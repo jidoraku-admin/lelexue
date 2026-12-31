@@ -17,6 +17,7 @@ import '../exam/math_exam_data.dart' show mathExamUnits;
 import '../exam/math_exam_gate.dart';
 import '../exam/math_exam_launch.dart';
 import 'lesson_manifest.dart';
+import 'unit_manifest.dart';
 import 'final_map.dart';
 import 'lesson_progress.dart';
 import 'story_film_page.dart';
@@ -134,6 +135,15 @@ class LessonCatalog {
   String filtered(LessonSpec lesson, LessonStepKind kind) =>
       filterItemsByKnowledgePoints(_sources[kind]!, lesson.kpIds);
 
+  /// 本课某步骤的题数（给课页副标题写「约 N 题」）。
+  int countOf(LessonSpec lesson, LessonStepKind kind) {
+    try {
+      return summarizeItems(filtered(lesson, kind)).count;
+    } catch (_) {
+      return 0;
+    }
+  }
+
   /// 「闯」用的题：同一课同一步骤的题，但不是练习那一盘——题多时从练习那一组之后接着出，
   /// 题不够多时倒过来出，至少不再一模一样（MA-192）。
   String challenge(LessonSpec lesson, LessonStepKind kind) =>
@@ -163,6 +173,12 @@ String starText(int stars) {
   return '★' * s + '☆' * (2 - s);
 }
 
+/// 课卡上的星：这一课最好的一次得星，0～3（与结算页同一口径）。
+String starText3(int stars) {
+  final s = stars.clamp(0, 3);
+  return '★' * s + '☆' * (3 - s);
+}
+
 /// 单元页：课列表。
 class LessonListPage extends StatefulWidget {
   const LessonListPage({
@@ -182,8 +198,12 @@ class LessonListPage extends StatefulWidget {
     this.onRecycle,
     this.storyFilm,
     this.storyBackendFactory,
+    this.initialLesson,
     this.openExam,
   });
+
+  /// 首页「继续学」直达：单元页一加载完就打开这一课（课序号，从 1 起）；找不到这一课就停在课列表。
+  final int? initialLesson;
 
   /// 单元测试入口（MA-201）：为空或本单元未开放时不显示卡片。
   final void Function(MathExamLaunch launch)? openExam;
@@ -236,7 +256,22 @@ class _LessonListPageState extends State<LessonListPage> {
     super.initState();
     // 当前学习位置（反馈入口据此补单元、课）。
     LearningLocation.enterUnit('math', '${widget.unitNo}');
-    _loadLearn();
+    _loadLearn().then((_) => _openInitialLesson());
+  }
+
+  Future<void> _openInitialLesson() async {
+    final n = widget.initialLesson;
+    if (n == null) return;
+    try {
+      final catalog = await _catalog;
+      if (!mounted) return;
+      final lesson = lessonsOfUnit(widget.unitNo)
+          .where((l) => l.lessonNo == n)
+          .firstOrNull;
+      if (lesson != null) _openLesson(catalog, lesson);
+    } catch (_) {
+      // 读不到就停在课列表。
+    }
   }
 
   Future<void> _loadLearn() async {
@@ -363,65 +398,95 @@ class _LessonListPageState extends State<LessonListPage> {
         final awarded = widget.awardedKeys();
         int starsOf(LessonSpec l) =>
             lessonStars(l, awarded, kpsWithItems: catalog.kpsWithItems);
-        return MathContentWidth(
-          child: ListView(
-            key: Key('lesson-list-${widget.unitNo}'),
-            padding: const EdgeInsets.all(16),
-            children: [
-              _progressLine(catalog, starsOf),
-              if (widget.storyFilm != null)
-                Padding(
-                  key: const Key('story-film-card'),
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: StoryFilmCard(
-                    film: widget.storyFilm,
-                    onOpen: () => _openStory(catalog, widget.storyFilm!),
+        final lessons = [
+          for (final lesson in lessonsOfUnit(widget.unitNo))
+            if (catalog.stepsOf(lesson).isNotEmpty) lesson,
+        ];
+        final story = widget.storyFilm == null
+            ? null
+            : Padding(
+                key: const Key('story-film-card'),
+                padding: const EdgeInsets.only(bottom: 12),
+                child: StoryFilmCard(
+                  film: widget.storyFilm,
+                  fallbackCover: SceneAssets.unit(
+                    'math',
+                    widget.unitNo,
+                    alignment: const Alignment(0.7, 0),
                   ),
+                  onOpen: () => _openStory(catalog, widget.storyFilm!),
                 ),
-              if (_learn.isNotEmpty)
-                MathEntryCard(
-                  key: const Key('knowledge-album'),
-                  leading: Icons.collections_bookmark,
-                  title: '知识卡册',
-                  subtitle: '每学完一课收一张本课要点卡',
-                  onTap: _openAlbum,
-                ),
-              for (final lesson in lessonsOfUnit(widget.unitNo))
-                if (catalog.stepsOf(lesson).isNotEmpty)
-                  _tile(catalog, lesson, starsOf, awarded),
-              if (widget.openExam != null && mathExamUnits.contains(widget.unitNo))
-                _examCard(catalog, starsOf),
-            ],
-          ),
+              );
+        final album = _learn.isEmpty
+            ? null
+            : MathEntryCard(
+                key: const Key('knowledge-album'),
+                leading: Icons.collections_bookmark,
+                title: '知识卡册',
+                subtitle: '每学完一课收一张本课要点卡',
+                onTap: _openAlbum,
+              );
+        final tiles = [
+          for (final lesson in lessons)
+            _tile(catalog, lesson, starsOf, awarded),
+          if (widget.openExam != null && mathExamUnits.contains(widget.unitNo))
+            _examCard(catalog, starsOf),
+        ];
+        return LayoutBuilder(
+          builder: (context, box) {
+            final banner = _unitBanner(catalog, lessons, awarded);
+            return UnitPageLayout(
+              listKey: Key('lesson-list-${widget.unitNo}'),
+              banner: banner,
+              tiles: tiles,
+              story: story,
+              album: album,
+            );
+          },
         );
       },
     );
   }
 
-  // MA-133：单元页顶部「这个单元学了 N / M 课」。学完＝学、练、闯三盏灯都亮；只说已学。
-  Widget _progressLine(
+  /// 单元横幅：本单元场景图 + 单元名 +「已完成 N / M 课」（完成＝学完且练到 1★，与数学首页同口径）。
+  Widget _unitBanner(
     LessonCatalog catalog,
-    int Function(LessonSpec) starsOf,
+    List<LessonSpec> lessons,
+    Set<String> awarded,
   ) {
-    final done = widget.learned?.call() ?? const <String>{};
-    final shown = [
-      for (final l in lessonsOfUnit(widget.unitNo))
-        if (catalog.stepsOf(l).isNotEmpty) l,
-    ];
-    final n = countDoneLessons([
-      for (final l in shown) lessonLampState(l, starsOf(l), done),
-    ]);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Text(
-        '这个单元学了 $n / ${shown.length} 课',
-        key: const Key('unit-learned-progress'),
-        style: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: LxColors.textSecondary,
-        ),
-      ),
+    final learned = widget.learned?.call() ?? const <String>{};
+    final done = [
+      for (final l in lessons)
+        if (lessonCompleted(
+          l,
+          learned: learned.contains(learnLessonId(l)),
+          awarded: awarded,
+          kpsWithItems: catalog.kpsWithItems,
+        ))
+          l,
+    ].length;
+    // 横幅比图扁得多：靠下、靠右取景，让船、摊位这些主体露出来，天空只留一点。
+    final bg = SceneAssets.unit('math', widget.unitNo,
+        alignment: const Alignment(0.75, 0.9));
+    const ink = Color(0xFF0F3D2E);
+    final spec = mathUnitManifest.where((u) => u.unitNo == widget.unitNo);
+    return SceneBanner(
+      key: const Key('unit-banner'),
+      minHeight: 190,
+      colors: LxColors.gradientOf('math'),
+      title: spec.isEmpty
+          ? mathUnitLabel(widget.unitNo)
+          : spec.first.displayTitle,
+      subtitle: '已完成 $done / ${lessons.length} 课',
+      titleKey: const Key('unit-banner-title'),
+      background: bg,
+      textBackdrop: bg == null ? null : const Color(0xCCFFFFFF),
+      titleColor: bg == null ? Colors.white : ink,
+      subtitleColor: bg == null ? Colors.white : ink,
+      character:
+          SceneAssets.character('shishi_pencil') ??
+          const Mascot(MascotPose.cheer, size: 120),
+      characterSize: 120,
     );
   }
 
@@ -468,10 +533,21 @@ class _LessonListPageState extends State<LessonListPage> {
     return MathEntryCard(
       key: Key('math-lesson-${lesson.unitNo}-${lesson.lessonNo}'),
       locked: !open,
+      sceneLesson: (lesson.unitNo, lesson.lessonNo),
       leading: open ? Icons.menu_book : Icons.lock,
       title: '第 ${lesson.lessonNo} 课 ${lesson.name}',
-      subtitle: open ? null : '先拿到上一课的 1★ 再来',
-      trailing: open ? starText(stars) : null,
+      subtitle: open
+          ? lessonOneLiner(lesson, _learn[learnLessonId(lesson)])
+          : '先拿到上一课的 1★ 再来',
+      trailing: open
+          ? starText3(
+              lessonBestStars(
+                lesson,
+                widget.learned?.call() ?? const <String>{},
+                cumulative: stars,
+              ),
+            )
+          : null,
       trailingKey: Key('lesson-stars-${lesson.unitNo}-${lesson.lessonNo}'),
       bottom: Builder(
         builder: (_) {
@@ -521,6 +597,25 @@ class _SkeletonBlock extends StatelessWidget {
 
 /// 「练」「闯」灯的事实键（MA-187）：基础练习、应用挑战（或闯关地图）结算后写入，和「学」同存。
 String practiceDoneId(LessonSpec l) => '${learnLessonId(l)}#practice';
+
+/// 这一课最好的一次得星（0～3，与结算页同一口径 settlementStars）：事实键 `<课>#best<星>`。
+/// 老用户没有这类键：用本课累计掌握级别（lessonStars，1～2）垫底，所以星数只增不减。
+String bestStarsDoneId(LessonSpec l, int stars) => '${learnLessonId(l)}#best$stars';
+
+int lessonBestStars(
+  LessonSpec lesson,
+  Set<String> done, {
+  required int cumulative,
+}) {
+  var best = cumulative.clamp(0, 3);
+  for (var s = 3; s > best; s--) {
+    if (done.contains(bestStarsDoneId(lesson, s))) {
+      best = s;
+      break;
+    }
+  }
+  return best;
+}
 String dareDoneId(LessonSpec l) => '${learnLessonId(l)}#dare';
 
 /// 操作玩法（主练习等）结算后记的事实键（MA-191）：课页该行打 ✓，刷新后仍在。
@@ -539,6 +634,35 @@ LessonLampState lessonLampState(
     dared: stars >= 2 || done.contains(dareDoneId(lesson)),
   ),
 );
+
+/// 这一课学什么的一句话：优先用目录里的学习目标，没有就取「方法小结」屏的那句，再退到第一条要点。
+String? lessonOneLiner(LessonSpec l, LearnLesson? learn) {
+  final g = lessonGoal(l.unitNo, l.lessonNo);
+  if (g != null && g.isNotEmpty) return g;
+  if (learn == null) return null;
+  for (final sc in learn.screens) {
+    if (sc.type == 'method' && sc.text.trim().isNotEmpty) return sc.text.trim();
+  }
+  final kp = learn.keyPoints;
+  return kp.isEmpty ? null : kp.first;
+}
+
+/// 整册学完（MA-300）：本册每一课的灯（学、练、闯）都亮。没有可亮的灯的课不拦。
+/// [lessons] 默认全册；[starsOf] 取课的星级；[done] 是已学/练/闯完成的事实键集合。
+/// 首页用它决定是否显示「本册学完啦」。
+bool isVolumeDone({
+  Iterable<LessonSpec>? lessons,
+  required int Function(LessonSpec) starsOf,
+  required Set<String> done,
+}) {
+  final all = (lessons ?? mathLessonManifest).toList();
+  if (all.isEmpty) return false;
+  for (final l in all) {
+    final lamps = lessonLampState(l, starsOf(l), done);
+    if (lamps.applicableCount > 0 && !lamps.allDone) return false;
+  }
+  return true;
+}
 
 /// 学习数据里的课编号，对齐 [LessonSpec]：`<目录 kpPrefix>.uNN.lNN`。
 String learnLessonId(LessonSpec l) {
@@ -658,6 +782,44 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
     widget.learned?.call() ?? const <String>{},
   );
 
+  // 课内玩法页顶部「学练闯」胶囊的登记（共用 LessonPhaseTabs）：
+  // 没有学习数据的课，「学」不存在，练习不拦。
+  LessonPhaseNav? _nav;
+
+  LessonLampState _navStates() {
+    final l = widget.lesson;
+    final done = widget.learned?.call() ?? const <String>{};
+    final stars = widget.starsOf?.call() ?? 0;
+    return judgeLessonLamps(
+      LessonLampFacts(
+        learned: done.contains(learnLessonId(l)),
+        practiced: stars >= 1 || done.contains(practiceDoneId(l)),
+        dared: stars >= 2 || done.contains(dareDoneId(l)),
+        hasLearn: widget.learn != null,
+      ),
+    );
+  }
+
+  void _navOpen(LessonLampSlot slot) {
+    if (!mounted) return;
+    final lesson = widget.lesson;
+    final steps = orderStepsForLesson(lesson, widget.catalog.stepsOf(lesson));
+    switch (slot) {
+      case LessonLampSlot.learn:
+        if (widget.learn != null) _openLearn();
+      case LessonLampSlot.practice:
+        if (steps.isNotEmpty) {
+          _openStepFlow(
+            lesson,
+            steps,
+            mainGameKind(lesson, steps) ?? steps.first,
+          );
+        }
+      case LessonLampSlot.dare:
+        if (steps.isNotEmpty) _openChallenge(lesson, steps);
+    }
+  }
+
   // 结算后先交给上层记事实，再重建本页，行上的 ✓ 当场出现（刷新后由持久化的事实还原）。
   void _onSettled(LessonSpec lesson, {required bool dare}) {
     widget.onSettled?.call(lesson, dare: dare);
@@ -670,6 +832,15 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    if (_nav == null) {
+      _nav = LessonPhaseNav(
+        states: _navStates,
+        open: _navOpen,
+        unlockAll: widget.unlockAll,
+        route: ModalRoute.of(context),
+      );
+      LessonPhaseNav.install(_nav!);
+    }
     final a = ModalRoute.of(context)?.secondaryAnimation;
     if (identical(a, _covered)) return;
     _covered?.removeStatusListener(_onCoverStatus);
@@ -682,6 +853,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
 
   @override
   void dispose() {
+    if (_nav != null) LessonPhaseNav.remove(_nav!);
     _covered?.removeStatusListener(_onCoverStatus);
     super.dispose();
   }
@@ -701,7 +873,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
         .push(
           MaterialPageRoute(
             builder: (_) => LearnPage(
-              title: '学：${widget.lesson.name}',
+              title: widget.lesson.name,
               lesson: learn,
               goal: lessonGoal(widget.lesson.unitNo, widget.lesson.lessonNo),
               unitNo: widget.lesson.unitNo,
@@ -773,9 +945,17 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
       MaterialPageRoute<void>(
         builder: (_) => FinalMapPage(
           title: '第 ${lesson.lessonNo} 课 闯一闯',
-          intro: '把这一课的玩法一关一关闯过去，慢慢来，答错也没关系。',
+          bannerText: '第 ${lesson.lessonNo} 课 闯一闯：${lesson.name}',
+          scene:
+              SceneAssets.lesson('math', lesson.unitNo, lesson.lessonNo) ??
+              SceneAssets.unit(
+                'math',
+                lesson.unitNo,
+                alignment: const Alignment(0.7, 0),
+              ),
+          stageTitle: (stage) =>
+              kinds.firstWhere((k) => k.name == stage.id).label,
           doneText: '这一课的闯关都通过啦！回到课页，看看下一课吧。',
-          stageLabels: [for (final k in kinds) k.label],
           stages: stages,
           onVolumeDone: () => _onSettled(lesson, dare: true),
           stageBuilder: (ctx, stage, onDone) {
@@ -822,6 +1002,48 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
     );
   }
 
+  /// 本课情景图（整张显示、不裁人物；没有登记就用本单元场景图）。
+  Widget _lessonArt(LessonSpec lesson) => LessonStepsLayout.artImage(
+    'math',
+    SceneAssets.lesson('math', lesson.unitNo, lesson.lessonNo, fit: BoxFit.fill) ??
+        SceneAssets.unit(
+          'math',
+          lesson.unitNo,
+          alignment: const Alignment(0.7, 0.5),
+        ),
+    key: const Key('lesson-art'),
+  );
+
+  /// 步骤副标题：写清这一步练什么、大约几题。
+  String? _stepHint(
+    LessonSpec lesson,
+    LessonStepKind kind,
+    LessonStepKind? mainKind,
+    bool hasLearn,
+  ) {
+    final n = widget.catalog.countOf(lesson, kind);
+    final cnt = n > 0 ? '约 $n 题' : null;
+    switch (kind) {
+      case LessonStepKind.observe:
+        return ['基础题，把本课的点练熟，答对拿 1★', ?cnt].join('，');
+      case LessonStepKind.apply:
+        return ['应用题，把本课的点用到生活里，答对拿 2★', ?cnt].join('，');
+      default:
+        return kind == mainKind
+            ? '动手玩一玩，把这一课的点玩明白'
+            : (hasLearn ? '想不起来？点上面的「学」再看一遍' : null);
+    }
+  }
+
+  /// 课名、第几课、本课目标。
+  Widget _lessonHeading(LessonSpec lesson) => LessonStepsLayout.headingText(
+    key: const Key('lesson-heading'),
+    ordinalKey: const Key('lesson-banner-title'),
+    ordinal: '第 ${lesson.lessonNo} 课',
+    title: lesson.name,
+    goal: lessonOneLiner(lesson, widget.learn),
+  );
+
   @override
   Widget build(BuildContext context) {
     final lesson = widget.lesson;
@@ -831,7 +1053,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
     final practiceOpen = !hasLearn || _isLearned || widget.unlockAll;
     return Scaffold(
       appBar: mathAppBar(
-        '第 ${lesson.lessonNo} 课 ${lesson.name}',
+        '${mathUnitLabel(lesson.unitNo)} · 第 ${lesson.lessonNo} 课',
         actions: [
           MathFeedback.forGame(
             gameId: 'lesson-steps',
@@ -840,10 +1062,9 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
           ),
         ],
       ),
-      body: MathContentWidth(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
+      body: LayoutBuilder(
+        builder: (context, box) {
+          final cards = <Widget>[
             if (hasLearn)
               MathEntryCard(
                 key: const Key('lesson-step-learn'),
@@ -884,11 +1105,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                     ? '✓'
                     : null,
                 subtitle: practiceOpen
-                    ? (kind == mainKind
-                          ? '主练习：动手玩一玩'
-                          : mainKind != null && _isChoiceStep(kind)
-                          ? '小检查：巩固一下'
-                          : (hasLearn ? '想不起来？点上面的「学」再看一遍' : null))
+                    ? _stepHint(lesson, kind, mainKind, hasLearn)
                     : '学完这一课再来练',
                 onTap: () {
                   if (!practiceOpen) {
@@ -942,8 +1159,13 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                   onPressed: widget.onNextLesson,
                 ),
               ),
-          ],
-        ),
+          ];
+          return LessonStepsLayout(
+            art: _lessonArt(lesson),
+            heading: _lessonHeading(lesson),
+            steps: cards,
+          );
+        },
       ),
     );
   }
@@ -958,43 +1180,19 @@ class LessonLamps extends StatelessWidget {
     required this.learned,
     required this.practiced,
     required this.challenged,
+    this.lampHints,
   });
 
   final bool learned;
   final bool practiced;
   final bool challenged;
+  final List<String?>? lampHints;
 
   @override
-  Widget build(BuildContext context) {
-    Widget lamp(String name, bool on) => Padding(
-      padding: const EdgeInsets.only(right: 12),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            on ? Icons.lightbulb : Icons.lightbulb_outline,
-            size: 18,
-            color: on ? LxColors.sun : LxColors.starOff,
-            key: Key('lamp-$name-${on ? 'on' : 'off'}'),
-          ),
-          const SizedBox(width: 2),
-          Text(
-            name,
-            style: const TextStyle(fontSize: 14, color: LxColors.textSecondary),
-          ),
-        ],
-      ),
-    );
-    return Padding(
-      padding: const EdgeInsets.only(top: 4),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          lamp('学', learned),
-          lamp('练', practiced),
-          lamp('闯', challenged),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => LessonLampRow(
+    learned: learned,
+    practiced: practiced,
+    challenged: challenged,
+    lampHints: lampHints,
+  );
 }

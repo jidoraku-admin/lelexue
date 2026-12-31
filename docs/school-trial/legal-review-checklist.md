@@ -19,6 +19,7 @@
 | 监护人同意记录 | 家长编号、学生编号、事项（个人信息 / 推送）、同意或撤回、时间；只追加不改写 | 身份服务数据库（`identity_guardian_consent`） | `V7__guardian_consent.sql`；`guardian-consent-text.md` |
 | 防沉迷配置 | 每日时长上限、提醒提前量（全站配置，不是个人数据） | 身份服务数据库 | `V9__playtime_config.sql` |
 | 学习进度 | 解锁、星级、关卡状态等，键为 `<科目>.<用户编号>.<范围>` | **各科本地存储**（`shared_preferences`，在设备上）；另有「进度取回」接口把快照存到数据平台，让换设备可恢复 | `docs/architecture/shared/progress-store.md`；`apps/*/pubspec.yaml`；`V6__progress_snapshot_mysql.sql`；`deploy/jidoraku02/README.md` 末节 |
+| 考试成绩与薄弱知识点（决定 0099，**测试期只用测试账号，复核前不对真实学生启用**） | 用户编号、科目、范围（单元/期中/期末）、得分、考试时间、各知识点答对数与题数、最近一次题号、「还需再练」知识点；**不含**作答内容、草稿、姓名 | 数据平台数据库（进度快照，unit 形如 `math-exam:u01`、`math-exam:weak`）；本机也留一份 | `docs/architecture/shared/unit-exam.md` 6.1；`packages/shared/lib/exam/exam_sync.dart` |
 | 答题与掌握度 | 用户编号、科目、知识点编码、是否答对、题型、时间；掌握度事件（达到几星） | 数据平台数据库（`mastery_attempt`、`outbox_event`、`consumer_grant`、`mastery_published`） | `services/data-platform/.../V1～V4*.sql`；`data-platform-mastery.md` |
 | 埋点 | 目前只有英语接入：事件类型、单元、**白名单属性**（不含姓名、照片、语音），带用户编号 | 数据平台数据库（`analytics_event`） | `V3__analytics_event_mysql.sql` 头注释；`apps/english/lib/data/analytics_uploader.dart`（未登录不上报） |
 | 纠错与评价反馈 | 科目、单元、课、片名或玩法、片内秒数、错的地方、错在哪、应该是什么、评价理由、画面或状态标识、游戏最近至多 5 步操作类型、一句话（≤200 字）、应用版本、提交人身份（老师/学生/家长）、学生的年级段；**后台不显示账号**，但库里存账号用于限频去重 | 身份服务数据库（`feedback` 表） | `docs/architecture/shared/feedback.md`；决定 0092；`V10__feedback.sql` |

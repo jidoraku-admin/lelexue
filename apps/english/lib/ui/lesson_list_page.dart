@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/feedback/learning_location.dart';
+import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -25,6 +26,8 @@ import 'package:shared/core/core.dart' show UserId;
 import 'package:shared/exam.dart';
 import 'package:shared/progress/persistent_progress_storage.dart' show ProgressStorageHolder;
 import '../domain/learn_script.dart';
+import '../domain/learn_pictures.dart';
+import 'lesson_scene_image.dart';
 import '../domain/lesson_catalog.dart';
 import '../domain/lesson_play.dart';
 import '../domain/progress.dart';
@@ -100,6 +103,73 @@ class _Loaded {
 
 class _LessonListPageState extends State<LessonListPage> {
   late Future<_Loaded> _future = _load();
+
+  // 课内玩法页顶部「学练闯」胶囊的登记（共用 LessonPhaseTabs）。
+  // 英语目前没有闯关：「闯」不存在，点了提示没有。
+  LessonPhaseNav? _phaseNav;
+  _Loaded? _navD;
+  Lesson? _navLesson;
+
+  void _markActive(_Loaded d, Lesson lesson) {
+    _navD = d;
+    _navLesson = lesson;
+  }
+
+  LessonLampState _navStates() {
+    final d = _navD;
+    final lesson = _navLesson;
+    if (d == null || lesson == null) {
+      return judgeLessonLamps(
+        const LessonLampFacts(learned: false, practiced: false, dared: false),
+      );
+    }
+    return judgeLessonLamps(
+      LessonLampFacts(
+        learned: lessonLearned(d.progress, lesson, unit: d.unit),
+        practiced: lessonOwnStars(d.progress, lesson) > 0,
+        dared: false,
+        hasLearn: learnContentForUnit(d.unit.code) != null,
+        hasDare: false,
+      ),
+    );
+  }
+
+  void _navOpen(LessonLampSlot slot) {
+    final d = _navD;
+    final lesson = _navLesson;
+    if (!mounted || d == null || lesson == null) return;
+    switch (slot) {
+      case LessonLampSlot.learn:
+        _openLearn(d, lesson);
+      case LessonLampSlot.practice:
+        _openPractice(d, lesson);
+      case LessonLampSlot.dare:
+        break;
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_phaseNav == null) {
+      final route = ModalRoute.of(context);
+      _phaseNav = LessonPhaseNav(
+        states: _navStates,
+        open: _navOpen,
+        unlockAll: englishUnlockAll,
+        route: route,
+        // 课列表被玩法页盖住时才生效。
+        enabled: () => _navLesson != null && !(route?.isCurrent ?? true),
+      );
+      LessonPhaseNav.install(_phaseNav!);
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_phaseNav != null) LessonPhaseNav.remove(_phaseNav!);
+    super.dispose();
+  }
 
   /// 展开了「更多玩法」的课号（EN-T-455）。
   final Set<int> _moreOpen = {};
@@ -204,6 +274,7 @@ class _LessonListPageState extends State<LessonListPage> {
     LearnScreenType? startAt,
   }) async {
     _enterLesson(d, lesson);
+    _markActive(d, lesson);
     final content = learnContentForUnit(d.unit.code);
     if (content == null) return;
     Future<void> done() async {
@@ -315,6 +386,7 @@ class _LessonListPageState extends State<LessonListPage> {
     bool resume = true,
   }) async {
     _enterLesson(d, lesson);
+    _markActive(d, lesson);
     if (lessonNeedsLearnFirst(
       d.progress,
       lesson,
@@ -395,6 +467,7 @@ class _LessonListPageState extends State<LessonListPage> {
 
   Future<void> _openStep(_Loaded d, Lesson lesson, LessonStep step) async {
     _enterLesson(d, lesson);
+    _markActive(d, lesson);
     if (lessonNeedsLearnFirst(
       d.progress,
       lesson,
@@ -699,6 +772,7 @@ class _LessonListPageState extends State<LessonListPage> {
           userId: UserId(userId ?? 'local'),
           storage: ProgressStorageHolder.current,
           readiness: readiness,
+          sync: EnglishSession.examSyncOf(context, spec),
           onExit: () => Navigator.of(ctx).pop(),
           onStudyLesson: (lessonId) {
             Navigator.of(ctx).pop();
@@ -785,6 +859,13 @@ class _LessonListPageState extends State<LessonListPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (lessonSceneId(d.unit.code, lesson.number) case final sid?) ...[
+                LessonSceneImage(
+                  key: ValueKey<String>('lesson-scene-${lesson.number}'),
+                  lessonId: sid,
+                ),
+                const SizedBox(height: 12),
+              ],
               Row(
                 children: [
                   Text(
@@ -1010,6 +1091,7 @@ class _LessonListPageState extends State<LessonListPage> {
                   d.unit.code,
                   '${lesson.number}',
                 );
+                _markActive(d, lesson);
                 Navigator.of(context).push<void>(
                   MaterialPageRoute(
                     builder: (_) =>

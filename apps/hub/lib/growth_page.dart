@@ -6,6 +6,7 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/feedback/feedback_sound.dart';
 import 'package:shared/growth/growth_summary.dart';
 import 'package:shared/growth/learned_overview.dart';
+import 'package:shared/growth/lesson_index.dart';
 import 'package:shared/widgets/feedback_settings_panel.dart';
 import 'package:shared/widgets/learned_overview_card.dart';
 import 'package:shared/widgets/lx_ui.dart';
@@ -29,7 +30,24 @@ class GrowthCatalog {
     this.names = const {},
     this.totalOnline = const {},
     this.localStarted = const {},
+    this.unitTitles = const {},
+    this.volumeLabels = const {},
+    this.lessons = const LessonIndex({}),
+    this.learnedLessons = const {},
   });
+
+  /// 各科课表（课的总数、课名、挂的知识点）；首页「已学 N / M 课」「继续学」用。
+  final LessonIndex lessons;
+
+  /// 学科本机已学完的课（键 `单元-课`，见 [LessonRef.key]）；首页与服务端掌握记录推出的已学课取并集。
+  final Map<SubjectCode, Future<Set<String>> Function(String userId)>
+  learnedLessons;
+
+  /// 没有 editions.json 的科（英语）自己给出的版本册次，如「人教版三年级上」。
+  final Map<SubjectCode, String> volumeLabels;
+
+  /// 各科单元序号 → 课本目录单元名（首页学科卡的「当前单元」用）。
+  final Map<SubjectCode, Map<int, String>> unitTitles;
 
   final Map<SubjectCode, Map<String, String>> names;
   final Map<SubjectCode, int> totalOnline;

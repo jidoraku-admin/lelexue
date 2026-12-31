@@ -25,10 +25,13 @@ void main() {
         test('词卡拖拼：题量够、词不超纲、由短到长、听音阶段在后', () {
           final items = wordDragItemsFromUnit(unit, lesson: n);
           final pool = unitWordsForLesson(unit, n).length;
+          // EN-T-806：本课词全取，前面课最多补 3 个复习（首轮减量），所以不再硬要求 8 个。
+          final own = unit.lessons[n - 1].words.length;
+          final want = own + 3 < 8 ? own + 3 : 8;
           expect(
             items.length,
-            greaterThanOrEqualTo(pool < 8 ? pool : 8),
-            reason: '一局至少 8 个词（词不够时取全部）',
+            greaterThanOrEqualTo(pool < want ? pool : want),
+            reason: '一局至少取全本课词加最多 3 个前面课的词（词不够时取全部）',
           );
           expect(items.length, lessThanOrEqualTo(12));
           for (final i in items) {

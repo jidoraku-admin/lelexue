@@ -4,6 +4,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../../content/atom_palette.dart';
 import '../../content/pour_sort_model.dart';
 import '../../scoring/chemistry_scoring.dart';
 import '../back_to_learn.dart';
@@ -159,6 +160,13 @@ class _CollectLevelPageState extends State<CollectLevelPage>
         answeredAt: DateTime.now().toUtc(),
         questionId: id,
       );
+      widget.scoring.recordAppliedToo(
+        knowledgePointId: widget.level.knowledgePointId,
+        level: widget.level.level,
+        correct: ok,
+        answeredAt: DateTime.now().toUtc(),
+        questionId: id,
+      );
     }
   }
 
@@ -240,10 +248,10 @@ class _CollectLevelPageState extends State<CollectLevelPage>
             const SizedBox(height: 6),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: const [
-                _Legend(color: Color(0xFFB0BEC5), text: '空气'),
-                SizedBox(width: 18),
-                _Legend(color: Color(0xFFE57373), text: '氧气'),
+              children: [
+                const _Legend(color: Color(0xFFB0BEC5), text: '空气'),
+                const SizedBox(width: 18),
+                _Legend(color: atomColorOf('O'), text: '氧气'),
               ],
             ),
             const SizedBox(height: 8),
@@ -453,8 +461,7 @@ class _ScenePainter extends CustomPainter {
         canvas.drawCircle(
           dots[k],
           5,
-          Paint()
-            ..color = air ? const Color(0xFFB0BEC5) : const Color(0xFFE57373),
+          Paint()..color = air ? const Color(0xFFB0BEC5) : atomColorOf('O'),
         );
       }
     }

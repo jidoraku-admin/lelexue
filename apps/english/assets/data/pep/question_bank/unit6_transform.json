@@ -48,7 +48,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "回答 How old are you?，说你八岁（用 I'm）。"
+    "text": "回答 How old are you? 说你八岁（用 I'm）。"
    },
    "answer": {
     "kind": "text",
@@ -184,7 +184,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "别人问 How many bananas?，你数出两根，说："
+    "text": "别人问 How many bananas? 你数出两根，说："
    },
    "answer": {
     "kind": "text",

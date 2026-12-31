@@ -5,6 +5,12 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:shared/widgets/lx_ui.dart';
+
+import '../../content/atom_palette.dart';
+import '../chem_svg.dart';
+import 'micro_models.dart';
+
 /// 舞台设计宽高（像素），叠加物按它换算比例，与数学舞台同尺寸。
 const double kStageW = 960;
 const double kStageH = 400;
@@ -13,6 +19,39 @@ const double kStageH = 400;
 /// 手机：装置几乎占满卡片宽度。
 const Rect kApparatusAreaNarrow = Rect.fromLTRB(0.03, 0.04, 0.97, 0.97);
 const Rect kApparatusArea = Rect.fromLTRB(0.40, 0.14, 0.98, 0.97);
+
+/// 有情景图的课（课 id → assets/rj/g9a/images/stage/ 下的文件）、装置落脚的台面上沿比例、
+/// 宽屏时图的明暗（dim<1 表示图里有人物会被叠上的示意图盖住，调淡一些）。
+/// 图里台面横贯底部；装置的底座和水槽落在台面上沿，不悬空。图到位的课在这里加一行。
+const Map<String, ({String file, double tableTop, double dim})> kStageScene = {
+  'u06.l2': (file: 'chem_u06_l2.jpg', tableTop: 0.82, dim: 1),
+  'u04.x3': (file: 'chem_u04_x3.jpg', tableTop: 0.82, dim: 1),
+  'u06.a3': (file: 'chem_u06_a3.jpg', tableTop: 0.82, dim: 1),
+  'u03.l3': (file: 'chem_u03_l3.jpg', tableTop: 0.82, dim: 1),
+  'u04.l2': (file: 'chem_u04_l2.jpg', tableTop: 0.64, dim: 1),
+  'u06.x5': (file: 'chem_u06_x5.jpg', tableTop: 0.82, dim: 1),
+  'u06.l1': (file: 'chem_u06_l1.jpg', tableTop: 0.82, dim: 1),
+  'u07.l1': (file: 'chem_u07_l1.jpg', tableTop: 0.9, dim: 1),
+  'u03.x2': (file: 'chem_u03_x2.jpg', tableTop: 0.82, dim: 1),
+  'u01.l1': (file: 'chem_u01_l1.jpg', tableTop: 0.82, dim: 1),
+  'u01.l2': (file: 'chem_u01_l2.jpg', tableTop: 0.82, dim: 1),
+  'u02.l1': (file: 'chem_u02_l1.jpg', tableTop: 0.82, dim: 1),
+  'u02.l2': (file: 'chem_u02_l2.jpg', tableTop: 0.82, dim: 1),
+  'u02.x1': (file: 'chem_u02_x1.jpg', tableTop: 0.82, dim: 1),
+  'u02.l3': (file: 'chem_u02_l3.jpg', tableTop: 0.82, dim: 1),
+  'u02.a1': (file: 'chem_u02_a1.jpg', tableTop: 0.835, dim: 1),
+  'u03.l1': (file: 'chem_u03_l1.jpg', tableTop: 0.82, dim: 1),
+  'u03.l2': (file: 'chem_u03_l2.jpg', tableTop: 0.82, dim: 1),
+  'u04.a2': (file: 'chem_u04_a2.jpg', tableTop: 0.86, dim: 1),
+  'u04.l1': (file: 'chem_u04_l1.jpg', tableTop: 0.82, dim: 1),
+  'u04.l3': (file: 'chem_u04_l3.jpg', tableTop: 0.82, dim: 1),
+  'u05.l2': (file: 'chem_u05_l2.jpg', tableTop: 0.82, dim: 1),
+  'u05.x4': (file: 'chem_u05_x4.jpg', tableTop: 0.82, dim: 1),
+  'u06.l3': (file: 'chem_u06_l3.jpg', tableTop: 0.83, dim: 1),
+  'u07.a4': (file: 'chem_u07_a4.jpg', tableTop: 0.87, dim: 1),
+  'u07.l2': (file: 'chem_u07_l2.jpg', tableTop: 0.82, dim: 1),
+  'u07.x6': (file: 'chem_u07_x6.jpg', tableTop: 0.82, dim: 1),
+};
 
 /// 哪些课要叠装置（课 id 如 u02.l3）。新增课只需在这里加一行并写对应的 painter。
 const Map<String, ApparatusKind> kStageApparatus = {
@@ -24,6 +63,10 @@ const Map<String, ApparatusKind> kStageApparatus = {
   'u06.a3': ApparatusKind.co2Prep,
   'u07.a4': ApparatusKind.burnBlocks,
   'u07.l1': ApparatusKind.burnCopper,
+  'u03.l1': ApparatusKind.microHcl,
+  'u03.l2': ApparatusKind.microCarbon,
+  'u03.l3': ApparatusKind.microElements,
+  'u03.x2': ApparatusKind.microModels,
 };
 
 enum ApparatusKind {
@@ -32,24 +75,62 @@ enum ApparatusKind {
   co2Prep,
   burnCopper,
   burnBlocks,
+  microHcl,
+  microCarbon,
+  microElements,
+  microModels,
 }
 
 /// 舞台：[background] 为情景图（可空），[lessonId] 如 u02.l3。
 class ChemLessonStage extends StatelessWidget {
-  const ChemLessonStage({super.key, required this.lessonId, this.background});
+  const ChemLessonStage({
+    super.key,
+    required this.lessonId,
+    this.background,
+    this.mode = StageMode.full,
+  });
 
   final String lessonId;
+  final StageMode mode;
   final Widget? background;
 
   @override
   Widget build(BuildContext context) {
-    final kind = kStageApparatus[lessonId];
+    var kind = kStageApparatus[lessonId];
+    var scene = kStageScene[lessonId];
+    if (mode == StageMode.scene) kind = null;
+    if (mode == StageMode.diagram) scene = null;
+    // 没有装置的课（只有情景图）和 scene 模式：整张图按原比例显示，不裁
+    final sceneOnly = scene != null && kind == null;
+    final diagram = mode == StageMode.diagram;
+    final cropPhone = !sceneOnly && !diagram;
     return LayoutBuilder(
       builder: (context, box) {
-        // 手机（窄屏）：卡片加高，装置占满卡片宽度，场景图只作淡背景
         final narrow = box.maxWidth < 600;
-        final ratio = narrow ? 1.25 : kStageW / kStageH;
-        final area = narrow ? kApparatusAreaNarrow : kApparatusArea;
+        final double ratio;
+        if (diagram) {
+          ratio = narrow ? 1.5 : 2.0;
+        } else if (sceneOnly) {
+          ratio = kStageW / kStageH;
+        } else {
+          // 手机（窄屏）：卡片加高，装置占满卡片宽度，场景图只取右六成作淡背景
+          ratio = narrow ? 1.25 : kStageW / kStageH;
+        }
+        final Rect area;
+        if (diagram || (narrow && cropPhone)) {
+          area = kApparatusAreaNarrow;
+        } else if (scene != null) {
+          // 装置底座落在台面上：painter 的地面线在区域高度的约 97% 处
+          const top = 0.10;
+          area = Rect.fromLTRB(
+            0.42,
+            top,
+            0.98,
+            top + (scene.tableTop - top) / 0.97,
+          );
+        } else {
+          area = kApparatusArea;
+        }
         final maxH = box.hasBoundedHeight ? box.maxHeight : double.infinity;
         final sw = math.min(box.maxWidth, maxH * ratio);
         return Align(
@@ -63,9 +144,10 @@ class ChemLessonStage extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   Opacity(
-                    opacity: narrow ? 0.45 : 1,
+                    opacity: (narrow && cropPhone) ? 0.5 : 1,
                     child:
                         background ??
+                        _sceneImage(context, scene, narrow && cropPhone) ??
                         const DecoratedBox(
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
@@ -84,9 +166,12 @@ class ChemLessonStage extends StatelessWidget {
                         (1 - area.right) * sw,
                         (1 - area.bottom) * sw / ratio,
                       ),
-                      child: CustomPaint(
-                        key: Key('chem-stage-apparatus-${kind.name}'),
-                        painter: _ApparatusPainter(kind),
+                      child: _withLegend(
+                        kind,
+                        CustomPaint(
+                          key: Key('chem-stage-apparatus-${kind.name}'),
+                          painter: _ApparatusPainter(kind),
+                        ),
                       ),
                     ),
                 ],
@@ -97,6 +182,130 @@ class ChemLessonStage extends StatelessWidget {
       },
     );
   }
+}
+
+/// 微观示意图要配图例：每种颜色是什么，并注明是示意图。其余装置图没有图例。
+Widget _withLegend(ApparatusKind kind, Widget painter) {
+  final (items, note) = switch (kind) {
+    ApparatusKind.microHcl => (
+      [(atomColorOf('H'), '氢原子'), (atomColorOf('Cl'), '氯原子')],
+      '示意图，原子大小只表示相对大小，不表示真实比例',
+    ),
+    ApparatusKind.microCarbon => (
+      [(kProtonColor, '质子'), (kNeutronColor, '中子'), (kElectronColor, '电子')],
+      '示意图，电子并不沿固定轨道运动',
+    ),
+    ApparatusKind.microElements => (
+      [
+        (atomColorOf('O'), '氧原子'),
+        (atomColorOf('H'), '氢原子'),
+        (atomColorOf('C'), '碳原子'),
+      ],
+      '示意图，三种物质里都有氧原子，即都含氧元素',
+    ),
+    ApparatusKind.microModels => (
+      [(kProtonColor, '带正电的部分'), (kElectronColor, '电子')],
+      '示意图，从左到右：道尔顿、汤姆森、卢瑟福的原子模型',
+    ),
+    _ => (<(Color, String)>[], ''),
+  };
+  if (items.isEmpty) return painter;
+  return Column(
+    key: const Key('chem-stage-legend'),
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Expanded(child: painter),
+      Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 10,
+        children: [
+          for (final (c, t) in items)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 11,
+                  height: 11,
+                  decoration: BoxDecoration(
+                    color: c,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: const Color(0x66506080)),
+                  ),
+                ),
+                const SizedBox(width: 3),
+                Text(
+                  t,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF3F4756),
+                  ),
+                ),
+              ],
+            ),
+          Text(
+            note,
+            style: const TextStyle(fontSize: 10, color: Color(0xFF6B7587)),
+          ),
+        ],
+      ),
+    ],
+  );
+}
+
+/// 手机版背景只取场景图 40% 以右的部分（人物都在左边，装置和示意图叠在右边，不会盖住人）。
+const double kPhoneSceneCropLeft = 0.40;
+
+/// 示意图单独占一屏的课（情景图和示意图分成先后两屏，示意图放在干净的渐变底上）：
+/// 这些课的场景图里人物站在中间偏右，叠上去会压住人。
+const Set<String> kStageDiagramScreen = {
+  'u03.l1',
+  'u03.l2',
+  'u03.l3',
+  'u03.x2',
+  'u07.l1',
+};
+
+/// 舞台的三种用法：full 情景图加装置（装置落在台面上）；scene 只放情景图；diagram 渐变底上只放示意图。
+enum StageMode { full, scene, diagram }
+
+Widget? _sceneImage(
+  BuildContext context,
+  ({String file, double tableTop, double dim})? scene,
+  bool narrow,
+) {
+  if (scene == null) return null;
+  final image = Image(
+    image: AssetImage(
+      'assets/rj/g9a/images/stage/${scene.file}',
+      bundle: ChemSvg.bundleFor(DefaultAssetBundle.of(context)),
+    ),
+    fit: narrow ? BoxFit.fill : BoxFit.cover,
+    alignment: Alignment.bottomCenter,
+    errorBuilder: (_, _, _) => const DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFD9F2E3), Color(0xFFB9E4CF)],
+        ),
+      ),
+    ),
+  );
+  if (!narrow) return image;
+  return ClipRect(
+    key: const Key('chem-stage-scene-phone'),
+    child: FittedBox(
+      fit: BoxFit.cover,
+      child: ClipRect(
+        child: Align(
+          alignment: Alignment.centerRight,
+          widthFactor: 1 - kPhoneSceneCropLeft,
+          child: SizedBox(width: kStageW, height: kStageH, child: image),
+        ),
+      ),
+    ),
+  );
 }
 
 class _ApparatusPainter extends CustomPainter {
@@ -116,6 +325,14 @@ class _ApparatusPainter extends CustomPainter {
         _burnCopper(canvas, size);
       case ApparatusKind.burnBlocks:
         _burnBlocks(canvas, size);
+      case ApparatusKind.microHcl:
+        _microHcl(canvas, size);
+      case ApparatusKind.microCarbon:
+        _microCarbon(canvas, size);
+      case ApparatusKind.microElements:
+        _microElements(canvas, size);
+      case ApparatusKind.microModels:
+        _microModels(canvas, size);
     }
   }
 
@@ -726,6 +943,251 @@ class _ApparatusPainter extends CustomPainter {
       Offset(bk.left + 0.012 * w, bk.bottom - 0.1 * h),
       _ln(h, const Color(0xCCFFFFFF), 1.6),
     );
+  }
+
+  /// 画一个原子球：按元素取统一的颜色和半径比例，带细描边和高光。
+  void _atomBall(Canvas canvas, Offset c, String sym, double pmToPx) {
+    final r = atomRadiusOf(sym) * pmToPx;
+    canvas.drawCircle(c, r, _fl(atomColorOf(sym)));
+    canvas.drawCircle(
+      c,
+      r,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(1.2, r * .07)
+        ..color = const Color(0x66506080),
+    );
+    canvas.drawCircle(
+      c.translate(-r * .3, -r * .3),
+      r * .22,
+      _fl(const Color(0x88FFFFFF)),
+    );
+  }
+
+  /// 氢气在氯气中燃烧生成氯化氢（课本 P68）：三格从左到右——H₂ 和 Cl₂ 分子、分成原子、重新组合成两个 HCl 分子。
+  /// 原子大小按真实原子半径之比，同一元素同色；前后原子个数相等（见 micro_models.dart）。
+  void _microHcl(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final panelW = 0.28 * w;
+    final panelH = 0.80 * h;
+    final k = 0.18 * w / 320; // pm → px：Cl₂ 宽约 0.23 个舞台宽，落在一格里
+    final arrow = _ln(h, const Color(0xFF8E9BB0), 1.6);
+    for (var i = 0; i < hclReaction.length; i++) {
+      final cx = (0.16 + i * 0.34) * w;
+      final panel = Rect.fromCenter(
+        center: Offset(cx, 0.50 * h),
+        width: panelW,
+        height: panelH,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(panel, Radius.circular(h * .04)),
+        _fl(const Color(0x66FFFFFF)),
+      );
+      final mols = hclReaction[i].mols;
+      if (i == 1) {
+        // 单个原子排成 2×2：H 在上，Cl 在下
+        for (var j = 0; j < mols.length; j++) {
+          final col = j % 2;
+          final row = j ~/ 2;
+          _atomBall(
+            canvas,
+            Offset(
+              cx + (col == 0 ? -1 : 1) * 0.076 * w,
+              (0.34 + row * 0.32) * h,
+            ),
+            mols[j].atoms.first,
+            k,
+          );
+        }
+      } else {
+        for (var j = 0; j < mols.length; j++) {
+          final my = (0.34 + j * 0.32) * h;
+          final mol = mols[j];
+          for (var a = 0; a < mol.atoms.length; a++) {
+            _atomBall(
+              canvas,
+              Offset(cx + mol.centers[a].dx * k, my),
+              mol.atoms[a],
+              k,
+            );
+          }
+        }
+      }
+    }
+    // 箭头最后画，盖在面板之上，不被右边的面板挡住
+    for (var i = 0; i < hclReaction.length - 1; i++) {
+      final cx = (0.16 + i * 0.34) * w;
+      {
+        final ax = cx + panelW / 2 + 0.015 * w;
+        final bx = ax + 0.045 * w;
+        canvas.drawLine(Offset(ax, 0.5 * h), Offset(bx, 0.5 * h), arrow);
+        canvas.drawLine(
+          Offset(bx, 0.5 * h),
+          Offset(bx - 0.012 * w, 0.5 * h - 0.02 * h),
+          arrow,
+        );
+        canvas.drawLine(
+          Offset(bx, 0.5 * h),
+          Offset(bx - 0.012 * w, 0.5 * h + 0.02 * h),
+          arrow,
+        );
+      }
+    }
+  }
+
+  /// 碳原子的构成（课本 P72–P73）：中心是原子核（6 个质子红、6 个中子灰），
+  /// 核外 6 个电子（蓝）分两层，内层 2 个、外层 4 个。
+  void _microCarbon(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final c = Offset(0.5 * w, 0.5 * h);
+    final r1 = 0.26 * h;
+    final r2 = 0.46 * h;
+    final shell = _ln(h, const Color(0xFF9FB4D1), .8);
+    canvas.drawCircle(c, r1, shell);
+    canvas.drawCircle(c, r2, shell);
+    // 原子核：12 个核子用向日葵排布挤成一团，质子和中子交错
+    final n = kCarbonProtons + kCarbonNeutrons;
+    final rn = 0.040 * h;
+    for (var i = 0; i < n; i++) {
+      final rad = rn * 1.05 * math.sqrt(i + .5);
+      final ang = i * 2.399963;
+      final pos = c + Offset(math.cos(ang) * rad, math.sin(ang) * rad);
+      final proton = i.isEven;
+      canvas.drawCircle(pos, rn, _fl(proton ? kProtonColor : kNeutronColor));
+      canvas.drawCircle(pos, rn, _ln(h, const Color(0x66506080), .5));
+    }
+    // 电子：内层 2 个、外层 4 个，各自均匀分布
+    void electrons(double rad, int count, double phase) {
+      for (var i = 0; i < count; i++) {
+        final a = phase + i * 2 * math.pi / count;
+        final pos = c + Offset(math.cos(a) * rad, math.sin(a) * rad);
+        canvas.drawCircle(pos, 0.03 * h, _fl(kElectronColor));
+        canvas.drawCircle(pos, 0.03 * h, _ln(h, const Color(0x66FFFFFF), .5));
+      }
+    }
+
+    electrons(r1, kCarbonShells[0], -math.pi / 4);
+    electrons(r2, kCarbonShells[1], math.pi / 6);
+  }
+
+  /// 元素（课本 P79–P80）：三格分别是氧气、水、二氧化碳的分子，三种物质里都有红色的氧原子，
+  /// 说明它们都含氧元素。原子大小按共价半径之比，同一元素同色。
+  void _microElements(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final panelW = 0.30 * w;
+    final k = 0.24 * w / 416;
+    for (var i = 0; i < oxygenInThreeSubstances.length; i++) {
+      final cx = (0.17 + i * 0.33) * w;
+      final panel = Rect.fromCenter(
+        center: Offset(cx, 0.50 * h),
+        width: panelW,
+        height: 0.62 * h,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(panel, Radius.circular(h * .04)),
+        _fl(const Color(0x66FFFFFF)),
+      );
+      final mol = oxygenInThreeSubstances[i];
+      final cy = (i == 1 ? 0.45 : 0.50) * h;
+      for (var a = 0; a < mol.atoms.length; a++) {
+        _atomBall(
+          canvas,
+          Offset(cx + mol.centers[a].dx * k, cy + mol.centers[a].dy * k),
+          mol.atoms[a],
+          k,
+        );
+      }
+    }
+  }
+
+  /// 原子模型的演变（课本 P76–P77，书页 69–70）：道尔顿的实心球、汤姆森的「葡萄干布丁」
+  /// （带正电的球里嵌着电子）、卢瑟福的核式（中心很小的原子核，电子在核外运动）。
+  void _microModels(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final panelW = 0.28 * w;
+    final r = math.min(0.22 * h, 0.105 * w);
+    const names = ['道尔顿：实心球', '汤姆森：正电球嵌电子', '卢瑟福：核式模型'];
+    for (var i = 0; i < 3; i++) {
+      final cx = (0.17 + i * 0.33) * w;
+      final c = Offset(cx, 0.55 * h);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(
+            center: Offset(cx, 0.5 * h),
+            width: panelW,
+            height: 0.84 * h,
+          ),
+          Radius.circular(h * .04),
+        ),
+        _fl(const Color(0x66FFFFFF)),
+      );
+      final tp = TextPainter(
+        text: TextSpan(
+          text: names[i],
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            fontSize: math.max(9, math.min(0.05 * h, 0.026 * w)),
+            color: const Color(0xFF3D4A5C),
+          ),
+        ),
+        textAlign: TextAlign.center,
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: panelW - 6);
+      tp.paint(canvas, Offset(cx - tp.width / 2, 0.14 * h));
+      switch (i) {
+        case 0: // 实心球
+          canvas.drawCircle(c, r, _fl(const Color(0xFFB8C0CC)));
+          canvas.drawCircle(c, r, _ln(h, const Color(0xAA506080), .8));
+          canvas.drawCircle(
+            c.translate(-r * .3, -r * .3),
+            r * .2,
+            _fl(const Color(0x88FFFFFF)),
+          );
+        case 1: // 带正电的球，里面嵌着电子
+          canvas.drawCircle(c, r, _fl(const Color(0xFFF2B8B2)));
+          canvas.drawCircle(c, r, _ln(h, const Color(0xAA506080), .8));
+          for (var e = 0; e < 8; e++) {
+            final ang = e * math.pi / 4 + .3;
+            final rad = (e.isEven ? .58 : .30) * r;
+            canvas.drawCircle(
+              c + Offset(math.cos(ang) * rad, math.sin(ang) * rad),
+              0.026 * h,
+              _fl(kElectronColor),
+            );
+          }
+        default: // 核式：中心小核 + 核外电子
+          canvas.drawCircle(c, r, _ln(h, const Color(0xFF9FB4D1), .7));
+          canvas.drawCircle(c, 0.04 * h, _fl(kProtonColor));
+          for (var e = 0; e < 4; e++) {
+            final ang = e * math.pi / 2 + .5;
+            canvas.drawCircle(
+              c + Offset(math.cos(ang) * r, math.sin(ang) * r),
+              0.026 * h,
+              _fl(kElectronColor),
+            );
+          }
+      }
+    }
+    final arrow = _ln(h, const Color(0xFF8E9BB0), 1.6);
+    for (var i = 0; i < 2; i++) {
+      final ax = (0.17 + i * 0.33) * w + 0.14 * w + 0.006 * w;
+      final bx = ax + 0.034 * w;
+      canvas.drawLine(Offset(ax, 0.55 * h), Offset(bx, 0.55 * h), arrow);
+      canvas.drawLine(
+        Offset(bx, 0.55 * h),
+        Offset(bx - 0.01 * w, 0.55 * h - 0.02 * h),
+        arrow,
+      );
+      canvas.drawLine(
+        Offset(bx, 0.55 * h),
+        Offset(bx - 0.01 * w, 0.55 * h + 0.02 * h),
+        arrow,
+      );
+    }
   }
 
   /// 电解水（课本 P78 装置）：水槽里两支倒立的玻璃管（各套一根电极），通直流电；

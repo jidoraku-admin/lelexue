@@ -9,7 +9,8 @@ import 'package:shared/progress/progress_store.dart';
 class MathExamFlow extends StatefulWidget {
   const MathExamFlow({
     super.key,
-    required this.unitNo,
+    this.unitNo,
+    this.scope,
     required this.title,
     required this.spec,
     required this.bank,
@@ -20,9 +21,12 @@ class MathExamFlow extends StatefulWidget {
     required this.onExit,
     this.seedOf = _clockSeed,
     this.nowIso = _nowIso,
+    this.sync,
   });
 
-  final int unitNo;
+  /// 单元测试给 [unitNo]；期中、期末给 [scope]（二选一）。
+  final int? unitNo;
+  final ExamScope? scope;
   final String title;
   final ExamSpec spec;
   final List<ExamQuestion> bank;
@@ -38,6 +42,9 @@ class MathExamFlow extends StatefulWidget {
   final int Function() seedOf;
   final String Function() nowIso;
 
+  /// 跨设备同步成绩（决定 0099）；不给就只存本机。进入时先取回，交卷后上传，失败不影响考试。
+  final ExamSync? sync;
+
   static int _clockSeed() => DateTime.now().millisecondsSinceEpoch & 0x7fffffff;
   static String _nowIso() => DateTime.now().toUtc().toIso8601String();
 
@@ -48,7 +55,8 @@ class MathExamFlow extends StatefulWidget {
 enum _Stage { loading, intro, paper, result }
 
 class _MathExamFlowState extends State<MathExamFlow> {
-  late final ExamScope _scope = ExamScope.unit('u${widget.unitNo.toString().padLeft(2, '0')}');
+  late final ExamScope _scope =
+      widget.scope ?? ExamScope.unit('u${widget.unitNo!.toString().padLeft(2, '0')}');
   late final ExamHistoryStore _store = ExamHistoryStore(
     storage: widget.storage,
     subject: SubjectCode.math,
@@ -63,13 +71,25 @@ class _MathExamFlowState extends State<MathExamFlow> {
   @override
   void initState() {
     super.initState();
-    _store.load(_scope).then((h) {
+    _initialLoad().then((h) {
       if (!mounted) return;
       setState(() {
         _history = h;
         _stage = _Stage.intro;
       });
     });
+  }
+
+  Future<ExamHistory> _initialLoad() async {
+    final sync = widget.sync;
+    if (sync != null) {
+      try {
+        await sync.pull().timeout(const Duration(seconds: 5));
+      } on Object {
+        // 断网或超时：用本机记录
+      }
+    }
+    return _store.load(_scope);
   }
 
   Future<ExamPaper> _compose(int seed, {Set<String>? only}) async {
@@ -82,6 +102,7 @@ class _MathExamFlowState extends State<MathExamFlow> {
       history: ExamComposeHistory(
         recentQuestionIds: _history.recentQuestionIds(widget.spec.defaults.excludeRecent),
         wrongKpIds: wrong,
+        seenKpIds: await _store.seenKpIds([_scope]),
       ),
       onlyKpIds: only,
     );
@@ -117,6 +138,14 @@ class _MathExamFlowState extends State<MathExamFlow> {
       _scope,
       ExamAttempt.fromResult(seed: paper.seed, takenAt: widget.nowIso(), paper: paper, result: r),
     );
+    final sync = widget.sync;
+    if (sync != null) {
+      try {
+        await sync.afterSubmit(_scope).timeout(const Duration(seconds: 5));
+      } on Object {
+        // 补传在下次进入时继续
+      }
+    }
     final h = await _store.load(_scope);
     if (!mounted) return;
     setState(() {

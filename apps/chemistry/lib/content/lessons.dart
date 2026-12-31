@@ -103,6 +103,28 @@ bool? lessonStepDone(
   return points.every((k) => scoring.isMastered(k, level));
 }
 
+/// 「练」灯还差什么：本课第一个没达标的星级，及该级知识点已达标数 / 总数。
+/// 全部达标或本课没有题时返回 null。灯的点亮条件 = 1★ 全部知识点达标（见 [lessonStars]）。
+({int level, int done, int total})? lessonPracticeNeed(
+  ChemistryLesson lesson,
+  Iterable<Question> unitQuestions,
+  ChemistryScoring scoring,
+) {
+  for (var level = 1; level <= 3; level++) {
+    final points = {
+      for (final q in unitQuestions)
+        if (q.level == level && lesson.ownsPoint(q.knowledgePointId))
+          q.knowledgePointId,
+    };
+    if (points.isEmpty) continue;
+    final done = points.where((k) => scoring.isMastered(k, level)).length;
+    if (done < points.length) {
+      return (level: level, done: done, total: points.length);
+    }
+  }
+  return null;
+}
+
 /// 课星级（0–3）：从 1★ 起连续达标的最高一步。
 int lessonStars(
   ChemistryLesson lesson,

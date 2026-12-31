@@ -95,8 +95,11 @@ Future<void> _finishLearn(WidgetTester t) async {
       return;
     }
     if (_k('learn-option-0').evaluate().isNotEmpty) {
-      final tag =
-          (t.widget(_k('learn-progress')) as Text).data ?? 'progress';
+      // 物理学页已去掉页内「第 n 屏」文字（页头已有进度），没有这个控件时按同一个标签轮换。
+      final prog = _k('learn-progress');
+      final tag = prog.evaluate().isEmpty
+          ? 'progress'
+          : (t.widget(prog) as Text).data ?? 'progress';
       final start = (seen[tag] = (seen[tag] ?? -1) + 1) % 3;
       for (var o = start; o < 3; o++) {
         final opt = _k('learn-option-$o');
@@ -221,12 +224,15 @@ void main() {
 
   testWidgets('英语：从 hub 入口学完第 1 课，进拼词游戏，答错一次、答对一次，记分有变化', (t) async {
     await openFromHub(t, 'english');
-    // 开场故事 → 首个据点 → 诊断 → 学习报告，一路退到单元列表。
+    // 开场故事 → 首个据点 → 单元列表。
     await _tapKey(t, 'story-skip-all');
     await _settle(t);
     await t.tap(find.text('返回'));
     await _settle(t);
     await _tapKey(t, 'fo-option-0');
+    await _settle(t);
+    // 入门小测不再自动弹出，改成单元列表上可选的「先测一测」卡：点开后随时可停。
+    await _tapKey(t, 'diagnostic-start');
     await _settle(t);
     await _tapKey(t, 'diagnostic-stop');
     await _settle(t);
