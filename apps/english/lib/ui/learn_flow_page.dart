@@ -46,7 +46,7 @@ class LearnFlowPage extends StatefulWidget {
   /// 起始屏号（答错回链用）；越界按首屏或要点屏处理。
   final int initialScreen;
 
-  /// 页头标题（课名，如「Unit 1 · Lesson 1」）。
+  /// 页头标题（短课名，如「U1 · Lesson 1」）。
   final String title;
 
   /// 本单元课表（右栏）；空则不显示这一块。

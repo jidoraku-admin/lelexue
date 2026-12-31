@@ -68,7 +68,9 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    await t.ensureVisible(find.byKey(const ValueKey<String>('open-unit-overview')));
+    await t.ensureVisible(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+    );
     await t.pump();
     await t.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await pumpUntil(t, find.byKey(const ValueKey<String>('unit-menu')));
@@ -161,7 +163,9 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    await t.ensureVisible(find.byKey(const ValueKey<String>('open-unit-overview')));
+    await t.ensureVisible(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+    );
     await t.pump();
     await t.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await pumpUntil(t, find.byKey(const ValueKey<String>('unit-menu')));

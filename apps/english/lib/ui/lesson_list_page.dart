@@ -28,9 +28,12 @@ import '../domain/unlock_all.dart';
 import '../exam/english_exam_data.dart';
 import '../exam/english_exam_flow.dart';
 import 'english_session.dart';
+
 import 'package:shared/core/core.dart' show UserId;
 import 'package:shared/exam.dart';
-import 'package:shared/progress/persistent_progress_storage.dart' show ProgressStorageHolder;
+import 'package:shared/progress/persistent_progress_storage.dart'
+    show ProgressStorageHolder;
+
 import 'explain_page.dart';
 import 'learn_cards_page.dart';
 import 'learn_flow_page.dart';
@@ -314,7 +317,9 @@ class _LessonListPageState extends State<LessonListPage> {
                 script: script,
                 onComplete: done,
                 initialScreen: _screenIndexOf(script, startAt),
-                title: '${d.unit.code} · ${lesson.title}',
+                // 页头短课名「U1 · Lesson 1」：手机窄屏页头只占一行。
+                title:
+                    '${d.unit.code.replaceFirst('Unit ', 'U')} · ${lesson.title}',
                 unitLessons: [
                   for (final l in lessonsOf(d.unit, banks: d.banks))
                     LearnSideLesson(

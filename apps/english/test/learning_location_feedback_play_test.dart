@@ -40,7 +40,8 @@ void main() {
     await t.tap(find.byKey(const ValueKey<String>('lesson-1')));
     await t.pumpAndSettle();
     final play = find.byWidgetPredicate(
-      (w) => w.key is ValueKey<String> &&
+      (w) =>
+          w.key is ValueKey<String> &&
           (w.key! as ValueKey<String>).value.startsWith('play-1-'),
     );
     if (play.evaluate().isNotEmpty) {

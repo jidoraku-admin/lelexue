@@ -43,7 +43,9 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.ensureVisible(find.byKey(const ValueKey<String>('open-unit-overview')));
+    await tester.ensureVisible(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+    );
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await tester.pumpAndSettle(const Duration(seconds: 1));

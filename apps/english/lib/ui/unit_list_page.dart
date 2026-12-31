@@ -507,45 +507,45 @@ class _UnitListPageState extends State<UnitListPage> {
             ),
           Expanded(
             child: FutureBuilder<List<UnitIndexEntry>>(
-        future: _units,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return const LxEmptyState(message: '单元暂时打不开，请稍后再试');
-          }
-          if (!snapshot.hasData) {
-            return const _DelayedSkeletons();
-          }
-          final units = snapshot.data!;
-          return Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              // 版心分档：1000–1599 为 1200，≥1600 为 1580 且文字 ×1.15（LxTheme）。
-              constraints: BoxConstraints(
-                maxWidth: LxTheme.contentWidthFor(
-                  MediaQuery.sizeOf(context).width,
-                  narrow: double.infinity,
-                ).clamp(0, 1580).toDouble(),
-              ),
-              child: LxTheme.ultraScaled(
-                context,
-                ListView(
-                  padding: const EdgeInsets.all(16),
-                  children: [
-                    if (units.isNotEmpty) _banner(units),
-                    const SizedBox(height: 16),
-                    // 宽屏：左单元目录、右进度；窄屏：目录在上，进度卡排在目录后面。
-                    TwoColumnLayout(
-                      sideOnTopWhenNarrow: false,
-                      gap: 20,
-                      main: _catalog(units),
-                      side: _progressCard(units),
+              future: _units,
+              builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return const LxEmptyState(message: '单元暂时打不开，请稍后再试');
+                }
+                if (!snapshot.hasData) {
+                  return const _DelayedSkeletons();
+                }
+                final units = snapshot.data!;
+                return Align(
+                  alignment: Alignment.topCenter,
+                  child: ConstrainedBox(
+                    // 版心分档：1000–1599 为 1200，≥1600 为 1580 且文字 ×1.15（LxTheme）。
+                    constraints: BoxConstraints(
+                      maxWidth: LxTheme.contentWidthFor(
+                        MediaQuery.sizeOf(context).width,
+                        narrow: double.infinity,
+                      ).clamp(0, 1580).toDouble(),
                     ),
-                  ],
-                ),
-              ),
-            ),
-          );
-        },
+                    child: LxTheme.ultraScaled(
+                      context,
+                      ListView(
+                        padding: const EdgeInsets.all(16),
+                        children: [
+                          if (units.isNotEmpty) _banner(units),
+                          const SizedBox(height: 16),
+                          // 宽屏：左单元目录、右进度；窄屏：目录在上，进度卡排在目录后面。
+                          TwoColumnLayout(
+                            sideOnTopWhenNarrow: false,
+                            gap: 20,
+                            main: _catalog(units),
+                            side: _progressCard(units),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
           ),
         ],

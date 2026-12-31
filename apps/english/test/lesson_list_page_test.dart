@@ -23,7 +23,10 @@ void main() {
     // 单元页只放课（共用 LessonCard）；入口做成课后的小 chip，没有「单元进度 0%」。
     expect(find.text('已完成 0 / 3 课'), findsOneWidget);
     expect(find.byKey(const ValueKey<String>('unit-progress')), findsNothing);
-    expect(find.byKey(const ValueKey<String>('open-unit-overview')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('open-unit-overview')),
+      findsOneWidget,
+    );
     expect(find.byType(ActionChip), findsWidgets);
     expect(find.byKey(const ValueKey<String>('next-1')), findsNothing);
     // 点开第 1 课进课页：一个主按钮（未学时是「学」）+ 学、练一练、玩、各步骤卡。

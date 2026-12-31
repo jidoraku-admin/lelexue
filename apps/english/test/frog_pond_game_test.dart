@@ -122,7 +122,11 @@ void main() {
     expect(find.textContaining('进度 1/$goal'), findsOneWidget);
 
     // 4. 一直点对，直到通关：应出现结束卡片，题量不写死。
-    for (var k = 0; k < 14 && find.textContaining('一组').evaluate().isEmpty; k++) {
+    for (
+      var k = 0;
+      k < 14 && find.textContaining('一组').evaluate().isEmpty;
+      k++
+    ) {
       // 释义重复时，候选逐个试，直到进度前进。
       final before = find.textContaining('进度 ').evaluate().first.widget as Text;
       for (final c in currentTargetCandidates(unit)) {
