@@ -11,7 +11,7 @@ import 'package:lelexue_english/ui/word_icon.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// 「学」页和讲解页：代词、be 动词等抽象词不配图；mum、dad 用彩色插画；
-/// 页头写课名、进度写「第 N / M 屏」；宽屏图高不超过屏高的 34%。
+/// 页头写课名、进度写「第 N / M 屏」；宽屏图放大到屏高六成以内。
 void main() {
   setUp(() => SpeechPlayer.enabled = false);
 
@@ -52,7 +52,7 @@ void main() {
     }
   });
 
-  testWidgets('学页页头写课名，进度单位是屏，宽屏图高不超过屏高 34%', (t) async {
+  testWidgets('学页页头写课名，进度单位是屏，宽屏图放大但不超过屏高 60%', (t) async {
     t.view.physicalSize = const Size(1905, 840);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
@@ -64,14 +64,9 @@ void main() {
     expect(find.textContaining('U1 · Lesson 1'), findsWidgets);
     expect(find.textContaining('屏'), findsWidgets);
     expect(find.textContaining('题'), findsNothing);
-    final h = t
-        .getSize(
-          find.descendant(
-            of: find.byKey(const Key('learn-scene-image')),
-            matching: find.byType(AspectRatio),
-          ),
-        )
-        .height;
-    expect(h, lessThanOrEqualTo(840 * 0.34 + 0.5));
+    // 宽屏左图右文：图放大，但不超过屏高的六成。
+    final h = t.getRect(find.byKey(const Key('learn-scene-image'))).height;
+    expect(h, lessThanOrEqualTo(840 * 0.6 + 0.5));
+    expect(h, greaterThan(840 * 0.3));
   });
 }

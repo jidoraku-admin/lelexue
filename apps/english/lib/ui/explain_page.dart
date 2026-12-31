@@ -10,7 +10,9 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../data/english_assets.dart';
 import '../data/english_edition.dart';
+import '../domain/learn_pictures.dart';
 import 'explain_screens.dart';
+import 'lesson_scene_image.dart';
 
 /// 英语讲解清单位置（EN-T-322）。
 String explainManifestAsset() =>
@@ -67,6 +69,8 @@ ExplainLesson applyFilmManifest(ExplainLesson lesson, Object? filmManifest) {
                 // 决定 0095：单元片挂到多课时只放本课这一段；没填就从头放。
                 start: ExplainClip.secToDuration(f['startSec']),
                 end: ExplainClip.secToDuration(f['endSec']),
+                // 一课在片里被别的课隔开时，后面还有几段（第一段放完自动接下一段）。
+                more: ExplainSegment.listFromJson(f['moreSegments']),
               ),
             ],
     );
@@ -247,6 +251,15 @@ class _ExplainPageState extends State<ExplainPage> {
                   key: const Key('english-explain'),
                   lesson: lesson,
                   backendFactory: _backend,
+                  // 封面用本课课图（同一单元三课共用一张片子封面会对不上课）。
+                  coverBuilder: lessonSceneAsset(lesson.lessonId) == null
+                      ? null
+                      : (_) => Center(
+                          child: LessonSceneImage(
+                            key: const Key('explain-cover-scene'),
+                            lessonId: lesson.lessonId,
+                          ),
+                        ),
                   onDone: () => Navigator.of(context).pop(true),
                 ),
         ),
