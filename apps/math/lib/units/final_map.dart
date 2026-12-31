@@ -316,10 +316,7 @@ class _FinalMapPageState extends State<FinalMapPage> {
             padding: const EdgeInsets.only(bottom: 12),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(LxTheme.cardRadius),
-              child: AspectRatio(
-                aspectRatio: 960 / 400,
-                child: scene,
-              ),
+              child: AspectRatio(aspectRatio: 960 / 400, child: scene),
             ),
           )
         : null;
@@ -344,59 +341,59 @@ class _FinalMapPageState extends State<FinalMapPage> {
         ?bigCards,
         for (var i = 0; i < widget.stages.length; i++)
           if (bigCards == null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: big
-                ? _bigStageCard(i, color, wide)
-                : LxCard(
-                    key: Key('map-stage-${widget.stages[i].id}'),
-                    outlineColor: _passed.contains(widget.stages[i].id)
-                        ? LxColors.correct
-                        : null,
-                    outlineWidth: 2,
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 40,
-                          height: 40,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: _passed.contains(widget.stages[i].id)
-                                ? LxColors.correct
-                                : color,
-                          ),
-                          child: Text(
-                            '${i + 1}',
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: big
+                  ? _bigStageCard(i, color, wide)
+                  : LxCard(
+                      key: Key('map-stage-${widget.stages[i].id}'),
+                      outlineColor: _passed.contains(widget.stages[i].id)
+                          ? LxColors.correct
+                          : null,
+                      outlineWidth: 2,
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 40,
+                            height: 40,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: _passed.contains(widget.stages[i].id)
+                                  ? LxColors.correct
+                                  : color,
+                            ),
+                            child: Text(
+                              '${i + 1}',
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            _stageName(i),
-                            style: const TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.w700,
-                              color: LxColors.text,
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              _stageName(i),
+                              style: const TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w700,
+                                color: LxColors.text,
+                              ),
                             ),
                           ),
-                        ),
-                        LxButton.secondary(
-                          label: _passed.contains(widget.stages[i].id)
-                              ? '再玩一次'
-                              : '去闯关',
-                          expand: false,
-                          onPressed: () => _open(widget.stages[i]),
-                        ),
-                      ],
+                          LxButton.secondary(
+                            label: _passed.contains(widget.stages[i].id)
+                                ? '再玩一次'
+                                : '去闯关',
+                            expand: false,
+                            onPressed: () => _open(widget.stages[i]),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-          ),
+            ),
         if (all)
           LxCard(
             key: const Key('map-volume-done'),
@@ -429,42 +426,51 @@ class _FinalMapPageState extends State<FinalMapPage> {
                 const SizedBox(height: 16),
                 if (wide && big && bigImage != null)
                   // 一两关的宽屏：左图（限高）右关卡卡，首屏就能看到「第 N 关」和「去闯关」。
-                  Row(
-                    key: const Key('map-wide-big'),
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        flex: 6,
-                        child: ClipRRect(
-                          borderRadius:
-                              BorderRadius.circular(LxTheme.cardRadius),
-                          child: AspectRatio(
-                            aspectRatio: 960 / 400,
-                            child: scene,
+                  // 电脑版放大一档（文字 ×1.2），图与关卡卡在屏内垂直居中，下半屏不空着。
+                  MediaQuery(
+                    data: MediaQuery.of(context).copyWith(
+                      textScaler: TextScaler.linear(
+                        MediaQuery.of(context).textScaler.scale(1) * 1.2,
+                      ),
+                    ),
+                    child: Row(
+                      key: const Key('map-wide-big'),
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          flex: 6,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(
+                              LxTheme.cardRadius,
+                            ),
+                            child: AspectRatio(
+                              aspectRatio: 960 / 400,
+                              child: scene,
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 20),
-                      Expanded(
-                        flex: 5,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            for (var i = 0; i < widget.stages.length; i++)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 10),
-                                child: _bigStageCard(i, color, wide),
-                              ),
-                            if (all)
-                              LxCard(
-                                key: const Key('map-volume-done'),
-                                child: Text(widget.doneText),
-                              ),
-                            progress,
-                          ],
+                        const SizedBox(width: 20),
+                        Expanded(
+                          flex: 5,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              for (var i = 0; i < widget.stages.length; i++)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 10),
+                                  child: _bigStageCard(i, color, wide),
+                                ),
+                              if (all)
+                                LxCard(
+                                  key: const Key('map-volume-done'),
+                                  child: Text(widget.doneText),
+                                ),
+                              progress,
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   )
                 else if (wide)
                   Row(
