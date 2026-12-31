@@ -2,6 +2,8 @@
 // 课本依据（P45–P47，书页 38–40；P60 书页 53）：氧气浓度越高燃烧越剧烈。
 //   木炭：空气里红热，氧气里发出白光；硫：空气里微弱的淡蓝色火焰，氧气里明亮的蓝紫色火焰，
 //   生成有刺激性气味的二氧化硫；铁丝：空气里只红热不燃烧，氧气里火星四射，生成黑色固体，瓶底放少量水。
+// 对照课本（2026-12-31，图 2-19、2-20）：木炭用坩埚钳夹着从瓶口慢慢插入，瓶里不放水，燃烧后倒澄清石灰水检验；
+//   铁丝绕成螺旋，下端系一根火柴，瓶底留少量水；硫瓶底的水课本没有写明，这里画少量水，不写成碱液。
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -38,6 +40,9 @@ class BurnCompareFigure extends StatefulWidget {
 class _BurnCompareFigureState extends State<BurnCompareFigure> {
   late BurnSubstance sub = widget.initial;
   bool oxygen = false;
+  bool lime = false; // 木炭燃烧后倒入澄清石灰水
+
+  bool get limeShown => lime && sub == BurnSubstance.charcoal && oxygen;
 
   @override
   Widget build(BuildContext context) {
@@ -47,11 +52,12 @@ class _BurnCompareFigureState extends State<BurnCompareFigure> {
       children: [
         FigurePanel(
           ratio: 1.9,
-          caption:
-              '示意图：${burnName(sub)}在${oxygen ? '氧气' : '空气'}里：'
-              '${burnPhenomenon(sub, oxygen)}',
+          caption: limeShown
+              ? '示意图：木炭燃烧后，向瓶里倒入澄清石灰水，振荡，石灰水变浑浊，说明生成了二氧化碳'
+              : '示意图：${burnName(sub)}在${oxygen ? '氧气' : '空气'}里：'
+                    '${burnPhenomenon(sub, oxygen)}',
           child: CustomPaint(
-            painter: BurnPainter(sub, oxygen),
+            painter: BurnPainter(sub, oxygen, lime: limeShown),
             child: const SizedBox.expand(),
           ),
         ),
@@ -64,13 +70,25 @@ class _BurnCompareFigureState extends State<BurnCompareFigure> {
               ChoiceChip(
                 label: Text(burnName(s)),
                 selected: sub == s,
-                onSelected: (_) => setState(() => sub = s),
+                onSelected: (_) => setState(() {
+                  sub = s;
+                  lime = false;
+                }),
               ),
             for (final o in [false, true])
               ChoiceChip(
                 label: Text(o ? '氧气' : '空气'),
                 selected: oxygen == o,
-                onSelected: (_) => setState(() => oxygen = o),
+                onSelected: (_) => setState(() {
+                  oxygen = o;
+                  lime = false;
+                }),
+              ),
+            if (sub == BurnSubstance.charcoal && oxygen)
+              ChoiceChip(
+                label: const Text('倒石灰水'),
+                selected: lime,
+                onSelected: (v) => setState(() => lime = v),
               ),
           ],
         ),
@@ -80,9 +98,10 @@ class _BurnCompareFigureState extends State<BurnCompareFigure> {
 }
 
 class BurnPainter extends CustomPainter {
-  BurnPainter(this.sub, this.oxygen);
+  BurnPainter(this.sub, this.oxygen, {this.lime = false});
   final BurnSubstance sub;
   final bool oxygen;
+  final bool lime;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -114,6 +133,25 @@ class BurnPainter extends CustomPainter {
           jarBottom - 2,
         ),
         Paint()..color = const Color(0xFF6FB6E8).withValues(alpha: .7),
+      );
+    }
+    if (lime) {
+      // 澄清石灰水倒入后变浑浊（乳白色），木炭瓶里原本没有水
+      canvas.drawRect(
+        Rect.fromLTRB(
+          jar.left + 2,
+          jarBottom - h * .16,
+          jar.right - 2,
+          jarBottom - 2,
+        ),
+        Paint()..color = const Color(0xFFF1EEE6).withValues(alpha: .92),
+      );
+      drawLabel(
+        canvas,
+        '石灰水变浑浊',
+        Offset(jar.right + h * .3, jarBottom - h * .1),
+        13,
+        color: const Color(0xFF6B5B3A),
       );
     }
     if (sub != BurnSubstance.charcoal) {
@@ -157,22 +195,78 @@ class BurnPainter extends CustomPainter {
         ..strokeWidth = 3
         ..strokeCap = StrokeCap.round
         ..color = const Color(0xFF555555);
-      final path = Path()..moveTo(cx, 2);
-      path.lineTo(cx, h * .4);
-      for (var i = 0; i < 4; i++) {
-        path.relativeLineTo(i.isEven ? 12 : -12, 6);
-        path.relativeLineTo(i.isEven ? -12 : 12, 6);
+      // 铁丝：上端一段直丝，下面绕成螺旋，下端系一根火柴
+      canvas.drawLine(Offset(cx, 2), Offset(cx, h * .3), wire);
+      for (var i = 0; i < 5; i++) {
+        final y = h * .3 + i * h * .045;
+        canvas.drawArc(
+          Rect.fromCenter(
+            center: Offset(cx, y),
+            width: h * .09,
+            height: h * .05,
+          ),
+          0,
+          math.pi * 2,
+          false,
+          wire,
+        );
       }
-      canvas.drawPath(path, wire);
-      // 铁丝下端系的火柴梗
+      final matchTop = h * .3 + 4 * h * .045 + h * .025;
+      final matchBottom = matchTop + h * .1;
       canvas.drawLine(
-        Offset(cx, h * .5),
-        Offset(cx, h * .56),
+        Offset(cx, matchTop),
+        Offset(cx, matchBottom),
         Paint()
-          ..color = const Color(0xFF9B6A3A)
-          ..strokeWidth = 4,
+          ..color = const Color(0xFFC89A5A)
+          ..strokeWidth = 4
+          ..strokeCap = StrokeCap.round,
       );
-      _ironEffect(canvas, Offset(cx, h * .5), h);
+      // 火柴头（深红）；快燃尽的火柴留一小朵火苗
+      canvas.drawCircle(
+        Offset(cx, matchBottom),
+        4,
+        Paint()..color = const Color(0xFFB02A1E),
+      );
+      canvas.drawCircle(
+        Offset(cx, matchBottom + 5),
+        3.5,
+        Paint()..color = const Color(0xFFFFA52E),
+      );
+      canvas.drawLine(
+        Offset(cx + 8, matchBottom - 2),
+        Offset(cx + h * .38, matchBottom - 2),
+        Paint()
+          ..color = const Color(0x88607080)
+          ..strokeWidth = 1,
+      );
+      drawLabel(
+        canvas,
+        '火柴',
+        Offset(cx + h * .45, matchBottom - 2),
+        12,
+        color: const Color(0xFF6B4A1E),
+      );
+      _ironEffect(canvas, Offset(cx, matchBottom + 4), h);
+    } else if (sub == BurnSubstance.charcoal) {
+      // 坩埚钳夹着木炭，从瓶口往下伸入
+      final item = Offset(cx, holdY - 4);
+      canvas.drawLine(Offset(cx - 9, 0), Offset(cx - 3, item.dy - 6), stick);
+      canvas.drawLine(Offset(cx + 9, 0), Offset(cx + 3, item.dy - 6), stick);
+      canvas.drawLine(
+        Offset(cx + 8, h * .06),
+        Offset(cx + h * .38, h * .06),
+        Paint()
+          ..color = const Color(0x88607080)
+          ..strokeWidth = 1,
+      );
+      drawLabel(
+        canvas,
+        '坩埚钳',
+        Offset(cx + h * .45, h * .06),
+        12,
+        color: const Color(0xFF4A4A4A),
+      );
+      _charcoal(canvas, item, h);
     } else {
       canvas.drawLine(top, Offset(cx, holdY), stick);
       canvas.drawLine(Offset(cx - 14, holdY), Offset(cx + 14, holdY), stick);
@@ -183,12 +277,7 @@ class BurnPainter extends CustomPainter {
         true,
         Paint()..color = const Color(0xFF8A8A8A),
       );
-      final item = Offset(cx, holdY - 4);
-      if (sub == BurnSubstance.charcoal) {
-        _charcoal(canvas, item, h);
-      } else {
-        _sulfur(canvas, item, h);
-      }
+      _sulfur(canvas, Offset(cx, holdY - 4), h);
     }
   }
 
@@ -297,12 +386,13 @@ class BurnPainter extends CustomPainter {
     drawLabel(
       canvas,
       '黑色固体',
-      Offset(p.dx + h * .45, h * .8),
+      Offset(p.dx + h * .5, h * .72),
       13,
       color: const Color(0xFF222222),
     );
   }
 
   @override
-  bool shouldRepaint(BurnPainter old) => old.sub != sub || old.oxygen != oxygen;
+  bool shouldRepaint(BurnPainter old) =>
+      old.sub != sub || old.oxygen != oxygen || old.lime != lime;
 }

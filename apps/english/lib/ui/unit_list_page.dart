@@ -256,7 +256,69 @@ class _UnitListPageState extends State<UnitListPage> {
     unawaited(AnalyticsRecorder.instance.track(AnalyticsEventType.login));
     // 测试环境全部解锁时不强制新手流程，直接进单元目录；开场可从右上角「开场」按钮进入。
     if (!englishUnlockAll) unawaited(_maybeFirstExperience());
+    unawaited(_loadDiagnosticPending());
     _applyResume();
+  }
+
+  bool _diagnosticPending = false;
+
+  Future<void> _loadDiagnosticPending() async {
+    final done = await widget.launchStore.isDiagnosticDone();
+    if (mounted && !done) setState(() => _diagnosticPending = true);
+  }
+
+  /// 可选的「先测一测」小卡（WBS 4.2/18.2）：点开做入门小测，可随时停下；做完或点「不用了」后不再出现。
+  Widget _diagnosticCard() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: LxCard(
+        key: const ValueKey('diagnostic-card'),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('先测一测，看从哪儿开始（不打分，不做也能从第一课开始）'),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  LxButton.secondary(
+                    key: const ValueKey('diagnostic-start'),
+                    label: '先测一测',
+                    expand: false,
+                    onPressed: _startDiagnostic,
+                  ),
+                  TextButton(
+                    key: const ValueKey('diagnostic-dismiss'),
+                    onPressed: () async {
+                      setState(() => _diagnosticPending = false);
+                      await widget.launchStore.markDiagnosticDone();
+                    },
+                    child: const Text('不用了'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _startDiagnostic() async {
+    try {
+      final questions = await (widget.loadFirstQuestions ?? _loadFirstBank)();
+      if (!mounted || questions.isEmpty) return;
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => DiagnosticPage(questions: questions),
+        ),
+      );
+      await widget.launchStore.markDiagnosticDone();
+      if (mounted) setState(() => _diagnosticPending = false);
+    } catch (_) {}
   }
 
   /// 首页「继续学」直达：直接打开目标单元的课列表（单元序号按目录顺序，与首页一致）；
@@ -291,13 +353,8 @@ class _UnitListPageState extends State<UnitListPage> {
           ),
         ),
       );
-      // 首个据点之后接入入门诊断（WBS 4.2/18.2）：可随时停下，报告页关闭即回到单元列表。
-      if (!mounted) return;
-      await Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(
-          builder: (_) => DiagnosticPage(questions: questions),
-        ),
-      );
+      // 入门小测不再自动弹出：第一次就考试会吓到孩子。改成单元列表顶部一张可选的小卡，
+      // 不做也能从第一课开始（见 _diagnosticCard）。
     } catch (_) {
       // 题库或存储异常：跳过首次体验。
     }
@@ -434,84 +491,103 @@ class _UnitListPageState extends State<UnitListPage> {
             ),
         ],
       ),
-      body: FutureBuilder<List<UnitIndexEntry>>(
-        future: _units,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return const LxEmptyState(message: '单元暂时打不开，请稍后再试');
-          }
-          if (!snapshot.hasData) {
-            return const _DelayedSkeletons();
-          }
-          final units = snapshot.data!;
-          return Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 840),
-              child: ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  if (units.isNotEmpty)
-                    FutureBuilder<int?>(
-                      future: _continueIndex ??= _findContinue(units),
-                      builder: (context, snap) {
-                        final i = snap.data;
-                        if (i == null) return const SizedBox.shrink();
-                        final e = units[i];
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 16),
-                          child: FutureBuilder<String>(
-                            future: _edition,
-                            builder: (context, ed) => SubjectBanner(
-                              subject: 'english',
-                              unitTitle: e.title,
-                              textbookLabel: (ed.data ?? '').isEmpty
-                                  ? null
-                                  : ed.data,
-                              onContinue: () => _openUnit(e, false),
-                            ),
+      body: Column(
+        children: [
+          if (_diagnosticPending)
+            Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 840),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                  child: _diagnosticCard(),
+                ),
+              ),
+            ),
+          Expanded(child: _unitBody()),
+        ],
+      ),
+    );
+  }
+
+  Widget _unitBody() {
+    return FutureBuilder<List<UnitIndexEntry>>(
+      future: _units,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return const LxEmptyState(message: '单元暂时打不开，请稍后再试');
+        }
+        if (!snapshot.hasData) {
+          return const _DelayedSkeletons();
+        }
+        final units = snapshot.data!;
+        return Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 840),
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                if (units.isNotEmpty)
+                  FutureBuilder<int?>(
+                    future: _continueIndex ??= _findContinue(units),
+                    builder: (context, snap) {
+                      final i = snap.data;
+                      if (i == null) return const SizedBox.shrink();
+                      final e = units[i];
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: FutureBuilder<String>(
+                          future: _edition,
+                          builder: (context, ed) => SubjectBanner(
+                            subject: 'english',
+                            unitTitle: e.title,
+                            textbookLabel: (ed.data ?? '').isEmpty
+                                ? null
+                                : ed.data,
+                            onContinue: () => _openUnit(e, false),
                           ),
-                        );
-                      },
-                    ),
-                  for (var i = 0; i < units.length; i++)
-                    _UnitTile(
-                      entry: units[i],
-                      // 进度读取完成前，非首单元按锁定处理，避免误入。
-                      locked: _firstLevelLocked(units, i),
-                      // 从单元地图返回时重读锁定状态：刚通过验收，下一单元当场解锁。
-                      onReturn: () {
-                        if (mounted) setState(_locks.clear);
-                      },
-                    ),
-                  // 全书统一的复习与附录（Revision、歌曲、歌谣、表达法、字母表）放在册首页，
-                  // 不再挂在每个单元下（避免 U4 里出现 U1 的 Revision）。
-                  const SizedBox(height: 8),
-                  EnglishBookExamEntry(
-                    key: ValueKey<int>(_pullGeneration),
-                    units: units,
-                    // 补学：打开该单元的课程页（课程页里有各课入口）。
-                    onStudyLesson: (unit, _) => _openUnit(unit, false),
-                  ),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: LxButton.secondary(
-                      key: const ValueKey<String>('open-pep-appendix'),
-                      label: '全书复习与附录',
-                      expand: false,
-                      onPressed: () => Navigator.of(context).push<void>(
-                        MaterialPageRoute(
-                          builder: (_) => const PepAppendixPage(),
                         ),
+                      );
+                    },
+                  ),
+                for (var i = 0; i < units.length; i++)
+                  _UnitTile(
+                    entry: units[i],
+                    // 进度读取完成前，非首单元按锁定处理，避免误入。
+                    locked: _firstLevelLocked(units, i),
+                    // 从单元地图返回时重读锁定状态：刚通过验收，下一单元当场解锁。
+                    onReturn: () {
+                      if (mounted) setState(_locks.clear);
+                    },
+                  ),
+                // 全书统一的复习与附录（Revision、歌曲、歌谣、表达法、字母表）放在册首页，
+                // 不再挂在每个单元下（避免 U4 里出现 U1 的 Revision）。
+                const SizedBox(height: 8),
+                EnglishBookExamEntry(
+                  key: ValueKey<int>(_pullGeneration),
+                  units: units,
+                  // 补学：打开该单元的课程页（课程页里有各课入口）。
+                  onStudyLesson: (unit, _) => _openUnit(unit, false),
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: LxButton.secondary(
+                    key: const ValueKey<String>('open-pep-appendix'),
+                    label: '全书复习与附录',
+                    expand: false,
+                    onPressed: () => Navigator.of(context).push<void>(
+                      MaterialPageRoute(
+                        builder: (_) => const PepAppendixPage(),
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

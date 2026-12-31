@@ -57,6 +57,7 @@ class LearnScreen {
     this.replayScreen,
     this.visual,
     this.speak = const [],
+    this.film,
   });
 
   final String type;
@@ -74,6 +75,9 @@ class LearnScreen {
 
   /// CH-160：喇叭要读的字（逐字播放私有库读音）；为空则喇叭置灰。
   final List<String> speak;
+
+  /// 本屏配的讲解片段（本课成片里的一段，如古诗三首每首一屏）；为空表示本屏没有片段。
+  final LearnFilmRef? film;
 
   bool get isCheck => type == 'check' && options.isNotEmpty;
 
@@ -99,8 +103,30 @@ class LearnScreen {
           ? LearnVisual.fromJson((j['visual'] as Map).cast<String, dynamic>())
           : null,
       speak: ((j['speak'] as List?) ?? const []).cast<String>(),
+      film: j['film'] is Map
+          ? LearnFilmRef.fromJson((j['film'] as Map).cast<String, dynamic>())
+          : null,
     );
   }
+}
+
+/// 学页一屏引用的本课成片片段：标题与起止秒（秒数取自成片字幕）。
+class LearnFilmRef {
+  const LearnFilmRef({
+    required this.title,
+    required this.startSec,
+    required this.endSec,
+  });
+
+  final String title;
+  final double startSec;
+  final double endSec;
+
+  factory LearnFilmRef.fromJson(Map<String, dynamic> j) => LearnFilmRef(
+    title: j['title'] as String,
+    startSec: (j['startSec'] as num).toDouble(),
+    endSec: (j['endSec'] as num).toDouble(),
+  );
 }
 
 /// CH-75：生字卡 → 汉字工坊「单字」衔接题（可选字段 workshopQuestion；缺省不显示按钮）。

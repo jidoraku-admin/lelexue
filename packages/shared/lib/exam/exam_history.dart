@@ -230,6 +230,23 @@ class ExamHistoryStore {
     }
   }
 
+  /// 跨设备取回：把服务端来的成绩并入本机（按考试时间去重，保留最近 [keepAttempts] 次），草稿原样保留。
+  /// 不触发 sink。返回合并后的成绩是否与原来不同。
+  Future<bool> mergeAttempts(ExamScope scope, List<ExamAttempt> remote) async {
+    final h = await load(scope);
+    final byTime = <String, ExamAttempt>{for (final a in remote) a.takenAt: a};
+    for (final a in h.attempts) {
+      byTime[a.takenAt] = a; // 同一次考试以本机的为准（带完整题号）
+    }
+    final all = byTime.values.toList()..sort((a, b) => a.takenAt.compareTo(b.takenAt));
+    final kept = all.length > keepAttempts ? all.sublist(all.length - keepAttempts) : all;
+    if (kept.length == h.attempts.length && kept.every((a) => h.attempts.any((b) => b.takenAt == a.takenAt))) {
+      return false;
+    }
+    await _save(scope, ExamHistory(attempts: kept, draft: h.draft));
+    return true;
+  }
+
   Future<void> clearDraft(ExamScope scope) async {
     final h = await load(scope);
     await _save(scope, ExamHistory(attempts: h.attempts));

@@ -185,7 +185,7 @@
   "sentences": [
     {
       "pattern": "What's this? / It's a ___.",
-      "usage": "问是什么动物用 What's this?，回答用 It's a 加动物。",
+      "usage": "问是什么动物用 What's this? 回答用 It's a 加动物。",
       "examples": [
         "What's this? — It's a dog.",
         "It's a cat."
@@ -193,7 +193,7 @@
     },
     {
       "pattern": "It's an elephant.",
-      "usage": "整句记住：It's an elephant.，照着说就行。",
+      "usage": "整句记住：It's an elephant. 照着说就行。",
       "examples": [
         "It's an elephant.",
         "It's a lion."
@@ -209,7 +209,7 @@
     },
     {
       "pattern": "Yes, I do. / No, I don't.",
-      "usage": "回答有用 Yes, I do.，没有用 No, I don't.，要和 Do 对应。",
+      "usage": "回答有用 Yes, I do. 没有用 No, I don't. 要和 Do 对应。",
       "examples": [
         "Yes, I do.",
         "No, I don't."
@@ -225,7 +225,7 @@
     },
     {
       "pattern": "Come in. / Good morning. / I like your dog.",
-      "usage": "请人进来说 Come in.，早上打招呼说 Good morning.，夸对方的狗说 I like your dog.",
+      "usage": "请人进来说 Come in. 早上打招呼说 Good morning. 夸对方的狗说 I like your dog.",
       "examples": [
         "Come in.",
         "Good morning!",
@@ -261,7 +261,7 @@
     {
       "id": "g-do",
       "point": "Do you … ? 的回答",
-      "explanation": "回答 Yes, I do. 或 No, I don't.，与 Do 对应。",
+      "explanation": "回答 Yes, I do. 或 No, I don't. 与 Do 对应。",
       "patterns": [
         "Yes, I do. / No, I don't."
       ]

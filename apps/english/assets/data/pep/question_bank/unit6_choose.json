@@ -224,7 +224,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "别人问你 How old are you?，你八岁，应该说："
+    "text": "别人问你 How old are you? 你八岁，应该说："
    },
    "options": [
     {
@@ -476,7 +476,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "别人问 How many bananas?，你数出三个，应该说："
+    "text": "别人问 How many bananas? 你数出三个，应该说："
    },
    "options": [
     {
@@ -1026,7 +1026,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "朋友把生日卡送给你，你对他说 Happy birthday!，他会回答："
+    "text": "朋友把生日卡送给你，你对他说 Happy birthday! 他会回答："
    },
    "options": [
     {
@@ -1152,7 +1152,7 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "text": "阿圆说 I'm five years old.，你也是五岁，应该回答："
+    "text": "阿圆说 I'm five years old. 你也是五岁，应该回答："
    },
    "options": [
     {

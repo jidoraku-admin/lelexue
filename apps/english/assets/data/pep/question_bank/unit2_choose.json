@@ -32,7 +32,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "介绍家人用 This is my ___.，这里是 This is my mum."
+    "text": "介绍家人用 This is my ___. 这里是 This is my mum."
    },
    "source": {
     "origin": "original",
@@ -224,7 +224,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "别人问 Is this your sister?，其实她是你的表姐，应该答："
+    "text": "别人问 Is this your sister? 其实她是你的表姐，应该答："
    },
    "options": [
     {
@@ -242,7 +242,7 @@
     "index": 1
    },
    "explanation": {
-    "text": "不是就说 No, it's my ___.，这里是 cousin。"
+    "text": "不是就说 No, it's my ___. 这里是 cousin。"
    },
    "source": {
     "origin": "original",
@@ -266,7 +266,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "别人问 Is that your brother?，他确实是你的弟弟，应该答："
+    "text": "别人问 Is that your brother? 他确实是你的弟弟，应该答："
    },
    "options": [
     {
@@ -326,7 +326,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "说自己有什么亲人用 I have a/an ___.，uncle 前用 an。"
+    "text": "说自己有什么亲人用 I have a/an ___. uncle 前用 an。"
    },
    "source": {
     "origin": "original",
@@ -898,7 +898,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "朋友问你 How are you?，你可以回答："
+    "text": "朋友问你 How are you? 你可以回答："
    },
    "options": [
     {
@@ -1168,7 +1168,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "说自己有什么亲人用 I have a/an ___.，aunt 前用 an。"
+    "text": "说自己有什么亲人用 I have a/an ___. aunt 前用 an。"
    },
    "source": {
     "origin": "original",

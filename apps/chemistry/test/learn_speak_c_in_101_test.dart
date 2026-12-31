@@ -104,7 +104,8 @@ void main() {
       expect(find.text('丙一句描述'), findsNothing);
       expect(find.textContaining('点下面的演示'), findsWidgets);
       await tester.tap(find.byKey(const Key('learn-explain-speak')));
-      expect(fake.said.single, contains('点下面的演示'));
+      // 屏上是操作提示，朗读仍是原稿（配音按原稿指纹录制，换字就对不上）。
+      expect(fake.said.single, '甲。乙。丙一句描述');
       final hasLab = lesson.screens.any((x) => x.labId == 'u1_safety');
       expect(
         find.byKey(const Key('learn-explain-open-labdemo')),

@@ -32,7 +32,6 @@ import '../domain/lesson_catalog.dart';
 import '../domain/lesson_play.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
-import '../domain/unlock_all.dart';
 import 'explain_page.dart';
 import 'learn_cards_page.dart';
 import 'learn_flow_page.dart';
@@ -773,6 +772,7 @@ class _LessonListPageState extends State<LessonListPage> {
           userId: UserId(userId ?? 'local'),
           storage: ProgressStorageHolder.current,
           readiness: readiness,
+          sync: EnglishSession.examSyncOf(context, spec),
           onExit: () => Navigator.of(ctx).pop(),
           onStudyLesson: (lessonId) {
             Navigator.of(ctx).pop();

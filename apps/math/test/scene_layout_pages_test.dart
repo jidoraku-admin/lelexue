@@ -98,12 +98,12 @@ void main() {
         expect(r.contains(lr.center), isTrue, reason: '$txt @ $size');
         expect(lr.right, lessThanOrEqualTo(r.right + 0.5), reason: '$txt @ $size');
       }
-      // 算式在黑板中间（图宽 0.575、高 0.39 处），价签在各自物件的位置
+      // 算式板在墙面空白处（图宽 0.34、高 0.075），价签在各自物件的位置
       final f = t.getCenter(find.byKey(const Key('stage-label-36 − 12 + 8')));
-      expect((f.dx - r.left) / r.width, closeTo(0.48, 0.01));
-      expect((f.dy - r.top) / r.height, closeTo(0.36, 0.01));
+      expect((f.dx - r.left) / r.width, closeTo(0.34, 0.01));
+      expect((f.dy - r.top) / r.height, closeTo(0.075, 0.01));
       final p12 = t.getCenter(find.byKey(const Key('stage-label-12 元')));
-      expect((p12.dx - r.left) / r.width, closeTo(0.52, 0.01));
+      expect((p12.dx - r.left) / r.width, closeTo(0.68, 0.01));
       // 视视（角色槽）与舞台图、黑板都不相交
       final shishi = t.getRect(find
           .descendant(of: find.byType(StageCard), matching: find.byType(Image))
@@ -118,7 +118,7 @@ void main() {
     await t.pumpWidget(MaterialApp(
       home: LearnPage(
         title: '学',
-        unitNo: 3,
+        unitNo: 1,
         lessonNo: 1,
         lesson: LearnLesson('x', const [
           LearnScreen(type: 'scene', text: '情境'),
@@ -207,5 +207,18 @@ void main() {
       expect(find.text('第 1 / 2 屏'), findsOneWidget, reason: '$size');
       expect(find.byWidgetPredicate((w) => w is Text && RegExp(r'第 \d+ ?/ ?\d+ 题').hasMatch(w.data ?? '')), findsNothing, reason: '$size 不出现「第 N 题」');
     }
+  });
+
+  testWidgets('1905×840 学页右栏：本单元课表卡内可滚动，当前课可见，卡不超出右栏', (t) async {
+    await _size(t, const Size(1905, 840));
+    await t.pumpWidget(_learn());
+    await t.pumpAndSettle();
+    final card = find.byKey(const Key('learn-unit-lessons'));
+    expect(card, findsOneWidget);
+    final list = find.byKey(const Key('learn-unit-lessons-list'));
+    expect(list, findsOneWidget);
+    expect(t.getRect(card).bottom, lessThanOrEqualTo(840));
+    expect(find.text('只有加减或只有乘除'), findsWidgets);
+    expect(t.takeException(), isNull);
   });
 }

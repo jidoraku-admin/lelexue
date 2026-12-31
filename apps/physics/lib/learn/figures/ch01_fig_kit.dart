@@ -23,7 +23,7 @@ void figText(
   Canvas canvas,
   String s,
   Offset at, {
-  double size = 12,
+  double size = 14,
   Color color = kFigInk,
   int align = 0,
   bool bold = false,

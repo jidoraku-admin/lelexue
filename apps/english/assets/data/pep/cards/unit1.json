@@ -137,7 +137,7 @@
     },
     {
       "pattern": "What's your name? / I'm ___.",
-      "usage": "问名字用 What's your name?，回答把名字放在 I'm 后面。",
+      "usage": "问名字用 What's your name? 回答把名字放在 I'm 后面。",
       "examples": [
         "What's your name? — I'm Sarah.",
         "I'm Mike."
@@ -161,7 +161,7 @@
     },
     {
       "pattern": "Oh no! / It's OK. / We can share. / Thank you.",
-      "usage": "同伴遇到小麻烦先说 Oh no!，再用 It's OK. 安慰、We can share. 提议分享，别人帮了你说 Thank you.",
+      "usage": "同伴遇到小麻烦先说 Oh no! 再用 It's OK. 安慰、We can share. 提议分享，别人帮了你说 Thank you.",
       "examples": [
         "Oh no!",
         "It's OK. We can share."
@@ -214,7 +214,7 @@
       "whyWrong": "你选的词和题目要求对不上，先看清题目。"
     },
     "grammar": {
-      "rule": "问名字用 What's your name?，回答把名字放在 I'm 后面。",
+      "rule": "问名字用 What's your name? 回答把名字放在 I'm 后面。",
       "correctUsage": "What's your name? — I'm Sarah.",
       "whyWrong": "句子里词的顺序或形式不对，对照句型重新排一遍。"
     },

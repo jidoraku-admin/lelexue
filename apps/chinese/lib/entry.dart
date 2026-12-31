@@ -7,7 +7,7 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
-import 'package:shared/exam.dart' show ExamScope;
+import 'package:shared/exam.dart' show ExamScope, ExamSpec, ExamSync;
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/lesson_lamps.dart';
@@ -40,6 +40,7 @@ import 'data/progress_sync.dart';
 import 'data/story_loader.dart';
 import 'data/unit_loader.dart';
 import 'exam/chinese_exam.dart';
+import 'exam/chinese_exam_sync.dart';
 import 'domain/chinese_growth.dart';
 import 'domain/chinese_progress.dart';
 import 'domain/unit_data.dart';
@@ -313,6 +314,13 @@ Widget _buildChineseEntry({
           volume: vol,
         ),
     clock: clock ?? DateTime.now,
+    examSyncFor: (spec) => createChineseExamSync(
+      storage: storage ?? ProgressStorageHolder.current,
+      userId: userId,
+      bookId: spec.bookId,
+      sessionToken: sessionToken,
+      renewToken: renewToken,
+    ),
   );
 }
 
@@ -335,6 +343,7 @@ class ChineseEntry extends StatefulWidget {
     this.minorStateTransport,
     this.clock = DateTime.now,
     this.progressSync,
+    this.examSyncFor,
     this.unlockAll = chineseUnlockAll,
     this.edition = defaultChineseEdition,
     this.volume = defaultChineseVolume,
@@ -342,6 +351,7 @@ class ChineseEntry extends StatefulWidget {
     this.unitLearnLoader,
     this.explainLoader,
     this.unitFilmLoader,
+    this.lessonSegmentLoader,
     this.storyFilmBackendFactory,
   });
 
@@ -350,6 +360,9 @@ class ChineseEntry extends StatefulWidget {
 
   /// 单元级讲解片（导读、园地、习作）；测试可注入。
   final Future<Map<int, List<ExplainLesson>>> Function()? unitFilmLoader;
+
+  /// 课里的单元园地片段（口语交际、习作等要点所在的那一段）；缺省读成片清单。
+  final Future<Map<int, List<ExplainLesson>>> Function()? lessonSegmentLoader;
 
   /// 单元故事片播放后端（CH-78；缺省用 video_player，测试可注入假后端）。
   final StoryFilmBackendFactory? storyFilmBackendFactory;
@@ -401,6 +414,9 @@ class ChineseEntry extends StatefulWidget {
 
   /// 进度上传（CH-65）；为空或无令牌则只存本地。
   final ChineseProgressSync? progressSync;
+
+  /// 考试成绩与薄弱点同步（决定 0099）；开关 LELEXUE_EXAM_SYNC 关闭或无令牌时返回 null。
+  final ExamSync? Function(ExamSpec spec)? examSyncFor;
 
   @override
   State<ChineseEntry> createState() => _ChineseEntryState();
@@ -486,6 +502,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
   /// CH-88：课号 → 讲解（共通讲解播放器数据）；读不到为空表，学习页不显示讲解块。
   Map<int, ExplainLesson> _explain = const {};
   Map<int, List<ExplainLesson>> _unitFilms = const {};
+  Map<int, List<ExplainLesson>> _lessonSegments = const {};
 
   void _loadLearn(int unit) {
     if (_learn.containsKey(unit)) return;
@@ -528,6 +545,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       lesson: l,
       startScreen: startScreen,
       explain: _explain[lesson],
+      segments: _lessonSegments[lesson] ?? const [],
       backendFactory:
           widget.storyFilmBackendFactory ?? VideoPlayerStoryFilmBackend.new,
       onSpeak: CharVoice.ready ? _charVoice.play : null,
@@ -655,6 +673,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
             () => loadChineseUnitFilms(null, widget.edition, widget.volume))()
         .then((m) {
           if (mounted) setState(() => _unitFilms = m);
+        }, onError: (_) {});
+    (widget.lessonSegmentLoader ??
+            () => loadChineseLessonSegments(
+              null,
+              widget.edition,
+              widget.volume,
+            ))()
+        .then((m) {
+          if (mounted) setState(() => _lessonSegments = m);
         }, onError: (_) {});
     widget.tocLoader().then(
       _onToc,
@@ -969,6 +996,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
         spec: spec,
         bank: bank,
         readiness: chineseExamReadiness(remaining, unlockAll: widget.unlockAll),
+        sync: widget.examSyncFor?.call(spec),
         onStudyLesson: (id) {
           final ref = chineseExamLessonRef(id);
           if (ref == null || !mounted) return;
