@@ -34,9 +34,7 @@ class ChallengeProgress {
     'version': 1,
     'cleared': _cleared.toList()..sort(),
     'tier': Map<String, String>.of(_tier),
-    'wrong': {
-      for (final e in _wrong.entries) e.key: e.value.toList()..sort(),
-    },
+    'wrong': {for (final e in _wrong.entries) e.key: e.value.toList()..sort()},
     if (_at != null) 'at': _at!.toUtc().toIso8601String(),
   };
 

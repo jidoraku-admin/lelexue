@@ -97,10 +97,15 @@ AcceptancePaper generateAcceptancePaper({
   Iterable<String>? previousPaperIds,
 }) {
   final merged = unitWithBank(unit, bank);
+  // 没指定蓝图时，补到 [acceptanceTargetQuestions] 题：每个知识点至少 1 题，
+  // 余下的题轮流分给还有新题的知识点。90% 通过线下，10 题可以错 1 题。
+  final effective = blueprint.perKnowledgePoint.isEmpty
+      ? _balancedBlueprint(merged, practicedQuestionIds)
+      : blueprint;
   try {
     return generateByBlueprint(
       unit: merged,
-      blueprint: blueprint,
+      blueprint: effective,
       practicedQuestionIds: practicedQuestionIds,
       previousPaperIds: previousPaperIds,
     );
@@ -112,6 +117,41 @@ AcceptancePaper generateAcceptancePaper({
       rotation: rotation,
     );
   }
+}
+
+/// 验收卷目标题量。
+const int acceptanceTargetQuestions = 10;
+
+AcceptanceBlueprint _balancedBlueprint(Unit unit, Set<String> practiced) {
+  const gate = UnitAcceptance();
+  final kps = gate.knowledgePointIds(unit);
+  final capacity = <String, int>{};
+  for (final kp in kps) {
+    final seen = <String>{};
+    for (final l in unit.levels) {
+      for (final q in l.questions) {
+        if (q.knowledgePointId == kp && !practiced.contains(q.id)) {
+          seen.add(q.id);
+        }
+      }
+    }
+    capacity[kp] = seen.length;
+  }
+  final counts = {for (final kp in kps) kp: 1};
+  var total = kps.length;
+  var grew = true;
+  while (total < acceptanceTargetQuestions && grew) {
+    grew = false;
+    for (final kp in kps) {
+      if (total >= acceptanceTargetQuestions) break;
+      if ((capacity[kp] ?? 0) > counts[kp]!) {
+        counts[kp] = counts[kp]! + 1;
+        total++;
+        grew = true;
+      }
+    }
+  }
+  return AcceptanceBlueprint(perKnowledgePoint: counts);
 }
 
 /// 验收卷与补救用的「合并单元」：把验收题库作为一个关卡放在最前面。

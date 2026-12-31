@@ -106,11 +106,19 @@ class PracticeProgressBody extends StatelessWidget {
     required this.total,
     this.streak,
     this.retryNo = 0,
+    this.titleKey,
+    this.titleText,
   });
   final String subject;
   final int done;
   final int total;
   final Widget? streak;
+
+  /// 「第 i / N 题」那一行的 Key（测试与读屏定位用）。
+  final Key? titleKey;
+
+  /// 非 null 时用它代替默认的「第 i / N 题」「再练 k 题」（如多局时加「（第 2 / 4 局）」）。
+  final String? titleText;
 
   /// 大于 0＝正在做补的第几道「再练」题；题号与环仍按本组 [total] 题不变。
   final int retryNo;
@@ -134,9 +142,11 @@ class PracticeProgressBody extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                retryNo > 0
-                    ? '再练 $retryNo 题'
-                    : '第 ${(done + 1).clamp(1, total)} / $total 题',
+                titleText ??
+                    (retryNo > 0
+                        ? '再练 $retryNo 题'
+                        : '第 ${(done + 1).clamp(1, total)} / $total 题'),
+                key: titleKey,
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
@@ -522,7 +532,7 @@ class PracticeQuestionCard extends StatelessWidget {
 /// 手机单列，[narrowInfo] 在题卡上方，反馈固定在题卡下方。
 ///
 /// [card] 收到「宽屏无反馈时撑满一屏所需的最小高度」，传给 [PracticeQuestionCard.minHeight]。
-class PracticeCardLayout extends StatelessWidget {
+class PracticeCardLayout extends StatefulWidget {
   const PracticeCardLayout({
     super.key,
     required this.card,
@@ -549,19 +559,51 @@ class PracticeCardLayout extends StatelessWidget {
   final Widget? tightTop;
 
   @override
+  State<PracticeCardLayout> createState() => _PracticeCardLayoutState();
+}
+
+class _PracticeCardLayoutState extends State<PracticeCardLayout> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(PracticeCardLayout old) {
+    super.didUpdateWidget(old);
+    // 反馈刚出现：滚到底，让选项（✗/✓）与整张反馈卡（含「我知道了」）都在可视范围内。
+    if (old.feedback == null && widget.feedback != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !_scroll.hasClients) return;
+        _scroll.jumpTo(_scroll.position.maxScrollExtent);
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final card = widget.card;
+    final feedback = widget.feedback;
+    final narrowInfo = widget.narrowInfo;
+    final sideCards = widget.sideCards;
+    final tight = widget.tight;
+    final tightTop = widget.tightTop;
     final wide = practiceIsWide(context);
     final main = Column(
       children: [
         Expanded(
           child: LayoutBuilder(
             builder: (context, c) => SingleChildScrollView(
+              controller: _scroll,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (tight && tightTop != null) tightTop!,
+                  if (tight && tightTop != null) tightTop,
                   if (!wide && !tight && narrowInfo != null) ...[
-                    narrowInfo!,
+                    narrowInfo,
                     const SizedBox(height: 8),
                   ],
                   card(
@@ -583,7 +625,7 @@ class PracticeCardLayout extends StatelessWidget {
         ),
         if (!wide && feedback != null) ...[
           const SizedBox(height: 8),
-          feedback!,
+          feedback,
         ],
       ],
     );

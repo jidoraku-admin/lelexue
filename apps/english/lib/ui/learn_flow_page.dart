@@ -4,11 +4,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/speech_player.dart';
+
 import 'package:flutter_svg/flutter_svg.dart';
+
 import '../data/english_assets.dart';
 import '../domain/learn_pictures.dart';
 import '../domain/learn_script.dart';
 import '../domain/phonics_split.dart';
+import 'learn_figures.dart';
+import 'lesson_scene_image.dart';
 import 'phonics_split_view.dart';
 
 /// 学习关分屏播放（EN-T-244，设计 §1）：一屏只做一件事，可上一屏、下一屏、跳过。
@@ -89,7 +93,8 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
     // EN-T-326：用共通 LessonScaffold，顶部带「学」环节与进度游标（第几屏/共几屏）。
     return LessonScaffold(
       subject: 'english',
-      title: '学习',
+      title: _lessonTitle(widget.script.lessonId),
+      stepUnit: '屏',
       phase: 0,
       step: _index + 1,
       total: total,
@@ -162,8 +167,58 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
       );
     }
     final s = _screens[_index];
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+    if (wide && s.type != LearnScreenType.check && _hasPicture(s)) {
+      // 宽屏：左边大图、右边文字（EN-T-889，同物理学页的左图右文）。
+      final h = MediaQuery.sizeOf(context).height * 0.6;
+      return Row(
+        key: Key('learn-screen-$_index'),
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            flex: 6,
+            child: Center(
+              child: SizedBox(
+                height: h,
+                child: FittedBox(
+                  key: const Key('learn-wide-picture'),
+                  fit: BoxFit.contain,
+                  child: SizedBox(width: 440, child: _pictures(s, wide: true)),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 24),
+          Expanded(
+            flex: 5,
+            child: _textColumn(context, s, withPictures: false),
+          ),
+        ],
+      );
+    }
+    return _textColumn(context, s, withPictures: true);
+  }
+
+  /// 这一屏有没有配图（词图、本课课图或代码画的图）。
+  bool _hasPicture(LearnScreen s) {
+    if (learnFigureFor(widget.script.lessonId, _index + 1) != null) return true;
+    final assets = learnPictureAssets(s, widget.script.lessonId);
+    if (assets.length == 1 &&
+        assets.first.contains('/units/') &&
+        lessonSceneAsset(widget.script.lessonId) != null) {
+      return true;
+    }
+    return assets.isNotEmpty;
+  }
+
+  Widget _textColumn(
+    BuildContext context,
+    LearnScreen s, {
+    required bool withPictures,
+  }) {
+    final t = Theme.of(context).textTheme;
     return Column(
-      key: Key('learn-screen-$_index'),
+      key: withPictures ? Key('learn-screen-$_index') : null,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // 每课学习目标：只在第一屏显示；课数据没写就不显示。
@@ -175,7 +230,7 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
               title: Text(widget.script.goal!),
             ),
           ),
-        if (s.type != LearnScreenType.check) _pictures(s),
+        if (withPictures && s.type != LearnScreenType.check) _pictures(s),
         Text(s.text, style: t.titleMedium),
         if (s.words.isNotEmpty) ...[
           const SizedBox(height: 12),
@@ -239,8 +294,34 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
   }
 
   /// 每屏一排图（EN-T-702）：词图或本单元插图，没有只剩文字的屏。
-  Widget _pictures(LearnScreen s) {
+  Widget _pictures(LearnScreen s, {bool wide = false}) {
+    // 需要精确、带文字的图（对话气泡、思维导图、家庭树等）用代码画。
+    final figure = learnFigureFor(widget.script.lessonId, _index + 1);
+    if (figure != null) {
+      return Padding(
+        key: const Key('learn-pictures'),
+        padding: const EdgeInsets.only(top: 8, bottom: 12),
+        child: figure,
+      );
+    }
     final assets = learnPictureAssets(s, widget.script.lessonId);
+    // 没有词图、只剩单元抽象小图的屏（第 1 屏场景屏、小活动屏）：改用本课课图。
+    final onlyUnitArt = assets.length == 1 && assets.first.contains('/units/');
+    if (onlyUnitArt && lessonSceneAsset(widget.script.lessonId) != null) {
+      return Padding(
+        key: const Key('learn-pictures'),
+        padding: const EdgeInsets.only(top: 8, bottom: 12),
+        child: LessonSceneImage(
+          key: const Key('learn-scene-image'),
+          lessonId: widget.script.lessonId,
+          learn: _index == 0,
+          // 宽屏把图收矮一点，图下面的情景句和「下一屏」一眼可见。
+          maxHeight: wide
+              ? null
+              : (MediaQuery.sizeOf(context).height * 0.34).clamp(140.0, 400.0),
+        ),
+      );
+    }
     final size = assets.length == 1 ? 160.0 : 96.0;
     return Padding(
       key: const Key('learn-pictures'),
@@ -265,4 +346,11 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
       ),
     );
   }
+}
+
+/// 页头课名：`u1-a` → `Unit 1 · Lesson 1`；认不出就写「学习」。
+String _lessonTitle(String lessonId) {
+  final m = RegExp(r'^u(\d+)-([a-z])$').firstMatch(lessonId);
+  if (m == null) return '学习';
+  return 'U${m.group(1)} · Lesson ${m.group(2)!.codeUnitAt(0) - 0x60}';
 }

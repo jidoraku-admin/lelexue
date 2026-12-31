@@ -1441,18 +1441,24 @@ class LessonScaffold extends StatelessWidget {
     this.feedback,
     this.report,
     this.onPhaseSelect,
-    this.showPhases = true,
     this.hiddenPhases = const {},
+    this.progressTrailing,
+    this.contentMaxWidth,
   });
+
+  /// 版心最大宽；缺省按 [LxContentFrame] 的标准（≥1000 为 1200）。
+  /// 宽屏要一屏放下左右两栏的课页（如物理学页）可放宽。
+  final double? contentMaxWidth;
 
   /// 本课不存在的环节序号（如没有闯：{2}）。登记了 [LessonPhaseNav] 时以其 states 为准。
   final Set<int> hiddenPhases;
 
+  /// 进度条右侧「第 N / M 题」后面的插槽（如「跳到要点」小按钮）；null 不显示，默认外观不变。
+  /// 只在有进度条（[total] > 0）时显示。
+  final Widget? progressTrailing;
+
   /// 页头进度「第 N / M ▢」里的量词（题、屏、组、关…）。进度只在页头画一处，页内不再重复。
   final String stepUnit;
-
-  /// false 时不画「学、练、闯」环节条（不属于某一课的页面：学习进度、知识卡册等）。
-  final bool showPhases;
 
   static const phases = ['学', '练', '闯'];
 
@@ -1521,6 +1527,7 @@ class LessonScaffold extends StatelessWidget {
       backgroundColor: LxColors.background,
       body: SafeArea(
         child: LxContentFrame(
+          maxWidth: contentMaxWidth,
           child: Column(
             children: [
               Padding(
@@ -1534,7 +1541,9 @@ class LessonScaffold extends StatelessWidget {
                       onPressed: onClose,
                     ),
                     Expanded(
-                      child: LessonTitleText(title),
+                      child: LessonTitleText(
+                        '$title · ${phases[phase.clamp(0, 2)]}',
+                      ),
                     ),
                     if (report != null) report!,
                     SizedBox(
@@ -1544,11 +1553,10 @@ class LessonScaffold extends StatelessWidget {
                   ],
                 ),
               ),
-              if (showPhases)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                  child: _phaseBar(context),
-                ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: _phaseBar(context),
+              ),
               if (total > 0)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -1569,6 +1577,10 @@ class LessonScaffold extends StatelessWidget {
                           color: LxColors.textSecondary,
                         ),
                       ),
+                      if (progressTrailing != null) ...[
+                        const SizedBox(width: 8),
+                        progressTrailing!,
+                      ],
                     ],
                   ),
                 ),
@@ -1698,13 +1710,16 @@ class ChoiceTile extends StatelessWidget {
                 SizedBox(height: 80, child: image),
                 const SizedBox(height: 8),
               ],
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: LxColors.text,
+              // 读屏：整块已有 semanticLabel，里面的文字不再重复读一遍。
+              ExcludeSemantics(
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
                 ),
               ),
             ],

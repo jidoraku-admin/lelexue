@@ -1,5 +1,5 @@
 // MA-191：第 2 单元（非第 1 单元入口）基础练习 + 应用挑战做完，
-// 回到课列表后该课星级刷新为 ★★；应用挑战单独做完只记 2★ 级别经验，不跳过 1★。
+// 回到课列表后课卡仍显示最好一次得星 ★★★；应用挑战单独做完只记 2★ 级别经验，不跳过 1★。
 import 'dart:convert';
 import 'dart:io';
 
@@ -50,7 +50,7 @@ String _stars(WidgetTester tester) =>
 void main() {
   mathAutoAdvanceDelay = null;
   mathGroupSize = null;
-  testWidgets('2-3 基础练习全对 ★☆，再做应用挑战 ★★', (tester) async {
+  testWidgets('2-3 基础练习全对 ★★★（最好一次得星），再做应用挑战星数不降', (tester) async {
     final basic = _answers('assets/pep/g3a/data/math-g3-unit02-items.json');
     final apply = _answers(
       'assets/pep/g3a/data/math-g3-unit02-apply-items.json',
@@ -77,7 +77,7 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('math-island-2')));
     await tester.pumpAndSettle();
-    expect(_stars(tester), '☆☆');
+    expect(_stars(tester), '☆☆☆');
 
     await enterLessonStep(tester, 2, 3);
     await _playAll(tester, basic);
@@ -85,7 +85,7 @@ void main() {
     await tester.pumpAndSettle();
     await goBack(tester);
     await tester.pumpAndSettle();
-    expect(_stars(tester), '★☆');
+    expect(_stars(tester), '★★★');
 
     await enterLessonStep(tester, 2, 3, step: 'apply');
     // 应用挑战已分局：每局做完点「下一局」，直到总结页。
@@ -103,6 +103,6 @@ void main() {
     await tester.pumpAndSettle();
     await goBack(tester);
     await tester.pumpAndSettle();
-    expect(_stars(tester), '★★');
+    expect(_stars(tester), '★★★');
   });
 }

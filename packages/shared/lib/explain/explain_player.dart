@@ -27,7 +27,11 @@ class ExplainPlayer extends StatefulWidget {
     this.onDone,
     this.stepPrevLabel = '上一步',
     this.stepNextLabel = '下一步',
+    this.coverBuilder,
   });
+
+  /// 封面画面（可选）：给了就用它代替按片子地址推出的同名 jpg，如各课用自己的课图。
+  final WidgetBuilder? coverBuilder;
 
   /// 分步演示自带前后按钮的文字（默认「上一步/下一步」）；嵌在带「上一屏/下一屏」的页里时改词区分。
   final String stepPrevLabel;
@@ -63,12 +67,20 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
   ExplainClip? get _clip => widget.lesson.playableClip;
 
   /// 本课这段的起点（没填或看整部时为 0）。
-  Duration get _start =>
-      _whole ? Duration.zero : (_clip?.start ?? Duration.zero);
+  Duration get _start => _whole
+      ? Duration.zero
+      : (_seg > 0
+          ? _clip!.more[_seg - 1].start
+          : (_clip?.start ?? Duration.zero));
+
+  /// 当前放第几段（0 是 start/end 这一段，其后是 more 里的各段）。
+  int _seg = 0;
 
   /// 本课这段的止点（没填、不合理或看整部时为 null，放到结尾）。
   Duration? get _end {
-    final e = _whole ? null : _clip?.end;
+    final e = _whole
+        ? null
+        : (_seg > 0 ? _clip!.more[_seg - 1].end : _clip?.end);
     if (e == null || e <= _start) return null;
     return e;
   }
@@ -128,7 +140,12 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
     if (b != null && b.isPlaying) _everPlayed = true;
     // 播到本课这段的止点：自动暂停（不往下放别的课）
     if (b != null && e != null && b.isPlaying && b.position >= e) {
-      _guard(b.pause);
+      if (!_whole && _seg < (_clip?.more.length ?? 0)) {
+        _seg++; // 本课还有后续段：接着放下一段
+        _guard(() => b.seekTo(_start));
+      } else {
+        _guard(b.pause);
+      }
     }
     if (mounted) setState(() {});
   }
@@ -140,12 +157,16 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
   }
 
   Future<void> _playFromStart(StoryFilmBackend b) => _guard(() async {
+        _seg = 0;
         await b.seekTo(_start);
         await b.play();
       });
 
   void _setWhole(StoryFilmBackend b, bool whole) {
-    setState(() => _whole = whole);
+    setState(() {
+      _whole = whole;
+      _seg = 0;
+    });
     if (whole) {
       _playFromStart(b); // 用户点了「看整部」才放，从头开始
     } else {
@@ -220,7 +241,9 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
                         _guard(b.play);
                       },
                       child: Stack(fit: StackFit.expand, children: [
-                        if (_coverUri() case final cover?)
+                        if (widget.coverBuilder != null)
+                          widget.coverBuilder!(context)
+                        else if (_coverUri() case final cover?)
                           Image.network(cover.toString(),
                               key: const Key('explainVideoCoverImage'),
                               fit: BoxFit.cover,
@@ -289,6 +312,13 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
         onChanged: (v) =>
             _guard(() => b.seekTo(Duration(milliseconds: v.round()))),
       ),
+      if (!_whole && clip.more.isNotEmpty)
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Text('第 ${_seg + 1} 段 / 共 ${clip.more.length + 1} 段',
+              key: const Key('explainSegmentLabel'),
+              style: const TextStyle(fontSize: 13, color: LxColors.text)),
+        ),
       Row(children: [
         Expanded(
           flex: 4,

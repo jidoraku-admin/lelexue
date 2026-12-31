@@ -48,3 +48,9 @@ scripts/feedback/export_adopted.py：读 GET /admin/feedback/adopted，按 owner
 - 按接口代码逐项核对导出链路，发现缺陷并已修（scripts/feedback/export_adopted.py）：
   1. 服务 GET /admin/feedback/adopted 回小驼峰（targetId、positionSec、sceneId、submitterRole、adoptNote），脚本只认下划线，导出清单的位置、身份、怎么改会全空；现 unwrap 时统一转成下划线，并加了按服务实际字段形状的测试。
   2. 脚本请求不带服务密钥头，会被 identity 拒绝 401；现读环境变量 LELEXUE_CALLER、LELEXUE_SERVICE_KEY 带上 X-Lelexue-Caller / X-Lelexue-Service-Key。
+
+## 9. 联调记录（S-72-e，2026-12-30，补完）
+- 本轮云端槽的 identity 测试库（MySQL，Flyway V1～V12）可用，`mvn -o test -Dtest=FeedbackApiTest` 14 项全过（真库，非内存假实现）。
+- 路径一「学生提交→运营审核采用→导出清单」：`studentSubmitsAndRoleIsDecidedByServer`、`decisionFlowAdoptedThenDoneAndExportList` 覆盖提交、采用（须填怎么改与归属）、/adopted 列表、标已处理后从列表移走。导出脚本侧用服务实际小驼峰字段形状的样例 JSON 测试（scripts/feedback 下测试通过），不含账号。
+- 路径二「老师提交内容错误置顶」：`adminViewHasNoAccountAndTeacherContentErrorComesFirst` 通过：老师内容错误排第一，依据齐全排在不齐全前，审核接口无账号字段。
+- 未做：脚本直连真实运行中的 identity 进程（需起服务与运营令牌），留给有常驻服务的机器顺带验证；未发现新缺陷。

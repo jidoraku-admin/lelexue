@@ -1,4 +1,5 @@
 import 'exam/chemistry_exam.dart';
+import 'exam/chemistry_exam_sync.dart';
 
 import 'package:shared/exam.dart' show ExamScope;
 
@@ -1534,6 +1535,14 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         readiness: chemistryExamReadiness(
           remaining,
           unlockAll: chemistryUnlockAll,
+        ),
+        sync: createChemistryExamSync(
+          storage: widget.storage ?? ProgressStorageHolder.current,
+          userId: widget.userId,
+          bookId: spec.bookId,
+          sessionToken: widget.sessionToken,
+          renewToken: widget.renewToken,
+          baseUrl: widget.dataPlatformBaseUrl,
         ),
         onStudyLesson: (lessonId) {
           final lesson = _learnLib[lessonId];

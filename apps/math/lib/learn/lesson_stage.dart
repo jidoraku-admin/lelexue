@@ -30,15 +30,15 @@ const double kStageW = 960;
 const double kStageH = 400;
 
 /// 第 2 单元第 1 课：文具店，存钱罐故事（存钱罐 36 元 → 买本子花 12 元 → 卖旧书得 8 元）。
-/// 图里没有黑板，在墙面空白处挂一块小黑板写算式；价签各飘在自己的物件正上方：
-/// 存钱罐（图宽 0.67）36 元、柜台上的本子（0.52）12 元、右边书堆（0.86）8 元。
-/// 书堆左边那张空白价签不写字；各块之间留出间距，窄屏字号有下限时也不互相压住。
+/// 新版情景图（定稿）：墙面空白处挂小黑板写算式；价签放在各物件旁：
+/// 存钱罐（图宽 0.89）36 元、柜台上的本子（0.70）12 元、右上书架（0.91）8 元。
+/// 各块之间留出间距，窄屏字号有下限时也不互相压住。
 const Map<(int, int), List<StageLabel>> kStageLabels = {
   (2, 1): [
-    StageLabel('36 − 12 + 8', 0.48, 0.36, 0.26, 36, StageLabelKind.board),
-    StageLabel('36 元', 0.72, 0.44, 0.105, 28, StageLabelKind.tag),
-    StageLabel('12 元', 0.52, 0.64, 0.105, 28, StageLabelKind.tag),
-    StageLabel('8 元', 0.88, 0.60, 0.09, 28, StageLabelKind.tag),
+    StageLabel('36 − 12 + 8', 0.34, 0.075, 0.24, 36, StageLabelKind.board),
+    StageLabel('36 元', 0.89, 0.42, 0.105, 28, StageLabelKind.tag),
+    StageLabel('12 元', 0.68, 0.58, 0.105, 28, StageLabelKind.tag),
+    StageLabel('8 元', 0.755, 0.26, 0.09, 28, StageLabelKind.tag),
   ],
 };
 

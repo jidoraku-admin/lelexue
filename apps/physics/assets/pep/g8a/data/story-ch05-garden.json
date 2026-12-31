@@ -57,7 +57,7 @@
         {
           "state": "G2-S0",
           "seconds": 6,
-          "scene": "灯灯摆出三件小工具",
+          "scene": "子轩摆出三件小工具",
           "subtitle": "有三件小工具能帮忙。",
           "lamp": "idle"
         },
@@ -99,7 +99,7 @@
         {
           "state": "G3-S0",
           "seconds": 6,
-          "scene": "灯灯拿着放大镜走近小虫",
+          "scene": "子轩拿着放大镜走近小虫",
           "subtitle": "小虫在哪？慢慢移动看看。",
           "lamp": "hint"
         },
