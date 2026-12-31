@@ -34,7 +34,7 @@ void main() {
     expect(unitLearnedLabel(3, 3), '这个单元学了 3 / 3 课');
   });
 
-  testWidgets('单元页：已学 0 / 3 课，点进重点句型页并列出全部句型', (tester) async {
+  testWidgets('单元页：已完成 0 / 3 课，点进重点句型页并列出全部句型', (tester) async {
     SharedPreferences.setMockInitialValues({});
     SpeechPlayer.enabled = false;
     await tester.pumpWidget(

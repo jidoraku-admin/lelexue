@@ -606,6 +606,7 @@ class _HubHomePageState extends State<HubHomePage> {
                       const SizedBox(height: 12),
                       TwoColumnLayout(
                         sideOnTopWhenNarrow: false,
+                        equalHeight: true,
                         main: _greetingBanner(context, wide),
                         side: _growthCard(context, wide),
                       ),
@@ -812,7 +813,7 @@ class _HubHomePageState extends State<HubHomePage> {
         .then((_) => ResumeRequest.clear());
   }
 
-  /// 右侧成长卡：星星、已学课数、已掌握知识点；没有数据时显示空状态。
+  /// 右侧成长卡：星星、已完成课数（学完且练到 1★）、已掌握知识点；没有数据时显示空状态。
   Widget _growthCard(BuildContext context, bool wide) {
     final lessons = _learned.values.fold<int>(0, (a, b) => a + b);
     return GrowthCard(

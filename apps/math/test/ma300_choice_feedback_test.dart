@@ -46,7 +46,7 @@ void main() {
       await open(t);
       await t.tap(find.byKey(const Key('option-三角形')));
       await t.pumpAndSettle();
-      expect(find.text('✗ 三角形'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('option-三角形')), matching: find.text('✗')), findsOneWidget);
       final know = t.getRect(find.text('我知道了'));
       expect(know.bottom, lessThanOrEqualTo(size.height), reason: '$know');
       expect(know.top, greaterThanOrEqualTo(0));
@@ -56,13 +56,13 @@ void main() {
       await open(t);
       await t.tap(find.byKey(const Key('option-圆')));
       await t.pumpAndSettle();
-      expect(find.text('✓ 圆'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('option-圆')), matching: find.text('✓')), findsOneWidget);
       final next = t.getRect(find.byKey(const Key('math-next-item')));
       expect(next.bottom, lessThanOrEqualTo(size.height), reason: '$next');
       expect(next.top, greaterThanOrEqualTo(0));
       await t.tap(find.byKey(const Key('math-next-item')));
       await t.pumpAndSettle();
-      expect(find.text('✓ 圆'), findsNothing, reason: '下一题不带上一题的标记');
+      expect(find.text('✓'), findsNothing, reason: '下一题不带上一题的标记');
     });
   }
 
@@ -93,23 +93,12 @@ void main() {
       await t.tap(find.byKey(const Key('math-next-item')));
       await t.pumpAndSettle();
       await t.pumpAndSettle();
-      final compact = find.byKey(const Key('math-compact-settlement'));
-      if (size.height < 700) {
-        expect(compact, findsOneWidget);
-        // 滚一下就能看到再玩一组（不是固定区把它挤没了）
-        await t.scrollUntilVisible(
-          find.text('再来一次'),
-          80,
-          scrollable: find
-              .descendant(of: compact, matching: find.byType(Scrollable))
-              .first,
-        );
-        final r = t.getRect(find.text('再来一次'));
-        expect(r.bottom, lessThanOrEqualTo(size.height));
-      } else {
-        expect(compact, findsNothing);
-        expect(find.text('再来一次'), findsOneWidget);
-      }
+      // 新版结算：主/次按钮固定在底栏，不用滚动就在屏内（旧版是同一滚动区里的「再来一次」）。
+      final replay = find.byKey(const Key('math-replay'));
+      expect(replay, findsOneWidget);
+      final r = t.getRect(replay);
+      expect(r.bottom, lessThanOrEqualTo(size.height), reason: '$r');
+      expect(r.top, greaterThanOrEqualTo(0));
     });
   }
 }

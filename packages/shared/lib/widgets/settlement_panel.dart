@@ -63,6 +63,7 @@ class SettlementPanel extends StatelessWidget {
     required this.total,
     this.rewardText,
     this.learned = const [],
+    this.learnedTitle = '这一局学到了什么',
     this.onNext,
     this.onReplay,
     this.onBackToLesson,
@@ -100,6 +101,9 @@ class SettlementPanel extends StatelessWidget {
 
   /// 可选：「这一局学到了什么」，列出本局涉及的知识点，点开看讲解（S-73-d）。
   final List<SettlementLearnedItem> learned;
+
+  /// 「学到了什么」一栏的标题；数学列错题时改写成「这一局的错题」。
+  final String learnedTitle;
   final VoidCallback? onNext;
   final VoidCallback? onReplay;
   final VoidCallback? onBackToLesson;
@@ -169,18 +173,18 @@ class SettlementPanel extends StatelessWidget {
   }
 
   List<Widget> _content(int stars, int shown, {bool compact = false}) => [
-        Mascot(settlementPose(stars), size: compact ? 72 : 140),
-        const SizedBox(height: 12),
+        Mascot(settlementPose(stars), size: compact ? 56 : 140),
+        SizedBox(height: compact ? 6 : 12),
         Text(
           headlineOverride ?? settlementHeadline(stars, completed: completed),
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 24,
+          style: TextStyle(
+            fontSize: compact ? 20 : 24,
             fontWeight: FontWeight.w800,
             color: LxColors.text,
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: compact ? 6 : 12),
         if ((headlineOverride == null && showStars
                 ? settlementSubline(stars, completed: completed)
                 : null)
@@ -190,20 +194,20 @@ class SettlementPanel extends StatelessWidget {
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 16, color: LxColors.textSecondary),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: compact ? 4 : 8),
         ],
         if (showStars) ...[
           LxStars(count: stars, size: 44),
-          const SizedBox(height: 8),
+          SizedBox(height: compact ? 4 : 8),
         ],
         Text(
           '一次答对 $shown / $total 题',
           style: const TextStyle(fontSize: 16, color: LxColors.textSecondary),
         ),
         if (rewardText != null && rewardText!.isNotEmpty) ...[
-          const SizedBox(height: 16),
+          SizedBox(height: compact ? 8 : 16),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: compact ? 6 : 10),
             decoration: BoxDecoration(
               color: LxColors.explainBg,
               borderRadius: BorderRadius.circular(LxTheme.cardRadius),
@@ -221,7 +225,7 @@ class SettlementPanel extends StatelessWidget {
         ],
         if (learned.isNotEmpty) ...[
           const SizedBox(height: 16),
-          SettlementLearnedList(items: learned),
+          SettlementLearnedList(items: learned, title: learnedTitle),
         ],
       ];
 
@@ -283,7 +287,7 @@ class SettlementPanel extends StatelessWidget {
         Expanded(
           child: Center(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
+              padding: EdgeInsets.fromLTRB(24, compact ? 8 : 24, 24, 12),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 420),
                 child: Column(
@@ -310,8 +314,13 @@ class SettlementPanel extends StatelessWidget {
 
 /// 「这一局学到了什么」：每个知识点一行，点开显示讲解，再点收起。
 class SettlementLearnedList extends StatefulWidget {
-  const SettlementLearnedList({super.key, required this.items});
+  const SettlementLearnedList({
+    super.key,
+    required this.items,
+    this.title = '这一局学到了什么',
+  });
   final List<SettlementLearnedItem> items;
+  final String title;
 
   @override
   State<SettlementLearnedList> createState() => _SettlementLearnedListState();
@@ -325,8 +334,8 @@ class _SettlementLearnedListState extends State<SettlementLearnedList> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
-          '这一局学到了什么',
+        Text(
+          widget.title,
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w800,
