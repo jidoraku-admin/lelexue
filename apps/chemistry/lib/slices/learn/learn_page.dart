@@ -3,9 +3,11 @@ import 'package:shared/explain/explain.dart';
 import 'package:shared/explain/explain_player.dart';
 import 'package:shared/story_film/story_film.dart';
 import 'package:shared/story_film/story_film_video_backend.dart';
+import 'package:shared/story_film/story_film_widgets.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../../content/chemistry_catalog.dart';
+import '../../learn/explain_data.dart';
 import '../../learn/learn_data.dart';
 import '../../learn/learn_progress.dart';
 import '../../learn/learn_speaker.dart';
@@ -13,7 +15,8 @@ import '../u1_safety/heat_tube_animation.dart';
 import '../u1_safety/u1_safety_page.dart';
 import '../unit_animation/unit_animation.dart';
 import '../chem_svg.dart';
-import '../unit_story_page.dart' show chemistryStoryFilmBackendOverride;
+import '../unit_story_page.dart'
+    show UnitStoryPage, chemistryStoryFilmBackendOverride;
 import '../report_entry.dart';
 import 'figures/figure_registry.dart';
 import 'lesson_stage.dart';
@@ -87,6 +90,51 @@ class _LearnPageState extends State<LearnPage> {
         widget.startAt ?? widget.progress.positionOf(widget.lesson.shortId);
     _index = start.clamp(0, _screens.length - 1);
   }
+
+  /// 绪论片（选看）：只挂在第一课题第一屏；清单里没有就不显示。
+  StoryFilm? _intro;
+  bool _introLoaded = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_introLoaded ||
+        widget.lesson.shortId != chemistryIntroFilmLessonShortId) {
+      return;
+    }
+    _introLoaded = true;
+    DefaultAssetBundle.of(context)
+        .loadString(filmManifestAssetPath())
+        .then<void>((raw) {
+          final f = parseIntroFilm(raw);
+          if (f != null && mounted) setState(() => _intro = f);
+        })
+        .catchError((Object _) {});
+  }
+
+  /// 选看的绪论片入口：不挡课，学生可以直接往下看本课。
+  Widget _introFilmCard(StoryFilm f) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Column(
+      key: const Key('learn-intro-film'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Padding(
+          padding: EdgeInsets.only(bottom: 4),
+          child: Text(
+            '选看：绪论片（约 3 分钟，可以不看，直接学本课）',
+            style: TextStyle(color: LxColors.text),
+          ),
+        ),
+        StoryFilmCard(
+          film: f,
+          onOpen: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => UnitStoryPage(film: f)),
+          ),
+        ),
+      ],
+    ),
+  );
 
   void _go(int i) {
     setState(() {
@@ -233,6 +281,8 @@ class _LearnPageState extends State<LearnPage> {
                   const SizedBox(height: 12),
                 ],
                 ..._body(),
+                // 绪论片放在第一屏最下面：选看，不把本课第一屏撑长。
+                if (_index == 0 && _intro != null) _introFilmCard(_intro!),
                 const SizedBox(height: 16),
               ],
             ),
