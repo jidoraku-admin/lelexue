@@ -143,6 +143,13 @@ class _TilePracticePageState extends State<TilePracticePage> {
       final n = int.parse(whole.group(1)!);
       if (n >= c) return (1, n);
     }
+    // 「平均分成 4 格（2×2）」：整块方板就是 2×2，不多画一圈空格（MA-308）。
+    final grid = RegExp(r'（(\d+)×(\d+)）').firstMatch(widget.item.prompt);
+    if (grid != null) {
+      final a = int.parse(grid.group(1)!);
+      final b = int.parse(grid.group(2)!);
+      if (a >= r && b >= c) return (a, b);
+    }
     return (r + 1, c + 1);
   }
 

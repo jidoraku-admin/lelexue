@@ -43,14 +43,14 @@ void main() {
     expect(find.text('第 2 步：乙'), findsOneWidget);
   });
 
-  test('第三单元两处 steps 演示都带分步内容', () {
+  test('第三单元三处 steps 演示都带分步内容', () {
     final raw = File('assets/pep/g3a/learn/unit03.json').readAsStringSync();
     final demos = [
       for (final l in parseLearnUnit(raw).values)
         for (final s in l.screens)
           if (s.demoKind == 'steps') s,
     ];
-    expect(demos, hasLength(2));
+    expect(demos, hasLength(3));
     expect(demos.every((s) => s.demoSteps.length >= 3), isTrue);
   });
 

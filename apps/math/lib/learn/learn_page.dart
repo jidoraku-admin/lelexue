@@ -118,6 +118,12 @@ class _LearnPageState extends State<LearnPage> {
 
   int _framesStep = 0;
   ExplainLesson? _explain;
+
+  /// 本课另外的讲解片（如第 7 单元第 5 课的「比赛场次」）：标题与可播放的讲解课；没有就为空。
+  List<(String, ExplainLesson)> _extraExplain = const [];
+
+  /// 当前看的是第几部：0 是本课主片，其后是 [_extraExplain]。
+  int _film = 0;
   late final LearnSpeaker _speaker = widget.speaker ?? createDeviceSpeaker();
   final ScrollController _scroll = ScrollController();
   bool _speakerHint = false;
@@ -161,21 +167,8 @@ class _LearnPageState extends State<LearnPage> {
     _speaker.speak(_speechText);
   }
 
-  /// 朗读内容：检查屏要把题干和选项读出来，要点屏要把每一条读出来；
-  /// 只读屏标题（「小检查」「本课要点」）等于没读。
-  String get _speechText {
-    final s = _s;
-    final parts = <String>[s.text];
-    final c = s.check;
-    if (s.type == 'check' && c != null) {
-      parts.add(c.stem);
-      for (final (i, o) in c.options.indexed) {
-        parts.add('选项 ${i + 1}：$o');
-      }
-    }
-    if (s.type == 'keypoints') parts.addAll(s.keyPoints);
-    return parts.join('。');
-  }
+  /// 朗读内容见 [mathLearnSpeechText]。
+  String get _speechText => mathLearnSpeechText(_s);
 
   @override
   void initState() {
@@ -197,6 +190,26 @@ class _LearnPageState extends State<LearnPage> {
             jsonDecode(await read(mathFilmManifestPathFor())),
           );
           l = applyFilmEntry(l, film[l.lessonId]);
+          final extra = parseFilmExtraEntries(
+            jsonDecode(await read(mathFilmManifestPathFor())),
+          )[l.lessonId];
+          if (extra != null) {
+            final base = l;
+            _extraExplain = [
+              for (final e in extra)
+                (
+                  e['title'] as String,
+                  applyFilmEntry(
+                    ExplainLesson(
+                      lessonId: base.lessonId,
+                      title: '讲解：${e['title']}',
+                      script: base.script,
+                    ),
+                    e,
+                  ),
+                ),
+            ];
+          }
         } catch (_) {
           // 成片清单读不到：保持文字兜底。
         }
@@ -205,6 +218,36 @@ class _LearnPageState extends State<LearnPage> {
     } catch (_) {
       // 读不到清单：保持原有文字屏。
     }
+  }
+
+  /// 当前看的讲解片对应的讲解课（本课主片或另一部）。
+  ExplainLesson get _shownExplain =>
+      _film > 0 && _film <= _extraExplain.length
+      ? _extraExplain[_film - 1].$2
+      : _explain!;
+
+  /// 一课有两部讲解片时，播放器上方的切换条（只有一部时不显示）。
+  List<Widget> _filmTabs() {
+    if (_extraExplain.isEmpty) return const [];
+    final names = ['第一部', for (final e in _extraExplain) '第二部：${e.$1}'];
+    return [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final (i, n) in names.indexed)
+              ChoiceChip(
+                key: Key('learn-film-tab-$i'),
+                label: Text(n),
+                selected: _film == i,
+                onSelected: (_) => setState(() => _film = i),
+              ),
+          ],
+        ),
+      ),
+    ];
   }
 
   LearnScreen get _s => widget.lesson.screens[_i];
@@ -724,6 +767,11 @@ class _LearnPageState extends State<LearnPage> {
                                         _explain != null &&
                                         (stage == null ||
                                             _explain!.playableClip != null))
+                                      ..._filmTabs(),
+                                    if (_i == 0 &&
+                                        _explain != null &&
+                                        (stage == null ||
+                                            _explain!.playableClip != null))
                                       // MA-300：宽屏限宽居中，按宽度定高（16:9 画面加控件刚好放下）。
                                       Center(
                                         child: SizedBox(
@@ -734,7 +782,8 @@ class _LearnPageState extends State<LearnPage> {
                                             math.min(box.maxWidth - 64, 480.0) * 9 / 16 + 190,
                                           ),
                                           child: ExplainPlayer(
-                                            lesson: _explain!,
+                                            lesson: _shownExplain,
+                                            key: ValueKey('learn-explain-film-$_film'),
                                             backendFactory: widget.explainBackendFactory,
                                           ),
                                         ),
@@ -809,6 +858,7 @@ class _LearnPageState extends State<LearnPage> {
                                 ),
                               SizedBox(height: compact ? 8 : 16),
                             ],
+                            if (_i == 0 && _explain != null) ..._filmTabs(),
                             if (_i == 0 && _explain != null)
                               // MA-300：宽屏上画面不再撑满整行（原来 1905 宽时画面 510 高，
                               // 播放/重看按钮被挤到 1100 以下），按宽度定高，画面 16:9 加控件刚好放下。
@@ -824,7 +874,8 @@ class _LearnPageState extends State<LearnPage> {
                                         190,
                                   ),
                                   child: ExplainPlayer(
-                                    lesson: _explain!,
+                                    lesson: _shownExplain,
+                                            key: ValueKey('learn-explain-film-$_film'),
                                     backendFactory:
                                         widget.explainBackendFactory,
                                   ),
@@ -1227,4 +1278,15 @@ class KnowledgeAlbumPage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 「学」页一屏要朗读的文字（浏览器朗读与配音清单共用，改这里要同步 scripts/narration/export_narration.py）：
+/// 小检查屏只念屏标题和题干，不念选项（选项在页面上每次进入会洗牌，念出来的「选项 1」会和屏幕对不上）；
+/// 本课要点屏把每一条念出来；其余屏念屏文。多段之间用句号接，题干自带的「？」「！」后不再补句号。
+String mathLearnSpeechText(LearnScreen s) {
+  final parts = <String>[s.text];
+  final c = s.check;
+  if (s.type == 'check' && c != null) parts.add(c.stem);
+  if (s.type == 'keypoints') parts.addAll(s.keyPoints);
+  return parts.join('。').replaceAll('？。', '？').replaceAll('！。', '！');
 }

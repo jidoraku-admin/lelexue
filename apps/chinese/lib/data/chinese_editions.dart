@@ -70,9 +70,7 @@ class ChineseEditions {
 
   /// 解析 hub 传来的版本、册：缺省或未发布时回落默认册。
   (String, String) resolve(String? edition, String? volume) {
-    if (edition != null &&
-        volume != null &&
-        isPublished(edition, volume)) {
+    if (edition != null && volume != null && isPublished(edition, volume)) {
       return (edition, volume);
     }
     return (defaultEdition, defaultVolume);

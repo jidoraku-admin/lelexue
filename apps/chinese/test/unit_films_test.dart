@@ -139,7 +139,7 @@ void main() {
     final fake = _Fake();
     await tester.pumpWidget(_app(() async => parseUnitFilms(manifest), fake));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('unit-films-title')), findsOneWidget);
+    expect(find.text('单元讲解片'), findsOneWidget);
     expect(find.text('第一单元导读'), findsOneWidget);
     expect(find.text('第一单元园地篇'), findsOneWidget);
     expect(fake.opened, isFalse);
@@ -155,7 +155,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(_app(() async => const {}, _Fake()));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('unit-films-title')), findsNothing);
+    expect(find.text('单元讲解片'), findsNothing);
     expect(find.text('第一单元导读'), findsNothing);
   });
 }

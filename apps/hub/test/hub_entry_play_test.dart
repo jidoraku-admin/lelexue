@@ -84,6 +84,19 @@ Future<void> _tapKey(WidgetTester t, String key) async {
   await t.pump(const Duration(milliseconds: 300));
 }
 
+/// 键在可滚动列表里、还没建出来时，先往下滚到它再点（语文课页的练习入口多，列表按需建）。
+Future<void> _tapKeyScrolling(WidgetTester t, String key) async {
+  final f = _k(key);
+  if (f.evaluate().isEmpty) {
+    await t.scrollUntilVisible(
+      f,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+  }
+  await _tapKey(t, key);
+}
+
 /// 学的页：逐屏点下一屏；小检查屏按选项依次试到答对（答错回到学习会退几屏，所以每次换下一个选项）。
 Future<void> _finishLearn(WidgetTester t) async {
   final seen = <String, int>{};
@@ -206,7 +219,7 @@ void main() {
     await _tapKey(t, 'lamp-tap-练');
     await _settle(t);
     await _settleReal(t);
-    await _tapKey(t, 'step-sentence');
+    await _tapKeyScrolling(t, 'step-sentence');
     await _settle(t);
     await _settleReal(t);
     final before = storage.writes.length;

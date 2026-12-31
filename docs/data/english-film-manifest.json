@@ -122,9 +122,9 @@
    "explain": {
     "status": "已定稿",
     "workId": "english.pep.g3a.u2-a.clip",
-    "version": 7,
-    "fileName": "en/en-u2-clip-01-169708bf-v7.mp4",
-    "subtitleFile": "en/en-u2-clip-01-169708bf-v7.vtt",
+    "version": 8,
+    "fileName": "en/en-u2-clip-01-6cec8068-v8.mp4",
+    "subtitleFile": "en/en-u2-clip-01-6cec8068-v8.vtt",
     "startSec": 0,
     "endSec": 165.15
    }
@@ -135,9 +135,9 @@
    "explain": {
     "status": "已定稿",
     "workId": "english.pep.g3a.u2-b.clip",
-    "version": 7,
-    "fileName": "en/en-u2-clip-01-169708bf-v7.mp4",
-    "subtitleFile": "en/en-u2-clip-01-169708bf-v7.vtt",
+    "version": 8,
+    "fileName": "en/en-u2-clip-01-6cec8068-v8.mp4",
+    "subtitleFile": "en/en-u2-clip-01-6cec8068-v8.vtt",
     "startSec": 165.15,
     "endSec": 275.4
    }
@@ -148,9 +148,9 @@
    "explain": {
     "status": "已定稿",
     "workId": "english.pep.g3a.u2-c.clip",
-    "version": 7,
-    "fileName": "en/en-u2-clip-01-169708bf-v7.mp4",
-    "subtitleFile": "en/en-u2-clip-01-169708bf-v7.vtt",
+    "version": 8,
+    "fileName": "en/en-u2-clip-01-6cec8068-v8.mp4",
+    "subtitleFile": "en/en-u2-clip-01-6cec8068-v8.vtt",
     "startSec": 275.4,
     "endSec": 359.2
    }

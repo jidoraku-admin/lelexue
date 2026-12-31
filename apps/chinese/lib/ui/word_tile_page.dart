@@ -12,11 +12,11 @@ import 'package:shared/widgets/widgets.dart'
         LxButton,
         LxCard,
         LxColors,
-        SettlementLearnedItem,
-        SettlementPanel;
+        SettlementLearnedItem;
 
 import '../domain/word_tile_data.dart';
 import '../feedback_entry.dart';
+import 'chinese_settlement.dart';
 import '../domain/word_tile_session.dart';
 
 class WordTilePage extends StatefulWidget {
@@ -214,18 +214,17 @@ class _WordTilePageState extends State<WordTilePage> {
               style: const TextStyle(fontSize: 22, color: LxColors.text),
             ),
             Expanded(
-              child: SettlementPanel(
+              child: chineseSettlement(
                 key: const ValueKey('wt-settlement'),
-                completed: true,
                 firstTryCorrect: _s.firstTryCorrect,
                 total: _s.total,
                 learned: _learnedItems(),
-                nextLabel: _lastGroup ? '下一步' : '下一组',
-                onNext: _lastGroup
+                learnedTitle: '这一局学到了什么',
+                forwardLabel: _lastGroup ? '下一步' : '下一组',
+                onForward: _lastGroup
                     ? () => Navigator.of(context).maybePop()
                     : _next,
                 onReplay: _lastGroup ? _again : null,
-                onBackToLesson: () => Navigator.of(context).maybePop(),
               ),
             ),
           ],
