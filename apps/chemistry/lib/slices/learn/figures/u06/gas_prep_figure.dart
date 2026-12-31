@@ -171,17 +171,29 @@ class _GasPainter extends CustomPainter {
       outlet = _heatGenerator(canvas, w, h);
     }
     _collectorScene(canvas, w, h, outlet);
-    drawLabel(canvas, gas.name, Offset(w * .04, h * .07), size: h * .075, bold: true, anchor: -1);
+    drawLabel(canvas, gas.name, Offset(w * .04, h * .07), size: h * .07, bold: true, anchor: -1);
   }
 
   Offset _flaskGenerator(Canvas canvas, double w, double h) {
     final fl = Rect.fromLTWH(w * .1, h * .52, w * .24, h * .4);
     drawConical(canvas, fl, liquid: .42);
     // 固体药品
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(fl.center.dx, fl.bottom - fl.height * .06), width: fl.width * .5, height: fl.height * .09),
-      fillP(gas.formula == 'H₂' ? const Color(0xFF8C98A8) : const Color(0xFFF2EFE6)),
-    );
+    // 块状固体（石灰石、锌粒）：几块不规则的碎块，带描边
+    final chunk = gas.formula == 'H₂' ? const Color(0xFF8C98A8) : const Color(0xFFE9E4D6);
+    final cy = fl.bottom - fl.height * .075;
+    final u = fl.width * .09;
+    for (final (dx, dy, sc) in const [(-2.2, 0.0, 1.0), (-.8, -.5, 1.2), (.7, 0.0, 1.0), (2.1, .1, .85), (-.1, .45, .8)]) {
+      final c = Offset(fl.center.dx + dx * u, cy + dy * u);
+      final path = Path()
+        ..moveTo(c.dx - u * sc, c.dy + u * .5 * sc)
+        ..lineTo(c.dx - u * .7 * sc, c.dy - u * .6 * sc)
+        ..lineTo(c.dx + u * .2 * sc, c.dy - u * .8 * sc)
+        ..lineTo(c.dx + u * sc, c.dy - u * .1 * sc)
+        ..lineTo(c.dx + u * .8 * sc, c.dy + u * .6 * sc)
+        ..close();
+      canvas.drawPath(path, fillP(chunk));
+      canvas.drawPath(path, strokeP(const Color(0xFF8A8576), 1.2));
+    }
     // 气泡
     for (var i = 0; i < 4; i++) {
       canvas.drawCircle(Offset(fl.center.dx + (i - 1.5) * fl.width * .1, fl.bottom - fl.height * (.14 + .06 * i)), 2.5, strokeP(Colors.white, 1.2));
@@ -205,7 +217,7 @@ class _GasPainter extends CustomPainter {
       ..close();
     canvas.drawPath(cone, fillP(const Color(0x55A9D8F2)));
     canvas.drawPath(cone, strokeP(kGlass, 2));
-    drawLabel(canvas, '长颈漏斗', Offset(fx - w * .045, h * .16), size: h * .052, anchor: 1);
+    drawLabel(canvas, '长颈漏斗', Offset(fx + w * .05, h * .17), size: h * .052, anchor: -1);
     if (funnelAbove) {
       // 气体从漏斗里跑出去
       for (var i = 0; i < 3; i++) {
@@ -389,7 +401,7 @@ class _GasPainter extends CustomPainter {
         final y = fromBottom
             ? jar.bottom - jar.height * (.1 + r * .2)
             : jar.top + jar.height * (.1 + r * .2);
-        drawMol(canvas, mol, Offset(jar.center.dx + dx * jar.width, y), s);
+        drawMol(canvas, mol, Offset(jar.center.dx + dx * jar.width, y), s * .62);
       }
     }
   }

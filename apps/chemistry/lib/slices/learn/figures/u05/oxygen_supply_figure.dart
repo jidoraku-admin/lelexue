@@ -91,9 +91,9 @@ class _SupplyPainter extends CustomPainter {
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromLTWH(
-          chamber.left + chamber.width * .12,
+          chamber.left - 3,
           chamber.top - h * .03,
-          chamber.width * .76,
+          chamber.width + 6,
           h * .05,
         ),
         const Radius.circular(3),
@@ -113,9 +113,9 @@ class _SupplyPainter extends CustomPainter {
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromLTWH(
-          bottle.left + bottle.width * .1,
+          bottle.left - 3,
           bottle.top - h * .03,
-          bottle.width * .8,
+          bottle.width + 6,
           h * .05,
         ),
         const Radius.circular(3),
@@ -159,18 +159,22 @@ class _SupplyPainter extends CustomPainter {
         strokeP(Colors.white, 1.4),
       );
     }
-    for (var i = 0; i < (rate * 4).round(); i++) {
+    for (var i = 0; i < (rate * 3).round(); i++) {
       canvas.drawCircle(
         Offset(
-          bottle.center.dx - w * .04 + (i % 2 == 0 ? -6 : 6),
-          bottle.bottom - h * (.14 + .05 * i),
+          bottle.center.dx - w * .04 + (i % 2 == 0 ? -4 : 4),
+          bottle.bottom - h * (.14 + .035 * i),
         ),
         2.6,
         strokeP(Colors.white, 1.3),
       );
     }
     if (rate > .3) {
-      drawArrowUp(canvas, Offset(w * .82, h * .3), h * .06, kAccent);
+      final ay = h * .22 + 14;
+      final ap = strokeP(kAccent, 2.4);
+      canvas.drawLine(Offset(w * .8, ay), Offset(w * .86, ay), ap);
+      canvas.drawLine(Offset(w * .86, ay), Offset(w * .86 - 7, ay - 6), ap);
+      canvas.drawLine(Offset(w * .86, ay), Offset(w * .86 - 7, ay + 6), ap);
     }
   }
 
