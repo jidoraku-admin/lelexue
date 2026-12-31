@@ -214,7 +214,8 @@ class _GasPainter extends CustomPainter {
     }
     // 导管：从塞子右侧出来
     final o = Offset(fl.center.dx + neckW * .2, h * .44);
-    canvas.drawLine(Offset(o.dx, fl.top), o, strokeP(kGlass, 2.2));
+    // 导管只在塞子下面露出一小段（课本图 6-19），向上穿出塞子再弯向集气瓶
+    canvas.drawLine(Offset(o.dx, fl.top + neckW * .25 + h * .03), o, strokeP(kGlass, 2.2));
     return o;
   }
 
@@ -266,7 +267,19 @@ class _GasPainter extends CustomPainter {
       case Collector.upAir:
         canvas.drawLine(outlet, Offset(jarX, outlet.dy), tubeP);
         canvas.drawLine(Offset(jarX, outlet.dy), Offset(jarX, jarBot - h * .06), tubeP);
+        // 水平段中间接一节乳胶管（深色），课本图 6-19 如此画
+        final hoseX = (outlet.dx + jarX) / 2;
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(hoseX, outlet.dy), width: w * .06, height: 7), const Radius.circular(3)),
+          fillP(const Color(0xFF4A5A6E)),
+        );
         _jarOpenUp(canvas, jar);
+        // 玻璃片只盖住一部分瓶口，留出导管的位置
+        canvas.drawLine(
+          Offset(jarX + jarW * .08, jarTop - 3),
+          Offset(jar.right + jarW * .12, jarTop - 3),
+          strokeP(const Color(0xFF9FB4C8), 3),
+        );
         _airDots(canvas, jar, fill, fromBottom: true);
         _stack(canvas, jar, mol, ms, ok ? fill : 0, fromBottom: true);
         if (!ok) _escape(canvas, Offset(jarX, jarTop), up: true);
