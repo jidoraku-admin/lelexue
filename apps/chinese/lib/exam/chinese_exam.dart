@@ -67,6 +67,7 @@ Future<void> openChineseExam(
   required List<ExamQuestion> bank,
   required ExamReadiness readiness,
   required void Function(String lessonId) onStudyLesson,
+  ExamSync? sync,
 }) {
   return Navigator.of(context).push<void>(
     MaterialPageRoute(
@@ -79,6 +80,7 @@ Future<void> openChineseExam(
         userId: userId,
         storage: storage,
         readiness: readiness,
+        sync: sync,
         onStudyLesson: (id) {
           Navigator.of(ctx).pop();
           onStudyLesson(id);

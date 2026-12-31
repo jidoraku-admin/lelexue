@@ -136,6 +136,8 @@ class ExamSync {
     required this.http,
     required this.tokenOf,
     this.renewToken,
+    this.bookScopedKeys = true,
+    this.syncWeak = true,
     String Function()? nowIso,
   }) : nowIso = nowIso ?? (() => DateTime.now().toUtc().toIso8601String());
 
@@ -149,11 +151,17 @@ class ExamSync {
   final Future<String?> Function(String? failed)? renewToken;
   final String Function() nowIso;
 
+  /// 本机成绩键是否带册标识。数学、英语的整场流程沿用不带册的旧键，须设 false，否则读写的不是同一份。
+  final bool bookScopedKeys;
+
+  /// 是否同步「还需再练」。数学、英语的流程不记薄弱点，设 false。
+  final bool syncWeak;
+
   String? _rejectedToken;
 
   late final ExamHistoryStore _history =
-      ExamHistoryStore(storage: storage, subject: subject, userId: userId, bookId: bookId);
-  late final WeakPointStore _weak = WeakPointStore(storage: storage, subject: subject, userId: userId, bookId: bookId);
+      ExamHistoryStore(storage: storage, subject: subject, userId: userId, bookId: bookScopedKeys ? bookId : null);
+  late final WeakPointStore _weak = WeakPointStore(storage: storage, subject: subject, userId: userId, bookId: bookScopedKeys ? bookId : null);
 
   ProgressKey get _metaKey => ProgressKey(subject: subject, userId: userId, scope: 'examsync.$bookId');
 
@@ -175,12 +183,13 @@ class ExamSync {
   /// 交卷后调用：记「待同步」并立即尝试上传，失败不抛。
   Future<ExamSyncStatus> afterSubmit(ExamScope scope) async {
     final m = await _meta();
-    await _saveMeta({...m.pending, examSyncScopeCode(scope), 'weak'}, nowIso());
+    await _saveMeta({...m.pending, examSyncScopeCode(scope), if (syncWeak) 'weak'}, nowIso());
     return flush();
   }
 
   /// 练习里薄弱点变了（markPractice/clear）后可调用。
   Future<ExamSyncStatus> weakChanged() async {
+    if (!syncWeak) return ExamSyncStatus.skipped;
     final m = await _meta();
     await _saveMeta({...m.pending, 'weak'}, nowIso());
     return flush();
@@ -294,6 +303,7 @@ class ExamSync {
         final code = unit.substring(prefix.length);
         final p = Map<String, Object?>.from(progress);
         if (code == 'weak') {
+          if (!syncWeak) continue;
           final d = decodeWeak(p, bookId: bookId);
           if (d == null) continue;
           final local = await _weak.snapshot();
@@ -331,4 +341,37 @@ class ExamSync {
       return ExamSyncStatus.failed;
     }
   }
+}
+
+/// 总开关：构建时 `--dart-define=LELEXUE_EXAM_SYNC=true` 才启用考试成绩同步，缺省关闭。
+/// 法务复核完成前，面向真实学生的构建不得打开（决定 0099）；测试站与本机测试账号可打开。
+const bool examSyncEnabled = bool.fromEnvironment('LELEXUE_EXAM_SYNC');
+
+/// 各科入口用：开关没开、没有会话令牌函数或没配服务地址时返回 null（只存本机）。
+ExamSync? createExamSync({
+  required ProgressStorage storage,
+  required SubjectCode subject,
+  required UserId userId,
+  required String bookId,
+  required Uri? baseUrl,
+  required ExamSyncHttp http,
+  required String? Function()? sessionToken,
+  Future<String?> Function(String? failed)? renewToken,
+  bool bookScopedKeys = true,
+  bool syncWeak = true,
+  bool enabled = examSyncEnabled,
+}) {
+  if (!enabled || sessionToken == null || baseUrl == null) return null;
+  return ExamSync(
+    storage: storage,
+    subject: subject,
+    userId: userId,
+    bookId: bookId,
+    baseUrl: baseUrl,
+    http: http,
+    tokenOf: sessionToken,
+    renewToken: renewToken,
+    bookScopedKeys: bookScopedKeys,
+    syncWeak: syncWeak,
+  );
 }

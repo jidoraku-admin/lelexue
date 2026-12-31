@@ -96,11 +96,23 @@ void main() {
         expect(t.takeException(), isNull, reason: lesson.lessonId);
         final fig = find.byKey(const ValueKey('learn-figure-0'));
         if (fig.evaluate().isNotEmpty) {
-          expect(
-            t.getRect(fig).top,
-            greaterThanOrEqualTo(r.bottom - 0.5),
-            reason: '示意图在情景图下方，不叠',
-          );
+          final fr = t.getRect(fig);
+          // 宽屏（≥900）左右两栏：示意图在情景图右侧；窄屏：在情景图下方。不叠。
+          final wide =
+              t.view.physicalSize.width / t.view.devicePixelRatio >= 900;
+          if (wide) {
+            expect(
+              fr.left,
+              greaterThanOrEqualTo(r.right - 0.5),
+              reason: '宽屏示意图在情景图右侧',
+            );
+          } else {
+            expect(
+              fr.top,
+              greaterThanOrEqualTo(r.bottom - 0.5),
+              reason: '示意图在情景图下方，不叠',
+            );
+          }
         }
       }
     });
