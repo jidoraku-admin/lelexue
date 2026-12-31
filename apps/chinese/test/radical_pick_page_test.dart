@@ -112,7 +112,8 @@ void main() {
       await tester.pump();
     }
     expect(find.byType(SettlementPanel), findsOneWidget);
-    expect(find.text('这一局学到了什么'), findsOneWidget);
+    // 全部一次答对：结算只列错题，没有错题就不出这一栏。
+    expect(find.text('这一局的错题'), findsNothing);
     expect(find.byKey(const ValueKey('restart')), findsNothing);
     await expectLater(
       find.byType(SettlementPanel),

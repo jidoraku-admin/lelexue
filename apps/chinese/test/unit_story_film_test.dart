@@ -170,7 +170,7 @@ void main() {
     expect(find.text('去学第一课'), findsNothing);
     await tester.tap(find.text('去学第 1 课'));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+    expect(find.byKey(const ValueKey('lesson-heading')), findsOneWidget);
   });
 
   testWidgets('跳过：直接进第一课，不锁课', (tester) async {
@@ -182,7 +182,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('跳过'));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+    expect(find.byKey(const ValueKey('lesson-heading')), findsOneWidget);
   });
 
   Future<void> expectFallback(WidgetTester tester) async {
@@ -190,11 +190,11 @@ void main() {
       find.byKey(const ValueKey('unit-story-film-fallback')),
       findsOneWidget,
     );
-    expect(find.byKey(const ValueKey('lesson-title')), findsNothing);
+    expect(find.byKey(const ValueKey('lesson-heading')), findsNothing);
     expect(tester.takeException(), isNull);
     await tester.tap(find.text('去学第 1 课'));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+    expect(find.byKey(const ValueKey('lesson-heading')), findsOneWidget);
   }
 
   testWidgets('加载失败（open 抛错）：留在原页显示退回卡片，点按钮才进课', (tester) async {
