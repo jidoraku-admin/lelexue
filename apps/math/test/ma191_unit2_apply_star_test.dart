@@ -104,5 +104,29 @@ void main() {
     await goBack(tester);
     await tester.pumpAndSettle();
     expect(_stars(tester), '★★★');
+
+    // 刷新：丢掉整棵树，用同一份存储重建；星级保持。
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(
+      MaterialApp(
+        home: mathEntryForTest(
+          userId: UserId('ma191-test'),
+          playIsland1Intro: false,
+          storage: storage,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('math-island-2')),
+      100,
+    );
+    await tester.tap(find.byKey(const Key('math-island-2')));
+    await tester.pumpAndSettle();
+    expect(_stars(tester), '★★★');
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ma191_unit2_refresh_stars.png'),
+    );
   });
 }
