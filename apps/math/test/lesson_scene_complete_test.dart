@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/catalog/math_catalog.dart';
-import 'package:lelexue_math/units/lesson_manifest.dart';
 import 'package:shared/widgets/scene_assets.dart';
 
 /// 40 课都有自己的课图，不再退回单元图。
