@@ -26,6 +26,8 @@ import 'package:shared/core/core.dart' show UserId;
 import 'package:shared/exam.dart';
 import 'package:shared/progress/persistent_progress_storage.dart' show ProgressStorageHolder;
 import '../domain/learn_script.dart';
+import '../domain/learn_pictures.dart';
+import 'lesson_scene_image.dart';
 import '../domain/lesson_catalog.dart';
 import '../domain/lesson_play.dart';
 import '../domain/progress.dart';
@@ -857,6 +859,13 @@ class _LessonListPageState extends State<LessonListPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (lessonSceneId(d.unit.code, lesson.number) case final sid?) ...[
+                LessonSceneImage(
+                  key: ValueKey<String>('lesson-scene-${lesson.number}'),
+                  lessonId: sid,
+                ),
+                const SizedBox(height: 12),
+              ],
               Row(
                 children: [
                   Text(

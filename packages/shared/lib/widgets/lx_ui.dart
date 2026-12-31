@@ -559,7 +559,7 @@ class LxIconButton extends StatelessWidget {
 
 /// 进度显示用：已学 N / M（不出现「落后」「未完成」，§8）。
 String lxProgressText(int done, int total) =>
-    total <= 0 ? '还没开始' : '已完成 $done / $total 课';
+    total <= 0 ? '还没开始' : '已学 $done / $total 课';
 
 /// 首页与成长页学科卡：渐变底、白字科名、当前单元、进度条、右下插画槽。
 class SubjectGradientCard extends StatelessWidget {
@@ -1367,12 +1367,7 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: interactive ? () => _tap(i) : null,
-                  // 热区 44 高（药丸视觉仍是 32）：外层 SizedBox 扩热区，药丸居中；
-                  // LessonScaffold 里药丸上下的留白相应各减 6，页头总高不变。
-                  child: SizedBox(
-                    height: 44,
-                    child: Center(
-                      child: AnimatedBuilder(
+                  child: AnimatedBuilder(
                     animation: _pulse,
                     builder: (context, child) => Container(
                       key: Key('lesson-phase-$i'),
@@ -1421,8 +1416,6 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
                       ],
                     ),
                   ),
-                    ),
-                  ),
                 ),
               ),
             ),
@@ -1449,11 +1442,7 @@ class LessonScaffold extends StatelessWidget {
     this.report,
     this.onPhaseSelect,
     this.hiddenPhases = const {},
-    this.showPhases = true,
   });
-
-  /// false 时不画「学练闯」药丸条（故事片页等不属于某一环节的页面）；缺省 true，各科不变。
-  final bool showPhases;
 
   /// 本课不存在的环节序号（如没有闯：{2}）。登记了 [LessonPhaseNav] 时以其 states 为准。
   final Set<int> hiddenPhases;
@@ -1536,12 +1525,14 @@ class LessonScaffold extends StatelessWidget {
                   children: [
                     LxIconButton(
                       key: const Key('lesson-close'),
-                      icon: Icons.arrow_back_rounded, // 五科统一：左上角一律返回箭头（不用 ×）
-                      tooltip: '退出',
+                      icon: Icons.arrow_back_rounded,
+                      tooltip: '返回',
                       onPressed: onClose,
                     ),
                     Expanded(
-                      child: LessonTitleText(title),
+                      child: LessonTitleText(
+                        '$title · ${phases[phase.clamp(0, 2)]}',
+                      ),
                     ),
                     if (report != null) report!,
                     SizedBox(
@@ -1551,14 +1542,13 @@ class LessonScaffold extends StatelessWidget {
                   ],
                 ),
               ),
-              if (showPhases)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 2, 16, 0),
-                  child: _phaseBar(context),
-                ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: _phaseBar(context),
+              ),
               if (total > 0)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                   child: Row(
                     children: [
                       Expanded(
@@ -1705,13 +1695,16 @@ class ChoiceTile extends StatelessWidget {
                 SizedBox(height: 80, child: image),
                 const SizedBox(height: 8),
               ],
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: LxColors.text,
+              // 读屏：整块已有 semanticLabel，里面的文字不再重复读一遍。
+              ExcludeSemantics(
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
                 ),
               ),
             ],

@@ -138,7 +138,6 @@ class _LearnPageState extends State<LearnPage> {
     AudioFailureReporter.count.removeListener(_onAudioFailure);
     _speaker.stop();
     _scroll.dispose();
-    _lessonScroll.dispose();
     super.dispose();
   }
 
@@ -242,46 +241,19 @@ class _LearnPageState extends State<LearnPage> {
 
   /// 第一屏（情景 + 舞台图）同屏版：不滚动，舞台图占满情景卡里剩下的高度（等比缩放、居中），
   /// 题目气泡在上，「下一屏」在页底，三者同屏。
-  Widget _fitMain(
-    Widget stage,
-    LearnScreen s, {
-    required bool wide,
-    bool compact = false,
-  }) {
-    // 矮窄屏（360×640）：头像缩小排在气泡上方、朗读钮放同一行，文字占满宽度，图按剩余高度缩放。
-    final speaker = IconButton(
-      visualDensity: VisualDensity.compact,
-      key: const Key('learn-speaker'),
-      tooltip: '朗读这一屏',
-      icon: const Icon(Icons.volume_up),
-      onPressed: _readAloud,
-    );
+  Widget _fitMain(Widget stage, LearnScreen s, {required bool wide}) {
     return Padding(
       key: const Key('learn-screen'),
-      padding: EdgeInsets.all(compact ? 8 : 16),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // 宽屏：小标题与朗读钮同一行（不再各占一行，把高度让给舞台图，图才能铺满卡宽）。
-          if (wide)
-            Row(
-              children: [
-                Text(
-                  _typeLabels[s.type] ?? '',
-                  key: const Key('learn-progress'),
-                  style: const TextStyle(fontSize: 14),
-                ),
-                const Spacer(),
-                SizedBox(height: 32, child: FittedBox(child: speaker)),
-              ],
-            )
-          else
-            Text(
-              _typeLabels[s.type] ?? '',
-              key: const Key('learn-progress'),
-              style: const TextStyle(fontSize: 14),
-            ),
-          SizedBox(height: wide ? 4 : 8),
+          Text(
+            _typeLabels[s.type] ?? '',
+            key: const Key('learn-progress'),
+            style: const TextStyle(fontSize: 14),
+          ),
+          const SizedBox(height: 8),
           if (!wide && (widget.goal ?? '').isNotEmpty) ...[
             Row(
               key: const Key('learn-goal'),
@@ -310,19 +282,33 @@ class _LearnPageState extends State<LearnPage> {
               key: const Key('learn-stage'),
               bubble: s.text,
               bubbleBeside: true,
-              characterAbove: compact,
-              bubbleFontSize: compact ? 16 : 18,
-              sceneAction: compact ? speaker : null,
-              characterSize: compact ? 40 : 72,
+              characterSize: 72,
               colors: const [Color(0xFFFFF1DC), Color(0xFFFFE3BC)],
               scene:
                   SceneAssets.character('shishi_explain') ??
                   const Mascot(MascotPose.think),
-              contentPadding: EdgeInsets.fromLTRB(compact ? 8 : 16, compact ? 8 : 0, compact ? 8 : 16, compact ? 8 : 12),
+              contentPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (!compact && !wide) Align(alignment: Alignment.centerLeft, child: speaker),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: IconButton(
+                      visualDensity: VisualDensity.compact,
+                      key: const Key('learn-speaker'),
+                      tooltip: '朗读这一屏',
+                      icon: const Icon(Icons.volume_up),
+                      onPressed: _readAloud,
+                    ),
+                  ),
+                  if (_speakerFailed && !_speakerHint)
+                    const Padding(
+                      padding: EdgeInsets.only(bottom: 4),
+                      child: Text(
+                        AudioFailureReporter.hint,
+                        key: Key('learn-speaker-failed'),
+                      ),
+                    ),
                   if (_speakerHint)
                     const Text(
                       '这台设备暂时不能朗读，请自己读一读。',
@@ -338,105 +324,8 @@ class _LearnPageState extends State<LearnPage> {
     );
   }
 
-  final ScrollController _lessonScroll = ScrollController();
-
-  /// 右栏「本单元课表」卡：高度不够时卡内滚动，并把当前课滚到可见位置。
-  Widget _unitLessonCard(
-    int unit,
-    List<LessonSpec> lessons,
-    Color color, {
-    bool scroll = false,
-  }) {
-    final rows = <Widget>[
-      for (final l in lessons)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Row(
-            children: [
-              Icon(
-                l.lessonNo == widget.lessonNo
-                    ? Icons.play_circle_fill_rounded
-                    : Icons.circle_outlined,
-                size: 20,
-                color: l.lessonNo == widget.lessonNo
-                    ? color
-                    : LxColors.textSecondary,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  l.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: l.lessonNo == widget.lessonNo
-                        ? FontWeight.w800
-                        : FontWeight.w500,
-                    color: LxColors.text,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-    ];
-    final head = Text(
-      '${mathUnitLabel(unit)} · ${lessons.length} 课',
-      style: const TextStyle(
-        fontSize: 17,
-        fontWeight: FontWeight.w800,
-        color: LxColors.text,
-      ),
-    );
-    return LxCard(
-      key: const Key('learn-unit-lessons'),
-      padding: const EdgeInsets.all(18),
-      child: scroll
-          ? Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                head,
-                const SizedBox(height: 8),
-                Expanded(
-                  child: Scrollbar(
-                    controller: _lessonScroll,
-                    thumbVisibility: true,
-                    child: ListView(
-                      key: const Key('learn-unit-lessons-list'),
-                      controller: _lessonScroll,
-                      padding: EdgeInsets.zero,
-                      children: rows,
-                    ),
-                  ),
-                ),
-              ],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [head, const SizedBox(height: 8), ...rows],
-            ),
-    );
-  }
-
-  void _scrollLessonIntoView() {
-    if (!_lessonScroll.hasClients) return;
-    final unit = widget.unitNo;
-    if (unit == null) return;
-    final idx = lessonsOfUnit(unit).toList().indexWhere(
-      (l) => l.lessonNo == widget.lessonNo,
-    );
-    if (idx < 0) return;
-    const rowH = 36.0; // 一行约 20 图标 + 上下各 4 间距，取近似值
-    final target = (idx * rowH - rowH).clamp(
-      0.0,
-      _lessonScroll.position.maxScrollExtent,
-    );
-    _lessonScroll.jumpTo(target);
-  }
-
   /// 宽屏右栏：本课目标、本课 N 屏路线、本单元课表（高亮当前课）。
-  Widget _sidePanel(int total, {bool fillHeight = false}) {
+  Widget _sidePanel(int total) {
     final color = LxColors.subjectColor('math');
     final goal = widget.goal ?? '';
     final unit = widget.unitNo;
@@ -445,7 +334,6 @@ class _LearnPageState extends State<LearnPage> {
         : lessonsOfUnit(unit).toList();
     return Column(
       key: const Key('learn-side'),
-      mainAxisSize: fillHeight ? MainAxisSize.max : MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (goal.isNotEmpty)
@@ -549,10 +437,55 @@ class _LearnPageState extends State<LearnPage> {
         ),
         if (lessons.isNotEmpty) ...[
           const SizedBox(height: 14),
-          if (fillHeight)
-            Expanded(child: _unitLessonCard(unit!, lessons, color, scroll: true))
-          else
-            _unitLessonCard(unit!, lessons, color),
+          LxCard(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${mathUnitLabel(unit!)} · ${lessons.length} 课',
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                for (final l in lessons)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Row(
+                      children: [
+                        Icon(
+                          l.lessonNo == widget.lessonNo
+                              ? Icons.play_circle_fill_rounded
+                              : Icons.circle_outlined,
+                          size: 20,
+                          color: l.lessonNo == widget.lessonNo
+                              ? color
+                              : LxColors.textSecondary,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            l.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: l.lessonNo == widget.lessonNo
+                                  ? FontWeight.w800
+                                  : FontWeight.w500,
+                              color: LxColors.text,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
         ],
       ],
     );
@@ -587,11 +520,11 @@ class _LearnPageState extends State<LearnPage> {
                 final compact = box.maxHeight < 470;
                 final wide = box.maxWidth >= 960;
                 // 第一屏有情景舞台图：高度够就「题目、图、按钮」同屏不滚动，图按剩余高度等比缩放；
-                // 矮屏（360×640）头像缩小放到气泡上方，文字占满宽度，图按剩余高度缩放。
+                // 矮屏（360×640）退回可滚动，图按宽度铺。
                 final stage = (_i == 0 && s.type == 'scene') ? _stageArt() : null;
-                final fit = stage != null;
+                final fit = stage != null && !compact;
                 final main = fit
-                    ? _fitMain(stage, s, wide: wide, compact: compact)
+                    ? _fitMain(stage, s, wide: wide)
                     : Scrollbar(
                   controller: _scroll,
                   thumbVisibility: true,
@@ -609,13 +542,20 @@ class _LearnPageState extends State<LearnPage> {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            SizedBox(height: compact ? 0 : 4),
-                            Text(
-                              _typeLabels[s.type] ?? '',
-                              key: const Key('learn-progress'),
-                              style: const TextStyle(fontSize: 14),
+                            // MA-300：喇叭放在小标签同一行右侧（长文字屏喇叭不会被挤到底栏下面）。
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    _typeLabels[s.type] ?? '',
+                                    key: const Key('learn-progress'),
+                                    style: const TextStyle(fontSize: 14),
+                                  ),
+                                ),
+                                _speakerButton(compact),
+                              ],
                             ),
-                            SizedBox(height: compact ? 4 : 12),
+                            const SizedBox(height: 12),
                             if (!wide && _i == 0 && (widget.goal ?? '').isNotEmpty) ...[
                               Row(
                                 key: const Key('learn-goal'),
@@ -632,34 +572,22 @@ class _LearnPageState extends State<LearnPage> {
                                   Expanded(
                                     child: Text(
                                       '${widget.goal}',
-                                      style: TextStyle(
-                                        fontSize: compact ? 14 : 16,
-                                        height: compact ? 1.35 : 1.5,
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        height: 1.5,
                                       ),
                                     ),
                                   ),
                                 ],
                               ),
-                              SizedBox(height: compact ? 6 : 12),
+                              const SizedBox(height: 12),
                             ],
                             if (s.type == 'scene')
                               StageCard(
                                 key: const Key('learn-stage'),
                                 bubble: s.text,
                                 bubbleBeside: true,
-                                // 矮屏：头像缩小排在气泡上方、朗读钮同一行，文字占满宽度。
-                                characterAbove: compact,
-                                bubbleFontSize: compact ? 16 : 18,
-                                sceneAction: compact
-                                    ? IconButton(
-                                        visualDensity: VisualDensity.compact,
-                                        key: const Key('learn-speaker'),
-                                        tooltip: '朗读这一屏',
-                                        icon: const Icon(Icons.volume_up),
-                                        onPressed: _readAloud,
-                                      )
-                                    : null,
-                                characterSize: compact ? 40 : 96,
+                                characterSize: compact ? 52 : 96,
                                 colors: const [
                                   Color(0xFFFFF1DC),
                                   Color(0xFFFFE3BC),
@@ -677,20 +605,18 @@ class _LearnPageState extends State<LearnPage> {
                                   crossAxisAlignment:
                                       CrossAxisAlignment.stretch,
                                   children: [
-                                    if (!compact)
-                                      Align(
-                                        alignment: Alignment.centerLeft,
-                                        child: IconButton(
-                                          key: const Key('learn-speaker'),
-                                          tooltip: '朗读这一屏',
-                                          icon: const Icon(Icons.volume_up),
-                                          onPressed: _readAloud,
-                                        ),
-                                      ),
                                     if (stage != null) ...[
                                       stage,
                                       const SizedBox(height: 12),
                                     ],
+                                    if (_speakerFailed && !_speakerHint)
+                                      const Padding(
+                                        padding: EdgeInsets.only(bottom: 8),
+                                        child: Text(
+                                          AudioFailureReporter.hint,
+                                          key: Key('learn-speaker-failed'),
+                                        ),
+                                      ),
                                     if (_speakerHint)
                                       const Text(
                                         '这台设备暂时不能朗读，请自己读一读。',
@@ -760,15 +686,6 @@ class _LearnPageState extends State<LearnPage> {
                                 (s.type == 'check' || s.type == 'keypoints') &&
                                 s.text == _typeLabels[s.type]))
                               _screenText(s.text, compact),
-                            Align(
-                              alignment: Alignment.centerLeft,
-                              child: _speakerButton(compact),
-                            ),
-                            if (_speakerHint)
-                              const Text(
-                                '这台设备暂时不能朗读，请自己读一读。',
-                                key: Key('learn-speaker-hint'),
-                              ),
                             if (_speakerFailed && !_speakerHint)
                               const Padding(
                                 padding: EdgeInsets.only(bottom: 8),
@@ -776,6 +693,11 @@ class _LearnPageState extends State<LearnPage> {
                                   AudioFailureReporter.hint,
                                   key: Key('learn-speaker-failed'),
                                 ),
+                              ),
+                            if (_speakerHint)
+                              const Text(
+                                '这台设备暂时不能朗读，请自己读一读。',
+                                key: Key('learn-speaker-hint'),
                               ),
                             const SizedBox(height: 8),
                             // MA-301：矮屏上要点超过 4 条时不放配图，最后一条要点不再被「学会啦」盖在下面。
@@ -859,21 +781,10 @@ class _LearnPageState extends State<LearnPage> {
                     Expanded(flex: 7, child: main),
                     SizedBox(
                       width: 380,
-                      child: box.maxHeight >= 500
-                          // 高度够：路线卡固定，本单元课表占剩余高度、卡内滚动并滚到当前课。
-                          ? Builder(builder: (_) {
-                              WidgetsBinding.instance.addPostFrameCallback(
-                                (_) => _scrollLessonIntoView(),
-                              );
-                              return Padding(
-                                padding: const EdgeInsets.fromLTRB(0, 16, 16, 16),
-                                child: _sidePanel(total, fillHeight: true),
-                              );
-                            })
-                          : SingleChildScrollView(
-                              padding: const EdgeInsets.fromLTRB(0, 16, 16, 16),
-                              child: _sidePanel(total),
-                            ),
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(0, 16, 16, 16),
+                        child: _sidePanel(total),
+                      ),
                     ),
                   ],
                 );

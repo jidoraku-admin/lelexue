@@ -38,6 +38,7 @@ class LearnScreen {
     this.keyPoints = const [],
     this.visual,
     this.figure,
+    this.scene,
   });
 
   final LearnScreenType type;
@@ -53,6 +54,9 @@ class LearnScreen {
 
   /// 本屏配图：册根下已有插图的相对路径（如 `art/ch01.svg`）；缺省为 null。PH-IN-157。
   final String? figure;
+
+  /// 本课情景图：`assets/pep/g8a/learn/scenes/<课键>.jpg`，只放在情景屏（第 1 屏）正文上方，示意图 figure 另放在其下。
+  final String? scene;
 
   /// 本屏有图或可拖/点的演示：有合法 visual，或本身是 sim 屏。
   bool get hasVisual => visual != null || figure != null || (simId != null && simId!.isNotEmpty);
@@ -134,6 +138,7 @@ LearnScreen _parseScreen(Map<String, dynamic> s, int Function() nextCheck) {
     keyPoints: ((s['keyPoints'] as List?) ?? const []).cast<String>(),
     visual: _visual(s['visual']),
     figure: s['figure'] as String?,
+    scene: s['scene'] as String?,
   );
 }
 

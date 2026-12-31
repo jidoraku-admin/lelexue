@@ -8,9 +8,6 @@ import 'package:shared/progress/progress_store.dart';
 import 'catalog/math_catalog.dart';
 import 'learn/learn_state.dart';
 import 'progress/math_progress.dart';
-import 'unit01/unit01_loader.dart' show loadMathAsset;
-import 'units/lesson_progress.dart' show lessonCompleted, summarizeItems;
-import 'units/unit_manifest.dart' show mathUnitManifest;
 import 'progress/progress_scope.dart';
 
 /// ① 知识点名称表：完整知识点编号 → 名称。
@@ -100,58 +97,26 @@ List<LessonRef> mathLessonRefs([MathCatalog? catalog]) {
   ];
 }
 
-/// 各单元有基础练习题的知识点（星级以它为准）；某单元的数据读不到时该单元不在结果里。
-Future<Map<int, Set<String>>> mathKpsWithItemsByUnit({
-  Future<String> Function(String path)? readAsset,
-}) async {
-  final read = readAsset ?? loadMathAsset;
-  final out = <int, Set<String>>{};
-  for (final u in mathUnitManifest) {
-    final f = u.dataFile;
-    if (f == null) continue;
-    try {
-      out[u.unitNo] = summarizeItems(await read(f)).kps;
-    } catch (_) {}
-  }
-  return out;
-}
-
-/// ⑤ 本机已「完成」的课（键 `单元-课`）：完成＝学完且练到 1★，「闯」不计（五科统一口径）。
-/// 学完读本机学习状态，1★ 读本机经验记录里的「知识点|1」；与数学首页「已完成 N / M 课」同一份存储。
-/// 某单元的题目数据读不到（不知道哪些知识点有题）时，该单元退回只看学完。
+/// ⑤ 本机已「学」完的课（键 `单元-课`）：与数学首页「已学 N / M 课」读同一份本机存储。
 Future<Set<String>> mathLearnedLessonKeys(
   String userId, {
   MathCatalog? catalog,
   ProgressStorage? storage,
-  Future<String> Function(String path)? readAsset,
 }) async {
   if (userId.trim().isEmpty) return const {};
   final c = catalog ?? MathCatalogRegistry.current;
-  final store = storage ?? ProgressStorageHolder.current;
-  final scope = MathProgressScope(edition: c.edition, volume: c.volume);
   final ids = await LearnStateRepository(
-    store,
+    storage ?? ProgressStorageHolder.current,
     userId: UserId(userId),
-    scope: scope,
+    scope: MathProgressScope(edition: c.edition, volume: c.volume),
   ).load();
-  final awarded = (await MathProgressRepository(
-    store,
-    userId: UserId(userId),
-    scope: scope,
-  ).load())
-      .awarded;
-  final kps = await mathKpsWithItemsByUnit(readAsset: readAsset);
   final out = <String>{};
   for (final l in c.lessons) {
     final u = l.unitNo.toString().padLeft(2, '0');
     final n = l.lessonNo.toString().padLeft(2, '0');
-    final learned = ids.contains('${l.kpPrefix}.u$u.l$n');
-    final items = kps[l.unitNo];
-    final done = items == null
-        ? learned
-        : lessonCompleted(l,
-            learned: learned, awarded: awarded, kpsWithItems: items);
-    if (done) out.add(LessonRef.lessonKey(l.unitNo, l.lessonNo));
+    if (ids.contains('${l.kpPrefix}.u$u.l$n')) {
+      out.add(LessonRef.lessonKey(l.unitNo, l.lessonNo));
+    }
   }
   return out;
 }

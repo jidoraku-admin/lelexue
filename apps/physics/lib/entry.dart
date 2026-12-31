@@ -2091,8 +2091,12 @@ class GameBossState extends State<GameBoss> {
 
   void _done(TemplateResult r) {
     if (!r.hit) return;
-    _hits.add(r.sceneId);
-    _firstTry.putIfAbsent(r.sceneId, () => r.misses == 0);
+    if (!mounted) return;
+    // 横幅里的「已做成 n/N 关」要跟着更新，否则学生以为没记上。
+    setState(() {
+      _hits.add(r.sceneId);
+      _firstTry.putIfAbsent(r.sceneId, () => r.misses == 0);
+    });
     _check();
   }
 
