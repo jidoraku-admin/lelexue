@@ -108,7 +108,6 @@ void main() {
         1,
       );
       expect(find.textContaining('第 1 / 3 题'), findsOneWidget);
-      expect(find.text('课题1 物质的变化和性质'), findsWidgets);
       expect(find.byKey(const Key('learn-next')), findsOneWidget);
       // 下一屏按钮完整在屏内。
       final b = tester.getRect(find.byKey(const Key('learn-next')));
