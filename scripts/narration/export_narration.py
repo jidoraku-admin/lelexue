@@ -60,7 +60,7 @@ _FORMULA_PAREN = re.compile(r"^[0-9A-Za-zρ₀-₉\s×÷+−\-=/.]+$")
 _NOT_TWO_UNITS = {"℃", "°C", "°"}
 # 数学：单独的 2 在这些量词、计量单位前念「两」（两米、两个、两盒、两行、两千克）；
 # 算式里的数、第二、十二、二十、二分之一不受影响（它们不是单独的 2 后跟量词）。
-MATH_TWO_BEFORE = re.compile(r"(?:毫米|厘米|分米|千米|公里|千克|公斤|吨|米|克|盒|行|朵|人|元|角|升|毫升|瓶|筐|排|列|层|格|站|分钟|小时|天|周|年|岁)")
+MATH_TWO_BEFORE = re.compile(r"(?:场|毫米|厘米|分米|千米|公里|千克|公斤|吨|米|克|盒|行|朵|人|元|角|升|毫升|瓶|筐|排|列|层|格|站|分钟|小时|天|周|年|岁)")
 
 
 def _unit_context(text, m):
@@ -131,6 +131,15 @@ class Reader:
             if sym in R.WORDS_FULL and before.endswith(R.WORDS_FULL[sym]):
                 self._hit("全称后括号里的缩写不重复读（空气质量指数（AQI））", m.group(0))
                 return ""
+            if self.math and _FORMULA_PAREN.match(inner) and re.search(r"[×÷+−\-/]", inner) and "=" not in inner:
+                self._hit("数学小括号算式读成「…的和（差、积、商）」，不念括号", m.group(0))
+                ops = set(re.findall(r"[+−\-×÷]", inner))
+                add, sub = "+" in ops, bool(ops & {"−", "-"})
+                if add or sub:  # 最后算的是加减
+                    w = "结果" if add and sub else ("和" if add else "差")
+                else:
+                    w = "结果" if "×" in ops and "÷" in ops else ("积" if "×" in ops else "商")
+                return " " + inner.strip() + "的" + w + "，"
             if _FORMULA_PAREN.match(inner) and re.search(r"[×÷+−\-=/]", inner):
                 self._hit("公式括号读「括号…括号」", m.group(0))
                 return " 括号 " + inner + " 括号 "
@@ -185,6 +194,9 @@ class Reader:
         return before.endswith(R.QUANTITY_WORDS)
 
     def spoken(self, text: str) -> str:
+        if self.math:
+            # 问「先算什么」的题：念括号算式等于说出答案，改成「看一看屏幕上的算式」
+            text = re.sub(r"算\s*[（(][^，。？]*?，(?=[^。？]*先算什么)", "看一看屏幕上的算式，", text)
         text = self._pre(text)
 
         def rep(m):
@@ -223,6 +235,8 @@ class Reader:
             if k == "num":
                 self._hit("数字读汉字", t)
                 nxt = text[m.end():].lstrip()[:1]
+                if self.math and text[:m.start()].rstrip().endswith("第"):
+                    return R.cn_num(t)  # 第 2 个：序数读二，不读两
                 if t == "2" and nxt and nxt in MEASURE_AFTER_TWO:
                     return "两"
                 if self.math and t == "2" and MATH_TWO_BEFORE.match(text[m.end():].lstrip()):
@@ -270,6 +284,8 @@ class Reader:
             unit_words += "|" + MATH_TWO_BEFORE.pattern[3:-1]
         out = re.sub(r"(?<=[零一二三四五六七八九十百千万亿点两])[ \t]+(?=(?:%s))" % unit_words, "", out)
         out = re.sub(r"[ \t]{2,}", " ", out).strip()
+        if self.math:
+            out = out.replace("， ", "，")
         # 括号读成逗号后紧挨着别的标点：「，。」「，，」「；，」只留一个
         out = re.sub(r"，+(?=[。；：！？、])", "", out)
         out = re.sub(r"(?<=[。；：！？、])，+", "", out)
