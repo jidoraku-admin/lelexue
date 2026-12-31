@@ -162,7 +162,8 @@ void main() {
       await t.pumpWidget(_page(noAddr, _Fake()));
       await t.pumpAndSettle();
       // 手机上故事卡在课卡之后，先滚到可见再点。
-      await t.ensureVisible(find.byKey(const Key('story-film-card')));
+      // 课卡都带课图缩略图后更高，故事卡可能还没构建出来，所以用 scrollUntilVisible 滚到它。
+      await t.scrollUntilVisible(find.byKey(const Key('story-film-card')), 100);
       await t.pumpAndSettle();
       await t.tap(find.text('视视的第一个故事'));
       await t.pumpAndSettle();

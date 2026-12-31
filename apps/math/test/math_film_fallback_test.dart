@@ -76,8 +76,11 @@ void main() {
     addTearDown(() => StoryFilmConfig.baseUrl = old);
     StoryFilmConfig.baseUrl = '';
     await pump(t, _FailBackend.new);
-    expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);
+    // 第一屏是图下带「看讲解」入口的同屏版；点开后页内退回文字讲解。
     expect(find.text('情境'), findsOneWidget);
+    await t.tap(find.byKey(const Key('learn-film-entry')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 
@@ -86,6 +89,8 @@ void main() {
     addTearDown(() => StoryFilmConfig.baseUrl = old);
     StoryFilmConfig.baseUrl = 'https://films.example.com';
     await pump(t, _FailBackend.new);
+    await t.tap(find.byKey(const Key('learn-film-entry')));
+    await t.pumpAndSettle();
     expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(t.takeException(), isNull);
